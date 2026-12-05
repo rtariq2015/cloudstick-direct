@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.trail/
+graft/
+*.img
+*.zip
+*.tar.gz
+.env

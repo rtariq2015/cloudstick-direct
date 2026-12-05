@@ -1,0 +1,14 @@
+[Unit]
+Description=CloudStick Backup Inventory Publisher
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 -I -B /opt/cloudstick-storage/publish_backup_status.py
+TimeoutStartSec=45
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cloudstick-public-status

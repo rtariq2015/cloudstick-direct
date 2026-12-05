@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically check CloudStick clock when NTP is unavailable
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=15min
+RandomizedDelaySec=30
+Unit=cloudstick-clock.service
+
+[Install]
+WantedBy=timers.target

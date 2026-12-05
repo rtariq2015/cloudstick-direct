@@ -1,0 +1,17 @@
+[Unit]
+Description=CloudStick On-demand Maintenance
+
+[Service]
+Type=simple
+User=cloudstick-maint
+Group=cloudstick-maint
+ExecStart=/usr/bin/python3 -B /opt/cloudstick-maintenance/server.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RuntimeDirectory=cloudstick-maintenance-state
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+MemoryMax=64M

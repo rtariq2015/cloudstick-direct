@@ -1,0 +1,43 @@
+# Open issues and missing evidence
+
+1. **Integrity:** host-writable FAT + Pi read-only view has no snapshot guarantee.
+   Pi locks cannot serialize host writes. Safe Eject/exclusive acquisition remains
+   necessary; uninterrupted acquisition is not qualified.
+2. **Provenance:** current and rollback source hashes were not retrieved after
+   remote permission failures. Final Update is selected export evidence, not proof
+   of byte equivalence to deployed source. Conflicting variants remain private.
+3. **Hardware:** fresh install, physical 16 GiB backup/restoration, interrupted live
+   activation, full desktop transition and captive portal recovery remain pending.
+4. **Resources:** single-threaded HTTP, PBKDF2, ZIP staging and diagnostics contend
+   on a 512 MiB class device. Historical memory/disk figures are not current budgets.
+5. **Coverage:** root-only installer fixture skipped; maintenance socket/polkit,
+   authenticated remote UI and complete probe freshness rendering unqualified.
+6. **Inventory:** implemented backup catalog is not actual production backup or
+   independent verification. Historical production backup count was zero; browser
+   display qualification remains pending.
+7. **Retry:** GET waits at most two seconds for mount visibility; bulk historically
+   has no retry. This behavior is preserved, not represented as a universal fix.
+8. **Source completeness:** original handoff/start/import script absent; nested
+   historical development archive retained privately and not recursively imported.
+   Third-party versions are not locked by first-party checksum manifests.
+
+No automatic fixes of these broader issues are authorized by baseline recovery.
+
+## Confirmed inherited deployment blockers
+
+Paths below are relative to `installer/payload/`. These behaviors are retained;
+attempt 2 changes documentation and provenance, not the legacy execution paths.
+
+| Severity | Source evidence | Effect and future disposition |
+|---|---|---|
+| High: integrity | `usr/local/sbin/cloudstick-direct-refresh:20` mounts the host-writable image; `home/pi/cloudstick-direct-v2/server.py:814` streams a single download without the bulk path's size/change checks | Stale/incomplete data may appear successfully downloaded; neither bulk checks nor Pi locks create a consistent FAT snapshot. Retain Safe Eject/exclusive acquisition and deployment prohibition; future integrity design needs separate scope. |
+| Medium: legacy recovery | `opt/cloudstick-storage/CloudStick_Storage_Stage09.py:76` opens both listeners and requires 200 | Protected 8091 correctly returns unauthenticated 401, causing completion verification to fail after restoration; newer `coordinator.py` handles 401. Keep the legacy path unqualified; future scoped status-handling fix needs a focused regression. |
+| Medium: catalog verification | `opt/cloudstick-storage/backup_catalog.py:104` compares entire before/after `os.stat_result` values | Hashing can update atime and reject an unchanged archive. Future scoped fix should exclude atime while retaining identity, size, mtime and ctime checks; no real backup was touched to reproduce this. |
+| Medium: availability | `home/pi/cloudstick-direct-v2/server.py:24` uses a socket timeout; `server.py:1043` constructs a single-threaded public HTTPServer | No absolute request deadline: slow clients, ZIP work and diagnostics can monopolize service. Record resource limits and qualify separately; no redesign in consolidation. |
+
+Known capability gaps: `opt/cloudstick/desktop_mode.py:146` imports uncaptured
+legacy installer helpers, although the startup guard is independent. Browser
+repair authorization is deliberately unprovisioned. Default commissioning leaves
+Guardian/clock timers off while backup readiness requires them and Tailscale;
+`opt/cloudstick-storage/storage_core.py:298` requires rsync. See
+[precise prerequisite warnings](INSTALLATION.md) and [review disposition](REVIEW.md).

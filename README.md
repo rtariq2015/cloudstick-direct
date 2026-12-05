@@ -97,3 +97,13 @@ The installer is a development candidate, not a hardware-qualified release. Publ
 This is a personal development project, not a certified medical-data service. Obtain equipment, network and data-access authorization before workplace use. Use synthetic files for testing. Public HTTPS and password protection alone do not establish compliance. Do not publish private device addresses, credentials, actual reports or USB images.
 
 [Project status](docs/PROJECT-STATUS.md) · [Issues and feedback](../../issues)
+# Recovered source baseline — provisional
+
+Milestone 0 now includes the original installer layout, selected website/Guardian
+updates and isolated tests. It has not been deployed. Read the
+[baseline evidence](docs/BASELINE.md), [installation gates](docs/INSTALLATION.md),
+[architecture](docs/ARCHITECTURE.md), [tests](docs/TESTING.md),
+[security](docs/SECURITY.md), [recovery](docs/RECOVERY.md),
+[deployment/operations](docs/DEPLOYMENT.md), [known issues](docs/KNOWN-ISSUES.md)
+and [roadmap](docs/ROADMAP.md). Existing device claims below are historical user
+reports; this recovery does not renew their physical qualification.

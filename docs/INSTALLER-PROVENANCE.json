@@ -1,0 +1,11 @@
+{
+  "path": "installer/provision.py",
+  "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+  "source_member_path": "CloudStick_Fresh_Installer_V1/provision.py",
+  "source_sha256": "b842bb91e7373e454304cb6305d2cf33704c788316ef29ee834070e1fc8cc9ad",
+  "source_mtime": 1796487318,
+  "source_mtime_units": "seconds since Unix epoch (UTC)",
+  "source_mtime_origin": "original tar archive member mtime",
+  "sha256": "0ae921a020b2de1163dbf300a02603734d7e99909fe6a4ce0c56413b0bd63a1d",
+  "reconciliation": "Original provisioner; probe directory ownership correction and documentation reference correction; no capability enabled"
+}

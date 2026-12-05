@@ -4,6 +4,20 @@
 
 Last updated: December 5, 2026.
 
+Milestone 0 update: sanitized source is recovered under `installer/` with offline
+activation reference under `reference/`. [Baseline](BASELINE.md) records provenance
+and component classifications. Original four test groups now reproduce 27 passes
+and one skipped privileged fixture locally; additional consolidation regressions
+are described in [TESTING.md](TESTING.md). Independent review and publication are
+pending. Current deployed-source and rollback hashes remain unverified after
+read-only metadata access denials. No live change or hardware test was performed.
+The device descriptions and measurements below are retained historical evidence.
+
+Correction attempt 2 resolves review 1's provenance timestamp and capability-warning
+findings. All local groups reran with 35 passes and one privileged skip, including
+the new provenance check; [independent review 2 is pending](REVIEW.md). Known
+inherited deployment blockers remain unchanged and explicitly documented.
+
 ## Current device
 
 The developer's Raspberry Pi Zero 2 W runs a 16 GiB FAT32 USB gadget, a read-only Python file website, Tailscale Funnel, Guardian, clock recovery, Wi-Fi management and local maintenance controls. The desktop is retained. Concurrent access to a writable FAT image is not a guaranteed consistent snapshot.

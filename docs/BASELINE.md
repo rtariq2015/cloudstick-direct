@@ -1,0 +1,59 @@
+# Milestone 0 baseline — provisional
+
+Recovered December 5, 2026, from 203 privately extracted regular export files.
+Fresh_Installer_V1 supplies the canonical `installer/payload` layout (49 files).
+Final_Update supplies website and Guardian. Atomic activation review remains
+outside the installed payload under `reference/activation`. Older development
+stages and duplicate exports remain private, rather than becoming parallel products.
+
+[SOURCE-INVENTORY.json](SOURCE-INVENTORY.json) records selected source family,
+original archive-member mtime/hash, candidate hash and variant count. `source_mtime`
+is seconds since Unix epoch (UTC), explicitly sourced from the original tar member
+inventory; extraction filesystem times are not used. All 49 mappings are checked
+against the sanitized [export inventory](EXPORT-INVENTORY.json).
+[Provisioner provenance](INSTALLER-PROVENANCE.json) separately records its unchanged
+source hash and corrected candidate hash outside the payload. Timestamps are provenance,
+not version authority. First-party engine pins and the payload manifest are rebuilt
+from selected bytes; these are not third-party dependency locks.
+
+Private inventory preserves all exported member hashes and mtimes. Current source,
+original-files/mount-retry/public-diag/probe-v2 rollback hashes and differences could
+not be established: remote metadata enumeration hit access denials in maintenance,
+clock libraries and a gadget override. Collection stopped without bypass. Existing
+December 5 service/package metadata is not source equivalence or behavior evidence.
+The baseline is not eligible for deployment until that reconciliation is completed
+through separately approved access.
+
+Consolidation changes: generalized private endpoint literals to `cloudstick.invalid`;
+shared folder selected by `CLOUDSTICK_SHARED_FOLDER`, default synthetic
+`qualification`, validated as one directory component; retained GET's two-second
+mount retry and bulk's immediate failure behavior. Probe status retains expected
+401, boot ID and 360-second monotonic freshness. The 0700 probe directory is owned by the existing pi service account, allowing
+Guardian to publish and the pi website to read without weakening credential permissions. This publication correction is laptop tested,
+not deployed or physically qualified.
+
+| Component / source | Dependencies and installation | Evidence classification | Limitation / next work |
+|---|---|---|---|
+| Website / Final_Update | stdlib, web_auth; UI service | Implemented, historical physical user verification; local regression tests | Concurrent FAT reads lack snapshot guarantee; public authenticated download qualification pending |
+| Gadget/refresh / Fresh Installer | g_mass_storage, mount, flock; gadget service/refresh timer | Implemented, historical 4→16 GiB/reboot claims | Host coordination, interrupted refresh qualification pending |
+| Guardian/Wi-Fi/clock / Fresh + Final | curl, nmcli, timedatectl, Tailscale, Python requests; timers | Implemented, partial historical physical evidence | Captive portal recovery and complete failover remain unverified |
+| Public probe / Final | curl, atomic JSON publication | Implemented, local simulation tested | 401 tests reachability/auth challenge, not authenticated data access |
+| Maintenance / Fresh | Unix socket, separate account, systemd permissions | Implemented, partially audited | Credential/session and privileged integration need independent review |
+| Storage coordinator/core / Fresh | FAT/mtools, loop tools, locks, systemd | Implemented, simulation tested | Local passes are not live consistency qualification |
+| Backup executor/catalog/status / Fresh | stdlib ZIP/hash, storage engine, timer | Implemented, simulation tested | Historical actual backup count zero; browser inventory display pending |
+| Restoration candidate / Fresh | pinned engine, FAT tools, detached candidate | Implemented, six simulation tests | Full 16 GiB physical reconstruction pending |
+| Atomic activation / separate review export | Linux renameat2, journal | Disabled reference, six disposable tests | No production activation entry point installed |
+| Fresh installer / Fresh | Debian packages and local console | Implemented candidate, seven local passes, one privileged fixture skipped | Fresh hardware commissioning unverified |
+| Desktop switch / Fresh | retained desktop/session manager | Partial, historical desktop retained | Complete transition not requalified |
+
+Capability caveats: storage copying requires rsync; default commissioning leaves
+Guardian/clock timers disabled although backup readiness requires them and
+Tailscale. Browser repair authorization is deliberately unprovisioned. Full desktop
+transition imports an uncaptured legacy installer module; its independent startup
+guard remains present. These are known gaps, not merely missing hardware tests.
+See [installation prerequisites](INSTALLATION.md) and [review record](REVIEW.md).
+
+Historical 30.76 GiB free disk, 187 MiB available RAM, 12 GiB cleanup and zero failed
+services are observations from prior reports, not current measurements. Historical
+backup8/restoration6/activation6/installer8 claims total 28 tests; this run records
+27 passing and one skipped across those groups. Source presence is not completion.

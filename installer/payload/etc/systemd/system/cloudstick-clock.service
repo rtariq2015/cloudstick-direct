@@ -1,0 +1,19 @@
+[Unit]
+Description=CloudStick opt-in HTTPS clock recovery
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /usr/local/lib/cloudstick/clock_recovery.py --apply
+TimeoutStartSec=60
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=cloudstick-clock
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SYS_TIME
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
