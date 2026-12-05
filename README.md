@@ -99,6 +99,12 @@ This is a personal development project, not a certified medical-data service. Ob
 [Project status](docs/PROJECT-STATUS.md) · [Issues and feedback](../../issues)
 # Recovered source baseline — provisional
 
+For the latest portable project context, read [status for ChatGPT and the owner](docs/PROJECT-STATUS.md),
+[structured JSON](docs/PROJECT-STATUS.json), [next steps](docs/NEXT-STEPS.md),
+[changelog](docs/CHANGELOG.md) and [status/diagnostics integration assessment](docs/STATUS-INTEGRATION.md).
+While PR #2 is draft, use its branch for current reports. Device-health observations
+are dated snapshots, not live telemetry or permission to control the Pi.
+
 Milestone 0 now includes the original installer layout, selected website/Guardian
 updates and isolated tests. It has not been deployed. Read the
 [baseline evidence](docs/BASELINE.md), [installation gates](docs/INSTALLATION.md),

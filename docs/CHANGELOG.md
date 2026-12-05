@@ -1,0 +1,78 @@
+# Project changelog
+
+Updated: **2026-12-05T22:54:30Z (UTC)**. Current milestone: **0**, provisional baseline.
+Verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`;
+[draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) remains open.
+See [current status](PROJECT-STATUS.md#latest-project-update-for-chatgpt) for all
+shared task/test/reviewer/Pi/approval fields and [next action](NEXT-STEPS.md).
+This records completed work, not a new roadmap or future authorization.
+
+## 2026-12-05T22:47:42Z — Unified reporting and diagnostics assessment
+
+- Extended the same reporting task, without restarting tasks or attempt budgets.
+- Added public schema-versioned PROJECT-STATUS.json, with separate development and
+  operational-health sections. Current device health remains unknown; prior snapshot
+  time is explicit and historical measurements remain historical/null when unknown.
+- Added a standard-library local renderer/checker so the marked ChatGPT Markdown
+  summary stays synchronized with JSON, with no network/device/GitHub API access.
+- Documented contributor responsibilities, approval boundaries and existing health,
+  diagnostic/storage/probe sources. Identified sensitive free-form fields, mount
+  dependency, freshness, resource, backup-integrity and installed-version limits.
+- Live website/diagnostic integration is only evaluated/proposed; no collector,
+  server, service, subscription, credential exchange or Pi/website change added.
+
+## 2026-12-05T22:42:19Z — Persistent reporting established
+
+- Added the concise “Latest Project Update for ChatGPT” at the start of current status.
+- Added this chronological changelog and NEXT-STEPS; reused the existing known-issues,
+  roadmap, review and deployed-provenance records.
+- Persisted coordinator/session workflow rules: meaningful events update public status
+  on the authorized branch/PR, with privacy/evidence/link checks and batched commits.
+- No Pi/application change, service, scheduler, paid integration or review cycle added.
+- Earlier tasks, review findings, approval gates and attempt budgets remain unchanged.
+- Report-preparation SHA is explicit; publication SHA is recorded through PR/history
+  rather than a self-referencing follow-up commit.
+
+## 2026-12-05T22:08:26Z — Deployed evidence published (`e6d37cc`)
+
+- Published separately reviewed documentation/inventory update to existing draft PR #2.
+- Read-only recovery confirmed 43 current original-source hashes, including Final Update
+  website/Guardian, and recovered five rollback references privately; six files inaccessible.
+- Added 54-path deployed inventory and runtime-versus-installer/configuration distinctions.
+- Payload/installer logic/pins/tests/workflow unchanged. Payload verifier and provenance
+  regression passed; original 35-pass/1-skip suite retained, not presented as a fresh rerun.
+- No Pi modification. Evidence tree `d21812734106eb64fc342f69cdc1118dd416fb3b` accepted
+  by final fixed read-only reviewer at 2026-12-05T22:07:24Z after one stale-status correction.
+
+## 2026-12-05T21:41:35Z — Pullfrog review and comparison completed
+
+- Pullfrog submitted COMMENTED review of `a4ff665`; workflow succeeded, approval check
+  failed for outstanding feedback. Reported reproducing 35 passes and one privileged skip.
+- Coordinator compared overlaps/severity/new claims with CodeRabbit and fixed review.
+  Qualified lock-contention and clock-publication claims; no proposed fix executed.
+- Review completion is not code approval, deployment or hardware qualification.
+- The review timestamp above is the public submission time; later comparison completion
+  did not create a source commit. No Pi change or duplicate external review run.
+
+## 2026-12-05T21:09:14Z — CodeRabbit review completed
+
+- COMMENTED review on `a4ff665`: 8 Major, 21 Minor and one nitpick.
+- Successful review-run check did not resolve findings or constitute code approval.
+- Source remained unchanged; feedback retained for bounded evidence-based disposition.
+
+## 2026-12-05T20:51:09Z — Sanitized baseline committed (`a4ff665`)
+
+- Recovered existing source/installer without a rebuild; inventoried 203 exported
+  regular files and selected 49 payload members; retained raw/private material outside Git.
+- Generalized endpoint/shared-folder configuration, reconciled probe-directory ownership,
+  regenerated manifests/first-party pins and supplied architecture/security/recovery docs.
+- Reproduced accessible simulations: 35 passes, one privileged installer fixture skipped.
+- Fixed reviewer requested original-member timestamp and capability-warning corrections;
+  final review accepted tree `a78d2ade8aa1d685171019f45e90f3bcbdcfc132` at 20:49:20Z
+  for a sanitized provisional public draft, not full acceptance.
+- Ordinary push and draft PR #2 followed. Git history and existing workflow preserved;
+  no force push, merge, release, active-image operation or Pi modification.
+
+Historical owner physical tests and measurements predate this reporting record and
+remain labeled historical in [PROJECT-STATUS.md](PROJECT-STATUS.md). They are not
+newly executed tests. Missing source/evidence is retained as unknown.

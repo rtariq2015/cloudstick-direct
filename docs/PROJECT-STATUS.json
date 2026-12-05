@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "project": "CloudStick Direct",
+  "updated_at": "2026-12-05T22:54:30Z",
+  "development": {
+    "milestone": "0 — audit, source recovery, consolidation and independent review",
+    "overall_status": "Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.",
+    "source_version": {
+      "git_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+      "sha_semantics": "Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference.",
+      "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+      "branch": "rtariq2015/milestone-0-baseline",
+      "deployed_equivalence": "43 of 49 selected original payload hashes confirmed; five rollback references collected; six current files inaccessible. Sanitized candidate hashes are separate from deployed hashes."
+    },
+    "pull_requests": [
+      {
+        "number": 2,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2",
+        "state": "OPEN",
+        "draft": true,
+        "base_branch": "main",
+        "verified_head_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+        "checks_at_verified_head": "No checks at last collection; prior bot reviews apply to a4ff665, not current-head approval."
+      }
+    ],
+    "active_tasks": [
+      "Source acceptance blocked on six protected files; no application workers, device actions or review runs."
+    ],
+    "completed_work": [
+      "Sanitized existing source/installer and original provenance.",
+      "Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.",
+      "43 deployed original-hash matches, five rollback references; six gaps explicit.",
+      "Reviewed deployed-evidence documentation published in e6d37cc.",
+      "Public Markdown/JSON reporting and source-only diagnostics assessment."
+    ],
+    "remaining_work": [
+      "Six protected source files and missing historical evidence.",
+      "Verified defects under new bounded fix scope.",
+      "Separately approved physical qualification.",
+      "Owner baseline/merge review; no deployment approval."
+    ],
+    "automated_tests": [
+      {
+        "scope": "Original full isolated suite",
+        "passed": 35,
+        "skipped": 1,
+        "failed_at_final_run": 0,
+        "evidence_class": "simulation_and_disposable_fixtures",
+        "source_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+        "details": "Backup8, restoration6, activation6, installer7+1 privileged skip, baseline7, provenance1. Historical handoff claimed28 passes in original four groups; reproduced27+1skip. Pullfrog reports independent35+1 reproduction."
+      },
+      {
+        "scope": "Deployed-evidence update",
+        "passed": 1,
+        "skipped": 0,
+        "evidence_class": "local_provenance_regression",
+        "source_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+        "details": "Payload verifier and54-path mapping/privacy checks passed; existing provenance1test passed. This is not an additional full-suite or hardware pass."
+      },
+      {
+        "scope": "Current reporting-only update",
+        "evidence_class": "reporting_validation",
+        "details": "JSON/Markdown consistency, required-field/link/diff/privacy checks only. No application suite rerun or new independent code-review cycle. No device tests."
+      }
+    ],
+    "reviews": [
+      {
+        "reviewer": "CodeRabbit",
+        "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+        "submitted_at": "2026-12-05T21:09:14Z",
+        "result": "COMMENTED;8Major,21Minor,1nit;runSUCCESS is not approval;findings outstanding.",
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6205952295"
+      },
+      {
+        "reviewer": "Pullfrog",
+        "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+        "submitted_at": "2026-12-05T21:41:35Z",
+        "result": "COMMENTED;runSUCCESS,approvalFAILURE;35pass1skip reported;no auto-fixes.",
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6206198038"
+      },
+      {
+        "reviewer": "Fixed independent consultation",
+        "model_effort": "gpt-6.1-sol high;read-only;approval never",
+        "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+        "result": "Accepted provisional public source tree only;no deployment/full acceptance."
+      },
+      {
+        "reviewer": "Fixed independent evidence review",
+        "model_effort": "gpt-6.1-sol high;read-only;approval never",
+        "reviewed_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+        "reviewed_tree": "d21812734106eb64fc342f69cdc1118dd416fb3b",
+        "finished_at": "2026-12-05T22:07:24Z",
+        "result": "Accepted43matches/6unknown/5rollback evidence tree after stale-status correction;no remaining delta findings."
+      }
+    ],
+    "defects_and_blockers": [
+      "Six inaccessible files and missing historical evidence.",
+      "Concurrent writable-FAT snapshot/incomplete-read risk.",
+      "Backup/recovery ownership, locking, admission and durability.",
+      "Protected-listener status mismatch, catalog atime comparison.",
+      "Guardian rollback budget, maintenance queue/session and download-error integrity.",
+      "Resource/capability/dependency gaps; physical qualification incomplete."
+    ],
+    "required_owner_approvals": [
+      "Exact protected-file acquisition package if needed.",
+      "New bounded fixes and separate hardware scopes.",
+      "Explicit merge;no release/deployment."
+    ],
+    "next_action": "Prepare one bounded read-only acquisition package for the six source paths in docs/DEPLOYED-BASELINE.md, with exact commands/privileges/privacy/stop conditions. Do not execute it or repeat exhausted collection attempts.",
+    "suggested_owner_prompt": "Prepare a bounded read-only export package for the six protected files listed in docs/DEPLOYED-BASELINE.md. State exact commands, privileges, privacy limits and stop conditions. Preserve prior attempt counts. Do not execute the package or change the Pi.",
+    "pi_modified": false,
+    "attempt_budget_state": "Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task."
+  },
+  "operational_health": {
+    "mode": "dated_read_only_snapshot_not_live",
+    "snapshot_observed_at": "2026-12-05T21:53:37.290749Z",
+    "snapshot_purpose": "Previously approved source-reconciliation metadata collection, not a new reporting measurement.",
+    "current_device_health": "unknown_since_snapshot",
+    "live_collection_enabled": false,
+    "automatic_refresh_enabled": false,
+    "external_device_control_available": false,
+    "website_integration": "evaluated_from_existing_source_only;not_implemented",
+    "measurements": [
+      {
+        "name": "usb_gadget",
+        "evidence_class": "read_only_metadata_snapshot",
+        "value": {
+          "service_state": "active/exited",
+          "image_capacity_bytes": 17179869184,
+          "mounted_view": "VFAT read-only"
+        },
+        "limit": "No USB contents or image bytes opened; no snapshot/consistency guarantee.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "website_availability",
+        "evidence_class": "read_only_metadata_snapshot",
+        "value": {
+          "service_state": "active/running"
+        },
+        "limit": "Service state is not HTTP availability or authenticated download proof; current availability unknown.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "wifi_guardian",
+        "evidence_class": "read_only_metadata_snapshot",
+        "value": {
+          "guardian_timer": "enabled/listed",
+          "clock_timer": "enabled/listed",
+          "refresh_timer": "enabled/listed",
+          "backup_status_timer": "enabled/listed"
+        },
+        "limit": "Timer configuration is not successful failover or current Wi-Fi connectivity.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "tailscale_connectivity",
+        "evidence_class": "read_only_configuration_snapshot",
+        "value": {
+          "approved_ssh_path_reached_at_collection": true,
+          "funnel_proxy_target": "protected_loopback_port8091"
+        },
+        "limit": "No private endpoint/address published; no current public connectivity/authenticated probe performed.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "backup_restoration_readiness",
+        "evidence_class": "source_and_simulation_evidence",
+        "value": null,
+        "limit": "Not physically qualified; current backup inventory not read. Candidate activation remains disabled; catalog/probe success is not integrity or recovery proof.",
+        "observed_at": null,
+        "current": false,
+        "status": "not_a_current_measurement"
+      },
+      {
+        "name": "storage_capacity",
+        "evidence_class": "read_only_image_metadata_snapshot",
+        "value": {
+          "virtual_image_bytes": 17179869184,
+          "available_disk_bytes": null
+        },
+        "limit": "Available disk space not newly measured; no image content read.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "memory_availability",
+        "evidence_class": "not_measured_in_snapshot",
+        "value": null,
+        "limit": "Historical187MiB available RAM is not current telemetry.",
+        "observed_at": null,
+        "current": false,
+        "status": "not_a_current_measurement"
+      },
+      {
+        "name": "service_health",
+        "evidence_class": "read_only_metadata_snapshot",
+        "value": {
+          "ui": "running",
+          "gadget": "active/exited",
+          "maintenance_socket": "listening"
+        },
+        "limit": "Not a complete service-health pass; inactive oneshot between timer runs is not automatically failure.",
+        "observed_at": "2026-12-05T21:53:37.290749Z",
+        "current": false,
+        "status": "snapshot_only"
+      },
+      {
+        "name": "installed_application_version",
+        "evidence_class": "partial_source_equivalence",
+        "value": {
+          "installed_git_sha": null,
+          "matched_current_original_files": 43,
+          "selected_payload_files": 49
+        },
+        "limit": "No unified installed build/version stamp verified. UI8.2/support7.0/storage8.3.3-readiness labels are component strings, not a release SHA.",
+        "observed_at": null,
+        "current": false,
+        "status": "not_a_current_measurement"
+      }
+    ],
+    "historical_observations": [
+      {
+        "metric": "available_memory",
+        "value": "approximately187MiB",
+        "observed_at": null,
+        "reported_in": "December5 handoff; original measurement time unavailable",
+        "current": false
+      },
+      {
+        "metric": "available_disk",
+        "value": "approximately30.76GiB",
+        "observed_at": null,
+        "reported_in": "December5 handoff; original measurement time unavailable",
+        "current": false
+      },
+      {
+        "metric": "failed_services",
+        "value": "historically zero reported",
+        "observed_at": null,
+        "reported_in": "prior handoff; not refreshed by reporting",
+        "current": false
+      }
+    ]
+  },
+  "reporting_contract": {
+    "public_source_of_truth": "GitHub documentation on currently authorized branch; until merge read PR branch, not stale main-only files.",
+    "human_readable_summary": "docs/PROJECT-STATUS.md#latest-project-update-for-chatgpt",
+    "structured_report": "docs/PROJECT-STATUS.json",
+    "next_steps": "docs/NEXT-STEPS.md",
+    "changelog": "docs/CHANGELOG.md",
+    "known_issues": "docs/KNOWN-ISSUES.md",
+    "integration_assessment": "docs/STATUS-INTEGRATION.md",
+    "update_model": "Coordinator-driven within approved sessions after meaningful task/review/milestone/blocker/approval events; batch with authorized commit/PR; no background service or routine worker-progress commits.",
+    "truth_boundary": "Native Orca tasks/receipts and private approval ledger retain execution/authorization evidence. Reconcile their results into GitHub; public status does not create approval or schedule workers.",
+    "privacy_boundary": "Only allowlisted summaries; no credentials,auth data,private addresses/endpoints,patient/USB data,images,confidential logs or raw device reports.",
+    "control_boundary": "GitHub,ChatGPT and external reviewers have no reporting mechanism that controls the Pi; no credentials or control endpoint exposed. Any future live diagnostic integration needs separate approval."
+  }
+}

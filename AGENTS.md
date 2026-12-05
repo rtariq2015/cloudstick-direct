@@ -15,3 +15,60 @@ Keep caches, .trail, graft and private evidence out of commits.
 
 Local tests: docs/TESTING.md. Root-only tests remain skipped; do not use sudo to
 make a test pass. A simulated pass never establishes hardware acceptance.
+
+## Persistent public status reporting — owner approved December 5, 2026
+
+At a new session/task and after compaction, read docs/PROJECT-STATUS.md (especially
+“Latest Project Update for ChatGPT”), docs/NEXT-STEPS.md, docs/CHANGELOG.md and
+docs/KNOWN-ISSUES.md before acting. Until owner-approved merge, use the authorized
+PR branch, not stale main-only documentation. Existing HANDOFF/BASELINE/ROADMAP
+remain technical/milestone context, not competing status trackers or approvals.
+
+After meaningful task completion, independent review, milestone, blocker or approval
+request, refresh the relevant status documents before the task's final handoff.
+The PROJECT-STATUS summary is authoritative public context; NEXT-STEPS holds exact
+priority/action/owner prompt, CHANGELOG completed chronology, KNOWN-ISSUES unresolved
+defects and blockers. Include UTC update time, milestone, active/completed/remaining
+tasks, verified commit and PR/branch, test counts/commands/evidence limits, CodeRabbit,
+Pullfrog and independent results with reviewed SHA, outstanding defects, Pi-change
+state, approval decisions and exact next action/suggested prompt. Link stable evidence.
+Label historical physical observations, simulations and unverified claims separately.
+Never turn a successful review-run check into code approval or a prior-SHA review
+into current-head approval. Report failed/skipped/pending checks honestly.
+
+Automatically include these reports in the currently authorized branch/PR; batch
+with the meaningful task commit, or one reporting-only commit when warranted. Do
+not commit routine worker polling/activity. Verify facts, links, diff and privacy;
+reporting-only updates do not require new application test runs or a repetitive
+independent-review cycle. Substantive application/installer changes retain existing
+validation/review requirements. Do not merge without explicit owner approval.
+
+Record the last verified project SHA at report preparation; readers can resolve the
+reporting commit from GitHub file history/PR head. Record its actual publication SHA
+in PR metadata/coordination state afterward. Do not make a second commit merely to
+embed a report's own SHA. Recheck remote state before claiming publication success.
+
+This is coordinator-driven workflow during approved runs, not an installed daemon,
+cross-conversation bridge, schedule, hook or paid integration. No Pi access/change
+is required for reporting. Do not publish credentials/private addresses, endpoint
+details, patient information, confidential logs, private device state or raw chats.
+When publication authority/capability is missing, retain safe local evidence and
+report the publication blocker without bypass. Status maintenance grants no new
+execution scope, permission, retry reset, hardware acceptance, auto-fix or merge.
+Continue only explicitly approved dependency-ready work; stop at genuine blockers.
+
+The owner's unified reporting amendment uses docs/PROJECT-STATUS.json as the
+structured public report and docs/STATUS-INTEGRATION.md for contributor/diagnostic
+boundaries. Keep development state separate from device health; every observation
+needs its own time, evidence class, units/unknowns and limits. Report-time is not a
+measurement-time. Current health is unknown after a dated snapshot; never turn an
+old successful observation into a live green state or infer installed Git version
+from UI labels. No new Pi or website change/live export is authorized for reporting.
+
+Edit JSON, then run `python3 tools/render_project_status.py --write` and `--check`
+to synchronize the marked Markdown summary. The helper is local/standard-library
+only; it collects no facts and contacts no host. Update NEXT-STEPS/CHANGELOG/
+KNOWN-ISSUES as relevant. GitHub is the portable development-status source of truth;
+native receipts and the private authorization ledger still prove execution and
+approval. Reconcile contradictions, never publish raw private records. External
+review tools and ChatGPT receive sanitized status, never Pi credentials/control.

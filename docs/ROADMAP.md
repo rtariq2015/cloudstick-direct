@@ -11,8 +11,10 @@ Milestone 0 is a provisional source recovery, not a production release.
 - Deployed reconciliation: 43 selected original source hashes confirmed and five
   rollback references collected. [Six inaccessible files](DEPLOYED-BASELINE.md)
   and missing historical material prevent full equivalence. No bypass or broad retry.
-- Current update: publish only the bounded, independently checked deployed-evidence
-  delta to the existing PR; do not repeat unchanged source audits or old fix cycles.
+- Published evidence update: independently checked deployed-source documentation
+  and inventory are in `e6d37cc` on the existing PR. Persistent status reporting is
+  part of the normal workflow; [NEXT-STEPS.md](NEXT-STEPS.md) carries current priorities
+  and the exact owner prompt. Do not repeat unchanged source audits or old fix cycles.
 - Next proposed fix scope: transaction ownership/locking, recovery durability and
   public download error integrity, then Guardian rollback/maintenance coordination.
   Review suggestions require reproduction and explicit bounded authorization.

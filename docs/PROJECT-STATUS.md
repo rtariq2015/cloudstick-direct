@@ -1,8 +1,42 @@
 # Project status and technical notes
 
+<!-- project-status-summary:start -->
+## Latest Project Update for ChatGPT
+
+**Updated:** 2026-12-05T22:54:30Z (UTC). **Milestone:** 0 — audit, source recovery, consolidation and independent review.
+**Overall status:** Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.
+
+| Status field | Evidence at this update |
+|---|---|
+| Latest verified project commit | `e6d37cc61cd3953b0a9a5326ebe24323dde22c22` — Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference. |
+| Authorized branch / active PR | `rtariq2015/milestone-0-baseline`; [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) OPEN / DRAFT → main; nothing merged |
+| Active tasks | Source acceptance blocked on six protected files; no application workers, device actions or review runs. |
+| Completed tasks | Sanitized existing source/installer and original provenance.; Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.; 43 deployed original-hash matches, five rollback references; six gaps explicit.; Reviewed deployed-evidence documentation published in e6d37cc.; Public Markdown/JSON reporting and source-only diagnostics assessment. |
+| Remaining tasks | Six protected source files and missing historical evidence.; Verified defects under new bounded fix scope.; Separately approved physical qualification.; Owner baseline/merge review; no deployment approval. |
+| Source reconciliation | 43 of 49 selected original payload hashes confirmed; five rollback references collected; six current files inaccessible. Sanitized candidate hashes are separate from deployed hashes. |
+| Automated test results | Original full isolated suite: 35 passed / 1 skipped; Deployed-evidence update: 1 passed / 0 skipped; Current reporting-only update: reporting validation only; no app suite rerun |
+| CodeRabbit / Pullfrog / independent reviews | CodeRabbit (a4ff665): COMMENTED;8Major,21Minor,1nit;runSUCCESS is not approval;findings outstanding.; Pullfrog (a4ff665): COMMENTED;runSUCCESS,approvalFAILURE;35pass1skip reported;no auto-fixes.; Fixed independent consultation (a4ff665): Accepted provisional public source tree only;no deployment/full acceptance.; Fixed independent evidence review (e6d37cc): Accepted43matches/6unknown/5rollback evidence tree after stale-status correction;no remaining delta findings. |
+| Outstanding defects and blockers | Six inaccessible files and missing historical evidence.; Concurrent writable-FAT snapshot/incomplete-read risk.; Backup/recovery ownership, locking, admission and durability.; Protected-listener status mismatch, catalog atime comparison.; Guardian rollback budget, maintenance queue/session and download-error integrity.; Resource/capability/dependency gaps; physical qualification incomplete. |
+| Raspberry Pi modified? | **No** — no reporting access or modification |
+| Required owner approvals | Exact protected-file acquisition package if needed.; New bounded fixes and separate hardware scopes.; Explicit merge;no release/deployment. |
+| Exact recommended next action | Prepare one bounded read-only acquisition package for the six source paths in docs/DEPLOYED-BASELINE.md, with exact commands/privileges/privacy/stop conditions. Do not execute it or repeat exhausted collection attempts. |
+| Suggested owner prompt | Prepare a bounded read-only export package for the six protected files listed in docs/DEPLOYED-BASELINE.md. State exact commands, privileges, privacy limits and stop conditions. Preserve prior attempt counts. Do not execute the package or change the Pi. |
+| Attempt budgets | Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task. |
+
+**Development status and device health are separate.**
+Operational evidence is a **non-live snapshot from 2026-12-05T21:53:37.290749Z**; current device health is unknown. No live connection, automatic refresh or external device control is enabled.
+Historical physical user observations, simulation/disposable tests, source/configuration metadata and unverified claims are distinct evidence classes. No new hardware qualification is implied.
+
+Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/unknown values and reviewer SHAs; [next steps](NEXT-STEPS.md), [changelog](CHANGELOG.md), [known issues](KNOWN-ISSUES.md), [deployed evidence](DEPLOYED-BASELINE.md) and [integration assessment](STATUS-INTEGRATION.md) for detail.
+
+Until owner-approved merge, use this file on the authorized PR branch, not stale main-only documentation. Resolve the reporting commit from GitHub file history or [live PR commits](https://github.com/rtariq2015/cloudstick-direct/pull/2/commits); its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
+
+<!-- project-status-summary:end -->
+
 [Back to the beginner-friendly homepage](../README.md)
 
-Last updated: December 5, 2026.
+The sections below retain technical and historical context; the timestamped summary
+above is the current coordination status.
 
 Milestone 0 update: sanitized source is recovered under `installer/` with offline
 activation reference under `reference/`. [Baseline](BASELINE.md) records provenance
@@ -18,7 +52,7 @@ measurements below are retained historical evidence.
 Correction attempt 2 resolves review 1's provenance timestamp and capability-warning
 findings. All local groups reran with 35 passes and one privileged skip, including
 the new provenance check; [independent review 2 accepted that provisional snapshot](REVIEW.md).
-The current deployed-evidence update has a separate bounded review before publication.
+The deployed-evidence update was separately reviewed, accepted and published as `e6d37cc`.
 Known inherited deployment blockers remain unchanged and explicitly documented.
 
 ## Current device

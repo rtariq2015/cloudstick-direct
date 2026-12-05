@@ -1,5 +1,18 @@
 # Open issues and missing evidence
 
+Updated: **2026-12-05T22:54:30Z (UTC)**. Milestone: **0**, provisional baseline;
+verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`.
+[Draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) remains open.
+The shared [latest status report](PROJECT-STATUS.md#latest-project-update-for-chatgpt)
+records tasks, tests, all reviewer results, Pi-change state and approval needs for
+this update. [NEXT-STEPS.md](NEXT-STEPS.md) gives the exact next action and owner prompt.
+**Current blocker:** six protected source files remain unreadable. No new Pi access,
+fixes, privileged export, merge or hardware operation is authorized by this report.
+Structured status is [PROJECT-STATUS.json](PROJECT-STATUS.json). Its operational
+section is a dated snapshot, not live health. The [integration assessment](STATUS-INTEGRATION.md)
+records existing diagnostics' mount dependence, sensitive Wi-Fi/free-form output,
+freshness and version limitations. No live integration is implemented or authorized.
+
 1. **Integrity:** host-writable FAT + Pi read-only view has no snapshot guarantee.
    Pi locks cannot serialize host writes. Safe Eject/exclusive acquisition remains
    necessary; uninterrupted acquisition is not qualified.
