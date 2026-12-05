@@ -1,79 +1,99 @@
 # CloudStick Direct
 
-**A standard USB drive with a lightweight, browser-accessible file library.**
+**Plug it in like a USB stick. Open your files in a web browser.**
 
-![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%20Zero%202%20W-c51a4a) ![Status](https://img.shields.io/badge/status-integration%20testing-orange)
+CloudStick Direct is a personal Raspberry Pi project that turns a small computer into a network-accessible USB drive. It is designed for equipment that can save files to a normal USB stick but cannot install additional software.
 
-**Project checkpoint: December 4, 2026.** A working prototype is deployed on the owner's Pi. This repository documents the project status; it is not yet a complete reproducible distribution or a commercially qualified release.
+> **Current status — December 5, 2026:** Working personal prototype. The USB, website and remote connection are operational on the developer's device. Backup and recovery software is installed, but final physical recovery testing and fresh-device installation testing remain unfinished.
 
-## Current features and evidence
-
-| Component | Status |
-|---|---|
-| USB mass storage | 16 GiB FAT32 backing image; physical expansion and normal reboot verified |
-| Responsive web interface | V8.2-derived interface deployed, including display preferences, search and file browsing |
-| Remote access | Tailscale Funnel replaces ngrok and Zrok; public HTTPS authentication and normal reboot recovery tested |
-| Browser access | Synthetic protected page tested on cellular with and without a Tailscale client |
-| Authentication | Salted PBKDF2 password hash, bounded failed-login attempts and short-lived verified-credential cache; local and public HTTP 401/200 checks passed |
-| Downloads | Individual synthetic file and two-file ZIP verified locally against original bytes/SHA-256 |
-| Local maintenance | Separate local interface; authenticated remote maintenance POST rejected |
-| Clock recovery | Automatic HTTPS fallback checked against two sources; reboot correction verified |
-| Guardian | Simplified local health and Funnel configuration monitoring; not an independent end-to-end public reachability probe |
-| Wi-Fi management | Saved-network reconnect tested; broader automatic internet-aware failover qualification pending |
-| Storage Manager | Read-only capacity and backup inventory; operational controls pending |
-| Compressed backup and restoration | Disposable FAT32 end-to-end tests passed, including contents, directories, DOS attributes, modification timestamps and volume identity |
-| Maintenance coordination | Lock admission, service snapshots, transaction-state rules and controlled cancellation tested |
-| Integrated backup executor V1 | Package prepared; eight automated fixture/simulation tests reported passed; Pi installation and physical execution pending |
-
-## Architecture
+## How does it work?
 
 ```mermaid
-flowchart LR
-    H[USB host] --> G[USB mass-storage gadget]
-    G --> I[16 GiB FAT32 image]
-    I --> R[Read-only filesystem view]
-    R --> W[Python file interface and authentication]
-    W --> T[Tailscale Funnel HTTPS]
-    T --> B[Browser]
-    M[Local authorized maintenance] --> G
-    M --> W
-    M -. Planned offline backup .-> A[Verified compressed archive]
-    I -. Offline source .-> A
+flowchart TD
+    A["Computer or equipment<br/>Saves a file to USB"] --> B["CloudStick<br/>Raspberry Pi Zero 2 W"]
+    B --> C["16 GiB virtual USB<br/>Original files stay on the Pi"]
+    C --> D["Password-protected website<br/>Browse and download"]
+    D --> E["Tailscale Funnel<br/>Remote HTTPS connection"]
+    E --> F["Your phone or computer<br/>Open in a browser"]
+    C -. "Offline backup, under qualification" .-> G["Separate compressed backup<br/>On the microSD card"]
+    classDef device fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef storage fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f
+    class B,D,E device
+    class C storage
+    class G pending
 ```
 
-The host writes to the virtual USB; browser access is read-only for files. **A simultaneous read-only mount is not a consistent snapshot while the host writes.** Production consistency during concurrent writes remains an important unresolved review area.
+Think of it as a regular USB stick with its own small website. The equipment saves files as usual; you can retrieve them through a browser without moving the stick to another computer. The website is read-only for the original files.
 
-## Simplification and resource use
+## What can I do with it?
 
-- Removed the separate ngrok and Zrok agents, their obsolete configurations and temporary tunnel test server.
-- Consolidated remote connectivity into the existing Tailscale service; retained automatic Wi-Fi management, clock recovery and simplified Guardian.
-- Archived 57 historical source versions and seven legacy development scripts; retained recovery images and required storage dependencies.
-- Removed the unused rclone graphical application; retained the rclone CLI for optional future backup work, not an active uploader.
-- Retained the Raspberry Pi desktop. Storage operations and maintenance are intended to run on demand rather than as permanent daemons.
-- Observed available RAM readings of 177 MiB with ngrok and 195 MiB after Funnel migration/reboot (415 MiB usable RAM). Workloads differed; these are not controlled benchmarks or a guaranteed memory saving.
+| Feature | What it means in everyday language |
+|---|---|
+| Virtual USB | Your equipment sees a standard 16 GiB USB drive. |
+| File browser | Find, view and download files through a website. |
+| Bulk downloads | Select several files and download them in a ZIP archive. |
+| Remote access | Open the protected website without installing a browser-side VPN client. |
+| Guardian | Periodically checks connection and device health. |
+| Clock recovery | Helps correct the device clock when normal time synchronization is unavailable. |
+| Storage Manager | See USB capacity, available space and backup statistics. |
+| Backup and recovery | Software is installed to make and reconstruct compressed backups; real current-USB recovery is still being qualified. |
 
-## Storage and recovery
+## Using CloudStick
 
-The deployed image remains 16 GiB. Approximately 126 MiB was used in the last reported filesystem reading, with approximately 19.59 GiB of physical space available. Three distinct historical 4 GiB images are retained. One previously verified exact duplicate was removed.
+### If you already have a configured device
 
-The new compressed file-level backup format records file contents, SHA-256 checksums, directory structure, modification times, FAT attributes, capacity and volume identity. It is stored outside the virtual USB on physical storage. A local backup does not protect against failure of the same microSD card; an independent authorized backup destination is still needed.
+1. Power on the Pi and connect its USB data port to an authorized, compatible host.
+2. Save files to the USB drive as you normally would.
+3. Open your own CloudStick website address and sign in.
+4. Choose **Files**, browse a folder and download the files you need.
+5. Open **USB & Storage** or **Diagnostics** to check device status.
 
-Disposable 128 MiB FAT32 backup/restore tests passed, including invalid archive/checksum rejection, and controlled cancellation without publishing a verified archive. Atomic image switching and recovery layout tests passed. A one-time physical expansion from 4 GiB to 16 GiB was completed and reboot tested; generic production resizing and restoration remain disabled. Full-image backup needs additional capacity under the current reserve policy.
+Use safe eject and disconnect the host before offline maintenance. The live read-only filesystem view is not a guaranteed consistent snapshot while the host is writing. Allow writes to finish; this design still requires consistency qualification.
 
-## Next milestones
+### If you are starting from scratch
 
-- [ ] Install the consolidated backup integration V1 on the Pi and run its readiness checks.
-- [ ] Qualify a locally authorized offline backup, service restoration and interrupted-operation recovery with synthetic data.
-- [ ] Qualify generic production restoration and capacity changes; preserve the current 16 GiB configuration by default.
-- [ ] Complete local storage-management controls and backup verification/export.
-- [ ] Synchronize sanitized source and automated tests into the repository, with independent review.
-- [ ] Verify reproducible installation, rollback, resource use and long-duration reliability.
-- [ ] Complete security review, workplace authorization and appropriate deployment qualification.
+You will need a Raspberry Pi Zero 2 W, a suitable microSD card (the developer uses 64 GB), a USB data cable, power and a supported Raspberry Pi OS installation. A monitor, keyboard and OTG adapter are useful for local maintenance.
 
-Track storage work in [issue #1](../../issues/1).
+A guided baseline installer has been developed and passed eight simulated provisioning tests. **It is not yet a verified public installation release.** Do not run development installers on an existing working device. The source and installation instructions will be published after privacy and dependency review, and first-start testing.
+
+See [Project status and technical notes](docs/PROJECT-STATUS.md) for details.
+
+## Where are we in development?
+
+| Milestone | Status |
+|---|---|
+| USB, website and remote access | Working on the development Pi |
+| Networking and memory cleanup | Completed |
+| Historical backup compression and space recovery | Completed |
+| Backup inventory and website API | Installed and checked |
+| Backup and restoration engines | Installed; automated tests passed |
+| Baseline installer | Developed; fresh-device qualification pending |
+| Safe live restoration activation | Not enabled |
+| Full physical backup and recovery test | Pending local console access |
+| Sanitized source publication | Pending review |
+
+The goal is to finish the original single-device personal system before adding more features.
+
+## Frequently asked questions
+
+**Do I need to install software on the computer saving files?**  
+No CloudStick-specific software is required on a compatible USB host.
+
+**Does it upload all my files to a cloud storage provider?**  
+No. In the current configuration, files remain on the Pi. The tunnel provides network access; it is not a cloud backup service.
+
+**What happens if the internet stops working?**  
+Local USB storage can continue independently, provided the Pi remains powered and healthy. Remote browser access will be unavailable until connectivity returns.
+
+**Can I recover my files if the SD card fails?**  
+A backup on the same card cannot protect against physical card failure. Keep an independent backup in an authorized location.
+
+**Can I install this today on another Pi?**  
+The installer is a development candidate, not a hardware-qualified release. Public installation instructions are pending.
 
 ## Safety and privacy
 
-This is a development prototype, not a certified medical-data service. Obtain equipment, data-access and network authorization before deployment. Use synthetic data for qualification. Do not commit credentials, authentication hashes, tunnel tokens, live endpoint names, USB images, real reports, or personal data. Public password protection alone does not establish compliance or production security. Privileged storage operations require local authorization and safe host disconnection.
+This is a personal development project, not a certified medical-data service. Obtain equipment, network and data-access authorization before workplace use. Use synthetic files for testing. Public HTTPS and password protection alone do not establish compliance. Do not publish private device addresses, credentials, actual reports or USB images.
 
-Contributions are welcome in filesystem consistency, crash recovery, authentication, resource usage, reproducible installation and accessible UI. Submit focused changes with test evidence; do not test experimental code on clinical equipment.
+[Project status](docs/PROJECT-STATUS.md) · [Issues and feedback](../../issues)
