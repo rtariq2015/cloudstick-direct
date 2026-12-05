@@ -12,7 +12,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-backup-status.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-backup-status.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-backup-status.timer",
@@ -27,7 +32,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-backup-status.timer"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-backup-status.timer",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-clock.service",
@@ -42,7 +52,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-clock.service.d/guardian.conf",
@@ -57,7 +72,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.service.d/guardian.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.service.d/guardian.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-clock.timer",
@@ -72,7 +92,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.timer"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.timer",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-clock.timer.d/interval.conf",
@@ -87,7 +112,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.timer.d/interval.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-clock.timer.d/interval.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-direct-refresh.service",
@@ -102,7 +132,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-refresh.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-refresh.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-direct-refresh.timer",
@@ -117,7 +152,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-refresh.timer"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-refresh.timer",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-direct-ui.service",
@@ -132,7 +172,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-ui.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-direct-ui.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-gadget.service",
@@ -147,7 +192,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-gadget.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-gadget.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf",
@@ -162,7 +212,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "known-permission-denied-skipped",
+      "matches_original_source": null
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-guardian.service",
@@ -177,7 +232,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-guardian.service.d/recovery.conf",
@@ -192,7 +252,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service.d/recovery.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service.d/recovery.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf",
@@ -207,7 +272,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-guardian.timer",
@@ -222,7 +292,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.timer"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-guardian.timer",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-maintenance.service",
@@ -237,7 +312,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-maintenance.service"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-maintenance.service",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/systemd/system/cloudstick-maintenance.socket",
@@ -252,7 +332,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-maintenance.socket"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-maintenance.socket",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "etc/tmpfiles.d/cloudstick-direct.conf",
@@ -267,7 +352,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/tmpfiles.d/cloudstick-direct.conf"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/etc/tmpfiles.d/cloudstick-direct.conf",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "home/pi/cloudstick-direct-v2/server.py",
@@ -282,7 +372,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Final_Update.tar.gz",
-    "source_member_path": "home/pi/cloudstick-direct-v2/server.py"
+    "source_member_path": "home/pi/cloudstick-direct-v2/server.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick/desktop_mode.py",
@@ -297,7 +392,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick/desktop_mode.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick/desktop_mode.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "permission-denied-no-retry",
+      "matches_original_source": null
+    }
   },
   {
     "path": "opt/cloudstick-guardian/guardian.py",
@@ -312,7 +412,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Final_Update.tar.gz",
-    "source_member_path": "opt/cloudstick-guardian/guardian.py"
+    "source_member_path": "opt/cloudstick-guardian/guardian.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-guardian/storage_manager.py",
@@ -327,7 +432,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/storage_manager.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/storage_manager.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-guardian/web_auth.py",
@@ -342,7 +452,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/web_auth.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/web_auth.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-guardian/wifi_controller.py",
@@ -357,7 +472,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_controller.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_controller.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-guardian/wifi_decision.py",
@@ -372,7 +492,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_decision.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_decision.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-guardian/wifi_selection.py",
@@ -387,7 +512,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_selection.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-guardian/wifi_selection.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-maintenance/server.py",
@@ -402,7 +532,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-maintenance/server.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-maintenance/server.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "known-permission-denied-skipped",
+      "matches_original_source": null
+    }
   },
   {
     "path": "opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
@@ -417,7 +552,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
@@ -432,7 +572,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
@@ -447,7 +592,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup-release-v1/backup_executor.py",
@@ -462,7 +612,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json",
@@ -477,7 +632,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup-release-v1/file_backup.py",
@@ -492,7 +652,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup-release-v1/test_integration.py",
@@ -507,7 +672,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup_catalog.py",
@@ -522,7 +692,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup_catalog.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup_catalog.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/backup_manager.py",
@@ -537,7 +712,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup_manager.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/backup_manager.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/compressed_recovery.py",
@@ -552,7 +732,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/compressed_recovery.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/compressed_recovery.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/coordinator.py",
@@ -567,7 +752,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/coordinator.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/coordinator.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/file_backup.py",
@@ -582,7 +772,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/file_backup.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/file_backup.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/publish_backup_status.py",
@@ -597,7 +792,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/publish_backup_status.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/publish_backup_status.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/restore-release-v1/candidate_core.py",
@@ -612,7 +812,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/restore-release-v1/pins.json",
@@ -627,7 +832,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/pins.json"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/pins.json",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
@@ -642,7 +852,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/restore-release-v1/test_candidate.py",
@@ -657,7 +872,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "opt/cloudstick-storage/storage_core.py",
@@ -672,7 +892,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/storage_core.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-storage/storage_core.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   },
   {
     "path": "usr/local/lib/cloudstick/clock_recovery.py",
@@ -687,7 +912,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/clock_recovery.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/clock_recovery.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "known-permission-denied-skipped",
+      "matches_original_source": null
+    }
   },
   {
     "path": "usr/local/lib/cloudstick/publish_clock.py",
@@ -702,7 +932,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/publish_clock.py"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/publish_clock.py",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "known-permission-denied-skipped",
+      "matches_original_source": null
+    }
   },
   {
     "path": "usr/local/sbin/cloudstick-direct-refresh",
@@ -717,7 +952,12 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/sbin/cloudstick-direct-refresh"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/sbin/cloudstick-direct-refresh",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "permission-denied-no-retry",
+      "matches_original_source": null
+    }
   },
   {
     "path": "usr/local/sbin/cloudstick-maintenance",
@@ -732,6 +972,11 @@
     "source_mtime_units": "seconds since Unix epoch (UTC)",
     "source_mtime_origin": "original tar archive member mtime",
     "source_archive": "CloudStick_Fresh_Installer_V1.tar.gz",
-    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/sbin/cloudstick-maintenance"
+    "source_member_path": "CloudStick_Fresh_Installer_V1/payload/usr/local/sbin/cloudstick-maintenance",
+    "deployed_evidence": {
+      "inventory": "DEPLOYED-INVENTORY.json",
+      "status": "collected",
+      "matches_original_source": true
+    }
   }
 ]

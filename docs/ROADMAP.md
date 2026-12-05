@@ -5,12 +5,17 @@ Milestone 0 is a provisional source recovery, not a production release.
 - Completed locally: canonical installer layout recovery, Final Update merge,
   endpoint/folder sanitization, first-party manifest/pin verification, isolated
   accessible test groups and baseline documentation.
-- Required before publication: independent review 1 completed with changes requested;
-  attempt 2 applies provenance and capability-documentation corrections, with
-  independent review 2 pending ([record](REVIEW.md)), then coordinator
-  controlled sanitized topic push and one draft PR. Owner retains merge authority.
-- Required for baseline equivalence: exact approved access to missing source and
-  rollback hashes, per-file reconciliation and provenance review. No bypass.
+- Published: independent review 2 accepted the frozen provisional public snapshot;
+  draft PR #2 is open. CodeRabbit/Pullfrog reviewed the same baseline; outstanding
+  feedback includes a failed Pullfrog approval check. Owner retains merge authority.
+- Deployed reconciliation: 43 selected original source hashes confirmed and five
+  rollback references collected. [Six inaccessible files](DEPLOYED-BASELINE.md)
+  and missing historical material prevent full equivalence. No bypass or broad retry.
+- Current update: publish only the bounded, independently checked deployed-evidence
+  delta to the existing PR; do not repeat unchanged source audits or old fix cycles.
+- Next proposed fix scope: transaction ownership/locking, recovery durability and
+  public download error integrity, then Guardian rollback/maintenance coordination.
+  Review suggestions require reproduction and explicit bounded authorization.
 - Future separately approved qualification: fresh hardware provisioning, exclusive
   backup and full 16 GiB reconstruction, independent backup copy, interrupted
   recovery and physical USB validation. Do not combine these with scanner testing.

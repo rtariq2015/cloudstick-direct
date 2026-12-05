@@ -16,13 +16,14 @@ source hash and corrected candidate hash outside the payload. Timestamps are pro
 not version authority. First-party engine pins and the payload manifest are rebuilt
 from selected bytes; these are not third-party dependency locks.
 
-Private inventory preserves all exported member hashes and mtimes. Current source,
-original-files/mount-retry/public-diag/probe-v2 rollback hashes and differences could
-not be established: remote metadata enumeration hit access denials in maintenance,
-clock libraries and a gadget override. Collection stopped without bypass. Existing
-December 5 service/package metadata is not source equivalence or behavior evidence.
-The baseline is not eligible for deployment until that reconciliation is completed
-through separately approved access.
+Private inventory preserves all exported member hashes and mtimes. Initial remote
+enumeration stopped at access denials. A later owner-authorized, bounded read-only
+collection recovered 43 current payload files and five rollback references. All 43
+current hashes match the selected original export hashes, including Final Update
+website/Guardian. Six source paths remain inaccessible. See the per-file
+[deployed inventory](DEPLOYED-INVENTORY.json) and [runtime versus installer matrix](DEPLOYED-BASELINE.md).
+Sanitized candidate hashes remain distinct from original deployed hashes. This is
+source provenance and configuration evidence, not behavioral or deployment acceptance.
 
 Consolidation changes: generalized private endpoint literals to `cloudstick.invalid`;
 shared folder selected by `CLOUDSTICK_SHARED_FOLDER`, default synthetic
@@ -48,7 +49,8 @@ not deployed or physically qualified.
 
 Capability caveats: storage copying requires rsync; default commissioning leaves
 Guardian/clock timers disabled although backup readiness requires them and
-Tailscale. Browser repair authorization is deliberately unprovisioned. Full desktop
+Tailscale; the current reference device has both enabled. Candidate browser repair
+authorization is deliberately unprovisioned; deployed authorization was not inspected. Full desktop
 transition imports an uncaptured legacy installer module; its independent startup
 guard remains present. These are known gaps, not merely missing hardware tests.
 See [installation prerequisites](INSTALLATION.md) and [review record](REVIEW.md).

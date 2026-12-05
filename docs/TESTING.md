@@ -35,7 +35,8 @@ public export records to the original archive inventory. Source hashes and paylo
 bytes are unchanged by attempt 2; manifest and engine pins still pass. Only the
 provisioner's dangling documentation message changed outside the payload.
 The initial failure evidence is preserved. Independent [review 2](REVIEW.md)
-remains pending.
+accepted the exact provisional baseline snapshot; it did not rerun writing suites.
+Pullfrog subsequently reported reproducing the same 35 passes/one skip remotely.
 
 Installer root-only disposable ownership fixture was skipped, not elevated. Initial
 backup/activation runs failed under inherited group-writable umask; reruns with
@@ -55,7 +56,19 @@ production backup, physical restore or hardware acceptance is established.
 
 Private coordinator sidecar holds exact logs, initial failures and provenance.
 
-Trail structural build parsed 34 Python files and produced 410 nodes. The graph
-freshness check passed; the optional prose context tier is missing, so the combined
+Initial Trail structural build parsed 34 Python files and produced 410 nodes;
+correction-2 evidence reports 35 files/413 nodes. The graph freshness check passed;
+the optional prose context tier is missing, so the combined
 check is not a full pass. Bounded source retrieval worked without network/paid
 summaries or hooks. No learning writes were needed. Generated maps stay excluded.
+
+## Deployed evidence update
+
+The read-only source collection is evidence retrieval, not a Pi test run. Its
+43 original-source matches and six inaccessible paths are recorded separately in
+[DEPLOYED-INVENTORY.json](DEPLOYED-INVENTORY.json). Payload, provisioner, manifests,
+engine pins and test code are unchanged in this documentation/inventory update.
+Local payload verification and the existing public provenance regression check
+remain applicable; a separate mapping check compares the new public inventory
+to the private collection and selected original/candidate hashes. Prior full-suite
+results are retained rather than represented as a new hardware or functional pass.

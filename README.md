@@ -55,7 +55,7 @@ Use safe eject and disconnect the host before offline maintenance. The live read
 
 You will need a Raspberry Pi Zero 2 W, a suitable microSD card (the developer uses 64 GB), a USB data cable, power and a supported Raspberry Pi OS installation. A monitor, keyboard and OTG adapter are useful for local maintenance.
 
-A guided baseline installer has been developed and passed eight simulated provisioning tests. **It is not yet a verified public installation release.** Do not run development installers on an existing working device. The source and installation instructions will be published after privacy and dependency review, and first-start testing.
+A guided baseline installer has been developed. Historical provisioning tests reported eight passes; current isolated validation reports seven passes and one privileged fixture skipped. **It is not a hardware-qualified installation release.** Sanitized source and candidate instructions are available in [draft baseline PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2). Do not run the installer on an existing working device.
 
 See [Project status and technical notes](docs/PROJECT-STATUS.md) for details.
 
@@ -71,7 +71,7 @@ See [Project status and technical notes](docs/PROJECT-STATUS.md) for details.
 | Baseline installer | Developed; fresh-device qualification pending |
 | Safe live restoration activation | Not enabled |
 | Full physical backup and recovery test | Pending local console access |
-| Sanitized source publication | Pending review |
+| Sanitized source publication | Draft PR #2 open; independent reviews completed; findings and full acceptance remain outstanding |
 
 The goal is to finish the original single-device personal system before adding more features.
 
@@ -90,7 +90,7 @@ Local USB storage can continue independently, provided the Pi remains powered an
 A backup on the same card cannot protect against physical card failure. Keep an independent backup in an authorized location.
 
 **Can I install this today on another Pi?**  
-The installer is a development candidate, not a hardware-qualified release. Public installation instructions are pending.
+The installer is a development candidate, not a hardware-qualified release. Read the [candidate installation instructions](docs/INSTALLATION.md) and qualification limits before any separately approved fresh-device work.
 
 ## Safety and privacy
 
@@ -105,5 +105,7 @@ updates and isolated tests. It has not been deployed. Read the
 [architecture](docs/ARCHITECTURE.md), [tests](docs/TESTING.md),
 [security](docs/SECURITY.md), [recovery](docs/RECOVERY.md),
 [deployment/operations](docs/DEPLOYMENT.md), [known issues](docs/KNOWN-ISSUES.md)
-and [roadmap](docs/ROADMAP.md). Existing device claims below are historical user
-reports; this recovery does not renew their physical qualification.
+and [roadmap](docs/ROADMAP.md). [Deployed-source reconciliation](docs/DEPLOYED-BASELINE.md)
+now confirms 43 original payload hashes against the working reference device;
+six source paths remain inaccessible. Historical functional claims remain historical;
+new read-only source/configuration observations do not renew physical qualification.

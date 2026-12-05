@@ -3,9 +3,10 @@
 1. **Integrity:** host-writable FAT + Pi read-only view has no snapshot guarantee.
    Pi locks cannot serialize host writes. Safe Eject/exclusive acquisition remains
    necessary; uninterrupted acquisition is not qualified.
-2. **Provenance:** current and rollback source hashes were not retrieved after
-   remote permission failures. Final Update is selected export evidence, not proof
-   of byte equivalence to deployed source. Conflicting variants remain private.
+2. **Provenance:** later read-only recovery confirms 43 selected original source
+   hashes against current payload files and recovers five rollback references.
+   Six current paths remain inaccessible; full deployed equivalence is unknown.
+   See [exact gaps and manifest](DEPLOYED-BASELINE.md). Raw variants remain private.
 3. **Hardware:** fresh install, physical 16 GiB backup/restoration, interrupted live
    activation, full desktop transition and captive portal recovery remain pending.
 4. **Resources:** single-threaded HTTP, PBKDF2, ZIP staging and diagnostics contend
@@ -41,3 +42,19 @@ repair authorization is deliberately unprovisioned. Default commissioning leaves
 Guardian/clock timers off while backup readiness requires them and Tailscale;
 `opt/cloudstick-storage/storage_core.py:298` requires rsync. See
 [precise prerequisite warnings](INSTALLATION.md) and [review disposition](REVIEW.md).
+These are installer/default-source caveats: deployed Guardian/clock timers are
+enabled, and deployed maintenance authorization has not been inspected. Package
+metadata found no installed `mtools` package; optional command availability and
+fresh-device dependency qualification remain separate from source presence.
+
+## Subsequent external review
+
+CodeRabbit and Pullfrog both completed reviews of baseline commit `a4ff665`.
+CodeRabbit reported eight Major, 21 Minor and one nitpick; Pullfrog confirmed
+many overlaps and reported reproducing 35 passes/one skip. Its run succeeded,
+but its separate approval check failed for outstanding feedback. Do not interpret
+run success as code approval. Findings include backup transaction ownership and
+locking, recovery durability, Guardian rollback budgets, maintenance queue/session
+handling, and post-header download errors. They remain unmodified and need a new
+bounded fix package with focused regressions. Severity depends on consequences and
+reachability; opt-in or rare paths are not automatically low impact. See [reviews](REVIEW.md).

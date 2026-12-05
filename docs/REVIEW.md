@@ -2,9 +2,10 @@
 
 Independent review 1 is complete, with changes requested. The separate read-only
 reviewer used gpt-6.1-sol high; it did not edit files or run writing tests, install
-tools, access the network or perform hardware validation. Review 2 of the corrected
-candidate is **pending**. No final reviewer acceptance or publication approval is
-claimed here. Correction attempt 2 exhausts the implementation's two-attempt budget.
+tools, access the network or perform hardware validation. Review 2 accepted the
+corrected frozen snapshot at baseline commit `a4ff665` for sanitized provisional
+public draft publication. It did not approve deployment/full milestone acceptance.
+Correction attempt 2 exhausted that implementation task's two-attempt budget.
 
 Review 1 inspected all 75 staged/current baseline files: root rules/handoff/README/
 ignore file; every file in docs; installer README, verifier, provisioner, manifest
@@ -38,8 +39,41 @@ disposable files rather than power loss, some probe/bulk assertions inspect sour
 and maintenance substitutes session validation. Real credential/session/socket/
 polkit/browser integration and physical qualification remain unverified. Probe 401
 proves challenge reachability, not valid credentials or authenticated file access.
-Current and rollback deployed hashes are unknown after access denials; source
-equivalence and full Milestone 0 acceptance remain blocked. No Pi access occurred
-in attempt 2. See [known issues](KNOWN-ISSUES.md), [baseline](BASELINE.md) and
-[roadmap](ROADMAP.md). A provisional draft can proceed only after coordinator-run
-final independent review; deployment remains prohibited.
+No Pi access occurred in attempt 2. Later bounded read-only recovery confirms
+43 current original source hashes and five rollback references, with six paths
+still inaccessible; full equivalence and acceptance remain blocked. See
+[deployed evidence](DEPLOYED-BASELINE.md), [known issues](KNOWN-ISSUES.md),
+[baseline](BASELINE.md) and [roadmap](ROADMAP.md). Deployment remains prohibited.
+
+## Final snapshot and subsequent review evidence
+
+Final fixed-launcher review 2 used gpt-6.1-sol high, read-only sandbox and approvals
+never. It accepted tree `a78d2ade8aa1d685171019f45e90f3bcbdcfc132`, committed as
+`a4ff66502169e34b28842e79f05e542730ebdffc`. It checked original private provenance,
+all 78 changed/79 tracked files, candidate hashes/syntax/pins and privacy. It did
+not rerun writing suites. The original pending statement was bound to the frozen
+pre-review snapshot; the PR supplied external final acceptance without altering
+those reviewed bytes.
+
+[CodeRabbit's review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6205952295)
+then reported eight Major, 21 Minor and one nitpick. Its successful check means the
+review completed, not that the code was approved.
+[Pullfrog's review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6206198038)
+reported rerunning 35 passing tests/one privileged skip and confirmed many overlaps.
+Its workflow/run check succeeded, while `pullfrog-approval` failed because feedback
+remains outstanding. No automated fixes were applied and no duplicate review run
+was started.
+
+Coordinator comparison source-checked the principal transaction/recovery, Guardian,
+maintenance, download and diagnostics findings. It did not accept Pullfrog's blanket
+P2 downgrade: rare failures or gated operations may still have serious consequences.
+The flock claim is qualified: nonblocking contention raises and prevents concurrent
+execution; graceful-skip handling is a separate question. The clock claim is also
+qualified: the shipped oneshot runs ExecStartPost only after successful ExecStart;
+stale prior status is not automatically re-publication after failure. Other proposed
+fixes remain unexecuted suggestions requiring focused validation.
+
+The deployed-evidence update changes documentation/inventories only. A separate
+bounded review of those new mappings/claims is required before its publication;
+the unchanged 49-file payload is not being re-audited as a new implementation.
+Neither this update nor any review resets earlier task budgets or authorizes fixes.

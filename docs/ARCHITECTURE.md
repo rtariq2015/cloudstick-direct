@@ -14,6 +14,12 @@ at the protected listener. Remote maintenance POST is refused. Local maintenance
 requires exact Host/Origin/custom header and uses a bounded Unix socket request to
 a separate account. Its allowlist and systemd authorization must remain narrow.
 
+The provisioner does not enable Funnel and refuses pre-existing routes during
+commissioning. Any separately approved Funnel setup must proxy to protected
+loopback port 8091; port 8092 is unauthenticated and must remain local. Read-only
+configuration metadata now confirms the reference device targets 8091; no private
+endpoint is published and no authenticated request was exercised.
+
 Guardian checks local health, Wi-Fi, clock, Tailscale and Funnel configuration.
 Its independent public probe expects 401 and publishes boot/monotonic freshness.
 This is challenge reachability, not a successful login/download. Clock recovery
