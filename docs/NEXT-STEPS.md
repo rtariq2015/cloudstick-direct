@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-R5 protected installation package independently ACCEPTED FOR ONE BOUNDED INSTALLATION. Independent22selected+five supplemental memory tests passed with zero failures/errors/skips; implementation81passes remain separate. Runtime guards and owner private TTY authentication are still required. No installation has run yet. Accepted source is merged; one coordinated update will preserve private configuration, back up originals, briefly pause only the website, restore metadata and verify health. USB/network/credentials remain outside the update.
+R5 remains independently accepted, but its first local invocation stopped before SSH could spawn: one command argument was176793bytes and the same-kernel harmless probe reproduced E2BIG. This was not a password failure and no Pi operation occurred. R6 will compact the transport representation while preserving the reviewed update payload byte-for-byte, then verify/review that packaging change before a fresh one-shot invocation. Consumed R5 guard is retained; no blind replay or source changes.
 
-Next: Open private owner terminal, execute accepted R5 once, validate strict success receipt and read-only verification; unknown outcome requires journal inspection, never replay.
+Next: Finish compact command binding/argument-limit tests and independent packaging review, then open a fresh private owner terminal; do not type into the stopped old terminal.
 
-Owner action: enter password privately only when the active terminal requests it; never type after STOP or shell return. No repeated installation approval is needed.
+Owner action: wait for a fresh terminal; never enter passwords after STOP or shell return. Existing installation/continuation approval retained.

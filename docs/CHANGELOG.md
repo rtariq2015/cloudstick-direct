@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:51:15.222666Z — Pre-exec argument-size failure
+
+R5 remains independently accepted, but its first local invocation stopped before SSH could spawn: one command argument was176793bytes and the same-kernel harmless probe reproduced E2BIG. This was not a password failure and no Pi operation occurred. R6 will compact the transport representation while preserving the reviewed update payload byte-for-byte, then verify/review that packaging change before a fresh one-shot invocation. Consumed R5 guard is retained; no blind replay or source changes.
+
+
 ## 2026-12-06T21:47:38.473122Z — R5 installation review accepted
 
 R5 protected installation package independently ACCEPTED FOR ONE BOUNDED INSTALLATION. Independent22selected+five supplemental memory tests passed with zero failures/errors/skips; implementation81passes remain separate. Runtime guards and owner private TTY authentication are still required. No installation has run yet. Accepted source is merged; one coordinated update will preserve private configuration, back up originals, briefly pause only the website, restore metadata and verify health. USB/network/credentials remain outside the update.
