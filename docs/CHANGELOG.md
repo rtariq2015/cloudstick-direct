@@ -1,5 +1,11 @@
 # Project changelog
 
+## Normal individual and ZIP downloads verified — 2026-12-06T15:16:28.449595Z
+
+Owner-authorized normal website check passed. The existing signed-in browser reloaded and Files/Diagnostics navigation worked without horizontal overflow at the tested desktop viewport. One individual PDF download completed with byte count matching its listing and expected PDF start/end markers. One-file ZIP completed, passed its CRC read, and contained bytes identical to the individual download. Both downloaded local test copies were removed. File names, contents and hashes are not published. No source/config/service/USB/network/auth changes or induced writes; ordinary bulk ZIP temporary staging only. The host did not expose mounted media for synthetic-fixture creation, so no host fixture was written or USB state changed. No original-host byte comparison, PDF semantic rendering, concurrent-write/interruption test or full hardware acceptance. Main14closed2open; installed mitigation reduces risk, no snapshot guarantee. Historical bot reviews retain original SHA scope; PR2 remains provisional, draft and unmerged.
+
+Next: Owner reviews provisional PR2 for baseline disposition with documented remaining limitations. No further automatic code changes, repeat test loops, concurrent-write tests, USB state changes, backup/restoration or merge.
+
 ## Post-update browser check; test-file identification pending — 2026-12-06T15:06:33.055741Z
 
 The owner-requested post-update browser check confirms the existing signed-in website reloads without a visible error banner. Files and Diagnostics navigation select the correct visible section; no horizontal overflow at the current desktop viewport. No actual file opening/download, diagnostic-suite execution, maintenance or device mutation. Actual download verification remains pending the owner's identification of one existing synthetic/non-sensitive test file; no arbitrary USB data selected. No current-head bot review, hardware acceptance or merge. Existing automated and independent results retain their prior scope.

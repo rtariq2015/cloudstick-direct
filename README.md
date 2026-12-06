@@ -54,7 +54,7 @@ The reviewed observed-change download safeguards are installed: individual downl
 | Component | Purpose | Evidence and limits |
 |---|---|---|
 | USB mass storage | Presents a writable USB drive to a compatible host | Historical 16 GiB working-device verification |
-| File browser | Browse original files; individual and bulk ZIP downloads | Historical user verification; targeted error-handling regressions tested locally |
+| File browser | Browse original files; individual and bulk ZIP downloads | Historical user verification; new normal individual PDF and one-file ZIP download checks passed; concurrent-write consistency remains unverified |
 | Protected remote access | Existing authentication and HTTPS through Tailscale Funnel | Historical working-device observations |
 | Control Center and diagnostics | Display operational information and maintenance controls | Existing source and dated website observations; not continuous monitoring |
 | Wi-Fi Guardian and clock recovery | Monitor connectivity and attempt bounded recovery | Implemented; full captive-portal/failover qualification remains incomplete |
