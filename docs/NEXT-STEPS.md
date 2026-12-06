@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-06T02:41:41Z — Bounded legacy recovery HTTP candidate
+
+Local Stage09 requires exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects. Focused 4 tests (21 endpoint/transport subcases plus journal-failure test), baseline 8, provenance 1, backup 8, restore 6: 27 passed; installer verify PASS. Original focused run: 18 failures/1 error across 4 methods, valid401 rejected and error responses unclosed; missing-handler assertion caused the error. Initial pin refresh used wrong file_backup variant; verifier caught it, corrected to release-local mapping and dependent checks rerun. No live/privileged tests. Original export/deployed hashes and website fix unchanged. Attempt 1/2; independent review/publication pending with coordinator. Candidate NOT deployed; no hardware acceptance. Next: coordinator obtains fixed read-only review, then publishes only after acceptance.
+
 ## 2026-12-06T02:25:35Z — Current bounded download task supersedes prior next action
 
 Owner approved only the individual-download failure integrity fix, focused synthetic regression and one independent review. Local implementation/tests and the separate fixed read-only review are complete; exact fix commit 083be6d was accepted with no blocking findings. Coordinator handles the existing authorized draft publication. Stop after this single fix; no automatic backlog work. No broader fix, live action, merge or deployment is approved; previous counters remain unchanged. The source-access sections below are historical completed context.

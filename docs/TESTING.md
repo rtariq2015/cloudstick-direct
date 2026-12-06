@@ -1,5 +1,9 @@
 # Local validation — December 5, 2026
 
+## 2026-12-06T02:41:41Z — Bounded legacy recovery HTTP candidate
+
+Local Stage09 requires exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects. Focused 4 tests (21 endpoint/transport subcases plus journal-failure test), baseline 8, provenance 1, backup 8, restore 6: 27 passed; installer verify PASS. Original focused run: 18 failures/1 error across 4 methods, valid401 rejected and error responses unclosed; missing-handler assertion caused the error. Initial pin refresh used wrong file_backup variant; verifier caught it, corrected to release-local mapping and dependent checks rerun. No live/privileged tests. Original export/deployed hashes and website fix unchanged. Attempt 1/2; independent review/publication pending with coordinator. Candidate NOT deployed; no hardware acceptance. Next: coordinator obtains fixed read-only review, then publishes only after acceptance.
+
 ## 2026-12-06T02:25:35Z — Bounded individual-download candidate regression
 
 Existing unittest helper now exercises real HTTP header serialization and http.client parsing over synthetic in-memory transport, without listeners. Eight subcases cover normal PDF, binary, PDF attachment, source-open/dup/fdopen failures, a 65,536-byte mid-stream read failure, and partially written headers. Original code: 3 failures and 1 error; fixed code: baseline 8 tests and provenance 1 pass. Short stream raises IncompleteRead and contains only the exact source prefix; no second status or error page. Payload verifier passes. Full historical suite and privileged fixture were not rerun. Independent fixed review accepted commit083be6d; it inspected writing fixtures and independently passed read-only verifier/provenance/status checks. Candidate NOT deployed; no FAT snapshot guarantee.

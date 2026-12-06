@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## 2026-12-06T02:41:41Z — Bounded legacy recovery HTTP candidate
+
+Local Stage09 requires exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects. Focused 4 tests (21 endpoint/transport subcases plus journal-failure test), baseline 8, provenance 1, backup 8, restore 6: 27 passed; installer verify PASS. Original focused run: 18 failures/1 error across 4 methods, valid401 rejected and error responses unclosed; missing-handler assertion caused the error. Initial pin refresh used wrong file_backup variant; verifier caught it, corrected to release-local mapping and dependent checks rerun. No live/privileged tests. Original export/deployed hashes and website fix unchanged. Attempt 1/2; independent review/publication pending with coordinator. Candidate NOT deployed; no hardware acceptance. Next: coordinator obtains fixed read-only review, then publishes only after acceptance.
+
 ## 2026-12-06T02:25:35Z — Bounded download fix: local candidate only
 
 Post-header individual-download error corruption is addressed locally under the owner-approved bounded task, attempt 1/2; independent review accepted exact fix commit 083be6d with no blocking findings. Pre-header source preparation can return 503; once headers may start, failure closes the connection without appending an error response. Concurrent writable-FAT/snapshot and all unrelated inherited findings remain unresolved. Historical review findings below describe the recovered baseline, not acceptance of this candidate.
@@ -45,7 +49,7 @@ attempt 2 changes documentation and provenance, not the legacy execution paths.
 | Severity | Source evidence | Effect and future disposition |
 |---|---|---|
 | High: integrity | `usr/local/sbin/cloudstick-direct-refresh:20` mounts the host-writable image; `home/pi/cloudstick-direct-v2/server.py:814` streams a single download without the bulk path's size/change checks | Stale/incomplete data may appear successfully downloaded; neither bulk checks nor Pi locks create a consistent FAT snapshot. Retain Safe Eject/exclusive acquisition and deployment prohibition; future integrity design needs separate scope. |
-| Medium: legacy recovery | `opt/cloudstick-storage/CloudStick_Storage_Stage09.py:76` opens both listeners and requires 200 | Protected 8091 correctly returns unauthenticated 401, causing completion verification to fail after restoration; newer `coordinator.py` handles 401. Keep the legacy path unqualified; future scoped status-handling fix needs a focused regression. |
+| Medium: legacy recovery | `opt/cloudstick-storage/CloudStick_Storage_Stage09.py:76` opens both listeners and requires 200 | Protected 8091 correctly returns unauthenticated 401, causing completion verification to fail after restoration; newer `coordinator.py` handles 401. Addressed locally with focused regression; independent review pending and live legacy path remains unqualified. |
 | Medium: catalog verification | `opt/cloudstick-storage/backup_catalog.py:104` compares entire before/after `os.stat_result` values | Hashing can update atime and reject an unchanged archive. Future scoped fix should exclude atime while retaining identity, size, mtime and ctime checks; no real backup was touched to reproduce this. |
 | Medium: availability | `home/pi/cloudstick-direct-v2/server.py:24` uses a socket timeout; `server.py:1043` constructs a single-threaded public HTTPServer | No absolute request deadline: slow clients, ZIP work and diagnostics can monopolize service. Record resource limits and qualify separately; no redesign in consolidation. |
 

@@ -4,7 +4,7 @@ Never writes or replaces the live image; no activation command.
 Run from the physical Pi console, with the USB host safely ejected and disconnected.
 The tested V0.4/V0.7 dependencies must be present alongside this script.
 """
-import argparse, hashlib, json, os, re, stat, subprocess, sys, tempfile, time, types, urllib.request, shutil
+import argparse, hashlib, json, os, re, stat, subprocess, sys, tempfile, time, types, urllib.request, urllib.error, shutil
 from pathlib import Path
 
 DEPS = {
@@ -73,9 +73,18 @@ def verify_restored(m7,j):
         need(m7.props(u)['ActiveState']=='active','Restored service not active: '+u)
     need(m7.inactive_mask('cloudstick.service') and m7.image_id()==j['image'],'Image identity or legacy mask changed')
     mount_ok()
-    for port in (8091,8092):
-        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f'http://127.0.0.1:{port}/',timeout=10) as r:
-            need(r.status==200,'Local HTTP verification failed')
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+    for port,expected in ((8091,401),(8092,200)):
+        try:
+            response=opener.open(f'http://127.0.0.1:{port}/',timeout=10)
+        except urllib.error.HTTPError as error:
+            # HTTPError owns a response too, including the expected auth challenge.
+            response=error
+        with response as r:
+            need(r.status==expected,'Local HTTP verification failed')
 
 def check_preparation_released(m4, m7):
     prep=WORK/'preparation'

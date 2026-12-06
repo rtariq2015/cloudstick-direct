@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-06T02:41:41Z — Bounded legacy recovery HTTP candidate
+
+Local Stage09 requires exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects. Focused 4 tests (21 endpoint/transport subcases plus journal-failure test), baseline 8, provenance 1, backup 8, restore 6: 27 passed; installer verify PASS. Original focused run: 18 failures/1 error across 4 methods, valid401 rejected and error responses unclosed; missing-handler assertion caused the error. Initial pin refresh used wrong file_backup variant; verifier caught it, corrected to release-local mapping and dependent checks rerun. No live/privileged tests. Original export/deployed hashes and website fix unchanged. Attempt 1/2; independent review/publication pending with coordinator. Candidate NOT deployed; no hardware acceptance. Next: coordinator obtains fixed read-only review, then publishes only after acceptance.
+
 ## 2026-12-06T02:32:30Z — Download fix accepted; candidate only
 
 Fix commit 083be6dd49db121a75d27b13b67a564774f33c51 (tree e3e68371a689e07b9de6fefb5cccc0ba97a6a320) passed the focused regression and independent fixed review with no blockers. Source preparation precedes headers; failed header/stream writes abort without appending another response. Baseline8 tests including8download subcases and provenance1 passed; verifier passed. Original regression reproduced3failures/1error. Final review/status receipt is factual reporting after the accepted code tree; no repeated review or full-suite/hardware claim. No Pi access/change, merge or deployment. Stop the single approved fix after draft publication.
