@@ -1,5 +1,11 @@
 # Open issues and missing evidence
 
+## Input protection accepted; installation awaiting authentication — 2026-12-06T14:16:04.785345Z
+
+Input-only protection independently accepted and published as 3c01c6eda094cfb782a2df6746a92e23578d2814. Reviewer22 tests passed,4 temporary-fixture environment errors; optional socket smoke denied by sandbox. Worker26 tests and owned socketpair smoke passed separately. The existing guarded website-only update is waiting at the Pi sudo prompt; deployment not yet verified. Public header/body reads each have15s absolute windows; auth, handlers and downloads remain uncapped. Main board stays14 closed/2 open; whole-request HTTP duration and writable-FAT consistency remain unresolved. Historical CodeRabbit/Pullfrog results do not approve this commit. No further source attempt, hardware work or merge authorized.
+
+Next: Owner enters Pi sudo password privately in existing Apply reviewed website input protection terminal only while actual sudo prompt is active; coordinator reads deployment result, verifies website-only restart/hash/HEAD401 receipt and publishes final status. No new code attempt or approval expansion.
+
 ## Partial HTTP input mitigation candidate — 2026-12-06T14:05:35.640404Z
 
 Owner-approved partial HTTP input mitigation candidate, attempt1/1: public request-line plus headers share one absolute15s window; public bulk body reads have a separate15s window. Raw socket refills use remaining time beneath one owned buffer. Idle15s and existing ZIP45+180 remain; auth, handlers and download lifetime are uncapped. Main findings remain14 fixed/2 open (HTTP overall and writable-FAT consistency). Original focused14:4 failures/10 passes; candidate14 plus baseline8/diagnostics3/provenance1 pass (26). Synthetic local evidence only; no Pi access/change, commit, push or hardware acceptance. Independent candidate review pending; CodeRabbit/Pullfrog prior-SHA results are historical.
