@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:11:21.856900Z — File-transfer review accepted
+
+R8 private file-transfer/loader package is independently ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION, with no blocking findings. Independent53memory tests passed; the existing27fixture tests could not run assertions because of read-only setup restrictions. Worker27focused passes remain separate; accepted R5 maintenance code is byte-identical. One fresh coordinated private upload and owner-TTY installation is next. No upload or Pi action yet; old E2BIG pre-exec attempt/guard preserved, no public/cloud sharing.
+
+
 ## 2026-12-06T22:04:30.901031Z — Private file-transfer candidate tested
 
 R8 private file-transfer candidate passed27focused tests and local pin verification. Small commands(max2442root/1696upload bytes) transfer the exact independently accepted update as a private file, verify its checksum and execute verified in-memory bytes through owner TTY. Accepted R5 maintenance payload is byte-identical; no maintenance suite rerun needed. Independent transport/loader review pending, no upload/Pi action. No GoogleDrive/public link. Prior E2BIG attempt never started SSH; old guard/counters retained.

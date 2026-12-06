@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:04:30.901031Z",
+  "updated_at": "2026-12-06T22:11:21.856900Z",
   "development": {
-    "milestone": "Private file-transfer package ready for independent review",
-    "overall_status": "R8 private file-transfer candidate passed27focused tests and local pin verification. Small commands(max2442root/1696upload bytes) transfer the exact independently accepted update as a private file, verify its checksum and execute verified in-memory bytes through owner TTY. Accepted R5 maintenance payload is byte-identical; no maintenance suite rerun needed. Independent transport/loader review pending, no upload/Pi action. No GoogleDrive/public link. Prior E2BIG attempt never started SSH; old guard/counters retained.",
+    "milestone": "File-based HTTP update accepted; private authentication next",
+    "overall_status": "R8 private file-transfer/loader package is independently ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION, with no blocking findings. Independent53memory tests passed; the existing27fixture tests could not run assertions because of read-only setup restrictions. Worker27focused passes remain separate; accepted R5 maintenance code is byte-identical. One fresh coordinated private upload and owner-TTY installation is next. No upload or Pi action yet; old E2BIG pre-exec attempt/guard preserved, no public/cloud sharing.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Targeted fixed independent review of private uploader, checksum loader and one-shot sequencing."
+      "One accepted private file upload, owner-authenticated maintenance installation and verification."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -983,6 +983,13 @@
         "sha_semantics": "Merged application baseline; exact private package pins verified separately.",
         "finished_at": "2026-12-06T21:46:01.609054Z",
         "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, no blocking R5 finding.22 selected+five actual-main/publish memory tests=27passes, zero fail/error/skip.34manifest/36checksums/74priorartifacts and227beforeafterfilesstable. Worker81passes separate; root/service effects mocked, kernelfixturesnotrerun inreadonlyreview. Conditionalruntimeguards/ownerTTY, noPi/hardware/productionacceptance."
+      },
+      {
+        "reviewer": "R8 private file-transfer/loader fixed review",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Merged application baseline; accepted exact private transfer package separately pinned.",
+        "finished_at": "2026-12-06T22:09:38.411484Z",
+        "result": "ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION.53 independent in-memory passes/no failures/errors;27 existing fixture setup EROFS/no assertions.19manifest/155preservedentries/112sourceindexstable. Worker27separate; R5apply73af94byteidentical. Conditionalruntimeauthentication/preconditions, noPi/transport/hardwareacceptance."
       }
     ],
     "defects_and_blockers": [
@@ -994,7 +1001,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Obtain transfer/loader acceptance, then open a fresh private terminal for one upload-plus-owner-authenticated installation and verification.",
+    "next_action": "Run accepted R8 once in fresh private terminal, validate staging/installation receipts and scoped verification. Unknown root outcome requires journal inspection, never replay.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi operation: exact oversized local command could not execute; harmless same-kernel E2BIG probe confirmed pre-spawn failure. Prior installation observations remain historical.",
@@ -1936,7 +1943,7 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R8 file-transfer candidate ready for review",
+      "status": "R8 independently accepted; ownerTTY invocation ready",
       "package_preparation_attempts": 8,
       "review_attempts": 5,
       "maximum_attempts": 2,
@@ -1976,7 +1983,10 @@
       "compact_argument_cap_bytes": 65536,
       "r7_unused_focused_passed": 37,
       "transfer_method": "private existing SSH file staging; no public/cloud share",
-      "r8_focused_passed": 27
+      "r8_focused_passed": 27,
+      "r8_verdict": "ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION",
+      "r8_independent_memory_passed": 53,
+      "r8_independent_fixture_setup_errors": 27
     }
   },
   "operational_health": {
