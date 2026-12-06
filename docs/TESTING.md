@@ -134,3 +134,7 @@ Local payload verification and the existing public provenance regression check
 remain applicable; a separate mapping check compares the new public inventory
 to the private collection and selected original/candidate hashes. Prior full-suite
 results are retained rather than represented as a new hardware or functional pass.
+
+## Wi-Fi selector eligibility
+
+`PYTHONDONTWRITEBYTECODE=1 python3 tests/test_wifi_selection.py`: four synthetic main()/JSON tests pass; original selector yields two failures/two passes. Tests patch the actual module subprocess.check_output, reject unexpected calls, block Popen, and require every expected query. Covers ambiguous stronger versus valid weaker, all ambiguous/current observation, disabled duplicates/nonWiFi, repeated AP strongest/ranking and escaped colon/backslash SSIDs. No real subprocess/nmcli/network or profile changes. Existing provenance test and installer verify also pass; unrelated backup/web suites not rerun.

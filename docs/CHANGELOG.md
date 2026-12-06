@@ -1,5 +1,11 @@
 # Project changelog
 
+## Wi-Fi profile eligibility candidate — 2026-12-06T11:12:30.469139Z
+
+Selector now admits exactly one enabled Wi-Fi profile per SSID, matching the existing controller. Four synthetic main() tests pass; original fails both ambiguity cases (2 fail/2 pass). Every subprocess query is intercepted and unexpected commands raise; current observation, strongest AP/ranking, disabled/non-WiFi filtering and escaped SSIDs remain covered. Provenance1, installer verify and status checks pass. Only selector candidate manifest/inventory hashes change; original/deployed records and installed six fixes remain intact. Six installed/ten open until selector deployment; independent review pending. Attempt1/2, prior budgets retained. No Pi access/change, real nmcli/network, switching, backup/restore or hardware qualification. Last verified local SHA01ea71ae0f247b78cc9d139b71e81bbfaad278b2; no publication/current-head external review claimed.
+
+Next: coordinator independently reviews the staged tree, then handles authorized safe source-only update.
+
 ## Mode admission and HTTP-check fixes installed — 2026-12-06T11:08:05.412910+00:00
 
 Reviewed1279bbe/843 mode guard and prior47dc HTTP fix installed with coherent five-file source/pin delta. SourceStage07=1248e6f0, Stage09=268c7d77, coordinator=6945bb27, backup pins=caaca89f; actual restore pins=9a90e745 (same reviewed JSON values, existing formatting retained). Pre/post all code-pin hashes and syntax PASS; protected originals retained. Zero service/import/journal/USB/network/backup/restore actions; restoration NOT activated. Worker34passes/1rootskip+9disposables; independent memory6groups+9virtual cases and provenance1/checks passed, focused filesystemfixtures temp-blocked. Main16:6installed,10open; next observation-only Wi-Fi candidate eligibility.

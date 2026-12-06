@@ -77,7 +77,7 @@ def main():
         if active == "*":
             current = {"ssid": ssid, "signal": signal}
 
-        if ssid not in profiles:
+        if len(profiles.get(ssid, [])) != 1:
             continue
 
         if ssid not in candidates or signal > candidates[ssid]["signal"]:

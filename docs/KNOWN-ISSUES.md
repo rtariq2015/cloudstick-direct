@@ -174,3 +174,7 @@ remote action restrictions, freshness/not-loaded states, browser-only read acces
 full diagnostic-suite cost, UI/component version labels and local-context help.
 No implementation is authorized by the report. Prior ChatGPT/Pullfrog advice remains
 bound to its evidence; mobile storage/menu observation is limited to the tested viewport.
+
+## Wi-Fi ambiguous profile eligibility (local candidate)
+
+Selector membership previously ranked ambiguous stronger SSIDs ahead of valid weaker ones despite controller refusal. Local candidate requires exactly one enabled Wi-Fi profile; focused synthetic tests reproduce two original failures and pass four cases after correction. Independent review/deployment pending; this remains one of ten open items with six installed fixes. No live network or switching qualification.
