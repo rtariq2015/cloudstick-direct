@@ -7,6 +7,7 @@ Updated: 2026-12-06T13:11:10.515922Z (UTC). Milestone 0 remains a provisional re
 Fourteen of the 16 main source-supported findings are fixed: thirteen source corrections installed on the Pi and one local installer correction published. Latest source commit: `c08fd726b2cfa8dbcec0e67de1cfc1fd027df91f`; reporting commits appear in the existing [draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2).
 
 - Remaining: absolute HTTP request deadline and consistent file reads while the USB host writes.
+- HTTP work safely stopped without application edits. [The bounded scope/duration proposal](HTTP-DEADLINE-PROPOSAL.md) needs an owner choice before source attempt2: cancellation-safe internals and a10-minute public-request cap, with explicit slow-download tradeoff.
 - Guardian timing correction is independently accepted and source-installed. No profile changes or failover were triggered; hardware behavior remains unqualified.
 - Download integrity, diagnostics during mount failure, catalog atime comparison, backup ownership and receipt ordering, maintenance accepted-job/responsiveness, legacy recovery HTTP/locking, snapshot mode admission, Wi-Fi selection and installer links are corrected. Do not restart completed investigations.
 - Each correction retains its own tests, reviewed tree and installed-source evidence in [current status](PROJECT-STATUS.md), [testing](TESTING.md) and [changelog](CHANGELOG.md). Historical bot reviews remain bound to their original SHAs.

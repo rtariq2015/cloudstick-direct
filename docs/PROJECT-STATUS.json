@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T13:11:10.515922Z",
+  "updated_at": "2026-12-06T13:23:43.893053Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Fourteen of 16 main findings fixed: thirteen source corrections installed on Pi and one installer-tool correction published. Two remain open: absolute HTTP request deadline and concurrent writable-FAT consistency. Latest Guardian code verified; no live failover or hardware qualification. Baseline provisional.",
+    "overall_status": "Fourteen of 16 main findings fixed; two open. HTTP deadline implementation stopped safely with no application edits: cancellation-safe ownership and an explicit download-duration policy are needed. Owner proposal: 10-minute total public-request cap plus 15-second header/body-read limits. Writable-FAT consistency remains open; baseline provisional.",
     "source_version": {
       "git_sha": "c08fd726b2cfa8dbcec0e67de1cfc1fd027df91f",
       "sha_semantics": "Verified published Guardian code commit before factual source-install receipt; reporting head appears in PR history.",
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "Record Guardian acceptance/source installation and reconcile roadmap, then address absolute HTTP request deadline with isolated tests."
+      "Owner decision on CD-HTTP-DEADLINE-SCOPE-20261206-R1 (gate_b8f3e85e9218); no HTTP source changes or Pi work pending that choice."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -65,7 +65,8 @@
       "Legacysharedlockc288ab0 accepted36c5tree and installedStage091f1f/coordinatorf9fa/backuppin1dfa/actualrestorepinf0b0. Protectedoriginal4file/codepin/syntaxPASS. Worker40pass1rootskip; independent7pass/25envrecords separate. No actualprepare/recover/backuprestore/service/image action.",
       "Guardian rollback-budget local candidate, attempt1/2: cooperative total140s, trial80s, rollback reserve60s (30s activation +20s active-identity verification +10s margin), under unchanged Guardian150s. Every trial subprocess uses remaining time; expired discovery stops without mutation. Failed/timeout/partially successful or exceptional target attempts restore previous identity with bounded commands and explicit rollback failure. Focused14 + selector4 + provenance1 + baseline8 =27 passes; verifier passes. Original focused14:4 pass,8 failures,2 errors; modeled slow path begins restoration at160s and completes at210s, crossing parent150s. No Pi access/change, network/service/config/endpoints, commit or push; candidate NOT installed or independently reviewed. Main16 remains12 Pi-source fixes +1 local tool fix +3 open. Scheduler/process termination/blocked filesystem I/O are not hard real-time guarantees; actual failover/hardware proof remains unqualified.",
       "Final Guardian budget correction, implementation2/2: target activation requires the full existing30s command allowance after state I/O and again at the command boundary. Five-second/millisecond/below30s windows defer with no activation or rollback command; helper cap cannot truncate target activation. Focused17 + selector4 + provenance1 + baseline8 =30 passes; verifier PASS. Expanded tests failed on first candidate (17 methods, five failures). Controller140/trial80/reserve60, Guardian150 and service240 unchanged. Candidate only, no Pi access/change or installation; main board remains13 fixed/3 open. Independent review2/2 (including interrupted1) exhausted; completed review blocked first candidate tree7bb513e97e968e80cbebc27ef4b7b69d667107f1. Correction needs independent review but no automatic third implementation or new review task bypass. No current-head bot, runtime or hardware acceptance.",
-      "Guardianc08fd72 finaltree5d770 accepted underoneexplicitownerreview3exception;22independentpasses,worker30passes. Installed68a9source/hashsyntaxPASS/protectedoriginal,140total/80trial/60reserve+full30targetwindow. No profile/settings/service/triggeredfailover. CooperativeOS/SD/NMlimits nothardwarequalified; priorattemptsretained."
+      "Guardianc08fd72 finaltree5d770 accepted underoneexplicitownerreview3exception;22independentpasses,worker30passes. Installed68a9source/hashsyntaxPASS/protectedoriginal,140total/80trial/60reserve+full30targetwindow. No profile/settings/service/triggeredfailover. CooperativeOS/SD/NMlimits nothardwarequalified; priorattemptsretained.",
+      "HTTPsourceattempt1safestop: virtualslowprogress modeled320s with10sprogress andno totaldeadline; virtualrawFDhandoff close[123,123]/reusehazard reproduced. Existingbaseline8/diagnostics3/provenance1pass (12); no fixedcandidate. FixedAstrahighreadonlyarchitecture assessmentb831c1ddexit0 confirms broadercleanup/durationchoice needed; no sourceattempt2consumed."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -383,23 +384,31 @@
         "model_effort": "gpt-6.1-sol high; read-only; approval never",
         "finished_at": "2026-12-06T13:05:42.394491Z",
         "result": "ACCEPTED no blockers;22independentpasses focused17/selector4/provenance1, verifier/status/diff/exacttreePASS. Worker30 distinct. Review1interrupted, review2BLOCKEDoldnear-expirycandidate; ownerexplicitreview3exception consumed, source2/2retained. No failover/hardware/mergeacceptance."
+      },
+      {
+        "reviewer": "Fixed read-only HTTP cancellation architecture assessment",
+        "reviewed_sha": "4f58209757d501304927409f6dc2350224dc8820",
+        "model_effort": "gpt-6-astra high; read-only; approval never",
+        "finished_at": "2026-12-06T13:20:21.832501Z",
+        "result": "No minimal alarm recommended. Virtualdoubleclose/reusedFD evidence, fwalk/library/subprocess ownership and requestduration policy require bounded scope. No application changes or implementation acceptance; finalsourceattempt2 remains. No live/hardware activity."
       }
     ],
     "defects_and_blockers": [
-      "Concurrent writable-FAT snapshot and incomplete-file risk.",
-      "Absolute HTTP request deadline.",
-      "Historical/helper evidence gaps and physical qualification remain; eight installed software fixes do not establish hardware acceptance."
+      "Absolute HTTP deadline: no safe wrapper-only alarm; virtual descriptor handoff cancellation reproduced doubleclose/reuse risk. Broader ownership/traversal/subprocess cleanup and duration policy needed, source unchanged.",
+      "Concurrent writable-FAT snapshot/incomplete-read risk; no consistency guarantee while host writes.",
+      "Historical/helper gaps and physical backup/restoration/fresh-install qualification remain; passing simulation and source installation are not hardware acceptance."
     ],
     "required_owner_approvals": [
-      "Continued confirmed software fixes approved. Guardian one-time final review exception completed/consumed; no further automatic Guardian fixes/reviews. Actual backup/restore/USB-image/network settings/auth changes, activation, hardware qualification and merge/release remain separately gated."
+      "Choose HTTP download-duration policy and bounded cancellation-safe scope in docs/HTTP-DEADLINE-PROPOSAL.md; >10-minute downloads would abort and need retry.",
+      "Current prior confirmed software scope and all counters remain; hardware/realbackuprestore/USBimage/network/auth settings/activation/merge/release require separate approval."
     ],
-    "next_action": "Reproduce slow incremental HTTP traffic evading idle timeout, implement a minimal bounded public-request lifetime that preserves legitimate file/auth/bulk behavior, and obtain independent review; no live network tests.",
-    "suggested_owner_prompt": "Assess the tested Guardian correction candidate and decide explicitly whether to authorize a bounded independent review beyond the exhausted2/2 budget; no installation or live operations.",
+    "next_action": "Owner chooses whether to approve docs/HTTP-DEADLINE-PROPOSAL.md: 600-second total public request, 15-second header/body read, bounded cancellation-safe internal refactor. Source attempt2 remains; no retry reset.",
+    "suggested_owner_prompt": "Approve CD-HTTP-DEADLINE-SCOPE-20261206-R1: 10-minute total public request, 15-second headers/body read and bounded cancellation-safe cleanup, preserving existing guards and attempt counters.",
     "pi_modified": true,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset. Legacysharedlock implementation1/2, independentreview1/2, publication/install1/2 completed; guardedhash/owner/pinchecks beforewrites, no prior reset. Guardian budget implementation attempt1/2; previous counters retained. Guardian budget final implementation2/2 completed; independent review2/2 exhausted including interrupted1, completed2 blocked first candidate. No automatic third implementation or new review task; all prior counters preserved. Guardian sourceimplementation2/2; review1interrupted and review2BLOCKED preserved; ownerexplicitONE review3exception completedACCEPTED, no counterreset/globalpolicychange. Sourcepublication/install1/2 completed, no new retryrights.",
-    "pi_activity": "Only reviewed Wi-Fi controller source updated; expected68a9 hash, syntax and original ownership/mode verified with protected original backup. No nmcli/curl, profiles/settings/auth, service restart, timer trigger or induced failover. Next natural invocation uses source; current running process version unverified.",
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset. Legacysharedlock implementation1/2, independentreview1/2, publication/install1/2 completed; guardedhash/owner/pinchecks beforewrites, no prior reset. Guardian budget implementation attempt1/2; previous counters retained. Guardian budget final implementation2/2 completed; independent review2/2 exhausted including interrupted1, completed2 blocked first candidate. No automatic third implementation or new review task; all prior counters preserved. Guardian sourceimplementation2/2; review1interrupted and review2BLOCKED preserved; ownerexplicitONE review3exception completedACCEPTED, no counterreset/globalpolicychange. Sourcepublication/install1/2 completed, no new retryrights. HTTPsourceattempt1safestop/noappedit; fixedarchitectureassessment1/2 completed; sourceattempt2 unconsumed pendingduration/scopechoice. No sourcefixedcandidate/independentreviewclaim orcounterreset.",
+    "pi_activity": "No Pi/website/network/service action for HTTP assessment. Earlier13 source fixes remain installed as dated evidence. HTTP application source and payload manifest/pins unchanged; no deadline patch installed.",
     "live_website_deployment": {
-      "observed_at": "2026-12-06T10:00:55.286123+00:00",
+      "observed_at": "2026-12-06T10:00:55.286123Z",
       "reviewed_code_commit": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
       "installed_file_sha256": "398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7",
       "status": "deployed_verified",
@@ -416,7 +425,7 @@
       ]
     },
     "live_catalog_deployment": {
-      "observed_at": "2026-12-06T09:47:57.087595+00:00",
+      "observed_at": "2026-12-06T09:47:57.087595Z",
       "reviewed_code_commit": "65b21f8fc9c7552c2bc41dea3db5276de6e21cc6",
       "installed_file_sha256": "6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24",
       "source_verified": true,
@@ -436,7 +445,7 @@
       "fixed_local_tool": 1
     },
     "live_backup_ownership_deployment": {
-      "observed_at": "2026-12-06T10:13:23.909904+00:00",
+      "observed_at": "2026-12-06T10:13:23.909904Z",
       "reviewed_code_commit": "3c977a23be97a293124a372b4411d310fc7c569c",
       "installed_executor_sha256": "6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8",
       "actual_pin_manifest_sha256": "3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0",
@@ -461,7 +470,7 @@
       "limits": "Code and matching pins installed with syntax/hash checks; no module execution or physical recovery qualification."
     },
     "live_mode_http_deployment": {
-      "observed_at": "2026-12-06T11:08:05.412910+00:00",
+      "observed_at": "2026-12-06T11:08:05.412910Z",
       "mode_code_commit": "1279bbe080a57fa263103c5dae83121e29aa8eed",
       "http_code_commit": "47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690",
       "installed_hashes": {
@@ -626,6 +635,34 @@
       "runtime_activation_verified": false,
       "effective_on": "next natural invocation",
       "hardware_qualification": false
+    },
+    "http_deadline_assessment": {
+      "at": "2026-12-06T13:14:17.620083Z",
+      "base_sha": "4f58209757d501304927409f6dc2350224dc8820",
+      "attempt": 1,
+      "status": "blocked_no_application_edits",
+      "evidence_class": "synthetic_control_flow_and_source_inspection",
+      "result": "Original public wrapper accepts modeled320s request with10s progress gaps; asynchronous BaseException at root ownership handoff invokes close twice for one synthetic FD.",
+      "limits": "Fake elapsed time, no real transport deadline proof; no candidate or hardware acceptance.",
+      "checks": "baseline8 diagnostics3 provenance1 pass; installer verifier/status/diff pass",
+      "next": "Reassess cancellation-safe ownership; preserve main16 at13 installed source fixes +1 local installer +2 open."
+    },
+    "http_deadline_scope_proposal": {
+      "id": "CD-HTTP-DEADLINE-SCOPE-20261206-R1",
+      "status": "proposed-not-approved",
+      "document": "docs/HTTP-DEADLINE-PROPOSAL.md",
+      "gate": "gate_b8f3e85e9218",
+      "total_request_seconds": 600,
+      "absolute_header_seconds": 15,
+      "absolute_body_read_seconds": 15,
+      "existing_idle_seconds": 15,
+      "existing_zip_preparation_seconds": 45,
+      "existing_zip_stream_seconds": 180,
+      "tradeoff": "Individualdownloads exceeding10minutes abort cleanly and needretry.",
+      "source_attempts_used": 1,
+      "source_attempts_remaining": 1,
+      "source_changed": false,
+      "pi_modified": false
     }
   },
   "operational_health": {
@@ -803,7 +840,7 @@
           "unauthenticated_loopback_HEAD": 401,
           "private_settings_preserved": true
         },
-        "observed_at": "2026-12-06T09:37:04.750818+00:00",
+        "observed_at": "2026-12-06T09:37:04.750818Z",
         "current": false,
         "status": "snapshot_only",
         "limit": "Authentication challenge is not authenticated download/FAT/hardware proof. Website code backup is distinct from USB backup inventory."
@@ -816,7 +853,7 @@
           "syntax": "PASS",
           "service_actions": 0
         },
-        "observed_at": "2026-12-06T09:47:57.087595+00:00",
+        "observed_at": "2026-12-06T09:47:57.087595Z",
         "current": false,
         "status": "snapshot_only",
         "limit": "Code installed only; no archive/content/inventory inspection, backup/restore execution or production qualification."
@@ -829,7 +866,7 @@
           "website_state": "active/running",
           "unauthenticated_loopback_HEAD": 401
         },
-        "observed_at": "2026-12-06T10:00:55.286123+00:00",
+        "observed_at": "2026-12-06T10:00:55.286123Z",
         "current": false,
         "status": "snapshot_only",
         "limit": "Outage behavior tested synthetically; no USBunmount, full live diagnostics or authenticatedfiledownload performed."
@@ -844,7 +881,7 @@
           "syntax": "PASS",
           "service_actions": 0
         },
-        "observed_at": "2026-12-06T10:13:23.909904+00:00",
+        "observed_at": "2026-12-06T10:13:23.909904Z",
         "current": false,
         "status": "snapshot_only",
         "limit": "Source/pin installed only; no module execution, backup/restore, journal/image operation or hardware qualification."
@@ -861,7 +898,7 @@
           "service_actions": 0,
           "restoration_activated": false
         },
-        "observed_at": "2026-12-06T11:08:05.412910+00:00",
+        "observed_at": "2026-12-06T11:08:05.412910Z",
         "current": false,
         "status": "snapshot_only",
         "limit": "Code/pin installation only; no module invocation, backup/restoration, image operation or hardware qualification."

@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## HTTP deadline safety assessment and duration decision — 2026-12-06T13:23:43.893053Z
+
+No HTTP application edits. A wrapper-only asynchronous alarm can doubleclose a raw descriptor during ownership transfer; virtual reuse also demonstrates risk to the local-control thread. FixedAstrahigh/read-onlyassessment confirms broader cancellation-safe cleanup/traversal/child handling plus explicit duration policy is needed. Existing12tests pass; no fixedcandidate/hardwareclaim. [Bounded proposal](HTTP-DEADLINE-PROPOSAL.md): 600s total public request,15s headers/bodyread, existingidle15/ZIP45+180 preserved. Downloads >10minutes would abort cleanly. Owner gate_b8f3e85e9218 pending; finalsourceattempt2 remains unconsumed, no reset. Main16: **13 Pi-source fixes + 1 local installer fix; 2 open**.
+
 ## Guardian timing source installed — 2026-12-06T13:11:10.515922Z
 
 Reviewed code `c08fd72` /5d770177 installed68a9controller, hash/syntaxPASS/ownermode preserved/protectedoriginal.140total/80trial/60reserve; full30activationwindow checkedafterstateI/O andatcommandadmission. Worker30passes; owner-authorizedfinalfixedreview22passes, no blockers. Earlierinterrupted1/BLOCKED2 and source2/2 retained, exceptionreview3consumed. No nmcli/curl/profile/settings/service/timertrigger/failover; nextnaturalinvocation source only. CooperativeOS/SD/NMlimits remainunqualified. Main16: **13 Pi-source fixes + 1 local installer fix; 2 open**.
@@ -266,3 +270,10 @@ Selector membership previously ranked ambiguous stronger SSIDs ahead of valid we
 Legacy shared-operation guard candidate (attempt 1/2): Stage09 prepare/recover now reuse protected coordinator operation_lock and require_idle, reject foreign unfinished/unknown journals and private backup mounts, and hold shared lock through internal restoration/final verification. Six focused synthetic tests pass, plus HTTP4/backup8/restore6/baseline8/provenance1/installer7; 40 passed, one root-only installer skip. Payload verifier passes. Candidate only; separate independent review pending. No Pi access/change, activation, hardware acceptance, commit or push. Main16 remains11 installed source fixes +1 local installer fix +4 open pending acceptance.
 
 Next: coordinator obtains separate fixed independent review of the staged tree; publication/live changes remain outside this worker task.
+
+
+## HTTP deadline safety assessment — 2026-12-06T13:14:17.620083+00:00
+
+Attempt1/2 stopped without application edits. The actual public wrapper accepted a modeled320-second request with10-second progress gaps; this is synthetic control flow, not a real socket timing result. Injecting a BaseException at the existing root ownership handoff registers the same FD for two closes. Other acquisition/cleanup windows need cancellation-safe design before an asynchronous alarm is suitable. No candidate, deployment, new bot review or hardware acceptance. Main16 remains13 installed source fixes +1 local installer +2 open. Baseline8/diagnostics3/provenance1 pass; payload verifier/status/diff pass. Verified base4f58209757d501304927409f6dc2350224dc8820, existing PR2 branch; no remote recheck. No Pi access/change in this task.
+
+Next: coordinator reassesses the smallest cancellation-safe ownership change before attempt2/2; no naive alarm wrapper publication.
