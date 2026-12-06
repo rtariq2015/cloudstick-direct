@@ -101,7 +101,16 @@ def inspect_backup(folder, verify=False):
 
                 after = os.fstat(f.fileno())
 
-            if before != after:
+            # Reading may update atime. Retain all other legacy stat fields,
+            # with nanosecond precision for modification/change detection.
+            stable_fields = (
+                "st_mode", "st_ino", "st_dev", "st_nlink", "st_uid",
+                "st_gid", "st_size", "st_mtime_ns", "st_ctime_ns"
+            )
+            if any(
+                getattr(before, field) != getattr(after, field)
+                for field in stable_fields
+            ):
                 raise ValueError("Archive changed")
 
             record["status"] = (

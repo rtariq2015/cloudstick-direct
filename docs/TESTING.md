@@ -1,5 +1,14 @@
 # Local validation — December 5, 2026
 
+## Catalog atime candidate — 2026-12-06T09:40:04.179183Z
+
+Focused command: `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_backup_catalog.py` (4 tests). Existing baseline/provenance/backup/restore and installer verify commands below were rerun under umask077 with bytecode disabled;27 tests pass total. `python3 tools/render_project_status.py --check` passes.
+
+Catalog atime defect reproduced deterministically (original focused suite: 3 passed, 1 failed) and fixed locally. Four focused tests pass, including atime-only verification, nine metadata mutations, wrong checksum and guards; baseline8/provenance1/backup8/restore6 also pass (27 total). Installer integrity verification passes. Candidate only, separate independent review/publication pending; no Pi access, real backup, restore or hardware tests. Website download deployment and its receipt remain unchanged; recovery HTTP remains candidate-only. Last verified local SHA64279e8; current candidate has no independent approval. Attempt1/2, prior budgets unchanged.
+
+Next: coordinator obtains fixed independent review, then handles scoped publication; no merge or live catalog operation in this task.
+
+
 ## 2026-12-06T02:49:43Z — Recovery HTTP review accepted; candidate only
 
 The fixed independent reviewer accepted commit 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690 (tree 6d367b471db8d293d375354f65c20116947f15f0) with no scoped blockers. Exact protected401/local200 behavior, closed error responses, redirect rejection, unchanged recovery guards and transitive hashes were verified. Selected local tests:27passes;no live recovery/hardware claim. Earlier download fix retained. Final coordinator receipt is factual reporting after the reviewed code tree; no extra review cycle. Candidate NOT deployed. Current bounded task ends at draftPR publication/owner review; earlier pending-review notes below are historical.

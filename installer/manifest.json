@@ -136,7 +136,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/backup_catalog.py": {
-    "sha256": "e21d790c37b391c16150b101372195ec7a2c924735a7856a05e70bb689c9244c",
+    "sha256": "6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24",
     "mode": 420
   },
   "opt/cloudstick-storage/backup_manager.py": {
