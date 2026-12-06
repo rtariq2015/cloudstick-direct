@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T18:04:34.699107Z",
+  "updated_at": "2026-12-06T18:12:13.246724Z",
   "development": {
     "milestone": "A-01 exact-endpoint local candidate; implementation 1/2, review 0/2; A-02 accepted",
-    "overall_status": "A-01 local candidate rejects redirects and closes HTTPError responses in coordinator/provisioner; 38 methods passed, one root-only skip. Independent A-01 acceptance pending. A-02 accepted source unchanged in draft PR #3; neither correction is merged or Pi-installed. Original board remains 14 closed/2 open; original FAT/whole-request HTTP limits remain.",
+    "overall_status": "Both findings from the latest audit have independently accepted source fixes in draft PR #3: A-02 ZIP response handling and A-01 exact-endpoint verification. A-01 worker validation: 38 passed and one root-only skip; independent validation: nine test methods and 16 memory scenarios passed. A-02 evidence remains separate. Neither fix is merged or installed on the Pi. Original writable-FAT and whole-request HTTP limitations remain.",
     "source_version": {
-      "git_sha": "181a420ab2276faa268b82732fcf7356b481302d",
-      "sha_semantics": "Last verified base at A-01 report preparation; A-01 changes staged locally, no publication by worker. A-02 exact reviewed source remains 3a75fe9/tree 1b2efa6d.",
+      "git_sha": "131a652c430294f4368443f55a10b83e918ec857",
+      "sha_semantics": "Exact independently reviewed A-01 source commit atop accepted A-02; subsequent changes record review/publication status only. Final reporting head is in PR #3 metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/zip-response-boundary",
-      "deployed_equivalence": "A-02 candidate is not installed on the Pi. Prior dated 43-file comparison and six protected-file limits remain historical evidence for the pre-fix deployment; no new device collection occurred.",
-      "latest_application_commit": "3a75fe9810623345ad12d325fe9576d9bec89307"
+      "deployed_equivalence": "A-01 and A-02 candidates are not installed on the Pi. Previous dated device hashes and six protected-file limits describe earlier deployment evidence; no fresh Pi collection or change occurred.",
+      "latest_application_commit": "131a652c430294f4368443f55a10b83e918ec857"
     },
     "pull_requests": [
       {
@@ -21,8 +21,8 @@
         "draft": true,
         "merged": false,
         "base_branch": "main",
-        "verified_head_sha": "3a75fe9810623345ad12d325fe9576d9bec89307",
-        "checks_at_verified_head": "Prior recorded PR3 state only; no remote recheck by A-01 worker. CodeRabbit skipped draft; Pullfrog not invoked; no current-head bot approval claimed."
+        "verified_head_sha": "131a652c430294f4368443f55a10b83e918ec857",
+        "checks_at_verified_head": "CodeRabbit previously skipped PR #3 because it is draft. Pullfrog not invoked; no new bot approval claimed. Final head/check evidence is recorded in PR metadata."
       },
       {
         "number": 2,
@@ -38,7 +38,7 @@
       }
     ],
     "active_tasks": [
-      "A-01 implementation complete locally; coordinator to obtain separate independent review before ordinary update to same draft PR #3."
+      "No active implementation or device operation; draft PR #3 awaits owner review."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -49,7 +49,8 @@
       "Refreshed existing local tests: 135 passed, one root-only skip, zero failures/errors; two additional checks passed",
       "Completed fixed-route source assessment of all 49 payload files and specified nonpayload code and tests",
       "Reconciled fresh Pi metadata and organized completed work, current focus and evidence limits",
-      "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed"
+      "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed",
+      "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3"
     ],
     "component_status": [
       {
@@ -60,7 +61,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -104,13 +105,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -129,11 +130,10 @@
       }
     ],
     "remaining_work": [
-      "Separate independent review of staged A-01 candidate, then coordinator scoped publication to same draft PR #3; no automatic merge or deployment.",
-      "A-01 acceptance pending; local redirect rejection/cleanup tests and checksum cascade complete.",
-      "Original FAT consistency and overall HTTP lifetime limits remain; full HTTP 2/2 exhausted.",
-      "Specific capability/qualification gaps: current BackupV1/reconstruction/activation workflow, fresh install, desktop helpers, captive-portal/failover/power-loss behavior.",
-      "Do not automatically repeat old labs or install dependencies."
+      "Owner reviews draft PR #3 containing both A-01 and A-02; merge and any Pi deployment require separate approval.",
+      "Original FAT consistency and whole-request HTTP duration limitations remain; the exhausted full-HTTP budget is unchanged.",
+      "Existing installer completion and spare-device qualification are future proposals, not approved implementation. Reuse its current foundation and preserve owner-specific configuration.",
+      "Specific current-version backup/recovery, desktop helpers, captive-portal/failover and power-loss gaps remain distinct from completed historical tests; no automatic repetition."
     ],
     "new_audit_findings": [
       {
@@ -145,7 +145,7 @@
           "installer/provision.py:289"
         ],
         "evidence": "Default urllib redirects can produce final 401/200 after an initial redirect. Backup executor uses coordinator verification; other gates still apply. Stage09's separate fix remains valid.",
-        "status": "Local source candidate fixed; independent acceptance pending; not published, merged or installed.",
+        "status": "Source correction accepted by independent review in draft PR #3; not merged or Pi-installed.",
         "runtime_failure_observed": false
       },
       {
@@ -162,9 +162,9 @@
     ],
     "current_open_source_findings": {
       "original_limitations": 2,
-      "new_static_application_findings": 1,
+      "new_static_application_findings": 0,
       "reporting_copy_issue_fixed": 1,
-      "additional_source_fix_accepted_not_merged": 1
+      "additional_source_fix_accepted_not_merged": 2
     },
     "automated_tests": [
       {
@@ -446,7 +446,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -838,26 +838,31 @@
         "reviewed_sha": "3a75fe9810623345ad12d325fe9576d9bec89307",
         "reviewed_tree": "1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b",
         "result": "ACCEPTED scoped candidate; no scoped findings across 11 paths. Actual gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T17:23:20.608532Z. Independently 15 existing methods and nine memory scenarios passed; three original failures reproduced. Five ZIP fixture methods blocked before assertions/six temporary-directory environment errors. Worker 41 passes remain separate. No hardware/deployment/merge acceptance."
+      },
+      {
+        "reviewer": "Fixed independent A-01 review",
+        "reviewed_sha": "131a652c430294f4368443f55a10b83e918ec857",
+        "reviewed_tree": "2bf9a73d9ba2bb36e5325da618a66f67d415a81a",
+        "result": "ACCEPTED scoped candidate; no blockers across 16 staged paths. Actual gpt-6.1-sol high/read-only/approval never; exit 0 at 2026-12-06T18:10:26.904802Z. Verification HTTP 4, legacy HTTP 4 and provenance 1 passed, plus 16 full-coordinator memory scenarios. Payload/status/diff checks passed. Review-tool sandbox write-tree refusal and two corrected audit-script errors disclosed; no source changes. Worker 38 passes/one skip are separate. No deployment/hardware/full-baseline/merge approval."
       }
     ],
     "defects_and_blockers": [
       "K-01 original: writable-FAT consistency unresolved; connected/writable requirement retained.",
       "K-02 original: whole-request lifetime uncapped; partial input protection installed/full HTTP 2/2 exhausted.",
-      "A-01 local redirect/cleanup correction awaits independent acceptance; synthetic original reproduction only, no live endpoint test.",
-      "A-02 source fix accepted in draft PR #3; working Pi remains unchanged, so deployed behavior is not corrected by publication.",
+      "A-01 and A-02 source corrections are accepted in draft PR #3; deployed Pi behavior remains unchanged until separately approved installation.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
       "Owner merge approval for draft PR #3 is pending; no automatic merge.",
-      "Any Pi deployment/service restart requires a separate exact approved scope.",
-      "A-01 bounded implementation/tests and independent review authorized; local candidate awaits review acceptance before coordinator publication. Prior exhausted budgets unchanged."
+      "Any Pi installation/service restart requires a separate exact approved scope.",
+      "Future installer completion, fresh-device qualification and new features require separate bounded scope; current audit fixes grant none."
     ],
-    "next_action": "Coordinator obtains separate independent A-01 review of staged tree; after acceptance handles authorized ordinary push/update to same draft PR #3. No merge or Pi action.",
-    "suggested_owner_prompt": "Continue the scoped A-01 independent review and existing draft PR #3 update; keep merge and Pi operations separate.",
+    "next_action": "Owner reviews draft PR #3 containing both accepted audit fixes. Decide merge separately, then prepare a bounded Pi update if wanted. Installer completion remains a future proposal; no automatic implementation or repeated labs.",
+    "suggested_owner_prompt": "Review PR #3 containing both audit fixes and prepare a bounded installation proposal for the working Pi; keep execution and future installer work separate.",
     "pi_modified": false,
-    "pi_activity": "No Pi access or modification in this task. Source/test/hash changes and local validation only; existing installations and dated observations remain separate.",
+    "pi_activity": "No Pi access or modification in either audit-fix task. Only local source, tests, integrity pins and reporting changed.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "A-01 implementation 1/2, review 0/2; A-02 implementation 1/2, review 1/2 retained. Original whole-request HTTP 2/2 exhausted; no reset.",
+    "attempt_budget_state": "A-01 implementation 1/2 and review 1/2; A-02 implementation 1/2 and review 1/2. All prior counters/consumed approvals retained; full-request HTTP 2/2 remains exhausted.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1700,13 +1705,28 @@
       "pull_request": 3
     },
     "verification_http_candidate": {
-      "status": "local candidate; independent acceptance pending",
+      "status": "accepted scoped source correction in draft PR #3; not merged or installed",
       "implementation_attempt": 1,
-      "review_cycles": 0,
+      "review_cycles": 1,
       "installed": false,
       "base_sha": "181a420ab2276faa268b82732fcf7356b481302d",
       "passed": 38,
-      "skipped": 1
+      "skipped": 1,
+      "review_attempts": 1,
+      "reviewed_tree": "2bf9a73d9ba2bb36e5325da618a66f67d415a81a",
+      "source_commit": "131a652c430294f4368443f55a10b83e918ec857"
+    },
+    "future_installer_proposal": {
+      "status": "owner interest recorded; future implementation not approved",
+      "goal": "Reproducible guided setup for another compatible Pi using the existing fresh installer and website/Control Center",
+      "sequence": [
+        "Complete and review current fixes",
+        "Establish a stable source/deployment baseline within separately approved scope",
+        "Complete existing installer configuration and setup guidance",
+        "Qualify on a spare Pi within separately approved hardware scope",
+        "Consider further features after stable reproducible installation"
+      ],
+      "boundaries": "Each installation supplies its own credentials, network and Tailscale authorization. No copying private configuration, new AI integration, paid service, replacement diagnostic engine or automatic installation. Coherent interface can reuse current website while services remain separate."
     }
   },
   "operational_health": {
