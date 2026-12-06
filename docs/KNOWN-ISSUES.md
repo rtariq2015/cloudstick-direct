@@ -1,5 +1,12 @@
 # Known issues and evidence gaps
 
+## 2026-12-06T20:44:36.179975Z — Installation helper review blocked
+
+PR #4 is merged. Installation package R1 was BLOCKED by independent review: a filesystem race can redirect a privileged write or accept a different file descriptor after validation. No Pi/transport action occurred. Final package correction2/2 is preparing; application source remains accepted and unchanged. Reviewer35passes/eight read-only fixture errors and two finding probes remain separate from package worker43passes. Package review1/2 consumed; no old source/review budget reset or automatic third package attempt.
+
+Earlier dated package-readiness records below are historical.
+
+
 ## 2026-12-06T20:33:01.889263Z — HTTP merged; installation preparing
 
 Owner explicitly approved merge and installation. PR #4 merged normally at2026-12-06T20:31:25Z as 4de75fc3fae1d213ab7f8f92969afa8834358267. The accepted cooperative HTTP source is on main; Pi installation has NOT occurred. Minimal private installation package preparation1/2 is underway, followed by separate fixed review and owner TTY authentication. No application correction or old-budget reset; implementation1/1 and review1/1 remain consumed. Prior87 worker passes/one skip and independent46 passes/41blocked methods/57 environment errors/one skip plus29 memory scenarios retain their exact source scope. CodeRabbit skipped draft; no fresh bot approval, Pullfrog not invoked. No Pi action in this merge/reporting step.

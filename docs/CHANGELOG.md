@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-06T20:44:36.179975Z — Installation helper review blocked
+
+PR #4 is merged. Installation package R1 was BLOCKED by independent review: a filesystem race can redirect a privileged write or accept a different file descriptor after validation. No Pi/transport action occurred. Final package correction2/2 is preparing; application source remains accepted and unchanged. Reviewer35passes/eight read-only fixture errors and two finding probes remain separate from package worker43passes. Package review1/2 consumed; no old source/review budget reset or automatic third package attempt.
+
+Earlier dated package-readiness records below are historical.
+
+
 ## 2026-12-06T20:38:41.728801Z — HTTP installation package ready
 
 Private R1 package prepared using existing transport/backup/rollback,43 synthetic tests passed. Two source targets only; fixed package review1/2 pending under retained install approval. No Pi/transport, source edits or budget reset. Runtime preimages/readiness unknown.
