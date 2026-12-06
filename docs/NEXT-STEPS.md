@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Partial HTTP input mitigation candidate — 2026-12-06T14:05:35.640404Z
+
+Owner-approved partial HTTP input mitigation candidate, attempt1/1: public request-line plus headers share one absolute15s window; public bulk body reads have a separate15s window. Raw socket refills use remaining time beneath one owned buffer. Idle15s and existing ZIP45+180 remain; auth, handlers and download lifetime are uncapped. Main findings remain14 fixed/2 open (HTTP overall and writable-FAT consistency). Original focused14:4 failures/10 passes; candidate14 plus baseline8/diagnostics3/provenance1 pass (26). Synthetic local evidence only; no Pi access/change, commit, push or hardware acceptance. Independent candidate review pending; CodeRabbit/Pullfrog prior-SHA results are historical.
+
+Next: Coordinator obtains the separate fixed independent review of the staged input-only candidate; no second automatic implementation attempt. Publication and website update remain coordinator-owned after acceptance; no merge or hardware work.
+
 ## HTTP final implementation stopped safely — 2026-12-06T13:34:06.843255Z
 
 Owner-approved600s/15s policy is **not implemented**. Sourceattempt2/2 produced no safecandidate and no application/test/payload changes. Virtualsubprocesspipe registration/authreader boundaries remain unresolved;12existingtestspass and2virtualdemonstrations are not deadlineacceptance. No newindependentreview, publicationofcode, website/Pi/network/service action. Bothsourceattemptsretainhistory; no automaticthird/reset. Ownerdispositiongate_5e435cbbf98e pending: provisionalbaselinewithknownlimitation orseparatelyscopedalternativeproposal. Main16: **13 Pi-source fixes + 1 localinstaller fix; 2 unresolved**.

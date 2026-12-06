@@ -1,5 +1,11 @@
 # Local validation — December 5, 2026
 
+## Partial HTTP input mitigation candidate — 2026-12-06T14:05:35.640404Z
+
+Owner-approved partial HTTP input mitigation candidate, attempt1/1: public request-line plus headers share one absolute15s window; public bulk body reads have a separate15s window. Raw socket refills use remaining time beneath one owned buffer. Idle15s and existing ZIP45+180 remain; auth, handlers and download lifetime are uncapped. Main findings remain14 fixed/2 open (HTTP overall and writable-FAT consistency). Original focused14:4 failures/10 passes; candidate14 plus baseline8/diagnostics3/provenance1 pass (26). Synthetic local evidence only; no Pi access/change, commit, push or hardware acceptance. Independent candidate review pending; CodeRabbit/Pullfrog prior-SHA results are historical.
+
+Next: Coordinator obtains the separate fixed independent review of the staged input-only candidate; no second automatic implementation attempt. Publication and website update remain coordinator-owned after acceptance; no merge or hardware work.
+
 ## Maintenance responsiveness candidate — 2026-12-06T12:17:34.893990Z
 
 Local maintenance responsiveness candidate, attempt1/2: one non-daemon repair thread, busy admission until thread completion, serialized state I/O and joined exit. Event-driven synthetic focused5 plus accepted-job6, baseline8, diagnostics3 and provenance1 pass (23 total); verifier passes. Original focused5 fails (3 failures, 2 errors). No Pi access/change, restart, installation, commit or push; runtime maintenance version remains unverified. Separate fixed independent review pending; main16 remains ten Pi-source fixes plus one local installer fix and five open.
