@@ -1,5 +1,11 @@
 # Open issues and missing evidence
 
+## Backup ownership candidate — 2026-12-06T10:04:30.999628Z
+
+Backup automatic recovery now requires this invocation to have durably written PREPARING and the journal kind, operation ID and image identity to match. Synthetic original run: 6 tests, 5 failures (including identity subcases); candidate: ownership6, diagnostics3, baseline8, catalog4, provenance1, backup8 and restore6 all pass (36 total); installer verify passes. Diagnostics auth fixture now mocks read_bytes and asserts interception; website source unchanged. Local candidate only, independent fixed review pending; no new Pi access/change, publication or hardware acceptance. Backup attempt1/2 and diagnostics fixture attempt2/2; prior budgets unchanged.
+
+Next: coordinator obtains independent fixed review of the exact staged tree, then handles authorized publication and separately scoped source update; never copy full candidate pin manifests onto Pi because recovery47dc and coordinator candidates may be uninstalled. No merge or actual backup/restore is authorized.
+
 ## Diagnostics fix applied to running website — 2026-12-06T10:00:55.286123+00:00
 
 Reviewed1eebc00/f504tree installed as websiteSHA256 `398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7`; private settings/downloadfix retained, originalcodebackedup. Website-only restart verifiedactive/running and expectedunauthenticatedHEAD401; no rollback.16selectedlocaltests and4independentpasses; original3outagefailures reproduced synthetically. NoactualUSBoutage/full diagnosticssuite/filedownload orhardwaretest. Three main fixes installed; onecandidate-only and12open of16mainitems. Nonblockingtestauth read_bytes isolation cleanup queued with next scopedbackuptransactionownership fix.

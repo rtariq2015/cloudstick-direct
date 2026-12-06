@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T10:00:55.286123Z",
+  "updated_at": "2026-12-06T10:04:30.999628Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Three main fixes installed on Pi: download integrity, catalog atime validation, and diagnostics during USB mount outages. Latest website hash/service verified; original code backups retained. Legacy recovery HTTP fix remains candidate-only; baseline provisional.",
+    "overall_status": "Three main fixes remain installed per dated receipts; backup ownership fix and legacy recovery HTTP remain candidate-only. Baseline provisional.",
     "source_version": {
-      "git_sha": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
-      "sha_semantics": "Accepted diagnostics code commit before live receipt; reporting head resolves from PR metadata/history.",
+      "git_sha": "162498b669406cc7c9c6430b147afc5be7fb20a0",
+      "sha_semantics": "Last verified local commit before ownership candidate/report preparation; no remote recheck.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f and other candidate components are not implied installed; no unified installed Git SHA."
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "Diagnostics application deployment complete. One-line test auth read_bytes isolation cleanup queued with next scoped backup rollback-ownership defect."
+      "Coordinator fixed independent review of staged backup ownership candidate; publication and any exact live source update remain coordinator tasks."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -47,7 +47,8 @@
       "Deterministic atime-only fstat regression reproduced invalid on original; local catalog excludes access time and retains mode/device/inode/link/owner/size plus nanosecond mtime/ctime checks. Only catalog candidate manifest/inventory hashes changed; no dependent engine pins exist.",
       "Catalog fix accepted exact501e4tree, committed65b21f8 and installed only backup_catalog.py on Pi. LiveSHA256 6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 and syntax verified, ownership/mode retained, original code backed up. No import/backup/restore/service action.",
       "Root diagnostics now dispatches before the unchanged USB mount/shared-folder gate in the local candidate. Original source returns503 in three synthetic cases (missing mount, permission failure, mounted root with missing shared folder); candidate returns200 with17 JSON results and zero USB descriptor opens. Focused3, baseline8 (including8 download subcases), catalog4 and provenance1 pass:16 tests; payload verifier passes. Diagnostic commands and status/staleness logic unchanged; subprocess, HTTP and system reads mocked. Attempt1/2; prior budgets unchanged. No Pi access/change, commit, push or deployment in this task. Candidate has no independent approval yet; historical CodeRabbit/Pullfrog reviews retain their original SHA limits. Last verified local SHA3cd1538e154f556b8f4caccf36fb6db858e5d02a on rtariq2015/milestone-0-baseline, draft PR2; no remote recheck. Website download fix remains deployed a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da; catalog remains deployed6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 from65b21f8; recovery47dc20f remains candidate-only. Dated49 original inventories remain historical; current device health unknown after snapshots. Next: coordinator obtains fixed independent review of the staged tree, then handles authorized publication and safe website update after acceptance; no merge or hardware qualification.",
-      "Diagnostics gate-only fix accepted exactf504tree, committed1eebc00 and deployed with privateconfig/downloadfix preserved. InstalledwebsiteSHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; website-only restart, active/running, expected unauthenticatedHEAD401, originalcodebackup. No realmountoutage or diagnosticssuite induced."
+      "Diagnostics gate-only fix accepted exactf504tree, committed1eebc00 and deployed with privateconfig/downloadfix preserved. InstalledwebsiteSHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; website-only restart, active/running, expected unauthenticatedHEAD401, originalcodebackup. No realmountoutage or diagnosticssuite induced.",
+      "Backup automatic recovery now requires this invocation to have durably written PREPARING and the journal kind, operation ID and image identity to match. Synthetic original run: 6 tests, 5 failures (including identity subcases); candidate: ownership6, diagnostics3, baseline8, catalog4, provenance1, backup8 and restore6 all pass (36 total); installer verify passes. Diagnostics auth fixture now mocks read_bytes and asserts interception; website source unchanged. Local candidate only, independent fixed review pending; no new Pi access/change, publication or hardware acceptance. Backup attempt1/2 and diagnostics fixture attempt2/2; prior budgets unchanged."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",

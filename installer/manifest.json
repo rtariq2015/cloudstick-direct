@@ -120,7 +120,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/backup-release-v1/backup_executor.py": {
-    "sha256": "d66f10f47fc46e1950ffd2016f7e736eaf97af162cc77a7349ee9c4caaea2ebb",
+    "sha256": "6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8",
     "mode": 420
   },
   "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": {
@@ -164,7 +164,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/restore-release-v1/pins.json": {
-    "sha256": "de99f5b6121d69635b345f68894cf162c794bb93874222cb1ad2c9212e1c7b65",
+    "sha256": "dad594d1a29995ecca01a9274b0d4a8c202cb0e3f04148fb4d6d37b0f0fa6ce5",
     "mode": 420
   },
   "opt/cloudstick-storage/restore-release-v1/restore_candidate.py": {

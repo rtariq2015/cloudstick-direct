@@ -134,7 +134,7 @@ def restore_services(c, m, safety, recovery, rec):
     save(c, rec, 'COMPLETED', services_restored=True)
 
 
-def perform_backup(c, m, safety, recovery, core, backup):
+def perform_backup(c, m, safety, recovery, core, backup, ownership=None):
     # Caller holds the persistent operation lock throughout backup and recovery.
     c['require_idle'](STATE)
     m['guard'](recovery)
@@ -165,6 +165,9 @@ def perform_backup(c, m, safety, recovery, core, backup):
         j = recovery.snapshot(work, recovery.BASE, recovery.UNITS, 0, active, recovery.image_id())
         rec = dict(kind='compressed-backup-v1', operation_id=op, image=j['image'], backup_verified=False)
         save(c, rec, 'PREPARING')
+        if ownership is not None:
+            # Claim only after the durable write returns; copy mutable image identity.
+            ownership.update(json.loads(json.dumps({k: rec[k] for k in ('kind', 'operation_id', 'image')})))
         # Everything required for service recovery is persistent before any service mutation.
         try:
             m['stop_before_mask'](recovery, recovery.UNITS, checkpoint=lockcheck)
@@ -242,13 +245,17 @@ def main():
             restore_services(c, m, safety, recovery, rec)
             print('RECOVERY_COMPLETE; backup publication status:', rec.get('backup_verified', False))
             return
+        ownership = {}
         try:
-            rec = perform_backup(c, m, safety, recovery, core, backup)
+            rec = perform_backup(c, m, safety, recovery, core, backup, ownership)
         except BaseException:
-            rec = read_transaction(c)
-            if rec is not None and rec['state'] != 'COMPLETED':
+            if ownership:
                 try:
-                    restore_services(c, m, safety, recovery, rec)
+                    rec = read_transaction(c)
+                    need(rec is not None and all(rec.get(k) == v for k, v in ownership.items()),
+                         'Transaction identity changed; local review required')
+                    if rec['state'] != 'COMPLETED':
+                        restore_services(c, m, safety, recovery, rec)
                 except BaseException as exc:
                     print('Automatic service recovery refused:', exc, file=sys.stderr)
             raise
