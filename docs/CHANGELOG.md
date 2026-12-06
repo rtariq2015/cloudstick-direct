@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-06T23:38:35.677091Z — Manual read-only patch validation next
+
+The cooperative HTTP source is merged in PR #4 but **not installed**. The latest updater attempt rolled back before replacement publication and restored metadata. A dated read-only snapshot at 23:11:05 UTC found original source hashes, private permissions and active website/expected HEAD401. Owner-provided checks then identified one mismatched patch containing unnecessary unchanged UI context. The narrowed patch passed fixed review; a diagnostic-only warning containment correction independently passed 31 mocked checks. Two reviewed diagnostic files were privately transferred with checksum verification. Next: owner runs the supplied **read-only in-memory transformation check**, then coordinator assesses installation readiness. No consumed updater replay; no USB, network or credential change. Test/review evidence remains synthetic, and current health after dated observations is unknown. CodeRabbit prior draft skip and Pullfrog non-invocation remain unchanged; no fresh bot approval. Existing owner continuation and all prior counters persist; no new approval requested.
+
 ## 2026-12-06T22:59:28.333467Z — Repaired private-home bundle accepted
 
 R11 repaired bundle independently ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION. Exact manifest/pins/checksums and247priorfiles match; actual run--check and shipped12receiptchecks pass. Private-home ACL cleanup corrections, restored unchanged receipt metadata and original review-document pins are verified. Fresh private upload/password retry is ready under existing owner instruction. No application installation confirmed yet; dated22:20originalsource/website verification remains latest. No publicsharing/USB/network/credential changes.

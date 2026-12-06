@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T23:00:59.435125Z",
+  "updated_at": "2026-12-06T23:38:35.677091Z",
   "development": {
-    "milestone": "Fresh private-home-compatible update uploaded; owner authentication pending",
-    "overall_status": "Accepted R11 fresh private upload completed with validated receipt and reached the actual sudo password cue. Owner authentication is pending in the fresh terminal. Application installation is NOT yet confirmed; no success receipt. Private staging file only has been created by this retry so far. Repaired bundle passed independent confirmation; previous consumed attempts preserved. USB/network/credentials unchanged.",
+    "milestone": "Cooperative HTTP merged; corrected updater ready for owner read-only validation",
+    "overall_status": "Latest protected update reached the updater, rolled back before replacement publication and restored metadata. Both original source hashes still match. One patch unnecessarily included unchanged website UI context; narrowed patch passed fixed independent review. Diagnostic warning containment independently passed 31 checks. Two checksum-verified private diagnostic files are staged for owner manual read-only in-memory transformation validation. Cooperative HTTP is NOT installed. No blind replay or new installation attempt.",
     "source_version": {
-      "git_sha": "f0c0e24a86289e214f8a9d246860de5c47af36c6",
+      "git_sha": "11bd2689c0e2a7d9072133b84f8020e3bbe4868f",
       "sha_semantics": "Latest verified project/report commit at preparation; application source remains b529660 and merge4de75fc. Subsequent report commit resolved from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Owner private sudo authentication, then accepted guarded update and verification in the fresh terminal."
+      "Owner runs checksum-verified read-only deployed transformation check; coordinator evaluates its fixed PASS/STOP output before installation."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -68,7 +68,8 @@
       "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
       "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z",
       "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed.",
-      "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending."
+      "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending.",
+      "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed."
     ],
     "component_status": [
       {
@@ -88,8 +89,8 @@
       },
       {
         "component": "HTTP/resource protection",
-        "status": "Independently accepted cooperative 600-second application budget and explicit public processing/output caps in draft PR #4.",
-        "remaining": "Owner disposition and separately authorized Pi installation; NOT merged/deployed. No exact wall-clock closure guarantee."
+        "status": "Cooperative 600-second application budget independently accepted and merged in PR #4.",
+        "remaining": "Not Pi-installed; corrected updater awaits owner read-only transformation validation. No exact wall-clock guarantee."
       },
       {
         "component": "Gadget/refresh/mount",
@@ -148,9 +149,9 @@
       }
     ],
     "remaining_work": [
-      "Decide whether to prepare one bounded maintenance procedure with targeted read-only ownership/writer evidence and explicit exclusion effects, or defer installation.",
-      "If separately approved, prepare and review a safe successor package before any Pi execution; preserve private settings/backups/USB state.",
-      "After HTTP disposition, separately scope existing installer; no release or hardware work is authorized."
+      "Validate the corrected full reverse transformation against actual deployed source without writing application files.",
+      "After a successful read-only check, finish the already authorized bounded installation and separately verify receipt, source and website health.",
+      "Then separately scope the existing fresh installer; no release or new hardware qualification is authorized."
     ],
     "new_audit_findings": [
       {
@@ -284,6 +285,16 @@
         "errors": 0,
         "evidence_class": "local_synthetic_and_owned_acl_fixtures",
         "details": "12newactual-methodmemory regressions+35retained selected helper/kernel cases. Separate11transportchecks pass. R9twooriginalfailures reproduced. Root/service/handoff effects mocked; localACLroundtripnotPicapability or separate-user access proof. No fullapplication suite rerun or Pi action."
+      },
+      {
+        "group": "R13 read-only diagnostic warning containment",
+        "passed": 31,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "command": "python3 -I -S -B test_quiet.py (private sidecar; mocked reads only)",
+        "limits": "Worker and independent reviewer each ran 31 grouped checks; separate runs, not 62 distinct tests. No actual deployed-source transformation or hardware acceptance.",
+        "scope": "R13 read-only diagnostic warning containment"
       }
     ],
     "test_refresh": {
@@ -1036,10 +1047,17 @@
         "sha_semantics": "Application baseline; private updater exactmanifestcc74aa68 verified.",
         "finished_at": "2026-12-06T22:57:20.769619Z",
         "result": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION.36manifest/37checksums/247priorfiles exact; actualrun--checkPASS and shipped12/12receiptchecksPASS. Restoredreviewdocs exact, R1metadata present, R10runtime/commands unchanged. Guardsabsent; conditionalruntimeauth/ACL/preimages, noPi/newupload or hardwareacceptance."
+      },
+      {
+        "reviewer": "R12 patch correction and R13 diagnostic fixed review",
+        "reviewed_sha": "3b3b5bd6db34a790b4ef04fe5285221c50e14a11fa90b1bf21881978b01fc103",
+        "sha_semantics": "Private updater payload hash, not application Git SHA. R13 diagnostic hash1a12aa78; application source b529660 unchanged.",
+        "finished_at": "2026-12-06T23:36:34.847013Z",
+        "result": "R12 transformation accepted; diagnostic SyntaxWarning disclosure blocked full R12. R13 diagnostic-only correction accepted for checksum transfer and owner READ-ONLY deployed transformation validation: independent31passes/no errors; runtime unchanged,353priorartifacts preserved. Not live installation/hardware acceptance."
       }
     ],
     "defects_and_blockers": [
-      "Updater package fixes independently accepted. Remaining live prerequisites: ownerauthentication/runtimeACL/preimage checks; no installation result yet.",
+      "HTTP installation pending actual read-only transformation validation. Original updater patch included unchanged UI context that differs on the device; corrected patch accepted locally, actual deployed transformation still unverified.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -1047,10 +1065,10 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Enter Pi account sudo password only at active cue in fresh terminal, then coordinator validates receipt and scoped verification; no typing after STOP or blind replay.",
-    "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
+    "next_action": "Owner runs the supplied checksum-verifying manual diagnostic command on the Pi and returns its fixed PASS/STOP output. Do not replay any consumed updater.",
+    "suggested_owner_prompt": "Paste the read-only diagnostic result; no password or private source text.",
     "pi_modified": true,
-    "pi_activity": "R11 private staging upload verified; root authentication pending. No new application/service/permission mutation is confirmed yet. Latest source/websiteverification remains22:20UTC.",
+    "pi_activity": "Latest attempted update briefly paused/restarted only the website and temporarily protected metadata, then rolled back/restored metadata without publishing replacements. Separate read-only snapshot at 23:11:05Z found original source hashes, private home permissions and active website/HEAD401. Subsequent owner read-only diagnostic confirmed original hashes and one mismatched patch. Current action transferred only two private diagnostic files; no application mutation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -1989,14 +2007,14 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R11 upload verified; fresh owner password pending",
-      "package_preparation_attempts": 12,
-      "review_attempts": 9,
+      "status": "Corrected patch/quiet diagnostic accepted; files transferred; owner read-only validation pending",
+      "package_preparation_attempts": 14,
+      "review_attempts": 11,
       "maximum_attempts": 2,
-      "execution_attempts": 3,
+      "execution_attempts": 4,
       "package_test_passed": 81,
       "package_test_skipped": 0,
-      "pi_modified": false,
+      "pi_modified": true,
       "source_or_hardware_acceptance": false,
       "review1_result": "BLOCKED",
       "review1_passed": 35,
@@ -2007,10 +2025,10 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 10,
+      "continuation_implementation_attempts": 12,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 8,
+      "continuation_review_attempts": 10,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
@@ -2035,7 +2053,7 @@
       "r8_independent_fixture_setup_errors": 27,
       "private_staging_uploaded": true,
       "application_installed": false,
-      "last_verification_at": "2026-12-06T22:20:04Z",
+      "last_verification_at": "2026-12-06T23:11:05Z",
       "owner_authentication_retry_requested": true,
       "r9_helper_acl_passed": 35,
       "r9_selected_transport_passed": 11,
@@ -2048,7 +2066,13 @@
       "repaired_bundle_checks_passed": 12,
       "r11_verdict": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION",
       "r11_independent_receipt_checks": 12,
-      "r11_private_stage_uploaded": true
+      "r11_private_stage_uploaded": true,
+      "execution4_result": "Reached updater; rollback and metadata restoration recorded, no replacement publication; original hashes verified.",
+      "r12_focused_passed": 16,
+      "r13_focused_passed": 31,
+      "r13_independent_passed": 31,
+      "r13_verdict": "ACCEPTED for private transfer and owner read-only validation only",
+      "diagnostic_transfer_verified": true
     }
   },
   "operational_health": {
