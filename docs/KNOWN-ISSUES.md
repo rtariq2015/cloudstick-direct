@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## Legacy recovery shared-lock source installed — 2026-12-06T12:36:05.920557Z
+
+Reviewed code `c288ab0` /36c5f604 installedStage091f1f/coordinatorf9fa/backuppin1dfa/actualrestorepinf0b0. Fullcodepin/syntaxPASS, protectedoriginal4files, livepinformat/unrelatedentriesretained. Sharedlock/foreigntransaction/private-mount admission nowguardslegacy prepare/recover through finalverification. Worker40pass1skip; independent7pass/25temp-envrecords distinct. No actualprepare/recover/backuprestore/journal/image/service oractivation. Main16: **12 Pi-source fixes + 1 local installer fix; 3 open**.
+
 ## Maintenance responsiveness source installed — 2026-12-06T12:23:56.621255Z
 
 Reviewed code `1760877` /b4099221 installedsourcec2998824, hash/syntaxPASS, originalownermode preserved/protectedbackup. Worker23passes, independent19passes/4baseline-temp-errors. One bounded job keeps requestloopavailable and prohibits overlap. No restart/socketactivation/livejob; sourceappliesnextnaturalstart, existingprocessversionunknown. Main16: **11 Pi-source fixes + 1 local installer fix; 4 open**.

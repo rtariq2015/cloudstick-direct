@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T12:28:37.174503Z",
+  "updated_at": "2026-12-06T12:36:05.920557Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Twelve of 16 main findings fixed: eleven source corrections installed on Pi and one installer-tool correction published. Four remain open. Latest maintenance responsiveness code takes effect on next natural process start; no restart/live job. Baseline remains provisional.",
+    "overall_status": "Thirteen of 16 main findings fixed: twelve source corrections installed on Pi and one installer-tool correction published. Three remain open: Guardian rollback timing, absolute HTTP request deadline and concurrent writable-FAT consistency. No live recovery/hardware qualification; baseline provisional.",
     "source_version": {
-      "git_sha": "19888ef6ceaa1ad18e98d878fd692575dc7b4663",
-      "sha_semantics": "Last verified local project commit before this uncommitted legacy guard candidate; no remote recheck.",
+      "git_sha": "c288ab064857c4131872c4dcedbb68b0ffaf5a5a",
+      "sha_semantics": "Verified published legacy-lock code commit before factual source-install receipt; reporting head appears in PR history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
-      "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA. Rollback durability code installed: storage_core24573e7c, coordinatorfcd2fed7, backup pins468562f2; actual restore pinsce9cadd1 retains original formatting and equals accepted JSON. Dated receipt 2026-12-06T11:40:19.261257Z. Maintenance accepted-job source installed as9b4b6416; no restart/livejob and currentprocessversion notverified. Backupexecutor now5ab79e99, actualrestorepin4cda7c1c with matchingreviewedJSON and retainedformat; receipt 2026-12-06T12:12:54.805211Z. Maintenance nowc2998824, replacing9b4 while retaining accepted-jobfix; no restart/livejob, existingprocessversion unknown."
+      "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA. Rollback durability code installed: storage_core24573e7c, coordinatorfcd2fed7, backup pins468562f2; actual restore pinsce9cadd1 retains original formatting and equals accepted JSON. Dated receipt 2026-12-06T11:40:19.261257Z. Maintenance accepted-job source installed as9b4b6416; no restart/livejob and currentprocessversion notverified. Backupexecutor now5ab79e99, actualrestorepin4cda7c1c with matchingreviewedJSON and retainedformat; receipt 2026-12-06T12:12:54.805211Z. Maintenance nowc2998824, replacing9b4 while retaining accepted-jobfix; no restart/livejob, existingprocessversion unknown. LegacysharedlockcodeinstalledStage091f1f7b79/coordinatorf9fa8654/backuppin1dfa27e9/actualrestorepinf0b0c1c0, allcodepinsPASS 2026-12-06T12:36:05.920557Z."
     },
     "pull_requests": [
       {
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "1760877acda3c41bae6228baa41ca4fa33c49b1c",
+        "verified_head_sha": "c288ab064857c4131872c4dcedbb68b0ffaf5a5a",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Legacy shared-operation guard candidate (attempt 1/2): Stage09 prepare/recover now reuse protected coordinator operation_lock and require_idle, reject foreign unfinished/unknown journals and private backup mounts, and hold shared lock through internal restoration/final verification. Six focused synthetic tests pass, plus HTTP4/backup8/restore6/baseline8/provenance1/installer7; 40 passed, one root-only installer skip. Payload verifier passes. Candidate only; separate independent review pending. No Pi access/change, activation, hardware acceptance, commit or push. Main16 remains11 installed source fixes +1 local installer fix +4 open pending acceptance."
+      "Record legacy shared-lock code installation, then address Guardian controller/rollback time budget with synthetic clocks and commands."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -61,7 +61,8 @@
       "Final logical attempt2/2 retains journal-before-receipt ordering. Explicit recover retains RECOVERY_COMPLETE for service recovery, labels backup_verified as archive verification recorded, and states receipt publication not checked. Catalog/restore still require the actual receipt; no new journal fields or republishing. Seven focused memory tests cover true/false explicit recovery with no receipt inspection and a receipt visible before directory-sync failure: durable verification precedes visibility, outer main raises, owned recovery runs and no BACKUP_COMPLETE prints. Fresh selected suites: focused7, ownership6, backup8, restore6, provenance1, catalog4, baseline8 (40 passes); verifier/status/diff pass. Prior38 and original three ordering failures are historical attempt1 evidence. Candidate NOT installed; nine Pi-source fixes + one local installer fix + six open unchanged. No Pi/network/service/hardware, commit/push or external review in this task. Separate fixed independent review pending; no automatic third implementation attempt.",
       "Receipt-order fix independently accepted447tree, publishedb234775 and installedexecutor5ab79e99 plus onlymatchinglivepinentry(actual4cda). Worker40passes; independentfocused7/provenance1pass,10tempfixtureerrors separate. Protectedoriginals/codepin/syntaxPASS, no actual backup/restore/journal/image/service actions.",
       "Local maintenance responsiveness candidate, attempt1/2: one non-daemon repair thread, busy admission until thread completion, serialized state I/O and joined exit. Event-driven synthetic focused5 plus accepted-job6, baseline8, diagnostics3 and provenance1 pass (23 total); verifier passes. Original focused5 fails (3 failures, 2 errors). No Pi access/change, restart, installation, commit or push; runtime maintenance version remains unverified. Separate fixed independent review pending; main16 remains ten Pi-source fixes plus one local installer fix and five open.",
-      "Maintenance responsiveness1760877 acceptedb409tree and installedc299source with protectedoriginal/hashsyntaxPASS. One boundednon-daemonjob/stateIOlock preservesresponsive requestloop and prohibits overlapping jobs. Worker23passes/independent19passes4temp-errors. No actualrestart/socketactivation/livejob; nextnaturalstart effect, existingprocessversionunknown."
+      "Maintenance responsiveness1760877 acceptedb409tree and installedc299source with protectedoriginal/hashsyntaxPASS. One boundednon-daemonjob/stateIOlock preservesresponsive requestloop and prohibits overlapping jobs. Worker23passes/independent19passes4temp-errors. No actualrestart/socketactivation/livejob; nextnaturalstart effect, existingprocessversionunknown.",
+      "Legacysharedlockc288ab0 accepted36c5tree and installedStage091f1f/coordinatorf9fa/backuppin1dfa/actualrestorepinf0b0. Protectedoriginal4file/codepin/syntaxPASS. Worker40pass1rootskip; independent7pass/25envrecords separate. No actualprepare/recover/backuprestore/service/image action."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -343,22 +344,29 @@
         "model_effort": "gpt-6.1-sol high; read-only; approval never",
         "finished_at": "2026-12-06T12:21:13.975387Z",
         "result": "ACCEPTED no scopedblockers. Focused5/accepted6/baseline4/diagnostics3/provenance1 independentlypass (19),4baseline-temp-errors; verifier/status/diffPASS. Worker23passes distinct. No livejob/runtime/hardware/mergeacceptance."
+      },
+      {
+        "reviewer": "Fixed independent legacy recovery shared-lock review",
+        "reviewed_sha": "c288ab064857c4131872c4dcedbb68b0ffaf5a5a",
+        "reviewed_tree": "36c5f604a53a4430af1b720193cc2b35775e46ca",
+        "model_effort": "gpt-6.1-sol high; read-only; approval never",
+        "finished_at": "2026-12-06T12:33:23.990931Z",
+        "result": "ACCEPTED no blockers. Independently7pass(twofocused/HTTP4/provenance1); fourfocusedmethods25temp-env-errors,zeroassertionfailures. Verifier/status/diff/exacttreePASS. Worker40pass1skip distinct. No realrecovery/hardware/merge acceptance."
       }
     ],
     "defects_and_blockers": [
       "Concurrent writable-FAT snapshot and incomplete-file risk.",
       "Absolute HTTP deadline; Guardian rollback timeout.",
-      "Legacy restoration operation lock.",
       "Historical/helper evidence gaps and physical qualification remain; eight installed software fixes do not establish hardware acceptance."
     ],
     "required_owner_approvals": [
       "Continued scoped software code fixes approved. Actual backup/restore/USB-image/network/auth changes, activation, hardware qualification and merge/release remain separately gated."
     ],
-    "next_action": "Coordinator: inspect staged legacy shared-operation guard candidate and obtain separate fixed independent review; no live restoration or merge.",
+    "next_action": "Reproduce controller work exhausting the parent timeout before rollback; introduce bounded trial time with reserved rollback time, preserve network/config/service behavior and verify with synthetic timing tests and separate review.",
     "suggested_owner_prompt": "Review the maintenance responsiveness candidate and continue only authorized scoped work; preserve runtime-version uncertainty and all live-operation gates.",
     "pi_modified": true,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset.",
-    "pi_activity": "Only reviewed maintenance source updated, c299 hash/syntax and original ownership/mode verified, protected original retained. No service restart/activation, authentication change, livejob or backup/restore/image operations. Existing process version unknown; source applies on next natural start.",
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset. Legacysharedlock implementation1/2, independentreview1/2, publication/install1/2 completed; guardedhash/owner/pinchecks beforewrites, no prior reset.",
+    "pi_activity": "Installed reviewed Stage09 shared-lock guard, coordinator hash and matching backup/restore code pins only. Code-pin hashes/syntax PASS, original four-file backup retained. No module execution, prepare/recover, service/journal/image/backup/restoration operations or activation.",
     "live_website_deployment": {
       "observed_at": "2026-12-06T10:00:55.286123+00:00",
       "reviewed_code_commit": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
@@ -390,9 +398,9 @@
     },
     "main_issue_counts": {
       "total": 16,
-      "fixed_installed": 11,
+      "fixed_installed": 12,
       "fixed_candidate_only": 0,
-      "open": 4,
+      "open": 3,
       "scope": "Main source-supported code/safety findings; excludes minor suggestions, missing historical material and hardware qualification.",
       "fixed_local_tool": 1
     },
@@ -548,6 +556,24 @@
       "live_job_executed": false,
       "runtime_activation_verified": false,
       "effective_on": "next natural process start",
+      "hardware_qualification": false
+    },
+    "live_legacy_recovery_lock_deployment": {
+      "observed_at": "2026-12-06T12:36:05.920557Z",
+      "reviewed_code_commit": "c288ab064857c4131872c4dcedbb68b0ffaf5a5a",
+      "installed_hashes": {
+        "/opt/cloudstick-storage/CloudStick_Storage_Stage09.py": "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624",
+        "/opt/cloudstick-storage/coordinator.py": "f9fa865488c14aa555b98e34ca89adcc60e0ccc49d9c74e7f7ddb2a131320e5f",
+        "/opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": "1dfa27e93c379b9cfd4fafa2d3e3a6654aea6a5fe83210ad8ce609d3794e32d8",
+        "/opt/cloudstick-storage/restore-release-v1/pins.json": "f0b0c1c0924ae6e1fa0645f46b5df666582ef6f92f2cf99f471ade623aa86937"
+      },
+      "all_code_pin_checks": "PASS",
+      "syntax": "PASS",
+      "protected_originals_retained": true,
+      "other_pin_entries_and_format_preserved": true,
+      "service_actions": 0,
+      "backup_or_restore_executed": false,
+      "restoration_activated": false,
       "hardware_qualification": false
     }
   },
@@ -856,6 +882,20 @@
         "current": false,
         "status": "snapshot_only",
         "limit": "No service restart/socketactivation/livejob; existingprocessversionunknown and correction applies nextnaturalstart."
+      },
+      {
+        "name": "installed_legacy_recovery_lock_code",
+        "evidence_class": "owner_authorized_code_pin_hash_and_syntax",
+        "value": {
+          "Stage09": "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624",
+          "all_code_pins": "PASS",
+          "syntax": "PASS",
+          "service_actions": 0
+        },
+        "observed_at": "2026-12-06T12:36:05.920557Z",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Code installation only; no actualprepare/recover/backuprestore/image orhardwarequalification."
       }
     ],
     "historical_observations": [
