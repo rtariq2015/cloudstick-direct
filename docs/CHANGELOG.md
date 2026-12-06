@@ -1,5 +1,10 @@
 # Project changelog
 
+## Directory blocker fixed directly — 2026-12-06T09:29:39.393878+00:00
+
+Owner-authorized check-and-fix identified website directory mode0775 and server mode0664. Removed only group-write bits and verified0755/0644 in the same trusted SSH command; owners retained. Pi modified only for these two permission bits. No source changes, service restart, deployment, USB/network/auth change or custom-helper work. Direct task completed; no application tests needed for a permission-only change. Earlier no-Pi-change entries are historical. Application fixes remain undeployed; baseline provisional.
+
+
 ## Fresh preflight: authenticated, directory refusal — 2026-12-06T09:22:49.575117+00:00
 
 The approved read-only check reached its effective-root parent-directory stage, confirming authentication succeeded. It stopped with `remote-error:parents:unsafe-parent:unknown`; exact ancestor/condition is not exported. No successful metadata result or deployment readiness. One invocation consumed; no retry/reset. No file replacement, permission change or service restart. Next is a separately bounded read-only ancestor metadata assessment, not password re-entry or automatic permission repair.
