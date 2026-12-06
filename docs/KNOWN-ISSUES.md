@@ -1,5 +1,12 @@
 # Known issues and evidence gaps
 
+## 2026-12-06T21:36:52.778643Z — Persistent cleanup-state finding
+
+R4 package review remains BLOCKED on one High cleanup/recovery integration defect: an initial lease-release failure can be forgotten by a later empty cleanup, permitting recovery with invalid original-file references. R5 is adding a persistent recovery-blocking latch and actual-main regressions. No Pi/transport/install action occurred; HTTP source is already accepted/merged. Independent11focused passes/three EROFS errors, five selected guards and four memory scenarios are separate from worker75passes. Owner continuation and earlier counters retained.
+
+Earlier dated entries below are historical.
+
+
 ## 2026-12-06T21:24:41.375610Z — Protected update review findings
 
 R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.

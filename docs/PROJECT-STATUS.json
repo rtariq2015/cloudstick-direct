@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:30:46.687820Z",
+  "updated_at": "2026-12-06T21:36:52.778643Z",
   "development": {
-    "milestone": "Corrected HTTP maintenance candidate R4; independent review pending",
-    "overall_status": "R4 installation-helper candidate corrects the three R3 review findings: final abort/deadline boundary, explicit pending-break lease release, and cleanup before recovery service calls. All75 local methods passed, zero skips/errors/failures, including real owned-kernel pending-break cleanup and descriptor-reuse checks. Separate fixed review is pending; no Pi/transport/install action. Accepted application source remains merged and unchanged. Owner-authorized continuation and all earlier counters retained.",
+    "milestone": "HTTP merged; persistent installation cleanup-state correction",
+    "overall_status": "R4 package review remains BLOCKED on one High cleanup/recovery integration defect: an initial lease-release failure can be forgotten by a later empty cleanup, permitting recovery with invalid original-file references. R5 is adding a persistent recovery-blocking latch and actual-main regressions. No Pi/transport/install action occurred; HTTP source is already accepted/merged. Independent11focused passes/three EROFS errors, five selected guards and four memory scenarios are separate from worker75passes. Owner continuation and earlier counters retained.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Targeted fixed independent R4 package review; installation remains pending acceptance and private owner TTY."
+      "Minimal R5 persistent fatal-cleanup latch and repeated-cleanup integration regressions; independent review follows."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -951,10 +951,17 @@
         "sha_semantics": "Merged application baseline; findings concern private installation transaction only.",
         "finished_at": "2026-12-06T21:22:58.736559Z",
         "result": "BLOCKED High: final abort/deadline check before commit; pending lease-break release handling; recovery subprocess ordering before lease cleanup. Independent36passed/25EROFS fixture errors/seven memory scenarios; worker61passes separate. No Pi/transport or source edits."
+      },
+      {
+        "reviewer": "R4 targeted fixed package review",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Application baseline; findings concern private maintenance helper only.",
+        "finished_at": "2026-12-06T21:35:15.765204Z",
+        "result": "BLOCKED High: repeated cleanup loses earlier descriptor-invalidating failure; actual main/Lease.close reproduction.11focused pass/three EROFS, five selected guards/four supplemental memory scenarios. Prior final abort/pending-break/ordinary recovery ordering corrected. Worker75 separate; no Pi/transport."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-01: R3 transaction review blocked on commit cancellation and lease cleanup/service ordering; scoped R4 correction underway. No package accepted/executed.",
+      "INSTALL-HTTP-01: R4 persistent cleanup error can be lost across retry; R5 minimal latch correction underway. No accepted/executed package.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -962,7 +969,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Complete targeted independent review, then execute one guarded owner-authenticated maintenance update if accepted and verify hashes/metadata/website before reporting installed.",
+    "next_action": "Correct persistent cleanup failure handling, validate normal and repeated-error paths, obtain fixed independent review, then one owner-authenticated installation if accepted.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1904,8 +1911,8 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R4 corrected candidate ready for independent review",
-      "package_preparation_attempts": 4,
+      "status": "R4 blocked one persistent recovery-state defect; R5 correction",
+      "package_preparation_attempts": 5,
       "review_attempts": 3,
       "maximum_attempts": 2,
       "execution_attempts": 0,
@@ -1922,7 +1929,7 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 2,
+      "continuation_implementation_attempts": 3,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
       "continuation_review_attempts": 2,
@@ -1931,7 +1938,12 @@
       "review2_verdict": "BLOCKED",
       "review2_passed": 36,
       "review2_fixture_errors": 25,
-      "review2_supplemental_memory": 7
+      "review2_supplemental_memory": 7,
+      "r4_review_verdict": "BLOCKED High",
+      "r4_review_focused_passed": 11,
+      "r4_review_EROFS": 3,
+      "r4_review_selected_guards": 5,
+      "r4_review_memory": 4
     }
   },
   "operational_health": {
