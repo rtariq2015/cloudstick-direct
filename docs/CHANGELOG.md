@@ -1,5 +1,10 @@
 # Project changelog
 
+## Corrected password handoff accepted — 2026-12-06T03:58:13.282474+00:00
+
+The separate owner-approved handoff repair completed within implementation2/2 and review2/2.15 offline fake tests passed. Final fixed reviewer accepted corrected R2 for ONE replacement read-only check; its run had13passes/2read-only-temp fixture errors, with both bodies inspected. Digest: `8c8d58a24fc597f4fb9df435371ea94b2627164ecfac42d7f75e89f0cd6a5091`. Remote program, delta and trusted transport are byte-identical to handoff R1; only local prompt timing changed in the correction. Exact successor approval is pending; prior conditional R1 approval was for rejected pins and no invocation occurred. No replacement Pi access, file changes or restart. No deployment/hardware acceptance.
+
+
 ## Read-only deployment preflight failed — 2026-12-06T03:41:12.679149+00:00
 
 The owner-approved R2 invocation returned a generic failure and no allowlisted metadata result. The exact cause is unknown because detailed output was suppressed. The one-shot authorization is consumed; no retry or counter reset. Reopening the existing terminal did not rerun it. No website file replacement or service restart occurred; neither fix is deployed. Next: bounded reassessment of authentication/prompt handoff and failure reporting before any proposed successor. Preparation/review budgets remain2/2.

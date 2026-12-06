@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T03:41:12.679149Z",
+  "updated_at": "2026-12-06T03:58:13.282474Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "One approved website read-only preflight failed without a sanitized result; single invocation consumed. No website fix deployed, no file replacement or service restart. Baseline remains provisional.",
+    "overall_status": "Password handoff helper repaired and independently accepted for one corrected replacement read-only preflight. Exact successor approval pending. No replacement invocation or deployment; baseline remains provisional.",
     "source_version": {
-      "git_sha": "2a6147c402bd20319e1cc1721e13d96bb9535a6b",
-      "sha_semantics": "Last verified reporting/source head before failed-preflight status receipt; final reporting commit resolves from PR history.",
+      "git_sha": "86d83e26d9d8e55e6b043934048607b27ced502e",
+      "sha_semantics": "Last verified repository reporting head before corrected handoff readiness receipt; final head in PR metadata/history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged."
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "2a6147c402bd20319e1cc1721e13d96bb9535a6b",
+        "verified_head_sha": "86d83e26d9d8e55e6b043934048607b27ced502e",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "None running. task_210b896f1838 failed; no preflight result; no retry permitted."
+      "Await exact corrected handoff R2 read-only approval: task_7eda85b5bad2, gate_804094c0bef6; no worker or Pi process running."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -39,7 +39,8 @@
       "Independent fixed consultation accepted download fix commit 083be6d / tree e3e6837 with no blocking findings; checked normal/pre-header/mid-stream/header-failure behavior, cleanup, tests and candidate hashes.",
       "Local recovery HTTP check accepts exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects; no live restore.",
       "One fixed independent review accepted recovery fix47dc20f/tree6d367b4 with no scoped blockers; exact status pairs, error closure, redirect rejection, guards and pin chain verified.",
-      "Prepared website-only minimal download-fix deployment proposal locally. Corrected remote entry, pi/root ownership metadata handling and bounded startup retry. R2 has14 offline fake tests; final fixed reviewer independently reran3 corrections and accepted ONE READ-ONLY PREFLIGHT only. No Pi access or restart during preparation."
+      "Prepared website-only minimal download-fix deployment proposal locally. Corrected remote entry, pi/root ownership metadata handling and bounded startup retry. R2 has14 offline fake tests; final fixed reviewer independently reran3 corrections and accepted ONE READ-ONLY PREFLIGHT only. No Pi access or restart during preparation.",
+      "Owner-approved bounded password-handoff reassessment complete. Fixed visible marker and safe error classifications, then stale-prompt-on-exit correction.15 offline tests passed; final independent review accepts corrected R2 for one replacement read-only check only. Remote program/read scope/transport unchanged from handoff R1."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -104,6 +105,13 @@
         "evidence_class": "offline_fake_transport_filesystem_service_tests",
         "details": "No live commands; local pin check passed. Independent reviewer reran3/3 correction tests and inspected stored14/14 result. Does not add application/hardware acceptance.",
         "skipped": 0
+      },
+      {
+        "scope": "Corrected password handoff R2, private sidecar",
+        "passed": 15,
+        "skipped": 0,
+        "evidence_class": "offline_fake_transport_and_PTY",
+        "details": "Four predecessor stale prompts reproduced and suppressed; live split-stream prompts retained. Independent full run13passed/2fixtureerrors due absent writable temp directory; those two test bodies inspected. Offline pins pass; no live connection."
       }
     ],
     "reviews": [
@@ -178,6 +186,13 @@
         "finished_at": "2026-12-06T03:14:46.312001Z",
         "result": "ACCEPTED FOR ONE READ-ONLY PREFLIGHT; no blockers to requesting exact approval. Package SHA256 05363e1cd5eafdde9aab425491293eda733bdc462bfcb23cecd3201f89d4ab7d. No deployment/restart/live-readiness acceptance. Review1 final exit/verdict unverified; source-confirmed helper issues addressed. Reviewed artifact is the pinned private-sidecar package, not a new review of this PR source SHA; SHA shown only as repository context.",
         "reviewed_sha": "c03d280ebb17683358b3362c68e0292c79b31194"
+      },
+      {
+        "reviewer": "Fixed independent corrected-handoff review",
+        "reviewed_sha": "86d83e26d9d8e55e6b043934048607b27ced502e",
+        "model_effort": "gpt-6.1-sol high; read-only; approval never",
+        "finished_at": "2026-12-06T03:56:37.205835Z",
+        "result": "Accepted ONE REPLACEMENT READ-ONLY PREFLIGHT for private package 8c8d58a24fc597f4fb9df435371ea94b2627164ecfac42d7f75e89f0cd6a5091; not a PR source review (SHA context only).13tests passed/2readonly-temp fixture errors; no scoped blockers. No deployment/hardware acceptance."
       }
     ],
     "defects_and_blockers": [
@@ -190,17 +205,18 @@
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred.",
       "Download-error corruption fixed and independently accepted in candidate only; running Pi unchanged. Concurrent writable-FAT consistency remains unresolved.",
       "Live website metadata/restart isolation still unknown; exact read-only preflight approval pending. Website-only rollout excludes the unqualified recovery path. Preparation/review budgets are2/2; no automatic third correction.",
-      "Approved R2 preflight returned generic failure; no allowlisted result. Exact cause unknown because detailed output was suppressed. One-shot authorization consumed; helper preparation/review budgets2/2. Password must not be typed at the returned shell."
+      "Approved R2 preflight returned generic failure; no allowlisted result. Exact cause unknown because detailed output was suppressed. One-shot authorization consumed; helper preparation/review budgets2/2. Password must not be typed at the returned shell.",
+      "Handoff stale-prompt blocker corrected and final-reviewed. Corrected R2 exact approval pending; old failed preflight receipt preserved. Live health/restart isolation still unknown."
     ],
     "required_owner_approvals": [
-      "Any successor transport/preflight requires explicit bounded reassessment and renewed exact approval; R2 one-invocation authorization is consumed. No receipt/counter reset.",
-      "Deployment, restart, merge and hardware qualification remain unapproved."
+      "Approve corrected handoff R2 exact digest 8c8d58a24fc597f4fb9df435371ea94b2627164ecfac42d7f75e89f0cd6a5091 for ONE replacement root read-only preflight. Earlier conditional approval named rejected R1; its zero invocation remains preserved.",
+      "No file replacement, service restart, deployment, merge or hardware work approved."
     ],
-    "next_action": "Reassess the private authentication/prompt handoff and failure reporting before proposing any successor preflight. Do not rerun R2 or type a password at the returned shell. No further automatic correction within exhausted preparation/review budgets.",
-    "suggested_owner_prompt": "Authorize one bounded reassessment of the failed preflight and private password handoff; preserve all prior attempts and stop before another Pi invocation.",
+    "next_action": "Approve corrected handoff R2 exact read-only package once; run via existing trusted transport with fixed private password prompt. Stop without retry on failure; no deployment.",
+    "suggested_owner_prompt": "Approve corrected CD-WEBSITE-PREFLIGHT-HANDOFF-20261206-R2, SHA256 8c8d58a24fc597f4fb9df435371ea94b2627164ecfac42d7f75e89f0cd6a5091, for one read-only check under recorded600second/16KiB limits; no changes or restart.",
     "pi_modified": false,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction.",
-    "pi_activity": "One read-only root preflight transport attempted and failed without allowlisted result. Exact failure cause unknown; no deployment/file replacement/restart path was invoked. Authentication/audit logs or atime may have changed if reached."
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset.",
+    "pi_activity": "No replacement connection during handoff repair. Earlier read-only preflight failed with no result; actual cause unknown. No website file replacement or service restart."
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
