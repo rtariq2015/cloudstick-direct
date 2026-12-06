@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Provisional baseline accepted and merged — 2026-12-06T16:03:36.907218Z
+
+The owner accepted the provisional source baseline with documented limitations and approved merging PR2. GitHub confirms merged commit3a3de898bb0e833a4635b32f47b51fab8bb66bd4 at2026-12-06T16:02:06Z; accepted head8cd1a598, normal merge preserves history. Main now contains the source, README and status. Main14closed/twoopen and separate qualification/capability gaps remain. No current-head checks at precheck; scoped local/independent evidence and historical bot-review limits retained. No Pi action, branch deletion, forcepush, protectionbypass, release or retryreset. This is owner acceptance of a provisional source baseline, not full production/hardware qualification.
+
+Next: Use main and this status as the accepted provisional baseline. Await the owner's next bounded maintenance/development request; no automatic further changes or hardware operations.
+
 ## Provisional baseline acceptance summary prepared — 2026-12-06T15:26:02.151688Z
 
 The approved source corrections and two partial safeguards are complete. [The baseline acceptance summary](BASELINE.md#decision-ready-for-the-owner) proposes a provisional source baseline with14main findings closed and2open, plus separate capability/hardware qualification gaps. Recent36selected local passes, scoped independent acceptance and normal individual/ZIP checks retain their exact limits; no fresh whole-suite or current-head bot approval claimed. Summary preparation changes documentation only; no Pi action, merge or release.

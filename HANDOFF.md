@@ -1,5 +1,26 @@
 # Baseline handoff
 
+## Owner-accepted provisional baseline — 2026-12-06T16:03:36.907218Z
+
+The owner accepted the documented **provisional source baseline** and authorized
+merging PR2. GitHub confirms [PR2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
+merged at 2026-12-06T16:02:06Z with merge commit
+`3a3de898bb0e833a4635b32f47b51fab8bb66bd4`, preserving the topic commit history.
+The accepted PR head was `8cd1a5981062d1c154c53e620f74ad9e77088cc8`.
+`main` is now the portable source/status baseline.
+
+Acceptance retains14closed/twoopen main findings, partial safeguards and all
+hardware/capability qualification limits in the summary below. It does not establish
+complete production qualification, a successful real backup/restoration or fresh
+installation, or elimination of concurrent-write/overall-HTTP limitations.
+No Pi operation, branch deletion, force push, protection bypass or release occurred
+as part of this merge. No current-head automated checks existed at the merge
+precheck; recorded scoped local/independent evidence and historical bot-review scope
+are unchanged. Further work requires a new bounded owner instruction.
+
+
+## Historical preparation and evidence
+
 This file was created during Milestone 0 on December 5, 2026. No original
 HANDOFF.md, START_ORCA.txt or import_final_update.py was found in bounded laptop
 discovery. This is not a reconstruction of their contents.

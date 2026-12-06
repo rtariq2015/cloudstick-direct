@@ -1,22 +1,16 @@
 # CloudStick Direct
 
-## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
-
-Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
-
-Next: Coordinator obtains separate fixed independent review of the exact staged tree; no worker publication or deployment. Preserve previous exhausted HTTP2/2 and completed input-only1/1 budgets; this mitigation uses implementation attempt1of2.
-
 **A USB drive for your equipment. A protected website for your files.**
 
 CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage device with remote, read-only browser access. Compatible equipment saves files as it would to a USB stick; authorized users browse and download them without installing CloudStick software on the host.
 
-[Latest project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Draft baseline PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
+[Latest project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Merged baseline PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
 
 > **Development prototype — December 6, 2026**
 >
 > Existing USB storage, website and remote access have historical working-device verification. Thirteen tracked software corrections are installed on the Pi, one installer-tool issue is fixed, and two main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
 >
-> **Where to find current work:** development and status updates are collected in **draft PR #2**, on `rtariq2015/milestone-0-baseline`. The default branch stays unchanged until the owner approves a merge.
+> **Accepted source baseline:** the owner accepted the provisional baseline and [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) is merged into `main`. Current status and source are available here. This is not a production release.
 
 ## A look at the website
 
@@ -68,10 +62,10 @@ The reviewed observed-change download safeguards are installed: individual downl
 |---|---|
 | Source recovery | 49 selected original payload paths reconciled across two dated collections; not an atomic whole-device snapshot |
 | Confirmed software findings | **13 source fixes installed on Pi + 1 installer-tool fix; 2 open** — see [current status](docs/PROJECT-STATUS.md) |
-| Latest installed correction | Wi-Fi trial budget reserves rollback time; source verified, no failover triggered |
-| Automated validation | Latest Wi-Fi correction: **30 selected local passes; 22 independent passes**; independent review accepted the scoped change |
+| Latest installed safeguards | Header/body input limits and observed-change download checks; normal individual/ZIP downloads verified |
+| Scoped validation | Latest safeguards: **36 selected local passes**; independent review accepted,22 methods plus30 supplemental memory scenarios passed;14 methods blocked by sandbox fixtures |
 | External reviews | CodeRabbit and Pullfrog findings are recorded against their reviewed commits; no fresh current-head approval claimed |
-| Baseline publication | One open draft PR; no automatic merge or release |
+| Baseline publication | **Owner accepted; PR #2 merged into main**. No production release or new Pi change from merging |
 | Hardware acceptance | Physical backup, restoration and fresh installation remain unqualified |
 
 The [HTTP deadline policy](docs/HTTP-DEADLINE-PROPOSAL.md) is approved, but implementation stopped safely after two attempts without a code candidate. HTTP lifetime and writable-FAT consistency remain unresolved. A separately owner-approved input-only15s header/body mitigation has passed independent review and is installed on the Pi. Source hash, syntax, website service and authentication challenge were verified; it does not cap authentication, handler work or download lifetime.

@@ -1,5 +1,11 @@
 # Evidence-driven roadmap
 
+## Provisional baseline accepted and merged — 2026-12-06T16:03:36.907218Z
+
+The owner accepted the provisional source baseline with documented limitations and approved merging PR2. GitHub confirms merged commit3a3de898bb0e833a4635b32f47b51fab8bb66bd4 at2026-12-06T16:02:06Z; accepted head8cd1a598, normal merge preserves history. Main now contains the source, README and status. Main14closed/twoopen and separate qualification/capability gaps remain. No current-head checks at precheck; scoped local/independent evidence and historical bot-review limits retained. No Pi action, branch deletion, forcepush, protectionbypass, release or retryreset. This is owner acceptance of a provisional source baseline, not full production/hardware qualification.
+
+Next: Use main and this status as the accepted provisional baseline. Await the owner's next bounded maintenance/development request; no automatic further changes or hardware operations.
+
 Latest (2026-12-06T15:00:12.957896Z): observed-change safeguards reviewed and installed; continuous-writable requirement retained. Next boundary is owner provisional-baseline disposition; no automatic further FAT/HTTP redesign or hardware tests.
 
 ## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
