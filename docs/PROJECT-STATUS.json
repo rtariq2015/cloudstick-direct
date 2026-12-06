@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T03:16:26.887079Z",
+  "updated_at": "2026-12-06T03:41:12.679149Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Two scoped candidate fixes remain tested and reviewed but not deployed. Website-only deployment preparation reached an accepted exact read-only preflight package; owner approval for that live preflight is pending. Full baseline remains provisional.",
+    "overall_status": "One approved website read-only preflight failed without a sanitized result; single invocation consumed. No website fix deployed, no file replacement or service restart. Baseline remains provisional.",
     "source_version": {
-      "git_sha": "c03d280ebb17683358b3362c68e0292c79b31194",
-      "sha_semantics": "Verified PR source/reporting head at this status preparation; final reporting commit resolves from PR metadata/history.",
+      "git_sha": "2a6147c402bd20319e1cc1721e13d96bb9535a6b",
+      "sha_semantics": "Last verified reporting/source head before failed-preflight status receipt; final reporting commit resolves from PR history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged."
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "c03d280ebb17683358b3362c68e0292c79b31194",
+        "verified_head_sha": "2a6147c402bd20319e1cc1721e13d96bb9535a6b",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Await exact owner approval for one read-only website deployment preflight (task_210b896f1838, gate_eafb635ed15c). No worker or remote process active."
+      "None running. task_210b896f1838 failed; no preflight result; no retry permitted."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -189,17 +189,18 @@
       "Resource/capability/dependency gaps; physical qualification incomplete.",
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred.",
       "Download-error corruption fixed and independently accepted in candidate only; running Pi unchanged. Concurrent writable-FAT consistency remains unresolved.",
-      "Live website metadata/restart isolation still unknown; exact read-only preflight approval pending. Website-only rollout excludes the unqualified recovery path. Preparation/review budgets are2/2; no automatic third correction."
+      "Live website metadata/restart isolation still unknown; exact read-only preflight approval pending. Website-only rollout excludes the unqualified recovery path. Preparation/review budgets are2/2; no automatic third correction.",
+      "Approved R2 preflight returned generic failure; no allowlisted result. Exact cause unknown because detailed output was suppressed. One-shot authorization consumed; helper preparation/review budgets2/2. Password must not be typed at the returned shell."
     ],
     "required_owner_approvals": [
-      "Approve only CD-WEBSITE-DEPLOY-20261206-R2 exact pinned read-only root preflight (600seconds,16KiB sanitized output,one invocation,no retry). This does not approve file replacement or service restart.",
-      "Full Milestone0 acceptance, merge, live deployment and hardware qualification remain separately gated."
+      "Any successor transport/preflight requires explicit bounded reassessment and renewed exact approval; R2 one-invocation authorization is consumed. No receipt/counter reset.",
+      "Deployment, restart, merge and hardware qualification remain unapproved."
     ],
-    "next_action": "Owner approves the exact accepted R2 read-only preflight; coordinator runs it once through existing trusted transport with private owner authentication if needed, then evaluates the actual website service prerequisites. No deployment until a concrete mutation package is approved.",
-    "suggested_owner_prompt": "I approve the one read-only preflight in CD-WEBSITE-DEPLOY-20261206-R2, PACKAGE.json SHA256 05363e1cd5eafdde9aab425491293eda733bdc462bfcb23cecd3201f89d4ab7d, with the recorded one-invocation/600second/16KiB limits. No file changes or restart.",
+    "next_action": "Reassess the private authentication/prompt handoff and failure reporting before proposing any successor preflight. Do not rerun R2 or type a password at the returned shell. No further automatic correction within exhausted preparation/review budgets.",
+    "suggested_owner_prompt": "Authorize one bounded reassessment of the failed preflight and private password handoff; preserve all prior attempts and stop before another Pi invocation.",
     "pi_modified": false,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed.",
-    "pi_activity": "No Pi access, file modification or service restart during website deployment preparation; both application fixes remain NOT deployed."
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction.",
+    "pi_activity": "One read-only root preflight transport attempted and failed without allowlisted result. Exact failure cause unknown; no deployment/file replacement/restart path was invoked. Authentication/audit logs or atime may have changed if reached."
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",

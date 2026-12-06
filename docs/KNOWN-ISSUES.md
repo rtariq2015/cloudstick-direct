@@ -1,5 +1,10 @@
 # Open issues and missing evidence
 
+## Read-only deployment preflight failed — 2026-12-06T03:41:12.679149+00:00
+
+The owner-approved R2 invocation returned a generic failure and no allowlisted metadata result. The exact cause is unknown because detailed output was suppressed. The one-shot authorization is consumed; no retry or counter reset. Reopening the existing terminal did not rerun it. No website file replacement or service restart occurred; neither fix is deployed. Next: bounded reassessment of authentication/prompt handoff and failure reporting before any proposed successor. Preparation/review budgets remain2/2.
+
+
 ## Website deployment preparation — 2026-12-06T03:16:26.887079+00:00
 
 Website-only R2 package passed14 offline fake tests. Final fixed read-only reviewer accepted its exact pinned transport for ONE READ-ONLY PREFLIGHT, independently reran3 correction tests, and found no blockers to requesting that approval. Package digest: `05363e1cd5eafdde9aab425491293eda733bdc462bfcb23cecd3201f89d4ab7d`. No Pi access, file replacement or service restart occurred. Live prerequisites remain unknown. Recovery-related deployment is excluded. Exact preflight approval is pending; this is not deployment readiness. Preparation/review2/2; no prior budget reset.
