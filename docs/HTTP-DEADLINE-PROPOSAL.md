@@ -1,5 +1,7 @@
 # HTTP deadline — bounded scope proposal
 
+Current decision 2026-12-06T19:54:42.281818Z: a different [cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md) is proposed, pending owner approval for one implementation and one review. The earlier full-deadline attempts below remain2/2 exhausted; no implementation or reset occurred.
+
 Latest receipt (2026-12-06T14:18:41.002361Z): input-only15s protection is independently accepted and installed; exact source/syntax/service/HEAD401 verified. This does not implement the600s whole-request policy. No live timing or authenticated-download test; worker26pass and independent22pass/4sandbox-errors remain distinct.
 
 Proposal ID: **CD-HTTP-DEADLINE-SCOPE-20261206-R1**. Prepared 2026-12-06T13:22:03.485193Z (UTC). **Owner approved 2026-12-06; final source attempt2/2 stopped without implementation.**

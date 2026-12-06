@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-06T19:54:42.281818Z — USB disposition and bounded HTTP alternative proposed
+
+One fixed read-only architecture assessment of source7b3079d completed at 2026-12-06T19:50:26.235396Z, actual gpt-6-astra/high, exit0. No code edits, tests, source execution, Pi or network actions. It proposes a cooperative 600-second public-request budget with bounded authentication/traversal/status/output and ordinary cleanup; no asynchronous alarm or exact wall-clock guarantee. Proposal CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 requests ONE local implementation and ONE fixed review, preserving old HTTP2/2 exhaustion; gate gate_2077d32aaa08 pending. USB connected/writable normal operation and previously accepted residual risk remain, with installed change guards and no claimed snapshot guarantee. Installer work follows this disposition; no automatic redesign, repeated audit or Pi action.
+
 ## 2026-12-06T19:16:00.905458Z — Audit fixes installed and verified
 
 Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.

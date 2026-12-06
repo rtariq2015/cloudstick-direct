@@ -1,16 +1,13 @@
 # Next steps and priorities
 
-Updated 2026-12-06T19:16:00.905458Z. The approved audit-fix merge and Pi installation are complete.
+Updated 2026-12-06T19:54:42.281818Z. Owner asked to settle USB/HTTP before installer work.
 
-1. Define the bounded completion scope for the existing installer, reusing the stable source and current installation logic.
-2. Plan supported Desktop and Headless setup paths: graphical entry for desktop; guided terminal/SSH entry for headless, sharing one installer core. Each owner supplies their own accounts, credentials and Tailscale authorization.
-3. Separately authorize a labelled test release and spare-Pi qualification. Keep fresh installation distinct from updates to an existing working device.
-4. Add features after reproducible installation is qualified. No new implementation, release or hardware operation is automatic.
+1. Decide [the concrete HTTP cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md): one local implementation and one fixed independent review; no old-attempt reset.
+2. Retain USB connected/writable normal operation, existing guards and previously accepted residual consistency risk. No small patch can supply a consistent snapshot under that requirement; no new acknowledgement is requested.
+3. After HTTP disposition, separately scope the existing basic installer, test release and spare-Pi qualification.
 
-Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.
+The proposed 600-second budget stops new application work/writes after expiry through cooperative checks and bounded operations. It is not exact wall-clock socket closure during OS/C/process stalls. New public caps and failure behavior are listed in the proposal. If the single implementation or review fails, stop; no automatic extra cycle. Publication, if accepted, is a draft PR only; Pi deployment and merge remain separate.
 
-Original writable-FAT and whole-request HTTP limitations remain. Keep completed historical tests as evidence; no blanket repeat queue or counter resets.
+Suggested owner prompt: Approve CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 for one local implementation and one fixed review, retaining all previous counters.
 
-Suggested owner prompt: Prepare the bounded installer-completion plan and spare-Pi/test-release qualification scope, preserving the working Pi.
-
-[Current status](PROJECT-STATUS.md), [known issues](KNOWN-ISSUES.md), [testing](TESTING.md), [roadmap](ROADMAP.md).
+[Status](PROJECT-STATUS.md), [known issues](KNOWN-ISSUES.md), [installed evidence](DEPLOYED-BASELINE.md).

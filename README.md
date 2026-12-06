@@ -43,7 +43,7 @@ Stored files are read-only through the website. Normal USB stays writable; safe 
 
 ## What needs attention
 
-The ZIP response and redirect-verification fixes are merged and installed on the reference Pi, with selected hashes, syntax, integrity pins and website health verified. Writable-FAT consistency and overall request duration remain known limitations. Current full-workflow and fresh-device qualification gaps are recorded separately.
+The ZIP response and redirect-verification fixes are merged and installed on the reference Pi, with selected hashes, syntax, integrity pins and website health verified. Writable-FAT consistency remains an accepted operating limitation for connected/writable use. A [bounded cooperative HTTP deadline](docs/HTTP-COOPERATIVE-PROPOSAL.md) is proposed, not implemented. Current full-workflow and fresh-device qualification gaps are recorded separately.
 
 See [focus](docs/NEXT-STEPS.md) and [findings](docs/KNOWN-ISSUES.md). Completed labs are not automatically repeated.
 

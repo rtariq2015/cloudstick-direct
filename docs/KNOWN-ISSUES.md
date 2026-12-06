@@ -1,14 +1,14 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T19:16:00.905458Z. A-01/A-02 are merged, installed and selected-file verified. The launcher cleanup blocker was corrected and accepted under the owner-approved exception. Original two broader limitations remain.
+Updated 2026-12-06T19:54:42.281818Z. Audit fixes remain installed. USB is an accepted operating limitation; the cooperative HTTP proposal is not implemented.
 
 ## Current source findings
 
 | ID | Severity / status | Source evidence and effect |
 |---|---|---|
 | INSTALL-01 | Resolved for this update | Owner-approved R3 cleanup exception passed scoped review; update completed with validated receipt and separate verification. Prior blocked packages remain retired. |
-| K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
-| K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
+| K-01 | Accepted operating limitation; retained risk | Host-writable FAT plus Pi read-only access has no consistent-snapshot guarantee. Owner requires connected/writable operation; installed guards reduce detected failures only. No new small fix or repeated acknowledgement. |
+| K-02 | Alternative proposed; owner decision pending | Whole-request HTTP limit remains unimplemented. [Cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md) requests one new implementation/review allowance with explicit caps; old2/2 remains exhausted. Not exact wall-clock closure. |
 | A-01 | Merged and installed; PR #3 | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) reject redirects and close HTTPError responses. Direct protected-401/local-200 predicates and other gates remain. 38 worker passes/one skip; independent review accepted. Installed and selected-file verified at 2026-12-06T19:14:28.276619Z. |
 | A-02 | Merged and installed; PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Installed and selected-file verified at 2026-12-06T19:14:28.276619Z. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |

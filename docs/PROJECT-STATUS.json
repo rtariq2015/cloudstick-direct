@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T19:16:00.905458Z",
+  "updated_at": "2026-12-06T19:54:42.281818Z",
   "development": {
-    "milestone": "A-01 exact-endpoint local candidate; implementation 1/2, review 0/2; A-02 accepted",
-    "overall_status": "Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.",
+    "milestone": "USB operating-limit disposition and cooperative HTTP alternative decision",
+    "overall_status": "A-01/A-02 remain merged, installed and selected-file verified. Current task performed one read-only source assessment, with no code edits or Pi actions. USB remains connected/writable with installed guards and previously accepted consistency risk. A bounded cooperative 600-second HTTP alternative is proposed, not implemented; explicit owner decision is needed for ONE additional implementation and ONE review, preserving old HTTP2/2 exhaustion.",
     "source_version": {
-      "git_sha": "6b996d151ae8539ff7abe6486e22f2770b1dd1ad",
-      "sha_semantics": "Last verified main HEAD before this factual installation-completion report; application corrections merged as 76e7e77. Resolve reporting SHA from GitHub history.",
+      "git_sha": "7b3079d74ece7e81deea36a1a7428d1888718f42",
+      "sha_semantics": "Verified current source assessed before this factual proposal/report update; no application changes in this task.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
       "deployed_equivalence": "A-01/A-02 four-file update separately verified at 2026-12-06T19:14:28.276619Z. Website and restore-pin file retain private/formatting variants with validated hashes; coordinator and backup pins match reviewed public candidate. This is selected-file installation evidence, not a whole-device release stamp.",
@@ -40,7 +40,7 @@
       }
     ],
     "active_tasks": [
-      "Current approved merge/install task completed; no active implementation or device operation."
+      "Read-only assessment completed. Native task task_39034d9e15b0 blocked by owner gate gate_2077d32aaa08; no active implementation or Pi operation."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -134,10 +134,9 @@
       }
     ],
     "remaining_work": [
-      "Separately scope completion of the existing basic installer for supported desktop/headless setups; no replacement application or diagnostic engine.",
-      "Prepare a clearly labelled test release and a separately approved spare-Pi qualification plan before new features.",
-      "Original writable-FAT consistency and whole-request HTTP limits remain; full-HTTP attempts stay exhausted.",
-      "Keep completed historical backup/recovery evidence; repeat a test only for a specific changed version or unresolved requirement."
+      "Decide CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1: one implementation plus one fixed review; cooperative application deadline with explicit new bounds, not exact wall-clock closure.",
+      "USB needs no new small patch or repeated risk acknowledgement under the retained connected/writable requirement. Consistency risk remains an accepted limitation, not a solved snapshot problem.",
+      "Finish this USB/HTTP disposition before separately scoping the existing basic installer, test release and spare-Pi qualification."
     ],
     "new_audit_findings": [
       {
@@ -861,24 +860,29 @@
         "reviewer": "Owner-approved R3 cleanup exception review",
         "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
         "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, actual fixed gpt-6.1-sol high/read-only/approval never, exit0 at 2026-12-06T18:46:45.226286Z. Manifest87598676 and runner0cedebb8; remote apply unchanged. Independent28 passes/eight EROFS fixture errors before assertions, including both descendant fixtures; worker36 passes and original R2 reproduction remain separate. All pins/preservation checks passed. No reviewer live/hardware test."
+      },
+      {
+        "reviewer": "Focused HTTP/USB architecture assessment",
+        "reviewed_sha": "7b3079d74ece7e81deea36a1a7428d1888718f42",
+        "result": "Actual fixed gpt-6-astra high/read-only/approval never, exit0 at 2026-12-06T19:50:26.235396Z. Cooperative application deadline judged implementable with bounded changes in server/authentication and explicit caps; no exact wall-clock guarantee. USB has no small consistency fix under retained requirement. Source inspection only, no tests, edits, source execution, Pi or network action. This is feasibility advice, not candidate acceptance."
       }
     ],
     "defects_and_blockers": [
-      "K-01 original: writable-FAT consistency unresolved; connected/writable requirement retained.",
-      "K-02 original: whole-request lifetime uncapped; partial input protection installed/full HTTP 2/2 exhausted.",
+      "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
+      "K-02: whole-request HTTP limit unimplemented. One cooperative alternative proposed in HTTP-COOPERATIVE-PROPOSAL.md; old attempts2/2 remain exhausted, new allowance pending.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "No approval is needed to complete this already approved installation report.",
-      "Future installer development, release publication and spare-device hardware qualification need their own bounded scope; no automatic implementation or release.",
-      "No automatic further full-HTTP retry, storage redesign or new feature work."
+      "Approve one cooperative HTTP implementation attempt and one fixed review under CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1; native gate gate_2077d32aaa08.",
+      "Proposal changes include bounded listings/config/output and silent closure on total expiry; application budget is not an exact wall-clock cutoff.",
+      "No new USB risk acknowledgement is requested; no automatic Pi deployment, merge, installer development, release or hardware test."
     ],
-    "next_action": "Define a bounded milestone to finish the existing installer and its desktop/headless setup flow, with synthetic tests and a separate spare-Pi qualification/test-release plan. Preserve this working Pi.",
-    "suggested_owner_prompt": "Prepare the bounded plan for completing the existing basic CloudStick installer, desktop/headless setup, test release and spare-Pi testing; preserve the working Pi.",
-    "pi_modified": true,
-    "pi_activity": "Yes: exactly four source/pin files replaced with protected backups; cloudstick-direct-ui.service restarted and selected health verified. Private settings preserved. No USB/gadget/refresh/image/mount/network/credentials changes, real backup/restore or fresh installer execution.",
+    "next_action": "Owner decides gate_2077d32aaa08 for the concrete cooperative HTTP alternative. If approved, implement once locally, test, independently review once and publish an accepted draft PR; no automatic retry or Pi change.",
+    "suggested_owner_prompt": "Approve CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1: one local implementation and one independent review, preserving old attempts and the USB connected/writable accepted-risk decision.",
+    "pi_modified": false,
+    "pi_activity": "No Pi access or modification during this read-only assessment/proposal. Both audit fixes remain installed per dated 19:14UTC verification; that observation is historical, not fresh live telemetry.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Prior preparation2/2 and review2/2 retained. Owner's single cleanup exception used implementation1/1 and review1/1. First live invocation ended without a result; owner explicitly requested one replacement. Total live invocations2; replacement succeeded. No counter reset or automatic replay. A-01/A-02 source implementation/review1 each; full-HTTP2/2 exhausted.",
+    "attempt_budget_state": "Original full-HTTP implementation2/2 remains exhausted; input-only mitigation1/1 completed. Current assessment1/1 completed; proposed alternative implementation0/1 and review0/1 are not authorized yet. All earlier deployment/source/exception counters retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1780,6 +1784,28 @@
         "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": "6c5f3fecea80f75074c60b14eab5bf07f4e394d0ef4ef1789ee2ddbb00334f92",
         "opt/cloudstick-storage/restore-release-v1/pins.json": "b00f29ddbdc3e73c29936b8b471222bd97d5a8d0ec4c32c3532d6ef9968e6029"
       }
+    },
+    "http_cooperative_proposal": {
+      "id": "CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1",
+      "status": "pending owner decision; no implementation",
+      "task": "task_39034d9e15b0",
+      "gate": "gate_2077d32aaa08",
+      "document": "docs/HTTP-COOPERATIVE-PROPOSAL.md",
+      "seconds": 600,
+      "contract": "cooperative application budget, not exact wall-clock socket closure",
+      "proposed_implementation_attempts": 1,
+      "proposed_review_attempts": 1,
+      "prior_exhausted_attempts": 2,
+      "source_implementation_started": false,
+      "pi_actions_authorized": false
+    },
+    "usb_operating_disposition": {
+      "requirement": "connected and writable during normal operation",
+      "disposition": "previously accepted residual consistency risk retained",
+      "small_snapshot_guarantee_fix": false,
+      "guards": "installed observed-change and ZIP validation guards reduce detected failures only",
+      "new_acknowledgement_required": false,
+      "hardware_qualification_implied": false
     }
   },
   "operational_health": {

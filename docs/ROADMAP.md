@@ -8,9 +8,9 @@ Accepted main/source baseline; original 13 Pi-source + 1 installer fixes; partia
 
 ## Focus now
 
-1. A-02 ZIP response boundary: merged and installed; selected-file verification passed.
-2. A-01 coordinator/provisioner redirects: merged and installed with coherent dependency pins; selected-file verification passed.
-3. Select a capability/qualification gap only for an operation the owner needs. Check version/evidence first; no blanket repeat of historical labs.
+1. Decide the [cooperative HTTP alternative](HTTP-COOPERATIVE-PROPOSAL.md), one implementation and one review. Preserve exhausted prior attempts.
+2. Keep the existing USB operating requirement and accepted residual risk; no snapshot-guarantee claim or new USB engine.
+3. Complete the existing installer after this disposition, then separately approved test release/spare-Pi testing before new features.
 
 ## Future installer proposal
 
