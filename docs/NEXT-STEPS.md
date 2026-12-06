@@ -1,6 +1,6 @@
 # Next steps and priorities
 
-Current priority: independent fixed review of the local Wi-Fi selector candidate, followed by coordinator-handled authorized source-only update. Synthetic4 pass, original2 fail; no switching qualification. Six installed/ten open until deployment.
+Current priority: fix the confirmed rollback parent-directory sync durability gap with disposable local tests, then independent review. Seven installed/nine open. Real backup/restoration and hardware qualification remain separately gated.
 
 ## Mode admission and HTTP-check fixes installed — 2026-12-06T11:08:05.412910+00:00
 

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Wi-Fi selector fix installed — 2026-12-06T11:31:04.385943Z
+
+Independent review accepted code commit c2c31a8 / tree c8f77cfd. Installed source SHA256 `c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923`, syntax PASS, ownership/mode retained and protected original code backup. Four synthetic selector tests plus provenance1 independently pass; original has two expected failures. No scans, profile changes, module execution or service restart. Main tracked list: **7 installed, 9 open**. No hardware or failover qualification.
+
 ## Wi-Fi profile eligibility candidate — 2026-12-06T11:12:30.469139Z
 
 Selector now admits exactly one enabled Wi-Fi profile per SSID, matching the existing controller. Four synthetic main() tests pass; original fails both ambiguity cases (2 fail/2 pass). Every subprocess query is intercepted and unexpected commands raise; current observation, strongest AP/ranking, disabled/non-WiFi filtering and escaped SSIDs remain covered. Provenance1, installer verify and status checks pass. Only selector candidate manifest/inventory hashes change; original/deployed records and installed six fixes remain intact. Six installed/ten open until selector deployment; independent review pending. Attempt1/2, prior budgets retained. No Pi access/change, real nmcli/network, switching, backup/restore or hardware qualification. Last verified local SHA01ea71ae0f247b78cc9d139b71e81bbfaad278b2; no publication/current-head external review claimed.
