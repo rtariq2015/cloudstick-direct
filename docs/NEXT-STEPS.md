@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-Fixed read-only architecture assessment found a bounded route for the already-approved two-file installation: temporary descriptor-bound namespace protection, website-only pause, exclusive original-file leases, durable backups/journal and retained originals, guarded publication/rollback, then health checks and restored metadata. Local implementation and real disposable lease/mapping tests are next. This is a static proposal, not a tested package or Pi readiness. No Pi action occurred. Owner continuation permits installation preparation beyond prior2/2; all counters remain recorded.
+Protected R3 maintenance candidate is implemented locally:61 tests passed, zero skips/failures/errors, including nine real local kernel lease/FD/inode methods and eight historical vulnerability reproductions. Root ownership/service effects remain simulated. Separate fixed independent package review is pending. No Pi/transport/install action occurred. Source remains accepted/merged; owner continuation applies to this two-file installation only, all earlier counters retained.
 
-Next: Complete focused transaction and real owned-file kernel tests, obtain fixed independent review, then one coordinated private owner TTY installation/verification if accepted.
+Next: Finish fixed independent package review; if accepted use existing owner approval for one private terminal invocation, preserving private settings/backups/rollback and temporary metadata restoration.
 
-Existing owner continuation/install approval remains; private password entry only when the active terminal is ready. No unrelated features or automatic uncertain replay.
+Owner: no repeated approval required; enter password only in active terminal when ready. No USB/network/credential changes or blind replay.

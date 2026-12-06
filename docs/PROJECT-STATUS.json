@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:05:36.358196Z",
+  "updated_at": "2026-12-06T21:15:52.938852Z",
   "development": {
-    "milestone": "Protected one-shot HTTP maintenance update implementation",
-    "overall_status": "Fixed read-only architecture assessment found a bounded route for the already-approved two-file installation: temporary descriptor-bound namespace protection, website-only pause, exclusive original-file leases, durable backups/journal and retained originals, guarded publication/rollback, then health checks and restored metadata. Local implementation and real disposable lease/mapping tests are next. This is a static proposal, not a tested package or Pi readiness. No Pi action occurred. Owner continuation permits installation preparation beyond prior2/2; all counters remain recorded.",
+    "milestone": "Protected HTTP maintenance candidate ready; independent review",
+    "overall_status": "Protected R3 maintenance candidate is implemented locally:61 tests passed, zero skips/failures/errors, including nine real local kernel lease/FD/inode methods and eight historical vulnerability reproductions. Root ownership/service effects remain simulated. Separate fixed independent package review is pending. No Pi/transport/install action occurred. Source remains accepted/merged; owner continuation applies to this two-file installation only, all earlier counters retained.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Implement/test the protected maintenance transaction locally; separate fixed package review before any owner-authenticated execution."
+      "Fixed independent review of protected R3 maintenance package, total package review2/continuation review1."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -230,6 +230,15 @@
         "completed_at": "2026-12-06T20:10:07Z",
         "evidence_class": "local_synthetic_disposable",
         "details": "39 new cooperative + 14 input + 8 baseline + 10 download + 5 ZIP response + 3 diagnostics + 1 provenance + 7 provisioner passed. Root fixture skipped; no sudo. Original cumulative test: one expected failure, 61 chunks over610s versus candidate59 before600s. Initial new fixture run had1 failure/9 errors; fixtures corrected. Initial payload inventory error from generated py_compile files corrected by removing only those two files; verifier passes. Separate from historical135/A-0241/A-0138. See TESTING.md."
+      },
+      {
+        "scope": "Protected HTTP installation package R3",
+        "passed": 61,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+        "details": "26 retained runner/cleanup +9 real local kernel lease/FD/inode +13 guards/transforms/preservation +5 publication/rollback +8 historical vulnerability reproductions. Old reproductions are not fixed candidate acceptance. Root ownership/service effects simulated. Modeled forced expiry, no global sysctl changes. Not Pi capability/installation evidence; independent package review pending."
       }
     ],
     "test_refresh": {
@@ -937,7 +946,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Complete focused transaction and real owned-file kernel tests, obtain fixed independent review, then one coordinated private owner TTY installation/verification if accepted.",
+    "next_action": "Finish fixed independent package review; if accepted use existing owner approval for one private terminal invocation, preserving private settings/backups/rollback and temporary metadata restoration.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1879,12 +1888,12 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "architecture route defined; protected maintenance package implementing locally",
+      "status": "R3 maintenance candidate ready for independent review",
       "package_preparation_attempts": 3,
-      "review_attempts": 1,
+      "review_attempts": 2,
       "maximum_attempts": 2,
       "execution_attempts": 0,
-      "package_test_passed": 43,
+      "package_test_passed": 61,
       "package_test_skipped": 0,
       "pi_modified": false,
       "source_or_hardware_acceptance": false,
@@ -1899,7 +1908,10 @@
       "old_counters_reset": false,
       "continuation_implementation_attempts": 1,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
-      "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change."
+      "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
+      "continuation_review_attempts": 1,
+      "kernel_test_methods": 9,
+      "historical_vulnerability_reproductions_in_total": 8
     }
   },
   "operational_health": {
