@@ -1,5 +1,12 @@
 # Project changelog
 
+## Maintenance accepted-job candidate — 2026-12-06T11:51:55.673241+00:00
+
+Local attempt1/2: accepted jobs survive response send/connection-close errors and run once through the existing repair path. Focused6, baseline8, diagnostics3 and provenance1 pass (18 total); verifier PASS. Original send/close cases remain pending with zero repair commands; original suite has six failing assertions/subcases across three methods. Auth, sessions, rate limit and allowlists unchanged. No Pi/network/real maintenance, commit/push or hardware acceptance; eight Pi-installed plus one published local installer-tool fix and seven open remain unchanged. Independent review pending; older CodeRabbit/Pullfrog results retain their SHA limits. Base ccae8268bec6f26ec6d9978c81e74115bc4bb5ea on existing PR2 branch.
+
+Next: coordinator evaluates exact staged tree and obtains separate fixed review before publication or separately authorized deployment. Separate blocking accept-loop issue remains open.
+
+
 ## Installer staged guidance accepted and published — 2026-12-06T11:48:49.189598Z
 
 Code `1ef95e9` accepted at exact tree b8c4d3c. Staged package instructions now use included verifier/manifest and pinned public guidance; source README and payload/pins remain unchanged. Worker11passes/1rootskip; independent6passes/5tempfixtureerrors/1skip, integrity/status/provenance/diff PASS. **8 fixes installed on Pi + 1 local installer-tool fix; 7 open.** No Pi update, real installation or hardware qualification.

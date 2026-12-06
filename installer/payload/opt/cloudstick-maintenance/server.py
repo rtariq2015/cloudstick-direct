@@ -244,7 +244,8 @@ while select.select([listener], [], [], 30)[0]:
             }).encode() + b"\n")
 
     except (OSError, ValueError, TypeError, AttributeError):
-        continue
+        # A persisted job remains accepted even if response delivery/close fails.
+        pass
 
     if job is not None:
         repair(job)

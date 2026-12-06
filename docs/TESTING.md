@@ -1,5 +1,12 @@
 # Local validation — December 5, 2026
 
+## Maintenance accepted-job candidate — 2026-12-06T11:51:55.673241+00:00
+
+Local attempt1/2: accepted jobs survive response send/connection-close errors and run once through the existing repair path. Focused6, baseline8, diagnostics3 and provenance1 pass (18 total); verifier PASS. Original send/close cases remain pending with zero repair commands; original suite has six failing assertions/subcases across three methods. Auth, sessions, rate limit and allowlists unchanged. No Pi/network/real maintenance, commit/push or hardware acceptance; eight Pi-installed plus one published local installer-tool fix and seven open remain unchanged. Independent review pending; older CodeRabbit/Pullfrog results retain their SHA limits. Base ccae8268bec6f26ec6d9978c81e74115bc4bb5ea on existing PR2 branch.
+
+Next: coordinator evaluates exact staged tree and obtains separate fixed review before publication or separately authorized deployment. Separate blocking accept-loop issue remains open.
+
+
 ## Rollback parent-sync durability candidate — 2026-12-06T11:34:23.911222Z
 
 Local candidate only, attempt1/2 on verified base `bcd643a81fa188df4e1093c5260858cabb3d72b1`, existing PR2 branch. AFTER layout verification now precedes a directory durability barrier for candidate and rollback parents (one sync if shared), before final checkpoint. Sync failures propagate; replay reattempts the barrier. Identity/layout, atomic exchange and rollback protection remain in place. Original focused suite: four methods, eight failing subtests; candidate4 pass. Activation6, backup8, restore6, ownership6, provenance1, installer7 pass/1 root-only skip: **38 passes, 1 skip** total. Initial installer verification exposed the restore pin's nested backup-pin hash; corrected locally, dependent restore/provenance/installer checks rerun successfully.

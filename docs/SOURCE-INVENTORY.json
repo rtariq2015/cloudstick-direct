@@ -528,7 +528,7 @@
     "source": "CloudStick_Fresh_Installer_V1",
     "source_mtime": 1796320664,
     "source_sha256": "0f4dcb31303625fc5a5507c2b788ab212c94cd2fd0acca0995a50330c6a757f8",
-    "sha256": "0f4dcb31303625fc5a5507c2b788ab212c94cd2fd0acca0995a50330c6a757f8",
+    "sha256": "9b4b6416af5b1d61f6b9dac769ba11212604a1245634df1b8fbf36f5af5ab3fd",
     "purpose": "cloudstick-maintenance",
     "decision": "distribute sanitized candidate",
     "reconciliation": "selected canonical installer layout; Final Update website/Guardian; inventoried deployed original hash confirmed in dated collection; sanitized candidate tracked separately",
