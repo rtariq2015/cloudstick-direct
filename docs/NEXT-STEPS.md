@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Installer staged guidance candidate — 2026-12-06T11:44:57.838955Z
+
+Stage now writes a dedicated package README with local verifier/manifest links and pinned public installation/testing guidance. Source installer README and payload/manifest/pins remain unchanged. Original regression: two escaping link subtest failures; candidate staging3, provisioner7 and provenance1 pass, one root-only fixture skipped. Payload verifier/status/diff checks pass. Local temporary-home fixtures only; no Pi, network, installation or publication. Main16 remains eight Pi-installed/eight open; one local installer-tool fix is separate. Independent review pending; prior reviews retain their SHA limits. Base 1d1eab92440736730c8897eeb10bbde81159e579, existing PR2 branch.
+
+Next action: coordinator obtains separate fixed review of the exact staged tree, then handles authorized publication. No merge or Pi installation.
+
 ## Rollback parent-sync durability candidate — 2026-12-06T11:34:23.911222Z
 
 Local candidate only, attempt1/2 on verified base `bcd643a81fa188df4e1093c5260858cabb3d72b1`, existing PR2 branch. AFTER layout verification now precedes a directory durability barrier for candidate and rollback parents (one sync if shared), before final checkpoint. Sync failures propagate; replay reattempts the barrier. Identity/layout, atomic exchange and rollback protection remain in place. Original focused suite: four methods, eight failing subtests; candidate4 pass. Activation6, backup8, restore6, ownership6, provenance1, installer7 pass/1 root-only skip: **38 passes, 1 skip** total. Initial installer verification exposed the restore pin's nested backup-pin hash; corrected locally, dependent restore/provenance/installer checks rerun successfully.

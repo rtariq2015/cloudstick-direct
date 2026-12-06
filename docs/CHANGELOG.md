@@ -1,5 +1,9 @@
 # Project changelog
 
+## Installer staged guidance candidate — 2026-12-06T11:44:57.838955Z
+
+Stage now writes a dedicated package README with local verifier/manifest links and pinned public installation/testing guidance. Source installer README and payload/manifest/pins remain unchanged. Original regression: two escaping link subtest failures; candidate staging3, provisioner7 and provenance1 pass, one root-only fixture skipped. Payload verifier/status/diff checks pass. Local temporary-home fixtures only; no Pi, network, installation or publication. Main16 remains eight Pi-installed/eight open; one local installer-tool fix is separate. Independent review pending; prior reviews retain their SHA limits. Base 1d1eab92440736730c8897eeb10bbde81159e579, existing PR2 branch.
+
 ## Rollback durability fix installed — 2026-12-06T11:40:19.261257Z
 
 Reviewed code `4e1ea08` installed with matching core/coordinator and backup/restore code pins. Source/pin hashes and syntax PASS; protected original code backup retained. Replay now repeats both necessary directory-sync barriers before success. Worker38passes/1rootskip; independent provenance1/checks passed, filesystem fixtures temp-blocked. No module execution, service actions or backup/restoration/image operations. Main list: **8 installed, 8 open**; hardware qualification remains separate.

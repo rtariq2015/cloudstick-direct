@@ -12,6 +12,34 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 PAYLOAD = BASE / 'payload'
 
+# Separate from the repository README: the staged package has no sibling docs
+# directory. Pin public guidance to the recovered repository revision instead of
+# copying a transitive documentation tree (or following filesystem links).
+STAGED_README = """# Staged CloudStick Direct baseline candidate
+
+Do not install this provisional candidate on the working device. This directory
+is a private source staging package, not an installed Pi application or upgrade.
+Staging does not activate services or change USB, networking or system files.
+
+From this directory, safely verify the local [payload](manifest.json) with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 install.py verify
+```
+
+The [verifier](install.py), manifest and payload are included. Fresh provisioning
+and its tests remain in the repository; they are not included or runnable here.
+Do not run prepare/commission on a laptop or deployed installation. Fresh hardware
+installation, backup/restoration and concurrent FAT access remain unqualified.
+
+Read the pinned public [installation guidance](https://github.com/rtariq2015/cloudstick-direct/blob/1d1eab92440736730c8897eeb10bbde81159e579/docs/INSTALLATION.md)
+and [testing guidance](https://github.com/rtariq2015/cloudstick-direct/blob/1d1eab92440736730c8897eeb10bbde81159e579/docs/TESTING.md)
+before considering further work. Those pages require internet access; their
+repository-root commands apply to a full checkout, not this package. Follow their
+public repository links for additional context. Deployment requires separate
+explicit approval; a local verification pass is not hardware acceptance.
+"""
+
 
 def digest(path):
     with path.open('rb') as f:
@@ -86,8 +114,9 @@ def stage(manifest, destination):
                     shutil.copyfileobj(src, f)
             os.chmod(p, record['mode'])
             require(digest(p) == record['sha256'], 'Staged checksum mismatch')
-        for name in ('manifest.json', 'README.md', 'install.py'):
+        for name in ('manifest.json', 'install.py'):
             shutil.copyfile(BASE / name, tmp / name)
+        (tmp / 'README.md').write_text(STAGED_README, encoding='utf-8')
         # mkdir is exclusive: refuse if another process created the destination.
         dest.mkdir(mode=0o700)
         try:
