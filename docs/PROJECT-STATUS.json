@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T20:27:26.518655Z",
+  "updated_at": "2026-12-06T20:33:01.889263Z",
   "development": {
-    "milestone": "Cooperative HTTP candidate accepted; draft PR #4 awaiting owner disposition",
-    "overall_status": "The cooperative HTTP candidate is independently accepted and published in draft PR #4 to main. Source commit b5296601053fa7821b2b6d3b12e80a12e493f4bd has exact reviewed tree 86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation: 87 passed/one root-only skip. Independent review: 46 passed, 41 methods blocked by temporary-directory restrictions (57 environment-error records), one root-only skip; 29 supplemental memory scenarios passed. No blocking findings. CodeRabbit skipped the draft; Pullfrog was not invoked. This candidate is NOT merged or Pi-installed. The 600-second budget is cooperative, with documented overrun exclusions and no hard temporary-output disk quota. Connected/writable USB residual consistency risk remains accepted. Implementation1/1 and review1/1 consumed; prior HTTP2/2 retained.",
+    "milestone": "Cooperative HTTP merged; authorized Pi installation preparation",
+    "overall_status": "Owner explicitly approved merge and installation. PR #4 merged normally at2026-12-06T20:31:25Z as 4de75fc3fae1d213ab7f8f92969afa8834358267. The accepted cooperative HTTP source is on main; Pi installation has NOT occurred. Minimal private installation package preparation1/2 is underway, followed by separate fixed review and owner TTY authentication. No application correction or old-budget reset; implementation1/1 and review1/1 remain consumed. Prior87 worker passes/one skip and independent46 passes/41blocked methods/57 environment errors/one skip plus29 memory scenarios retain their exact source scope. CodeRabbit skipped draft; no fresh bot approval, Pullfrog not invoked. No Pi action in this merge/reporting step.",
     "source_version": {
-      "git_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-      "sha_semantics": "Verified accepted source commit at report preparation; subsequent reporting-only commit is resolved from PR head/file history.",
+      "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+      "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/http-cooperative-deadline",
+      "branch": "main",
       "deployed_equivalence": "A-01/A-02 four-file update separately verified at 2026-12-06T19:14:28.276619Z. Website and restore-pin file retain private/formatting variants with validated hashes; coordinator and backup pins match reviewed public candidate. This is selected-file installation evidence, not a whole-device release stamp.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -17,12 +17,14 @@
       {
         "number": 4,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/4",
-        "state": "OPEN",
-        "draft": true,
-        "merged": false,
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
         "base_branch": "main",
-        "verified_head_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "checks_at_verified_head": "No check-rollup entries or formal GitHub reviews at source-head collection. CodeRabbit explicitly skipped draft review; Pullfrog not invoked. Fixed independent review accepted exact source tree."
+        "verified_head_sha": "9f3fec0a162f263bc2c3c58a628f7468f40c1e12",
+        "checks_at_verified_head": "No check-rollup or formal reviews at merge precheck. Fixed source review accepted; prior CodeRabbit draft skip not code approval. Pullfrog not invoked.",
+        "merge_commit_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "merged_at": "2026-12-06T20:31:25Z"
       },
       {
         "number": 3,
@@ -50,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Owner disposition of independently accepted draft PR #4; no automatic source changes or Pi execution."
+      "Prepare minimal two-source-file Pi update using existing accepted backup/rollback/transport; fixed independent package review before execution."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -65,7 +67,8 @@
       "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3",
       "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
       "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z",
-      "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed."
+      "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed.",
+      "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending."
     ],
     "component_status": [
       {
@@ -145,9 +148,9 @@
       }
     ],
     "remaining_work": [
-      "Owner reviews draft PR #4; merge and Pi installation require separate explicit approval. No automatic extra implementation or review cycle.",
-      "Retain connected/writable USB and installed safeguards with accepted residual risk; no new snapshot engine or repeated risk acknowledgement.",
-      "After this disposition, scope the existing basic installer, release candidate and spare-device qualification separately."
+      "Finish bounded installation package, separate fixed review, private owner TTY execution and read-only hash/syntax/website verification.",
+      "Retain connected/writable USB accepted limitation; no additional storage engine.",
+      "Separately scope existing basic installer after HTTP installation disposition."
     ],
     "new_audit_findings": [
       {
@@ -913,16 +916,16 @@
     ],
     "defects_and_blockers": [
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
-      "K-02: cooperative candidate accepted in draft PR #4; not merged or Pi-installed. Exact wall-clock closure remains outside its contract. Old full-HTTP2/2 stays exhausted.",
+      "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "Owner disposition of draft PR #4. Merge and Pi installation require explicit separate authorization; release/installer implementation/hardware work remain outside this scope."
+      "Merge and bounded HTTP installation explicitly approved. No repeated permission prompt for these steps; owner private TTY authentication will be needed. Installer/release/hardware work remain outside scope."
     ],
-    "next_action": "Owner reviews draft PR #4 and decides whether to approve merge and a separately prepared bounded Pi installation. Preserve private configuration; do not deploy public source wholesale.",
-    "suggested_owner_prompt": "Review PR #4 with me; then prepare the bounded installation proposal before changing the Pi.",
+    "next_action": "Coordinator completes and independently reviews minimal installation package, then opens private owner terminal under retained install approval; no USB or network changes.",
+    "suggested_owner_prompt": "No new approval needed for this installation; enter the password privately only when the active terminal requests it.",
     "pi_modified": false,
-    "pi_activity": "No Pi access/change in cooperative implementation, review or publication. Prior A-01/A-02 installation remains dated19:14UTC evidence; current health is unknown.",
+    "pi_activity": "No Pi action in merge/reporting/package preparation. Prior A-01/A-02 installation verified19:14UTC; cooperative HTTP candidate not installed.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -1829,7 +1832,7 @@
     },
     "http_cooperative_proposal": {
       "id": "CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1",
-      "status": "independently accepted; published draft PR #4; not merged or installed",
+      "status": "merged PR4; separately authorized installation preparation",
       "task": "task_6778360a91c7",
       "gate": "gate_2077d32aaa08",
       "document": "docs/HTTP-COOPERATIVE-PROPOSAL.md",
@@ -1849,7 +1852,8 @@
       "reviewed_tree": "86d2a4977201c8f2d725ac91f0a11d79f84d61f8",
       "source_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
       "pull_request": "https://github.com/rtariq2015/cloudstick-direct/pull/4",
-      "independent_review_finished_at": "2026-12-06T20:25:16.116013Z"
+      "independent_review_finished_at": "2026-12-06T20:25:16.116013Z",
+      "merge_commit": "4de75fc3fae1d213ab7f8f92969afa8834358267"
     },
     "usb_operating_disposition": {
       "requirement": "connected and writable during normal operation",
