@@ -7,6 +7,10 @@ import shutil
 import tempfile
 import time
 import zipfile
+import subprocess
+import json
+import urllib.request
+import traceback
 from urllib.parse import parse_qs
 from datetime import datetime
 from contextlib import ExitStack
@@ -21,14 +25,72 @@ if not SHARED_FOLDER or SHARED_FOLDER in (".", "..") or any(c in SHARED_FOLDER f
 STYLE = ':root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--text:#19253a;--muted:#63738a;--line:#e1e7ef;--blue:#2458d6;--hover:#edf2fa;--active:#e6eeff;--good:#087c52;--warn:#a45b08;--side:#fff;--shadow:0 1px 2px #18243b0a}\nhtml[data-theme=dark]{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--text:#e5edf8;--muted:#a0aec2;--line:#29384b;--blue:#8aafff;--hover:#202d40;--active:#223b64;--good:#55d6a2;--warn:#f4b45f;--side:#111b29;--shadow:none}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:0.9375rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:0.5rem;padding:0.5625rem 0.75rem;min-height:2.375rem}button{cursor:pointer}button:hover:not(:disabled),.btn:hover{background:var(--hover)}button:disabled{opacity:.46;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}h1,h2,h3,p{margin:0}small,.muted{color:var(--muted)}header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:0 1.5rem}.brand{height:4rem;display:flex;align-items:center;gap:0.75rem}.brand h1{font-size:1.1875rem;letter-spacing:-.5px}.logo{display:grid;place-items:center;background:#2458d6;color:#fff;width:2.25rem;height:2.25rem;border-radius:0.625rem;font-size:1.4375rem}.subtitle{font-size:0.6875rem;color:var(--muted);letter-spacing:.5px}.cs-header-badge{color:var(--muted);font-size:0.75rem}.cs-menu-toggle{display:none}main{margin:0;padding:0;max-width:none}.cs-shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);min-height:calc(100vh - 4.0625rem)}.cs-sidebar{position:sticky;top:4.0625rem;height:calc(100vh - 4.0625rem);overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:1.375rem 0.75rem;display:flex;flex-direction:column;gap:0.1875rem}.cs-sidebar button{background:transparent;border:0;display:flex;align-items:center;gap:0.6875rem;text-align:left;padding:0.625rem 0.75rem;color:var(--muted);font-weight:550}.cs-sidebar button.cs-active{background:var(--active);color:var(--blue)}.cs-sidebar svg{width:1.125rem;height:1.125rem;flex:none}.cs-nav-label{font-size:0.625rem;letter-spacing:1.2px;font-weight:700;color:var(--muted);padding:1.0625rem 0.75rem 0.375rem}.cs-side-footer{margin-top:auto;padding:1.125rem 0.75rem 0;color:var(--muted);font-size:0.75rem}.cs-content{min-width:0;padding:1.75rem clamp(1rem,2vw,2rem);width:100%;max-width:none;margin:0;align-self:start}.cs-page>h2{font-size:1.75rem;letter-spacing:-.8px;font-weight:680}.cs-description{color:var(--muted);margin:0.25rem 0 1.5rem}.panel,.cs-card{background:var(--panel);border:1px solid var(--line);border-radius:0.75rem;padding:1.25rem;margin-bottom:1.125rem;box-shadow:var(--shadow)}.cs-card h3,.panel h2{font-size:1rem;font-weight:650;margin-bottom:0.5rem}.toolbar,.cs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin:0.75rem 0}.toolbar input:not([type=checkbox]){flex:1;min-width:9.375rem}.cs-primary{background:#2458d6!important;color:white!important;border-color:#2458d6!important}.cs-primary:hover{background:#1d49b8!important}.cs-grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.375rem,1fr));gap:0.75rem}.stats>div:not(.track),.cs-stat{padding:0.9375rem;border:1px solid var(--line);border-radius:0.625rem;background:var(--panel)}.metric{font-size:1.4375rem;font-weight:650;margin-top:0.25rem;letter-spacing:-.5px}.track{height:0.5rem;background:var(--line);border-radius:0.5rem;overflow:hidden;margin:0.75rem 0;grid-column:1/-1}.fill{height:100%;background:#4485ff}.crumbs{overflow-wrap:anywhere;font-size:0.8125rem;margin-bottom:0.75rem}.item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 0.625rem;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item:hover{background:var(--hover)}.info{flex:1;min-width:0;overflow-wrap:anywhere}.info a{font-weight:550;color:var(--text)}.ico{font-size:1.375rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;border:1px solid var(--line);border-radius:0.5rem;padding:0.375rem 0.625rem}.star{color:var(--muted);border:0;background:transparent;font-size:1.25rem;min-width:2.125rem;padding:0.25rem}.star[aria-pressed=true]{color:#d69a29}.gridview{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.125rem,1fr));gap:0.625rem}.gridview .item{border:1px solid var(--line);border-radius:0.625rem;flex-wrap:wrap}.cs-filebar{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding:1rem 1.125rem}.cs-filebar .toolbar{margin:0.5rem 0}.cs-filebar #search{min-width:7.5rem}.cs-filebar .cs-selection{border-top:1px solid var(--line);padding-top:0.625rem;margin-bottom:0}.cs-filebar .cs-selection label{display:flex;align-items:center;gap:0.375rem}.cs-filebar .cs-selection #bulk-count{margin-right:auto}.cs-filebar .cs-filemeta{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem;font-size:0.75rem;color:var(--muted)}#files{border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding:0 0.625rem;min-height:5.625rem}.cs-global summary{cursor:pointer;font-weight:600;color:var(--muted)}.cs-global[open] summary{margin-bottom:0.75rem}.cs-status{font-size:0.75rem;color:var(--muted)}.cs-good{color:var(--good)}.cs-warn{color:var(--warn)}.cs-results{margin-top:0.75rem}.cs-result{display:flex;gap:0.625rem;align-items:center;padding:0.6875rem 0;border-bottom:1px solid var(--line)}.cs-result span:first-child{flex:1}.cs-result strong{text-align:right;font-size:0.8125rem;font-weight:600}.cs-summary{margin:0.875rem 0;color:var(--muted)}.cs-logs{max-height:30rem;overflow:auto}.cs-event{display:grid;grid-template-columns:9.6875rem 6.875rem minmax(0,1fr);gap:0.625rem;padding:0.625rem 0;border-bottom:1px solid var(--line);font-size:0.8125rem}.cs-event time{color:var(--muted)}.cs-help{color:var(--muted);font-size:0.8125rem;margin:0.625rem 0}.cs-busy{opacity:.7}#maint-dashboard .toolbar{align-items:center}#repair-result{margin-top:0.75rem;white-space:pre-wrap;overflow-wrap:anywhere}footer{color:var(--muted);font-size:0.75rem;padding:0.75rem 0;text-align:center}input[type=checkbox]{min-height:0;accent-color:#2458d6} @media(max-width:850px){header{padding:0 0.875rem}.cs-menu-toggle{display:inline-block}.cs-shell{grid-template-columns:1fr}.cs-sidebar{display:none;position:fixed;top:4.0625rem;bottom:0;left:0;width:14.875rem;height:auto;z-index:6;box-shadow:0 0.75rem 2.5rem #0004}.cs-sidebar.cs-open{display:flex}.cs-content{padding:1.375rem 0.875rem}.cs-header-badge{display:none}.cs-page>h2{font-size:1.5rem}.cs-event{grid-template-columns:1fr 1fr}.cs-event span:last-child{grid-column:1/-1}.panel,.cs-card{padding:0.9375rem}.cs-filebar .toolbar{gap:0.375rem}.cs-filebar .toolbar input:not([type=checkbox]){flex-basis:100%}.gridview{grid-template-columns:repeat(auto-fill,minmax(9.0625rem,1fr))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n\n/* V8.1 workspace */\n.cs-sidebar button{font-size:0.875rem;min-height:2.75rem}.cs-content{align-self:stretch}.cs-page{min-width:0}.cs-page>h2{font-size:1.875rem}.cs-menu-toggle{display:inline-block}.cs-file-head{display:grid;grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 7.5rem 11.25rem 5.375rem;gap:0.75rem;align-items:center;padding:0.625rem 0.75rem;color:var(--muted);font-size:0.75rem;font-weight:650;border-bottom:1px solid var(--line);background:var(--side)}.cs-file-head span:last-child{text-align:right}#files:not(.gridview) .item:not([hidden]){display:grid;grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 7.5rem 11.25rem 2.125rem 2.5rem;gap:0.75rem;min-height:3.25rem;padding:0.5rem 0.75rem}#files:not(.gridview) .info small,#files:not(.gridview) .info br{display:none}#files .cs-size,#files .cs-date{color:var(--muted);font-size:0.8125rem;white-space:nowrap}#files.gridview .cs-size,#files.gridview .cs-date{display:none}#files.gridview .cs-file-head{display:none}#files:not(.gridview) .info{overflow:hidden}#files:not(.gridview) .info a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#files:not(.gridview) .bulk-check{margin:0;justify-self:center}.cs-compact #files:not(.gridview) .item{min-height:2.5rem;padding-block:0.1875rem}.cs-compact #files .btn,.cs-compact #files .star{min-height:1.875rem}.cs-compact #files .ico{font-size:1.125rem}\n@media(min-width:851px){.cs-shell.cs-collapsed{grid-template-columns:4rem minmax(0,1fr)}.cs-shell.cs-collapsed .cs-sidebar{padding:1rem 0.5rem}.cs-shell.cs-collapsed .cs-sidebar button{justify-content:center;padding:0.625rem}.cs-shell.cs-collapsed .cs-nav-text,.cs-shell.cs-collapsed .cs-nav-label,.cs-shell.cs-collapsed .cs-side-footer{display:none}}\n@media(max-width:1100px){.cs-file-head{grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 5.25rem 9.0625rem 5.375rem}#files:not(.gridview) .item:not([hidden]){grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 5.25rem 9.0625rem 2.125rem 2.5rem}}\n@media(max-width:850px){.cs-file-head{display:none}#files:not(.gridview) .item:not([hidden]){display:flex;gap:0.5rem;min-height:3.375rem;padding:0.5rem 0.25rem}#files:not(.gridview) .info small,#files:not(.gridview) .info br{display:revert}#files .cs-size,#files .cs-date{display:none}#files:not(.gridview) .info a{white-space:normal}.cs-page>h2{font-size:1.5rem}}\n\n/* V8.2 adaptive typography and viewport-safe layout */\nhtml{font-size:16px}\nhtml[data-cs-scale=auto]{font-size:clamp(16px, calc(13px + .23vw), 24px)}\nhtml[data-cs-scale="100"]{font-size:16px}\nhtml[data-cs-scale="125"]{font-size:20px}\nhtml[data-cs-scale="150"]{font-size:24px}\n.cs-shell{grid-template-columns:clamp(180px,15.5rem,28vw) minmax(0,1fr)}\n.cs-content{padding-inline:clamp(12px,2vw,32px)}\n.cs-file-head{grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 7.5rem 11.25rem 5.375rem}\n#files:not(.gridview) .item:not([hidden]){grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 7.5rem 11.25rem 2.125rem 2.5rem}\n.cs-page input:not([type=checkbox]){max-width:100%;min-width:0}\n.cs-page .toolbar>*,.cs-actions>*{max-width:100%}\n.cs-filemeta{overflow-wrap:anywhere}\n.cs-sidebar button{white-space:normal;overflow-wrap:anywhere}\n.cs-display-options button[aria-pressed=true]{background:var(--active);color:var(--blue);border-color:var(--blue)}\n.cs-shell.cs-collapsed .cs-sidebar button{justify-content:center}\n@media(min-width:851px){.cs-shell.cs-collapsed{grid-template-columns:4rem minmax(0,1fr)}}\n/* Switch to mobile-style rows when scaled table columns cannot fit. */\n@media(max-width:1100px){.cs-file-head{display:none}#files:not(.gridview) .item:not([hidden]){display:flex;gap:.5rem}#files:not(.gridview) .info small,#files:not(.gridview) .info br{display:revert}#files .cs-size,#files .cs-date{display:none}#files:not(.gridview) .info a{white-space:normal}}\n@media(min-width:1101px){html[data-cs-scale="150"] .cs-file-head{grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 4.5rem 8rem 5.375rem}html[data-cs-scale="150"] #files:not(.gridview) .item:not([hidden]){grid-template-columns:1.375rem 1.75rem minmax(0,1fr) 4.5rem 8rem 2.125rem 2.5rem}}\n@media(max-width:850px){.cs-shell{grid-template-columns:minmax(0,1fr)}.cs-sidebar{width:min(85vw,17rem)}.brand{min-width:0}.brand h1{font-size:1.1rem}.subtitle{font-size:.65rem}.cs-content{padding:1rem .75rem}.cs-grid,.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.cs-filebar .toolbar input:not([type=checkbox]){flex-basis:100%}.cs-page .cs-event{grid-template-columns:1fr}.cs-event span:last-child{grid-column:auto}}\n'
 SCRIPT = "<script>\n'use strict';\n(()=>{\nconst $=id=>document.getElementById(id);\nconst el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};\nconst button=(parent,label,fn,primary=false)=>{const x=el('button',label,primary?'cs-primary':'');x.type='button';x.onclick=fn;parent.append(x);return x};\nconst get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};\nconst put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};\ndocument.documentElement.dataset.csScale=['auto','100','125','150'].includes(get('cs-display-scale','auto'))?get('cs-display-scale','auto'):'auto';\nconst safeTheme=()=>get('cs-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')==='dark'?'dark':'light';\nlet theme=safeTheme(), grid=!!get('cs-grid',false), favoriteOnly=false;\nconst saved=get('cs-favorites',[]), favorites=new Set(Array.isArray(saved)?saved:[]), selected=new Set();\nlet active='Files', loading=false,lastRefresh=null,diagBusy=false,lastReport=null,maintenanceToken='',expiry=0,repairBusy=false,supportData=null;\nconst main=document.querySelector('main'), header=document.querySelector('.brand');\nconst storage=[...main.children].find(x=>x.querySelector('h2')?.textContent.trim()==='My storage');\nconst filebar=$('search').closest('.panel'), files=$('files'), originalFooter=main.querySelector('footer');\nconst shell=el('div',null,'cs-shell'), sidebar=el('nav',null,'cs-sidebar'), content=el('div',null,'cs-content');\nsidebar.setAttribute('aria-label','CloudStick navigation');shell.append(sidebar,content);main.append(shell);\nconst pages={},nav={};\nconst icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Files:'M3 7h7l2 2h9v11H3z M3 7V4h7l2 3',Network:'M2 8q10-9 20 0 M5 12q7-6 14 0 M9 16q3-3 6 0 M12 20h.01','Remote Access':'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M2 12h20 M12 2q-9 10 0 20 M12 2q9 10 0 20',Guardian:'M12 2l9 4v7q-2 6-9 9q-7-3-9-9V6z M8 12l3 3 5-6',Clock:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 6v6l4 2','USB & Storage':'M3 4h18v16H3z M3 14h18 M7 17h.01 M11 17h.01',Diagnostics:'M2 12h5l3-8 4 16 3-8h5',Maintenance:'M14 6l4 4 4-4 M14 6l-2-2a6 6 0 0 0-6 8L2 20l2 2 8-8a6 6 0 0 0 8-6','Logs & Support':'M5 2h10l4 4v16H5z M14 2v5h5 M8 11h8 M8 15h8 M8 19h5',Settings:'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8'};\nconst descriptions={Overview:'Device health and resource usage at a glance.',Files:'Browse and download original USB files. Read-only access.',Network:'Check the Wi-Fi connection and internet access.','Remote Access':'Inspect Tailscale Funnel and remote connectivity.',Guardian:'Monitor connection protection and run the recovery engine.',Clock:'Verify time synchronization and measured clock accuracy.','USB & Storage':'Inspect storage usage and the USB refresh service.',Diagnostics:'Run system checks and export their results.',Maintenance:'Authorized service actions. Unlock with your maintenance password.','Logs & Support':'Review sanitized events and download a troubleshooting report.',Settings:'Manage the appearance of this browser.'};\nfunction svg(name){const x=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))x.setAttribute(k,v);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',icons[name]);x.append(p);return x}\nfor(const name of Object.keys(descriptions)){if(name==='Overview'||name==='Diagnostics')sidebar.append(el('div',name==='Overview'?'WORKSPACE':'MANAGEMENT','cs-nav-label'));const b=button(sidebar,name,()=>navigate(name));b.replaceChildren(svg(name),el('span',name,'cs-nav-text'));b.setAttribute('aria-label',name);b.title=name;nav[name]=b;const p=el('section',null,'cs-page');p.hidden=true;p.append(el('h2',name),el('p',descriptions[name],'cs-description'));pages[name]=p;content.append(p)}\nsidebar.append(el('div','CloudStick 8.2 · Read-only USB','cs-side-footer'));\nconst menu=button(header,'☰',()=>{if(matchMedia('(min-width:851px)').matches){const collapsed=shell.classList.toggle('cs-collapsed');put('cs-sidebar-collapsed',collapsed);menu.setAttribute('aria-expanded',String(!collapsed))}else{const open=sidebar.classList.toggle('cs-open');menu.setAttribute('aria-expanded',String(open))}});if(get('cs-sidebar-collapsed',false))shell.classList.add('cs-collapsed');menu.className='cs-menu-toggle';menu.setAttribute('aria-label','Toggle navigation');menu.setAttribute('aria-expanded','false');header.prepend(menu);\nconst local=location.origin==='http://127.0.0.1:8092';const publicOrigin=location.origin==='https://cloudstick.invalid';const badge=el('span',local?'Local access':'Remote access','cs-header-badge');header.insertBefore(badge,$('theme'));\nheader.querySelector('.subtitle').textContent='DEVICE MANAGER · 8.2';\nfunction applyTheme(){document.documentElement.dataset.theme=theme;$('theme').textContent=theme==='dark'?'☀':'◐';$('theme').setAttribute('aria-label','Toggle color theme');put('cs-theme',theme)}\n$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};applyTheme();\nfunction navigate(name){if(!pages[name])name='Files';active=name;for(const k of Object.keys(pages)){pages[k].hidden=k!==name;nav[k].classList.toggle('cs-active',k===name);if(k===name)nav[k].setAttribute('aria-current','page');else nav[k].removeAttribute('aria-current')}sidebar.classList.remove('cs-open');menu.setAttribute('aria-expanded','false');if(name==='Overview')loadHealth();if(name==='Files'&&lastRefresh&&Date.now()-lastRefresh>120000)refreshFiles();window.scrollTo(0,0)}\nfunction card(parent,title,desc){const x=el('div',null,'cs-card');if(title)x.append(el('h3',title));if(desc)x.append(el('p',desc,'cs-help'));parent.append(x);return x}\n// Preserve server-rendered file markup and original download contracts.\nfilebar.classList.add('cs-filebar');pages.Files.append(filebar,files);if(originalFooter)pages.Files.append(originalFooter);if(storage)pages['USB & Storage'].append(storage);\nconst toolbar=$('search').closest('.toolbar'), selection=$('bulk-all').closest('.toolbar');selection.classList.add('cs-selection');selection.insertBefore($('bulk-count'),$('bulk-clear'));\n$('bulk-download').classList.add('cs-primary');$('bulk-download').textContent='Download ZIP';$('refresh').textContent='Refresh';$('layout').textContent='Grid / List';$('favorites').textContent='Favorites';$('bulk-clear').textContent='Clear';$('bulk-all').parentElement.lastChild.textContent=' Select all';\nconst meta=el('div',null,'cs-filemeta');meta.append($('status'));const live=el('span','Auto-refresh on','cs-status');live.setAttribute('aria-live','polite');meta.append(live);\n// Retain the existing safety limit; move explanatory text into a compact help line.\nfor(const c of [...filebar.children]){if(c.tagName==='BR')c.remove();else if(c.tagName==='SMALL'&&c.textContent.includes('ZIP limit')){const help=el('span',c.textContent);meta.append(help);c.remove()}}\nfilebar.append(meta);\nfunction rows(){return [...files.querySelectorAll('.item')]}\nfunction syncSelection(){const all=rows(),visible=all.filter(r=>!r.hidden),available=new Set(visible.map(r=>r.dataset.url));for(const x of selected)if(!available.has(x))selected.delete(x);for(const r of all){const c=r.querySelector('.bulk-check');c.checked=selected.has(r.dataset.url);c.disabled=!c.checked&&selected.size>=100;c.onchange=()=>{if(c.checked&&selected.size<100)selected.add(r.dataset.url);else selected.delete(r.dataset.url);syncSelection()}}$('bulk-all').checked=visible.length>0&&visible.every(r=>selected.has(r.dataset.url));$('bulk-all').indeterminate=selected.size>0&&!$('bulk-all').checked;$('bulk-all').disabled=!visible.length||visible.length>100;$('bulk-download').disabled=!selected.size||!(publicOrigin||local);$('bulk-download').title='Export selected files as a ZIP';$('bulk-clear').disabled=!selected.size;const chosen=visible.filter(r=>selected.has(r.dataset.url));const bytes=chosen.filter(r=>r.dataset.folder==='0').reduce((n,r)=>n+Number(r.dataset.size),0);$('bulk-count').textContent=selected.size+' selected · '+(bytes/1048576).toFixed(2)+' MiB'+(chosen.some(r=>r.dataset.folder==='1')?' + folder contents':'')}\nfunction decorateFileRow(r){if(r.querySelector('.cs-size'))return;const info=r.querySelector('.info');if(!info)return;const folder=r.dataset.folder==='1';const bytes=Number(r.dataset.size);const size=el('span',folder?'—':(Number.isFinite(bytes)?(bytes<1048576?(bytes/1024).toFixed(1)+' KB':(bytes/1048576).toFixed(2)+' MiB'):'—'),'cs-size');const d=new Date(Number(r.dataset.date)*1000);const date=el('span',isNaN(d.getTime())?'—':d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'cs-date');info.after(size,date)}\nfunction fileHeader(){let h=files.querySelector('.cs-file-head');if(!h){h=el('div',null,'cs-file-head');for(const v of ['','','Name','Size','Modified','Actions'])h.append(el('span',v));files.prepend(h)}}\nfunction render(){fileHeader();files.classList.toggle('gridview',grid);$('layout').setAttribute('aria-pressed',String(grid));$('favorites').setAttribute('aria-pressed',String(favoriteOnly));const q=$('search').value.toLowerCase(),sort=$('sort').value;const all=rows().sort((a,b)=>{if(a.dataset.folder!==b.dataset.folder)return Number(b.dataset.folder)-Number(a.dataset.folder);if(sort==='date')return Number(b.dataset.date)-Number(a.dataset.date);if(sort==='size')return Number(b.dataset.size)-Number(a.dataset.size);return a.dataset.name.localeCompare(b.dataset.name,undefined,{numeric:true})});let count=0;for(const r of all){decorateFileRow(r);const fav=favorites.has(r.dataset.url);r.hidden=!r.dataset.name.toLowerCase().includes(q)||(favoriteOnly&&!fav);const star=r.querySelector('.star');star.textContent=fav?'★':'☆';star.setAttribute('aria-pressed',String(fav));star.onclick=()=>{if(favorites.has(r.dataset.url))favorites.delete(r.dataset.url);else favorites.add(r.dataset.url);put('cs-favorites',[...favorites]);render()};files.append(r);if(!r.hidden)count++}$('status').textContent=count+' items · Read-only';let empty=files.querySelector('.cs-empty');if(!empty){empty=el('p','No matching files.','cs-empty cs-help');empty.style.padding='16px';files.append(empty)}empty.hidden=count!==0;syncSelection()}\n$('bulk-all').onchange=()=>{selected.clear();if($('bulk-all').checked)for(const r of rows().filter(r=>!r.hidden).slice(0,100))selected.add(r.dataset.url);syncSelection()};$('bulk-clear').onclick=()=>{selected.clear();syncSelection()};$('bulk-download').onclick=()=>{if(!selected.size||!(publicOrigin||local))return;const f=el('form');f.method='POST';f.action='/api/bulk-download';f.hidden=true;for(const url of selected){const field=el('input');field.type='hidden';field.name='path';field.value=decodeURIComponent(url);f.append(field)}document.body.append(f);f.submit();f.remove()};$('layout').onclick=()=>{grid=!grid;put('cs-grid',grid);render()};$('favorites').onclick=()=>{favoriteOnly=!favoriteOnly;$('favorites').textContent=favoriteOnly?'Show all':'Favorites';render()};$('search').oninput=render;$('sort').onchange=render;\nasync function refreshFiles(){if(loading||document.hidden||active!=='Files')return;loading=true;$('refresh').disabled=true;live.textContent='Refreshing…';try{const r=await fetch(location.pathname,{cache:'no-store'});if(!r.ok)throw Error();const doc=new DOMParser().parseFromString(await r.text(),'text/html');const incoming=doc.getElementById('files');if(!incoming)throw Error();files.replaceChildren(...incoming.children);render();lastRefresh=Date.now();live.textContent='Updated just now · Auto-refresh on'}catch{live.textContent='Refresh unavailable · Retry'}finally{loading=false;$('refresh').disabled=false}}\n$('refresh').onclick=refreshFiles;setInterval(()=>{if(active==='Files'&&!document.hidden&&!selected.size)refreshFiles()},120000);render();\nconst global=el('details',null,'cs-card cs-global');global.append(el('summary','Search across all folders / Recent files'));const globalBar=el('div',null,'toolbar');const globalInput=el('input');globalInput.placeholder='Search all shared folders';globalInput.setAttribute('aria-label','Search all shared folders');globalBar.append(globalInput);const globalResults=el('div');let globalBusy=false;\nasync function globalSearch(action){if(globalBusy||action==='search'&&!globalInput.value.trim())return;globalBusy=true;globalResults.textContent='Searching…';try{const r=await fetch('/?cs4='+action+'&q='+encodeURIComponent(globalInput.value.trim()),{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();globalResults.replaceChildren(el('p',d.files.length+' results'+(d.limited?' · limited search':''),'cs-help'));for(const f of d.files){const row=el('div',null,'item'),a=el('a',f.name,'info'),dl=el('a','Download','btn');if(typeof f.url!=='string'||!f.url.startsWith('/')||f.url.startsWith('//'))continue;a.href=f.url;dl.href=f.url+'?download=1';row.append(a,dl);globalResults.append(row)}}catch{globalResults.textContent='Search unavailable.'}finally{globalBusy=false}}\nbutton(globalBar,'Search',()=>globalSearch('search'));button(globalBar,'Recent files',()=>globalSearch('recent'));globalInput.onkeydown=e=>{if(e.key==='Enter')globalSearch('search')};global.append(globalBar,globalResults);pages.Files.insertBefore(global,filebar);\n// Read-only health and diagnostics.\nconst overview=card(pages.Overview,'System resources'),metrics=el('div',null,'cs-grid');overview.append(metrics);const healthBar=el('div',null,'cs-actions');overview.append(healthBar);let healthBusy=false;\nasync function loadHealth(){if(healthBusy)return;healthBusy=true;metrics.textContent='Loading device status…';try{const r=await fetch('/?cs4=health',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();const values=[['Available RAM',d.ram+' / '+d.total+' MiB'],['Temperature',d.temperature==null?'Unavailable':Number(d.temperature).toFixed(1)+' °C'],['Wi-Fi signal',d.wifi==null?'Unavailable':d.wifi+' dBm'],['Uptime',Math.floor(d.uptime/3600)+'h '+Math.floor(d.uptime%3600/60)+'m'],['Swap used',d.swap+' MiB'],['USB access','Read-only']];metrics.replaceChildren();for(const [k,v] of values){const item=el('div',null,'cs-stat');item.append(el('small',k),el('div',v,'metric'));if(k==='Wi-Fi signal'&&d.wifi!=null&&d.wifi<=-80)item.append(el('small','Very weak signal','cs-warn'));metrics.append(item)}}catch{metrics.textContent='Device status unavailable.'}finally{healthBusy=false}}\nbutton(healthBar,'Refresh status',loadHealth);button(healthBar,'Run system tests',()=>{navigate('Diagnostics');runChecks(diagResults)},true);\nfunction downloadJSON(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}\nconst diagnostic=card(pages.Diagnostics,'System checks','Runs the existing 17-check diagnostic suite. Individual pages display only their relevant results.');const diagActions=el('div',null,'cs-actions'),diagResults=el('div',null,'cs-results');diagnostic.append(diagActions,diagResults);const diagButtons=[];\nasync function runChecks(output,names=[]){if(diagBusy){output.textContent='Another diagnostic is running.';return}diagBusy=true;diagButtons.forEach(b=>b.disabled=true);output.textContent='Running diagnostics…';try{const r=await fetch('/?cs4=diagnostics',{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data))throw Error();lastReport={generated:new Date().toISOString(),checks:data};exportDiag.disabled=false;const subset=names.length?data.filter(x=>names.includes(x.name)):data;output.replaceChildren();for(const item of subset){const row=el('div',null,'cs-result');row.append(el('span',item.name),el('strong',(item.ok?'✓ ':'⚠ ')+item.status,item.ok?'cs-good':'cs-warn'));output.append(row)}output.prepend(el('p',subset.filter(x=>x.ok).length+' / '+subset.length+' checks passed','cs-summary'))}catch{lastReport=null;exportDiag.disabled=true;output.textContent='Diagnostics unavailable. Try again.'}finally{diagBusy=false;diagButtons.forEach(b=>b.disabled=false)}}\ndiagButtons.push(button(diagActions,'Run All System Tests',()=>runChecks(diagResults),true));const exportDiag=button(diagActions,'Export results',()=>{if(lastReport)downloadJSON(lastReport,'CloudStick-diagnostics.json')});exportDiag.disabled=true;\nconst groups={'Network':['Wi-Fi manager','Wi-Fi connection','Internet'],'Remote Access':['Tailscale agent','Funnel endpoint','Public website','Local website'],'Guardian':['Guardian timer','Automatic recovery'],'Clock':['Clock timer','HTTPS clock'],'USB & Storage':['USB gadget','USB refresh timer','Last USB refresh']};\nfor(const [name,checks] of Object.entries(groups)){const x=card(pages[name],'Component diagnostics'),bar=el('div',null,'cs-actions'),out=el('div',null,'cs-results');x.append(bar,out);diagButtons.push(button(bar,'Run checks',()=>runChecks(out,checks),true));const action={'Guardian':['guardian','Run Guardian now'],'Clock':['clock','Verify clock now'],'USB & Storage':['refresh','Restart refresh']}[name];if(action)button(bar,action[1],()=>manualControl(action[0]));if(name==='Remote Access')x.append(el('p','If the tunnel is down, use the local website at http://127.0.0.1:8092. Restarting may briefly interrupt remote access.','cs-help'))}\n// Preserve fixed maintenance action allowlist, password/session and POST protocol.\nconst maintenance=card(pages.Maintenance,'Maintenance access');const login=el('form'),password=el('input');password.type='password';password.autocomplete='off';password.placeholder='Maintenance password';password.required=true;password.setAttribute('aria-label','Maintenance password');const loginBar=el('div',null,'toolbar');loginBar.append(password);const submit=el('button','Unlock maintenance','cs-primary');submit.type='submit';loginBar.append(submit);login.append(loginBar);maintenance.append(login);\nconst dashboard=el('div');dashboard.hidden=true;const sessionBar=el('div',null,'toolbar'),sessionStatus=el('span','Maintenance unlocked','cs-good');sessionBar.append(sessionStatus);button(sessionBar,'Lock',lockMaintenance);dashboard.append(sessionBar);maintenance.append(dashboard);const resultBox=el('p');resultBox.id='repair-result';resultBox.setAttribute('aria-live','polite');maintenance.append(resultBox);const repairButtons={};\nconst actions=[['refresh','Restart refresh','restart'],['website','Restart website','restart'],['clock','Verify clock now','start'],['guardian','Run Guardian now','start']];const serviceBar=el('div',null,'cs-actions');dashboard.append(el('h3','Service recovery'),serviceBar,el('p','USB gadget, Wi-Fi, SSH and Tailscale are not modified by these controls.','cs-help'));\nfor(const [key,label,verb] of actions)repairButtons[key]=button(serviceBar,label,()=>repair(key,label,verb));\nasync function maintenanceRequest(data){const r=await fetch('/api/maintenance',{method:'POST',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','X-CloudStick-Repair':'1'},body:JSON.stringify(data)});return {ok:r.ok,code:r.status,result:await r.json()}}\nfunction showLocked(msg='Maintenance locked.'){maintenanceToken='';expiry=0;dashboard.hidden=true;login.hidden=false;password.value='';resultBox.textContent=msg;supportData=null;if(typeof supportDownload!=='undefined')supportDownload.disabled=true;if(typeof supportOutput!=='undefined')supportOutput.replaceChildren();if(typeof supportInfo!=='undefined')supportInfo.textContent='Unlock maintenance to generate a report.'}\nasync function lockMaintenance(){const token=maintenanceToken;showLocked();if(token)try{await maintenanceRequest({action:'lock',session:token})}catch{resultBox.textContent='Locked locally; server session expires automatically.'}}\nlogin.onsubmit=async e=>{e.preventDefault();const pw=password.value;password.value='';submit.disabled=true;resultBox.textContent='Authenticating…';try{const reply=await maintenanceRequest({action:'unlock',password:pw});if(reply.ok&&reply.result.session){maintenanceToken=reply.result.session;expiry=Date.now()+300000;login.hidden=true;dashboard.hidden=false;resultBox.textContent='Maintenance unlocked.';supportInfo.textContent='Choose a time range and generate a report.'}else showLocked(reply.result.message||'Authentication denied.')}catch{showLocked('Authentication unavailable.')}finally{submit.disabled=false}};\nsetInterval(()=>{if(!maintenanceToken)return;const sec=Math.ceil((expiry-Date.now())/1000);if(sec<=0){lockMaintenance();return}sessionStatus.textContent='Unlocked · '+Math.floor(sec/60)+'m '+sec%60+'s remaining'},1000);\nfunction manualControl(key){navigate('Maintenance');if(!maintenanceToken){resultBox.textContent='Unlock maintenance, then choose the requested action.';password.focus();return}repairButtons[key]?.focus();repairButtons[key]?.click()}\nasync function repair(key,label,verb){if(!maintenanceToken||repairBusy)return;if(!confirm(label+'?'+(key==='website'?' The connection may be interrupted.':'')))return;repairBusy=true;Object.values(repairButtons).forEach(b=>b.disabled=true);resultBox.textContent='Submitting request…';const token=maintenanceToken;try{const reply=await maintenanceRequest({action:verb,service:key,session:token});if(reply.code===401){showLocked(reply.result.message);return}if(!reply.ok){resultBox.textContent=reply.result.message;return}expiry=Date.now()+300000;resultBox.textContent='Request accepted. Checking completion…';for(let i=0;i<30;i++){await new Promise(resolve=>setTimeout(resolve,3000));if(maintenanceToken!==token)return;try{const status=await maintenanceRequest({action:'status',job:reply.result.id,session:token});if(status.code===401){showLocked(status.result.message);return}if(status.ok&&status.result.state!=='pending'){resultBox.textContent=status.result.message||status.result.state;return}}catch{}}resultBox.textContent='Completion not verified. Use diagnostics before retrying.'}catch{resultBox.textContent='Connection interrupted; request may have started. Check diagnostics.'}finally{repairBusy=false;Object.values(repairButtons).forEach(b=>b.disabled=false)}}\n// Sanitized support report: readable timeline, original classified JSON download.\nconst support=card(pages['Logs & Support'],'Support report','Classified journal events only. Raw messages, passwords and QA contents are not included by the existing collector. Review before sharing.');const supportBar=el('div',null,'toolbar'),range=el('select');range.setAttribute('aria-label','Log time range');for(const [v,t] of [['1h','Last hour'],['24h','Last 24 hours'],['7d','Last 7 days'],['boot','Current boot']]){const o=el('option',t);o.value=v;range.append(o)}range.value='24h';supportBar.append(range);support.append(supportBar);const supportInfo=el('p','Unlock maintenance to generate a report.','cs-help'),supportOutput=el('div',null,'cs-logs');support.append(supportInfo,supportOutput);\nconst collect=button(supportBar,'Generate report',async()=>{if(!maintenanceToken){navigate('Maintenance');resultBox.textContent='Unlock maintenance, then return to Logs & Support.';return}const token=maintenanceToken;collect.disabled=true;supportDownload.disabled=true;supportData=null;supportOutput.replaceChildren();supportInfo.textContent='Collecting classified events…';try{const reply=await maintenanceRequest({action:'support',session:token,period:range.value});if(maintenanceToken!==token)return;if(reply.code===401){showLocked(reply.result.message);return}if(!reply.ok||!Array.isArray(reply.result.services))throw Error();supportData=reply.result;const events=[],unavailable=[];let omitted=0;for(const svc of supportData.services){if(!svc.journal_available)unavailable.push(svc.component);omitted+=Number(svc.unclassified)||0;for(const item of svc.events||[])events.push({...item,component:svc.component})}events.sort((a,b)=>String(b.time).localeCompare(String(a.time)));supportInfo.textContent=events.length+' classified events · '+omitted+' unclassified entries omitted'+(unavailable.length?' · Unavailable: '+unavailable.join(', '):'')+'. Up to 100 journal entries per service.';for(const event of events){const row=el('div',null,'cs-event');const d=new Date(event.time);row.append(el('time',isNaN(d)?String(event.time):d.toLocaleString()),el('strong',event.component),el('span',event.event));supportOutput.append(row)}if(!events.length)supportOutput.append(el('p','No classified events in this report.','cs-help'));supportDownload.disabled=false}catch{supportInfo.textContent='Support report unavailable. Try again or check maintenance authentication.'}finally{collect.disabled=false}},true);\nconst supportDownload=button(supportBar,'Download JSON',()=>{if(supportData&&maintenanceToken)downloadJSON(supportData,'CloudStick-Support.json')});supportDownload.disabled=true;button(supportBar,'Unlock / Lock',()=>navigate('Maintenance'));\nconst settings=card(pages.Settings,'Appearance','Preferences are stored in this browser, not on the Raspberry Pi.');const settingBar=el('div',null,'cs-actions');settings.append(settingBar);button(settingBar,'Light theme',()=>{theme='light';applyTheme()});button(settingBar,'Dark theme',()=>{theme='dark';applyTheme()});\nconst density=card(pages.Settings,'File row density','Adjust spacing in list view. This preference stays in your browser.');const densityBar=el('div',null,'cs-actions');density.append(densityBar);function applyDensity(value){document.documentElement.classList.toggle('cs-compact',value==='compact');put('cs-density',value)}button(densityBar,'Comfortable',()=>applyDensity('comfortable'));button(densityBar,'Compact',()=>applyDensity('compact'));applyDensity(get('cs-density','comfortable'));\n// V8.2 display scaling, stored per browser. No server requests.\nconst display=card(pages.Settings,'Interface scaling','Auto adapts to the browser viewport. Choose a fixed size if you prefer. Browser zoom remains available.');\nconst displayBar=el('div',null,'cs-actions cs-display-options');display.append(displayBar);\nconst scaleInfo=el('p','','cs-help');display.append(scaleInfo);\nconst scaleButtons={};\nfunction applyScale(value){\n if(!['auto','100','125','150'].includes(value))value='auto';\n document.documentElement.dataset.csScale=value;put('cs-display-scale',value);\n for(const [key,b] of Object.entries(scaleButtons))b.setAttribute('aria-pressed',String(key===value));\n scaleInfo.textContent=value==='auto'?'Automatic viewport scaling is enabled.':'Fixed interface scale: '+value+'%.';\n}\nfor(const [value,label] of [['auto','Automatic'],['100','100%'],['125','125%'],['150','150%']])scaleButtons[value]=button(displayBar,label,()=>applyScale(value));\napplyScale(get('cs-display-scale','auto'));\n\nconst storageManager = card(\n    pages['USB & Storage'],\n    'Storage Manager',\n    'View USB capacity and available physical storage.'\n);\n\nconst storageMetrics = el('div', null, 'cs-grid');\nconst storageOptions = el('div', null, 'cs-results');\nconst storageActions = el('div', null, 'cs-actions');\n\nstorageManager.append(\n    storageMetrics,\n    storageOptions,\n    storageActions\n);\n\nlet storageBusy = false;\n\nasync function loadStorageManager(){\n    if(storageBusy)return;\n    storageBusy = true;\n    storageMetrics.textContent = 'Checking storage...';\n\n    try{\n        const r = await fetch(\n            '/?cs4=storage-manager',\n            {cache:'no-store'}\n        );\n\n        if(!r.ok)throw Error();\n\n        const d = await r.json();\n\n        storageMetrics.replaceChildren();\n        storageOptions.replaceChildren();\n\n        const values = [\n            ['USB capacity',d.current_capacity_gib+' GiB'],\n            ['Available SD space',d.available_sd_gib+' GiB'],\n            ['Protected reserve',d.reserve_gib+' GiB'],\n            ['USB host',d.usb_host_detached?'Detached':'Attached or unverified']\n        ];\n\n        for(const [name,value] of values){\n            const item = el('div',null,'cs-stat');\n            item.append(\n                el('small',name),\n                el('div',value,'metric')\n            );\n            storageMetrics.append(item);\n        }\n\n        \n        // CLOUDSTICK_BACKUP_UI_V1\n\n        const b = d.backup_status;\n\n        const backupPanel = el(\n            'div',null,'cs-card'\n        );\n\n        backupPanel.append(\n            el('h3','Backup & Recovery')\n        );\n\n        if(b && b.available){\n\n            const backupValues = [\n                ['Compressed backups',\n                    String(b.compressed_backups)],\n                ['Catalog entries',\n                    String(b.valid_inventory_entries)],\n                ['Invalid entries',\n                    String(b.invalid_entries)],\n                ['Archive storage',\n                    (b.archive_bytes/1048576)\n                    .toFixed(2)+' MiB']\n            ];\n\n            const backupGrid = el(\n                'div',null,'cs-grid'\n            );\n\n            for(const [name,value] of backupValues){\n                const item = el(\n                    'div',null,'cs-stat'\n                );\n\n                item.append(\n                    el('small',name),\n                    el('div',value,'metric')\n                );\n\n                backupGrid.append(item);\n            }\n\n            backupPanel.append(backupGrid);\n\n            const updated = new Date(b.updated_at);\n\n            backupPanel.append(\n                el('p',\n                    'Inventory snapshot: '+\n                    updated.toLocaleString(),\n                    'cs-help')\n            );\n\n            backupPanel.append(\n                el('p',\n                    'Checksum verification is separate.',\n                    'cs-help')\n            );\n\n        }else{\n\n            backupPanel.append(\n                el('p',\n                    'Backup inventory unavailable.',\n                    'cs-warn')\n            );\n        }\n\n        backupPanel.append(\n            el('p',\n                'Backup creation requires physical console access.',\n                'cs-help')\n        );\n\n        backupPanel.append(\n            el('p',\n                'Restoration remains disabled.',\n                'cs-help')\n        );\n\n        storageOptions.append(backupPanel);\n\n\n        for(const option of d.capacity_options){\n            const row = el('div',null,'cs-result');\n\n            const status = option.current\n                ? 'Current capacity'\n                : option.space_eligible\n                    ? 'Space eligible'\n                    : 'Insufficient space';\n\n            row.append(\n                el('span',option.capacity_gib+' GiB'),\n                el('strong',status,\n                    option.current?'cs-good':\n                    option.space_eligible?'':'cs-warn')\n            );\n\n            storageOptions.append(row);\n        }\n\n    }catch{\n        storageMetrics.textContent =\n            'Storage status unavailable. Try refreshing.';\n    }finally{\n        storageBusy = false;\n    }\n}\n\nbutton(storageActions,'Refresh storage status',\n    loadStorageManager,true);\n\nconst resizeButton = button(\n    storageActions,'Apply Storage Changes',()=>{}\n);\n\nresizeButton.disabled = true;\n\nstorageManager.append(el(\n    'p',\n    'Capacity changes are disabled until maintenance qualification is complete.',\n    'cs-help'\n));\n\n// Default to Files. Other pages do not trigger file refresh requests.\nnavigate('Files');\n})();\n</script>\n"
 
+class DeadlineExpired(Exception):
+    """Ordinary cooperative expiry; cleanup must never call checkpoints."""
+
+
+class RequestBudget:
+    def __init__(self):
+        self._expires = time.monotonic() + 600
+
+    def remaining(self):
+        remaining = self._expires - time.monotonic()
+        if remaining <= 0:
+            raise DeadlineExpired()
+        return remaining
+
+
+class PublicHTTPServer(HTTPServer):
+    def get_request(self):
+        request, address = super().get_request()
+        self.request_budget = RequestBudget()
+        return request, address
+
+    def finish_request(self, request, client_address):
+        try:
+            super().finish_request(request, client_address)
+        except DeadlineExpired:
+            # Setup may expire before handle_one_request owns dispatch.
+            pass
+
+
+class _DeadlineOutput(io.BufferedIOBase):
+    def __init__(self, source, connection, budget):
+        self.source, self.connection, self.budget = source, connection, budget
+
+    def writable(self):
+        return True
+
+    def write(self, data):
+        self.budget.remaining()
+        view = memoryview(data)
+        for offset in range(0, len(view), 65536):
+            self.connection.settimeout(min(15, self.budget.remaining()))
+            self.source.write(view[offset:offset + 65536])
+            self.budget.remaining()
+        return len(view)
+
+    def flush(self):
+        if not self.closed:
+            self.source.flush()
+
+    def close(self):
+        if not self.closed:
+            try:
+                super().close()
+            finally:
+                self.source.close()
+
+
 class _DeadlineInput(io.RawIOBase):
     """Own one unbuffered socket stream; bound every refill, not every line."""
-    def __init__(self, source, connection):
+    def __init__(self, source, connection, budget=None):
         super().__init__()
         self.source = source
         self.connection = connection
         self.deadline = None
         self.previous_timeout = None
+        self.budget = budget
 
     def readable(self):
         return True
@@ -43,13 +105,18 @@ class _DeadlineInput(io.RawIOBase):
             self.connection.settimeout(self.previous_timeout)
 
     def readinto(self, buffer):
+        total = self.budget.remaining() if self.budget else 15
         if self.deadline is not None:
             remaining = self.deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError("Input deadline expired")
             idle = self.previous_timeout
-            self.connection.settimeout(min(idle, remaining) if idle is not None else remaining)
+            self.connection.settimeout(min(idle or 15, remaining, total))
+        elif self.budget:
+            self.connection.settimeout(min(15, total))
         count = self.source.readinto(buffer)
+        if self.budget:
+            self.budget.remaining()
         if self.deadline is not None and time.monotonic() >= self.deadline:
             raise TimeoutError("Input deadline expired")
         return count
@@ -75,6 +142,121 @@ DOWNLOAD_RETRY = "Files are being updated - please retry shortly"
 
 
 class Handler(BaseHTTPRequestHandler):
+    def _listing_names(self, fd):
+        if not getattr(self, "_budget", None):
+            return sorted(os.listdir(fd), key=str.lower)
+        names = []
+        self._check()
+        with os.scandir(fd) as entries:
+            self._check()
+            for entry in entries:
+                self._check()
+                if len(names) == 2000:
+                    raise ValueError("Listing entry limit exceeded")
+                names.append(entry.name)
+        self._check()
+        names.sort(key=str.lower)
+        self._check()
+        return names
+
+    def _search(self, fd, action, needle):
+        found = []
+        count = 0
+        limited = False
+        deadline = time.monotonic() + 2
+
+        def walk(parent, prefix, depth):
+            nonlocal count, limited
+            self._check()
+            with os.scandir(parent) as entries:
+                self._check()
+                for entry in entries:
+                    self._check()
+                    count += 1
+                    if count > 2000 or time.monotonic() >= deadline:
+                        limited = True
+                        return
+                    if entry.name.startswith("."):
+                        continue
+                    try:
+                        info = entry.stat(follow_symlinks=False)
+                        self._check()
+                        rel = "/".join(prefix + [entry.name])
+                        if stat.S_ISDIR(info.st_mode):
+                            if depth >= 8:
+                                limited = True
+                                continue
+                            child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY |
+                                            os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+                            try:
+                                self._check()
+                                walk(child, prefix + [entry.name], depth + 1)
+                            finally:
+                                os.close(child)
+                            if limited and (count > 2000 or time.monotonic() >= deadline):
+                                return
+                        elif stat.S_ISREG(info.st_mode) and (action != "search" or needle in rel.lower()):
+                            found.append({"name": rel, "url": "/" + quote(rel), "date": info.st_mtime})
+                    except OSError:
+                        continue
+        walk(fd, [], 0)
+        self._check()
+        found.sort(key=lambda row: row["date"], reverse=True)
+        self._check()
+        return {"files": found[:50], "limited": limited or len(found) > 50}
+
+    def _check(self):
+        budget = getattr(self, "_budget", None)
+        return budget.remaining() if budget else float("inf")
+
+    def _sleep(self, seconds):
+        time.sleep(min(seconds, self._check()))
+        self._check()
+
+    def _read_file(self, source, size):
+        self._check()
+        result = source.read(size)
+        self._check()
+        return result
+
+    def _text(self, path, limit=65536):
+        if not getattr(self, "_budget", None):
+            return Path(path).read_text()
+        self._check()
+        with open(path, "rb") as source:
+            self._check()
+            data = source.read(limit + 1)
+            self._check()
+        if len(data) > limit:
+            raise ValueError("Status exceeds processing limit")
+        result = data.decode("utf-8")
+        self._check()
+        return result
+
+    def _command(self, args, timeout, limit):
+        if not getattr(self, "_budget", None):
+            return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        self._check()
+        with tempfile.TemporaryFile() as output:
+            self._check()
+            with subprocess.Popen(args, stdout=output, stderr=subprocess.DEVNULL) as child:
+                try:
+                    child.wait(timeout=min(timeout, self._check()))
+                    self._check()
+                finally:
+                    if child.poll() is None:
+                        child.kill()
+                    child.wait()
+            output.seek(0)
+            self._check()
+            data = output.read(limit + 1)
+            self._check()
+            if len(data) > limit:
+                raise ValueError("Command output exceeds processing limit")
+            result = subprocess.CompletedProcess(args, child.returncode, data.decode("utf-8"))
+            self._check()
+            return result
+
     def setup(self):
         self.request.settimeout(15)
         super().setup()
@@ -103,6 +285,7 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
         def check_time():
+            self._check()
             if time.monotonic() > deadline:
                 raise Rejected("Archive preparation timed out; select fewer files.")
 
@@ -119,6 +302,7 @@ class Handler(BaseHTTPRequestHandler):
                 flags |= os.O_DIRECTORY
             handle = os.open(name, flags, dir_fd=parent)
             try:
+                check_time()
                 yield handle
             finally:
                 os.close(handle)
@@ -131,6 +315,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejected("Folder traversal limit exceeded.")
             name = "/".join(parts)
             info = os.fstat(handle)
+            check_time()
             if name in names:
                 return
             if not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
@@ -141,6 +326,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejected("Archive exceeds 500 entries; select fewer files.")
             if stat.S_ISDIR(info.st_mode):
                 archive.writestr(name + "/", b"")
+                check_time()
                 with os.scandir(handle) as entries:
                     for entry in entries:
                         check_time()
@@ -161,13 +347,16 @@ class Handler(BaseHTTPRequestHandler):
             with os.fdopen(os.dup(handle), "rb") as source, archive.open(name, "w") as dest:
                 while remaining:
                     check_time()
-                    chunk = source.read(min(65536, remaining))
+                    chunk = self._read_file(source, min(65536, remaining))
+                    check_time()
                     if not chunk:
                         raise Changed(DOWNLOAD_RETRY)
                     dest.write(chunk)
+                    check_time()
                     remaining -= len(chunk)
-                if source.read(1):
+                if self._read_file(source, 1):
                     raise Changed(DOWNLOAD_RETRY)
+                check_time()
             end = os.fstat(handle)
             if (info.st_size, info.st_mtime_ns, info.st_ctime_ns) != (end.st_size, end.st_mtime_ns, end.st_ctime_ns):
                 raise Changed(DOWNLOAD_RETRY)
@@ -226,15 +415,24 @@ class Handler(BaseHTTPRequestHandler):
                         with zipfile.ZipFile(staged, "w", compression=zipfile.ZIP_STORED) as archive:
                             for path in roots:
                                 walk_selected(archive, shared, path)
+                            check_time()
+                check_time()
                 length = staged.tell()
                 staged.seek(0)
                 # Validate ZIP structure and entry CRC before sending any response.
                 with zipfile.ZipFile(staged, "r") as archive:
+                    check_time()
                     for entry in archive.infolist():
+                        check_time()
                         with archive.open(entry) as data:
-                            while data.read(65536):
+                            while True:
                                 check_time()
+                                chunk = data.read(65536)
+                                check_time()
+                                if not chunk:
+                                    break
                 staged.seek(0)
+                check_time()
                 # Header emission can fail after a partial response reaches the client.
                 sent = True
                 self.send_response(200)
@@ -246,10 +444,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 send_deadline = time.monotonic() + 180
                 while True:
+                    self._check()
                     if time.monotonic() > send_deadline:
                         self.close_connection = True
                         return
                     chunk = staged.read(65536)
+                    self._check()
                     if not chunk:
                         break
                     self.wfile.write(chunk)
@@ -326,13 +526,19 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with ExitStack() as stack:
                 def opened(path, flags, parent=None):
+                    self._check()
                     fd = os.open(path, flags | os.O_NOFOLLOW,
                                  dir_fd=parent)
                     stack.callback(os.close, fd)
+                    self._check()
                     return fd
 
                 parsed = urlsplit(self.path)
                 parts = [p for p in unquote(parsed.path).split("/") if p]
+                self._check()
+                if getattr(self, "_budget", None) and len(parts) > 128:
+                    self.send_error(414, "Path component limit exceeded")
+                    return
 
                 # CLOUDSTICK_V4
                 from urllib.parse import parse_qs
@@ -350,12 +556,9 @@ class Handler(BaseHTTPRequestHandler):
 
                     def run(*args):
                         try:
-                            r = subprocess.run(
-                                args, capture_output=True,
-                                text=True, timeout=3
-                            )
+                            r = self._command(args, 3, 65536)
                             return r.returncode, r.stdout.strip()
-                        except (OSError, subprocess.TimeoutExpired):
+                        except (OSError, ValueError, subprocess.TimeoutExpired):
                             return -1, ""
 
                     results = []
@@ -474,9 +677,10 @@ class Handler(BaseHTTPRequestHandler):
                           "HTTP " + (value or "Unavailable"))
 
                     try:
-                        d = json.loads(Path(
+                        d = json.loads(self._text(
                             "/var/lib/cloudstick-guardian/clock.json"
-                        ).read_text())
+                        ))
+                        self._check()
                         age = time.time() - float(d["checked_at"])
 
                         if d.get("status") == "ntp-synchronized":
@@ -513,6 +717,8 @@ class Handler(BaseHTTPRequestHandler):
                             ("NTP synchronized" if d.get("_ntp_verified")
                              else f"Offset {offset:.3f}s; age {age:.0f}s")
                         )
+                    except DeadlineExpired:
+                        raise
                     except Exception:
                         check("HTTPS clock", False, "Not verified")
 
@@ -553,18 +759,19 @@ class Handler(BaseHTTPRequestHandler):
                         import time as probe_time
 
                         probe = json.loads(
-                            Path(
+                            self._text(
                                 "/var/lib/cloudstick-public-probe/status.json"
-                            ).read_text()
+                            )
                         )
 
                         age = probe_time.monotonic() - float(
                             probe["checked_monotonic"]
                         )
 
-                        boot = Path(
-                            "/proc/sys/kernel/random/boot_id"
-                        ).read_text().strip()
+                        self._check()
+                        boot = self._text(
+                            "/proc/sys/kernel/random/boot_id", 4096
+                        ).strip()
 
                         fresh = (
                             probe["boot_id"] == boot
@@ -619,13 +826,15 @@ class Handler(BaseHTTPRequestHandler):
                 deadline = mount_time.monotonic() + 2.0
 
                 while True:
+                    self._check()
                     candidate = None
 
                     try:
                         candidate = os.open(
                             MOUNT, flags | os.O_NOFOLLOW
                         )
-
+                        # candidate is owned by the finally block before checking.
+                        self._check()
                         if os.fstat(candidate).st_dev != os.stat("/mnt").st_dev:
                             root = candidate
                             stack.callback(os.close, root)
@@ -642,7 +851,7 @@ class Handler(BaseHTTPRequestHandler):
                     if mount_time.monotonic() >= deadline:
                         break
 
-                    mount_time.sleep(0.1)
+                    self._sleep(0.1)
 
                 if root is None:
                     self.send_error(
@@ -662,25 +871,28 @@ class Handler(BaseHTTPRequestHandler):
                     import traceback
 
                     try:
-                        result = subprocess.run(
+                        result = self._command(
                             [
                                 "/usr/bin/python3", "-I",
                                 "/opt/cloudstick-guardian/storage_manager.py"
                             ],
-                            capture_output=True,
-                            text=True,
-                            timeout=90
+                            90, 1024 * 1024
                         )
 
                         if result.returncode != 0:
                             raise RuntimeError("Storage audit unavailable")
 
                         status = json.loads(result.stdout)
+                        self._check()
                         data = json.dumps(status).encode()
+                        self._check()
                         response_code = 200
 
+                    except DeadlineExpired:
+                        raise
                     except Exception:
-                        traceback.print_exc()
+                        if not getattr(self, "_budget", None):
+                            traceback.print_exc()
                         data = json.dumps({
                             "error": "Storage status unavailable"
                         }).encode()
@@ -697,18 +909,20 @@ class Handler(BaseHTTPRequestHandler):
                 if not parts and action in ("health", "search", "recent"):
                     if action == "health":
                         mem = {}
-                        for line in open("/proc/meminfo"):
+                        for line in self._text("/proc/meminfo").splitlines():
+                            self._check()
                             key, value = line.split(":", 1)
                             mem[key] = int(value.split()[0])
 
                         try:
-                            temp = int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000
+                            temp = int(self._text("/sys/class/thermal/thermal_zone0/temp", 4096)) / 1000
                         except OSError:
                             temp = None
 
                         signal = None
                         try:
-                            for line in open("/proc/net/wireless"):
+                            for line in self._text("/proc/net/wireless").splitlines():
+                                self._check()
                                 if "wlan0:" in line:
                                     signal = float(line.split()[3])
                         except OSError:
@@ -720,52 +934,55 @@ class Handler(BaseHTTPRequestHandler):
                             "swap": round((mem["SwapTotal"]-mem["SwapFree"])/1024),
                             "temperature": temp,
                             "wifi": signal,
-                            "uptime": int(float(open("/proc/uptime").read().split()[0]))
+                            "uptime": int(float(self._text("/proc/uptime", 4096).split()[0]))
                         }
                     else:
                         needle = query.get("q", [""])[0].lower()[:150]
-                        found = []
-                        count = 0
-                        limited = False
-                        deadline = time.monotonic() + 2
+                        if getattr(self, "_budget", None):
+                            result = self._search(fd, action, needle)
+                        else:
+                            found = []
+                            count = 0
+                            limited = False
+                            deadline = time.monotonic() + 2
 
-                        for folder, dirs, files, dfd in os.fwalk(".", dir_fd=fd, follow_symlinks=False):
-                            dirs[:] = [d for d in dirs if not d.startswith(".")]
-                            if folder.count("/") >= 8:
-                                dirs[:] = []
-                                limited = True
+                            for folder, dirs, files, dfd in os.fwalk(".", dir_fd=fd, follow_symlinks=False):
+                                dirs[:] = [d for d in dirs if not d.startswith(".")]
+                                if folder.count("/") >= 8:
+                                    dirs[:] = []
+                                    limited = True
 
-                            count += 1
-                            for name in files:
                                 count += 1
+                                for name in files:
+                                    count += 1
+                                    if count > 2000 or time.monotonic() > deadline:
+                                        limited = True
+                                        break
+                                    if name.startswith("."):
+                                        continue
+
+                                    rel = os.path.normpath(os.path.join(folder, name))
+                                    if action == "search" and needle not in rel.lower():
+                                        continue
+
+                                    try:
+                                        st = os.stat(name, dir_fd=dfd, follow_symlinks=False)
+                                    except OSError:
+                                        continue
+
+                                    if stat.S_ISREG(st.st_mode):
+                                        found.append({
+                                            "name": rel,
+                                            "url": "/" + quote(rel),
+                                            "date": st.st_mtime
+                                        })
+
                                 if count > 2000 or time.monotonic() > deadline:
                                     limited = True
                                     break
-                                if name.startswith("."):
-                                    continue
 
-                                rel = os.path.normpath(os.path.join(folder, name))
-                                if action == "search" and needle not in rel.lower():
-                                    continue
-
-                                try:
-                                    st = os.stat(name, dir_fd=dfd, follow_symlinks=False)
-                                except OSError:
-                                    continue
-
-                                if stat.S_ISREG(st.st_mode):
-                                    found.append({
-                                        "name": rel,
-                                        "url": "/" + quote(rel),
-                                        "date": st.st_mtime
-                                    })
-
-                            if count > 2000 or time.monotonic() > deadline:
-                                limited = True
-                                break
-
-                        found.sort(key=lambda x: x["date"], reverse=True)
-                        result = {"files": found[:50], "limited": limited or len(found) > 50}
+                            found.sort(key=lambda x: x["date"], reverse=True)
+                            result = {"files": found[:50], "limited": limited or len(found) > 50}
 
                     data = json.dumps(result).encode()
                     self.send_response(200)
@@ -785,7 +1002,18 @@ class Handler(BaseHTTPRequestHandler):
 
                 if stat.S_ISDIR(info.st_mode):
                     rows = []
-                    for name in sorted(os.listdir(fd), key=str.lower):
+                    html_bytes = len(STYLE.encode()) + len(SCRIPT.encode()) + 16384
+                    crumbs = ['<a href="/">Home</a>']
+                    for i, part in enumerate(parts):
+                        self._check()
+                        link = "/" + quote("/".join(parts[:i+1]))
+                        crumb = f'<a href="{link}">{html.escape(part)}</a>'
+                        crumbs.append(crumb)
+                        html_bytes += len(crumb.encode("utf-8")) + 3
+                        if getattr(self, "_budget", None) and html_bytes > 8 * 1024 * 1024:
+                            raise ValueError("HTML limit exceeded")
+                    for name in self._listing_names(fd):
+                        self._check()
                         if name.startswith("."):
                             continue
                         try:
@@ -812,16 +1040,17 @@ class Handler(BaseHTTPRequestHandler):
                             f'<button class="star" title="Favorite">☆</button>{download}</div>'
                         )
 
+                        if getattr(self, "_budget", None):
+                            html_bytes += len(rows[-1].encode("utf-8"))
+                            if html_bytes > 8 * 1024 * 1024:
+                                raise ValueError("HTML limit exceeded")
+                        self._check()
+
                     fs = os.fstatvfs(root)
                     total = fs.f_blocks * fs.f_frsize
                     free = fs.f_bavail * fs.f_frsize
                     used = total - fs.f_bfree * fs.f_frsize
                     pct = min(100, max(0, round(used*100/max(total,1))))
-
-                    crumbs = ['<a href="/">Home</a>']
-                    for i, part in enumerate(parts):
-                        link = "/" + quote("/".join(parts[:i+1]))
-                        crumbs.append(f'<a href="{link}">{html.escape(part)}</a>')
 
                     body = (
                         "<!doctype html><html><head>"
@@ -858,6 +1087,9 @@ class Handler(BaseHTTPRequestHandler):
                         + SCRIPT + '</body></html>'
                     ).encode("utf-8")
 
+                    self._check()
+                    if getattr(self, "_budget", None) and len(body) > 8 * 1024 * 1024:
+                        raise ValueError("HTML limit exceeded")
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html; charset=utf-8")
                     self.send_header("Cache-Control", "no-store")
@@ -878,18 +1110,18 @@ class Handler(BaseHTTPRequestHandler):
                         with source:
                             baseline = download_metadata(info)
                             # One request-local sample; no claim of host completion.
-                            time.sleep(0.1)
+                            self._sleep(0.1)
                             if download_metadata(os.fstat(fd)) != baseline:
                                 raise OSError("Observed source change")
                             remaining = info.st_size
-                            chunk = source.read(min(65536, remaining)) if remaining else b""
+                            chunk = self._read_file(source, min(65536, remaining)) if remaining else b""
                             if remaining and not chunk:
                                 raise OSError("Source ended early")
                             if download_metadata(os.fstat(fd)) != baseline:
                                 raise OSError("Observed source change")
                             # Validate the last advertised chunk before committing it.
                             if len(chunk) == remaining:
-                                if source.read(1) or download_metadata(os.fstat(fd)) != baseline:
+                                if self._read_file(source, 1) or download_metadata(os.fstat(fd)) != baseline:
                                     raise OSError("Observed source change")
                             headers_started = True
                             self.send_response(200)
@@ -900,15 +1132,17 @@ class Handler(BaseHTTPRequestHandler):
                             self.send_header("X-Content-Type-Options", "nosniff")
                             self.end_headers()
                             while remaining:
+                                self._check()
                                 self.wfile.write(chunk)
                                 remaining -= len(chunk)
                                 if not remaining:
                                     break
-                                chunk = source.read(min(65536, remaining))
+                                chunk = self._read_file(source, min(65536, remaining))
+                                self._check()
                                 if not chunk or download_metadata(os.fstat(fd)) != baseline:
                                     raise OSError("Observed source change or early EOF")
                                 if len(chunk) == remaining:
-                                    if source.read(1) or download_metadata(os.fstat(fd)) != baseline:
+                                    if self._read_file(source, 1) or download_metadata(os.fstat(fd)) != baseline:
                                         raise OSError("Observed source change")
                     except (OSError, ValueError):
                         if headers_started:
@@ -1124,26 +1358,44 @@ if __name__ == "__main__":
         rbufsize = 0
 
         def setup(self):
+            self._budget = self.server.request_budget
+            self._response_started = False
+            self._handled = False
+            self._check()
             super().setup()
             source = self.rfile
             try:
-                self._input = _DeadlineInput(source, self.connection)
+                self._input = _DeadlineInput(source, self.connection, self._budget)
                 self.rfile = io.BufferedReader(self._input)
+                self.wfile = _DeadlineOutput(self.wfile, self.connection, self._budget)
+                self._check()
             except Exception:
                 source.close()
                 self.wfile.close()
                 raise
 
         def handle_one_request(self):
+            if self._handled:
+                self.close_connection = True
+                return
+            self._handled = True
             self._input.arm()
             try:
+                self._check()
                 super().handle_one_request()
+                self._check()
+            except DeadlineExpired:
+                pass
             finally:
+                self.close_connection = True
                 self._input.disarm()
 
         def parse_request(self):
             try:
-                return super().parse_request()
+                self._check()
+                result = super().parse_request()
+                self._check()
+                return result
             finally:
                 self._input.disarm()
 
@@ -1155,12 +1407,26 @@ if __name__ == "__main__":
             # Parser errors may write a response before parse_request returns.
             if hasattr(self, "_input"):
                 self._input.disarm()
+            self._check()
+            if getattr(self, "_response_started", False):
+                self.close_connection = True
+                return
             return super().send_error(*args, **kwargs)
+
+        def send_response(self, *args, **kwargs):
+            self._check()
+            self._response_started = True
+            return super().send_response(*args, **kwargs)
+
+        deadline_exception = DeadlineExpired
 
         def _read_bulk_body(self, size):
             self._input.arm()
             try:
-                return self.rfile.read(size)
+                self._check()
+                result = self.rfile.read(size)
+                self._check()
+                return result
             except OSError:
                 self.close_connection = True
                 raise
@@ -1168,13 +1434,17 @@ if __name__ == "__main__":
                 self._input.disarm()
 
         def do_GET(self):
+            self._check()
             if not auth(self):
                 return
+            self._check()
             super().do_GET()
 
         def do_POST(self):
+            self._check()
             if not auth(self):
                 return
+            self._check()
 
             if self.path != "/api/bulk-download":
                 self.send_error(
@@ -1185,11 +1455,13 @@ if __name__ == "__main__":
             super().do_POST()
 
         def do_HEAD(self):
+            self._check()
             if not auth(self):
                 return
+            self._check()
             self.send_error(405)
 
-    public_server = HTTPServer(
+    public_server = PublicHTTPServer(
         ("127.0.0.1", 8091), ProtectedPublicHandler
     )
 

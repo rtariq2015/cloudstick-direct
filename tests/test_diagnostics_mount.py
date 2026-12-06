@@ -72,9 +72,10 @@ class DiagnosticsMount(unittest.TestCase):
         ns['auth'] = auth
         exec(compile(ast.Module(body=[node], type_ignores=[]), str(WEB), 'exec'), ns)
         h = self.handler('/?cs4=diagnostics', ns['ProtectedPublicHandler'])
-        with patch.object(Path, 'read_bytes', side_effect=FileNotFoundError) as credentials, patch('os.open', side_effect=AssertionError('USB access')), patch('subprocess.run', side_effect=AssertionError('diagnostics ran')):
+        with patch('os.open', side_effect=FileNotFoundError) as credentials, patch('subprocess.run', side_effect=AssertionError('diagnostics ran')):
             h.do_GET()
-        credentials.assert_called_once_with()
+        self.assertEqual(credentials.call_count, 1)
+        self.assertEqual(str(credentials.call_args.args[0]), '/etc/cloudstick-auth/credentials.json')
         self.assertEqual(h.code, 401)
         ns['auth'] = lambda h: True
         h = self.handler('/api/maintenance', ns['ProtectedPublicHandler'])

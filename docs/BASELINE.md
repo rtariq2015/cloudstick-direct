@@ -1,5 +1,18 @@
 # Consolidated baseline and file coverage
 
+## 2026-12-06T20:27:26.518655Z — Cooperative HTTP independent acceptance and draft PR #4
+
+The cooperative HTTP candidate is independently accepted and published in draft PR #4 to main. Source commit b5296601053fa7821b2b6d3b12e80a12e493f4bd has exact reviewed tree 86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation: 87 passed/one root-only skip. Independent review: 46 passed, 41 methods blocked by temporary-directory restrictions (57 environment-error records), one root-only skip; 29 supplemental memory scenarios passed. No blocking findings. CodeRabbit skipped the draft; Pullfrog was not invoked. This candidate is NOT merged or Pi-installed. The 600-second budget is cooperative, with documented overrun exclusions and no hard temporary-output disk quota. Connected/writable USB residual consistency risk remains accepted. Implementation1/1 and review1/1 consumed; prior HTTP2/2 retained. [Draft PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4).
+
+Earlier dated entries below retain their original scope. No application tests were rerun for this factual reporting update.
+
+
+## 2026-12-06T20:10:07Z — Cooperative HTTP local candidate
+
+Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
+
+Shared admission budget covers public parsing/auth/handlers/transfers with bounded traversal, credential/status/command processing and output. Local controls and path/change/CRC guards retained. [Validation and disclosed corrections](TESTING.md); original/deployed provenance remains unchanged. Earlier dated records below are historical.
+
 ## 2026-12-06T19:16:00.905458Z — Audit fixes installed and verified
 
 Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.

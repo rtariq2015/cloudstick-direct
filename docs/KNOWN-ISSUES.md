@@ -1,6 +1,6 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T19:54:42.281818Z. Audit fixes remain installed. USB is an accepted operating limitation; the cooperative HTTP proposal is not implemented.
+Updated 2026-12-06T20:27:26.518655Z. The cooperative HTTP candidate is independently accepted and published in draft PR #4 to main. Source commit b5296601053fa7821b2b6d3b12e80a12e493f4bd has exact reviewed tree 86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation: 87 passed/one root-only skip. Independent review: 46 passed, 41 methods blocked by temporary-directory restrictions (57 environment-error records), one root-only skip; 29 supplemental memory scenarios passed. No blocking findings. CodeRabbit skipped the draft; Pullfrog was not invoked. This candidate is NOT merged or Pi-installed. The 600-second budget is cooperative, with documented overrun exclusions and no hard temporary-output disk quota. Connected/writable USB residual consistency risk remains accepted. Implementation1/1 and review1/1 consumed; prior HTTP2/2 retained.
 
 ## Current source findings
 
@@ -8,7 +8,7 @@ Updated 2026-12-06T19:54:42.281818Z. Audit fixes remain installed. USB is an acc
 |---|---|---|
 | INSTALL-01 | Resolved for this update | Owner-approved R3 cleanup exception passed scoped review; update completed with validated receipt and separate verification. Prior blocked packages remain retired. |
 | K-01 | Accepted operating limitation; retained risk | Host-writable FAT plus Pi read-only access has no consistent-snapshot guarantee. Owner requires connected/writable operation; installed guards reduce detected failures only. No new small fix or repeated acknowledgement. |
-| K-02 | Alternative proposed; owner decision pending | Whole-request HTTP limit remains unimplemented. [Cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md) requests one new implementation/review allowance with explicit caps; old2/2 remains exhausted. Not exact wall-clock closure. |
+| K-02 | Accepted source in draft PR #4; not merged/installed | Cooperative600s application budget and bounds passed scoped independent review; exact wall-clock closure remains outside contract. Implementation1/1 and review1/1 consumed; prior2/2 retained. See [proposal](HTTP-COOPERATIVE-PROPOSAL.md). |
 | A-01 | Merged and installed; PR #3 | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) reject redirects and close HTTPError responses. Direct protected-401/local-200 predicates and other gates remain. 38 worker passes/one skip; independent review accepted. Installed and selected-file verified at 2026-12-06T19:14:28.276619Z. |
 | A-02 | Merged and installed; PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Installed and selected-file verified at 2026-12-06T19:14:28.276619Z. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
