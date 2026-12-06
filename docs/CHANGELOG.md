@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:05:36.358196Z — Bounded maintenance route identified
+
+Fixed read-only architecture assessment found a bounded route for the already-approved two-file installation: temporary descriptor-bound namespace protection, website-only pause, exclusive original-file leases, durable backups/journal and retained originals, guarded publication/rollback, then health checks and restored metadata. Local implementation and real disposable lease/mapping tests are next. This is a static proposal, not a tested package or Pi readiness. No Pi action occurred. Owner continuation permits installation preparation beyond prior2/2; all counters remain recorded.
+
+
 ## 2026-12-06T20:57:45.438486Z — Owner continuation approved
 
 Owner explicitly directed continued work until the current two-file HTTP update can be installed in one coordinated operation, overriding the prior package2/2 stop for this installation only. Earlier counters remain recorded. Source is merged and independently accepted; no installation has run. One targeted fixed read-only architecture reassessment is selecting the smallest robust file-publication/exclusion route. R1 remains rejected, R2 produced evidence only; no unsafe package is being executed. USB/network/credentials unchanged.

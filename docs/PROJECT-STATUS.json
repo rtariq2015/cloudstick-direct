@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T20:57:45.438486Z",
+  "updated_at": "2026-12-06T21:05:36.358196Z",
   "development": {
-    "milestone": "Owner-authorized continued one-shot HTTP installation preparation",
-    "overall_status": "Owner explicitly directed continued work until the current two-file HTTP update can be installed in one coordinated operation, overriding the prior package2/2 stop for this installation only. Earlier counters remain recorded. Source is merged and independently accepted; no installation has run. One targeted fixed read-only architecture reassessment is selecting the smallest robust file-publication/exclusion route. R1 remains rejected, R2 produced evidence only; no unsafe package is being executed. USB/network/credentials unchanged.",
+    "milestone": "Protected one-shot HTTP maintenance update implementation",
+    "overall_status": "Fixed read-only architecture assessment found a bounded route for the already-approved two-file installation: temporary descriptor-bound namespace protection, website-only pause, exclusive original-file leases, durable backups/journal and retained originals, guarded publication/rollback, then health checks and restored metadata. Local implementation and real disposable lease/mapping tests are next. This is a static proposal, not a tested package or Pi readiness. No Pi action occurred. Owner continuation permits installation preparation beyond prior2/2; all counters remain recorded.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Targeted fixed read-only installation safety reassessment under owner continuation, then necessary scoped preparation/review/execution if supported."
+      "Implement/test the protected maintenance transaction locally; separate fixed package review before any owner-authenticated execution."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -919,6 +919,13 @@
         "sha_semantics": "Merged application baseline; review concerns private installation package R1, not a source-code rejection.",
         "finished_at": "2026-12-06T20:42:40.072408Z",
         "result": "BLOCKED High: pathname-based publication can redirect writes and overwrite unknown bytes; validated file identity discarded on open. Two synthetic finding probes;35 independent passes/eight EROFS fixture errors. Worker43passes separate. No Pi/transport action. Application source remains independently accepted."
+      },
+      {
+        "reviewer": "Targeted installation architecture reassessment",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "finished_at": "2026-12-06T21:03:30.623042Z",
+        "model_effort": "gpt-6-astra high/read-only/approval never; actual launch verified",
+        "result": "Bounded lease/descriptor/temporary-ownership route judged implementable; real-kernel fixture validation and independent implementation review still required. Static reads only: no tests/edits/Pi/transport. Not execution or hardware acceptance."
       }
     ],
     "defects_and_blockers": [
@@ -930,7 +937,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Finish targeted safe-route reassessment, prepare/review minimal current installation transaction, then one coordinated owner-authenticated execution and verification. No automatic scope expansion.",
+    "next_action": "Complete focused transaction and real owned-file kernel tests, obtain fixed independent review, then one coordinated private owner TTY installation/verification if accepted.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1872,8 +1879,8 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "owner continuation authorized beyond previous preparation stop; targeted safety reassessment",
-      "package_preparation_attempts": 2,
+      "status": "architecture route defined; protected maintenance package implementing locally",
+      "package_preparation_attempts": 3,
       "review_attempts": 1,
       "maximum_attempts": 2,
       "execution_attempts": 0,
@@ -1889,7 +1896,10 @@
       "retained_checks_passed": 4,
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
-      "old_counters_reset": false
+      "old_counters_reset": false,
+      "continuation_implementation_attempts": 1,
+      "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
+      "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change."
     }
   },
   "operational_health": {
