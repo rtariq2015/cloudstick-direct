@@ -6,6 +6,7 @@ import socket
 import select
 import subprocess
 import time
+import threading
 from pathlib import Path
 
 AUTH = json.loads(Path(
@@ -25,16 +26,24 @@ START_ALLOWED = {
     "guardian": "cloudstick-guardian.service"
 }
 
+state_lock = threading.RLock()
+active_job = None
+
 def read_state(name, default):
+    with state_lock:
+        return _read_state(name, default)
+
+def _read_state(name, default):
     try:
         return json.loads((STATE / name).read_text())
     except (OSError, ValueError):
         return default
 
 def save_state(name, data):
-    tmp = STATE / (name + ".tmp")
-    tmp.write_text(json.dumps(data))
-    tmp.replace(STATE / name)
+    with state_lock:
+        tmp = STATE / (name + ".tmp")
+        tmp.write_text(json.dumps(data))
+        tmp.replace(STATE / name)
 
 def authorized(password):
     now = time.monotonic()
@@ -156,6 +165,9 @@ def request(data):
         return 400, {"message": "Action not allowed"}, None
 
 
+    if active_job is not None and active_job.is_alive():
+        return 429, {"message": "A maintenance repair is still running"}, None
+
     now = time.monotonic()
     previous = read_state("job.json", {})
 
@@ -220,32 +232,57 @@ def repair(job):
     )
     save_state("job.json", job)
 
+def run_repair(job):
+    try:
+        repair(job)
+    except Exception:
+        # Unexpected worker failures must not leave accepted intent pending.
+        job["state"] = "failed"
+        job["message"] = "Maintenance worker failed. Check through SSH."
+        save_state("job.json", job)
+
 listener = socket.socket(fileno=3)
 
-while select.select([listener], [], [], 30)[0]:
-    conn, _ = listener.accept()
-    job = None
+try:
 
-    try:
-        with conn:
-            conn.settimeout(5)
-            with conn.makefile("rb") as source:
-                raw = source.readline(4097)
-
-            if len(raw) > 4096:
+    while True:
+        if not select.select([listener], [], [], 30)[0]:
+            if active_job is not None and active_job.is_alive():
                 continue
+            break
+        conn, _ = listener.accept()
+        job = None
 
-            data = json.loads(raw)
-            code, result, job = request(data)
+        try:
+            with conn:
+                conn.settimeout(5)
+                with conn.makefile("rb") as source:
+                    raw = source.readline(4097)
 
-            conn.sendall(json.dumps({
-                "code": code,
-                "result": result
-            }).encode() + b"\n")
+                if len(raw) > 4096:
+                    continue
 
-    except (OSError, ValueError, TypeError, AttributeError):
-        # A persisted job remains accepted even if response delivery/close fails.
-        pass
+                data = json.loads(raw)
+                code, result, job = request(data)
 
-    if job is not None:
-        repair(job)
+                conn.sendall(json.dumps({
+                    "code": code,
+                    "result": result
+                }).encode() + b"\n")
+
+        except (OSError, ValueError, TypeError, AttributeError):
+            # A persisted job remains accepted even if response delivery/close fails.
+            pass
+
+        if job is not None:
+            try:
+                active_job = threading.Thread(target=run_repair, args=(dict(job),),
+                                              daemon=False)
+                active_job.start()
+            except Exception:
+                job["state"] = "failed"
+                job["message"] = "Maintenance worker could not start."
+                save_state("job.json", job)
+finally:
+    if active_job is not None and active_job.ident is not None:
+        active_job.join()

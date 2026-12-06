@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import threading
 import unittest
 from contextlib import ExitStack
 from types import SimpleNamespace
@@ -17,9 +18,11 @@ SOURCE = Path(os.environ.get('MAINTENANCE_SOURCE', str(
 TOKEN = 'a' * 64
 AUTH = '/opt/cloudstick-maintenance/auth.json'
 STATE = '/run/cloudstick-maintenance-state/'
+SYNTHETIC_HASH = hashlib.pbkdf2_hmac('sha256', b'correct', b'\x00', 250000).hex()
 
 
-def exercise(raw=None, transport=None, command='success', previous=None):
+def exercise(raw=None, transport=None, command='success', previous=None, requests=None, on_poll=None, on_sleep=None,
+             on_reply=None, start_failure=False, worker_exception=False, clock=None, on_print=None):
     source = SOURCE.read_text()  # Read candidate before installing fail-closed guards.
     files = {STATE + 'session.json': json.dumps({
         'hash': hashlib.sha256(TOKEN.encode()).hexdigest(), 'expires': 1000})}
@@ -36,7 +39,7 @@ def exercise(raw=None, transport=None, command='success', previous=None):
         name = str(path)
         if name == AUTH:
             auth_reads.append(name)
-            return json.dumps({'salt': '00', 'hash': '0' * 64})
+            return json.dumps({'salt': '00', 'hash': SYNTHETIC_HASH})
         if not name.startswith(STATE):
             return forbidden()
         if name not in files:
@@ -63,18 +66,32 @@ def exercise(raw=None, transport=None, command='success', previous=None):
             if transport == 'timeout': raise OSError('synthetic setup failure')
         def makefile(self, mode):
             assert mode == 'rb'
-            return io.BytesIO(raw)
+            return io.BytesIO(requests.pop(0) if requests else raw)
         def sendall(self, value):
             replies.append(json.loads(value))
+            if on_reply: on_reply(replies[-1])
             if transport == 'send': raise OSError('synthetic broken pipe')
 
     listener = SimpleNamespace(accept=lambda: (Connection(), None))
     polls = []
+    workers = []
+    real_thread = threading.Thread
+
+    def thread_factory(*args, **kwargs):
+        worker = real_thread(*args, **kwargs)
+        workers.append(worker)
+        return worker
 
     def select(readers, writers, errors, timeout):
         assert readers == [listener] and writers == errors == [] and timeout == 30
         polls.append(1)
+        if on_poll:
+            return ([listener] if on_poll(len(polls), files, workers) else [], [], [])
         assert len(polls) <= 2
+        if len(polls) == 2:
+            for worker in workers:
+                if worker.ident is not None: worker.join(2)
+                assert not worker.is_alive()
         return ([listener] if len(polls) == 1 else [], [], [])
 
     def adopt(*args, **kwargs):
@@ -84,9 +101,9 @@ def exercise(raw=None, transport=None, command='success', previous=None):
     def run(argv, **kwargs):
         unit = 'cloudstick-direct-ui.service'
         expected = (["/usr/bin/systemctl", "--no-pager", "--no-ask-password", "restart", unit]
-                    if not calls else ["/usr/bin/systemctl", "is-active", unit])
-        assert argv == expected and len(calls) < 2
-        assert kwargs == ({'capture_output': True, 'timeout': 70} if not calls else
+                    if len(calls) % 2 == 0 else ["/usr/bin/systemctl", "is-active", unit])
+        assert argv == expected and len(calls) < (4 if on_poll else 2)
+        assert kwargs == ({'capture_output': True, 'timeout': 70} if len(calls) % 2 == 0 else
                           {'capture_output': True, 'text': True, 'timeout': 5})
         calls.append(argv)
         if command == 'exception': raise OSError('synthetic command failure')
@@ -97,17 +114,22 @@ def exercise(raw=None, transport=None, command='success', previous=None):
             ('pathlib.Path.read_text', read), ('pathlib.Path.write_text', write),
             ('pathlib.Path.replace', replace), ('pathlib.Path.read_bytes', forbidden),
             ('builtins.open', forbidden), ('os.open', forbidden), ('os.system', forbidden),
-            ('socket.socket', adopt), ('socket.create_connection', forbidden),
+            ('threading.Thread', thread_factory), ('socket.socket', adopt), ('socket.create_connection', forbidden),
             ('select.select', select), ('subprocess.run', run),
             ('subprocess.Popen', forbidden), ('subprocess.check_output', forbidden),
             ('subprocess.call', forbidden), ('subprocess.check_call', forbidden),
-            ('time.sleep', lambda seconds: events.append(('sleep', seconds))),
-            ('time.monotonic', lambda: 100), ('secrets.token_hex', lambda n: 'b' * (2*n)),
-            ('builtins.print', lambda *args, **kwargs: None),
+            ('time.sleep', lambda seconds: (events.append(('sleep', seconds)),
+                                           on_sleep(seconds) if on_sleep else None)),
+            ('time.monotonic', clock or (lambda: 100)), ('secrets.token_hex', lambda n: 'b' * (2*n)),
+            ('builtins.print', on_print or (lambda *args, **kwargs: None)),
         ]:
             stack.enter_context(patch(target, replacement))
+        if start_failure:
+            stack.enter_context(patch.object(real_thread, 'start', side_effect=RuntimeError('start')))
+        if worker_exception:
+            stack.enter_context(patch('subprocess.run', side_effect=RuntimeError('worker')))
         exec(compile(source, str(SOURCE), 'exec'), {})
-    assert auth_reads == [AUTH] and len(polls) == 2
+    assert auth_reads == [AUTH] and (on_poll or len(polls) == 2)
     return files, calls, replies, events
 
 

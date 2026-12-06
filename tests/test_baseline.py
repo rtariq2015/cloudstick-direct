@@ -23,7 +23,7 @@ class Baseline(unittest.TestCase):
         nodes = [node for node in tree.body if isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef))]
         ns = {}
         exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source), 'exec'), ns)
-        ns.update(ALLOWED={'refresh': 'cloudstick-direct-refresh.timer'}, START_ALLOWED={'clock': 'cloudstick-clock.service'}, valid_session=lambda *args, **kw: False)
+        ns.update(active_job=None, ALLOWED={'refresh': 'cloudstick-direct-refresh.timer'}, START_ALLOWED={'clock': 'cloudstick-clock.service'}, valid_session=lambda *args, **kw: False)
         self.assertEqual(ns['request']({'action': 'restart', 'service': 'refresh'})[0], 401)
         ns['valid_session'] = lambda *args, **kw: True
         self.assertEqual(ns['request']({'action': 'restart', 'service': 'arbitrary.service'})[0], 400)

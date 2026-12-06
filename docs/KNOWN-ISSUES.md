@@ -1,5 +1,11 @@
 # Open issues and missing evidence
 
+## Maintenance responsiveness candidate — 2026-12-06T12:17:34.893990Z
+
+Local maintenance responsiveness candidate, attempt1/2: one non-daemon repair thread, busy admission until thread completion, serialized state I/O and joined exit. Event-driven synthetic focused5 plus accepted-job6, baseline8, diagnostics3 and provenance1 pass (23 total); verifier passes. Original focused5 fails (3 failures, 2 errors). No Pi access/change, restart, installation, commit or push; runtime maintenance version remains unverified. Separate fixed independent review pending; main16 remains ten Pi-source fixes plus one local installer fix and five open.
+
+Next: fixed independent review of the exact staged tree by coordinator. Focused command: `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_maintenance_responsiveness.py`; shared fixture isolates actual auth load, fd3, sockets/select, commands, sleeps and memory state. Prior installed accepted-job source remains dated evidence; this candidate is not installed.
+
 ## Backup receipt ordering fix installed — 2026-12-06T12:12:54.805211Z
 
 Reviewed code `b234775` /447eeb8f installedexecutor5ab79e99 and actualrestorepin4cda7c1c (reviewedJSONvalues, originalformat/otherentries retained). Code-pin hashes/syntaxPASS; protectedoriginalpair. Journalrecordsverificationbefore exposing receipt; recoverreportsarchiveverification and explicitly doesnotcheckpublication. Worker40passes, independentfocused7/provenance1passed with10tempfixtureerrors separately. No realbackup/restore/journal/image/service actions. Main16: **10 Pi-source fixes + 1 local installer fix; 5 open**.

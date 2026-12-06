@@ -1,5 +1,11 @@
 # Local validation — December 5, 2026
 
+## Maintenance responsiveness candidate — 2026-12-06T12:17:34.893990Z
+
+Local maintenance responsiveness candidate, attempt1/2: one non-daemon repair thread, busy admission until thread completion, serialized state I/O and joined exit. Event-driven synthetic focused5 plus accepted-job6, baseline8, diagnostics3 and provenance1 pass (23 total); verifier passes. Original focused5 fails (3 failures, 2 errors). No Pi access/change, restart, installation, commit or push; runtime maintenance version remains unverified. Separate fixed independent review pending; main16 remains ten Pi-source fixes plus one local installer fix and five open.
+
+Next: fixed independent review of the exact staged tree by coordinator. Focused command: `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_maintenance_responsiveness.py`; shared fixture isolates actual auth load, fd3, sockets/select, commands, sleeps and memory state. Prior installed accepted-job source remains dated evidence; this candidate is not installed.
+
 ## Backup receipt ordering final correction — 2026-12-06T12:06:23.716420Z
 
 Final logical attempt2/2 retains journal-before-receipt ordering. Explicit recover retains RECOVERY_COMPLETE for service recovery, labels backup_verified as archive verification recorded, and states receipt publication not checked. Catalog/restore still require the actual receipt; no new journal fields or republishing. Seven focused memory tests cover true/false explicit recovery with no receipt inspection and a receipt visible before directory-sync failure: durable verification precedes visibility, outer main raises, owned recovery runs and no BACKUP_COMPLETE prints. Fresh selected suites: focused7, ownership6, backup8, restore6, provenance1, catalog4, baseline8 (40 passes); verifier/status/diff pass. Prior38 and original three ordering failures are historical attempt1 evidence. Candidate NOT installed; nine Pi-source fixes + one local installer fix + six open unchanged. No Pi/network/service/hardware, commit/push or external review in this task. Separate fixed independent review pending; no automatic third implementation attempt.
