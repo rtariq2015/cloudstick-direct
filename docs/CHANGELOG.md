@@ -1,5 +1,15 @@
 # Project changelog
 
+## HTTP final implementation stopped safely — 2026-12-06T13:34:06.843255Z
+
+Owner-approved600s/15s policy is **not implemented**. Sourceattempt2/2 produced no safecandidate and no application/test/payload changes. Virtualsubprocesspipe registration/authreader boundaries remain unresolved;12existingtestspass and2virtualdemonstrations are not deadlineacceptance. No newindependentreview, publicationofcode, website/Pi/network/service action. Bothsourceattemptsretainhistory; no automaticthird/reset. Ownerdispositiongate_5e435cbbf98e pending: provisionalbaselinewithknownlimitation orseparatelyscopedalternativeproposal. Main16: **13 Pi-source fixes + 1 localinstaller fix; 2 unresolved**.
+
+## HTTP final source attempt safety stop — 2026-12-06T13:29:44.832057Z
+
+Owner approved CD-HTTP-DEADLINE-SCOPE-20261206-R1 (600s total, 15s headers/body). Final source attempt2/2 stopped without application edits: a complete cancellation-safe implementation was not established. Virtual injection into local stdlib subprocess pipe acquisition before cleanup registration leaves two synthetic endpoints unowned; authentication also delegates to an unrestricted read_bytes read. Whole-call deferral is not a demonstrated bounded solution. These are unresolved implementation boundaries, not proof that the approved design is impossible. Baseline8/diagnostics3/provenance1 pass; payload verifier passes. No fixed candidate, independent review, bot review, Pi access/change or hardware acceptance. Main16 remains13 installed Pi-source fixes +1 local installer +2 open. No automatic third source attempt.
+
+Next: Coordinator records final HTTP attempt2/2 safety stop and presents unresolved implementation boundaries to owner; no automatic third attempt, publication or website update.
+
 ## HTTP deadline safety assessment and duration decision — 2026-12-06T13:23:43.893053Z
 
 No HTTP application edits. A wrapper-only asynchronous alarm can doubleclose a raw descriptor during ownership transfer; virtual reuse also demonstrates risk to the local-control thread. FixedAstrahigh/read-onlyassessment confirms broader cancellation-safe cleanup/traversal/child handling plus explicit duration policy is needed. Existing12tests pass; no fixedcandidate/hardwareclaim. [Bounded proposal](HTTP-DEADLINE-PROPOSAL.md): 600s total public request,15s headers/bodyread, existingidle15/ZIP45+180 preserved. Downloads >10minutes would abort cleanly. Owner gate_b8f3e85e9218 pending; finalsourceattempt2 remains unconsumed, no reset. Main16: **13 Pi-source fixes + 1 local installer fix; 2 open**.

@@ -65,7 +65,7 @@ The original files stay on the Pi. Tailscale Funnel provides remote HTTPS access
 | Baseline publication | One open draft PR; no automatic merge or release |
 | Hardware acceptance | Physical backup, restoration and fresh installation remain unqualified |
 
-The remaining [HTTP deadline proposal](docs/HTTP-DEADLINE-PROPOSAL.md) needs an owner decision on request duration; no timeout patch has been applied.
+The [HTTP deadline policy](docs/HTTP-DEADLINE-PROPOSAL.md) is approved, but implementation stopped safely after two attempts without a code candidate. HTTP lifetime and writable-FAT consistency remain unresolved; no HTTP timeout patch has been applied.
 
 Fixes are applied in small reviewed changes. A source-code installation, a passing simulation and a successful real-device operation are recorded separately. Read the timestamped [Markdown status](docs/PROJECT-STATUS.md) or [structured JSON status](docs/PROJECT-STATUS.json) for the latest evidence.
 

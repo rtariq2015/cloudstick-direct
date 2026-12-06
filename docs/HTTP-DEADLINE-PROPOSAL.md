@@ -1,6 +1,6 @@
 # HTTP deadline — bounded scope proposal
 
-Proposal ID: **CD-HTTP-DEADLINE-SCOPE-20261206-R1**. Prepared 2026-12-06T13:22:03.485193Z (UTC). **Proposed, not approved or implemented.**
+Proposal ID: **CD-HTTP-DEADLINE-SCOPE-20261206-R1**. Prepared 2026-12-06T13:22:03.485193Z (UTC). **Owner approved 2026-12-06; final source attempt2/2 stopped without implementation.**
 
 ## Owner decision
 
@@ -45,3 +45,9 @@ This is a proposed expansion of the existing HTTP issue, **not a retry reset**. 
 First perform local implementation, isolated testing and fixed review. Publish accepted sanitized changes to the existing branch/PR under existing publication authority. Any later Pi update retains existing protected-original/private-config preservation, verification/rollback and website-only operational boundaries; this proposal does not authorize profile/network/auth changes, USB/image operations, backup/restoration, hardware qualification, merge or release.
 
 The other open issue—consistent reads while the USB host writes—remains a separate design decision. This proposal does not authorize changing the USB/storage architecture.
+
+## Execution outcome
+
+Owner approved CD-HTTP-DEADLINE-SCOPE-20261206-R1 (600s total, 15s headers/body). Final source attempt2/2 stopped without application edits: a complete cancellation-safe implementation was not established. Virtual injection into local stdlib subprocess pipe acquisition before cleanup registration leaves two synthetic endpoints unowned; authentication also delegates to an unrestricted read_bytes read. Whole-call deferral is not a demonstrated bounded solution. These are unresolved implementation boundaries, not proof that the approved design is impossible. Baseline8/diagnostics3/provenance1 pass; payload verifier passes. No fixed candidate, independent review, bot review, Pi access/change or hardware acceptance. Main16 remains13 installed Pi-source fixes +1 local installer +2 open. No automatic third source attempt.
+
+Coordinator records final HTTP attempt2/2 safety stop and presents unresolved implementation boundaries to owner; no automatic third attempt, publication or website update.
