@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## Result-format repair accepted — 2026-12-06T04:18:24.369505+00:00
+
+Format R2 helper passed24 offline tests and final fixed review:22independent passes/2read-only temporary-fixture errors. Digest `e9d76df9649c13931df09d6f74b7db86934ba7fa23cfec8e04b05fcfa092707d`. No scoped blockers to ONE fresh read-only preflight after exact owner approval. Success uses stdout only after snapshot; malformed reserved controls reject and safe fixed error stages replace masking. No new Pi connection, deployment or restart. Previous receipts/counters remain; format implementation/review2/2 complete. Task task_93f9ee99c54f is gated by gate_f5f30c1706bc; proposed limit600seconds/16KiB,zero retries.
+
+
 ## Corrected replacement preflight failed — 2026-12-06T04:01:29.834156+00:00
 
 The approved one-shot read-only replacement displayed its fixed password marker, then returned `malformed-result:preflight` and no metadata result. The terminal returned to the shell. This does not establish an incorrect password or authentication rejection. Underlying cause is unknown. No file replacement, service restart or deployment occurred. Preserve both consumed invocation receipts; no retry or automatic further repair within exhausted preparation/review budgets. Next: separately bounded reassessment of result/error framing before another proposed invocation.
