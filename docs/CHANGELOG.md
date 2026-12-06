@@ -1,5 +1,12 @@
 # Project changelog
 
+## A-02 local candidate — 2026-12-06T17:18:48.411860Z
+
+Implementation 1/2 is complete locally on branch `rtariq2015/zip-response-boundary`, based on `5d26c991cde5f27b27c801769d078bcabd7211dd`. Response-start state now precedes any ZIP response emission. Original synthetic reproduction attempted a second 503 after partial headers; candidate focused tests: **41 passed, 0 skipped, 0 failures/errors**, plus payload verification PASS. Historical 135 passed/1 root-only skip remains attributed to its earlier source. Separate independent review is pending (0/2); historical CodeRabbit/Pullfrog are not candidate approval. A-02 remains open until acceptance; candidate is not Pi-installed. A-01 deferred, original two limitations and exhausted whole-request HTTP 2/2 unchanged. No Pi access/change, deployment or merge.
+
+Next: coordinator obtains separate independent review and handles scoped publication; worker delivers staged changes only.
+
+
 ## Consolidated source and evidence review — 2026-12-06T17:07:48.795367Z
 
 Consolidated review at source 2cd6373: 49 selected payload files read, 135 local tests passed/1 root-only skip/zero failures or errors, 23 commands. Fresh unprivileged Pi evidence: 43 stable hashes accounted for/6 known protected paths skipped, 13 selected units nonfailed. All application payloads and earlier accepted fixes remain unchanged. Historical disposable recovery/reconstruction/rollback/service/timer/rehearsal and one-time expansion results are preserved by version. Original 16-issue board: 14 closed, 2 open; two additional static application findings await a bounded decision. Reporting merge wording is corrected in this documentation pass. No application/Pi change, install, root access, hardware test or retry reset.

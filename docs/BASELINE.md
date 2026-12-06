@@ -1,5 +1,12 @@
 # Consolidated baseline and file coverage
 
+## A-02 local candidate — 2026-12-06T17:18:48.411860Z
+
+Implementation 1/2 is complete locally on branch `rtariq2015/zip-response-boundary`, based on `5d26c991cde5f27b27c801769d078bcabd7211dd`. Response-start state now precedes any ZIP response emission. Original synthetic reproduction attempted a second 503 after partial headers; candidate focused tests: **41 passed, 0 skipped, 0 failures/errors**, plus payload verification PASS. Historical 135 passed/1 root-only skip remains attributed to its earlier source. Separate independent review is pending (0/2); historical CodeRabbit/Pullfrog are not candidate approval. A-02 remains open until acceptance; candidate is not Pi-installed. A-01 deferred, original two limitations and exhausted whole-request HTTP 2/2 unchanged. No Pi access/change, deployment or merge.
+
+Next: coordinator obtains separate independent review and handles scoped publication; worker delivers staged changes only.
+
+
 Updated 2026-12-06T17:07:48.795367Z. Owner-accepted provisional source baseline is on main; PR2 merge3a3de898 preserves history. This pass changes documentation/reporting copy only.
 
 ## Current coverage

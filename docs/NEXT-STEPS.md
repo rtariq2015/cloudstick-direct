@@ -1,13 +1,13 @@
 # Next steps and priorities
 
-Updated 2026-12-06T17:07:48.795367Z. Accepted source baseline is on main. Consolidation is complete; no application or Pi fix was performed.
+Updated 2026-12-06T17:18:48.411860Z. A-02 owner-authorized local implementation is complete; independent review pending. Candidate is local only; no Pi change.
 
-## Ready for a bounded owner decision
+## Current authorized next action
 
 | Priority | Focus | Why / boundary |
 |---|---|---|
-| 1 | A-02 ZIP partial-header response | Medium static source finding; partial header error can attempt another response. Scope the branch, synthetic regression and independent review. |
-| 2 | A-01 exact-endpoint verification | Medium static source finding in coordinator/provisioner; Stage09's prior correction stays valid. Reject redirects while preserving other recovery gates. |
+| 1 | A-02 ZIP partial-header response | Local candidate with 41 focused methods passed; obtain separate independent review, evaluate acceptance, then coordinator publication. A-02 stays open until accepted. |
+| 2 | A-01 exact-endpoint verification | Deferred; no implementation in this task. Stage09 prior correction remains valid. |
 | 3 | A specific capability gap when needed | mtools not reported installed/expected mcopy+mdir absent; fresh-install/desktop/current-recovery acceptance are separate. No automatic install or physical test. |
 
 ## Work already done
@@ -20,6 +20,6 @@ Updated 2026-12-06T17:07:48.795367Z. Accepted source baseline is on main. Consol
 
 Connected/writable USB remains required, with residual consistency risk. Full-request HTTP attempts 2/2 stay exhausted. Historical labs are completed work, not an automatic test queue. New application/Pi/hardware operations require applicable bounded owner scope.
 
-Suggested next prompt: Approve bounded fixes for the two new audit findings with isolated tests and independent review; stop before Pi changes.
+Suggested next prompt: Continue authorized A-02 independent review and coordinator publication; keep A-01 deferred and stop before Pi access, deployment or merge.
 
 [Current status](PROJECT-STATUS.md), [findings](KNOWN-ISSUES.md), [evidence](TESTING.md), [one current roadmap](ROADMAP.md). Older planning snapshots remain in Git history and dated chronology, not an active queue.

@@ -235,6 +235,8 @@ class Handler(BaseHTTPRequestHandler):
                             while data.read(65536):
                                 check_time()
                 staged.seek(0)
+                # Header emission can fail after a partial response reaches the client.
+                sent = True
                 self.send_response(200)
                 self.send_header("Content-Type", "application/zip")
                 self.send_header("Content-Disposition", 'attachment; filename="CloudStick-QA.zip"')
@@ -242,7 +244,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.end_headers()
-                sent = True
                 send_deadline = time.monotonic() + 180
                 while True:
                     if time.monotonic() > send_deadline:

@@ -1,5 +1,15 @@
 # Testing and completed verification
 
+## A-02 local candidate — 2026-12-06T17:18:48.411860Z
+
+Implementation 1/2 is complete locally on branch `rtariq2015/zip-response-boundary`, based on `5d26c991cde5f27b27c801769d078bcabd7211dd`. Response-start state now precedes any ZIP response emission. Original synthetic reproduction attempted a second 503 after partial headers; candidate focused tests: **41 passed, 0 skipped, 0 failures/errors**, plus payload verification PASS. Historical 135 passed/1 root-only skip remains attributed to its earlier source. Separate independent review is pending (0/2); historical CodeRabbit/Pullfrog are not candidate approval. A-02 remains open until acceptance; candidate is not Pi-installed. A-01 deferred, original two limitations and exhausted whole-request HTTP 2/2 unchanged. No Pi access/change, deployment or merge.
+
+Next: coordinator obtains separate independent review and handles scoped publication; worker delivers staged changes only.
+
+Candidate commands (all exit 0, no skips): `python3 -B tests/test_bulk_response.py -v` (5), `python3 -B tests/test_baseline.py -v` (8), `python3 -B tests/test_download_changes.py -v` (10), `python3 -B tests/test_http_input_deadlines.py -v` (14), `python3 -B tests/test_diagnostics_mount.py -v` (3), `python3 -B tests/test_provenance.py -v` (1), `python3 -B installer/install.py verify` (PASS). New regression suite on original source: 5 methods, 3 failure records (partial-header method plus two header-start subtests), exit 1; three other methods passed. Candidate suite: all 5 methods passed. Renderer `python3 -B tools/render_project_status.py --write` and `--check` synchronize/validate reporting separately from method totals.
+
+
+
 ## Current local refresh
 
 Source `2cd6373cc38b9a646e3320d9e12f5a4b331a0911`, completed 2026-12-06T16:45:43.873735Z: **135 passed, 1 root-only skip, 0 failures, 0 errors**. 136 methods across 21 separate test processes plus 2 checks; all 23 exits were 0. Laptop Python 3.12.3; isolated synthetic/disposable fixtures. Pi Python 3.13.5 was observed separately, without running the suite there.
