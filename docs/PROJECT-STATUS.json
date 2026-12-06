@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T20:48:26.092793Z",
+  "updated_at": "2026-12-06T20:57:45.438486Z",
   "development": {
-    "milestone": "HTTP merged; Pi installation blocked on maintenance prerequisite",
-    "overall_status": "Cooperative HTTP source is merged in PR #4, but NOT installed. Package preparation2/2 stopped without a safe executable candidate: concurrent file/directory mutation cannot be excluded under the current narrow installation scope. R1 remains rejected by independent review. Eight focused reproductions/counterexamples and four retained checks passed; these reproduce limitations, not a corrected installer. No Pi/transport action occurred. Final package review2/2 remains unconsumed, and execution attempts are0. Existing owner installation approval and all prior source/review budgets are preserved; no automatic third package attempt.",
+    "milestone": "Owner-authorized continued one-shot HTTP installation preparation",
+    "overall_status": "Owner explicitly directed continued work until the current two-file HTTP update can be installed in one coordinated operation, overriding the prior package2/2 stop for this installation only. Earlier counters remain recorded. Source is merged and independently accepted; no installation has run. One targeted fixed read-only architecture reassessment is selecting the smallest robust file-publication/exclusion route. R1 remains rejected, R2 produced evidence only; no unsafe package is being executed. USB/network/credentials unchanged.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Owner decision on separately bounded maintenance prerequisite/proposal; no operational task running."
+      "Targeted fixed read-only installation safety reassessment under owner continuation, then necessary scoped preparation/review/execution if supported."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -928,10 +928,10 @@
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "Original merge/install approval retained, but preparation2/2 is exhausted. A separately authorized maintenance-prerequisite proposal and successor allowance are needed; no automatic third attempt or expanded live effects."
+      "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Owner decides whether to prepare a bounded maintenance proposal covering targeted ownership/writer evidence and exclusion, or defer installation. Do not execute rejected R1 or rerun old packages.",
-    "suggested_owner_prompt": "Prepare one bounded website-maintenance installation proposal for my review, preserving USB operation; do not execute it yet.",
+    "next_action": "Finish targeted safe-route reassessment, prepare/review minimal current installation transaction, then one coordinated owner-authenticated execution and verification. No automatic scope expansion.",
+    "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -1872,7 +1872,7 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "blocked; preparation2/2 exhausted with no executable R2 candidate",
+      "status": "owner continuation authorized beyond previous preparation stop; targeted safety reassessment",
       "package_preparation_attempts": 2,
       "review_attempts": 1,
       "maximum_attempts": 2,
@@ -1886,7 +1886,10 @@
       "review1_fixture_errors": 8,
       "final_review_consumed": false,
       "correction_reproductions_passed": 8,
-      "retained_checks_passed": 4
+      "retained_checks_passed": 4,
+      "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
+      "prior_preparation_attempts_retained": 2,
+      "old_counters_reset": false
     }
   },
   "operational_health": {

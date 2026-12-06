@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T20:57:45.438486Z — Owner continuation approved
+
+Owner explicitly directed continued work until the current two-file HTTP update can be installed in one coordinated operation, overriding the prior package2/2 stop for this installation only. Earlier counters remain recorded. Source is merged and independently accepted; no installation has run. One targeted fixed read-only architecture reassessment is selecting the smallest robust file-publication/exclusion route. R1 remains rejected, R2 produced evidence only; no unsafe package is being executed. USB/network/credentials unchanged.
+
+
 ## 2026-12-06T20:48:26.092793Z — Installation preparation stopped
 
 Cooperative HTTP source is merged in PR #4, but NOT installed. Package preparation2/2 stopped without a safe executable candidate: concurrent file/directory mutation cannot be excluded under the current narrow installation scope. R1 remains rejected by independent review. Eight focused reproductions/counterexamples and four retained checks passed; these reproduce limitations, not a corrected installer. No Pi/transport action occurred. Final package review2/2 remains unconsumed, and execution attempts are0. Existing owner installation approval and all prior source/review budgets are preserved; no automatic third package attempt.
