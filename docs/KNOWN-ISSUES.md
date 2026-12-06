@@ -1,5 +1,11 @@
 # Open issues and missing evidence
 
+## Download safeguards accepted; installation awaiting authentication — 2026-12-06T14:51:25.525536Z
+
+Observed-change safeguards passed fixed independent review and are published asdd17fb4 (exacttree1b008c63). Worker36tests passed; independently22methods+30memoryscenarios passed,4originalcases reproduced;14methodsblocked by unavailable temporary fixtures/28environment-error records. Pi installation awaits private sudo authentication in the existing terminal; no deployment success claimed. USB stays connected/writable; no extra image, engine or hostwrite pause. Single files get one100ms observation plus bounded transfer checks; bulk reuses existing checks with retry503. Main14closed2open; no fullsnapshot/wholeHTTP/hardware/merge acceptance or freshbotreview.
+
+Next: Owner enters Pi password privately in Apply reviewed download safeguards terminal only while actual sudo prompt is active, then says Done. Coordinator reads result and verifies installed hash/website/HEAD401 without replaying mutation.
+
 ## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
 
 Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
