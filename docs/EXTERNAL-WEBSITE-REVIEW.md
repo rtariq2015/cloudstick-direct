@@ -1,6 +1,6 @@
 # External website observation and review
 
-Updated: **2026-12-06T01:22:31Z (UTC)**. Milestone 0 remains provisional. Source/report
+Updated: **2026-12-06T01:33:49Z (UTC)**. Diagnostics observation: **2026-12-06T01:22:31.550Z**. Milestone 0 remains provisional. Source/report
 head before this report: `cdc5ba59e6db5750bec0b9165d9f9abfcffda3f0`.
 Owner-authorized bounded observation used the existing signed-in Orca browser;
 the owner entered credentials. No credentials, private endpoint, file listing,
@@ -106,8 +106,76 @@ screenshots, explicit evidence classes and no new infrastructure. That advice is
 consistent with this assessment. Its document-retrieval claim is advisory evidence;
 it did not authenticate to or inspect the live website.
 
-Next: obtain a bounded advisory response to this visual packet, compare it with the
-source and existing findings, and request the owner's specified supplemental
-Pullfrog analysis of this report/plan on PR #2. Record exact reviewed SHA and actual
-result; run success is not approval. No automatic implementation, merge or live
-change follows. Existing six protected-source gaps remain a separate blocker.
+The follow-up visual exchange is now complete. Three screenshots were attached
+directly to the owner's selected conversation, and its response explicitly
+discussed them and the exact `b1bafa4` report. It agreed with W1–W7, recommended
+retaining the design and architecture, and distinguished screenshot evidence from
+reported source behavior. Its visible model selector said 6.2 Medium; the actual
+runtime was not independently pinned. This is owner-requested external advice,
+not a fixed-launcher full-code review or deployment acceptance.
+
+The requested supplemental Pullfrog review targets exact report head
+`b1bafa4692921709c432db112ce1423975c412c2`, via
+[review request](https://github.com/rtariq2015/cloudstick-direct/pull/2#issuecomment-7449205961)
+and [Actions run](https://github.com/rtariq2015/cloudstick-direct/actions/runs/47593273571).
+Its [COMMENTED review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418),
+submitted at **2026-12-06T01:32:23Z**, found **no blocking reporting issues** and one
+nonblocking correction: report preparation time had been labeled with the diagnostics
+observation time. This factual label is corrected in the final report; individual
+observation times remain unchanged. Scope was report/plan accuracy and relevant
+source references, not another full-baseline audit or automatic fixes. Existing
+six-source gaps, unresolved full-code findings and exhausted budgets remain.
+
+Pullfrog explicitly could **not visually inspect the PNGs** on its configured
+model. Coordinator visual inspection and ChatGPT's attached-image response provide
+the visual evidence; Pullfrog checked text/source and image properties. Its runtime
+self-report was `deepseek/deepseek-pro`, effort 0.5, with `deepseek-v4-pro` in the
+integration footer; those labels are not independently pinned runtime evidence.
+The requested mobile viewport was390×844; the PNG is390×843, a capture rounding
+difference, not evidence of a layout defect.
+
+One source paraphrase in the Pullfrog review needs qualification: the public
+handler does **not** permit maintenance merely when Origin and repair headers
+match. `ProtectedPublicHandler.do_POST` authenticates, allows only
+`/api/bulk-download`, and rejects other POST paths with403 before the local-control
+handler can process maintenance. The review's origin/header description conflates
+that public restriction with checks in the inherited local-control handler.
+No runtime maintenance request was made to test or bypass either boundary.
+
+The final report/comparison is a later factual update; the review is bound to
+`b1bafa4`, not blanket approval of a later head. No further review/fix run is
+triggered solely to refresh this status. Prior CodeRabbit findings remain bound to
+`a4ff665`; this supplemental review does not dismiss them or authorize merge.
+The Actions run completed successfully in4m6s, but its separate
+**`pullfrog-approval` check concluded FAILURE** on `b1bafa4`. No-blocking-issues
+wording in the advisory is not an approved check, and this later factual correction
+does not retroactively turn the old check green.
+
+## Coordinator comparison and proposed next-step plan
+
+1. **Keep source recovery and data integrity first.** Prepare a precise protected-file
+   acquisition proposal without executing it. Existing download/FAT/backup/recovery
+   findings need separately approved focused work and relevant isolated regressions;
+   visual polish cannot resolve them or justify baseline acceptance.
+2. **One small essential UI proposal:** combine W1/W7 remote restrictions and local-context
+   help, W5 browser-only read access wording, and W2/W3 explicit sample/not-loaded/
+   stale/unknown states. Acceptance: preserve server restrictions and host writes;
+   failed/stale data cannot masquerade as current; no maintenance execution,
+   continuous polling, added service or UI redesign.
+3. **Explain existing work accurately:** W4 component checks request the full suite;
+   W6 labels identify a UI/component version, not a verified release SHA. Acceptance:
+   truthful labels and diagnostic cost, no fabricated version or extra requests.
+4. **Defer optional Overview expansion.** ChatGPT suggested reusing empty space for
+   existing status summaries, but identified it as optional. No defect is established
+   by unused space; do not add duplicate fetches, a replacement diagnostic engine or
+   scope merely to fill the screen.
+5. **Preserve conservative safety wording.** ChatGPT suggested changing Attached or
+   unverified to Attachment not confirmed. Source returns false for both attached
+   and not-proven-detached states. Retain that distinction: any wording must make
+   clear that the host is **not confirmed detached**; it must never imply safe
+   exclusive storage access. Zero published backups is inventory, not protection.
+
+These are proposed acceptance criteria, not implementation or live approval.
+Source-gaps, existing code findings, owner merge review and separate hardware
+qualification remain outstanding. Stop after recording the supplemental review and
+one combined plan; do not start another comprehensive audit or automatic fix loop.

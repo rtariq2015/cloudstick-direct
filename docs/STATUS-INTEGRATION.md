@@ -1,5 +1,9 @@
 # Unified status and communication architecture
 
+## Final advisory comparison — 2026-12-06T01:33:49Z
+
+ChatGPT reviewed three attached screenshots and agreed with the bounded approach. [Supplemental Pullfrog review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418) of exact `b1bafa4` found no blocking report issues and one timestamp-label correction, now applied. Pullfrog had no image input; coordinator and ChatGPT supplied visual assessment. Its public-handler paraphrase is qualified against source in the [combined report and proposed plan](EXTERNAL-WEBSITE-REVIEW.md). No app/Pi changes, further review runs, implementation, merge or budget reset. Six source gaps and prior code findings remain; owner reviews the proposed next scope.
+
 ## Current external-observation clarification — 2026-12-06
 
 The owner wants **external website observation, not ChatGPT integration into the application**. A bounded owner-authenticated Orca browser review has now occurred; see [coverage, safe screenshots and limitations](EXTERNAL-WEBSITE-REVIEW.md). Structured status contains separately dated browser snapshots. No AI software, live exporter, automatic messaging engine or device-control bridge was implemented.

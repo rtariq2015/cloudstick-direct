@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## Final advisory comparison — 2026-12-06T01:33:49Z
+
+ChatGPT reviewed three attached screenshots and agreed with the bounded approach. [Supplemental Pullfrog review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418) of exact `b1bafa4` found no blocking report issues and one timestamp-label correction, now applied. Pullfrog had no image input; coordinator and ChatGPT supplied visual assessment. Its public-handler paraphrase is qualified against source in the [combined report and proposed plan](EXTERNAL-WEBSITE-REVIEW.md). No app/Pi changes, further review runs, implementation, merge or budget reset. Six source gaps and prior code findings remain; owner reviews the proposed next scope.
+
 ## Website observation findings — 2026-12-06
 
 See [W1–W7 and evidence limits](EXTERNAL-WEBSITE-REVIEW.md): clearer remote maintenance restrictions; resource sample timestamps; Storage Manager not-yet-loaded state; complete-suite cost of component checks; browser-specific Read-only wording; component labels versus installed build; remote loopback fallback clarification. These are proposals, not observed corruption or service failures. No fix was executed. One operational suite reported17/17, separate from retained35pass/1skip isolated test results.

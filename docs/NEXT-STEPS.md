@@ -1,10 +1,14 @@
 # Next steps and priorities
 
+## Final advisory comparison — 2026-12-06T01:33:49Z
+
+ChatGPT reviewed three attached screenshots and agreed with the bounded approach. [Supplemental Pullfrog review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418) of exact `b1bafa4` found no blocking report issues and one timestamp-label correction, now applied. Pullfrog had no image input; coordinator and ChatGPT supplied visual assessment. Its public-handler paraphrase is qualified against source in the [combined report and proposed plan](EXTERNAL-WEBSITE-REVIEW.md). No app/Pi changes, further review runs, implementation, merge or budget reset. Six source gaps and prior code findings remain; owner reviews the proposed next scope.
+
 ## Website review update — 2026-12-06
 
 [Bounded website observation](EXTERNAL-WEBSITE-REVIEW.md) covered safe pages, desktop/mobile views, one existing diagnostics run reporting17/17 and one storage status request. No files/downloads, maintenance or live configuration changes.
 
-Finish the owner-authorized ChatGPT visual-packet comparison and supplemental Pullfrog report analysis; reconcile advice into one proposal, then stop before implementation or live changes. This observation does not remove the six-file source blocker or reset prior budgets. The numbered baseline priorities below remain in effect; reporting snapshots are not hardware acceptance.
+The owner-authorized ChatGPT visual-packet comparison and supplemental Pullfrog analysis are complete; the combined proposal is ready. Stop before implementation or live changes. This observation does not remove the six-file source blocker or reset prior budgets. The numbered baseline priorities below remain in effect; reporting snapshots are not hardware acceptance.
 
 Updated: **2026-12-05T22:54:30Z (UTC)**. Milestone: **0**, provisional baseline;
 full acceptance blocked. Verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`.

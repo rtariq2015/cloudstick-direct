@@ -1,10 +1,14 @@
 # Project changelog
 
+## Final advisory comparison — 2026-12-06T01:33:49Z
+
+ChatGPT reviewed three attached screenshots and agreed with the bounded approach. [Supplemental Pullfrog review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418) of exact `b1bafa4` found no blocking report issues and one timestamp-label correction, now applied. Pullfrog had no image input; coordinator and ChatGPT supplied visual assessment. Its public-handler paraphrase is qualified against source in the [combined report and proposed plan](EXTERNAL-WEBSITE-REVIEW.md). No app/Pi changes, further review runs, implementation, merge or budget reset. Six source gaps and prior code findings remain; owner reviews the proposed next scope.
+
 ## 2026-12-06T01:22:31Z — Bounded external website observation
 
 Owner signed into the existing Orca website session. Safely viewed navigation and non-file pages, read one health/storage response, and ran the existing17-check operational suite once:17/17 reported passing. Captured privacy-reviewed desktop/mobile views; mobile storage/menu fit390×844. Published inventory displayed zero backups and disabled restoration; no integrity/recovery qualification inferred.
 
-Prepared [external review evidence and W1–W7 proposals](EXTERNAL-WEBSITE-REVIEW.md). One sanitized ChatGPT advisory exchange agreed with provisional status and bounded observation; visual-packet comparison and owner-requested supplemental Pullfrog analysis remain pending. No application/Pi configuration change, maintenance, file download, new service, paid API, merge, hardware acceptance or attempt reset. Baseline six-source gap remains; prior35pass/1skip retained, not rerun.
+Prepared [external review evidence and W1–W7 proposals](EXTERNAL-WEBSITE-REVIEW.md). One sanitized ChatGPT advisory exchange agreed with provisional status and bounded observation; visual-packet comparison and owner-requested supplemental Pullfrog analysis are completed in the final entry above. No application/Pi configuration change, maintenance, file download, new service, paid API, merge, hardware acceptance or attempt reset. Baseline six-source gap remains; prior35pass/1skip retained, not rerun.
 
 Updated: **2026-12-05T22:54:30Z (UTC)**. Current milestone: **0**, provisional baseline.
 Verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`;
