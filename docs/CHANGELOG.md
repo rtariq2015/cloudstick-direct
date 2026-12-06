@@ -1,5 +1,9 @@
 # Project changelog
 
+## Guardian timing source installed — 2026-12-06T13:11:10.515922Z
+
+Reviewed code `c08fd72` /5d770177 installed68a9controller, hash/syntaxPASS/ownermode preserved/protectedoriginal.140total/80trial/60reserve; full30activationwindow checkedafterstateI/O andatcommandadmission. Worker30passes; owner-authorizedfinalfixedreview22passes, no blockers. Earlierinterrupted1/BLOCKED2 and source2/2 retained, exceptionreview3consumed. No nmcli/curl/profile/settings/service/timertrigger/failover; nextnaturalinvocation source only. CooperativeOS/SD/NMlimits remainunqualified. Main16: **13 Pi-source fixes + 1 local installer fix; 2 open**.
+
 ## Guardian final correction — 2026-12-06T12:52:34.476973Z
 
 Final Guardian budget correction, implementation2/2: target activation requires the full existing30s command allowance after state I/O and again at the command boundary. Five-second/millisecond/below30s windows defer with no activation or rollback command; helper cap cannot truncate target activation. Focused17 + selector4 + provenance1 + baseline8 =30 passes; verifier PASS. Expanded tests failed on first candidate (17 methods, five failures). Controller140/trial80/reserve60, Guardian150 and service240 unchanged. Candidate only, no Pi access/change or installation; main board remains13 fixed/3 open. Independent review2/2 (including interrupted1) exhausted; completed review blocked first candidate tree7bb513e97e968e80cbebc27ef4b7b69d667107f1. Correction needs independent review but no automatic third implementation or new review task bypass. No current-head bot, runtime or hardware acceptance.

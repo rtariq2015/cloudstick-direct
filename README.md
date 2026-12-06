@@ -8,7 +8,7 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage
 
 > **Development prototype — December 6, 2026**
 >
-> Existing USB storage, website and remote access have historical working-device verification. Twelve tracked software corrections are installed on the Pi, one installer-tool issue is fixed, and three main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
+> Existing USB storage, website and remote access have historical working-device verification. Thirteen tracked software corrections are installed on the Pi, one installer-tool issue is fixed, and two main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
 >
 > **Where to find current work:** development and status updates are collected in **draft PR #2**, on `rtariq2015/milestone-0-baseline`. The default branch stays unchanged until the owner approves a merge.
 
@@ -58,9 +58,9 @@ The original files stay on the Pi. Tailscale Funnel provides remote HTTPS access
 | Area | Current position |
 |---|---|
 | Source recovery | 49 selected original payload paths reconciled across two dated collections; not an atomic whole-device snapshot |
-| Confirmed software findings | **12 source fixes installed on Pi + 1 installer-tool fix; 3 open** — see [current status](docs/PROJECT-STATUS.md) |
-| Latest installed correction | Legacy offline recovery respects shared operation locks; code/pins and syntax verified |
-| Automated validation | Latest recovery correction: **40 selected passes, 1 privileged skip**; independent review accepted the scoped change |
+| Confirmed software findings | **13 source fixes installed on Pi + 1 installer-tool fix; 2 open** — see [current status](docs/PROJECT-STATUS.md) |
+| Latest installed correction | Wi-Fi trial budget reserves rollback time; source verified, no failover triggered |
+| Automated validation | Latest Wi-Fi correction: **30 selected local passes; 22 independent passes**; independent review accepted the scoped change |
 | External reviews | CodeRabbit and Pullfrog findings are recorded against their reviewed commits; no fresh current-head approval claimed |
 | Baseline publication | One open draft PR; no automatic merge or release |
 | Hardware acceptance | Physical backup, restoration and fresh installation remain unqualified |

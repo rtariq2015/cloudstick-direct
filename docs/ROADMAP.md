@@ -1,38 +1,34 @@
 # Evidence-driven roadmap
 
-Milestone 0 is a provisional source recovery, not a production release.
+Updated: 2026-12-06T13:11:10.515922Z (UTC). Milestone 0 remains a provisional recovered baseline, not a production release.
 
-- Completed locally: canonical installer layout recovery, Final Update merge,
-  endpoint/folder sanitization, first-party manifest/pin verification, isolated
-  accessible test groups and baseline documentation.
-- Published: independent review 2 accepted the frozen provisional public snapshot;
-  draft PR #2 is open. CodeRabbit/Pullfrog reviewed the same baseline; outstanding
-  feedback includes a failed Pullfrog approval check. Owner retains merge authority.
-- Deployed reconciliation: all49 inventoried original source hashes confirmed across
-  two dated collections, plus five rollback references. The [six protected gaps](DEPLOYED-BASELINE.md)
-  are closed by an explicitly approved fixed-path read, with no payload change.
-  Missing historical material, inherited findings and qualification limits remain;
-  no entire-host/atomic snapshot claim, bypass or attempt reset.
-- Published evidence update: independently checked deployed-source documentation
-  and inventory are in `e6d37cc` on the existing PR. Persistent status reporting is
-  part of the normal workflow; [NEXT-STEPS.md](NEXT-STEPS.md) carries current priorities
-  and the exact owner prompt. Do not repeat unchanged source audits or old fix cycles.
-- Next proposed fix scope: transaction ownership/locking, recovery durability and
-  public download error integrity, then Guardian rollback/maintenance coordination.
-  Review suggestions require reproduction and explicit bounded authorization.
-- Future separately approved qualification: fresh hardware provisioning, exclusive
-  backup and full 16 GiB reconstruction, independent backup copy, interrupted
-  recovery and physical USB validation. Do not combine these with scanner testing.
-- Deferred: snapshot/concurrency design, resource hardening, complete captive portal
-  and desktop qualification, multi-device features and broader enhancements.
+## Current repair work
 
-Future scoped work must resolve Stage09's incorrect protected-port 200 expectation
-and catalog verification's atime-sensitive comparison with focused regressions.
-Full desktop switching needs the missing legacy installer helpers; browser repair
-requires separate authorization design. Review rsync and per-component prerequisites
-and the backup-readiness gap from default-disabled Guardian/clock timers before
-fresh hardware qualification. No capability or permission is enabled by this plan.
-See [severity and source evidence](KNOWN-ISSUES.md).
+Fourteen of the 16 main source-supported findings are fixed: thirteen source corrections installed on the Pi and one local installer correction published. Latest source commit: `c08fd726b2cfa8dbcec0e67de1cfc1fd027df91f`; reporting commits appear in the existing [draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2).
 
-Each future milestone must name scope, components, environment, permissions,
-acceptance and stop conditions. Roadmap prose grants no execution authorization.
+- Remaining: absolute HTTP request deadline and consistent file reads while the USB host writes.
+- Guardian timing correction is independently accepted and source-installed. No profile changes or failover were triggered; hardware behavior remains unqualified.
+- Download integrity, diagnostics during mount failure, catalog atime comparison, backup ownership and receipt ordering, maintenance accepted-job/responsiveness, legacy recovery HTTP/locking, snapshot mode admission, Wi-Fi selection and installer links are corrected. Do not restart completed investigations.
+- Each correction retains its own tests, reviewed tree and installed-source evidence in [current status](PROJECT-STATUS.md), [testing](TESTING.md) and [changelog](CHANGELOG.md). Historical bot reviews remain bound to their original SHAs.
+
+## After the repair pass
+
+1. Consolidate baseline evidence and remaining limits in the existing PR. Run relevant final validation for the actual candidate; avoid repeating unchanged audits or resetting budgets. Present the baseline for owner review and merge approval.
+2. With separate explicit hardware authorization, qualify real backup creation/integrity and reconstruction into disposable storage, independent backup copies and controlled interruption/recovery. Live image replacement or restoration activation requires its own exact approval.
+3. Qualify the installer on a spare compatible Pi. Confirm dependencies, configuration and documented installation reproduce the existing project; a simulation pass is not a fresh-device pass.
+4. Review proposed website usability/diagnostic improvements with the owner and implement only bounded approved changes. Preserve working features; no AI application integration or replacement diagnostic engine.
+5. Transition to routine maintenance: small reviewed updates, status reporting, backup checks and documented recovery.
+
+Resolve or explicitly accept the writable-FAT consistency design risk before claiming production safety. A read-only mount is not a consistent snapshot. Current read-while-write behavior remains unqualified.
+
+## Baseline evidence and limits
+
+All 49 inventoried original payload paths were reconciled across two dated collections; five rollback references retained. This is not an atomic whole-device snapshot. Historical/helper material and installer capability gaps remain documented. Source correctness, simulations, installed code and physical functionality remain separate evidence classes.
+
+Full captive-portal/failover, desktop switching and physical USB qualification remain incomplete. Missing legacy desktop helpers are not a reason to rebuild unrelated components. Multi-device features and broad enhancements stay deferred.
+
+## Approval boundaries
+
+Roadmap entries are proposals, not execution approval. Current bounded confirmed-software fixes continue under their recorded owner scope and persistent attempt budgets. No automatic merge, release, hardware testing, real backup/restoration, image operations, network/auth settings changes, spending or new services. Owner approvals and native gates remain authoritative.
+
+Use [NEXT-STEPS.md](NEXT-STEPS.md) and [PROJECT-STATUS.json](PROJECT-STATUS.json) for the current task and exact next permitted action.
