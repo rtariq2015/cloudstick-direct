@@ -73,7 +73,7 @@ class RecoveryHTTP(unittest.TestCase):
         self.m7.journal = Mock()
         from contextlib import nullcontext
         m4 = SimpleNamespace(existing_locks=lambda: nullcontext(lambda: None))
-        with patch.dict(self.ns['restore'].__globals__, guard=Mock(),
+        with patch.dict(self.ns['restore'].__globals__, shared_operation=lambda: nullcontext(), guard=Mock(),
                 check_preparation_released=Mock(), detached_controller=Mock(),
                 run=Mock(), mount_ok=Mock()), \
                 patch('urllib.request.build_opener', return_value=Mock(open=Mock(side_effect=TimeoutError('synthetic')))):

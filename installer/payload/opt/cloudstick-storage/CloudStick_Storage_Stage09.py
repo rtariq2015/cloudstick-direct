@@ -6,6 +6,7 @@ The tested V0.4/V0.7 dependencies must be present alongside this script.
 """
 import argparse, hashlib, json, os, re, stat, subprocess, sys, tempfile, time, types, urllib.request, urllib.error, shutil
 from pathlib import Path
+from contextlib import contextmanager
 
 DEPS = {
     'CloudStick_Storage_Stage04.py': '09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94',
@@ -31,6 +32,51 @@ def load_deps():
         exec(compile(data,str(p),'exec'),m.__dict__)
         result.append(m)
     return result
+
+def load_coordinator():
+    # External protected installer pins break the Stage09/coordinator hash cycle.
+    code = Path('/opt/cloudstick-storage')
+    release = code/'backup-release-v1'
+    def protected(path, directory=False):
+        st = path.lstat()
+        need(path.resolve()==path and st.st_uid==0 and not st.st_mode & 0o022
+             and (stat.S_ISDIR(st.st_mode) if directory else
+                  stat.S_ISREG(st.st_mode) and st.st_nlink==1),
+             'Unsafe coordinator dependency: '+str(path))
+    for directory in (code, release): protected(directory, True)
+    pinfile = release/'backup_executor_pins.json'
+    protected(pinfile)
+    pins = json.loads(pinfile.read_text())
+    need(set(pins)=={'coordinator.py','storage_core.py',
+         'CloudStick_Storage_Stage04.py','CloudStick_Storage_Stage07.py',
+         'CloudStick_Storage_Stage09.py','file_backup.py'}, 'Unexpected integrity manifest')
+    verified = {}
+    for name, digest in pins.items():
+        path = (release if name=='file_backup.py' else code)/name
+        protected(path)
+        data = path.read_bytes()
+        need(hashlib.sha256(data).hexdigest()==digest, 'Dependency checksum mismatch: '+name)
+        verified[name] = data
+    module = types.ModuleType('legacy_coordinator')
+    module.__file__ = str(code/'coordinator.py')
+    exec(compile(verified['coordinator.py'],module.__file__,'exec'),module.__dict__)
+    module.verify_components()
+    return module
+
+@contextmanager
+def shared_operation():
+    coordinator = load_coordinator()
+    folder = coordinator.TRANSACTIONS
+    with coordinator.operation_lock(folder):
+        coordinator.require_idle(folder)
+        # An absent journal is IDLE only after the protected directory/lock
+        # admission above. Reject private mounts even with a completed journal.
+        targets = run('findmnt','-rn','-o','TARGET').splitlines()
+        private = (str(folder/'operations'), '/var/backups/cloudstick/verified-backups')
+        need(not any(t==p or t.startswith(p+'/') for t in targets for p in private),
+             'Private backup mount still present; manual review required')
+        yield
+
 
 def run(*args,timeout=60):
     return subprocess.run(args,check=True,text=True,capture_output=True,timeout=timeout).stdout.strip()
@@ -124,6 +170,10 @@ def prepare_offline(m4,m7,gib,check,original):
 
 
 def restore(m4,m7):
+    with shared_operation():
+        _restore_admitted(m4,m7)
+
+def _restore_admitted(m4,m7):
     # Recovery is safe only because this program never replaces or edits the image.
     guard(m7)
     with m4.existing_locks() as check:
@@ -131,7 +181,7 @@ def restore(m4,m7):
         need(j['image']==m7.image_id(),'Original image identity changed; stop for manual review')
         need(set(j['active'])==set(m7.START),'Unexpected saved service state')
         check();check_preparation_released(m4,m7);m7.restore_files(WORK,BASE,m7.UNITS,0);m7.reload();check()
-    # Refresh must run after release of the coordination lock.
+    # Refresh must run after release of the old USB lock; shared operation stays held.
     for u in ('cloudstick-gadget.service','cloudstick-direct-ui.service','cloudstick-maintenance.socket'):
         detached_controller();run('systemctl','start',u)
     run('systemctl','start','cloudstick-direct-refresh.service')
@@ -157,6 +207,10 @@ def stop_before_mask(m7, units, *, command=run, disconnect=detached_controller, 
 
 
 def prepare(m4,m7,gib):
+    with shared_operation():
+        _prepare_admitted(m4,m7,gib)
+
+def _prepare_admitted(m4,m7,gib):
     guard(m7);m7.private(ROOT,0)
     for old in (ROOT/'storage-v08-rehearsal',ROOT/'storage-v081-rehearsal'):
         need(m7.load(old,m7.UNITS,0)['state']=='RESTORED','Previous rehearsal not restored')
@@ -197,7 +251,7 @@ def prepare(m4,m7,gib):
         result=prepare_offline(m4,m7,gib,check,j['image'])
         print('V09_PREPARATION_PASS — candidate is NOT activated',flush=True)
     print('Restoring original service configuration',flush=True)
-    restore(m4,m7)
+    _restore_admitted(m4,m7)
     # The source may change after service restoration; never treat this candidate
     # as automatically current or authorized for activation.
     print(json.dumps(dict(result='V09_PREPARE_AND_RESTORE_PASS',

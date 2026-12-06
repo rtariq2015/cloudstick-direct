@@ -276,3 +276,10 @@ This records completed work, not a new roadmap or future authorization.
 Historical owner physical tests and measurements predate this reporting record and
 remain labeled historical in [PROJECT-STATUS.md](PROJECT-STATUS.md). They are not
 newly executed tests. Missing source/evidence is retained as unknown.
+
+
+## Legacy shared-operation guard candidate — 2026-12-06T12:28:37.174503Z
+
+Legacy shared-operation guard candidate (attempt 1/2): Stage09 prepare/recover now reuse protected coordinator operation_lock and require_idle, reject foreign unfinished/unknown journals and private backup mounts, and hold shared lock through internal restoration/final verification. Six focused synthetic tests pass, plus HTTP4/backup8/restore6/baseline8/provenance1/installer7; 40 passed, one root-only installer skip. Payload verifier passes. Candidate only; separate independent review pending. No Pi access/change, activation, hardware acceptance, commit or push. Main16 remains11 installed source fixes +1 local installer fix +4 open pending acceptance.
+
+Next: coordinator obtains separate fixed independent review of the staged tree; publication/live changes remain outside this worker task.

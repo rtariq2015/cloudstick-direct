@@ -238,3 +238,10 @@ bound to its evidence; mobile storage/menu observation is limited to the tested 
 ## Wi-Fi ambiguous profile eligibility (local candidate)
 
 Selector membership previously ranked ambiguous stronger SSIDs ahead of valid weaker ones despite controller refusal. Local candidate requires exactly one enabled Wi-Fi profile; focused synthetic tests reproduce two original failures and pass four cases after correction. Independent review/deployment pending; this remains one of ten open items with six installed fixes. No live network or switching qualification.
+
+
+## Legacy shared-operation guard candidate — 2026-12-06T12:28:37.174503Z
+
+Legacy shared-operation guard candidate (attempt 1/2): Stage09 prepare/recover now reuse protected coordinator operation_lock and require_idle, reject foreign unfinished/unknown journals and private backup mounts, and hold shared lock through internal restoration/final verification. Six focused synthetic tests pass, plus HTTP4/backup8/restore6/baseline8/provenance1/installer7; 40 passed, one root-only installer skip. Payload verifier passes. Candidate only; separate independent review pending. No Pi access/change, activation, hardware acceptance, commit or push. Main16 remains11 installed source fixes +1 local installer fix +4 open pending acceptance.
+
+Next: coordinator obtains separate fixed independent review of the staged tree; publication/live changes remain outside this worker task.
