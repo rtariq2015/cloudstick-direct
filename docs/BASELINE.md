@@ -1,5 +1,58 @@
 # Milestone 0 baseline — provisional
 
+## Owner baseline acceptance summary — 2026-12-06T15:26:02.151688Z
+
+**The approved source corrections and safeguards are complete.** The proposal is
+to accept this as a **provisional source baseline with known limitations**, not
+as complete production or hardware qualification. Nothing is merged.
+
+| Area | Verified outcome | Evidence limit |
+|---|---|---|
+| Source recovery | All49 selected original payload paths reconciled across two dated collections; sanitized source and installer preserved in PR2 | Not a simultaneous whole-device snapshot |
+| Main issue board | 14 closed:13 Pi-installed source corrections and1 local installer correction | FAT consistency and overall HTTP lifetime remain open |
+| Additional safeguards | Public header/body input protection and observed-change download checks reviewed and installed | Partial risk reduction; no snapshot/completion or whole-request guarantee |
+| Latest scoped local validation | 36 selected tests passed, payload/status/provenance/diff checks passed | Not a fresh rerun of every historical test group |
+| Latest independent code review | Exact guarded-download tree accepted;22 methods and30 supplemental memory scenarios passed;4 original behaviors reproduced |14 methods blocked by sandbox temporary-fixture restrictions,28 environment-error records; worker36pass separate |
+| Normal device/browser checks | Website navigation, one individual PDF and one-file ZIP passed; ZIP bytes matched individual, PDF byte count matched listing | No host-original byte comparison, semantic PDF page rendering, concurrent-write or interruption test |
+| Publication | Existing draft [PR2](https://github.com/rtariq2015/cloudstick-direct/pull/2), source change `dd17fb4`, reporting head `06d8ea1` at preparation | Current default branch stays unchanged until an owner-approved merge |
+
+### Two remaining source-level limitations
+
+1. **Reading while the host writes:** the owner requires continuously connected,
+   writable USB. New checks reject some detectable changes; cached/hidden host
+   writes and last-check races can still produce an inconsistent view. The
+   operating requirement is recorded; this risk remains open, not fixed.
+2. **Overall HTTP request duration:** input phases have15-second absolute limits,
+   but authentication/handler/individual-transfer lifetime has no global cap.
+   Two full-scope attempts stopped without a safe implementation; their budgets
+   remain exhausted.
+
+### Qualification and capability limits
+
+Real backup, reconstruction/restoration, activation, fresh-device installation
+and interrupted-operation hardware qualification remain separate. Offline atomic
+activation is a disabled reference. Some installed backend source corrections take
+effect on a natural future invocation/start; installation receipts alone do not
+prove their running process versions or real operations. Installation prerequisites
+and capability caveats remain in [INSTALLATION.md](INSTALLATION.md) and
+[KNOWN-ISSUES.md](KNOWN-ISSUES.md), including captured-source gaps, rsync and
+commissioning defaults.
+
+Fixed independent reviews accepted the scoped candidates. CodeRabbit and Pullfrog
+results are dated to earlier commits; there is no new current-head bot approval.
+Successful review execution is not approval. No confidential file names, contents,
+private endpoints, credentials or raw logs belong in this baseline.
+
+### Decision ready for the owner
+
+Approve this provisional source baseline **with the stated limitations**, or name a
+specific acceptance blocker. Acceptance and permission to merge are separate.
+No new code, device operation, retry-budget reset, merge or production release is
+authorized by preparation of this summary.
+
+
+## Historical baseline record
+
 ## 2026-12-06T02:25:35Z — Candidate divergence after source reconciliation
 
 The newly edited individual-download website candidate is NOT deployed. The dated 49-file selected-original reconciliation below describes the recovered reference, not this edited website version. SOURCE-INVENTORY.json preserves original hashes and updates only the website candidate hash; DEPLOYED-INVENTORY.json remains unchanged.

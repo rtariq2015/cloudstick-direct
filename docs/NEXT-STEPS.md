@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Provisional baseline acceptance summary prepared — 2026-12-06T15:26:02.151688Z
+
+The approved source corrections and two partial safeguards are complete. [The baseline acceptance summary](BASELINE.md#decision-ready-for-the-owner) proposes a provisional source baseline with14main findings closed and2open, plus separate capability/hardware qualification gaps. Recent36selected local passes, scoped independent acceptance and normal individual/ZIP checks retain their exact limits; no fresh whole-suite or current-head bot approval claimed. Summary preparation changes documentation only; no Pi action, merge or release.
+
+Next: Owner reviews BASELINE.md acceptance summary and explicitly decides provisional-baseline acceptance. Merge requires a separate explicit instruction; no more automatic source or hardware work.
+
 ## Normal individual and ZIP downloads verified — 2026-12-06T15:16:28.449595Z
 
 Owner-authorized normal website check passed. The existing signed-in browser reloaded and Files/Diagnostics navigation worked without horizontal overflow at the tested desktop viewport. One individual PDF download completed with byte count matching its listing and expected PDF start/end markers. One-file ZIP completed, passed its CRC read, and contained bytes identical to the individual download. Both downloaded local test copies were removed. File names, contents and hashes are not published. No source/config/service/USB/network/auth changes or induced writes; ordinary bulk ZIP temporary staging only. The host did not expose mounted media for synthetic-fixture creation, so no host fixture was written or USB state changed. No original-host byte comparison, PDF semantic rendering, concurrent-write/interruption test or full hardware acceptance. Main14closed2open; installed mitigation reduces risk, no snapshot guarantee. Historical bot reviews retain original SHA scope; PR2 remains provisional, draft and unmerged.
