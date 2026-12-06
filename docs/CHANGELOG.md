@@ -1,5 +1,11 @@
 # Project changelog
 
+## Post-update browser check; test-file identification pending — 2026-12-06T15:06:33.055741Z
+
+The owner-requested post-update browser check confirms the existing signed-in website reloads without a visible error banner. Files and Diagnostics navigation select the correct visible section; no horizontal overflow at the current desktop viewport. No actual file opening/download, diagnostic-suite execution, maintenance or device mutation. Actual download verification remains pending the owner's identification of one existing synthetic/non-sensitive test file; no arbitrary USB data selected. No current-head bot review, hardware acceptance or merge. Existing automated and independent results retain their prior scope.
+
+Next: Owner identifies one existing synthetic or clearly non-sensitive test filename. Coordinator then performs the bounded normal download check; do not use arbitrary USB contents or create test data on the Pi without approval.
+
 ## Observed-change safeguards installed and verified — 2026-12-06T15:00:12.957896Z
 
 Accepted source commitdd17fb4 is installed. Separate read-only verification at 2026-12-06T14:53:13.373751+00:00 confirms exact expected source SHA25682a10da761ae485d529cc70141f1b3223bced223f878c099fbf8d33e1ca88a6f, syntax, active/running website and expected unauthenticated HEAD401/authentication challenge. Deployment terminal exited0; retained output unavailable, mutation not replayed, protected backup not directly rechecked. USB remains connected/writable; no extra image/engine, gadget/refresh/network/auth changes. Individual downloads use one100ms selected-file sample and bounded read/change checks; finalchunk withheld on detectedfailure. Bulk keeps existingchecks and gives503 on detectedchange; no bulk quietwindow. Worker36tests passed; independent22methods+30memoryscenarios passed,4originalcases reproduced,14methodsblocked/28sandboxerrors. No actual USB-file download/live write/timing/hardware test. This reduces risk but gives no hostbusy/completion/snapshot guarantee. Main14closed2open; historicalbots not freshapproval; PR2draft/provisional/unmerged.
