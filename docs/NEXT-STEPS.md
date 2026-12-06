@@ -7,7 +7,7 @@ Local candidate only, attempt1/2 on verified base `bcd643a81fa188df4e1093c526085
 No Pi access/change, real storage operations, network, commit/push or current-head CodeRabbit/Pullfrog claim. Independent review pending; seven installed/nine open remains unchanged. Original/export/deployed inventories and installed seven fixes retained. These synthetic namespace/failure tests do not establish power-loss or hardware acceptance. Next: coordinator evaluates exact staged candidate, then separate fixed review; any later installation requires a minimal coherent source/hash delta, never whole candidate pin files.
 
 
-Current priority: fix the confirmed rollback parent-directory sync durability gap with disposable local tests, then independent review. Seven installed/nine open. Real backup/restoration and hardware qualification remain separately gated.
+Current priority: correct broken documentation links in staged installer packages, with disposable local staging tests and separate review. Eight installed/eight open; no physical installation or live storage operation.
 
 ## Mode admission and HTTP-check fixes installed — 2026-12-06T11:08:05.412910+00:00
 
