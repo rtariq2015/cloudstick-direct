@@ -1,5 +1,13 @@
 # Local validation — December 5, 2026
 
+## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
+
+Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
+
+Synthetic focused10 methods pass; original same10 methods produce13 failing assertions/subcases and zero errors. Baseline8, diagnostics3, input14 and provenance1 pass (36 total selected methods); installer verifier passes. Commands: `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_download_changes.py`, corresponding `tests/test_baseline.py`, `tests/test_diagnostics_mount.py`, `tests/test_http_input_deadlines.py`, `tests/test_provenance.py`, and `python3 installer/install.py verify`. No selected skips; historical root-only installer skip remains unchanged and was not rerun. Tests use disposable synthetic directories/in-memory responses, mock mount/stat/auth/network-facing paths and sleep, and make no USB or listener access.
+
+Next: Coordinator obtains separate fixed independent review of the exact staged tree; no worker publication or deployment. Preserve previous exhausted HTTP2/2 and completed input-only1/1 budgets; this mitigation uses implementation attempt1of2.
+
 Latest receipt (2026-12-06T14:18:41.002361Z): input-only15s protection is independently accepted and installed; exact source/syntax/service/HEAD401 verified. This does not implement the600s whole-request policy. No live timing or authenticated-download test; worker26pass and independent22pass/4sandbox-errors remain distinct.
 
 ## Partial HTTP input mitigation candidate — 2026-12-06T14:05:35.640404Z

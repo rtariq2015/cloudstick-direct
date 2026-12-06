@@ -1,5 +1,13 @@
 # Existing component interactions
 
+## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
+
+Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
+
+Available signals are descriptor device/inode/type/mode/link/owner/size/mtime_ns/ctime_ns. Atime and wall-clock timestamp age are excluded. Individual sample waits once for100ms; metadata failure is unavailable, never verified quiet. Transfer uses at most64KiB chunk memory plus existing buffered file I/O, caps bytes at original Content-Length, checks metadata after each read and checks growth before final chunk. No image read, extra root, cache, monitor, daemon, detach or refresh change. Bulk keeps its existing single bounded traversal without an extra admission walk or per-entry wait. The assessment below is historical; its proposed exclusive window was not selected by the owner.
+
+Next: Coordinator obtains separate fixed independent review of the exact staged tree; no worker publication or deployment. Preserve previous exhausted HTTP2/2 and completed input-only1/1 budgets; this mitigation uses implementation attempt1of2.
+
 ## USB consistency assessment — 2026-12-06T14:28:21.694021Z
 
 This assessment inspected the existing source at commit

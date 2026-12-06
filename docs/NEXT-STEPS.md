@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
+
+Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
+
+Next: Coordinator obtains separate fixed independent review of the exact staged tree; no worker publication or deployment. Preserve previous exhausted HTTP2/2 and completed input-only1/1 budgets; this mitigation uses implementation attempt1of2.
+
 ## USB consistency requirement decision — 2026-12-06T14:28:21.694021Z
 
 Existing-source assessment completed: Pi-local locks and read-only remounts do not exclude host writes; website/ZIP checks detect some changes but do not create a coherent snapshot. No safe small refresh-only fix under continuously writable/no-eject USB was established. Recommended requirement: host completes and safely releases storage, then a controlled exclusive reading window. Host support is unknown; cable-connected and continuously writable are different. See [architecture assessment](ARCHITECTURE.md#smallest-practical-direction-and-owner-decision). No code/Pi changes or tests this task, no observed-corruption claim. Main board14 closed/2 open; input mitigation remains installed. Existing bot reviews are historical; fixed Astrahigh assessment exited0. PR2 draft/provisional/unmerged.

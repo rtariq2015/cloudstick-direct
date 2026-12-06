@@ -65,6 +65,15 @@ class _DeadlineInput(io.RawIOBase):
                     super().close()
 
 
+def download_metadata(info):
+    # Descriptor observations only: atime and wall-clock age are not write signals.
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
+            info.st_uid, info.st_gid, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+DOWNLOAD_RETRY = "Files are being updated - please retry shortly"
+
+
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
         self.request.settimeout(15)
@@ -88,6 +97,9 @@ class Handler(BaseHTTPRequestHandler):
         sent = False
 
         class Rejected(Exception):
+            pass
+
+        class Changed(Rejected):
             pass
 
         def check_time():
@@ -151,14 +163,14 @@ class Handler(BaseHTTPRequestHandler):
                     check_time()
                     chunk = source.read(min(65536, remaining))
                     if not chunk:
-                        raise Rejected("A file changed or ended during export. Retry after saving finishes.")
+                        raise Changed(DOWNLOAD_RETRY)
                     dest.write(chunk)
                     remaining -= len(chunk)
                 if source.read(1):
-                    raise Rejected("A file grew during export. Retry after saving finishes.")
+                    raise Changed(DOWNLOAD_RETRY)
             end = os.fstat(handle)
             if (info.st_size, info.st_mtime_ns, info.st_ctime_ns) != (end.st_size, end.st_mtime_ns, end.st_ctime_ns):
-                raise Rejected("A file changed during export. Retry after saving finishes.")
+                raise Changed(DOWNLOAD_RETRY)
 
         def walk_selected(archive, parent, parts, prefix=()):
             check_time()
@@ -242,7 +254,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(chunk)
         except Rejected as exc:
             if not sent:
-                self.send_error(409, str(exc))
+                self.send_error(503 if isinstance(exc, Changed) else 409, str(exc))
         except (OSError, ValueError, UnicodeError, zipfile.BadZipFile, RuntimeError):
             if not sent:
                 self.send_error(503, "Export unavailable. Retry after saving finishes.")
@@ -860,10 +872,25 @@ class Handler(BaseHTTPRequestHandler):
                     except (OSError, ValueError):
                         os.close(source_fd)
                         raise
-                    # Header writes can fail after partially committing the response.
-                    # From this point, abort rather than append an HTTP error to bytes.
+                    headers_started = False
                     try:
                         with source:
+                            baseline = download_metadata(info)
+                            # One request-local sample; no claim of host completion.
+                            time.sleep(0.1)
+                            if download_metadata(os.fstat(fd)) != baseline:
+                                raise OSError("Observed source change")
+                            remaining = info.st_size
+                            chunk = source.read(min(65536, remaining)) if remaining else b""
+                            if remaining and not chunk:
+                                raise OSError("Source ended early")
+                            if download_metadata(os.fstat(fd)) != baseline:
+                                raise OSError("Observed source change")
+                            # Validate the last advertised chunk before committing it.
+                            if len(chunk) == remaining:
+                                if source.read(1) or download_metadata(os.fstat(fd)) != baseline:
+                                    raise OSError("Observed source change")
+                            headers_started = True
                             self.send_response(200)
                             self.send_header("Content-Type", "application/pdf" if pdf else "application/octet-stream")
                             self.send_header("Content-Length", str(info.st_size))
@@ -871,9 +898,22 @@ class Handler(BaseHTTPRequestHandler):
                             self.send_header("Cache-Control", "no-store")
                             self.send_header("X-Content-Type-Options", "nosniff")
                             self.end_headers()
-                            shutil.copyfileobj(source, self.wfile, 65536)
+                            while remaining:
+                                self.wfile.write(chunk)
+                                remaining -= len(chunk)
+                                if not remaining:
+                                    break
+                                chunk = source.read(min(65536, remaining))
+                                if not chunk or download_metadata(os.fstat(fd)) != baseline:
+                                    raise OSError("Observed source change or early EOF")
+                                if len(chunk) == remaining:
+                                    if source.read(1) or download_metadata(os.fstat(fd)) != baseline:
+                                        raise OSError("Observed source change")
                     except (OSError, ValueError):
-                        self.close_connection = True
+                        if headers_started:
+                            self.close_connection = True
+                        else:
+                            self.send_error(503, DOWNLOAD_RETRY)
                         return
                 else:
                     self.send_error(403)

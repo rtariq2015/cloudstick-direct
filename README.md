@@ -1,5 +1,11 @@
 # CloudStick Direct
 
+## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
+
+Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.
+
+Next: Coordinator obtains separate fixed independent review of the exact staged tree; no worker publication or deployment. Preserve previous exhausted HTTP2/2 and completed input-only1/1 budgets; this mitigation uses implementation attempt1of2.
+
 **A USB drive for your equipment. A protected website for your files.**
 
 CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage device with remote, read-only browser access. Compatible equipment saves files as it would to a USB stick; authorized users browse and download them without installing CloudStick software on the host.
