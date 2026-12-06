@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:36:52.778643Z",
+  "updated_at": "2026-12-06T21:41:36.896935Z",
   "development": {
-    "milestone": "HTTP merged; persistent installation cleanup-state correction",
-    "overall_status": "R4 package review remains BLOCKED on one High cleanup/recovery integration defect: an initial lease-release failure can be forgotten by a later empty cleanup, permitting recovery with invalid original-file references. R5 is adding a persistent recovery-blocking latch and actual-main regressions. No Pi/transport/install action occurred; HTTP source is already accepted/merged. Independent11focused passes/three EROFS errors, five selected guards and four memory scenarios are separate from worker75passes. Owner continuation and earlier counters retained.",
+    "milestone": "R5 persistent cleanup correction tested; independent review pending",
+    "overall_status": "R5 maintenance candidate adds a persistent transaction recovery-blocking latch before lease-cleanup descriptor invalidation, retained across repeat cleanup and journal failures. Final81local methods passed, zero skips/errors/failures, including six new actual cleanup/main regressions and retained kernel fixtures. Independent package review pending. No Pi/transport/installation action; accepted HTTP application source remains merged. All prior counters preserved under owner continuation.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Minimal R5 persistent fatal-cleanup latch and repeated-cleanup integration regressions; independent review follows."
+      "Targeted fixed independent R5 persistent cleanup-latch review before owner-authenticated installation."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -248,6 +248,15 @@
         "errors": 0,
         "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
         "details": "Retained61 plus14 focused new methods: final commit abort/deadline/journal crossing, owned lease cleanup/recovery ordering, real kernel pending-break writer release and FD reuse. Retained61 includes8 historical vulnerability reproductions. Root/service effects remain simulated; no Pi readiness or installation claim. Independent review pending."
+      },
+      {
+        "scope": "R5 persistent maintenance cleanup latch",
+        "passed": 81,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+        "details": "Retained75 plus six actual Lease/Transaction/main repeated-cleanup regressions: fatal latch before FD invalidation, empty/cleared cleanup, journal failure, close uncertainty and normal/EAGAIN handling. Eight retained historical vulnerability reproductions not corrected candidate successes. Root/service effects simulated; independent review and Pi execution pending."
       }
     ],
     "test_refresh": {
@@ -969,7 +978,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Correct persistent cleanup failure handling, validate normal and repeated-error paths, obtain fixed independent review, then one owner-authenticated installation if accepted.",
+    "next_action": "Obtain independent acceptance of exact R5 pins, then run one guarded private owner-terminal maintenance invocation and verify target hashes/restored metadata/website.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1911,12 +1920,12 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R4 blocked one persistent recovery-state defect; R5 correction",
+      "status": "R5 latch corrected; independent review pending",
       "package_preparation_attempts": 5,
-      "review_attempts": 3,
+      "review_attempts": 4,
       "maximum_attempts": 2,
       "execution_attempts": 0,
-      "package_test_passed": 75,
+      "package_test_passed": 81,
       "package_test_skipped": 0,
       "pi_modified": false,
       "source_or_hardware_acceptance": false,
@@ -1932,7 +1941,7 @@
       "continuation_implementation_attempts": 3,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 2,
+      "continuation_review_attempts": 3,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",

@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-R4 package review remains BLOCKED on one High cleanup/recovery integration defect: an initial lease-release failure can be forgotten by a later empty cleanup, permitting recovery with invalid original-file references. R5 is adding a persistent recovery-blocking latch and actual-main regressions. No Pi/transport/install action occurred; HTTP source is already accepted/merged. Independent11focused passes/three EROFS errors, five selected guards and four memory scenarios are separate from worker75passes. Owner continuation and earlier counters retained.
+R5 maintenance candidate adds a persistent transaction recovery-blocking latch before lease-cleanup descriptor invalidation, retained across repeat cleanup and journal failures. Final81local methods passed, zero skips/errors/failures, including six new actual cleanup/main regressions and retained kernel fixtures. Independent package review pending. No Pi/transport/installation action; accepted HTTP application source remains merged. All prior counters preserved under owner continuation.
 
-Next: Correct persistent cleanup failure handling, validate normal and repeated-error paths, obtain fixed independent review, then one owner-authenticated installation if accepted.
+Next: Obtain independent acceptance of exact R5 pins, then run one guarded private owner-terminal maintenance invocation and verify target hashes/restored metadata/website.
 
-Owner action: no repeated approval required; password only when active terminal is ready. No USB/network/credentials changes or blind replay.
+Owner: no repeated approval needed; password only in active terminal when ready. USB/network/credentials remain unchanged.

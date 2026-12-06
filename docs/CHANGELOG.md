@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:41:36.896935Z — R5 persistent cleanup latch tested
+
+R5 maintenance candidate adds a persistent transaction recovery-blocking latch before lease-cleanup descriptor invalidation, retained across repeat cleanup and journal failures. Final81local methods passed, zero skips/errors/failures, including six new actual cleanup/main regressions and retained kernel fixtures. Independent package review pending. No Pi/transport/installation action; accepted HTTP application source remains merged. All prior counters preserved under owner continuation.
+
+
 ## 2026-12-06T21:36:52.778643Z — Persistent cleanup-state finding
 
 R4 package review remains BLOCKED on one High cleanup/recovery integration defect: an initial lease-release failure can be forgotten by a later empty cleanup, permitting recovery with invalid original-file references. R5 is adding a persistent recovery-blocking latch and actual-main regressions. No Pi/transport/install action occurred; HTTP source is already accepted/merged. Independent11focused passes/three EROFS errors, five selected guards and four memory scenarios are separate from worker75passes. Owner continuation and earlier counters retained.
