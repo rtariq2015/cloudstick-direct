@@ -1,5 +1,10 @@
 # Open issues and missing evidence
 
+## Catalog atime fix installed — 2026-12-06T09:47:57.087595+00:00
+
+Reviewed code commit65b21f8 (exact tree501e425) is installed on Pi as catalogSHA256 `6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24`.27selected local tests passed; fixed reviewer accepted with no blockers, independently mocked core behavior (5tests passed/22temp-environment errors in readonlysandbox). Original code backed up; syntax/hash and owner/mode verified. Zero service actions, module import or real backup/restoration; original/deployed inventory remains dated history. Access-time changes no longer falsely reject unchanged archives; real identity/content-metadata checks retained. Continue next recorded diagnostics mount-gate issue using synthetic tests.
+
+
 ## Catalog atime candidate — 2026-12-06T09:40:04.179183Z
 
 Catalog atime defect reproduced deterministically (original focused suite: 3 passed, 1 failed) and fixed locally. Four focused tests pass, including atime-only verification, nine metadata mutations, wrong checksum and guards; baseline8/provenance1/backup8/restore6 also pass (27 total). Installer integrity verification passes. Candidate only, separate independent review/publication pending; no Pi access, real backup, restore or hardware tests. Website download deployment and its receipt remain unchanged; recovery HTTP remains candidate-only. Last verified local SHA64279e8; current candidate has no independent approval. Attempt1/2, prior budgets unchanged.
@@ -100,8 +105,8 @@ attempt 2 changes documentation and provenance, not the legacy execution paths.
 | Severity | Source evidence | Effect and future disposition |
 |---|---|---|
 | High: integrity | `usr/local/sbin/cloudstick-direct-refresh:20` mounts the host-writable image; `home/pi/cloudstick-direct-v2/server.py:814` streams a single download without the bulk path's size/change checks | Stale/incomplete data may appear successfully downloaded; neither bulk checks nor Pi locks create a consistent FAT snapshot. Retain Safe Eject/exclusive acquisition and deployment prohibition; future integrity design needs separate scope. |
-| Medium: legacy recovery | `opt/cloudstick-storage/CloudStick_Storage_Stage09.py:76` opens both listeners and requires 200 | Protected 8091 correctly returns unauthenticated 401, causing completion verification to fail after restoration; newer `coordinator.py` handles 401. Addressed locally with focused regression; independent review pending and live legacy path remains unqualified. |
-| Medium: catalog verification | `opt/cloudstick-storage/backup_catalog.py:104` compares entire before/after `os.stat_result` values | Reproduced with deterministic synthetic fstat; local fix excludes atime and checks identity, mode, links, ownership, size and nanosecond mtime/ctime. Review/publication/deployment pending; no real backup touched. |
+| Medium: legacy recovery | `opt/cloudstick-storage/CloudStick_Storage_Stage09.py:76` opens both listeners and requires 200 | Protected 8091 correctly returns unauthenticated 401, causing completion verification to fail after restoration; newer `coordinator.py` handles 401. Fixed and independently reviewed in candidate47dc20f; not installed or activated on the unqualified live legacy recovery path. |
+| Medium: catalog verification | `opt/cloudstick-storage/backup_catalog.py:104` compares entire before/after `os.stat_result` values | Reproduced with deterministic synthetic fstat; local fix excludes atime and checks identity, mode, links, ownership, size and nanosecond mtime/ctime. Fixed, independently accepted and installed as65b21f8/6ad95d95; no real backup qualification. |
 | Medium: availability | `home/pi/cloudstick-direct-v2/server.py:24` uses a socket timeout; `server.py:1043` constructs a single-threaded public HTTPServer | No absolute request deadline: slow clients, ZIP work and diagnostics can monopolize service. Record resource limits and qualify separately; no redesign in consolidation. |
 
 Known capability gaps: `opt/cloudstick/desktop_mode.py:146` imports uncaptured

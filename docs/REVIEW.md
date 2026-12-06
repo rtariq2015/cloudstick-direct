@@ -1,5 +1,10 @@
 # Independent baseline review and correction record
 
+## Catalog atime fix installed — 2026-12-06T09:47:57.087595+00:00
+
+Reviewed code commit65b21f8 (exact tree501e425) is installed on Pi as catalogSHA256 `6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24`.27selected local tests passed; fixed reviewer accepted with no blockers, independently mocked core behavior (5tests passed/22temp-environment errors in readonlysandbox). Original code backed up; syntax/hash and owner/mode verified. Zero service actions, module import or real backup/restoration; original/deployed inventory remains dated history. Access-time changes no longer falsely reject unchanged archives; real identity/content-metadata checks retained. Continue next recorded diagnostics mount-gate issue using synthetic tests.
+
+
 ## 2026-12-06T02:49:43Z — Focused legacy recovery HTTP acceptance
 
 Fixed consultation gpt-6.1-sol high,read-only,approvalnever exited0 at2026-12-06T02:46:45.226369Z;accepted exact tree 6d367b471db8d293d375354f65c20116947f15f0, committed as 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690, with no scoped blockers. It checked13paths: strict8091/401 and8092/200,closed HTTPError responses,no redirects,timeout/proxy behavior,all prior safety predicates and journal order,transitive checksums/candidate provenance,privacy and tests. Independently passed verifier,provenance1,status/whitespace and integrity comparisons. Worker27passes attributed;writingfixtures inspected,notrerun. No live/fullbaseline/hardware/mergeacceptance. Final factual receipt after review is not a new independent code review.
