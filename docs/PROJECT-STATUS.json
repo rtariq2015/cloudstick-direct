@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T09:29:39.393878Z",
+  "updated_at": "2026-12-06T09:37:04.750818Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Directory-safety blocker checked directly, group-write bits removed and exact modes verified. Pi modification limited to directory/file permissions; no application code change or restart. Candidate fixes remain undeployed; baseline provisional.",
+    "overall_status": "Reviewed download integrity fix is now installed on the running Pi website. Source hash, active service and expected authentication challenge verified; original code backup retained. Recovery HTTP fix remains candidate-only; baseline provisional.",
     "source_version": {
-      "git_sha": "ea00c5fe77d892a0748cba725f37a406ac9f26d2",
-      "sha_semantics": "Verified reporting head before direct permission fix receipt; final head from PR history.",
+      "git_sha": "432b3415facdd197c16b9bd55eb3d6bdb3264de7",
+      "sha_semantics": "Verified reporting head before live deployment receipt; deployed code delta reviewed in083be6d and live file hash recorded separately.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
-      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged."
+      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged. Website now has only accepted083be6d delta applied to private original, SHA256 a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da. Dated49original hashes remain historical; no full candidate installation claim."
     },
     "pull_requests": [
       {
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "ea00c5fe77d892a0748cba725f37a406ac9f26d2",
+        "verified_head_sha": "432b3415facdd197c16b9bd55eb3d6bdb3264de7",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "None; direct check-and-fix task_6c7e8c3d331c completed and verified."
+      "Website deployment complete. Owner requests continued work on confirmed software defects; targeted backup catalog validation issue next."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -42,7 +42,8 @@
       "Prepared website-only minimal download-fix deployment proposal locally. Corrected remote entry, pi/root ownership metadata handling and bounded startup retry. R2 has14 offline fake tests; final fixed reviewer independently reran3 corrections and accepted ONE READ-ONLY PREFLIGHT only. No Pi access or restart during preparation.",
       "Owner-approved bounded password-handoff reassessment complete. Fixed visible marker and safe error classifications, then stale-prompt-on-exit correction.15 offline tests passed; final independent review accepts corrected R2 for one replacement read-only check only. Remote program/read scope/transport unchanged from handoff R1.",
       "Owner-approved result-format repair completed implementation2/2 and review2/2: snapshot before success frame, stdout-only success, strict reserved control rejection and safe fixed error stages.24 offline tests pass; final independent review accepts one fresh read-only proposal only.",
-      "Under owner Check and fix used ordinary trusted SSH metadata check, identified groupwrite on website directory0775/server0664, removed only group-write bits and verified0755/0644. Owners pi:pi/root:root retained. No application code edits, service action, network/auth changes or deployment."
+      "Under owner Check and fix used ordinary trusted SSH metadata check, identified groupwrite on website directory0775/server0664, removed only group-write bits and verified0755/0644. Owners pi:pi/root:root retained. No application code edits, service action, network/auth changes or deployment.",
+      "Applied reviewed download patch to running Pi website, preserving private settings/all other bytes. Original code backup protected on Pi. Only website service restarted; installedSHA256 a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da, active/running and expected unauthenticated loopback HEAD401 verified. No rollback needed."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -226,16 +227,30 @@
       "Corrected replacement returned malformed-result:preflight; no metadata result. This is not proof of an incorrect password. Both one-shot live approvals consumed. Local error framing can mask a precondition failure; actual remote cause unknown. No further automatic helper repair.",
       "Result/control parsing defects fixed and final-reviewed in helper proposal. Exact fresh formatR2 live approval pending; actual Pi prerequisites and previous underlying failure remain unknown.",
       "Current blocker is parent-directory safety refusal. Helper rejects non-directory/symlink or group/world-writable ancestors; exact failing ancestor/condition unknown. This does not establish an application defect or require password retry. Further reads/permission changes unapproved.",
-      "Parent-directory groupwrite blocker CLOSED by direct verified permission correction; full preflight not rerun, other live readiness unproven."
+      "Parent-directory groupwrite blocker CLOSED by direct verified permission correction; full preflight not rerun, other live readiness unproven.",
+      "Download-response corruption CLOSED in live website with hash/service verification. No authenticated USB download or hardware qualification; concurrent FAT consistency remains open."
     ],
     "required_owner_approvals": [
-      "No approval needed to finish the completed permission task. Application rollout/restart, merge and hardware qualification retain separate scoped boundaries."
+      "Owner authorized website deployment and continued confirmed software fixes. Merge, live USB/image/network/auth changes, actual backup/restoration and hardware qualification retain separate boundaries."
     ],
-    "next_action": "Confirmed permission blocker is resolved. Any next application deployment remains a separate scoped action; no more helper-building or review cycle for this reversible permission correction.",
-    "suggested_owner_prompt": "Proceed with a concrete website-only deployment step using ordinary SSH, backup and rollback; keep recovery deployment excluded.",
+    "next_action": "Targeted backup catalog atime-comparison fix if confirmed; isolated synthetic regression, independent review, scoped publication. No actual backup/restore.",
+    "suggested_owner_prompt": "No prompt needed for approved software work; coordinator continues until scope completion or genuine blocker.",
     "pi_modified": true,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained.",
-    "pi_activity": "Pi permissions changed only: website folder0775->0755 and server0664->0644 via chmodg-w; ownership retained. Same SSH command stat verified values. No source bytes changed or service restarted; no application deployment."
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset.",
+    "pi_activity": "Reviewed website download block applied, private settings retained, website service alone restarted and verified. Prior permission correction retained. No USB contents/image/network/auth/recovery/Guardian actions.",
+    "live_website_deployment": {
+      "observed_at": "2026-12-06T09:37:04.750818+00:00",
+      "reviewed_code_commit": "083be6dd49db121a75d27b13b67a564774f33c51",
+      "installed_file_sha256": "a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da",
+      "status": "deployed_verified",
+      "private_settings_preserved": true,
+      "original_code_backup_retained": true,
+      "website_service": "active/running",
+      "unauthenticated_loopback_HEAD": 401,
+      "authenticated_file_download_tested": false,
+      "hardware_qualification": false,
+      "remaining_risk": "Concurrent writable-FAT snapshot consistency unresolved."
+    }
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
@@ -402,6 +417,20 @@
         "current": false,
         "status": "snapshot_only",
         "limit": "Existing read-only suite run once. Not new automated test count, authenticated download, failover, filesystem or hardware acceptance; raw Wi-Fi profile omitted."
+      },
+      {
+        "name": "live_download_patch_deployment",
+        "evidence_class": "owner_authorized_source_hash_and_service_check",
+        "value": {
+          "installed_source_sha256": "a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da",
+          "website_state": "active/running",
+          "unauthenticated_loopback_HEAD": 401,
+          "private_settings_preserved": true
+        },
+        "observed_at": "2026-12-06T09:37:04.750818+00:00",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Authentication challenge is not authenticated download/FAT/hardware proof. Website code backup is distinct from USB backup inventory."
       }
     ],
     "historical_observations": [

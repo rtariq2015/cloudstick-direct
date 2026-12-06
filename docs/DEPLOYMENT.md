@@ -1,5 +1,10 @@
 # Deployment gate and operations
 
+## Download fix applied to running website — 2026-12-06T09:37:04.750818+00:00
+
+Applied independently reviewed083be6d individual-download block to Pi. Installed file SHA256 `a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da`; private settings/all other bytes preserved, original code backup protected on device. Website service alone restarted: active/running and expected unauthenticated loopback HEAD401 verified, no rollback. No real USB file download, image/network/auth/Guardian/recovery change or hardware qualification. Download response-corruption issue closed live; concurrent FAT consistency remains. Owner requests continued confirmed software fixes.
+
+
 No deployment is authorized by Milestone 0. Preserve the existing working system,
 image identity, trusted SSH identity, credentials, saved network profiles and
 rollback resources. Independent review and source reconciliation precede any
