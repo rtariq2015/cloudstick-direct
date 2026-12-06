@@ -1,5 +1,17 @@
 # Local validation — December 5, 2026
 
+## Backup receipt ordering final correction — 2026-12-06T12:06:23.716420Z
+
+Final logical attempt2/2 retains journal-before-receipt ordering. Explicit recover retains RECOVERY_COMPLETE for service recovery, labels backup_verified as archive verification recorded, and states receipt publication not checked. Catalog/restore still require the actual receipt; no new journal fields or republishing. Seven focused memory tests cover true/false explicit recovery with no receipt inspection and a receipt visible before directory-sync failure: durable verification precedes visibility, outer main raises, owned recovery runs and no BACKUP_COMPLETE prints. Fresh selected suites: focused7, ownership6, backup8, restore6, provenance1, catalog4, baseline8 (40 passes); verifier/status/diff pass. Prior38 and original three ordering failures are historical attempt1 evidence. Candidate NOT installed; nine Pi-source fixes + one local installer fix + six open unchanged. No Pi/network/service/hardware, commit/push or external review in this task. Separate fixed independent review pending; no automatic third implementation attempt.
+
+Next: coordinator obtains separate fixed independent review of the exact staged candidate, then evaluates separately authorized publication/source update; no merge or live backup/restore. Earlier entries below retain their original evidence limits.
+
+## Backup receipt ordering candidate — 2026-12-06T12:03:01.282061Z
+
+Backup receipt ordering candidate only, attempt1/2: durable BACKUP_VERIFIED archive-verification journal now precedes success receipt publication. Original focused5: three failures; candidate focused5, ownership6, backup8, restore6, provenance1, catalog4 and baseline8 all pass (38 total). Installer verifier/status/diff pass. Memory fixtures intercept device effects and model durable state independently. Receipt absence does not mean completed backup; no republishing workflow added. Separate fixed independent review pending; no Pi access/change, commit/push or real backup/restore. Main16 remains nine Pi-source fixes plus one local installer fix and six open; current candidate is not installed or qualified.
+
+Next: coordinator obtains independent review of the exact staged tree. Earlier reviews retain their reviewed SHA limits; no new CodeRabbit/Pullfrog approval.
+
 ## Maintenance accepted-job candidate — 2026-12-06T11:51:55.673241+00:00
 
 Local attempt1/2: accepted jobs survive response send/connection-close errors and run once through the existing repair path. Focused6, baseline8, diagnostics3 and provenance1 pass (18 total); verifier PASS. Original send/close cases remain pending with zero repair commands; original suite has six failing assertions/subcases across three methods. Auth, sessions, rate limit and allowlists unchanged. No Pi/network/real maintenance, commit/push or hardware acceptance; eight Pi-installed plus one published local installer-tool fix and seven open remain unchanged. Independent review pending; older CodeRabbit/Pullfrog results retain their SHA limits. Base ccae8268bec6f26ec6d9978c81e74115bc4bb5ea on existing PR2 branch.

@@ -214,8 +214,10 @@ def perform_backup(c, m, safety, recovery, core, backup, ownership=None):
             need(core['digest'](out / 'backup.verified.zip') == result['archive_sha256'], 'Published archive changed')
             receipt = dict(result, operation_id=op, source_capacity_bytes=stamp[2],
                            archive='backup.verified.zip', type='file-level', production_enabled=False)
-            recovery.atomic_bytes(out / 'receipt.json', json.dumps(receipt, sort_keys=True).encode(), 0o600)
+            # Persist archive verification before exposing the success receipt.
+            # A verified journal alone does not establish receipt publication.
             save(c, rec, 'BACKUP_VERIFIED', backup_verified=True)
+            recovery.atomic_bytes(out / 'receipt.json', json.dumps(receipt, sort_keys=True).encode(), 0o600)
         except BaseException:
             # Leave durable recovery record and partial artifacts; no image replacement.
             print('Backup interrupted; recovery record retained:', work, file=sys.stderr, flush=True)
@@ -243,7 +245,8 @@ def main():
             rec = read_transaction(c)
             need(rec is not None and rec['state'] != 'COMPLETED', 'No unfinished backup transaction')
             restore_services(c, m, safety, recovery, rec)
-            print('RECOVERY_COMPLETE; backup publication status:', rec.get('backup_verified', False))
+            print('RECOVERY_COMPLETE; archive verification recorded:', rec.get('backup_verified', False),
+                  '; receipt publication not checked')
             return
         ownership = {}
         try:
