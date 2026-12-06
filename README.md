@@ -53,7 +53,7 @@ The reviewed observed-change download safeguards are installed: individual downl
 | Control Center and diagnostics | Display operational information and maintenance controls | Existing source and dated website observations; not continuous monitoring |
 | Wi-Fi Guardian and clock recovery | Monitor connectivity and attempt bounded recovery | Implemented; full captive-portal/failover qualification remains incomplete |
 | Storage Manager | Report capacity and backup status | Historical API/interface verification; not proof of a successful backup |
-| Backup and restoration | Create and reconstruct backups with guarded maintenance paths | Simulation/disposable-file tests; real recovery qualification incomplete; live restoration activation not enabled |
+| Backup and restoration | Create and reconstruct backups with guarded maintenance paths | Simulation tests and historical disposable-image backup/restoration PASS; current full-size workflow qualification incomplete; live restoration activation not enabled |
 | Fresh installer | Stage and provision the existing implementation | Local simulation evidence; fresh-device hardware qualification pending |
 
 ## Current progress
