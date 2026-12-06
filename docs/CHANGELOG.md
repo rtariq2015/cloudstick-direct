@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:30:12.703964Z — Private-home compatibility candidate tested
+
+R9 updater compatibility candidate passed35helper/ACL regressions and11selected transport checks. It preserves the existing private home folder, temporarily allowing only the original owner necessary traversal while root protection is active, then removes that exact temporary ACL and restores original metadata. Real owned-directory ACL roundtrip passed; root ownership/services mocked. Application server/authentication transformations are unchanged. Independent ACL/payload-binding review pending; no new Pi/upload action. Dated22:20 verification still shows original source and healthy website.
+
+
 ## 2026-12-06T22:23:59.126123Z — Authentication stop and source verification
 
 The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.

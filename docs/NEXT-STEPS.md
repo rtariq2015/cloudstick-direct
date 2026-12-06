@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.
+R9 updater compatibility candidate passed35helper/ACL regressions and11selected transport checks. It preserves the existing private home folder, temporarily allowing only the original owner necessary traversal while root protection is active, then removes that exact temporary ACL and restores original metadata. Real owned-directory ACL roundtrip passed; root ownership/services mocked. Application server/authentication transformations are unchanged. Independent ACL/payload-binding review pending; no new Pi/upload action. Dated22:20 verification still shows original source and healthy website.
 
-Next: Finish privacy-preserving updater compatibility correction and targeted review, then open a fresh password terminal. Do not type in the stopped terminal.
+Next: Obtain independent acceptance, then open fresh private file-upload/password attempt under the owner's explicit retry instruction; never replay the consumed old package.
 
-Owner: wait for fresh terminal after compatibility review; password stays in terminal, never chat. Previous consumed guard retained.
+Owner: wait for fresh terminal after review. Password only in the active terminal, never after STOP/shell return. Folder privacy/USB/network/credentials remain preserved.

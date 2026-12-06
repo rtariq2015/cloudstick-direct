@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:23:59.126123Z",
+  "updated_at": "2026-12-06T22:30:12.703964Z",
   "development": {
-    "milestone": "Authentication attempt stopped; private-home compatibility correction",
-    "overall_status": "The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.",
+    "milestone": "Private-home update compatibility tested; independent review",
+    "overall_status": "R9 updater compatibility candidate passed35helper/ACL regressions and11selected transport checks. It preserves the existing private home folder, temporarily allowing only the original owner necessary traversal while root protection is active, then removes that exact temporary ACL and restores original metadata. Real owned-directory ACL roundtrip passed; root ownership/services mocked. Application server/authentication transformations are unchanged. Independent ACL/payload-binding review pending; no new Pi/upload action. Dated22:20 verification still shows original source and healthy website.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Support existing private-home permissions during temporary protected maintenance, with exact restoration and focused regressions/review; then fresh owner-requested authentication attempt."
+      "Targeted fixed independent review of private-home ACL lifecycle and refreshed file-transfer payload binding."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -266,6 +266,15 @@
         "skipped": 0,
         "failures": 0,
         "errors": 0
+      },
+      {
+        "scope": "R9 private-home maintenance compatibility",
+        "passed": 35,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "evidence_class": "local_synthetic_and_owned_acl_fixtures",
+        "details": "13newhome checks+22retained helper/lease/recovery tests; real owned-directory kernel ACL set/get/remove/mode bytes. Separate11selected transportchecks pass. Root ownership/service effects mocked; no real distinct-user pi access test or new Pi capability claim. Application transformations unchanged; targeted independent review pending."
       }
     ],
     "test_refresh": {
@@ -1001,7 +1010,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Finish privacy-preserving updater compatibility correction and targeted review, then open a fresh password terminal. Do not type in the stopped terminal.",
+    "next_action": "Obtain independent acceptance, then open fresh private file-upload/password attempt under the owner's explicit retry instruction; never replay the consumed old package.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": true,
     "pi_activity": "Private staging file uploaded previously. Fresh scoped readonly22:20UTC verified both original source hashes/websiteunchanged and no updatehelper running. No successful application update, USB/network/credential change or hardware qualification.",
@@ -1943,9 +1952,9 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "attempt stopped; source unchanged, websitehealthy; private-home compatibility correcting",
+      "status": "R9 compatibility tested; independent review pending",
       "package_preparation_attempts": 9,
-      "review_attempts": 5,
+      "review_attempts": 6,
       "maximum_attempts": 2,
       "execution_attempts": 2,
       "package_test_passed": 81,
@@ -1964,7 +1973,7 @@
       "continuation_implementation_attempts": 7,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 4,
+      "continuation_review_attempts": 5,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
@@ -1990,7 +1999,9 @@
       "private_staging_uploaded": true,
       "application_installed": false,
       "last_verification_at": "2026-12-06T22:20:04Z",
-      "owner_authentication_retry_requested": true
+      "owner_authentication_retry_requested": true,
+      "r9_helper_acl_passed": 35,
+      "r9_selected_transport_passed": 11
     }
   },
   "operational_health": {
