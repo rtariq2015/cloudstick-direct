@@ -1,5 +1,10 @@
 # Project changelog
 
+## Mode admission and HTTP-check fixes installed — 2026-12-06T11:08:05.412910+00:00
+
+Reviewed1279bbe/843 mode guard and prior47dc HTTP fix installed with coherent five-file source/pin delta. SourceStage07=1248e6f0, Stage09=268c7d77, coordinator=6945bb27, backup pins=caaca89f; actual restore pins=9a90e745 (same reviewed JSON values, existing formatting retained). Pre/post all code-pin hashes and syntax PASS; protected originals retained. Zero service/import/journal/USB/network/backup/restore actions; restoration NOT activated. Worker34passes/1rootskip+9disposables; independent memory6groups+9virtual cases and provenance1/checks passed, focused filesystemfixtures temp-blocked. Main16:6installed,10open; next observation-only Wi-Fi candidate eligibility.
+
+
 ## Stage07 mode admission candidate — 2026-12-06T10:18:52.019183Z
 
 Stage07 snapshot and load now share exactly the existing 0600/0644/0640/0444 whitelist. Original disposable fixtures accepted 0400/0440/0500 snapshots then refused load; candidate refuses before journaling or later service operations. Six focused tests cover all modes, unit metadata on refusal, symlink/type/groupwrite/owner/hardlink guards and zero later rehearsal/backup mutation callbacks. Ownership6, backup8, restore6, provenance1 and installer7 pass; one root-only installer fixture skipped (34 total passes). Stage07 disposable self-test passes9 partial-mask recovery cases; installer verify passes. Two initial focused fixture failures (owner mismatch rejected at workspace and hard-coded root owner) were corrected locally; final6pass. No application retry or prior budget reset.
