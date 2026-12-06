@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-Owner proposed uploading the update as a file. Coordinator is preparing private direct SSH staging and a small checksum-verifying execution command; no Google Drive or public link is needed. Exact independently accepted R5 maintenance payload remains unchanged. R7 compact route completed37focused tests and harmless launch checks, but is preserved unused in favor of file transfer. No Pi/upload/installation action yet. Prior E2BIG attempt did not start SSH; consumed guard and all counters retained.
+R8 private file-transfer candidate passed27focused tests and local pin verification. Small commands(max2442root/1696upload bytes) transfer the exact independently accepted update as a private file, verify its checksum and execute verified in-memory bytes through owner TTY. Accepted R5 maintenance payload is byte-identical; no maintenance suite rerun needed. Independent transport/loader review pending, no upload/Pi action. No GoogleDrive/public link. Prior E2BIG attempt never started SSH; old guard/counters retained.
 
-Next: Validate private staging/loader/transport binding without changing the accepted update, obtain targeted review, then open one fresh private password terminal.
+Next: Obtain transfer/loader acceptance, then open a fresh private terminal for one upload-plus-owner-authenticated installation and verification.
 
-Owner action: no manual upload, public link or Drive sharing required. Wait for the fresh private password terminal. USB/network/credentials unchanged.
+Owner: no upload/public share needed; wait for fresh private password terminal. Existing approval retained; no USB/network/credential changes.

@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:04:30.901031Z — Private file-transfer candidate tested
+
+R8 private file-transfer candidate passed27focused tests and local pin verification. Small commands(max2442root/1696upload bytes) transfer the exact independently accepted update as a private file, verify its checksum and execute verified in-memory bytes through owner TTY. Accepted R5 maintenance payload is byte-identical; no maintenance suite rerun needed. Independent transport/loader review pending, no upload/Pi action. No GoogleDrive/public link. Prior E2BIG attempt never started SSH; old guard/counters retained.
+
+
 ## 2026-12-06T21:59:16.746245Z — Private file-transfer approach selected
 
 Owner proposed uploading the update as a file. Coordinator is preparing private direct SSH staging and a small checksum-verifying execution command; no Google Drive or public link is needed. Exact independently accepted R5 maintenance payload remains unchanged. R7 compact route completed37focused tests and harmless launch checks, but is preserved unused in favor of file transfer. No Pi/upload/installation action yet. Prior E2BIG attempt did not start SSH; consumed guard and all counters retained.
