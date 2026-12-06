@@ -2,7 +2,7 @@
 
 ## 2026-12-06T02:25:35Z — Bounded download fix: local candidate only
 
-Post-header individual-download error corruption is addressed locally under the owner-approved bounded task, attempt 1/2; independent review remains pending. Pre-header source preparation can return 503; once headers may start, failure closes the connection without appending an error response. Concurrent writable-FAT/snapshot and all unrelated inherited findings remain unresolved. Historical review findings below describe the recovered baseline, not acceptance of this candidate.
+Post-header individual-download error corruption is addressed locally under the owner-approved bounded task, attempt 1/2; independent review accepted exact fix commit 083be6d with no blocking findings. Pre-header source preparation can return 503; once headers may start, failure closes the connection without appending an error response. Concurrent writable-FAT/snapshot and all unrelated inherited findings remain unresolved. Historical review findings below describe the recovered baseline, not acceptance of this candidate.
 
 Updated: **2026-12-06T01:54:58Z (UTC)**. Milestone0; source access blocker closed, overall baseline provisional.
 All49 inventoried original source hashes are confirmed across two dated collections;

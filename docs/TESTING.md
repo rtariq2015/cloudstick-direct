@@ -2,7 +2,7 @@
 
 ## 2026-12-06T02:25:35Z — Bounded individual-download candidate regression
 
-Existing unittest helper now exercises real HTTP header serialization and http.client parsing over synthetic in-memory transport, without listeners. Eight subcases cover normal PDF, binary, PDF attachment, source-open/dup/fdopen failures, a 65,536-byte mid-stream read failure, and partially written headers. Original code: 3 failures and 1 error; fixed code: baseline 8 tests and provenance 1 pass. Short stream raises IncompleteRead and contains only the exact source prefix; no second status or error page. Payload verifier passes. Full historical suite and privileged fixture were not rerun. Candidate NOT deployed; no FAT snapshot guarantee.
+Existing unittest helper now exercises real HTTP header serialization and http.client parsing over synthetic in-memory transport, without listeners. Eight subcases cover normal PDF, binary, PDF attachment, source-open/dup/fdopen failures, a 65,536-byte mid-stream read failure, and partially written headers. Original code: 3 failures and 1 error; fixed code: baseline 8 tests and provenance 1 pass. Short stream raises IncompleteRead and contains only the exact source prefix; no second status or error page. Payload verifier passes. Full historical suite and privileged fixture were not rerun. Independent fixed review accepted commit083be6d; it inspected writing fixtures and independently passed read-only verifier/provenance/status checks. Candidate NOT deployed; no FAT snapshot guarantee.
 
 Use unprivileged Linux Python with existing tools, no network and synthetic files.
 Run from repository root. `PYTHONDONTWRITEBYTECODE` prevents caches breaking exact

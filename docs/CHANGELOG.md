@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-06T02:32:30Z — Download fix accepted; candidate only
+
+Fix commit 083be6dd49db121a75d27b13b67a564774f33c51 (tree e3e68371a689e07b9de6fefb5cccc0ba97a6a320) passed the focused regression and independent fixed review with no blockers. Source preparation precedes headers; failed header/stream writes abort without appending another response. Baseline8 tests including8download subcases and provenance1 passed; verifier passed. Original regression reproduced3failures/1error. Final review/status receipt is factual reporting after the accepted code tree; no repeated review or full-suite/hardware claim. No Pi access/change, merge or deployment. Stop the single approved fix after draft publication.
+
 ## 2026-12-06T02:25:35Z — Local individual-download integrity candidate
 
 Prepared source stream before headers; header/stream errors abort instead of sending a second HTTP response. Focused original regression failed (3 failures, 1 error); candidate baseline 8 and provenance 1 tests pass, payload verifier passes. Updated candidate hash only; original/deployed hashes preserved. NOT deployed; independent review and coordinator publication pending. No Pi access, commit or push.

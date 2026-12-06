@@ -2,7 +2,7 @@
 
 ## 2026-12-06T02:25:35Z — Current bounded download task supersedes prior next action
 
-Owner approved only the individual-download failure integrity fix, focused synthetic regression and one independent review. Local implementation/tests are complete; coordinator must obtain that separate fixed read-only review, then handle existing authorized draft publication. Worker does not commit/push. No broader fix, live action, merge or deployment is approved; previous counters remain unchanged. The source-access sections below are historical completed context.
+Owner approved only the individual-download failure integrity fix, focused synthetic regression and one independent review. Local implementation/tests and the separate fixed read-only review are complete; exact fix commit 083be6d was accepted with no blocking findings. Coordinator handles the existing authorized draft publication. Stop after this single fix; no automatic backlog work. No broader fix, live action, merge or deployment is approved; previous counters remain unchanged. The source-access sections below are historical completed context.
 
 Updated: **2026-12-06T01:54:58Z (UTC)**. Milestone0: inventoried source reconciliation complete;
 overall baseline remains provisional. Read [current status](PROJECT-STATUS.md) and

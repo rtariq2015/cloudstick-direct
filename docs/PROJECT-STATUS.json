@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T02:25:35Z",
+  "updated_at": "2026-12-06T02:32:30Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Bounded individual-download error integrity fix implemented locally; focused synthetic regressions pass. Candidate is NOT deployed; independent review and coordinator publication remain pending. Baseline remains provisional.",
+    "overall_status": "Individual-download error corruption fixed in the local candidate; focused tests pass and independent review accepted. Candidate NOT deployed. Broader baseline remains provisional.",
     "source_version": {
-      "git_sha": "832342494e2c1dd71ce7a4a727f259b1cd08ba53",
-      "sha_semantics": "Verified clean base before this uncommitted local candidate fix; no current-head publication or review claimed.",
+      "git_sha": "083be6dd49db121a75d27b13b67a564774f33c51",
+      "sha_semantics": "Accepted fix commit at final-report preparation; final reporting head resolves from PR metadata/history, avoiding self-reference.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed."
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "Attempt 1/2: local individual-download failure integrity fix complete, awaiting one separate fixed read-only review by coordinator; no commit/push by worker."
+      "The single approved download fix and independent review are complete; final publication receipt prepared. No broader fixes or Pi work active."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -35,10 +35,10 @@
       "ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.",
       "R1 completed once: six source files (27,200 bytes) recovered privately and equal to both original exports and public candidate. The earlier 43 plus these six cover all 49 inventoried paths across two dated collections; five rollback references retained; no payload changes.",
       "Independent fixed consultation accepted the exact 17-file evidence tree, committed as 388746c; no publication blockers. Final coordinator receipt is factual reporting, not a new whole-code review.",
-      "Local candidate prepares download source before headers and aborts on header/stream failures without a second response; focused regression failed on original (3 failures, 1 error) and passes after fix."
+      "Local candidate prepares download source before headers and aborts on header/stream failures without a second response; focused regression failed on original (3 failures, 1 error) and passes after fix.",
+      "Independent fixed consultation accepted download fix commit 083be6d / tree e3e6837 with no blocking findings; checked normal/pre-header/mid-stream/header-failure behavior, cleanup, tests and candidate hashes."
     ],
     "remaining_work": [
-      "Independent review of this exact candidate, then coordinator-authorized publication; no merge or deployment.",
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
       "Historical handoff/start/import material, nested archive and legacy helper gaps remain explicit.",
       "Inherited defects need bounded fix scope; hardware qualification and deployment remain separate."
@@ -138,6 +138,14 @@
         "reviewed_tree": "7b02d25c0b5ee1cbd2c8835d54e3ea0467801e1b",
         "finished_at": "2026-12-06T02:02:58.171891Z",
         "result": "ACCEPTED sanitized provisional source-evidence publication; no blockers. Verified 49 originals, six exact candidate files/27200 bytes, dates, scope and privacy. Acceptance does not cover full M0, behavior, hardware, deployment or merge. Final factual receipt added afterward is not independently rereviewed."
+      },
+      {
+        "reviewer": "Fixed independent individual-download integrity review",
+        "model_effort": "gpt-6.1-sol high; read-only; approval never; actual argv/header verified",
+        "reviewed_sha": "083be6dd49db121a75d27b13b67a564774f33c51",
+        "reviewed_tree": "e3e68371a689e07b9de6fefb5cccc0ba97a6a320",
+        "finished_at": "2026-12-06T02:29:34.273116Z",
+        "result": "ACCEPTED; no blocking findings within the single-defect scope. Independently ran verifier/provenance1/status/whitespace checks; inspected writing regression fixtures, did not rerun them. No full-suite, FAT consistency, deployment, hardware or merge acceptance. Final factual receipt added afterward is not rereviewed."
       }
     ],
     "defects_and_blockers": [
@@ -148,16 +156,16 @@
       "Guardian rollback budget, maintenance queue/session.",
       "Resource/capability/dependency gaps; physical qualification incomplete.",
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred.",
-      "Post-header download-error corruption fixed only in local candidate, review pending; concurrent writable-FAT consistency remains unresolved."
+      "Download-error corruption fixed and independently accepted in candidate only; running Pi unchanged. Concurrent writable-FAT consistency remains unresolved."
     ],
     "required_owner_approvals": [
-      "Owner approved this bounded local download fix and focused regression/review; broader backlog, hardware, merge and deployment remain gated."
+      "This bounded local fix/test/review/publication is approved. Broader fixes, hardware, merge and deployment retain their separate approval boundaries."
     ],
-    "next_action": "Coordinator obtains one separate fixed read-only review of staged candidate, then handles existing authorized draft publication/reporting; no merge or deployment.",
+    "next_action": "Owner reviews the single tested/reviewed download fix in existing draft PR #2. Stop this bounded task; no automatic backlog work, Pi deployment, merge or new reviews.",
     "suggested_owner_prompt": "Review the bounded download candidate and its independent review result; retain separate approval gates for broader work, hardware and merge.",
     "pi_modified": false,
     "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged.",
-    "pi_activity": "one explicitly approved administrator read of fixed source paths; no application, configuration, permission, service, network or image changes; normal SSH/sudo audit records possible"
+    "pi_activity": "no Pi access or changes for this fix; the earlier R1 source-read exception remains consumed"
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
