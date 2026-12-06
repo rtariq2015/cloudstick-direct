@@ -262,7 +262,10 @@
         "scope": "R8 private file transfer/loader",
         "passed": 27,
         "evidence_class": "local_synthetic_disposable",
-        "details": "Uploader/loader metadata, checksum/size/identity, safe staging, distinct stdin, trusted-prefix/runner equivalence, one-shot sequencing/deadlines and harmless small-argv execution. Actual accepted163141-byte maintenance payload hash73af94 unchanged; no maintenance re-execution/upload/Pi. Independent review pending."
+        "details": "Uploader/loader metadata, checksum/size/identity, safe staging, distinct stdin, trusted-prefix/runner equivalence, one-shot sequencing/deadlines and harmless small-argv execution. Actual accepted163141-byte maintenance payload hash73af94 unchanged; no maintenance re-execution/upload/Pi. Independent review pending.",
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0
       }
     ],
     "test_refresh": {
