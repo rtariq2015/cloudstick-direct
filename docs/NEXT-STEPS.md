@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Website review update — 2026-12-06
+
+[Bounded website observation](EXTERNAL-WEBSITE-REVIEW.md) covered safe pages, desktop/mobile views, one existing diagnostics run reporting17/17 and one storage status request. No files/downloads, maintenance or live configuration changes.
+
+Finish the owner-authorized ChatGPT visual-packet comparison and supplemental Pullfrog report analysis; reconcile advice into one proposal, then stop before implementation or live changes. This observation does not remove the six-file source blocker or reset prior budgets. The numbered baseline priorities below remain in effect; reporting snapshots are not hardware acceptance.
+
 Updated: **2026-12-05T22:54:30Z (UTC)**. Milestone: **0**, provisional baseline;
 full acceptance blocked. Verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`.
 Active publication: [draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2),

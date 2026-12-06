@@ -1,5 +1,11 @@
 # Open issues and missing evidence
 
+## Website observation findings — 2026-12-06
+
+See [W1–W7 and evidence limits](EXTERNAL-WEBSITE-REVIEW.md): clearer remote maintenance restrictions; resource sample timestamps; Storage Manager not-yet-loaded state; complete-suite cost of component checks; browser-specific Read-only wording; component labels versus installed build; remote loopback fallback clarification. These are proposals, not observed corruption or service failures. No fix was executed. One operational suite reported17/17, separate from retained35pass/1skip isolated test results.
+
+Existing integrity/recovery findings and six protected-source gaps remain open. Mobile storage/menu checks passed at390×844; full accessibility, file workflows, error-state and performance qualification remain unverified.
+
 Updated: **2026-12-05T22:54:30Z (UTC)**. Milestone: **0**, provisional baseline;
 verified project head at preparation: `e6d37cc61cd3953b0a9a5326ebe24323dde22c22`.
 [Draft PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) remains open.

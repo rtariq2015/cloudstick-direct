@@ -1,5 +1,13 @@
 # Unified status and communication architecture
 
+## Current external-observation clarification — 2026-12-06
+
+The owner wants **external website observation, not ChatGPT integration into the application**. A bounded owner-authenticated Orca browser review has now occurred; see [coverage, safe screenshots and limitations](EXTERNAL-WEBSITE-REVIEW.md). Structured status contains separately dated browser snapshots. No AI software, live exporter, automatic messaging engine or device-control bridge was implemented.
+
+The source-only assessment below describes the earlier reporting task. Its statements about no new measurements apply to that earlier task, not the later bounded observation. Future adapter ideas are unimplemented proposals, not the selected approach or authorization to build.
+
+The selected workflow is existing Orca observation → sanitized GitHub report → owner-authorized ChatGPT advice → coordinator verification/comparison with PR reviewers → bounded proposed plan. Logins are not shared between sessions. Recommendations never grant fix, device or merge authorization. No repeated permission prompt is needed for observations already covered by the current bounded scope.
+
 Updated: **2026-12-05T22:54:30Z (UTC)**. Milestone0. This implements repository
 reporting and evaluates device integration **from existing source and prior evidence**.
 It installs no service, adds no subscription, connects to no device and changes no

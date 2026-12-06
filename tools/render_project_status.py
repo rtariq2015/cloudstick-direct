@@ -64,7 +64,7 @@ def render(data):
         ('Automated test results', tests),
         ('CodeRabbit / Pullfrog / independent reviews', reviews),
         ('Outstanding defects and blockers', '; '.join(d['defects_and_blockers'])),
-        ('Raspberry Pi modified?', '**Yes**' if d['pi_modified'] else '**No** — no reporting access or modification'),
+        ('Raspberry Pi modified?', '**Yes**' if d['pi_modified'] else '**No** — ' + d.get('pi_activity', 'no reporting access or modification')),
         ('Required owner approvals', '; '.join(d['required_owner_approvals'])),
         ('Exact recommended next action', d['next_action']),
         ('Suggested owner prompt', d['suggested_owner_prompt']),
@@ -77,7 +77,7 @@ def render(data):
     parts += [f'| {cell(k)} | {cell(v)} |' for k, v in rows]
     parts += ['', '**Development status and device health are separate.**',
               f"Operational evidence is a **non-live snapshot from {health['snapshot_observed_at']}**; "
-              'current device health is unknown. No live connection, automatic refresh or external device control is enabled.',
+              'current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.',
               'Historical physical user observations, simulation/disposable tests, source/configuration metadata and '
               'unverified claims are distinct evidence classes. No new hardware qualification is implied.', '',
               'Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/unknown values and reviewer SHAs; '

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-05T22:54:30Z",
+  "updated_at": "2026-12-06T01:24:30Z",
   "development": {
-    "milestone": "0 — audit, source recovery, consolidation and independent review",
+    "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
     "overall_status": "Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.",
     "source_version": {
-      "git_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+      "git_sha": "cdc5ba59e6db5750bec0b9165d9f9abfcffda3f0",
       "sha_semantics": "Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
@@ -19,19 +19,21 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "e6d37cc61cd3953b0a9a5326ebe24323dde22c22",
+        "verified_head_sha": "cdc5ba59e6db5750bec0b9165d9f9abfcffda3f0",
         "checks_at_verified_head": "No checks at last collection; prior bot reviews apply to a4ff665, not current-head approval."
       }
     ],
     "active_tasks": [
-      "Source acceptance blocked on six protected files; no application workers, device actions or review runs."
+      "Bounded website evidence report and ChatGPT advisory comparison in progress; supplemental owner-requested Pullfrog report analysis not yet triggered.",
+      "Full baseline acceptance remains blocked on six protected source paths; no application workers or approved live changes."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
       "Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.",
       "43 deployed original-hash matches, five rollback references; six gaps explicit.",
       "Reviewed deployed-evidence documentation published in e6d37cc.",
-      "Public Markdown/JSON reporting and source-only diagnostics assessment."
+      "Public Markdown/JSON reporting and source-only diagnostics assessment.",
+      "Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance."
     ],
     "remaining_work": [
       "Six protected source files and missing historical evidence.",
@@ -91,6 +93,11 @@
         "reviewed_tree": "d21812734106eb64fc342f69cdc1118dd416fb3b",
         "finished_at": "2026-12-05T22:07:24Z",
         "result": "Accepted43matches/6unknown/5rollback evidence tree after stale-status correction;no remaining delta findings."
+      },
+      {
+        "reviewer": "Owner-selected ChatGPT advisory conversation",
+        "reviewed_sha": "cdc5ba59e6db5750bec0b9165d9f9abfcffda3f0",
+        "result": "First advisory response agrees with provisional status and bounded observation; not a live website inspection or independent full-code acceptance. Visual packet follow-up pending."
       }
     ],
     "defects_and_blockers": [
@@ -99,27 +106,29 @@
       "Backup/recovery ownership, locking, admission and durability.",
       "Protected-listener status mismatch, catalog atime comparison.",
       "Guardian rollback budget, maintenance queue/session and download-error integrity.",
-      "Resource/capability/dependency gaps; physical qualification incomplete."
+      "Resource/capability/dependency gaps; physical qualification incomplete.",
+      "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred."
     ],
     "required_owner_approvals": [
       "Exact protected-file acquisition package if needed.",
       "New bounded fixes and separate hardware scopes.",
       "Explicit merge;no release/deployment."
     ],
-    "next_action": "Prepare one bounded read-only acquisition package for the six source paths in docs/DEPLOYED-BASELINE.md, with exact commands/privileges/privacy/stop conditions. Do not execute it or repeat exhausted collection attempts.",
-    "suggested_owner_prompt": "Prepare a bounded read-only export package for the six protected files listed in docs/DEPLOYED-BASELINE.md. State exact commands, privileges, privacy limits and stop conditions. Preserve prior attempt counts. Do not execute the package or change the Pi.",
+    "next_action": "Complete bounded ChatGPT visual-packet comparison and owner-requested supplemental Pullfrog report analysis on PR2; reconcile recommendations into one plan, then stop. Six-file acquisition package remains the next baseline-blocker action; do not execute protected reads or fixes.",
+    "suggested_owner_prompt": "After the advisory comparison, prepare one bounded proposal covering source-access recovery and only verified essential fixes; preserve all prior attempts. Do not execute privileged reads, implement fixes, modify the Pi or merge without the corresponding explicit approval.",
     "pi_modified": false,
-    "attempt_budget_state": "Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task."
+    "attempt_budget_state": "Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task.",
+    "pi_activity": "owner-approved read-only browser observation and existing health/storage/diagnostic requests; no application/configuration/service changes"
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
-    "snapshot_observed_at": "2026-12-05T21:53:37.290749Z",
-    "snapshot_purpose": "Previously approved source-reconciliation metadata collection, not a new reporting measurement.",
+    "snapshot_observed_at": "2026-12-06T01:22:31.550Z",
+    "snapshot_purpose": "One owner-approved bounded authenticated website observation; earlier source metadata retained with original timestamps. No automatic collector.",
     "current_device_health": "unknown_since_snapshot",
     "live_collection_enabled": false,
     "automatic_refresh_enabled": false,
     "external_device_control_available": false,
-    "website_integration": "evaluated_from_existing_source_only;not_implemented",
+    "website_integration": "No AI application integration. Existing signed-in Orca website observed; sanitized GitHub evidence shared with separate ChatGPT conversation.",
     "measurements": [
       {
         "name": "usb_gadget",
@@ -226,6 +235,56 @@
         "observed_at": null,
         "current": false,
         "status": "not_a_current_measurement"
+      },
+      {
+        "name": "browser_resource_observation",
+        "evidence_class": "authenticated_website_display_snapshot",
+        "value": {
+          "available_ram_mib": 186,
+          "total_ram_mib": 415,
+          "swap_used_mib": 159,
+          "temperature_c": 39.7,
+          "wifi_signal_dbm": -56
+        },
+        "observed_at": "2026-12-06T01:20:19Z",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Displayed during bounded observation, not independent sensor calibration or ongoing health; timestamp approximate to screenshot capture."
+      },
+      {
+        "name": "browser_storage_observation",
+        "evidence_class": "authenticated_website_display_snapshot",
+        "value": {
+          "virtual_capacity_gib": 16,
+          "available_sd_gib": 30.76,
+          "compressed_backups": 0,
+          "catalog_entries": 0,
+          "invalid_entries": 0,
+          "restoration_enabled": false,
+          "storage_changes_button_disabled": true
+        },
+        "observed_at": "2026-12-06T01:21:34.009Z",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "One storage-status request; backup counts from published inventory, not new backup-content scan, integrity check or recovery proof. No image contents read."
+      },
+      {
+        "name": "browser_diagnostics_observation",
+        "evidence_class": "existing_operational_suite_display_snapshot",
+        "value": {
+          "checks_reported_passed": 17,
+          "checks_total": 17,
+          "internet_http": 204,
+          "local_website_http": 200,
+          "public_probe_http": 401,
+          "public_probe_response_ms": 207,
+          "public_probe_age_seconds": 29,
+          "clock_display": "NTP synchronized"
+        },
+        "observed_at": "2026-12-06T01:22:31.550Z",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Existing read-only suite run once. Not new automated test count, authenticated download, failover, filesystem or hardware acceptance; raw Wi-Fi profile omitted."
       }
     ],
     "historical_observations": [
@@ -264,5 +323,18 @@
     "truth_boundary": "Native Orca tasks/receipts and private approval ledger retain execution/authorization evidence. Reconcile their results into GitHub; public status does not create approval or schedule workers.",
     "privacy_boundary": "Only allowlisted summaries; no credentials,auth data,private addresses/endpoints,patient/USB data,images,confidential logs or raw device reports.",
     "control_boundary": "GitHub,ChatGPT and external reviewers have no reporting mechanism that controls the Pi; no credentials or control endpoint exposed. Any future live diagnostic integration needs separate approval."
+  },
+  "external_website_review": {
+    "report": "docs/EXTERNAL-WEBSITE-REVIEW.md",
+    "mode": "bounded_owner_authorized_Orca_browser_observation",
+    "chatgpt_shared_login": false,
+    "chatgpt_application_integration": false,
+    "desktop_viewport": "1535x711",
+    "mobile_viewport": "390x844",
+    "horizontal_overflow_observed": false,
+    "live_mutations_executed": false,
+    "file_downloads_executed": false,
+    "screenshots_privacy_reviewed": true,
+    "supplemental_advisory_reviews": "ChatGPT first response complete; visual packet and owner-requested Pullfrog supplemental analysis pending. Existing code/fix budgets unchanged."
   }
 }
