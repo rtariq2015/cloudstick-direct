@@ -1,5 +1,11 @@
 # Project changelog
 
+## Input protection installed and verified — 2026-12-06T14:18:41.002361Z
+
+The accepted15s header/body input mitigation (source commit3c01c6e) is installed on the Pi. Separate read-only verification at 2026-12-06T14:18:41.002361Z confirms exact expected source hash, syntax, active/running website and expected unauthenticated HEAD401 with authentication challenge. Private configuration preserved; no file-download or live slow-client test. Original rollout terminal output was unavailable after terminal host loss; installation was verified without replaying mutation. Protected code backup was not directly rechecked. Worker26 tests passed; independent reviewer22 passed/4 sandbox fixture errors, optional socket smoke sandbox-denied. Main board remains14 closed/2 open: whole-request HTTP duration and writable-FAT consistency. No fresh CodeRabbit/Pullfrog approval or hardware qualification. PR2 remains provisional, draft and unmerged.
+
+Next: Owner reviews provisional draft PR2 and its two remaining limitations. No automatic further full-request deadline attempt, storage redesign, hardware test or merge.
+
 ## Input protection accepted; installation awaiting authentication — 2026-12-06T14:16:04.785345Z
 
 Input-only protection independently accepted and published as 3c01c6eda094cfb782a2df6746a92e23578d2814. Reviewer22 tests passed,4 temporary-fixture environment errors; optional socket smoke denied by sandbox. Worker26 tests and owned socketpair smoke passed separately. The existing guarded website-only update is waiting at the Pi sudo prompt; deployment not yet verified. Public header/body reads each have15s absolute windows; auth, handlers and downloads remain uncapped. Main board stays14 closed/2 open; whole-request HTTP duration and writable-FAT consistency remain unresolved. Historical CodeRabbit/Pullfrog results do not approve this commit. No further source attempt, hardware work or merge authorized.

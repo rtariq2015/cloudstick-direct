@@ -1,5 +1,7 @@
 # HTTP deadline — bounded scope proposal
 
+Latest receipt (2026-12-06T14:18:41.002361Z): input-only15s protection is independently accepted and installed; exact source/syntax/service/HEAD401 verified. This does not implement the600s whole-request policy. No live timing or authenticated-download test; worker26pass and independent22pass/4sandbox-errors remain distinct.
+
 Proposal ID: **CD-HTTP-DEADLINE-SCOPE-20261206-R1**. Prepared 2026-12-06T13:22:03.485193Z (UTC). **Owner approved 2026-12-06; final source attempt2/2 stopped without implementation.**
 
 ## Owner decision
