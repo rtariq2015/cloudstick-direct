@@ -15,7 +15,41 @@ REQUIRED_FAILURES = 3
 OBSERVATION_INTERVAL = 45
 MAX_OBSERVATION_GAP = 180
 
-def run(*args, timeout=20):
+# Cooperative deadlines leave 10s below Guardian's 150s child timeout.
+# The trial gets 80s; rollback retains 60s (30s activation + 20s identity
+# verification + 10s margin). Scheduling and blocked filesystem I/O are not
+# hard real-time bounded by these subprocess deadlines.
+TOTAL_BUDGET = 140
+ROLLBACK_RESERVE = 60
+
+class BudgetExpired(Exception):
+    pass
+
+class ActivationDeferred(BudgetExpired):
+    pass
+
+class Budget:
+    def __init__(self):
+        self.end = time.monotonic() + TOTAL_BUDGET
+        self.trial_end = self.end - ROLLBACK_RESERVE
+
+    def remaining(self, rollback=False):
+        left = (self.end if rollback else self.trial_end) - time.monotonic()
+        if left <= 0:
+            raise BudgetExpired()
+        return left
+
+def run(*args, timeout=20, budget=None, rollback=False, minimum_timeout=0):
+    if budget is not None:
+        try:
+            timeout = min(timeout, budget.remaining(rollback))
+        except BudgetExpired:
+            if minimum_timeout:
+                raise ActivationDeferred()
+            raise
+    # Check immediately before process creation; never truncate target activation.
+    if timeout < minimum_timeout:
+        raise ActivationDeferred()
     try:
         p = subprocess.run(
             args, capture_output=True,
@@ -37,10 +71,10 @@ def save(state):
     temp.chmod(0o600)
     temp.replace(STATE)
 
-def active_uuid():
+def active_uuid(budget=None, rollback=False):
     rc, output = run(
         "nmcli", "-t", "-f", "UUID,DEVICE",
-        "connection", "show", "--active"
+        "connection", "show", "--active", budget=budget, rollback=rollback
     )
 
     if rc:
@@ -54,10 +88,10 @@ def active_uuid():
 
     return matches[0] if len(matches) == 1 else None
 
-def candidate_uuid(ssid):
+def candidate_uuid(ssid, budget=None):
     rc, output = run(
         "nmcli", "-t", "-f", "UUID,TYPE",
-        "connection", "show"
+        "connection", "show", budget=budget
     )
 
     if rc:
@@ -66,6 +100,8 @@ def candidate_uuid(ssid):
     matches = []
 
     for line in output.splitlines():
+        if budget is not None:
+            budget.remaining()
         fields = line.split(":")
 
         if len(fields) != 2:
@@ -78,12 +114,12 @@ def candidate_uuid(ssid):
 
         rc1, name = run(
             "nmcli", "-g", "802-11-wireless.ssid",
-            "connection", "show", uuid
+            "connection", "show", uuid, budget=budget
         )
 
         rc2, auto = run(
             "nmcli", "-g", "connection.autoconnect",
-            "connection", "show", uuid
+            "connection", "show", uuid, budget=budget
         )
 
         if rc1 == rc2 == 0 and name == ssid and auto == "yes":
@@ -91,7 +127,7 @@ def candidate_uuid(ssid):
 
     return matches[0] if len(matches) == 1 else None
 
-def online():
+def online(budget=None):
     for url in (
         "https://www.google.com/generate_204",
         "https://www.cloudflare.com/cdn-cgi/trace"
@@ -101,7 +137,7 @@ def online():
             "-sS", "-o", "/dev/null",
             "-w", "%{http_code}",
             "--max-time", "6", url,
-            timeout=8
+            timeout=8, budget=budget
         )
 
         expected = "204" if "google.com" in url else "200"
@@ -111,15 +147,16 @@ def online():
 
     return False
 
-def switch(uuid):
+def switch(uuid, budget=None, rollback=False):
     rc, _ = run(
         "nmcli", "--wait", "25",
         "connection", "up", "uuid", uuid,
         "ifname", "wlan0",
-        timeout=30
+        timeout=30, budget=budget, rollback=rollback,
+        minimum_timeout=0 if rollback else 30
     )
 
-    return rc == 0 and active_uuid() == uuid
+    return rc == 0 and active_uuid(budget, rollback) == uuid
 
 def ready(failures, elapsed):
     return failures >= REQUIRED_FAILURES and elapsed >= COOLDOWN
@@ -133,6 +170,12 @@ def self_test():
     print("V152_CONTROLLER_SELF_TEST_PASS")
 
 def main():
+    try:
+        control(Budget())
+    except BudgetExpired:
+        print("STOP: Wi-Fi trial time budget exhausted")
+
+def control(budget):
     if "--self-test" in sys.argv:
         self_test()
         return
@@ -149,7 +192,7 @@ def main():
         if state.get("boot") != boot:
             state = {"boot": boot, "failures": 0}
 
-        previous = active_uuid()
+        previous = active_uuid(budget)
 
         if not previous:
             print("WAIT_FOR_NETWORKMANAGER")
@@ -162,7 +205,7 @@ def main():
         rc, output = run(
             "/usr/bin/python3", "-I",
             str(BASE / "wifi_decision.py"),
-            timeout=120
+            timeout=120, budget=budget
         )
 
         if rc:
@@ -170,7 +213,7 @@ def main():
             return
 
         data = json.loads(output)
-        connected = online()
+        connected = online(budget)
 
         weak_signal = (
             data.get("decision") == "CONSIDER_SIGNAL_SWITCH"
@@ -209,7 +252,7 @@ def main():
             print("NO_ELIGIBLE_ALTERNATIVE")
             return
 
-        target = candidate_uuid(candidate["ssid"])
+        target = candidate_uuid(candidate["ssid"], budget)
 
         if not target or target == previous:
             print("STOP: Alternative profile uncertain")
@@ -229,7 +272,7 @@ def main():
             print("SIGNAL_SWITCH_ELIGIBLE: observation only")
             return
 
-        if active_uuid() != previous or online():
+        if active_uuid(budget) != previous or online(budget):
             print("STOP: Connection state changed")
             return
 
@@ -238,21 +281,39 @@ def main():
 
         print("Attempting eligible alternative", flush=True)
 
-        if switch(target) and online():
-            state["failures"] = 0
-            state["connection"] = target
-            save(state)
+        # Require the full existing activation allowance after state I/O.
+        if budget.remaining() < 30:
+            raise BudgetExpired()
+        passed = False
+        deferred = False
+        try:
+            # Even a failure/timeout/exception can follow partial activation.
+            if switch(target, budget) and online(budget):
+                state["failures"] = 0
+                state["connection"] = target
+                save(state)
+                passed = True
+        except ActivationDeferred:
+            deferred = True
+            print("STOP: Insufficient activation window", flush=True)
+        except Exception:
+            passed = False
+        finally:
+            if not passed and not deferred:
+                print("Alternative failed; restoring previous network", flush=True)
+                try:
+                    restored = switch(previous, budget, rollback=True)
+                except Exception:
+                    restored = False
+                if restored:
+                    print("PREVIOUS_CONNECTION_RESTORED", flush=True)
+                    state["connection"] = previous
+                    save(state)
+                else:
+                    print("ROLLBACK_FAILED: local attention required", flush=True)
+
+        if passed:
             print("WIFI_FAILOVER_PASS")
-            return
-
-        print("Alternative failed; restoring previous network", flush=True)
-
-        if switch(previous):
-            state["connection"] = previous
-            save(state)
-            print("PREVIOUS_CONNECTION_RESTORED")
-        else:
-            print("ROLLBACK_FAILED: local attention required")
 
 if __name__ == "__main__":
     main()

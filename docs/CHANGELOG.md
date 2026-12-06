@@ -1,5 +1,18 @@
 # Project changelog
 
+## Guardian final correction — 2026-12-06T12:52:34.476973Z
+
+Final Guardian budget correction, implementation2/2: target activation requires the full existing30s command allowance after state I/O and again at the command boundary. Five-second/millisecond/below30s windows defer with no activation or rollback command; helper cap cannot truncate target activation. Focused17 + selector4 + provenance1 + baseline8 =30 passes; verifier PASS. Expanded tests failed on first candidate (17 methods, five failures). Controller140/trial80/reserve60, Guardian150 and service240 unchanged. Candidate only, no Pi access/change or installation; main board remains13 fixed/3 open. Independent review2/2 (including interrupted1) exhausted; completed review blocked first candidate tree7bb513e97e968e80cbebc27ef4b7b69d667107f1. Correction needs independent review but no automatic third implementation or new review task bypass. No current-head bot, runtime or hardware acceptance.
+
+Next: Coordinator presents the exact staged final correction and requests an explicit owner review-budget decision; stop automatic work, publication and installation pending that decision.
+
+
+## Guardian rollback-budget candidate — 2026-12-06T12:41:05.677080Z
+
+Guardian rollback-budget local candidate, attempt1/2: cooperative total140s, trial80s, rollback reserve60s (30s activation +20s active-identity verification +10s margin), under unchanged Guardian150s. Every trial subprocess uses remaining time; expired discovery stops without mutation. Failed/timeout/partially successful or exceptional target attempts restore previous identity with bounded commands and explicit rollback failure. Focused14 + selector4 + provenance1 + baseline8 =27 passes; verifier passes. Original focused14:4 pass,8 failures,2 errors; modeled slow path begins restoration at160s and completes at210s, crossing parent150s. No Pi access/change, network/service/config/endpoints, commit or push; candidate NOT installed or independently reviewed. Main16 remains12 Pi-source fixes +1 local tool fix +3 open. Scheduler/process termination/blocked filesystem I/O are not hard real-time guarantees; actual failover/hardware proof remains unqualified.
+
+Next: Coordinator obtains separate fixed independent review of the exact staged candidate, then evaluates separately authorized publication/source update; no live failover or hardware qualification.
+
 ## Legacy recovery shared-lock source installed — 2026-12-06T12:36:05.920557Z
 
 Reviewed code `c288ab0` /36c5f604 installedStage091f1f/coordinatorf9fa/backuppin1dfa/actualrestorepinf0b0. Fullcodepin/syntaxPASS, protectedoriginal4files, livepinformat/unrelatedentriesretained. Sharedlock/foreigntransaction/private-mount admission nowguardslegacy prepare/recover through finalverification. Worker40pass1skip; independent7pass/25temp-envrecords distinct. No actualprepare/recover/backuprestore/journal/image/service oractivation. Main16: **12 Pi-source fixes + 1 local installer fix; 3 open**.
