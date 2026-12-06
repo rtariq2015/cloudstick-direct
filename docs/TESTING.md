@@ -1,5 +1,14 @@
 # Local validation — December 5, 2026
 
+## Stage07 mode admission candidate — 2026-12-06T10:18:52.019183Z
+
+Stage07 snapshot and load now share exactly the existing 0600/0644/0640/0444 whitelist. Original disposable fixtures accepted 0400/0440/0500 snapshots then refused load; candidate refuses before journaling or later service operations. Six focused tests cover all modes, unit metadata on refusal, symlink/type/groupwrite/owner/hardlink guards and zero later rehearsal/backup mutation callbacks. Ownership6, backup8, restore6, provenance1 and installer7 pass; one root-only installer fixture skipped (34 total passes). Stage07 disposable self-test passes9 partial-mask recovery cases; installer verify passes. Two initial focused fixture failures (owner mismatch rejected at workspace and hard-coded root owner) were corrected locally; final6pass. No application retry or prior budget reset.
+
+Required candidate-only hash cascade: Stage07 → Stage09 dependency constant → coordinator constants → backup pins → restore pins, plus manifest/inventory candidate hashes. Stage09 HTTP body unchanged; original/export/deployed49 records unchanged. No full candidate manifest may be copied to the live system: installed legacy HTTP dependencies differ. Independent review pending; no current-head CodeRabbit/Pullfrog approval claimed. Last verified project SHA `9058840460ee18d845e85698e7cdb64311346f47`, existing PR2 branch; no network recheck/publication. Stage07 attempt1/2. No Pi access/change, systemd, network, real backup/restore or hardware qualification in this task. Live website398d/catalog6ad/executor6d/livepins3861 remain dated observations; current health unknown. Main16 remains4installed/1reviewed-candidate/11open pending review of this additional candidate.
+
+Next: coordinator independently reviews the exact staged tree and then handles authorized publication and separately scoped coherent minimal code/pin update; no merge or recovery activation.
+
+
 ## Backup ownership guard installed — 2026-12-06T10:13:23.909904+00:00
 
 Reviewed3c977a2/tree329cc989 installed as executorSHA256 `6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8`; actual live pin manifest `3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0` changes only matching executor entry, preserving other live dependencies. Protected original pair retained; syntax/JSON/hash verified. Zero service actions/imports/backup/restore/journal or image operations.36selected local passes; independent acceptance with memory-fixture6 and supplemental4 plusdiagnostics3/provenance1 passes, normalownership fixtures temp-blocked. Diagnostics auth fixture now intercepts actualread_bytes, runtimewebsiteunchanged. Main16:4installed,1candidate-only,11open; nextsourceissue Stage07 mode admission.

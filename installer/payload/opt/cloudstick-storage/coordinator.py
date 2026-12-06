@@ -18,9 +18,9 @@ EXPECTED = {
     "CloudStick_Storage_Stage04.py":
         "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
     "CloudStick_Storage_Stage07.py":
-        "7982c62e17095b31b4c6921354e296faba7391303f10df6efc35f2468c5c971c",
+        "1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3",
     "CloudStick_Storage_Stage09.py":
-        "4f252a32ae3e8b5b1ca269d0161ebb998b5fbd6843838032032ba8b1a917f519"
+        "268c7d773d53a0eb145cfa3de1a3031574875f740f377ba61f264d979b38a35f"
 }
 
 def verify_components():

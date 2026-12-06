@@ -9,7 +9,7 @@ from pathlib import Path
 
 DEPS = {
     'CloudStick_Storage_Stage04.py': '09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94',
-    'CloudStick_Storage_Stage07.py': '7982c62e17095b31b4c6921354e296faba7391303f10df6efc35f2468c5c971c',
+    'CloudStick_Storage_Stage07.py': '1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3',
 }
 ROOT=Path('/var/backups/cloudstick')
 WORK=ROOT/'storage-v09-preparation'

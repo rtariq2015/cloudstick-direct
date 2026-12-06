@@ -8,6 +8,7 @@ import argparse, hashlib, json, os, stat, subprocess, tempfile, uuid, types, sys
 from pathlib import Path
 
 VERSION='0.7'
+UNIT_MODES=(0o600,0o644,0o640,0o444)
 SHA04='09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94'
 BASE=Path('/etc/systemd/system')
 ROOT=Path('/var/backups/cloudstick')
@@ -59,6 +60,7 @@ def snapshot(w,base,units,owner,active=(),image=None):
     records={}
     for u in units:
         p=base/u;s=regular(p,owner);need(s.st_gid==os.getegid(),'Unexpected unit group')
+        need(stat.S_IMODE(s.st_mode) in UNIT_MODES,'Unexpected unit mode')
         b=p.read_bytes();need(len(b)<1024*1024,'Unit too large')
         atomic_bytes(w/'saved'/u,b,0o600)
         records[u]={'sha256':sha(b),'mode':stat.S_IMODE(s.st_mode)}
@@ -72,7 +74,7 @@ def load(w,units,owner):
     need(set(j)=={'state','units','active','image'} and j['state'] in ('SNAPSHOT','MASKING','MASKED','OFFLINE','RESTORING','RESTORED'),'Invalid journal')
     need(set(j['units'])==set(units) and isinstance(j['active'],list) and set(j['active'])<=set(units),'Invalid unit inventory')
     for u,r in j['units'].items():
-        need(set(r)=={'sha256','mode'} and isinstance(r['mode'],int) and r['mode'] in (0o600,0o644,0o640,0o444),'Unexpected unit mode')
+        need(set(r)=={'sha256','mode'} and isinstance(r['mode'],int) and r['mode'] in UNIT_MODES,'Unexpected unit mode')
         p=w/'saved'/u;regular(p,owner);need(sha(p.read_bytes())==r['sha256'],'Backup hash mismatch: '+u)
     return j
 
