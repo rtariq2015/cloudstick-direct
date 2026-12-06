@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## Installer staged guidance accepted and published — 2026-12-06T11:48:49.189598Z
+
+Code `1ef95e9` accepted at exact tree b8c4d3c. Staged package instructions now use included verifier/manifest and pinned public guidance; source README and payload/pins remain unchanged. Worker11passes/1rootskip; independent6passes/5tempfixtureerrors/1skip, integrity/status/provenance/diff PASS. **8 fixes installed on Pi + 1 local installer-tool fix; 7 open.** No Pi update, real installation or hardware qualification.
+
 ## Installer staged guidance candidate — 2026-12-06T11:44:57.838955Z
 
 Stage now writes a dedicated package README with local verifier/manifest links and pinned public installation/testing guidance. Source installer README and payload/manifest/pins remain unchanged. Original regression: two escaping link subtest failures; candidate staging3, provisioner7 and provenance1 pass, one root-only fixture skipped. Payload verifier/status/diff checks pass. Local temporary-home fixtures only; no Pi, network, installation or publication. Main16 remains eight Pi-installed/eight open; one local installer-tool fix is separate. Independent review pending; prior reviews retain their SHA limits. Base 1d1eab92440736730c8897eeb10bbde81159e579, existing PR2 branch.

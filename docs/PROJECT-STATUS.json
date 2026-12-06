@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T11:44:57.838955Z",
+  "updated_at": "2026-12-06T11:48:49.189598Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Eight confirmed software fixes installed on Pi; eight main findings remain open. One additional installer-tool documentation packaging defect fixed locally, pending separate independent review. Baseline provisional; no fresh installation or backup/restoration qualification.",
+    "overall_status": "Nine of 16 main findings fixed: eight fixes installed on Pi and one installer-tool correction published. Seven remain open. Baseline provisional; physical backup/restoration and fresh-install qualification incomplete.",
     "source_version": {
-      "git_sha": "1d1eab92440736730c8897eeb10bbde81159e579",
-      "sha_semantics": "Last verified local base at installer-tool report preparation; staged candidate pending independent review. No remote recheck in this task.",
+      "git_sha": "1ef95e9d13fcb0831159c736d649ef5e3a7b7124",
+      "sha_semantics": "Verified published installer-fix code commit before this factual review/status receipt; report commit appears in PR history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA. Rollback durability code installed: storage_core24573e7c, coordinatorfcd2fed7, backup pins468562f2; actual restore pinsce9cadd1 retains original formatting and equals accepted JSON. Dated receipt 2026-12-06T11:40:19.261257Z."
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "4e1ea083623d492534c271b235d6ee7fa09adf5b",
+        "verified_head_sha": "1ef95e9d13fcb0831159c736d649ef5e3a7b7124",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Coordinator independent fixed review of staged installer documentation-link fix; publication handled separately."
+      "Coordinator publishes installer acceptance receipt and continues confirmed maintenance accepted-job failure handling."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -54,7 +54,8 @@
       "Local observation-only Wi-Fi selector now requires exactly one enabled Wi-Fi profile per SSID, matching existing controller. Four synthetic main() tests pass; original has two failures. Current observation, ranking, strongest AP and escaped parsing retained. No Pi access/change in this task.",
       "Wi-Fi selector independently accepted at exact tree c8f77cfd33032aad6402d4bf8ff2308e7a191f48, committed c2c31a8 and installed as c2cba97b. Four synthetic selector tests and provenance1 independently passed; original two ambiguity cases failed. Original code backup retained; no network or service actions.",
       "Rollback durability fix independently accepted exacta6c4f155 tree and installed: AFTER replay syncs source and distinct destination parents before success. Original8 failing subtests; worker38pass/1rootskip. Reviewer provenance1/checks passed, focused rerun temp-blocked. Protected original code/pins, coherent hashes/syntax verified; no actual recovery operation.",
-      "Installer stage emits dedicated portable guidance with local verifier/manifest links and pinned public installation/testing links; source README unchanged. Original regression reproduced two escaping documentation links."
+      "Installer stage emits dedicated portable guidance with local verifier/manifest links and pinned public installation/testing links; source README unchanged. Original regression reproduced two escaping documentation links.",
+      "Installer staged README now has working local verifier/manifest links and pinned public guidance, independent accepted treeb8c4d3c/published code1ef95e9. Worker11passes1rootskip; independent6passes5tempfixtureerrors1skip, verifier/status/provenance/diffPASS. No payload/Pi/install changes."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -297,6 +298,14 @@
         "model_effort": "gpt-6.1-sol high; read-only; approval never",
         "finished_at": "2026-12-06T11:37:50.604701Z",
         "result": "ACCEPTED scopedcandidate; no blockers. Provenance1, verifier/status/exacttree/diff checks passed. Focused4 methods blocked by11tempfile setup errors; inspected original8failures/candidate4passes and worker38passes1rootskip. No hardware/merge acceptance."
+      },
+      {
+        "reviewer": "Fixed independent installer staged-guidance review",
+        "reviewed_sha": "1ef95e9d13fcb0831159c736d649ef5e3a7b7124",
+        "reviewed_tree": "b8c4d3c50f9fea1ae44716a774b52ecdaa747701",
+        "model_effort": "gpt-6.1-sol high; read-only; approval never",
+        "finished_at": "2026-12-06T11:47:37.380058Z",
+        "result": "6pass/5tempfixture errors/1root-onlyskip; provenance/verifier/status/diffPASS; worker11pass1skip separately; ACCEPTED, no blockers. No actual installation/hardware/merge acceptance."
       }
     ],
     "defects_and_blockers": [
@@ -310,11 +319,11 @@
     "required_owner_approvals": [
       "Continued scoped software code fixes approved. Actual backup/restore/USB-image/network/auth changes, activation, hardware qualification and merge/release remain separately gated."
     ],
-    "next_action": "Coordinator obtains separate independent fixed review of exact staged installer-tool candidate, then handles authorized publication; no actual installation.",
+    "next_action": "Reproduce and minimally fix accepted maintenance jobs stranded by a response-send failure using local fake sockets and mocked privileged calls; independent review before publication.",
     "suggested_owner_prompt": "No prompt needed for approved confirmed software fixes; coordinator continues until genuine blocker.",
     "pi_modified": true,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained.",
-    "pi_activity": "Latest update replaced reviewed storage core, its coordinator hash and matching backup/restore code pins. All code-pin hashes and syntax PASS; protected originals retained. No module execution, service actions, journal/image operations, backup/restoration or activation.",
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool.",
+    "pi_activity": "No Pi action for installer guidance correction; eight earlier reviewed software fixes remain recorded as installed. No new operational health measurement or physical qualification.",
     "live_website_deployment": {
       "observed_at": "2026-12-06T10:00:55.286123+00:00",
       "reviewed_code_commit": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
@@ -348,8 +357,9 @@
       "total": 16,
       "fixed_installed": 8,
       "fixed_candidate_only": 0,
-      "open": 8,
-      "scope": "Main source-supported code/safety findings; excludes minor suggestions, missing historical material and hardware qualification."
+      "open": 7,
+      "scope": "Main source-supported code/safety findings; excludes minor suggestions, missing historical material and hardware qualification.",
+      "fixed_local_tool": 1
     },
     "live_backup_ownership_deployment": {
       "observed_at": "2026-12-06T10:13:23.909904+00:00",
@@ -433,12 +443,13 @@
     },
     "installer_doc_links_candidate": {
       "attempt": 1,
-      "status": "local candidate; independent review pending",
-      "board": "Main16 remains8 installed on Pi/8open; installer-tool fix counted separately",
+      "status": "independently_accepted_and_published",
+      "board": "Main16:8Piinstalled+1localtoolclosed+7open",
       "pi_changed": false,
       "payload_changed": false,
       "guidance_revision": "1d1eab92440736730c8897eeb10bbde81159e579",
-      "limits": "Public guidance links pinned and inspected syntactically, not fetched; no fresh installation/hardware qualification. No new CodeRabbit/Pullfrog result or approval claimed."
+      "limits": "Public guidance links pinned and inspected syntactically, not fetched; no fresh installation/hardware qualification. No new CodeRabbit/Pullfrog result or approval claimed.",
+      "reviewed_code_commit": "1ef95e9d13fcb0831159c736d649ef5e3a7b7124"
     }
   },
   "operational_health": {
