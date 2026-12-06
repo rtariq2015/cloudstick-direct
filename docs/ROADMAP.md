@@ -1,5 +1,7 @@
 # Evidence-driven roadmap
 
+Latest (2026-12-06T15:00:12.957896Z): observed-change safeguards reviewed and installed; continuous-writable requirement retained. Next boundary is owner provisional-baseline disposition; no automatic further FAT/HTTP redesign or hardware tests.
+
 ## Observed-change safeguard candidate — 2026-12-06T14:43:49.053852Z
 
 Owner resolved the operating requirement: conventional USB stays connected and writable during normal operation. Local observed-change safeguards candidate (attempt1/2) adds one 100ms selected-file metadata observation and bounded individual reads, withholding the final advertised chunk on detected change. Pre-header failures return503; failures after headers abort without an appended error. Bulk retains existing traversal/ZIP staging/length/growth/size-time/CRC checks, returning503 for detected file changes, with no sampling wait. This is risk reduction only: unseen host buffering and cached/same-size changes remain possible; no quiet/completion/snapshot/integrity guarantee or USB-wide busy detector. Main board remains14 closed/2 open (writable-FAT consistency and whole-request HTTP duration). Candidate only, pending separate fixed independent review and deployment; no Pi/network/service/auth change, commit or push. Existing bot reviews remain prior-SHA evidence; no new CodeRabbit/Pullfrog acceptance.

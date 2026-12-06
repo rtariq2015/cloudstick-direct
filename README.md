@@ -46,6 +46,9 @@ The original files stay on the Pi. Tailscale Funnel provides remote HTTPS access
 
 **Storage limitation:** reading a host-writable filesystem does not guarantee a consistent snapshot. Files being written can be incomplete or change during a read. This remains an open issue; allow host writes to finish and use safe eject before offline maintenance.
 
+
+The reviewed observed-change download safeguards are installed: individual downloads briefly sample selected-file metadata and stop detected incomplete/changing transfers; bulk downloads retain their existing change checks and give a retry response. USB stays connected and writable. These checks reduce risk; they do not establish a consistent snapshot or a reliable host-busy signal.
+
 ## What is included
 
 | Component | Purpose | Evidence and limits |
