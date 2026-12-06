@@ -1,5 +1,29 @@
 # Testing and completed verification
 
+## A-01 independent review accepted — 2026-12-06T18:12:13.246724Z
+
+A-01 is independently accepted for source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3), alongside accepted A-02. A-01 source commit 131a652c430294f4368443f55a10b83e918ec857 has exact reviewed tree 2bf9a73d9ba2bb36e5325da618a66f67d415a81a. Worker results: **38 passed, one root-only skip**; independent results: **nine test methods and 16 supplemental full-coordinator memory scenarios passed**, plus payload/status/diff verification. The worker's initial fixture-permission and stale-checksum failures, and the reviewer's corrected audit-script/tool limitations, remain disclosed separately. Neither correction is merged or Pi-installed. Each uses implementation 1/2 and review 1/2; old exhausted budgets remain unchanged.
+
+Earlier dated candidate/test records below remain historical snapshots, not pending actions.
+
+## A-01 local candidate — 2026-12-06T18:04:34.699107Z
+
+A-01 local candidate rejects redirects in coordinator/provisioner and deterministically closes HTTPError responses. Four focused methods cover 20 redirect cases, direct statuses, network errors and retained error cleanup. Original run: 4 methods, 26 subtest failures; candidate bounded suite: **38 passed, one root-only skip, zero final failures/errors**, plus installer verification PASS. Initial backup fixture run under inherited umask0002 had 3 failures/2 errors; documented invocation-local umask077 rerun passed all8. Initial provenance stale candidate hash failed, then passed after authorized hash-only maintenance. Candidate only; separate independent acceptance pending. A-02 source3a75fe9/exact tree1b2efa6d and tests unchanged, accepted in draft PR3. Historical135/1skip and A02 41pass are separate evidence. Original board14closed/2open unchanged. No Pi access/change, commit, push, deployment or merge; CodeRabbit PR3 skipped draft, Pullfrog not invoked, no new bot approval. Base181a420; implementation1/2, review0/2; prior counters retained, whole-request HTTP2/2 exhausted.
+
+Commands: `python3 -B tests/test_verification_http.py` (4), `python3 -B tests/test_legacy_recovery_http.py` (4), `python3 -B tests/test_baseline.py` (8), `python3 -B tests/test_provenance.py` (1), `python3 -B installer/test_provision.py` (7 passed/1 skip), `umask 077; python3 -B installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py "$PWD/installer/payload/opt/cloudstick-storage"` (8), `python3 -B installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py` (6), `python3 -B installer/install.py verify` (PASS). Status renderer write/check and Git diff check pass separately.
+
+Next: coordinator obtains independent review of the staged tree, then handles authorized publication to the same draft PR #3 after acceptance.
+
+## A-02 source fix accepted — 2026-12-06T17:25:32.067675Z
+
+A-02 is accepted for scoped source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3). Source commit 3a75fe9810623345ad12d325fe9576d9bec89307 contains exact reviewed tree 1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b. Worker validation: **41 passed, zero skips/failures/errors**. Fixed independent review accepted with no scoped findings: **15 existing methods and nine memory scenarios passed**, three original failures reproduced; five ZIP methods were blocked before assertions by six temporary-directory environment errors. These results are separate. Historical 135 passed/one skip remains attributed to its earlier source. Implementation 1/2, review 1/2. No Pi access/change, deployment, hardware acceptance or merge. A-01 and original limitations/budgets remain unchanged.
+
+Next: owner reviews draft PR #3; no automatic merge or Pi operation.
+
+Candidate commands (all exit 0, no skips): `python3 -B tests/test_bulk_response.py -v` (5), `python3 -B tests/test_baseline.py -v` (8), `python3 -B tests/test_download_changes.py -v` (10), `python3 -B tests/test_http_input_deadlines.py -v` (14), `python3 -B tests/test_diagnostics_mount.py -v` (3), `python3 -B tests/test_provenance.py -v` (1), `python3 -B installer/install.py verify` (PASS). New regression suite on original source: 5 methods, 3 failure records (partial-header method plus two header-start subtests), exit 1; three other methods passed. Candidate suite: all 5 methods passed. Renderer `python3 -B tools/render_project_status.py --write` and `--check` synchronize/validate reporting separately from method totals.
+
+
+
 ## Current local refresh
 
 Source `2cd6373cc38b9a646e3320d9e12f5a4b331a0911`, completed 2026-12-06T16:45:43.873735Z: **135 passed, 1 root-only skip, 0 failures, 0 errors**. 136 methods across 21 separate test processes plus 2 checks; all 23 exits were 0. Laptop Python 3.12.3; isolated synthetic/disposable fixtures. Pi Python 3.13.5 was observed separately, without running the suite there.

@@ -1,6 +1,6 @@
 # Focus and roadmap
 
-Updated 2026-12-06T17:07:48.795367Z. This is the current priority list; old candidate proposals are not new tasks.
+Updated 2026-12-06T18:12:13.246724Z. This is the current priority list; old candidate proposals are not new tasks.
 
 ## Completed
 
@@ -8,9 +8,13 @@ Accepted main/source baseline; original 13 Pi-source + 1 installer fixes; partia
 
 ## Focus now
 
-1. A-02 ZIP partial-header boundary: bounded regression/fix/review if chosen.
-2. A-01 coordinator/provisioner redirects: exact-endpoint correction, pins and isolated tests if chosen.
+1. A-02 ZIP partial-header boundary: accepted source in draft PR #3; no merge or Pi installation.
+2. A-01 coordinator/provisioner redirects: source correction independently accepted in the same draft PR #3; no merge or Pi installation.
 3. Select a capability/qualification gap only for an operation the owner needs. Check version/evidence first; no blanket repeat of historical labs.
+
+## Future installer proposal
+
+The owner wants another compatible Pi to be reproducibly set up without repeating manual work. Reuse and complete the existing fresh installer, guiding application/services, USB gadget/storage, website authentication and the new owner's own Tailscale authorization. Use the website/Control Center as the coherent interface where practical; services may remain separate. First establish a stable version, then separately scope installer completion and testing on a spare Pi, followed by additional features. This records future direction, not execution, hardware, deployment or architecture-change approval. Private credentials/configuration and files must not enter a distributable package.
 
 ## Limits and deferred work
 

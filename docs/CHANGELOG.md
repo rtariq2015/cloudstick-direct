@@ -1,5 +1,26 @@
 # Project changelog
 
+## 2026-12-06T18:12:13.246724Z — Both new audit source fixes accepted in draft PR #3
+
+A-01 is independently accepted for source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3), alongside accepted A-02. A-01 source commit 131a652c430294f4368443f55a10b83e918ec857 has exact reviewed tree 2bf9a73d9ba2bb36e5325da618a66f67d415a81a. Worker results: **38 passed, one root-only skip**; independent results: **nine test methods and 16 supplemental full-coordinator memory scenarios passed**, plus payload/status/diff verification. The worker's initial fixture-permission and stale-checksum failures, and the reviewer's corrected audit-script/tool limitations, remain disclosed separately. Neither correction is merged or Pi-installed. Each uses implementation 1/2 and review 1/2; old exhausted budgets remain unchanged.
+
+## A-01 local candidate — 2026-12-06T18:04:34.699107Z
+
+A-01 local candidate rejects redirects in coordinator/provisioner and deterministically closes HTTPError responses. Four focused methods cover 20 redirect cases, direct statuses, network errors and retained error cleanup. Original run: 4 methods, 26 subtest failures; candidate bounded suite: **38 passed, one root-only skip, zero final failures/errors**, plus installer verification PASS. Initial backup fixture run under inherited umask0002 had 3 failures/2 errors; documented invocation-local umask077 rerun passed all8. Initial provenance stale candidate hash failed, then passed after authorized hash-only maintenance. Candidate only; separate independent acceptance pending. A-02 source3a75fe9/exact tree1b2efa6d and tests unchanged, accepted in draft PR3. Historical135/1skip and A02 41pass are separate evidence. Original board14closed/2open unchanged. No Pi access/change, commit, push, deployment or merge; CodeRabbit PR3 skipped draft, Pullfrog not invoked, no new bot approval. Base181a420; implementation1/2, review0/2; prior counters retained, whole-request HTTP2/2 exhausted.
+
+Next: coordinator obtains independent review of the staged tree, then handles authorized publication to the same draft PR #3 after acceptance.
+
+## 2026-12-06T17:25:32.067675Z — A-02 independent review accepted; draft PR #3
+
+A-02 is accepted for scoped source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3). Source commit 3a75fe9810623345ad12d325fe9576d9bec89307 contains exact reviewed tree 1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b. Worker validation: **41 passed, zero skips/failures/errors**. Fixed independent review accepted with no scoped findings: **15 existing methods and nine memory scenarios passed**, three original failures reproduced; five ZIP methods were blocked before assertions by six temporary-directory environment errors. These results are separate. Historical 135 passed/one skip remains attributed to its earlier source. Implementation 1/2, review 1/2. No Pi access/change, deployment, hardware acceptance or merge. A-01 and original limitations/budgets remain unchanged.
+
+## A-02 local candidate — 2026-12-06T17:18:48.411860Z
+
+Implementation 1/2 is complete locally on branch `rtariq2015/zip-response-boundary`, based on `5d26c991cde5f27b27c801769d078bcabd7211dd`. Response-start state now precedes any ZIP response emission. Original synthetic reproduction attempted a second 503 after partial headers; candidate focused tests: **41 passed, 0 skipped, 0 failures/errors**, plus payload verification PASS. Historical 135 passed/1 root-only skip remains attributed to its earlier source. Separate independent review is pending (0/2); historical CodeRabbit/Pullfrog are not candidate approval. A-02 remains open until acceptance; candidate is not Pi-installed. A-01 deferred, original two limitations and exhausted whole-request HTTP 2/2 unchanged. No Pi access/change, deployment or merge.
+
+Next: coordinator obtains separate independent review and handles scoped publication; worker delivers staged changes only.
+
+
 ## Consolidated source and evidence review — 2026-12-06T17:07:48.795367Z
 
 Consolidated review at source 2cd6373: 49 selected payload files read, 135 local tests passed/1 root-only skip/zero failures or errors, 23 commands. Fresh unprivileged Pi evidence: 43 stable hashes accounted for/6 known protected paths skipped, 13 selected units nonfailed. All application payloads and earlier accepted fixes remain unchanged. Historical disposable recovery/reconstruction/rollback/service/timer/rehearsal and one-time expansion results are preserved by version. Original 16-issue board: 14 closed, 2 open; two additional static application findings await a bounded decision. Reporting merge wording is corrected in this documentation pass. No application/Pi change, install, root access, hardware test or retry reset.

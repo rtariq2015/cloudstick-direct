@@ -1,5 +1,24 @@
 # Consolidated baseline and file coverage
 
+## A-01 independent review accepted — 2026-12-06T18:12:13.246724Z
+
+A-01 is independently accepted for source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3), alongside accepted A-02. A-01 source commit 131a652c430294f4368443f55a10b83e918ec857 has exact reviewed tree 2bf9a73d9ba2bb36e5325da618a66f67d415a81a. Worker results: **38 passed, one root-only skip**; independent results: **nine test methods and 16 supplemental full-coordinator memory scenarios passed**, plus payload/status/diff verification. The worker's initial fixture-permission and stale-checksum failures, and the reviewer's corrected audit-script/tool limitations, remain disclosed separately. Neither correction is merged or Pi-installed. Each uses implementation 1/2 and review 1/2; old exhausted budgets remain unchanged.
+
+Earlier dated candidate/test records below remain historical snapshots, not pending actions.
+
+## A-01 local candidate — 2026-12-06T18:04:34.699107Z
+
+A-01 local candidate rejects redirects in coordinator/provisioner and deterministically closes HTTPError responses. Four focused methods cover 20 redirect cases, direct statuses, network errors and retained error cleanup. Original run: 4 methods, 26 subtest failures; candidate bounded suite: **38 passed, one root-only skip, zero final failures/errors**, plus installer verification PASS. Initial backup fixture run under inherited umask0002 had 3 failures/2 errors; documented invocation-local umask077 rerun passed all8. Initial provenance stale candidate hash failed, then passed after authorized hash-only maintenance. Candidate only; separate independent acceptance pending. A-02 source3a75fe9/exact tree1b2efa6d and tests unchanged, accepted in draft PR3. Historical135/1skip and A02 41pass are separate evidence. Original board14closed/2open unchanged. No Pi access/change, commit, push, deployment or merge; CodeRabbit PR3 skipped draft, Pullfrog not invoked, no new bot approval. Base181a420; implementation1/2, review0/2; prior counters retained, whole-request HTTP2/2 exhausted.
+
+Next: coordinator obtains independent review of the staged tree, then handles authorized publication to the same draft PR #3 after acceptance.
+
+## A-02 source fix accepted — 2026-12-06T17:25:32.067675Z
+
+A-02 is accepted for scoped source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3). Source commit 3a75fe9810623345ad12d325fe9576d9bec89307 contains exact reviewed tree 1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b. Worker validation: **41 passed, zero skips/failures/errors**. Fixed independent review accepted with no scoped findings: **15 existing methods and nine memory scenarios passed**, three original failures reproduced; five ZIP methods were blocked before assertions by six temporary-directory environment errors. These results are separate. Historical 135 passed/one skip remains attributed to its earlier source. Implementation 1/2, review 1/2. No Pi access/change, deployment, hardware acceptance or merge. A-01 and original limitations/budgets remain unchanged.
+
+Next: owner reviews draft PR #3; no automatic merge or Pi operation.
+
+
 Updated 2026-12-06T17:07:48.795367Z. Owner-accepted provisional source baseline is on main; PR2 merge3a3de898 preserves history. This pass changes documentation/reporting copy only.
 
 ## Current coverage
