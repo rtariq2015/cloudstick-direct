@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## Corrected replacement preflight failed — 2026-12-06T04:01:29.834156+00:00
+
+The approved one-shot read-only replacement displayed its fixed password marker, then returned `malformed-result:preflight` and no metadata result. The terminal returned to the shell. This does not establish an incorrect password or authentication rejection. Underlying cause is unknown. No file replacement, service restart or deployment occurred. Preserve both consumed invocation receipts; no retry or automatic further repair within exhausted preparation/review budgets. Next: separately bounded reassessment of result/error framing before another proposed invocation.
+
+
 ## Corrected password handoff accepted — 2026-12-06T03:58:13.282474+00:00
 
 The separate owner-approved handoff repair completed within implementation2/2 and review2/2.15 offline fake tests passed. Final fixed reviewer accepted corrected R2 for ONE replacement read-only check; its run had13passes/2read-only-temp fixture errors, with both bodies inspected. Digest: `8c8d58a24fc597f4fb9df435371ea94b2627164ecfac42d7f75e89f0cd6a5091`. Remote program, delta and trusted transport are byte-identical to handoff R1; only local prompt timing changed in the correction. Exact successor approval is pending; prior conditional R1 approval was for rejected pins and no invocation occurred. No replacement Pi access, file changes or restart. No deployment/hardware acceptance.
