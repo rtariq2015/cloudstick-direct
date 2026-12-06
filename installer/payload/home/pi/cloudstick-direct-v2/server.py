@@ -270,53 +270,9 @@ class Handler(BaseHTTPRequestHandler):
                     stack.callback(os.close, fd)
                     return fd
 
-                flags = os.O_RDONLY | os.O_DIRECTORY
-                # CLOUDSTICK_MOUNT_RETRY_V1
-                import time as mount_time
-
-                root = None
-                deadline = mount_time.monotonic() + 2.0
-
-                while True:
-                    candidate = None
-
-                    try:
-                        candidate = os.open(
-                            MOUNT, flags | os.O_NOFOLLOW
-                        )
-
-                        if os.fstat(candidate).st_dev != os.stat("/mnt").st_dev:
-                            root = candidate
-                            stack.callback(os.close, root)
-                            candidate = None
-                            break
-
-                    except OSError:
-                        pass
-
-                    finally:
-                        if candidate is not None:
-                            os.close(candidate)
-
-                    if mount_time.monotonic() >= deadline:
-                        break
-
-                    mount_time.sleep(0.1)
-
-                if root is None:
-                    self.send_error(
-                        503, "USB temporarily unavailable. Please retry."
-                    )
-                    return
-
                 parsed = urlsplit(self.path)
                 parts = [p for p in unquote(parsed.path).split("/") if p]
 
-                if any(p.startswith(".") for p in parts):
-                    self.send_error(403)
-                    return
-
-                fd = opened(SHARED_FOLDER, flags, root)
                 # CLOUDSTICK_V4
                 from urllib.parse import parse_qs
                 import json
@@ -592,6 +548,52 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
                     self.wfile.write(data)
                     return
+
+                # Only root diagnostics bypasses the USB filesystem gate.
+                flags = os.O_RDONLY | os.O_DIRECTORY
+                # CLOUDSTICK_MOUNT_RETRY_V1
+                import time as mount_time
+
+                root = None
+                deadline = mount_time.monotonic() + 2.0
+
+                while True:
+                    candidate = None
+
+                    try:
+                        candidate = os.open(
+                            MOUNT, flags | os.O_NOFOLLOW
+                        )
+
+                        if os.fstat(candidate).st_dev != os.stat("/mnt").st_dev:
+                            root = candidate
+                            stack.callback(os.close, root)
+                            candidate = None
+                            break
+
+                    except OSError:
+                        pass
+
+                    finally:
+                        if candidate is not None:
+                            os.close(candidate)
+
+                    if mount_time.monotonic() >= deadline:
+                        break
+
+                    mount_time.sleep(0.1)
+
+                if root is None:
+                    self.send_error(
+                        503, "USB temporarily unavailable. Please retry."
+                    )
+                    return
+
+                if any(p.startswith(".") for p in parts):
+                    self.send_error(403)
+                    return
+
+                fd = opened(SHARED_FOLDER, flags, root)
 
                 if not parts and action == "storage-manager":
                     import subprocess

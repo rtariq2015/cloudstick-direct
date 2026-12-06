@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T09:47:57.087595Z",
+  "updated_at": "2026-12-06T09:52:02.263864Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Website download fix is live. Backup catalog atime false-change fix is now tested, independently reviewed, published and installed on Pi. No actual backup/restore or service action for catalog update. Baseline remains provisional; confirmed software fixes continue.",
+    "overall_status": "Root diagnostics now dispatches before the unchanged USB mount/shared-folder gate in the local candidate. Original source returns503 in three synthetic cases (missing mount, permission failure, mounted root with missing shared folder); candidate returns200 with17 JSON results and zero USB descriptor opens. Focused3, baseline8 (including8 download subcases), catalog4 and provenance1 pass:16 tests; payload verifier passes. Diagnostic commands and status/staleness logic unchanged; subprocess, HTTP and system reads mocked. Attempt1/2; prior budgets unchanged. No Pi access/change, commit, push or deployment in this task. Candidate has no independent approval yet; historical CodeRabbit/Pullfrog reviews retain their original SHA limits. Last verified local SHA3cd1538e154f556b8f4caccf36fb6db858e5d02a on rtariq2015/milestone-0-baseline, draft PR2; no remote recheck. Website download fix remains deployed a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da; catalog remains deployed6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 from65b21f8; recovery47dc20f remains candidate-only. Dated49 original inventories remain historical; current device health unknown after snapshots. Next: coordinator obtains fixed independent review of the staged tree, then handles authorized publication and safe website update after acceptance; no merge or hardware qualification.",
     "source_version": {
-      "git_sha": "65b21f8fc9c7552c2bc41dea3db5276de6e21cc6",
-      "sha_semantics": "Exact accepted catalog code commit at receipt preparation; final reporting head resolves from PR history.",
+      "git_sha": "3cd1538e154f556b8f4caccf36fb6db858e5d02a",
+      "sha_semantics": "Last verified local base at diagnostics candidate preparation; uncommitted candidate pending independent review.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
-      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged. Website now has only accepted083be6d delta applied to private original, SHA256 a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da. Dated49original hashes remain historical; no full candidate installation claim. Catalog atime fix is a local candidate only; original/deployed catalog hashes retained."
+      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged. Website now has only accepted083be6d delta applied to private original, SHA256 a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da. Dated49original hashes remain historical; no full candidate installation claim. Catalog fix65b21f8 installed at dated snapshot as6ad95d9; original/deployed inventories retained as history. Diagnostics routing candidate is not deployed."
     },
     "pull_requests": [
       {
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "Catalog fix completed; coordinator continuing with recorded website diagnostic mount-gate defect."
+      "Diagnostics mount-gate candidate complete locally; independent review pending."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -45,7 +45,8 @@
       "Under owner Check and fix used ordinary trusted SSH metadata check, identified groupwrite on website directory0775/server0664, removed only group-write bits and verified0755/0644. Owners pi:pi/root:root retained. No application code edits, service action, network/auth changes or deployment.",
       "Applied reviewed download patch to running Pi website, preserving private settings/all other bytes. Original code backup protected on Pi. Only website service restarted; installedSHA256 a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da, active/running and expected unauthenticated loopback HEAD401 verified. No rollback needed.",
       "Deterministic atime-only fstat regression reproduced invalid on original; local catalog excludes access time and retains mode/device/inode/link/owner/size plus nanosecond mtime/ctime checks. Only catalog candidate manifest/inventory hashes changed; no dependent engine pins exist.",
-      "Catalog fix accepted exact501e4tree, committed65b21f8 and installed only backup_catalog.py on Pi. LiveSHA256 6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 and syntax verified, ownership/mode retained, original code backed up. No import/backup/restore/service action."
+      "Catalog fix accepted exact501e4tree, committed65b21f8 and installed only backup_catalog.py on Pi. LiveSHA256 6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 and syntax verified, ownership/mode retained, original code backed up. No import/backup/restore/service action.",
+      "Root diagnostics now dispatches before the unchanged USB mount/shared-folder gate in the local candidate. Original source returns503 in three synthetic cases (missing mount, permission failure, mounted root with missing shared folder); candidate returns200 with17 JSON results and zero USB descriptor opens. Focused3, baseline8 (including8 download subcases), catalog4 and provenance1 pass:16 tests; payload verifier passes. Diagnostic commands and status/staleness logic unchanged; subprocess, HTTP and system reads mocked. Attempt1/2; prior budgets unchanged. No Pi access/change, commit, push or deployment in this task. Candidate has no independent approval yet; historical CodeRabbit/Pullfrog reviews retain their original SHA limits. Last verified local SHA3cd1538e154f556b8f4caccf36fb6db858e5d02a on rtariq2015/milestone-0-baseline, draft PR2; no remote recheck. Website download fix remains deployed a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da; catalog remains deployed6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 from65b21f8; recovery47dc20f remains candidate-only. Dated49 original inventories remain historical; current device health unknown after snapshots. Next: coordinator obtains fixed independent review of the staged tree, then handles authorized publication and safe website update after acceptance; no merge or hardware qualification."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -131,6 +132,13 @@
         "skipped": 0,
         "evidence_class": "synthetic_local_regressions",
         "details": "Catalog4 (nine metadata mutation subcases plus guards), baseline8, provenance1, backup8, restore6 passed. Installer verify and status consistency pass. Original focused run4:3passed/1failed (atime). No privileged/live tests; no hardware acceptance."
+      },
+      {
+        "scope": "Diagnostics mount-gate candidate",
+        "passed": 16,
+        "skipped": 0,
+        "evidence_class": "synthetic_local_regressions",
+        "details": "Focused3 (3 outage/7 route subcases and public auth/maintenance); baseline8 including8download cases; catalog4; provenance1. Original focused outage method fails3subcases503vs200. Payload verifier PASS. No backup/restore groups rerun; no live tests."
       }
     ],
     "reviews": [
@@ -251,8 +259,8 @@
     "required_owner_approvals": [
       "Continued scoped software fixes approved. Real backup/restore, USB/image operations, network/auth changes, hardware qualification, merge/release retain separate boundaries."
     ],
-    "next_action": "Reproduce recorded website GET diagnostics blocked when USB mount is absent, using isolated fakes; minimal scoped fix/tests/review and safe update if confirmed. No actual USB manipulation.",
-    "suggested_owner_prompt": "No prompt needed for approved confirmed software fixes; coordinator continues.",
+    "next_action": "Coordinator obtains fixed independent review of staged diagnostics candidate before publication or safe website update.",
+    "suggested_owner_prompt": "Review the diagnostics candidate and proceed only within existing authorization after independent acceptance.",
     "pi_modified": true,
     "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset.",
     "pi_activity": "Download fix applied earlier with website-only restart; catalog source now updated atomically with protected code backup/hash/syntax verification and zero service actions. No actual backup/restore/USBimage/network/auth operations.",
