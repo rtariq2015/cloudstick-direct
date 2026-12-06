@@ -1,12 +1,16 @@
 # Cooperative HTTP deadline — one-alternative proposal
 
 Proposal ID: **CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1**.
-Prepared: 2026-12-06T19:53:24.855080Z. Status: **owner approved; staged local candidate awaiting ONE fixed review**.
+Prepared: 2026-12-06T19:53:24.855080Z. Status: **independently accepted; published in draft PR #4, not merged or Pi-installed**.
 
 The two earlier full-deadline implementation attempts remain **2/2 exhausted**.
 This requests **one separately authorized implementation attempt and one fixed
 independent review**, preserving consumed counters. It uses cooperative checks,
 not asynchronous signals or cancellation.
+
+## Independent acceptance — 2026-12-06T20:27:26.518655Z
+
+The cooperative HTTP candidate is independently accepted and published in draft PR #4 to main. Source commit b5296601053fa7821b2b6d3b12e80a12e493f4bd has exact reviewed tree 86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation: 87 passed/one root-only skip. Independent review: 46 passed, 41 methods blocked by temporary-directory restrictions (57 environment-error records), one root-only skip; 29 supplemental memory scenarios passed. No blocking findings. CodeRabbit skipped the draft; Pullfrog was not invoked. This candidate is NOT merged or Pi-installed. The 600-second budget is cooperative, with documented overrun exclusions and no hard temporary-output disk quota. Connected/writable USB residual consistency risk remains accepted. Implementation1/1 and review1/1 consumed; prior HTTP2/2 retained. [Draft PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4).
 
 ## Candidate receipt — 2026-12-06T20:10:07Z
 

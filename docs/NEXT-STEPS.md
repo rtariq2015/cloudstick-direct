@@ -1,11 +1,11 @@
 # Next steps and priorities
 
-Updated 2026-12-06T20:10:07Z. Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
+Updated 2026-12-06T20:27:26.518655Z. The cooperative HTTP candidate is independently accepted and published in draft PR #4 to main. Source commit b5296601053fa7821b2b6d3b12e80a12e493f4bd has exact reviewed tree 86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation: 87 passed/one root-only skip. Independent review: 46 passed, 41 methods blocked by temporary-directory restrictions (57 environment-error records), one root-only skip; 29 supplemental memory scenarios passed. No blocking findings. CodeRabbit skipped the draft; Pullfrog was not invoked. This candidate is NOT merged or Pi-installed. The 600-second budget is cooperative, with documented overrun exclusions and no hard temporary-output disk quota. Connected/writable USB residual consistency risk remains accepted. Implementation1/1 and review1/1 consumed; prior HTTP2/2 retained.
 
-1. Coordinator obtains ONE fixed independent review of the exact staged candidate. No new approval is needed for this already-authorized review. Stop on rejection; coordinator handles one accepted draft PR to main separately. Worker does not commit/push/create PR.
-2. Retain USB connected/writable normal operation, installed guards and previously accepted consistency risk. No snapshot guarantee or repeated acknowledgement.
-3. After HTTP disposition, separately scope existing basic installer, test release and spare-Pi qualification.
+1. Owner reviews [draft PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4). Merge and bounded Pi installation need explicit authorization; neither has occurred.
+2. Preserve the connected/writable USB requirement and accepted residual consistency risk. No extra snapshot engine or repeated acknowledgement.
+3. After HTTP disposition, scope completion of the existing basic installer, a test release and spare-Pi qualification. No installer implementation/release is authorized now.
 
-Suggested owner prompt: Await coordinator fixed-review result; merge/Pi installation remain separately gated.
+Suggested owner prompt: Review PR #4 with me; then prepare the bounded installation proposal before changing the Pi.
 
 [Proposal](HTTP-COOPERATIVE-PROPOSAL.md), [tests](TESTING.md), [status](PROJECT-STATUS.md), [known issues](KNOWN-ISSUES.md).
