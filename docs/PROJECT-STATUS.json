@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T02:41:41Z",
+  "updated_at": "2026-12-06T02:49:43Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Legacy recovery HTTP verification fixed and tested locally; independent review and publication pending. Candidate NOT deployed; baseline provisional.",
+    "overall_status": "Legacy recovery HTTP verification fixed and independently accepted in candidate; selected local tests pass. Earlier download fix retained. Candidate NOT deployed; baseline remains provisional.",
     "source_version": {
-      "git_sha": "412b72324b3fb3b7fa701e29790a23a4d2f8d6ac",
-      "sha_semantics": "Verified base HEAD at report preparation; staged candidate uncommitted.",
+      "git_sha": "47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690",
+      "sha_semantics": "Accepted recovery-fix commit at final-report preparation; final reporting head resolves from PR metadata/history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed. Stage09 and transitive pins also differ in this local candidate; original and dated deployed hashes unchanged."
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "7258160a09c430e38ca0870fa6d6163a83470b29",
+        "verified_head_sha": "412b72324b3fb3b7fa701e29790a23a4d2f8d6ac",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Recovery HTTP defect attempt 1/2: local implementation/tests complete; coordinator independent review and publication pending."
+      "The approved recovery HTTP fix/test/one-review work is complete; final publication receipt prepared. No Pi work or broader fixes active."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -37,7 +37,8 @@
       "Independent fixed consultation accepted the exact 17-file evidence tree, committed as 388746c; no publication blockers. Final coordinator receipt is factual reporting, not a new whole-code review.",
       "Local candidate prepares download source before headers and aborts on header/stream failures without a second response; focused regression failed on original (3 failures, 1 error) and passes after fix.",
       "Independent fixed consultation accepted download fix commit 083be6d / tree e3e6837 with no blocking findings; checked normal/pre-header/mid-stream/header-failure behavior, cleanup, tests and candidate hashes.",
-      "Local recovery HTTP check accepts exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects; no live restore."
+      "Local recovery HTTP check accepts exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects; no live restore.",
+      "One fixed independent review accepted recovery fix47dc20f/tree6d367b4 with no scoped blockers; exact status pairs, error closure, redirect rejection, guards and pin chain verified."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -154,13 +155,21 @@
         "reviewed_tree": "e3e68371a689e07b9de6fefb5cccc0ba97a6a320",
         "finished_at": "2026-12-06T02:29:34.273116Z",
         "result": "ACCEPTED; no blocking findings within the single-defect scope. Independently ran verifier/provenance1/status/whitespace checks; inspected writing regression fixtures, did not rerun them. No full-suite, FAT consistency, deployment, hardware or merge acceptance. Final factual receipt added afterward is not rereviewed."
+      },
+      {
+        "reviewer": "Fixed independent legacy recovery HTTP review",
+        "model_effort": "gpt-6.1-sol high;read-only sandbox;approvalnever;actualargv/headerverified",
+        "reviewed_sha": "47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690",
+        "reviewed_tree": "6d367b471db8d293d375354f65c20116947f15f0",
+        "finished_at": "2026-12-06T02:46:45.226369Z",
+        "result": "ACCEPTED,no scoped blockers. Verified exact port/status pairs,response closure,redirect rejection,unchanged guards/journal order/transitive pins. Independently passed verifier/provenance1/status/integrity comparisons. Worker-reported27passes inspected,writingfixtures notrerun. Finalfactualreceipt afterward notrereviewed;no live/fullbaseline/hardware/mergeacceptance."
       }
     ],
     "defects_and_blockers": [
       "Six-file access blocker CLOSED;remaining historical/helper evidence and inherited defects prevent fully verified reproducible/production acceptance.",
       "Concurrent writable-FAT snapshot/incomplete-read risk.",
       "Backup/recovery ownership, locking, admission and durability.",
-      "Protected-listener mismatch addressed in unreviewed local candidate; catalog atime comparison remains.",
+      "Protected-listener mismatch fixed and independently accepted in candidate only; catalog atime comparison remains.",
       "Guardian rollback budget, maintenance queue/session.",
       "Resource/capability/dependency gaps; physical qualification incomplete.",
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred.",
@@ -169,8 +178,8 @@
     "required_owner_approvals": [
       "This bounded local fix/test/review/publication is approved. Broader fixes, hardware, merge and deployment retain their separate approval boundaries."
     ],
-    "next_action": "Coordinator obtains separate fixed read-only review of staged fix, then authorized same-branch draft PR2 publication after acceptance; coding worker does not commit/push.",
-    "suggested_owner_prompt": "Review bounded recovery fix and independent evidence; candidate remains NOT deployed.",
+    "next_action": "Owner reviews the two scoped tested/reviewed candidate fixes in existing draftPR2. Stop this recovery HTTP task; no automatic backlog,live recovery,Pi deployment,merge or new reviews.",
+    "suggested_owner_prompt": "Review the completed recovery HTTP and download candidate fixes. Any next bounded defect,physical qualification,merge or deployment keeps its explicit scope and approval boundary.",
     "pi_modified": false,
     "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged.",
     "pi_activity": "No Pi access or changes for recovery HTTP task; candidate NOT deployed."

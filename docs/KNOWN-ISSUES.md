@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## 2026-12-06T02:49:43Z — Recovery HTTP review accepted; candidate only
+
+The fixed independent reviewer accepted commit 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690 (tree 6d367b471db8d293d375354f65c20116947f15f0) with no scoped blockers. Exact protected401/local200 behavior, closed error responses, redirect rejection, unchanged recovery guards and transitive hashes were verified. Selected local tests:27passes;no live recovery/hardware claim. Earlier download fix retained. Final coordinator receipt is factual reporting after the reviewed code tree; no extra review cycle. Candidate NOT deployed. Current bounded task ends at draftPR publication/owner review; earlier pending-review notes below are historical.
+
 ## 2026-12-06T02:41:41Z — Bounded legacy recovery HTTP candidate
 
 Local Stage09 requires exactly 8091/401 and 8092/200, closes HTTPError responses and refuses redirects. Focused 4 tests (21 endpoint/transport subcases plus journal-failure test), baseline 8, provenance 1, backup 8, restore 6: 27 passed; installer verify PASS. Original focused run: 18 failures/1 error across 4 methods, valid401 rejected and error responses unclosed; missing-handler assertion caused the error. Initial pin refresh used wrong file_backup variant; verifier caught it, corrected to release-local mapping and dependent checks rerun. No live/privileged tests. Original export/deployed hashes and website fix unchanged. Attempt 1/2; independent review/publication pending with coordinator. Candidate NOT deployed; no hardware acceptance. Next: coordinator obtains fixed read-only review, then publishes only after acceptance.

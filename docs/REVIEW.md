@@ -1,5 +1,9 @@
 # Independent baseline review and correction record
 
+## 2026-12-06T02:49:43Z — Focused legacy recovery HTTP acceptance
+
+Fixed consultation gpt-6.1-sol high,read-only,approvalnever exited0 at2026-12-06T02:46:45.226369Z;accepted exact tree 6d367b471db8d293d375354f65c20116947f15f0, committed as 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690, with no scoped blockers. It checked13paths: strict8091/401 and8092/200,closed HTTPError responses,no redirects,timeout/proxy behavior,all prior safety predicates and journal order,transitive checksums/candidate provenance,privacy and tests. Independently passed verifier,provenance1,status/whitespace and integrity comparisons. Worker27passes attributed;writingfixtures inspected,notrerun. No live/fullbaseline/hardware/mergeacceptance. Final factual receipt after review is not a new independent code review.
+
 ## 2026-12-06T02:32:30Z — Individual-download fix review
 
 Fixed consultation (gpt-6.1-sol high, read-only, approval never) exited0 at2026-12-06T02:29:34.273116Z. It accepted exact tree e3e68371a689e07b9de6fefb5cccc0ba97a6a320, committed as 083be6dd49db121a75d27b13b67a564774f33c51, with no blocking findings in the single-defect scope. Verified stream preparation/cleanup, partial-header and stream abort behavior, unchanged bulk/path safety, meaningful synthetic client regression, candidate hashes and privacy. Independently ran verifier, provenance1, status consistency and whitespace checks; writing fixtures inspected rather than rerun. Final factual reporting receipt is added afterward; no new full-code review, deployment, hardware, FAT consistency or merge acceptance.
