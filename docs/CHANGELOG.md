@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-06T21:47:38.473122Z — R5 installation review accepted
+
+R5 protected installation package independently ACCEPTED FOR ONE BOUNDED INSTALLATION. Independent22selected+five supplemental memory tests passed with zero failures/errors/skips; implementation81passes remain separate. Runtime guards and owner private TTY authentication are still required. No installation has run yet. Accepted source is merged; one coordinated update will preserve private configuration, back up originals, briefly pause only the website, restore metadata and verify health. USB/network/credentials remain outside the update.
+
+Earlier dated blocked-package entries below are historical.
+
+
 ## 2026-12-06T21:41:36.896935Z — R5 persistent cleanup latch tested
 
 R5 maintenance candidate adds a persistent transaction recovery-blocking latch before lease-cleanup descriptor invalidation, retained across repeat cleanup and journal failures. Final81local methods passed, zero skips/errors/failures, including six new actual cleanup/main regressions and retained kernel fixtures. Independent package review pending. No Pi/transport/installation action; accepted HTTP application source remains merged. All prior counters preserved under owner continuation.
