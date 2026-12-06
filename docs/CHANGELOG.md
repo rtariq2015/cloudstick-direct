@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:55:20.879507Z — Coordinator checksum mistake corrected
+
+Coordinator packaging mistake changed two review-instruction files after checksums were recorded; independent review correctly rejected that bundle. Restored the exact original pinned copies from immutable R10, without changing manifest/runtime code/payload/commands. Complete manifest/checksums/prior247artifacts now match; shipped12receipt/verification checks and actual run--check pass. Independent confirmation of this exact repair is pending. Application remains uninstalled; no new Pi/upload action. Earlier missing receipt metadata and ACL corrections remain fixed.
+
+
 ## 2026-12-06T22:48:58.512164Z — Success-receipt metadata restored
 
 R10 independent review passed both ACL cleanup corrections(26checks) but found a missing local success-receipt metadata file. R11 restores the unchanged accepted metadata file and pins it; all runtime Python, maintenance payload and upload/root commands are byte-identical to R10.12coordinator checks passed, including the original missing-file reproduction, actual shipped clean/capture with harmless synthetic success, malformed receipt rejection and dependency verification. Targeted metadata-only review pending. No upload or Pi action; source remains unchanged per dated22:20 verification.

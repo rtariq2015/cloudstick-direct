@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:48:58.512164Z",
+  "updated_at": "2026-12-06T22:55:20.879507Z",
   "development": {
-    "milestone": "ACL corrections reviewed; receipt metadata restored for final artifact check",
-    "overall_status": "R10 independent review passed both ACL cleanup corrections(26checks) but found a missing local success-receipt metadata file. R11 restores the unchanged accepted metadata file and pins it; all runtime Python, maintenance payload and upload/root commands are byte-identical to R10.12coordinator checks passed, including the original missing-file reproduction, actual shipped clean/capture with harmless synthetic success, malformed receipt rejection and dependency verification. Targeted metadata-only review pending. No upload or Pi action; source remains unchanged per dated22:20 verification.",
+    "milestone": "Exact bundle pins repaired; independent confirmation",
+    "overall_status": "Coordinator packaging mistake changed two review-instruction files after checksums were recorded; independent review correctly rejected that bundle. Restored the exact original pinned copies from immutable R10, without changing manifest/runtime code/payload/commands. Complete manifest/checksums/prior247artifacts now match; shipped12receipt/verification checks and actual run--check pass. Independent confirmation of this exact repair is pending. Application remains uninstalled; no new Pi/upload action. Earlier missing receipt metadata and ACL corrections remain fixed.",
     "source_version": {
-      "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-      "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
+      "git_sha": "79e79aa67ab8d11a62152174f647f1355cf5a036",
+      "sha_semantics": "Latest verified project/report commit at preparation; application source remains b529660 and merge4de75fc. Subsequent report commit resolved from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
       "deployed_equivalence": "A-01/A-02 four-file update separately verified at 2026-12-06T19:14:28.276619Z. Website and restore-pin file retain private/formatting variants with validated hashes; coordinator and backup pins match reviewed public candidate. This is selected-file installation evidence, not a whole-device release stamp.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Targeted independent check of restored receipt artifact and actual success parsing; no new code correction."
+      "Single targeted independent confirmation of exact repaired pins and complete receipt checks before owner password retry."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1022,10 +1022,17 @@
         "sha_semantics": "Application baseline; review concerns private updater bundle.",
         "finished_at": "2026-12-06T22:44:49.185227Z",
         "result": "Both ACL cleanup corrections passed26targetedchecks. BLOCKED Medium only because package-local R1-manifest.json missing: actual synthetic validreceipt clean raisedFileNotFoundError. R11 restores unchanged accepted metadata; no runtime code/command changes. NoPi/transport."
+      },
+      {
+        "reviewer": "R11 receipt metadata fixed review",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Application baseline; findings concerned private bundle documentation pins.",
+        "finished_at": "2026-12-06T22:52:32.529979Z",
+        "result": "BLOCKED two stale REVIEWinstructionfilepins introducedafterpackaging; actual receiptclean/capture and12supplementalchecks passed. RestoringexactimmutableR10copies fixespinswithout runtime/manifestchange. CoordinatorreranallchecksPASS; independentrepairconfirmationpending. NoPi/newupload."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-03: missing success-receipt metadata restored in R11; exact unchanged runtime bundle under targeted artifact review. ACL cleanup corrections passed previous review; no live installation success.",
+      "INSTALL-HTTP-03: missing receipt metadata fixed; coordinator review-document checksum inconsistency corrected by restoring exact pinned copies. All localchecksPASS; fixed confirmation pending before live retry.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -1033,7 +1040,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Obtain metadata/bundle acceptance, then open fresh private upload/password attempt under retained owner retry approval.",
+    "next_action": "Obtain repaired-bundle acceptance, then open fresh private file-upload/password terminal under existing owner retry approval.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": true,
     "pi_activity": "Private staging file uploaded previously. Fresh scoped readonly22:20UTC verified both original source hashes/websiteunchanged and no updatehelper running. No successful application update, USB/network/credential change or hardware qualification.",
@@ -1975,9 +1982,9 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R11 metadata dependency restored; targeted artifact review",
-      "package_preparation_attempts": 11,
-      "review_attempts": 8,
+      "status": "exact original review pins restored; all localchecksPASS, independentconfirmationpending",
+      "package_preparation_attempts": 12,
+      "review_attempts": 9,
       "maximum_attempts": 2,
       "execution_attempts": 2,
       "package_test_passed": 81,
@@ -1993,10 +2000,10 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 9,
+      "continuation_implementation_attempts": 10,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 7,
+      "continuation_review_attempts": 8,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
@@ -2030,7 +2037,8 @@
       "r9_independent_EROFS": 25,
       "r10_helper_passed": 47,
       "r10_transport_passed": 11,
-      "r11_artifact_checks_passed": 12
+      "r11_artifact_checks_passed": 12,
+      "repaired_bundle_checks_passed": 12
     }
   },
   "operational_health": {
