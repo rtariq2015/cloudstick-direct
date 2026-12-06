@@ -804,15 +804,27 @@ class Handler(BaseHTTPRequestHandler):
                 elif stat.S_ISREG(info.st_mode):
                     pdf = parts[-1].lower().endswith(".pdf")
                     disposition = "inline" if pdf and parsed.query != "download=1" else "attachment"
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/pdf" if pdf else "application/octet-stream")
-                    self.send_header("Content-Length", str(info.st_size))
-                    self.send_header("Content-Disposition", disposition + "; filename*=UTF-8''" + quote(parts[-1], safe=""))
-                    self.send_header("Cache-Control", "no-store")
-                    self.send_header("X-Content-Type-Options", "nosniff")
-                    self.end_headers()
-                    with os.fdopen(os.dup(fd), "rb") as source:
-                        shutil.copyfileobj(source, self.wfile, 65536)
+                    source_fd = os.dup(fd)
+                    try:
+                        source = os.fdopen(source_fd, "rb")
+                    except (OSError, ValueError):
+                        os.close(source_fd)
+                        raise
+                    # Header writes can fail after partially committing the response.
+                    # From this point, abort rather than append an HTTP error to bytes.
+                    try:
+                        with source:
+                            self.send_response(200)
+                            self.send_header("Content-Type", "application/pdf" if pdf else "application/octet-stream")
+                            self.send_header("Content-Length", str(info.st_size))
+                            self.send_header("Content-Disposition", disposition + "; filename*=UTF-8''" + quote(parts[-1], safe=""))
+                            self.send_header("Cache-Control", "no-store")
+                            self.send_header("X-Content-Type-Options", "nosniff")
+                            self.end_headers()
+                            shutil.copyfileobj(source, self.wfile, 65536)
+                    except (OSError, ValueError):
+                        self.close_connection = True
+                        return
                 else:
                     self.send_error(403)
 

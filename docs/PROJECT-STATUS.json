@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T02:06:52Z",
+  "updated_at": "2026-12-06T02:25:35Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "All 49 inventoried source files reconciled and focused independent evidence review accepted. Source-access blocker closed; overall baseline remains provisional because of inherited defects, historical/helper gaps and separate qualification.",
+    "overall_status": "Bounded individual-download error integrity fix implemented locally; focused synthetic regressions pass. Candidate is NOT deployed; independent review and coordinator publication remain pending. Baseline remains provisional.",
     "source_version": {
-      "git_sha": "388746c2b87ae64dbf8fc73e27c826c6e864a680",
-      "sha_semantics": "Verified accepted local source-evidence commit at final-report preparation. The final reporting commit and remote PR head are resolved from PR metadata/history; no self-reference commit loop.",
+      "git_sha": "832342494e2c1dd71ce7a4a727f259b1cd08ba53",
+      "sha_semantics": "Verified clean base before this uncommitted local candidate fix; no current-head publication or review claimed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
-      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release."
+      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. Newly edited website candidate differs from the recovered reference; the dated 49-file source evidence does not describe this candidate as deployed."
     },
     "pull_requests": [
       {
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "No further source recovery or application workers active. Final publication receipt prepared; stop at owner review of the provisional baseline and PR after publication."
+      "Attempt 1/2: local individual-download failure integrity fix complete, awaiting one separate fixed read-only review by coordinator; no commit/push by worker."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -34,9 +34,11 @@
       "Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance.",
       "ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.",
       "R1 completed once: six source files (27,200 bytes) recovered privately and equal to both original exports and public candidate. The earlier 43 plus these six cover all 49 inventoried paths across two dated collections; five rollback references retained; no payload changes.",
-      "Independent fixed consultation accepted the exact 17-file evidence tree, committed as 388746c; no publication blockers. Final coordinator receipt is factual reporting, not a new whole-code review."
+      "Independent fixed consultation accepted the exact 17-file evidence tree, committed as 388746c; no publication blockers. Final coordinator receipt is factual reporting, not a new whole-code review.",
+      "Local candidate prepares download source before headers and aborts on header/stream failures without a second response; focused regression failed on original (3 failures, 1 error) and passes after fix."
     ],
     "remaining_work": [
+      "Independent review of this exact candidate, then coordinator-authorized publication; no merge or deployment.",
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
       "Historical handoff/start/import material, nested archive and legacy helper gaps remain explicit.",
       "Inherited defects need bounded fix scope; hardware qualification and deployment remain separate."
@@ -78,6 +80,13 @@
         "evidence_class": "local_existing_provenance_test_plus_integrity_mapping_checks",
         "source_sha": "7258160a09c430e38ca0870fa6d6163a83470b29",
         "details": "Payload inventory/checksums/syntax/pins PASS; 49 current + 5 rollback session/hash mappings and 6 new exact candidate bytes PASS. Existing provenance 1 test passed; full unchanged 35 pass/1 skip not rerun. No behavioral/device/hardware test."
+      },
+      {
+        "scope": "Individual-download candidate fix",
+        "passed": 9,
+        "skipped": 0,
+        "evidence_class": "local_synthetic_behavior_and_provenance",
+        "details": "tests/test_baseline.py:8 tests including 8 download subcases; tests/test_provenance.py:1. Payload verifier PASS. Original regression:3 failures/1 error in dup,fdopen,mid-stream,partial-header subcases. No device tests or new full-suite claim."
       }
     ],
     "reviews": [
@@ -136,18 +145,18 @@
       "Concurrent writable-FAT snapshot/incomplete-read risk.",
       "Backup/recovery ownership, locking, admission and durability.",
       "Protected-listener status mismatch, catalog atime comparison.",
-      "Guardian rollback budget, maintenance queue/session and download-error integrity.",
+      "Guardian rollback budget, maintenance queue/session.",
       "Resource/capability/dependency gaps; physical qualification incomplete.",
-      "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred."
+      "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred.",
+      "Post-header download-error corruption fixed only in local candidate, review pending; concurrent writable-FAT consistency remains unresolved."
     ],
     "required_owner_approvals": [
-      "No further approval needed for the completed R1 read or included local reconciliation. Owner baseline and merge decisions remain.",
-      "New bounded fixes and separate hardware scopes; no deployment or release."
+      "Owner approved this bounded local download fix and focused regression/review; broader backlog, hardware, merge and deployment remain gated."
     ],
-    "next_action": "Owner reviews draft PR #2 with all 49 inventoried source hashes reconciled, the accepted source-evidence commit and remaining historical/helper/integrity limits. Stop here; no repeat source collection, additional sudo, old-budget reset, automatic fixes, merge or deployment.",
-    "suggested_owner_prompt": "Review the reconciled 49-file provisional baseline in PR #2 and its remaining historical, helper and integrity limitations. Prepare one bounded next essential-fix scope with acceptance criteria and existing attempt limits; no live changes or merge.",
+    "next_action": "Coordinator obtains one separate fixed read-only review of staged candidate, then handles existing authorized draft publication/reporting; no merge or deployment.",
+    "suggested_owner_prompt": "Review the bounded download candidate and its independent review result; retain separate approval gates for broader work, hardware and merge.",
     "pi_modified": false,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset.",
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged.",
     "pi_activity": "one explicitly approved administrator read of fixed source paths; no application, configuration, permission, service, network or image changes; normal SSH/sudo audit records possible"
   },
   "operational_health": {

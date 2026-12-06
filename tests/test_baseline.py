@@ -84,6 +84,74 @@ class Baseline(unittest.TestCase):
         import inspect
         self.assertNotIn('mount_time', inspect.getsource(web['Handler'].bulk_download))
 
+    def test_individual_download_failure_integrity(self):
+        from http.client import HTTPResponse, IncompleteRead
+        from http.server import BaseHTTPRequestHandler
+        from contextlib import ExitStack
+        web = runpy.run_path(str(WEB))
+        data = b'synthetic file content\n' * 7000
+        class Socket:
+            def makefile(self, *args):
+                return io.BytesIO(self.data)
+        class FailingSource(io.BytesIO):
+            def read(self, size=-1):
+                if self.tell():
+                    raise OSError('synthetic mid-stream failure')
+                return super().read(size)
+        with tempfile.TemporaryDirectory() as td:
+            shared = Path(td) / web['SHARED_FOLDER']; shared.mkdir()
+            (shared / 'fixture.pdf').write_bytes(data)
+            (shared / 'fixture.bin').write_bytes(data)
+            web['Handler'].do_GET.__globals__['MOUNT'] = td
+            real_stat = os.stat
+            def mounted(path, *args, **kwargs):
+                if path == '/mnt': return type('Mount', (), {'st_dev': -1})()
+                return real_stat(path, *args, **kwargs)
+            for mode in ('normal', 'binary', 'attachment', 'open', 'dup', 'fdopen', 'read', 'headers'):
+                with self.subTest(mode=mode), ExitStack() as stack:
+                    h = self.handler(web, '/fixture.pdf' + ('?download=1' if mode == 'attachment' else ''))
+                    if mode == 'binary': h.path = '/fixture.bin'
+                    h.request_version = 'HTTP/1.1'; h.requestline = 'GET /fixture.pdf HTTP/1.1'
+                    h.command = 'GET'; h.close_connection = False
+                    h.log_request = h.log_error = lambda *args: None
+                    for name in ('send_response', 'send_header', 'end_headers', 'send_error'):
+                        setattr(h, name, getattr(BaseHTTPRequestHandler, name).__get__(h))
+                    stack.enter_context(patch('os.stat', side_effect=mounted))
+                    if mode == 'open': stack.enter_context(patch('os.open', side_effect=PermissionError))
+                    if mode == 'dup': stack.enter_context(patch('os.dup', side_effect=OSError))
+                    if mode == 'fdopen': stack.enter_context(patch('os.fdopen', side_effect=ValueError))
+                    if mode == 'read':
+                        def failing_source(fd, *args):
+                            os.close(fd)
+                            return FailingSource(data)
+                        stack.enter_context(patch('os.fdopen', side_effect=failing_source))
+                    if mode == 'headers':
+                        def partial_headers():
+                            h.wfile.write(b'HTTP/1.0 200 OK\r\n')
+                            raise OSError('synthetic header-write failure')
+                        h.end_headers = partial_headers
+                    h.do_GET()
+                    wire = h.wfile.getvalue()
+                    if mode == 'headers':
+                        self.assertEqual(wire, b'HTTP/1.0 200 OK\r\n')
+                        self.assertTrue(h.close_connection)
+                        continue
+                    sock = Socket(); sock.data = wire
+                    response = HTTPResponse(sock); response.begin()
+                    if mode in ('open', 'dup', 'fdopen'):
+                        self.assertEqual(response.status, 503)
+                    else:
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.getheader('Content-Length'), str(len(data)))
+                        self.assertEqual(response.getheader('Content-Type'), 'application/octet-stream' if mode == 'binary' else 'application/pdf')
+                        self.assertTrue(response.getheader('Content-Disposition').startswith('attachment' if mode in ('binary', 'attachment') else 'inline'))
+                        if mode == 'read':
+                            with self.assertRaises(IncompleteRead) as error: response.read()
+                            self.assertEqual(error.exception.partial, data[:65536])
+                            self.assertTrue(h.close_connection)
+                        else:
+                            self.assertEqual(response.read(), data)
+
     def test_auth_missing_and_valid_and_changed_config(self):
         auth = runpy.run_path(str(PAYLOAD / 'opt/cloudstick-guardian/web_auth.py'))['authorized']
         provision = runpy.run_path(str(ROOT / 'installer/provision.py'))

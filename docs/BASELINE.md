@@ -1,5 +1,9 @@
 # Milestone 0 baseline — provisional
 
+## 2026-12-06T02:25:35Z — Candidate divergence after source reconciliation
+
+The newly edited individual-download website candidate is NOT deployed. The dated 49-file selected-original reconciliation below describes the recovered reference, not this edited website version. SOURCE-INVENTORY.json preserves original hashes and updates only the website candidate hash; DEPLOYED-INVENTORY.json remains unchanged.
+
 Recovered December 5, 2026, from 203 privately extracted regular export files.
 Fresh_Installer_V1 supplies the canonical `installer/payload` layout (49 files).
 Final_Update supplies website and Guardian. Atomic activation review remains
