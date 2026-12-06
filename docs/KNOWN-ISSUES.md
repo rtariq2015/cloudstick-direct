@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## Maintenance responsiveness source installed — 2026-12-06T12:23:56.621255Z
+
+Reviewed code `1760877` /b4099221 installedsourcec2998824, hash/syntaxPASS, originalownermode preserved/protectedbackup. Worker23passes, independent19passes/4baseline-temp-errors. One bounded job keeps requestloopavailable and prohibits overlap. No restart/socketactivation/livejob; sourceappliesnextnaturalstart, existingprocessversionunknown. Main16: **11 Pi-source fixes + 1 local installer fix; 4 open**.
+
 ## Maintenance responsiveness candidate — 2026-12-06T12:17:34.893990Z
 
 Local maintenance responsiveness candidate, attempt1/2: one non-daemon repair thread, busy admission until thread completion, serialized state I/O and joined exit. Event-driven synthetic focused5 plus accepted-job6, baseline8, diagnostics3 and provenance1 pass (23 total); verifier passes. Original focused5 fails (3 failures, 2 errors). No Pi access/change, restart, installation, commit or push; runtime maintenance version remains unverified. Separate fixed independent review pending; main16 remains ten Pi-source fixes plus one local installer fix and five open.
