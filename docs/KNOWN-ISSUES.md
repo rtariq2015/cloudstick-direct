@@ -1,5 +1,12 @@
 # Known issues and evidence gaps
 
+## 2026-12-06T22:23:59.126123Z — Authentication stop and source verification
+
+The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.
+
+Earlier dated readiness records below are historical.
+
+
 ## 2026-12-06T21:47:38.473122Z — R5 installation review accepted
 
 R5 protected installation package independently ACCEPTED FOR ONE BOUNDED INSTALLATION. Independent22selected+five supplemental memory tests passed with zero failures/errors/skips; implementation81passes remain separate. Runtime guards and owner private TTY authentication are still required. No installation has run yet. Accepted source is merged; one coordinated update will preserve private configuration, back up originals, briefly pause only the website, restore metadata and verify health. USB/network/credentials remain outside the update.

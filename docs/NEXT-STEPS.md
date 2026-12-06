@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-Accepted R8 private upload completed with validated size/checksum receipt. Fresh visible terminal has reached the actual sudo prompt and is waiting for owner private authentication. Application update is NOT yet confirmed installed; no success receipt. Only private staging directory/file have been created so far. Earlier R5 E2BIG attempt did not start SSH and remains retained. Independent file-transfer review accepted53memorypasses; worker27 and R5evidence separate. No public link/cloud sharing or USB/network/credential change.
+The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.
 
-Next: Enter password only at active actual sudo cue in the fresh terminal; coordinator then validates RESULT and scoped verification. Never type after STOP/shell return or replay uncertain installation.
+Next: Finish privacy-preserving updater compatibility correction and targeted review, then open a fresh password terminal. Do not type in the stopped terminal.
 
-Use the fresh Install CloudStick — private file terminal; keep password out of chat. Existing installation approval retained.
+Owner: wait for fresh terminal after compatibility review; password stays in terminal, never chat. Previous consumed guard retained.

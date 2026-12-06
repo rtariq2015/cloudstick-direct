@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-06T22:23:59.126123Z — Authentication stop and source verification
+
+The file-based attempt uploaded its verified private staging file, then stopped after three sudo prompts with no installation receipt. Owner requested another attempt. Scoped read-only verification at2026-12-06T22:20:04Z found no update process, both original application source hashes unchanged, and website active/running with expected HEAD401 challenge. Exact authentication failure cause is unknown. A newly observed private home-directory permission prerequisite would reject the current helper; a minimal privacy-preserving compatibility correction is being prepared before a fresh reviewed attempt. No blind replay or public permission widening.
+
+Earlier dated readiness records below are historical.
+
+
 ## 2026-12-06T22:11:21.856900Z — File-transfer review accepted
 
 R8 private file-transfer/loader package is independently ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION, with no blocking findings. Independent53memory tests passed; the existing27fixture tests could not run assertions because of read-only setup restrictions. Worker27focused passes remain separate; accepted R5 maintenance code is byte-identical. One fresh coordinated private upload and owner-TTY installation is next. No upload or Pi action yet; old E2BIG pre-exec attempt/guard preserved, no public/cloud sharing.
