@@ -8,7 +8,7 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage
 
 > **Development prototype — December 6, 2026**
 >
-> Existing USB storage, website and remote access have historical working-device verification. Eight tracked software fixes are installed on the Pi, one installer-tool issue is fixed, and seven main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
+> Existing USB storage, website and remote access have historical working-device verification. Nine tracked software corrections are installed on the Pi, one installer-tool issue is fixed, and six main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
 >
 > **Where to find current work:** development and status updates are collected in **draft PR #2**, on `rtariq2015/milestone-0-baseline`. The default branch stays unchanged until the owner approves a merge.
 
@@ -58,9 +58,9 @@ The original files stay on the Pi. Tailscale Funnel provides remote HTTPS access
 | Area | Current position |
 |---|---|
 | Source recovery | 49 selected original payload paths reconciled across two dated collections; not an atomic whole-device snapshot |
-| Confirmed software findings | **8 installed on Pi + 1 installer-tool fix; 7 open** — see [current status](docs/PROJECT-STATUS.md) |
-| Latest installed correction | Replay-safe rollback directory sync; code/pin hashes and syntax verified |
-| Automated validation | Latest installer correction: **11 passes, 1 privileged skip**; independent review accepted the scoped change |
+| Confirmed software findings | **9 source fixes installed on Pi + 1 installer-tool fix; 6 open** — see [current status](docs/PROJECT-STATUS.md) |
+| Latest installed correction | Accepted maintenance jobs survive response errors; source hash/syntax verified, effective on next natural process start |
+| Automated validation | Latest maintenance correction: **18 selected passes**; independent review accepted the scoped change |
 | External reviews | CodeRabbit and Pullfrog findings are recorded against their reviewed commits; no fresh current-head approval claimed |
 | Baseline publication | One open draft PR; no automatic merge or release |
 | Hardware acceptance | Physical backup, restoration and fresh installation remain unqualified |

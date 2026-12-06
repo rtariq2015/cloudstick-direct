@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## Maintenance accepted-job source installed — 2026-12-06T11:59:57.066002Z
+
+Reviewed code `7f3123b`, exacttree9e41685a, installed source9b4b6416 with hash/syntaxPASS, original owner/mode preserved and protected original backup. Worker18passes; independent14passes/4tempfixtureerrors, original six assertions reproduced. No restart/socketactivation/livejob; correction applies on next natural process start, existing process version unverified. Main16: **9 Pi-source fixes + 1 local installer fix, 6 open**. Blocking accept-loop still open.
+
 ## Maintenance accepted-job candidate — 2026-12-06T11:51:55.673241+00:00
 
 Local attempt1/2: accepted jobs survive response send/connection-close errors and run once through the existing repair path. Focused6, baseline8, diagnostics3 and provenance1 pass (18 total); verifier PASS. Original send/close cases remain pending with zero repair commands; original suite has six failing assertions/subcases across three methods. Auth, sessions, rate limit and allowlists unchanged. No Pi/network/real maintenance, commit/push or hardware acceptance; eight Pi-installed plus one published local installer-tool fix and seven open remain unchanged. Independent review pending; older CodeRabbit/Pullfrog results retain their SHA limits. Base ccae8268bec6f26ec6d9978c81e74115bc4bb5ea on existing PR2 branch.
