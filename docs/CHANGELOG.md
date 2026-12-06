@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-06T21:24:41.375610Z — Protected update review findings
+
+R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.
+
+Earlier dated entries below are historical.
+
+
 ## 2026-12-06T21:15:52.938852Z — Protected maintenance candidate ready
 
 Protected R3 maintenance candidate is implemented locally:61 tests passed, zero skips/failures/errors, including nine real local kernel lease/FD/inode methods and eight historical vulnerability reproductions. Root ownership/service effects remain simulated. Separate fixed independent package review is pending. No Pi/transport/install action occurred. Source remains accepted/merged; owner continuation applies to this two-file installation only, all earlier counters retained.

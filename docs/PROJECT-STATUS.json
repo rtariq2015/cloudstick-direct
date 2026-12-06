@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:15:52.938852Z",
+  "updated_at": "2026-12-06T21:24:41.375610Z",
   "development": {
-    "milestone": "Protected HTTP maintenance candidate ready; independent review",
-    "overall_status": "Protected R3 maintenance candidate is implemented locally:61 tests passed, zero skips/failures/errors, including nine real local kernel lease/FD/inode methods and eight historical vulnerability reproductions. Root ownership/service effects remain simulated. Separate fixed independent package review is pending. No Pi/transport/install action occurred. Source remains accepted/merged; owner continuation applies to this two-file installation only, all earlier counters retained.",
+    "milestone": "HTTP merged; targeted installation helper corrections",
+    "overall_status": "R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Fixed independent review of protected R3 maintenance package, total package review2/continuation review1."
+      "R4 scoped correction of final commit boundary and owned-lease cleanup/service ordering; independent review follows."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -935,10 +935,17 @@
         "finished_at": "2026-12-06T21:03:30.623042Z",
         "model_effort": "gpt-6-astra high/read-only/approval never; actual launch verified",
         "result": "Bounded lease/descriptor/temporary-ownership route judged implementable; real-kernel fixture validation and independent implementation review still required. Static reads only: no tests/edits/Pi/transport. Not execution or hardware acceptance."
+      },
+      {
+        "reviewer": "Protected maintenance package R3 fixed review",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Merged application baseline; findings concern private installation transaction only.",
+        "finished_at": "2026-12-06T21:22:58.736559Z",
+        "result": "BLOCKED High: final abort/deadline check before commit; pending lease-break release handling; recovery subprocess ordering before lease cleanup. Independent36passed/25EROFS fixture errors/seven memory scenarios; worker61passes separate. No Pi/transport or source edits."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-01 High: rejected R1 pathname/descriptor races. Final preparation2/2 produced evidence only; genuine concurrent-mutation exclusion unresolved. No safe package or Pi attempt; owner reassessment required.",
+      "INSTALL-HTTP-01: R3 transaction review blocked on commit cancellation and lease cleanup/service ordering; scoped R4 correction underway. No package accepted/executed.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -946,7 +953,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Finish fixed independent package review; if accepted use existing owner approval for one private terminal invocation, preserving private settings/backups/rollback and temporary metadata restoration.",
+    "next_action": "Reproduce the three R3 helper findings, correct them with focused regressions and owned-kernel lease tests, then obtain fixed independent review before one private owner-terminal installation.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1888,8 +1895,8 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R3 maintenance candidate ready for independent review",
-      "package_preparation_attempts": 3,
+      "status": "R3 review blocked; R4 three scoped corrections underway",
+      "package_preparation_attempts": 4,
       "review_attempts": 2,
       "maximum_attempts": 2,
       "execution_attempts": 0,
@@ -1906,12 +1913,16 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 1,
+      "continuation_implementation_attempts": 2,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
       "continuation_review_attempts": 1,
       "kernel_test_methods": 9,
-      "historical_vulnerability_reproductions_in_total": 8
+      "historical_vulnerability_reproductions_in_total": 8,
+      "review2_verdict": "BLOCKED",
+      "review2_passed": 36,
+      "review2_fixture_errors": 25,
+      "review2_supplemental_memory": 7
     }
   },
   "operational_health": {

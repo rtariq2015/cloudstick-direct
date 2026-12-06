@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-Protected R3 maintenance candidate is implemented locally:61 tests passed, zero skips/failures/errors, including nine real local kernel lease/FD/inode methods and eight historical vulnerability reproductions. Root ownership/service effects remain simulated. Separate fixed independent package review is pending. No Pi/transport/install action occurred. Source remains accepted/merged; owner continuation applies to this two-file installation only, all earlier counters retained.
+R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.
 
-Next: Finish fixed independent package review; if accepted use existing owner approval for one private terminal invocation, preserving private settings/backups/rollback and temporary metadata restoration.
+Next: Reproduce the three R3 helper findings, correct them with focused regressions and owned-kernel lease tests, then obtain fixed independent review before one private owner-terminal installation.
 
-Owner: no repeated approval required; enter password only in active terminal when ready. No USB/network/credential changes or blind replay.
+Existing owner continuation covers this work. No repeated approval or password entry needed while correction/review proceeds. USB/network/credentials unchanged; no blind replay.
