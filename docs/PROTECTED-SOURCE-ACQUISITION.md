@@ -48,5 +48,6 @@ source/full-acceptance gate and inherited findings are retained. No merge, live
 deployment, unrelated fixes or hardware qualification is implied.
 
 The source-access decision is complete; no repeated access approval is needed or
-requested. Next is final evidence review/publication and owner review of draftPR#2.
+requested. Focused independent evidence review accepted tree7b02d25c; final publication and
+owner review of draftPR#2 close this bounded scope.
 Acquiring six files does not establish production readiness or erase known defects.

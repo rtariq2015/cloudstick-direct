@@ -15,17 +15,17 @@ See [deployed provenance and limits](DEPLOYED-BASELINE.md). This does not establ
 whole-host/atomic snapshot completeness or behavioral qualification. No payload,
 installer logic, manifest, engine pin or application test changed.
 
-## Finish the current bounded reconciliation
+## Current bounded reconciliation completed
 
-Run relevant existing integrity/provenance checks, obtain one focused fixed-launcher
-independent review of the new mappings/status/privacy, then ordinary publication
-to the same branch/PR. Do not repeat the full unchanged code audit. The owner already
-approved this local continuation; no repeated permission prompt is needed.
-A genuine review failure beyond the remaining task budget stops dependent work.
+Relevant existing integrity/provenance checks passed. Fixed independent review accepted
+the 17-file source-evidence tree, committed as388746c, with no publication blockers.
+The final coordinator receipt records that result without another code-review loop.
+The approved publication remains on the same branch/draftPR. No additional protected
+read, application change or repeated owner permission is needed for this completed scope.
 
 ## Owner reviews the provisional baseline
 
-After that evidence is published, stop at the existing owner baseline/merge boundary.
+After publication, stop at the existing owner baseline/merge boundary.
 Source recovery is complete within the49-file inventory; full verified reproducibility
 and production readiness remain limited by historical/helper gaps, inherited review
 findings, skipped privileged fixture and separate hardware qualification.
