@@ -1,3 +1,95 @@
+# Consolidated baseline and file coverage
+
+Updated 2026-12-06T17:07:48.795367Z. Owner-accepted provisional source baseline is on main; PR2 merge3a3de898 preserves history. This pass changes documentation/reporting copy only.
+
+## Current coverage
+
+- Fixed read-only assessment read all 49 selected payload files; installer/provisioner/reporting tools;4activation-reference files and17test harnesses.
+- FreshPi: 43 stable hashes accounted for—38candidate,3original variants,1accepted privatewebsite,1accepted restore-pin format.6 known protected paths not retried.
+- Five allowlisted readable source directories showed no additional Python filenames outside inventory. Not a whole-host/atomic snapshot or execution acceptance.
+- Current local135 passed / 1 skipped.13 selected units nonfailed is not a complete functional/hardware pass.
+
+## File coverage
+
+Read means local sanitized source inspection. Codes: C=freshcandidate; O=freshoriginal variant; V=accepted privatewebsite; J=accepted restore-pin formatting; P=protected/notfresh, datedevidence only.
+
+<details>
+<summary>All 49 selected payload files</summary>
+
+| Payload path | Read | Purpose / deployed correspondence |
+|---|---|---|
+| `installer/payload/etc/systemd/system/cloudstick-backup-status.service` | Yes | Catalog publisher oneshot; C |
+| `installer/payload/etc/systemd/system/cloudstick-backup-status.timer` | Yes | Publisher scheduling; C |
+| `installer/payload/etc/systemd/system/cloudstick-clock.service` | Yes | Clock recovery service; C |
+| `installer/payload/etc/systemd/system/cloudstick-clock.service.d/guardian.conf` | Yes | Guardian status publication/access; C |
+| `installer/payload/etc/systemd/system/cloudstick-clock.timer` | Yes | Clock scheduling; C |
+| `installer/payload/etc/systemd/system/cloudstick-clock.timer.d/interval.conf` | Yes | Clock interval override; C |
+| `installer/payload/etc/systemd/system/cloudstick-direct-refresh.service` | Yes | Mount refresh service; C |
+| `installer/payload/etc/systemd/system/cloudstick-direct-refresh.timer` | Yes | Refresh scheduling; C |
+| `installer/payload/etc/systemd/system/cloudstick-direct-ui.service` | Yes | Website launch/configuration; O |
+| `installer/payload/etc/systemd/system/cloudstick-gadget.service` | Yes | Writable mass-storage gadget; C |
+| `installer/payload/etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf` | Yes | Desktop-mode startup guard; P |
+| `installer/payload/etc/systemd/system/cloudstick-guardian.service` | Yes | Guardian execution; C |
+| `installer/payload/etc/systemd/system/cloudstick-guardian.service.d/recovery.conf` | Yes | Recovery configuration; C |
+| `installer/payload/etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf` | Yes | Guardian timeout allowance; C |
+| `installer/payload/etc/systemd/system/cloudstick-guardian.timer` | Yes | Guardian scheduling; C |
+| `installer/payload/etc/systemd/system/cloudstick-maintenance.service` | Yes | Restricted maintenance process; C |
+| `installer/payload/etc/systemd/system/cloudstick-maintenance.socket` | Yes | Socket activation/permissions; C |
+| `installer/payload/etc/tmpfiles.d/cloudstick-direct.conf` | Yes | Runtime directories/permissions; O |
+| `installer/payload/home/pi/cloudstick-direct-v2/server.py` | Yes | HTTP/auth/UI/downloads/diagnostics; V; embedded CSS/JS read |
+| `installer/payload/opt/cloudstick/desktop_mode.py` | Yes | Desktop transition/guard; P; missing helper dependency |
+| `installer/payload/opt/cloudstick-guardian/guardian.py` | Yes | Health aggregation/public probe; O |
+| `installer/payload/opt/cloudstick-guardian/storage_manager.py` | Yes | Storage status adapter; C |
+| `installer/payload/opt/cloudstick-guardian/web_auth.py` | Yes | Credential/authentication utility; C |
+| `installer/payload/opt/cloudstick-guardian/wifi_controller.py` | Yes | Bounded Wi-Fi trial/rollback; C; physical behavior unqualified |
+| `installer/payload/opt/cloudstick-guardian/wifi_decision.py` | Yes | Wi-Fi decision policy; C |
+| `installer/payload/opt/cloudstick-guardian/wifi_selection.py` | Yes | Eligible-profile selection; C |
+| `installer/payload/opt/cloudstick-maintenance/server.py` | Yes | Sessions/job execution/socket service; P; installed receipt retained |
+| `installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py` | Yes | FAT reconstruction laboratory; C; historical physical evidence |
+| `installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py` | Yes | Service capture/masking/restoration; C; later mode correction |
+| `installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py` | Yes | Legacy offline preparation/recovery; C; accepted HTTP/locking fixes |
+| `installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py` | Yes | Offline backup transaction/recovery; C; current physical flow unverified |
+| `installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json` | Yes | Executor dependency pins; C |
+| `installer/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py` | Yes | Backup archive implementation; C |
+| `installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py` | Yes | Isolated backup integration fixtures; C; not run here |
+| `installer/payload/opt/cloudstick-storage/backup_catalog.py` | Yes | Inventory/receipt/checksum handling; C |
+| `installer/payload/opt/cloudstick-storage/backup_manager.py` | Yes | Legacy compressed-backup management; C; UI operations disabled |
+| `installer/payload/opt/cloudstick-storage/compressed_recovery.py` | Yes | Compressed-image recovery helpers; C; current operation unverified |
+| `installer/payload/opt/cloudstick-storage/coordinator.py` | Yes | Locks/state/service verification; C; redirect finding below |
+| `installer/payload/opt/cloudstick-storage/file_backup.py` | Yes | Disposable backup/restore laboratory; C; historical results scoped |
+| `installer/payload/opt/cloudstick-storage/publish_backup_status.py` | Yes | Published catalog status; C; publication is not integrity verification |
+| `installer/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py` | Yes | Reconstruction candidate core; C |
+| `installer/payload/opt/cloudstick-storage/restore-release-v1/pins.json` | Yes | Restoration dependency pins; J |
+| `installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py` | Yes | Separate 16 GiB candidate creation; C; no live activation |
+| `installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py` | Yes | Reconstruction fixtures; C; fake image/mount effects |
+| `installer/payload/opt/cloudstick-storage/storage_core.py` | Yes | Storage admission/identity/shared guards; C |
+| `installer/payload/usr/local/lib/cloudstick/clock_recovery.py` | Yes | TLS-backed clock recovery; P |
+| `installer/payload/usr/local/lib/cloudstick/publish_clock.py` | Yes | Clock status publication; P |
+| `installer/payload/usr/local/sbin/cloudstick-direct-refresh` | Yes | Locked read-only remount; P; no host-write exclusion |
+| `installer/payload/usr/local/sbin/cloudstick-maintenance` | Yes | Privileged approved-operation helper; C; no invocation here |
+
+</details>
+
+## Historical completed physical milestones
+
+| December 2 milestone | Already completed result | Evidence |
+|---|---|---|
+| V0.3.1 | Physical disposable backup/restore: 5 files, byte-identical restore, original unchanged. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7355385156) |
+| V0.4 | Physical 256 MiB reconstruction: 5 files / 3 directories, FAT metadata and failure rejection. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7355977000) |
+| V0.5 | Physical disposable activation/rollback, 4 interruption boundaries; no real power loss. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7356471703) |
+| V0.6/V0.7 | 32 abrupt-child fixtures; dummy-systemd mask/restore and 9 partial-mask cases. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7356677881) |
+| V0.8.1 timer | Physical disposable timer-order test after V0.8 stopped safely. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7358355943) |
+| V0.8.1 rehearsal | Actual offline rehearsal restored services/original identity; no image-content hash or power-loss test. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7358861349) |
+| V0.9 preparation | Emergency 4 GiB copy byte-identical; separate copy repaired; 16 GiB candidate prepared. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7360948776) |
+| V1.0 expansion | One-time production 4 → 16 GiB expansion/services restored; original retained. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810) |
+
+## Current disposition
+
+Originalboard14closed/twoopen. Additional static findingsA-01/A-02 await bounded owner scope. Reporting copy issueR-01 is corrected here. No new engine, application/Pi fix or full HTTP  retry. See [status](PROJECT-STATUS.md), [findings](KNOWN-ISSUES.md), [tests](TESTING.md).
+
+<details>
+<summary>Earlier provenance, source and acceptance records</summary>
+
 # Milestone 0 baseline — provisional
 
 ## Owner-accepted provisional baseline — 2026-12-06T16:03:36.907218Z
@@ -29,8 +121,8 @@ as complete production or hardware qualification. Nothing is merged.
 
 | Area | Verified outcome | Evidence limit |
 |---|---|---|
-| Source recovery | All49 selected original payload paths reconciled across two dated collections; sanitized source and installer preserved in PR2 | Not a simultaneous whole-device snapshot |
-| Main issue board | 14 closed:13 Pi-installed source corrections and1 local installer correction | FAT consistency and overall HTTP lifetime remain open |
+| Source recovery | All 49 selected original payload paths reconciled across two dated collections; sanitized source and installer preserved in PR2 | Not a simultaneous whole-device snapshot |
+| Main issue board | 14 closed:13 Pi-installed source corrections and 1 local installer correction | FAT consistency and overall HTTP lifetime remain open |
 | Additional safeguards | Public header/body input protection and observed-change download checks reviewed and installed | Partial risk reduction; no snapshot/completion or whole-request guarantee |
 | Latest scoped local validation | 36 selected tests passed, payload/status/provenance/diff checks passed | Not a fresh rerun of every historical test group |
 | Latest independent code review | Exact guarded-download tree accepted;22 methods and30 supplemental memory scenarios passed;4 original behaviors reproduced |14 methods blocked by sandbox temporary-fixture restrictions,28 environment-error records; worker36pass separate |
@@ -98,7 +190,7 @@ Private inventory preserves all exported member hashes and mtimes. Initial remot
 enumeration stopped at access denials. A later owner-authorized, bounded read-only
 collection recovered 43 current payload files and five rollback references. A separately
 approved one-time administrator export recovered the remaining six at
-2026-12-06T01:47:22.858787Z. All49 inventoried file hashes match their selected
+2026-12-06T01:47:22.858787Z. All 49 inventoried file hashes match their selected
 original exports across these dated collections, including Final Update website/Guardian.
 The new six also exactly match the sanitized candidate, so no payload changed.
 This is not a simultaneous/full-host snapshot or a release qualification. See the per-file
@@ -140,3 +232,5 @@ Historical 30.76 GiB free disk, 187 MiB available RAM, 12 GiB cleanup and zero f
 services are observations from prior reports, not current measurements. Historical
 backup8/restoration6/activation6/installer8 claims total 28 tests; this run records
 27 passing and one skipped across those groups. Source presence is not completion.
+
+</details>

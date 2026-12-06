@@ -46,7 +46,7 @@ def render(data):
     if not d['next_action'] or not d['suggested_owner_prompt']:
         raise ValueError('Next action and owner prompt are required')
     prs = '; '.join(f"[PR #{p['number']}]({p['url']}) {p['state']} / "
-                    f"{'DRAFT' if p['draft'] else 'ready'} → {p['base_branch']}"
+                    f"{'DRAFT' if p['draft'] else ('MERGED' if p.get('merged') else 'not draft')} → {p['base_branch']}"
                     for p in d['pull_requests'])
     reviews = '; '.join(f"{r['reviewer']} ({r['reviewed_sha'][:7]}): {r['result']}"
                         for r in d['reviews'])
@@ -56,7 +56,7 @@ def render(data):
                      for t in d['automated_tests'])
     rows = [
         ('Latest verified project commit', f"`{source['git_sha']}` — {source['sha_semantics']}"),
-        ('Authorized branch / active PR', f"`{source['branch']}`; {prs}; nothing merged"),
+        ('Current branch / PR record', f"`{source['branch']}`; {prs}"),
         ('Active tasks', '; '.join(d['active_tasks'])),
         ('Completed tasks', '; '.join(d['completed_work'])),
         ('Remaining tasks', '; '.join(d['remaining_work'])),
@@ -83,8 +83,8 @@ def render(data):
               'Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/unknown values and reviewer SHAs; '
               '[next steps](NEXT-STEPS.md), [changelog](CHANGELOG.md), [known issues](KNOWN-ISSUES.md), '
               '[deployed evidence](DEPLOYED-BASELINE.md) and [integration assessment](STATUS-INTEGRATION.md) for detail.', '',
-              'Until owner-approved merge, use this file on the authorized PR branch, not stale main-only documentation. '
-              'Resolve the reporting commit from GitHub file history or [live PR commits](https://github.com/rtariq2015/cloudstick-direct/pull/2/commits); '
+              'Use the branch recorded above for current documentation; merged PRs remain historical records. '
+              'Resolve the reporting commit from GitHub file history; '
               'its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.', '', END]
     return '\n'.join(parts)
 

@@ -2,110 +2,79 @@
 
 **A USB drive for your equipment. A protected website for your files.**
 
-CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage device with remote, read-only browser access. Compatible equipment saves files as it would to a USB stick; authorized users browse and download them without installing CloudStick software on the host.
+CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB storage with authenticated, read-only browser access. The computer saves normally; authorized users browse and download individual files or ZIPs without client software.
 
-[Latest project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Merged baseline PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
+[Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
-> **Development prototype — December 6, 2026**
->
-> Existing USB storage, website and remote access have historical working-device verification. Thirteen tracked software corrections are installed on the Pi, one installer-tool issue is fixed, and two main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
->
-> **Accepted source baseline:** the owner accepted the provisional baseline and [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) is merged into `main`. Current status and source are available here. This is not a production release.
+> The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
 
-## A look at the website
+## See the existing website
 
-![CloudStick Direct overview, captured during the authorized December 6 website review](docs/website-review/overview-desktop.png)
+![CloudStick Direct overview — sanitized December 6 observation](docs/website-review/overview-desktop.png)
 
-*Sanitized screenshot from the existing website. It shows a dated observation, not live device health.*
+A dated screenshot, not live health telemetry.
 
 <details>
-<summary>See Storage Manager on desktop and mobile</summary>
+<summary>Storage Manager on desktop and mobile</summary>
 
-![Storage Manager on desktop](docs/website-review/storage-desktop.png)
+![Storage Manager desktop](docs/website-review/storage-desktop.png)
 
-<img src="docs/website-review/storage-mobile.png" alt="Storage Manager on a mobile screen" width="320">
+<img src="docs/website-review/storage-mobile.png" alt="Storage Manager mobile" width="320">
 
 </details>
 
-## How it works
+## Everyday use
+
+1. Connect the configured, powered Pi to an authorized USB host.
+2. Save files using the normal USB-storage workflow.
+3. Open the privately configured website address and sign in.
+4. Browse Files, download individually, or select files for a ZIP.
+
+Stored files are read-only through the website. Normal USB stays writable; safe release/disconnection is for offline maintenance, not an everyday download requirement.
+
+## What is already done
+
+- Existing website, browsing, authentication, diagnostics and conventional USB architecture preserved.
+- Source/installer consolidated; 13 Pi-source corrections and 1 installer correction completed.
+- Partial input/download safeguards installed; normal individual and one-file ZIP checks passed.
+- Historical disposable backup/restore, reconstruction, rollback/service/timer/rehearsal and one-time 4 → 16 GiB expansion recorded as completed within their scopes.
+- Latest local refresh: **135 passed, 1 root-only skip**. [Commands, versions and limits](docs/TESTING.md).
+- All 49 selected payload files reviewed; 43 fresh Pi hashes accounted for, 6 protected paths rely on dated evidence. [Coverage](docs/BASELINE.md).
+
+## What needs attention
+
+Two new source cases await bounded fixes: ZIP partial-header error handling and redirect-following verification checks. Writable-FAT consistency and overall request duration remain known limitations. Current full-workflow and fresh-device qualification gaps are recorded separately.
+
+See [focus](docs/NEXT-STEPS.md) and [findings](docs/KNOWN-ISSUES.md). Completed labs are not automatically repeated.
+
+## How the pieces fit
 
 ```mermaid
 flowchart LR
-    A["Authorized USB host"] -->|"Saves files normally"| B["Pi Zero 2 W<br/>Virtual USB storage"]
-    B -->|"Read-only file access"| C["Password-protected website"]
-    C -->|"HTTPS through Tailscale Funnel"| D["Authorized browser"]
+    A[Authorized USB host] -->|Writes files| B[Pi USB storage]
+    B -->|Read-only view| C[Authenticated website]
+    C -->|HTTPS through Tailscale Funnel| D[Authorized browser]
 ```
 
-The original files stay on the Pi. Tailscale Funnel provides remote HTTPS access to the website; it is not a cloud backup service.
+Original files stay on the Pi. Funnel provides remote access, not cloud backup. Local locks/remounts and file-change checks cannot guarantee a coherent snapshot while the host writes.
 
-**Storage limitation:** reading a host-writable filesystem does not guarantee a consistent snapshot. Files being written can be incomplete or change during a read. This remains an open issue; allow host writes to finish and use safe eject before offline maintenance.
+## Source and documentation
 
-
-The reviewed observed-change download safeguards are installed: individual downloads briefly sample selected-file metadata and stop detected incomplete/changing transfers; bulk downloads retain their existing change checks and give a retry response. USB stays connected and writable. These checks reduce risk; they do not establish a consistent snapshot or a reliable host-busy signal.
-
-## What is included
-
-| Component | Purpose | Evidence and limits |
-|---|---|---|
-| USB mass storage | Presents a writable USB drive to a compatible host | Historical 16 GiB working-device verification |
-| File browser | Browse original files; individual and bulk ZIP downloads | Historical user verification; new normal individual PDF and one-file ZIP download checks passed; concurrent-write consistency remains unverified |
-| Protected remote access | Existing authentication and HTTPS through Tailscale Funnel | Historical working-device observations |
-| Control Center and diagnostics | Display operational information and maintenance controls | Existing source and dated website observations; not continuous monitoring |
-| Wi-Fi Guardian and clock recovery | Monitor connectivity and attempt bounded recovery | Implemented; full captive-portal/failover qualification remains incomplete |
-| Storage Manager | Report capacity and backup status | Historical API/interface verification; not proof of a successful backup |
-| Backup and restoration | Create and reconstruct backups with guarded maintenance paths | Simulation tests and historical disposable-image backup/restoration PASS; current full-size workflow qualification incomplete; live restoration activation not enabled |
-| Fresh installer | Stage and provision the existing implementation | Local simulation evidence; fresh-device hardware qualification pending |
-
-## Current progress
-
-| Area | Current position |
+| Location | Purpose |
 |---|---|
-| Source recovery | 49 selected original payload paths reconciled across two dated collections; not an atomic whole-device snapshot |
-| Confirmed software findings | **13 source fixes installed on Pi + 1 installer-tool fix; 2 open** — see [current status](docs/PROJECT-STATUS.md) |
-| Latest installed safeguards | Header/body input limits and observed-change download checks; normal individual/ZIP downloads verified |
-| Scoped validation | Latest safeguards: **36 selected local passes**; independent review accepted,22 methods plus30 supplemental memory scenarios passed;14 methods blocked by sandbox fixtures |
-| External reviews | CodeRabbit and Pullfrog findings are recorded against their reviewed commits; no fresh current-head approval claimed |
-| Baseline publication | **Owner accepted; PR #2 merged into main**. No production release or new Pi change from merging |
-| Hardware acceptance | Physical backup, restoration and fresh installation remain unqualified |
+| [installer/payload](installer/payload) | Existing application/services/Guardian/storage/maintenance source |
+| [installer](installer) | Development installer/staging/provisioning/verifier |
+| [tests](tests) | Isolated focused regressions |
+| [reference/activation](reference/activation) | Disabled activation reference and disposable tests |
+| [Status](docs/PROJECT-STATUS.md) / [JSON](docs/PROJECT-STATUS.json) | Done, focus, versions and dated observations |
+| [Architecture](docs/ARCHITECTURE.md) / [baseline](docs/BASELINE.md) | Interactions, provenance and file coverage |
+| [Testing](docs/TESTING.md) / [changelog](docs/CHANGELOG.md) | Current results and completed historical work |
+| [Installation](docs/INSTALLATION.md) / [recovery](docs/RECOVERY.md) | Prerequisites, boundaries and recovery guidance |
 
-The [HTTP deadline policy](docs/HTTP-DEADLINE-PROPOSAL.md) is approved, but implementation stopped safely after two attempts without a code candidate. HTTP lifetime and writable-FAT consistency remain unresolved. A separately owner-approved input-only15s header/body mitigation has passed independent review and is installed on the Pi. Source hash, syntax, website service and authentication challenge were verified; it does not cap authentication, handler work or download lifetime.
+## Installation and maintenance
 
-Fixes are applied in small reviewed changes. A source-code installation, a passing simulation and a successful real-device operation are recorded separately. Read the timestamped [Markdown status](docs/PROJECT-STATUS.md) or [structured JSON status](docs/PROJECT-STATUS.json) for the latest evidence.
-
-## Using an existing device
-
-1. Power the configured Pi and connect its USB data port to an authorized, compatible host.
-2. Save files using the host's normal USB-storage workflow.
-3. Open your privately configured website address and sign in.
-4. Browse and download files through **Files**.
-5. Use **USB & Storage** and **Diagnostics** to view the available status information.
-
-Remote access requires connectivity. USB operation still depends on a powered, healthy Pi. Safe eject and host disconnection are required before offline maintenance.
-
-## Installation and recovery
-
-The reference device is a **Raspberry Pi Zero 2 W**, with a suitable microSD card, USB data cable, power and a compatible operating system. The documented deployment uses Debian 13/aarch64 and a 16 GiB virtual USB image; these are reference details, not a guarantee for every device.
-
-The installer is a development candidate. **Do not run it on an existing working device.** Start with [installation requirements and gates](docs/INSTALLATION.md), then [deployment](docs/DEPLOYMENT.md) and [recovery](docs/RECOVERY.md).
-
-A backup stored on the same microSD card cannot protect against physical card failure. Independent backup and recovery qualification remain necessary.
-
-## Project documentation
-
-| Start here | Technical reference |
-|---|---|
-| [Current status](docs/PROJECT-STATUS.md) | [Architecture](docs/ARCHITECTURE.md) |
-| [Next steps](docs/NEXT-STEPS.md) | [Baseline and provenance](docs/BASELINE.md) |
-| [Known issues](docs/KNOWN-ISSUES.md) | [Deployed-source reconciliation](docs/DEPLOYED-BASELINE.md) |
-| [Changelog](docs/CHANGELOG.md) | [Testing and evidence](docs/TESTING.md) |
-| [Roadmap](docs/ROADMAP.md) | [Security](docs/SECURITY.md) |
-| [Installation](docs/INSTALLATION.md) | [Deployment and operations](docs/DEPLOYMENT.md) |
-| [Recovery](docs/RECOVERY.md) | [External website review](docs/EXTERNAL-WEBSITE-REVIEW.md) |
-
-For ChatGPT or a future development session, begin with [Latest Project Update for ChatGPT](docs/PROJECT-STATUS.md#latest-project-update-for-chatgpt) and [PROJECT-STATUS.json](docs/PROJECT-STATUS.json). GitHub reports development status and dated operational evidence; it does not grant access to or control over the Pi.
+Do not run the fresh-device installer on an existing working Pi. Read installation/deployment instructions first. Full desktop helpers, current restoration activation and fresh-device qualification have explicit limits. A same-card backup cannot protect against card failure.
 
 ## Privacy and authorized use
 
-Use only with authorization from the equipment owner and network operator. Test with synthetic data. Keep passwords, tokens, private endpoints, patient information, actual USB contents and disk images out of this repository.
-
-CloudStick Direct is an independent personal development project. Public HTTPS and password protection alone do not establish regulatory compliance or production readiness.
+Use only with equipment-owner and network-operator authorization. Keep credentials, private endpoints, patient information, actual USB contents/images and confidential logs out of GitHub. Use synthetic fixtures. GitHub reports no live device control; no AI integration or new reporting service is installed.

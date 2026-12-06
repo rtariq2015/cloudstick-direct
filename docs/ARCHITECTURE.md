@@ -1,3 +1,40 @@
+# Existing CloudStick Direct architecture
+
+The USB host writes conventional FAT-backed mass storage. The Pi exposes a read-only filesystem view to the Python website; Funnel provides remote HTTPS to the protected listener. No mirror image, new storage engine, AI integration, database or reporting service is introduced.
+
+## Component interactions and status
+
+| Component | Status and established work | Remaining scope / evidence limit |
+|---|---|---|
+| Source recovery/publication | **Completed:** 49-file source consolidation; provisional PR2 accepted and merged. Thirteen original-board source corrections installed; one installer correction published. | Historical reconciliation of all 49 originals is not a fresh whole-device inventory. |
+| Website/auth/navigation | **Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6. | Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version. |
+| Downloads | **Implemented; narrow physical observation:** individual PDF length/markers and one-file ZIP CRC/equal contents passed at `2026-12-06T15:15:16.646537Z`. Input and observed-change guards installed. | No host-original comparison, semantic PDF rendering, concurrent-write/interruption qualification or snapshot guarantee. Additional ZIP header-error finding below. |
+| HTTP/resource protection | **Completed partial mitigation:** separate 15-second header/body input windows; existing ZIP size/traversal/time bounds. | **Open:** whole-request duration. Two source attempts exhausted; no automatic third attempt. Single-threaded HTTP and expensive authentication/diagnostics still compete for resources. |
+| Gadget/refresh/mount | **Implemented; dated observation:** writable gadget and active refresh timer; USB controller reported configured. | Pi locks/read-only remounts do not exclude host writes. No fresh image, filesystem-content or mount-integrity examination occurred. Preserve connected/writable normal operation. |
+| Funnel/remote boundary | **Implemented:** public authentication on protected listener; public maintenance POST refused; local controls have origin/host/token checks. Historical configuration evidence points Funnel at protected listener. | No fresh route/authentication configuration audit. Unauthenticated local listener must remain local. Challenge reachability alone is not authenticated application success. |
+| Guardian/Wi-Fi/probe | **Implemented; accepted corrections installed:** eligible-profile selection and bounded trial/rollback accounting. Timer observed active. | Real failover, rollback under network failure and captive-portal recovery remain unqualified. Saved-profile handling is not automatic captive-portal login. |
+| Clock | **Implemented; dated service evidence:** HTTPS observations, agreement/offset checks, status publication; timer active. | Two clock source files lack fresh hashes. Timer/service success does not establish current clock accuracy or failure recovery. |
+| Maintenance/socket/permissions | **Implemented:** separate account/socket, authentication, bounded job execution and overlap protection; accepted source-install receipts. | Fresh service inactive/socket listening. Protected source not freshly hashed; no runtime job tested. Installer leaves repair unprovisioned; deployed credential configuration was not inspected. |
+| Historical backup/recovery | **Historical physical PASS:** V0.3.1 disposable backup/restore; V0.4 FAT reconstruction; subsequent V0.5/V0.7/V0.8.1 physical fixtures/rehearsals. | These are real completed results within their dated scopes, not current Backup V1 end-to-end acceptance. |
+| Historical expansion | **Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion. | Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established. |
+| Backup V1/catalog/publisher | **Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing. | Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown. |
+| Restoration/activation | **Implemented candidate construction; activation disabled/reference-only.** Candidate checks and activation/rollback fixtures exist. | Current fixed-16-GiB reconstruction plus activation integration lacks end-to-end acceptance. Reference atomic-exchange tests do not prove production activation or power-loss behavior. |
+| Desktop/installer/dependencies | **Partial:** fresh-device preparation/commissioning and staging safeguards implemented; desktop startup guard present. | Full desktop transition imports uncaptured helpers. Fresh-device installation unqualified; existing-device upgrade unsupported. Dependency evidence does not authorize installation. |
+| Status/tests/reviews | Consolidation complete; 135 local tests passed/1 root-only skip; 49 payload files read. | Source review, local tests and historical physical work remain separate evidence. Historical bot reviews are not fresh approval. |
+
+## Operating boundaries
+
+- USB stays connected/writable. Pi-local locks/remounts and metadata guards do not exclude host writes or create a snapshot.
+- Public file access is authenticated; remote maintenance POST is refused. Local administration and privileged socket jobs have separate checks.
+- Backup/recovery uses offline admission, locks, durable journals and code pins. Installed source is not acceptance of every current physical operation.
+- Historical one-time expansion and current disabled restoration activation reference are separate components/versions.
+- GitHub records development and dated sanitized observations; it has no device-control bridge or live collector.
+
+[Findings](KNOWN-ISSUES.md), [file coverage](BASELINE.md), [test/evidence classes](TESTING.md).
+
+<details>
+<summary>Earlier dated architecture assessments and candidates</summary>
+
 # Existing component interactions
 
 ## Installed safeguard receipt — 2026-12-06T15:00:12.957896Z
@@ -118,3 +155,5 @@ Zero 2 W has limited RAM and I/O. Single-threaded public HTTP handling, expensiv
 PBKDF2, ZIP staging and external diagnostics can compete with refresh and Guardian.
 Bulk export caps are 128 MiB / 500 entries, with bounded traversal/time. These
 limits reduce pressure but do not establish production concurrency performance.
+
+</details>

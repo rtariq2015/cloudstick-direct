@@ -1,3 +1,37 @@
+# Known issues and evidence gaps
+
+Updated 2026-12-06T17:07:48.795367Z. A-01/A-02 are static control-flow findings; no live failure was reproduced. Original 14-closed/two-open board is separate from these two additional application findings.
+
+## Current source findings
+
+| ID | Severity / status | Source evidence and effect |
+|---|---|---|
+| K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
+| K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
+| A-01 | Medium; new static finding | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) keep default redirects. An initial redirect then expected final 401/200 can satisfy the wrong endpoint; other safety predicates still apply. |
+| A-02 | Medium; new static finding | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) sets sent after end_headers returns; a caught partial-header exception can reach send_error503. Individual path remains fixed. |
+| R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
+
+## Capabilities and verification gaps
+
+- Current Backup V1 complete physical workflow/catalog state was not inspected. Historical disposable backup/restore and emergency copies remain completed evidence.
+- Current reconstruction/activation integration and fresh-device commissioning remain unqualified. Disabled activation reference is separate from historical storage expansion.
+- mtools has no installed query row and expected mcopy/mdir are absent. rsync/dosfstools are installed; expected administrative FAT tools exist despite unprivileged PATH omissions. No tool was installed/invoked.
+- Full desktop transition imports uncaptured helpers. Fresh installer deliberately leaves privileged browser repair unprovisioned and Guardian/clock timers disabled by default; the reference device's timers are enabled. Actual deployed credentials were not inspected.
+- Real captive-portal/failover and power-loss behavior remain specific gaps, not automatic tasks.
+- Six protected files were not freshly hashed. Dated source/install receipts remain; no consumed export was reused or denied path retried.
+
+## Closed work remains completed
+
+The original 13 Pi-source fixes and 1 installer-tool correction remain done. Stage09's earlier redirect fix and individual-download response fix cover different branches from A-01/A-02. Partial guards are installed; no full HTTP budget is reset.
+
+[Coverage](BASELINE.md), [current component status](PROJECT-STATUS.md), [test/history evidence](TESTING.md), [chronology](CHANGELOG.md).
+
+<details>
+<summary>Earlier dated findings and resolution snapshots</summary>
+
+Pending/candidate descriptions below preserve their original dates. They are not a second current work queue.
+
 # Open issues and missing evidence
 
 ## Provisional baseline accepted and merged — 2026-12-06T16:03:36.907218Z
@@ -341,3 +375,5 @@ Next: coordinator obtains separate fixed independent review of the staged tree; 
 Attempt1/2 stopped without application edits. The actual public wrapper accepted a modeled320-second request with10-second progress gaps; this is synthetic control flow, not a real socket timing result. Injecting a BaseException at the existing root ownership handoff registers the same FD for two closes. Other acquisition/cleanup windows need cancellation-safe design before an asynchronous alarm is suitable. No candidate, deployment, new bot review or hardware acceptance. Main16 remains13 installed source fixes +1 local installer +2 open. Baseline8/diagnostics3/provenance1 pass; payload verifier/status/diff pass. Verified base4f58209757d501304927409f6dc2350224dc8820, existing PR2 branch; no remote recheck. No Pi access/change in this task.
 
 Next: coordinator reassesses the smallest cancellation-safe ownership change before attempt2/2; no naive alarm wrapper publication.
+
+</details>

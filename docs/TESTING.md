@@ -1,3 +1,69 @@
+# Testing and completed verification
+
+## Current local refresh
+
+Source `2cd6373cc38b9a646e3320d9e12f5a4b331a0911`, completed 2026-12-06T16:45:43.873735Z: **135 passed, 1 root-only skip, 0 failures, 0 errors**. 136 methods across 21 separate test processes plus 2 checks; all 23 exits were 0. Laptop Python 3.12.3; isolated synthetic/disposable fixtures. Pi Python 3.13.5 was observed separately, without running the suite there.
+
+Successful subtests/reused self-test cases are not added to method totals. Skip: TestProvision.test_prepare_tree_in_disposable_root. No sudo/install/liveUSB/image/network/service operations or permission bypass. Test HEAD, tracked bytes and Git status were unchanged.
+
+The per-group commands below use portable repository-relative paths for any worktree-prefixed arguments; flags/counts match the executed commands. Run from the repository root. No production command is implied.
+
+| Command | Methods | Passed/check | Skip | Exit |
+|---|---|---|---|---|
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_backup_catalog.py -v` | 4 | 4 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_backup_ownership.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_backup_receipt_order.py -v` | 7 | 7 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_baseline.py -v` | 8 | 8 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_diagnostics_mount.py -v` | 3 | 3 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_download_changes.py -v` | 10 | 10 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_http_input_deadlines.py -v` | 14 | 14 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_installer_stage.py -v` | 3 | 3 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_legacy_operation_lock.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_legacy_recovery_http.py -v` | 4 | 4 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_maintenance_accepted_job.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_maintenance_responsiveness.py -v` | 5 | 5 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_provenance.py -v` | 1 | 1 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_rollback_durability.py -v` | 4 | 4 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_stage07_modes.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_wifi_budget.py -v` | 17 | 17 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tests/test_wifi_selection.py -v` | 4 | 4 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B installer/install.py verify` | check | PASS | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B installer/test_provision.py -v` | 8 | 7 | 1 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py installer/payload/opt/cloudstick-storage -v` | 8 | 8 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B reference/activation/test_activation.py installer/payload/opt/cloudstick-storage/storage_core.py -v` | 6 | 6 | 0 | 0 |
+| `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp python3 -B tools/render_project_status.py --check` | check | PASS | 0 | 0 |
+
+The subsequent documentation/reporting-copy update gets targeted renderer/schema/link/diff/privacy and unchanged 49-payload checks. The 135 methods remain attributed to the actual tested version, not falsely rerun after text edits.
+
+## Normal browser observation
+
+At 2026-12-06T15:15:16.646537Z: one PDF completed with listed byte count and expected markers. A one-file ZIP passed CRC and matched individual bytes. Local copies removed; no names/content/hash public. No host-original comparison, semantic PDF rendering or concurrent-write test.
+
+## Historical physical work already done
+
+| December 2 milestone | Already completed result | Evidence |
+|---|---|---|
+| V0.3.1 | Physical disposable backup/restore: 5 files, byte-identical restore, original unchanged. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7355385156) |
+| V0.4 | Physical 256 MiB reconstruction: 5 files / 3 directories, FAT metadata and failure rejection. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7355977000) |
+| V0.5 | Physical disposable activation/rollback, 4 interruption boundaries; no real power loss. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7356471703) |
+| V0.6/V0.7 | 32 abrupt-child fixtures; dummy-systemd mask/restore and 9 partial-mask cases. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7356677881) |
+| V0.8.1 timer | Physical disposable timer-order test after V0.8 stopped safely. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7358355943) |
+| V0.8.1 rehearsal | Actual offline rehearsal restored services/original identity; no image-content hash or power-loss test. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7358861349) |
+| V0.9 preparation | Emergency 4 GiB copy byte-identical; separate copy repaired; 16 GiB candidate prepared. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7360948776) |
+| V1.0 expansion | One-time production 4 → 16 GiB expansion/services restored; original retained. | [Owner record](https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810) |
+
+These are dated owner-reported physical results. Current release fixtures, historical expansion and current restoration activation have distinct versions/scopes; no generic repeat-lab task follows from a specific gap.
+
+## Review scope
+
+Fixed full-source assessor: gpt-6-astra/high/read-only, exit 0 at 2026-12-06T16:52:56.629701Z; 49 payload plus specified installer/reporting/reference/test sources read. It ran no tests and identified A-01/A-02 plus reporting copy issue. Separate testing worker supplied 135 passed / 1 skipped.
+
+Earlier guarded-download review: 22 methods + 30 supplemental memory scenarios passed, 4 original behaviors reproduced, 14 methods blocked/28 environment-error records. Those are separate from the new local run. Historical CodeRabbit/Pullfrog reviewed-SHA limits remain; no fresh bot approval/security/hardware certification.
+
+<details>
+<summary>Earlier dated commands and test records</summary>
+
 # Local validation — December 5, 2026
 
 ## Correction: disposable backup/restoration was already tested — 2026-12-06T16:33:42.370482Z
@@ -210,3 +276,5 @@ results are retained rather than represented as a new hardware or functional pas
 Final Guardian budget correction, implementation2/2: target activation requires the full existing30s command allowance after state I/O and again at the command boundary. Five-second/millisecond/below30s windows defer with no activation or rollback command; helper cap cannot truncate target activation. Focused17 + selector4 + provenance1 + baseline8 =30 passes; verifier PASS. Expanded tests failed on first candidate (17 methods, five failures). Controller140/trial80/reserve60, Guardian150 and service240 unchanged. Candidate only, no Pi access/change or installation; main board remains13 fixed/3 open. Independent review2/2 (including interrupted1) exhausted; completed review blocked first candidate tree7bb513e97e968e80cbebc27ef4b7b69d667107f1. Correction needs independent review but no automatic third implementation or new review task bypass. No current-head bot, runtime or hardware acceptance.
 
 `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_wifi_budget.py` covers exact30s admission, below-boundary and state-save consumption, helper admission at29.999s/expiry, ordinary success/failure/timeout/partial target and reserved restoration. Original main160s-before-rollback/210s-completion reproduction remains separate historical evidence above; it is not the first candidate boundary regression. All clocks, commands, state and locks are synthetic. NetworkManager cancellation is not proven by killing its client. Scheduler/process/filesystem stalls remain outside the cooperative bound.
+
+</details>

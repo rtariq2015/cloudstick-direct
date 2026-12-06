@@ -1,54 +1,19 @@
-# Baseline handoff
+# CloudStick Direct handoff
 
-## Owner-accepted provisional baseline — 2026-12-06T16:03:36.907218Z
+## Read current status first
 
-The owner accepted the documented **provisional source baseline** and authorized
-merging PR2. GitHub confirms [PR2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
-merged at 2026-12-06T16:02:06Z with merge commit
-`3a3de898bb0e833a4635b32f47b51fab8bb66bd4`, preserving the topic commit history.
-The accepted PR head was `8cd1a5981062d1c154c53e620f74ad9e77088cc8`.
-`main` is now the portable source/status baseline.
+Use main. Start with [Latest Project Update for ChatGPT](docs/PROJECT-STATUS.md#latest-project-update-for-chatgpt), [JSON](docs/PROJECT-STATUS.json), [file/component coverage](docs/BASELINE.md), [findings](docs/KNOWN-ISSUES.md), [testing](docs/TESTING.md) and [one focus list](docs/ROADMAP.md).
 
-Acceptance retains14closed/twoopen main findings, partial safeguards and all
-hardware/capability qualification limits in the summary below. It does not establish
-complete production qualification, a successful real backup/restoration or fresh
-installation, or elimination of concurrent-write/overall-HTTP limitations.
-No Pi operation, branch deletion, force push, protection bypass or release occurred
-as part of this merge. No current-head automated checks existed at the merge
-precheck; recorded scoped local/independent evidence and historical bot-review scope
-are unchanged. Further work requires a new bounded owner instruction.
+Consolidated review at source 2cd6373: 49 selected payload files read, 135 local tests passed/1 root-only skip/zero failures or errors, 23 commands. Fresh unprivileged Pi evidence: 43 stable hashes accounted for/6 known protected paths skipped, 13 selected units nonfailed. All application payloads and earlier accepted fixes remain unchanged. Historical disposable recovery/reconstruction/rollback/service/timer/rehearsal and one-time expansion results are preserved by version. Original 16-issue board: 14 closed, 2 open; two additional static application findings await a bounded decision. Reporting merge wording is corrected in this documentation pass. No application/Pi change, install, root access, hardware test or retry reset.
 
+## Work already done
 
-## Historical preparation and evidence
+PR2 accepted/merged; 13 Pi-source + 1 installer fixes; installed partial safeguards; normal PDF/ZIP checks. Historical December 2 backup/restore, reconstruction, rollback/systemd/timer/offline rehearsal and one-time 4 → 16 GiB expansion results remain completed by version. Do not erase them or turn them into generic repeat tasks.
 
-This file was created during Milestone 0 on December 5, 2026. No original
-HANDOFF.md, START_ORCA.txt or import_final_update.py was found in bounded laptop
-discovery. This is not a reconstruction of their contents.
+## Current focus and boundaries
 
-The implementation recovers the existing Fresh Installer layout with Final Update
-website/Guardian corrections. Read-only collection now confirms all49 inventoried
-selected original payload hashes across two dated collections, plus five rollback
-references. The six protected-source gaps are closed; all six also exactly match
-the public candidate. No application replacement was necessary. Overall acceptance
-remains provisional because historical material, known defects, installer capability
-gaps and physical qualification remain unresolved. See [deployed evidence](docs/DEPLOYED-BASELINE.md).
-Do not replace the working installation with this candidate.
+A-01/A-02 are additional static findings, not implemented fixes. Reporting merge wording is corrected. Connected/writable USB remains required, with residual consistency risk. Full-request HTTP attempts 2/2 stay exhausted. Historical labs are completed work, not an automatic test queue. New application/Pi/hardware operations require applicable bounded owner scope.
 
-Start with [baseline evidence](docs/BASELINE.md), [architecture](docs/ARCHITECTURE.md),
-[tests](docs/TESTING.md) and [remaining work](docs/ROADMAP.md). The coordinator retains
-private raw inventory and local test transcripts. The coordinator published baseline
-commit `a4ff665` in draft PR #2 after final independent review/privacy acceptance
-for a provisional public snapshot. No deployment or full acceptance followed.
-Future changes need explicit bounded owner scope.
+The coordinator sidecar/native ledger owns approvals, routes and persistent counters. Reread COORDINATOR.json/STATE.json/DECISIONS.jsonl at new approved tasks/compaction. Maximum 2 workers including couriers/uncertain processes; no nested agents; fixed read-only routes. No protected-source exception reuse, automatic old-budget reset or background daemon.
 
-Independent review 1 requested provenance timestamp and capability-warning
-corrections; attempt 2 applied them. [Review 2 accepted that exact snapshot](docs/REVIEW.md).
-Known gaps include uncaptured desktop installer helpers, deliberately unprovisioned
-browser repair authorization, rsync prerequisite and default-disabled Guardian/clock
-timers despite backup readiness requirements. Legacy recovery status handling,
-catalog atime comparison and concurrent FAT/HTTP availability risks remain unchanged
-and documented deployment blockers. Do not infer reviewer acceptance or deployment
-approval from completion of these corrections. CodeRabbit/Pullfrog reviews subsequently
-reported additional outstanding findings; Pullfrog's approval check failed. The
-current evidence-only update preserves payload and installer bytes, distinguishes
-deployed enabled timers from installer defaults, and does not implement review fixes.
+This handoff grants no Pi/service/USB/image/network/auth/credential mutation, dependency install, real backup/restore, hardware qualification or release. Current old candidate/approval records are historical. Preserve provenance and use synthetic fixtures; keep private source configuration, data, images, credentials and logs out of GitHub.
