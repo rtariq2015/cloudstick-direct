@@ -1,0 +1,10 @@
+[Unit]
+Description=CloudStick Direct Automatic Refresh
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=10s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

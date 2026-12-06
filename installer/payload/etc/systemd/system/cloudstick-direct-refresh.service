@@ -1,0 +1,7 @@
+[Unit]
+Description=CloudStick Direct USB Refresh
+After=cloudstick-gadget.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cloudstick-direct-refresh

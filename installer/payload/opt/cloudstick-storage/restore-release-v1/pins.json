@@ -1,0 +1,10 @@
+{
+  "backup-release-v1/backup_executor.py": "5ab79e991dc2ab84c0dc364d298ff8feb0ece0dd083db94f5baaec11d2a18f9d",
+  "backup-release-v1/backup_executor_pins.json": "1dfa27e93c379b9cfd4fafa2d3e3a6654aea6a5fe83210ad8ce609d3794e32d8",
+  "coordinator.py": "f9fa865488c14aa555b98e34ca89adcc60e0ccc49d9c74e7f7ddb2a131320e5f",
+  "storage_core.py": "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
+  "CloudStick_Storage_Stage04.py": "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
+  "CloudStick_Storage_Stage07.py": "1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3",
+  "CloudStick_Storage_Stage09.py": "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624",
+  "backup-release-v1/file_backup.py": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58"
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=CloudStick Internal Maintenance Socket
+
+[Socket]
+ListenStream=/run/cloudstick-maintenance.sock
+SocketUser=root
+SocketGroup=pi
+SocketMode=0660
+RemoveOnStop=yes
+Accept=false
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh CloudStick Backup Inventory
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=30s
+Unit=cloudstick-backup-status.service
+
+[Install]
+WantedBy=timers.target

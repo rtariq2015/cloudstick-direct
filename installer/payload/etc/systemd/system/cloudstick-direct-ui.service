@@ -1,0 +1,17 @@
+[Unit]
+Description=CloudStick Direct Modern Interface
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+Environment=CLOUDSTICK_SHARED_FOLDER=qualification
+ExecStart=/usr/bin/python3 /home/pi/cloudstick-direct-v2/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

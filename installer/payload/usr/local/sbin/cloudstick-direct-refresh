@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+exec 9</run/cloudstick-backup.lock
+flock -n 9 || exit 0
+
+test ! -e /var/lib/cloudstick-desktop/paused || exit 0
+
+test "$(systemctl is-active cloudstick.service)" = inactive || exit 0
+
+systemctl is-active --quiet cloudstick-gadget.service || exit 0
+
+if mountpoint -q /mnt/cloudstick_ro; then
+    if ! umount /mnt/cloudstick_ro; then
+        echo "USB busy; refresh deferred"
+        exit 0
+    fi
+fi
+
+mount -o ro,loop,noatime,uid=1000,gid=1000,fmask=0377,dmask=0277 /piusb.img /mnt/cloudstick_ro
+
+echo "USB refreshed successfully"
