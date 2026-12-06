@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T20:33:01.889263Z",
+  "updated_at": "2026-12-06T20:38:41.728801Z",
   "development": {
-    "milestone": "Cooperative HTTP merged; authorized Pi installation preparation",
-    "overall_status": "Owner explicitly approved merge and installation. PR #4 merged normally at2026-12-06T20:31:25Z as 4de75fc3fae1d213ab7f8f92969afa8834358267. The accepted cooperative HTTP source is on main; Pi installation has NOT occurred. Minimal private installation package preparation1/2 is underway, followed by separate fixed review and owner TTY authentication. No application correction or old-budget reset; implementation1/1 and review1/1 remain consumed. Prior87 worker passes/one skip and independent46 passes/41blocked methods/57 environment errors/one skip plus29 memory scenarios retain their exact source scope. CodeRabbit skipped draft; no fresh bot approval, Pullfrog not invoked. No Pi action in this merge/reporting step.",
+    "milestone": "HTTP merged; installation package ready for fixed review",
+    "overall_status": "PR #4 merged normally as4de75fc. Minimal two-source-file installation package R1 is prepared:43 synthetic tests passed, no real transport or Pi action. Fixed independent package review1/2 is next under retained owner install approval. Live preimages/unit/dependency/website readiness remain unknown until guarded execution. No source attempt reset; original cooperative implementation1/1 and review1/1 consumed, oldHTTP2/2 retained.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Prepare minimal two-source-file Pi update using existing accepted backup/rollback/transport; fixed independent package review before execution."
+      "Fixed independent installation package review1/2; no Pi operation until accepted."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -922,7 +922,7 @@
     "required_owner_approvals": [
       "Merge and bounded HTTP installation explicitly approved. No repeated permission prompt for these steps; owner private TTY authentication will be needed. Installer/release/hardware work remain outside scope."
     ],
-    "next_action": "Coordinator completes and independently reviews minimal installation package, then opens private owner terminal under retained install approval; no USB or network changes.",
+    "next_action": "Complete fixed package review, then open private owner terminal for the already-approved bounded installation if accepted; preserve backups/private settings and website-only restart.",
     "suggested_owner_prompt": "No new approval needed for this installation; enter the password privately only when the active terminal requests it.",
     "pi_modified": false,
     "pi_activity": "No Pi action in merge/reporting/package preparation. Prior A-01/A-02 installation verified19:14UTC; cooperative HTTP candidate not installed.",
@@ -1862,6 +1862,17 @@
       "guards": "installed observed-change and ZIP validation guards reduce detected failures only",
       "new_acknowledgement_required": false,
       "hardware_qualification_implied": false
+    },
+    "http_cooperative_installation": {
+      "status": "package R1 prepared; independent review pending",
+      "package_preparation_attempts": 1,
+      "review_attempts": 1,
+      "maximum_attempts": 2,
+      "execution_attempts": 0,
+      "package_test_passed": 43,
+      "package_test_skipped": 0,
+      "pi_modified": false,
+      "source_or_hardware_acceptance": false
     }
   },
   "operational_health": {
