@@ -1,6 +1,6 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T17:18:48.411860Z. A-01 remains a static finding; A-02 was reproduced synthetically and has a local candidate pending independent review/acceptance. No live failure was induced. Original 14-closed/two-open board is separate from these two additional application findings.
+Updated 2026-12-06T17:25:32.067675Z. A-01 remains open. A-02 has an independently accepted source fix in draft PR #3, not merged or installed on the Pi. Original two limitations remain separate.
 
 ## Current source findings
 
@@ -9,7 +9,7 @@ Updated 2026-12-06T17:18:48.411860Z. A-01 remains a static finding; A-02 was rep
 | K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
 | K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
 | A-01 | Medium; new static finding | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) keep default redirects. An initial redirect then expected final 401/200 can satisfy the wrong endpoint; other safety predicates still apply. |
-| A-02 | Medium; open candidate pending acceptance | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) originally set sent after end_headers; synthetic tests reproduced a second 503 attempt. Local candidate sets sent before send_response; separate independent review pending. Not Pi-installed. Individual path remains fixed. |
+| A-02 | Source fix accepted; draft PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Not merged or Pi-installed. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
 
 ## Capabilities and verification gaps

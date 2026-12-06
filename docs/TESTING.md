@@ -1,10 +1,10 @@
 # Testing and completed verification
 
-## A-02 local candidate — 2026-12-06T17:18:48.411860Z
+## A-02 source fix accepted — 2026-12-06T17:25:32.067675Z
 
-Implementation 1/2 is complete locally on branch `rtariq2015/zip-response-boundary`, based on `5d26c991cde5f27b27c801769d078bcabd7211dd`. Response-start state now precedes any ZIP response emission. Original synthetic reproduction attempted a second 503 after partial headers; candidate focused tests: **41 passed, 0 skipped, 0 failures/errors**, plus payload verification PASS. Historical 135 passed/1 root-only skip remains attributed to its earlier source. Separate independent review is pending (0/2); historical CodeRabbit/Pullfrog are not candidate approval. A-02 remains open until acceptance; candidate is not Pi-installed. A-01 deferred, original two limitations and exhausted whole-request HTTP 2/2 unchanged. No Pi access/change, deployment or merge.
+A-02 is accepted for scoped source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3). Source commit 3a75fe9810623345ad12d325fe9576d9bec89307 contains exact reviewed tree 1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b. Worker validation: **41 passed, zero skips/failures/errors**. Fixed independent review accepted with no scoped findings: **15 existing methods and nine memory scenarios passed**, three original failures reproduced; five ZIP methods were blocked before assertions by six temporary-directory environment errors. These results are separate. Historical 135 passed/one skip remains attributed to its earlier source. Implementation 1/2, review 1/2. No Pi access/change, deployment, hardware acceptance or merge. A-01 and original limitations/budgets remain unchanged.
 
-Next: coordinator obtains separate independent review and handles scoped publication; worker delivers staged changes only.
+Next: owner reviews draft PR #3; no automatic merge or Pi operation.
 
 Candidate commands (all exit 0, no skips): `python3 -B tests/test_bulk_response.py -v` (5), `python3 -B tests/test_baseline.py -v` (8), `python3 -B tests/test_download_changes.py -v` (10), `python3 -B tests/test_http_input_deadlines.py -v` (14), `python3 -B tests/test_diagnostics_mount.py -v` (3), `python3 -B tests/test_provenance.py -v` (1), `python3 -B installer/install.py verify` (PASS). New regression suite on original source: 5 methods, 3 failure records (partial-header method plus two header-start subtests), exit 1; three other methods passed. Candidate suite: all 5 methods passed. Renderer `python3 -B tools/render_project_status.py --write` and `--check` synchronize/validate reporting separately from method totals.
 
