@@ -1,6 +1,6 @@
 # Focus and roadmap
 
-Updated 2026-12-06T17:07:48.795367Z. This is the current priority list; old candidate proposals are not new tasks.
+Updated 2026-12-06T18:04:34.699107Z. This is the current priority list; old candidate proposals are not new tasks.
 
 ## Completed
 
@@ -8,8 +8,8 @@ Accepted main/source baseline; original 13 Pi-source + 1 installer fixes; partia
 
 ## Focus now
 
-1. A-02 ZIP partial-header boundary: bounded regression/fix/review if chosen.
-2. A-01 coordinator/provisioner redirects: exact-endpoint correction, pins and isolated tests if chosen.
+1. A-02 ZIP partial-header boundary: accepted source in draft PR #3; no merge or Pi installation.
+2. A-01 coordinator/provisioner redirects: local correction/pins/tests complete (38 passed/one root-only skip); separate independent review, then coordinator same draft PR #3 publication after acceptance.
 3. Select a capability/qualification gap only for an operation the owner needs. Check version/evidence first; no blanket repeat of historical labs.
 
 ## Limits and deferred work

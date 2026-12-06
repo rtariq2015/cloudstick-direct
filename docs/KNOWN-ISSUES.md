@@ -1,6 +1,6 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T17:25:32.067675Z. A-01 remains open. A-02 has an independently accepted source fix in draft PR #3, not merged or installed on the Pi. Original two limitations remain separate.
+Updated 2026-12-06T18:04:34.699107Z. A-01 has a local candidate awaiting independent acceptance. A-02 has an independently accepted source fix in draft PR #3, not merged or installed on the Pi. Original two limitations remain separate.
 
 ## Current source findings
 
@@ -8,7 +8,7 @@ Updated 2026-12-06T17:25:32.067675Z. A-01 remains open. A-02 has an independentl
 |---|---|---|
 | K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
 | K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
-| A-01 | Medium; new static finding | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) keep default redirects. An initial redirect then expected final 401/200 can satisfy the wrong endpoint; other safety predicates still apply. |
+| A-01 | Medium; local candidate, review pending | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) now reject redirects and close error responses locally. Original source synthetically accepted redirects to final401/200; candidate acceptance pending, other safety predicates preserved. |
 | A-02 | Source fix accepted; draft PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Not merged or Pi-installed. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
 

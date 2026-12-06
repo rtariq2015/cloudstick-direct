@@ -343,8 +343,12 @@ def verify_services_restored():
         results[unit] = service_status(unit) == "active"
 
     def http_status(port):
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+
         opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({})
+            urllib.request.ProxyHandler({}), NoRedirect()
         )
 
         try:
@@ -354,7 +358,8 @@ def verify_services_restored():
             ) as response:
                 return response.status
         except urllib.error.HTTPError as e:
-            return e.code
+            with e:
+                return e.code
         except OSError:
             return 0
 

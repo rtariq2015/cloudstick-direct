@@ -287,9 +287,15 @@ def prepare(manifest,origin):
     print('No Tailscale login, Funnel, privileged web repairs, or desktop switching enabled. See ../docs/INSTALLATION.md for local commissioning.')
 
 def http_status(port):
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
     try:
-        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:'+str(port)+'/',timeout=5) as r: return r.status
-    except urllib.error.HTTPError as e: return e.code
+        with urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect()).open('http://127.0.0.1:'+str(port)+'/',timeout=5) as r: return r.status
+    except urllib.error.HTTPError as e:
+        with e:
+            return e.code
     except OSError: return 0
 
 def commission(manifest,network_maintenance=False):
