@@ -1,6 +1,6 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T17:07:48.795367Z. A-01/A-02 are static control-flow findings; no live failure was reproduced. Original 14-closed/two-open board is separate from these two additional application findings.
+Updated 2026-12-06T17:18:48.411860Z. A-01 remains a static finding; A-02 was reproduced synthetically and has a local candidate pending independent review/acceptance. No live failure was induced. Original 14-closed/two-open board is separate from these two additional application findings.
 
 ## Current source findings
 
@@ -9,7 +9,7 @@ Updated 2026-12-06T17:07:48.795367Z. A-01/A-02 are static control-flow findings;
 | K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
 | K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
 | A-01 | Medium; new static finding | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) keep default redirects. An initial redirect then expected final 401/200 can satisfy the wrong endpoint; other safety predicates still apply. |
-| A-02 | Medium; new static finding | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) sets sent after end_headers returns; a caught partial-header exception can reach send_error503. Individual path remains fixed. |
+| A-02 | Medium; open candidate pending acceptance | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) originally set sent after end_headers; synthetic tests reproduced a second 503 attempt. Local candidate sets sent before send_response; separate independent review pending. Not Pi-installed. Individual path remains fixed. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
 
 ## Capabilities and verification gaps
