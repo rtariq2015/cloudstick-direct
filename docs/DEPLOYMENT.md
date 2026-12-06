@@ -1,5 +1,10 @@
 # Deployment gate and operations
 
+## Backup ownership guard installed — 2026-12-06T10:13:23.909904+00:00
+
+Reviewed3c977a2/tree329cc989 installed as executorSHA256 `6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8`; actual live pin manifest `3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0` changes only matching executor entry, preserving other live dependencies. Protected original pair retained; syntax/JSON/hash verified. Zero service actions/imports/backup/restore/journal or image operations.36selected local passes; independent acceptance with memory-fixture6 and supplemental4 plusdiagnostics3/provenance1 passes, normalownership fixtures temp-blocked. Diagnostics auth fixture now intercepts actualread_bytes, runtimewebsiteunchanged. Main16:4installed,1candidate-only,11open; nextsourceissue Stage07 mode admission.
+
+
 ## Diagnostics fix applied to running website — 2026-12-06T10:00:55.286123+00:00
 
 Reviewed1eebc00/f504tree installed as websiteSHA256 `398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7`; private settings/downloadfix retained, originalcodebackedup. Website-only restart verifiedactive/running and expectedunauthenticatedHEAD401; no rollback.16selectedlocaltests and4independentpasses; original3outagefailures reproduced synthetically. NoactualUSBoutage/full diagnosticssuite/filedownload orhardwaretest. Three main fixes installed; onecandidate-only and12open of16mainitems. Nonblockingtestauth read_bytes isolation cleanup queued with next scopedbackuptransactionownership fix.

@@ -1,5 +1,10 @@
 # Project changelog
 
+## Backup ownership guard installed — 2026-12-06T10:13:23.909904+00:00
+
+Reviewed3c977a2/tree329cc989 installed as executorSHA256 `6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8`; actual live pin manifest `3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0` changes only matching executor entry, preserving other live dependencies. Protected original pair retained; syntax/JSON/hash verified. Zero service actions/imports/backup/restore/journal or image operations.36selected local passes; independent acceptance with memory-fixture6 and supplemental4 plusdiagnostics3/provenance1 passes, normalownership fixtures temp-blocked. Diagnostics auth fixture now intercepts actualread_bytes, runtimewebsiteunchanged. Main16:4installed,1candidate-only,11open; nextsourceissue Stage07 mode admission.
+
+
 ## Backup ownership candidate — 2026-12-06T10:04:30.999628Z
 
 Backup automatic recovery now requires this invocation to have durably written PREPARING and the journal kind, operation ID and image identity to match. Synthetic original run: 6 tests, 5 failures (including identity subcases); candidate: ownership6, diagnostics3, baseline8, catalog4, provenance1, backup8 and restore6 all pass (36 total); installer verify passes. Diagnostics auth fixture now mocks read_bytes and asserts interception; website source unchanged. Local candidate only, independent fixed review pending; no new Pi access/change, publication or hardware acceptance. Backup attempt1/2 and diagnostics fixture attempt2/2; prior budgets unchanged.

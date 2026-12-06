@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T10:04:30.999628Z",
+  "updated_at": "2026-12-06T10:13:23.909904Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Three main fixes remain installed per dated receipts; backup ownership fix and legacy recovery HTTP remain candidate-only. Baseline provisional.",
+    "overall_status": "Four main fixes installed on Pi: download, diagnostics mount gate, catalog atime and backup rollback ownership. Source/pin verification complete with code backups; no actual backup/restore qualification. One recovery HTTP fix remains candidate-only; baseline provisional.",
     "source_version": {
-      "git_sha": "162498b669406cc7c9c6430b147afc5be7fb20a0",
-      "sha_semantics": "Last verified local commit before ownership candidate/report preparation; no remote recheck.",
+      "git_sha": "3c977a23be97a293124a372b4411d310fc7c569c",
+      "sha_semantics": "Exact accepted ownership code commit before factual installation receipt; final reporting head resolves from PR history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f and other candidate components are not implied installed; no unified installed Git SHA."
@@ -19,12 +19,12 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
+        "verified_head_sha": "3c977a23be97a293124a372b4411d310fc7c569c",
         "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Coordinator fixed independent review of staged backup ownership candidate; publication and any exact live source update remain coordinator tasks."
+      "Ownership installation and diagnostics test-only isolation complete; next confirmed Stage07 snapshot/load mode-admission issue."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -48,7 +48,8 @@
       "Catalog fix accepted exact501e4tree, committed65b21f8 and installed only backup_catalog.py on Pi. LiveSHA256 6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 and syntax verified, ownership/mode retained, original code backed up. No import/backup/restore/service action.",
       "Root diagnostics now dispatches before the unchanged USB mount/shared-folder gate in the local candidate. Original source returns503 in three synthetic cases (missing mount, permission failure, mounted root with missing shared folder); candidate returns200 with17 JSON results and zero USB descriptor opens. Focused3, baseline8 (including8 download subcases), catalog4 and provenance1 pass:16 tests; payload verifier passes. Diagnostic commands and status/staleness logic unchanged; subprocess, HTTP and system reads mocked. Attempt1/2; prior budgets unchanged. No Pi access/change, commit, push or deployment in this task. Candidate has no independent approval yet; historical CodeRabbit/Pullfrog reviews retain their original SHA limits. Last verified local SHA3cd1538e154f556b8f4caccf36fb6db858e5d02a on rtariq2015/milestone-0-baseline, draft PR2; no remote recheck. Website download fix remains deployed a61d8cfbd88642801daacc6b37ac9eb48662b48e9b74303d0d3c54b256d756da; catalog remains deployed6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24 from65b21f8; recovery47dc20f remains candidate-only. Dated49 original inventories remain historical; current device health unknown after snapshots. Next: coordinator obtains fixed independent review of the staged tree, then handles authorized publication and safe website update after acceptance; no merge or hardware qualification.",
       "Diagnostics gate-only fix accepted exactf504tree, committed1eebc00 and deployed with privateconfig/downloadfix preserved. InstalledwebsiteSHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; website-only restart, active/running, expected unauthenticatedHEAD401, originalcodebackup. No realmountoutage or diagnosticssuite induced.",
-      "Backup automatic recovery now requires this invocation to have durably written PREPARING and the journal kind, operation ID and image identity to match. Synthetic original run: 6 tests, 5 failures (including identity subcases); candidate: ownership6, diagnostics3, baseline8, catalog4, provenance1, backup8 and restore6 all pass (36 total); installer verify passes. Diagnostics auth fixture now mocks read_bytes and asserts interception; website source unchanged. Local candidate only, independent fixed review pending; no new Pi access/change, publication or hardware acceptance. Backup attempt1/2 and diagnostics fixture attempt2/2; prior budgets unchanged."
+      "Backup automatic recovery now requires this invocation to have durably written PREPARING and the journal kind, operation ID and image identity to match. Synthetic original run: 6 tests, 5 failures (including identity subcases); candidate: ownership6, diagnostics3, baseline8, catalog4, provenance1, backup8 and restore6 all pass (36 total); installer verify passes. Diagnostics auth fixture now mocks read_bytes and asserts interception; website source unchanged. Local candidate only, independent fixed review pending; no new Pi access/change, publication or hardware acceptance. Backup attempt1/2 and diagnostics fixture attempt2/2; prior budgets unchanged.",
+      "Accepted3c977a2 ownership guard installed as executor 6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8; updated only its matching live restore pin, actual pin manifest3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0. Other live entries preserved, original code/pin pair backed up, syntax/JSON/hash checked. No imports, real backup/restore, journals or service actions. Diagnostics auth fixture read_bytes interception fixed and reviewed."
     ],
     "remaining_work": [
       "Owner decision on the reconciled provisional baseline and any merge; no automatic merge.",
@@ -245,6 +246,14 @@
         "model_effort": "gpt-6.1-sol high;read-only;approvalnever",
         "finished_at": "2026-12-06T09:55:31.186977Z",
         "result": "ACCEPTED,no blockingapplicationfindings.4independentpasses+3expectedoriginaloutagefailures; worker16passes separate. Diagnosticbodybyte-identical, onlyrootdiagnostics bypassesUSB; file/auth/maintenanceboundariesretained. Nonblockingtestfixture read_bytes mockcleanup queued; revieweraddedmockduringvalidation. Nohardware/FATconsistency/mergeacceptance."
+      },
+      {
+        "reviewer": "Fixed independent ownership and auth-fixture review",
+        "reviewed_sha": "3c977a23be97a293124a372b4411d310fc7c569c",
+        "reviewed_tree": "329cc9898a9fd7d5682380d5d2cd8cfc32815960",
+        "model_effort": "gpt-6.1-sol high;read-only;approval never",
+        "finished_at": "2026-12-06T10:08:45.786260Z",
+        "result": "ACCEPTED,no blocking findings. Diagnostics3/provenance1 and verifier/status/diff passed. Ownership6 ordinary fixtures blocked by tempdir, then6 memory-only fixture passes reproduced original5 failures, plus4 supplemental passes. Worker36passes separate. No live/backup/hardware/merge acceptance."
       }
     ],
     "defects_and_blockers": [
@@ -265,16 +274,17 @@
       "Parent-directory groupwrite blocker CLOSED by direct verified permission correction; full preflight not rerun, other live readiness unproven.",
       "Download-response corruption CLOSED in live website with hash/service verification. No authenticated USB download or hardware qualification; concurrent FAT consistency remains open.",
       "Catalog atime false-change defect CLOSED in installed source; data identity/size/mode/ownership/linkcount/mtime_ns/ctime_ns checks retained. No production backup qualification.",
-      "Diagnostics mount-gate defect CLOSED in live website; syntheticoutagevalidation only, actualmount notchanged. Tinytestauth read_bytes isolation cleanup remains. Main16count:3installed,1candidate-only,12open."
+      "Diagnostics mount-gate defect CLOSED in live website; syntheticoutagevalidation only, actualmount notchanged. Tinytestauth read_bytes isolation cleanup remains. Main16count:3installed,1candidate-only,12open.",
+      "Backup rollback ownership CLOSED in installed source; before durable current-operation claim no automatic foreign-journal read/recovery. Matching owned operation and explicit recover preserved. No production backup or restoration qualification."
     ],
     "required_owner_approvals": [
       "Continued scoped software fixes approved; actual backup/restore/USB-image/network/auth changes, hardware qualification and merge/release remain separately gated."
     ],
-    "next_action": "Reproduce and fix backup executor attempting recovery of an older transaction after a rejected new request, using synthetic state/service mocks; also isolate diagnostics auth fixture from host credential reads. No actualbackup/restore.",
-    "suggested_owner_prompt": "No prompt needed for approved confirmed software work; coordinator continues and reports real blockers.",
+    "next_action": "Reproduce and fix Stage07 accepting snapshot unit modes that recovery load later rejects; disposable synthetic unit files only. No offline operation or service mutation.",
+    "suggested_owner_prompt": "No prompt needed for approved confirmed software fixes; coordinator continues until a genuine blocker.",
     "pi_modified": true,
-    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange.",
-    "pi_activity": "Website now includes both download and diagnostics code fixes with website-only restart/hash/challenge verification; catalogsource installed separately without service action. No actualUSBoutage, filedownload, diagnosticsuite, backup/restore, image/network/auth actions.",
+    "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change.",
+    "pi_activity": "Installed executor ownership guard and only actual corresponding pin entry, verified source syntax/JSON/hashes; original pair backed up, zero service or backup/restore actions. Website398d and catalog6ad source unchanged.",
     "live_website_deployment": {
       "observed_at": "2026-12-06T10:00:55.286123+00:00",
       "reviewed_code_commit": "1eebc00c60796628e1b6d078b7253fba0d24b5da",
@@ -306,10 +316,22 @@
     },
     "main_issue_counts": {
       "total": 16,
-      "fixed_installed": 3,
+      "fixed_installed": 4,
       "fixed_candidate_only": 1,
-      "open": 12,
+      "open": 11,
       "scope": "Main source-supported code/safety findings; excludes minor suggestions, missing historical material and hardware qualification."
+    },
+    "live_backup_ownership_deployment": {
+      "observed_at": "2026-12-06T10:13:23.909904+00:00",
+      "reviewed_code_commit": "3c977a23be97a293124a372b4411d310fc7c569c",
+      "installed_executor_sha256": "6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8",
+      "actual_pin_manifest_sha256": "3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0",
+      "other_live_pin_entries_preserved": true,
+      "original_code_pin_backup_retained": true,
+      "syntax": "PASS",
+      "service_actions": 0,
+      "real_backup_or_restore_executed": false,
+      "hardware_qualification": false
     }
   },
   "operational_health": {
@@ -517,6 +539,21 @@
         "current": false,
         "status": "snapshot_only",
         "limit": "Outage behavior tested synthetically; no USBunmount, full live diagnostics or authenticatedfiledownload performed."
+      },
+      {
+        "name": "installed_backup_ownership_guard",
+        "evidence_class": "owner_authorized_source_and_minimal_pin_verification",
+        "value": {
+          "executor_sha256": "6d56d94eed3044ddea928a29002c425a67a2bb430cc64fcf2499a3ae30d937a8",
+          "actual_pin_manifest_sha256": "3861e5c39b66ef2c121111365201434afcb44acce640c084ce7d2461d50c93c0",
+          "other_live_pin_entries_preserved": true,
+          "syntax": "PASS",
+          "service_actions": 0
+        },
+        "observed_at": "2026-12-06T10:13:23.909904+00:00",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Source/pin installed only; no module execution, backup/restore, journal/image operation or hardware qualification."
       }
     ],
     "historical_observations": [
