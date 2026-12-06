@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T11:31:04.385943Z",
+  "updated_at": "2026-12-06T11:34:23.911222Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
     "overall_status": "Seven confirmed software fixes installed on Pi; nine main findings remain open. Latest: Wi-Fi selector excludes ambiguous enabled profiles. Code hash and syntax verified; no Wi-Fi settings or service changes. Baseline remains provisional.",
     "source_version": {
-      "git_sha": "c2c31a8ffdf4bab4acd820b32f1b4912a559c067",
-      "sha_semantics": "Verified published code commit before this factual deployment receipt; reporting commit is available in PR history.",
+      "git_sha": "bcd643a81fa188df4e1093c5260858cabb3d72b1",
+      "sha_semantics": "Last verified local published base before uncommitted rollback durability candidate; no remote recheck in this local task.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
       "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA."
@@ -24,7 +24,7 @@
       }
     ],
     "active_tasks": [
-      "Coordinator closing Wi-Fi deployment reporting and continuing the next confirmed source defect."
+      "Rollback parent-sync durability candidate completed locally, attempt 1/2; independent review pending."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -293,7 +293,7 @@
     "required_owner_approvals": [
       "Continued scoped software code fixes approved. Actual backup/restore/USB-image/network/auth changes, activation, hardware qualification and merge/release remain separately gated."
     ],
-    "next_action": "Continue with the confirmed rollback parent-directory sync durability defect using disposable local fixtures; no live storage operation.",
+    "next_action": "Coordinator evaluates exact staged candidate and obtains separate fixed independent review before publication or any separately authorized minimal coherent installed source/hash update.",
     "suggested_owner_prompt": "No prompt needed for approved confirmed software fixes; coordinator continues until genuine blocker.",
     "pi_modified": true,
     "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged.",
@@ -387,6 +387,15 @@
       "maximum_attempts": 2,
       "reviewed_code_commit": "c2c31a8ffdf4bab4acd820b32f1b4912a559c067",
       "installed_observed_at": "2026-12-06T11:31:04.385943Z"
+    },
+    "rollback_durability_candidate": {
+      "prepared_at": "2026-12-06T11:34:23.911222Z",
+      "status": "local candidate only; not installed or independently reviewed",
+      "attempt": 1,
+      "tests": "38 passes, 1 root-only skip: focused4, activation6, backup8, restore6, ownership6, provenance1, installer7; original focused4 methods had8 subtest failures",
+      "limits": "Disposable regular files, real renameat2, mocked directory sync/failure; no power-loss or hardware acceptance. No Pi, network, publication, commit or push.",
+      "hash_cascade": "core -> coordinator -> backup pins -> restore pins (including backup pin hash); manifest and candidate inventory only",
+      "board": "16 main findings: 7 installed, 9 open; rollback issue remains open"
     }
   },
   "operational_health": {

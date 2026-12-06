@@ -220,8 +220,12 @@ def switch(live,cand,old,j,checkpoint=lambda:None):
     state=layout(live,cand,old,j);checkpoint()
     if state=='EXCHANGED':
         need(not exists(old),'Rollback destination exists')
-        os.rename(cand,old);syncdir(old.parent)
+        os.rename(cand,old)
     need(layout(live,cand,old,j)=='AFTER','Switch verification failed')
+    # Replay may observe AFTER after an interrupted rename, before its fsync.
+    # Persist both removal and insertion when rollback crosses directories.
+    syncdir(cand.parent)
+    if old.parent!=cand.parent:syncdir(old.parent)
     checkpoint()
 
 

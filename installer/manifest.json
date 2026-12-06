@@ -124,7 +124,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": {
-    "sha256": "caaca89fb56f4c24343a0e710ae3fe894099068d7a3276c7e38f348ecafe9a60",
+    "sha256": "468562f2adbaf20406bc1c64bbf5f9ad9d3619203c121b950571bf0a7108ad0b",
     "mode": 420
   },
   "opt/cloudstick-storage/backup-release-v1/file_backup.py": {
@@ -148,7 +148,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/coordinator.py": {
-    "sha256": "6945bb2746ad90afe5b6c453205514bc6e946840e95ad5958e0946d4df7c239d",
+    "sha256": "fcd2fed7635e213dc5109f4121b488f4b89f87069c20a780d761f333265d459c",
     "mode": 420
   },
   "opt/cloudstick-storage/file_backup.py": {
@@ -164,7 +164,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/restore-release-v1/pins.json": {
-    "sha256": "ff3db41450649f4f21ad96eb53c8bc65dcc070bcccdd2b730a5b0fd579fbf87e",
+    "sha256": "b0045041c01f6e63e7bedec498ef4370f30fb6def087961a2b8184a618bd9148",
     "mode": 420
   },
   "opt/cloudstick-storage/restore-release-v1/restore_candidate.py": {
@@ -176,7 +176,7 @@
     "mode": 420
   },
   "opt/cloudstick-storage/storage_core.py": {
-    "sha256": "d5a44381ed4398aee77e54bbda711653425b19b194148ecbc5c3440ef60963da",
+    "sha256": "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
     "mode": 420
   },
   "usr/local/lib/cloudstick/clock_recovery.py": {

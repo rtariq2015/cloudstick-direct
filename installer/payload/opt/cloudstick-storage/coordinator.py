@@ -14,7 +14,7 @@ GIB = 1024**3
 
 EXPECTED = {
     "storage_core.py":
-        "d5a44381ed4398aee77e54bbda711653425b19b194148ecbc5c3440ef60963da",
+        "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
     "CloudStick_Storage_Stage04.py":
         "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
     "CloudStick_Storage_Stage07.py":

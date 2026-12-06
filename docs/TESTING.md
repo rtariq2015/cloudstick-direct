@@ -1,5 +1,12 @@
 # Local validation — December 5, 2026
 
+## Rollback parent-sync durability candidate — 2026-12-06T11:34:23.911222Z
+
+Local candidate only, attempt1/2 on verified base `bcd643a81fa188df4e1093c5260858cabb3d72b1`, existing PR2 branch. AFTER layout verification now precedes a directory durability barrier for candidate and rollback parents (one sync if shared), before final checkpoint. Sync failures propagate; replay reattempts the barrier. Identity/layout, atomic exchange and rollback protection remain in place. Original focused suite: four methods, eight failing subtests; candidate4 pass. Activation6, backup8, restore6, ownership6, provenance1, installer7 pass/1 root-only skip: **38 passes, 1 skip** total. Initial installer verification exposed the restore pin's nested backup-pin hash; corrected locally, dependent restore/provenance/installer checks rerun successfully.
+
+No Pi access/change, real storage operations, network, commit/push or current-head CodeRabbit/Pullfrog claim. Independent review pending; seven installed/nine open remains unchanged. Original/export/deployed inventories and installed seven fixes retained. These synthetic namespace/failure tests do not establish power-loss or hardware acceptance. Next: coordinator evaluates exact staged candidate, then separate fixed review; any later installation requires a minimal coherent source/hash delta, never whole candidate pin files.
+
+
 ## Mode admission and HTTP-check fixes installed — 2026-12-06T11:08:05.412910+00:00
 
 Reviewed1279bbe/843 mode guard and prior47dc HTTP fix installed with coherent five-file source/pin delta. SourceStage07=1248e6f0, Stage09=268c7d77, coordinator=6945bb27, backup pins=caaca89f; actual restore pins=9a90e745 (same reviewed JSON values, existing formatting retained). Pre/post all code-pin hashes and syntax PASS; protected originals retained. Zero service/import/journal/USB/network/backup/restore actions; restoration NOT activated. Worker34passes/1rootskip+9disposables; independent memory6groups+9virtual cases and provenance1/checks passed, focused filesystemfixtures temp-blocked. Main16:6installed,10open; next observation-only Wi-Fi candidate eligibility.

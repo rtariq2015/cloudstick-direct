@@ -1,5 +1,12 @@
 # Project changelog
 
+## Rollback parent-sync durability candidate — 2026-12-06T11:34:23.911222Z
+
+Local candidate only, attempt1/2 on verified base `bcd643a81fa188df4e1093c5260858cabb3d72b1`, existing PR2 branch. AFTER layout verification now precedes a directory durability barrier for candidate and rollback parents (one sync if shared), before final checkpoint. Sync failures propagate; replay reattempts the barrier. Identity/layout, atomic exchange and rollback protection remain in place. Original focused suite: four methods, eight failing subtests; candidate4 pass. Activation6, backup8, restore6, ownership6, provenance1, installer7 pass/1 root-only skip: **38 passes, 1 skip** total. Initial installer verification exposed the restore pin's nested backup-pin hash; corrected locally, dependent restore/provenance/installer checks rerun successfully.
+
+No Pi access/change, real storage operations, network, commit/push or current-head CodeRabbit/Pullfrog claim. Independent review pending; seven installed/nine open remains unchanged. Original/export/deployed inventories and installed seven fixes retained. These synthetic namespace/failure tests do not establish power-loss or hardware acceptance. Next: coordinator evaluates exact staged candidate, then separate fixed review; any later installation requires a minimal coherent source/hash delta, never whole candidate pin files.
+
+
 ## Wi-Fi selector fix installed — 2026-12-06T11:31:04.385943Z
 
 Independent review accepted code commit c2c31a8 / tree c8f77cfd. Installed source SHA256 `c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923`, syntax PASS, ownership/mode retained and protected original code backup. Four synthetic selector tests plus provenance1 independently pass; original has two expected failures. No scans, profile changes, module execution or service restart. Main tracked list: **7 installed, 9 open**. No hardware or failover qualification.
