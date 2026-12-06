@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-R8 private file-transfer/loader package is independently ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION, with no blocking findings. Independent53memory tests passed; the existing27fixture tests could not run assertions because of read-only setup restrictions. Worker27focused passes remain separate; accepted R5 maintenance code is byte-identical. One fresh coordinated private upload and owner-TTY installation is next. No upload or Pi action yet; old E2BIG pre-exec attempt/guard preserved, no public/cloud sharing.
+Accepted R8 private upload completed with validated size/checksum receipt. Fresh visible terminal has reached the actual sudo prompt and is waiting for owner private authentication. Application update is NOT yet confirmed installed; no success receipt. Only private staging directory/file have been created so far. Earlier R5 E2BIG attempt did not start SSH and remains retained. Independent file-transfer review accepted53memorypasses; worker27 and R5evidence separate. No public link/cloud sharing or USB/network/credential change.
 
-Next: Run accepted R8 once in fresh private terminal, validate staging/installation receipts and scoped verification. Unknown root outcome requires journal inspection, never replay.
+Next: Enter password only at active actual sudo cue in the fresh terminal; coordinator then validates RESULT and scoped verification. Never type after STOP/shell return or replay uncertain installation.
 
-Owner: enter password privately only after the actual sudo cue in the fresh terminal. Never type after STOP or shell return. No manual upload/Drive/public link is required. USB/network/credentials unchanged.
+Use the fresh Install CloudStick — private file terminal; keep password out of chat. Existing installation approval retained.
