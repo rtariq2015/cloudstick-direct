@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:36:20.555241Z — ACL cleanup review findings
+
+R9 private-home review is BLOCKED on two Medium cleanup findings: identity/attribute read failures bypass the persistent recovery latch, and cleanup omits original-group validation. R10 is correcting only those paths with regressions. Independent26passes/25 read-only fixture errors remain separate from worker35helper+11transport passes. ACL permission bounds and file-transfer payload binding were verified. No new Pi/upload/application changes; original application remains unchanged per dated22:20 verification. Owner continuation/retry and all counters retained.
+
+
 ## 2026-12-06T22:30:12.703964Z — Private-home compatibility candidate tested
 
 R9 updater compatibility candidate passed35helper/ACL regressions and11selected transport checks. It preserves the existing private home folder, temporarily allowing only the original owner necessary traversal while root protection is active, then removes that exact temporary ACL and restores original metadata. Real owned-directory ACL roundtrip passed; root ownership/services mocked. Application server/authentication transformations are unchanged. Independent ACL/payload-binding review pending; no new Pi/upload action. Dated22:20 verification still shows original source and healthy website.
