@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T20:44:36.179975Z",
+  "updated_at": "2026-12-06T20:48:26.092793Z",
   "development": {
-    "milestone": "HTTP merged; installation helper correction2/2",
-    "overall_status": "PR #4 is merged. Installation package R1 was BLOCKED by independent review: a filesystem race can redirect a privileged write or accept a different file descriptor after validation. No Pi/transport action occurred. Final package correction2/2 is preparing; application source remains accepted and unchanged. Reviewer35passes/eight read-only fixture errors and two finding probes remain separate from package worker43passes. Package review1/2 consumed; no old source/review budget reset or automatic third package attempt.",
+    "milestone": "HTTP merged; Pi installation blocked on maintenance prerequisite",
+    "overall_status": "Cooperative HTTP source is merged in PR #4, but NOT installed. Package preparation2/2 stopped without a safe executable candidate: concurrent file/directory mutation cannot be excluded under the current narrow installation scope. R1 remains rejected by independent review. Eight focused reproductions/counterexamples and four retained checks passed; these reproduce limitations, not a corrected installer. No Pi/transport action occurred. Final package review2/2 remains unconsumed, and execution attempts are0. Existing owner installation approval and all prior source/review budgets are preserved; no automatic third package attempt.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Correct installation helper filesystem guards and add race regressions, package preparation2/2; independent final review required before execution."
+      "Owner decision on separately bounded maintenance prerequisite/proposal; no operational task running."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -148,9 +148,9 @@
       }
     ],
     "remaining_work": [
-      "Finish bounded installation package, separate fixed review, private owner TTY execution and read-only hash/syntax/website verification.",
-      "Retain connected/writable USB accepted limitation; no additional storage engine.",
-      "Separately scope existing basic installer after HTTP installation disposition."
+      "Decide whether to prepare one bounded maintenance procedure with targeted read-only ownership/writer evidence and explicit exclusion effects, or defer installation.",
+      "If separately approved, prepare and review a safe successor package before any Pi execution; preserve private settings/backups/USB state.",
+      "After HTTP disposition, separately scope existing installer; no release or hardware work is authorized."
     ],
     "new_audit_findings": [
       {
@@ -922,18 +922,18 @@
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-01 High: R1 installation transaction pathname/descriptor races; execution blocked, scoped correction2/2 underway.",
+      "INSTALL-HTTP-01 High: rejected R1 pathname/descriptor races. Final preparation2/2 produced evidence only; genuine concurrent-mutation exclusion unresolved. No safe package or Pi attempt; owner reassessment required.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "Merge and bounded HTTP installation explicitly approved. No repeated permission prompt for these steps; owner private TTY authentication will be needed. Installer/release/hardware work remain outside scope."
+      "Original merge/install approval retained, but preparation2/2 is exhausted. A separately authorized maintenance-prerequisite proposal and successor allowance are needed; no automatic third attempt or expanded live effects."
     ],
-    "next_action": "Complete final bounded helper correction and race regressions, then fixed review2/2 if safe candidate exists. Stop if concurrent mutation exclusion needs additional live scope; do not install blocked R1.",
-    "suggested_owner_prompt": "No new approval needed for this installation; enter the password privately only when the active terminal requests it.",
+    "next_action": "Owner decides whether to prepare a bounded maintenance proposal covering targeted ownership/writer evidence and exclusion, or defer installation. Do not execute rejected R1 or rerun old packages.",
+    "suggested_owner_prompt": "Prepare one bounded website-maintenance installation proposal for my review, preserving USB operation; do not execute it yet.",
     "pi_modified": false,
-    "pi_activity": "No Pi access or transport in package preparation/review/correction. Cooperative HTTP installation not performed.",
+    "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -1872,7 +1872,7 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R1 blocked High filesystem race; correction2/2 preparing",
+      "status": "blocked; preparation2/2 exhausted with no executable R2 candidate",
       "package_preparation_attempts": 2,
       "review_attempts": 1,
       "maximum_attempts": 2,
@@ -1883,7 +1883,10 @@
       "source_or_hardware_acceptance": false,
       "review1_result": "BLOCKED",
       "review1_passed": 35,
-      "review1_fixture_errors": 8
+      "review1_fixture_errors": 8,
+      "final_review_consumed": false,
+      "correction_reproductions_passed": 8,
+      "retained_checks_passed": 4
     }
   },
   "operational_health": {
