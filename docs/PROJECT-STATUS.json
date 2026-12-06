@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T01:33:49Z",
+  "updated_at": "2026-12-06T01:44:45Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
     "overall_status": "Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.",
     "source_version": {
-      "git_sha": "b1bafa4692921709c432db112ce1423975c412c2",
+      "git_sha": "0b2b8086fa71a5f6cca7f2b1e478769d5e4c4ad5",
       "sha_semantics": "Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
@@ -19,12 +19,13 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "b1bafa4692921709c432db112ce1423975c412c2",
-        "checks_at_verified_head": "b1bafa4:pullfrog SUCCESS,pullfrog-approval FAILURE;CodeRabbit olda4ff665 findings unchanged. Later reporting commit not reviewed again."
+        "verified_head_sha": "0b2b8086fa71a5f6cca7f2b1e478769d5e4c4ad5",
+        "checks_at_verified_head": "Final factual reporting head not rereviewed;prior Pullfrog runSUCCESS/approvalFAILURE onb1bafa4;priorCodeRabbit findings ona4ff665 remain."
       }
     ],
     "active_tasks": [
-      "No application workers or live execution; bounded website observation and external advisory comparison completed. Full baseline acceptance remains blocked on six protected files and prior findings."
+      "Six-file acquisition task blocked pending exact R1 administrator-read approval;package preparation completed;no remote execution or application workers.",
+      "Full baseline acceptance still blocked by six inaccessible files and retained findings."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
@@ -33,7 +34,8 @@
       "Reviewed deployed-evidence documentation published in e6d37cc.",
       "Public Markdown/JSON reporting and source-only diagnostics assessment.",
       "Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance.",
-      "ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes."
+      "ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.",
+      "Prepared exact one-shot six-file administrator export package R1;12local synthetic boundary tests pass. No Pi connection/sudo execution; old unprivileged2/2 unchanged."
     ],
     "remaining_work": [
       "Six protected source files and missing historical evidence.",
@@ -63,6 +65,13 @@
         "scope": "Current reporting-only update",
         "evidence_class": "reporting_validation",
         "details": "JSON/Markdown consistency, required-field/link/diff/privacy checks only. No application suite rerun or new independent code-review cycle. No device tests."
+      },
+      {
+        "scope": "Protected-source export utility,local fixtures only",
+        "passed": 12,
+        "skipped": 0,
+        "evidence_class": "synthetic_exporter_boundary_tests_not_application_or_device_tests",
+        "details": "Fixed paths/checksums,atime,symlinks/FIFO,caps,sourcechange,root/noargs and unapproved-execution refusal;noSSH/sudo/device run. Utility staysprivateinsidecoordination sidecar."
       }
     ],
     "reviews": [
@@ -118,15 +127,15 @@
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred."
     ],
     "required_owner_approvals": [
-      "Exact protected-file acquisition package if needed.",
+      "Approve exact CD-PROTECTED-SIX-20261206-R1 one-time administrator source-read exception;no general sudo/live changes. All commandbytes/hashes/privateoutput/limits are in coordinator package.",
       "New bounded fixes and separate hardware scopes.",
       "Explicit merge;no release/deployment."
     ],
-    "next_action": "Owner reviews the combined proposed plan in docs/EXTERNAL-WEBSITE-REVIEW.md. Next baseline action is prepare one exact bounded six-file acquisition package without executing it, then a separately approved essential integrity/usability package. Stop at approval/source-access boundary; no further automatic review or implementation.",
-    "suggested_owner_prompt": "Prepare the bounded six-file source-acquisition proposal and one prioritized essential-fix proposal using the combined website/ChatGPT/Pullfrog evidence. State acceptance criteria, exact permissions and existing budget limits. Do not execute protected reads, implement fixes, modify the Pi or merge.",
+    "next_action": "Owner approves exact R1 read-only administrator export,or supplies approved readable copies of the six source files. Then one recorded attempt,private recovery/hashcomparison/sanitation/relevant checks/independent review of genuine deltas/update same draftPR2;stop failure or final baseline approval. Do not repeat exhausted ordinary reads.",
+    "suggested_owner_prompt": "Approve CD-PROTECTED-SIX-20261206-R1: one fixed read-only administrator export of the six listed source files,with its recorded limits and private terminal authentication. Continue the existing local baseline reconciliation and sanitized draftPR2 workflow. No Pi changes,unrelated fixes,merge or retry resets.",
     "pi_modified": false,
     "attempt_budget_state": "Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task.",
-    "pi_activity": "owner-approved read-only browser observation and existing health/storage/diagnostic requests; no application/configuration/service changes"
+    "pi_activity": "no new Pi access or sudo for package preparation; prior approved browser observations remain separately dated; no application/configuration changes"
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
@@ -345,5 +354,18 @@
     "screenshots_privacy_reviewed": true,
     "supplemental_advisory_reviews": "Completed:ChatGPT3attachedimages;Pullfrog exactb1bafa4 report/text-source review,noimageinput,no blocking reportissue,one timestamp correction;coordinator qualified handler paraphrase. Original budgets/findings unchanged.",
     "mobile_png_dimensions": "390x843 capture versus390x844 requested CSS viewport"
+  },
+  "protected_source_acquisition": {
+    "package_id": "CD-PROTECTED-SIX-20261206-R1",
+    "status": "prepared_execution_not_approved",
+    "public_summary": "docs/PROTECTED-SOURCE-ACQUISITION.md",
+    "native_task": "task_41b40128369c",
+    "native_gate": "gate_5750127b2cd6",
+    "administrator_read_attempts": 0,
+    "ordinary_collection_attempts": 2,
+    "ordinary_collection_budget": 2,
+    "synthetic_boundary_tests_passed": 12,
+    "pi_access_executed": false,
+    "private_details_published": false
   }
 }

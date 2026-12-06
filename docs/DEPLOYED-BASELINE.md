@@ -18,6 +18,8 @@ read into the distributable baseline.
 
 ## Remaining access gaps
 
+Update: the owner requested acquisition; [R1 administrator-read package](PROTECTED-SOURCE-ACQUISITION.md) is prepared and awaits its exact privilege exception. No new read occurred and the six equivalence states below remain unknown.
+
 The following six payload files were not read. Four were skipped because earlier
 collection established denied parent directories; two were newly denied. No sudo,
 permission changes, service restart or access bypass was attempted.
