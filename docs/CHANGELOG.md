@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:54:23.077140Z — Compact command bound corrected
+
+The accepted update remains unchanged and not installed. R6 compact representation is54057bytes but its build hit a coordinator-imposed32768byte guard; that guard was overly conservative, not the operating-system limit. R7 uses a strict65536byte argument bound plus total argv/environment checks and harmless local launch tests. The earlier176793byte invocation failed E2BIG before SSH could spawn; no Pi action or password failure occurred. Packaging tests/review remain before fresh owner terminal.
+
+
 ## 2026-12-06T21:51:15.222666Z — Pre-exec argument-size failure
 
 R5 remains independently accepted, but its first local invocation stopped before SSH could spawn: one command argument was176793bytes and the same-kernel harmless probe reproduced E2BIG. This was not a password failure and no Pi operation occurred. R6 will compact the transport representation while preserving the reviewed update payload byte-for-byte, then verify/review that packaging change before a fresh one-shot invocation. Consumed R5 guard is retained; no blind replay or source changes.

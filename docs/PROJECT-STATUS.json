@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:51:15.222666Z",
+  "updated_at": "2026-12-06T21:54:23.077140Z",
   "development": {
-    "milestone": "Accepted HTTP update; compact launch packaging correction",
-    "overall_status": "R5 remains independently accepted, but its first local invocation stopped before SSH could spawn: one command argument was176793bytes and the same-kernel harmless probe reproduced E2BIG. This was not a password failure and no Pi operation occurred. R6 will compact the transport representation while preserving the reviewed update payload byte-for-byte, then verify/review that packaging change before a fresh one-shot invocation. Consumed R5 guard is retained; no blind replay or source changes.",
+    "milestone": "Complete compact launch packaging under verified argument limit",
+    "overall_status": "The accepted update remains unchanged and not installed. R6 compact representation is54057bytes but its build hit a coordinator-imposed32768byte guard; that guard was overly conservative, not the operating-system limit. R7 uses a strict65536byte argument bound plus total argv/environment checks and harmless local launch tests. The earlier176793byte invocation failed E2BIG before SSH could spawn; no Pi action or password failure occurred. Packaging tests/review remain before fresh owner terminal.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Compact accepted payload command below local argument limit, verify decoded identity and review packaging delta."
+      "Finish compact packaging with corrected64KiB bound, decoded-payload identity and harmless local exec checks, then independent packaging review."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -985,7 +985,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Finish compact command binding/argument-limit tests and independent packaging review, then open a fresh private owner terminal; do not type into the stopped old terminal.",
+    "next_action": "Complete compact binding/negative/argument geometry tests and targeted review; open fresh terminal only afterward. Keep consumed original guard and exact accepted maintenance payload.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi operation: exact oversized local command could not execute; harmless same-kernel E2BIG probe confirmed pre-spawn failure. Prior installation observations remain historical.",
@@ -1927,8 +1927,8 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "first local invocation failed E2BIG before transport; compact R6 packaging underway",
-      "package_preparation_attempts": 6,
+      "status": "R7 compact packaging, corrected coordinator64KiB cap",
+      "package_preparation_attempts": 7,
       "review_attempts": 4,
       "maximum_attempts": 2,
       "execution_attempts": 1,
@@ -1945,7 +1945,7 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 4,
+      "continuation_implementation_attempts": 5,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
       "continuation_review_attempts": 3,
@@ -1963,7 +1963,8 @@
       "r5_verdict": "ACCEPTED FOR ONE BOUNDED INSTALLATION",
       "r5_independent_passed": 27,
       "r5_independent_errors": 0,
-      "execution1_result": "E2BIG before exec; no transport/Pi action"
+      "execution1_result": "E2BIG before exec; no transport/Pi action",
+      "compact_argument_cap_bytes": 65536
     }
   },
   "operational_health": {
