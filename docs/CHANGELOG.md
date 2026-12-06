@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:41:22.276464Z — Private-home cleanup fixes tested
+
+R10 corrects both R9 ACL cleanup findings: all private-home validation/restoration failures latch recovery closed, and complete state-specific original-group/ownership/mode checks precede ACL removal.47helper tests and11selected transfer tests passed; two original defects reproduced against R9. Application transformations remain unchanged; fresh file-transfer binding is pinned to the corrected maintenance payload. Independent review pending. No upload/new Pi action; dated22:20 source/website observation remains the latest.
+
+
 ## 2026-12-06T22:36:20.555241Z — ACL cleanup review findings
 
 R9 private-home review is BLOCKED on two Medium cleanup findings: identity/attribute read failures bypass the persistent recovery latch, and cleanup omits original-group validation. R10 is correcting only those paths with regressions. Independent26passes/25 read-only fixture errors remain separate from worker35helper+11transport passes. ACL permission bounds and file-transfer payload binding were verified. No new Pi/upload/application changes; original application remains unchanged per dated22:20 verification. Owner continuation/retry and all counters retained.

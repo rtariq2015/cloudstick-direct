@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:36:20.555241Z",
+  "updated_at": "2026-12-06T22:41:22.276464Z",
   "development": {
-    "milestone": "Private-home cleanup guard corrections",
-    "overall_status": "R9 private-home review is BLOCKED on two Medium cleanup findings: identity/attribute read failures bypass the persistent recovery latch, and cleanup omits original-group validation. R10 is correcting only those paths with regressions. Independent26passes/25 read-only fixture errors remain separate from worker35helper+11transport passes. ACL permission bounds and file-transfer payload binding were verified. No new Pi/upload/application changes; original application remains unchanged per dated22:20 verification. Owner continuation/retry and all counters retained.",
+    "milestone": "Private-home cleanup corrections tested; targeted independent review",
+    "overall_status": "R10 corrects both R9 ACL cleanup findings: all private-home validation/restoration failures latch recovery closed, and complete state-specific original-group/ownership/mode checks precede ACL removal.47helper tests and11selected transfer tests passed; two original defects reproduced against R9. Application transformations remain unchanged; fresh file-transfer binding is pinned to the corrected maintenance payload. Independent review pending. No upload/new Pi action; dated22:20 source/website observation remains the latest.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "R10 guarded ACL cleanup/read-error latch and complete state-specific ownership/group/mode checks, followed by targeted independent review."
+      "Targeted fixed independent review of the two ACL cleanup corrections and refreshed payload binding."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -275,6 +275,15 @@
         "errors": 0,
         "evidence_class": "local_synthetic_and_owned_acl_fixtures",
         "details": "13newhome checks+22retained helper/lease/recovery tests; real owned-directory kernel ACL set/get/remove/mode bytes. Separate11selected transportchecks pass. Root ownership/service effects mocked; no real distinct-user pi access test or new Pi capability claim. Application transformations unchanged; targeted independent review pending."
+      },
+      {
+        "scope": "R10 private-home cleanup correction",
+        "passed": 47,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "evidence_class": "local_synthetic_and_owned_acl_fixtures",
+        "details": "12newactual-methodmemory regressions+35retained selected helper/kernel cases. Separate11transportchecks pass. R9twooriginalfailures reproduced. Root/service/handoff effects mocked; localACLroundtripnotPicapability or separate-user access proof. No fullapplication suite rerun or Pi action."
       }
     ],
     "test_refresh": {
@@ -1017,7 +1026,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Complete two scoped cleanup corrections/tests, obtain targeted acceptance, then open fresh owner-requested private password attempt.",
+    "next_action": "Obtain independent acceptance, then open a fresh private upload/password attempt under the owner's retry instruction and verify installation results.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": true,
     "pi_activity": "Private staging file uploaded previously. Fresh scoped readonly22:20UTC verified both original source hashes/websiteunchanged and no updatehelper running. No successful application update, USB/network/credential change or hardware qualification.",
@@ -1959,9 +1968,9 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R9 review two Medium cleanup findings; R10 correction",
+      "status": "R10 cleanup corrections tested; independent review pending",
       "package_preparation_attempts": 10,
-      "review_attempts": 6,
+      "review_attempts": 7,
       "maximum_attempts": 2,
       "execution_attempts": 2,
       "package_test_passed": 81,
@@ -1980,7 +1989,7 @@
       "continuation_implementation_attempts": 8,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 5,
+      "continuation_review_attempts": 6,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
@@ -2011,7 +2020,9 @@
       "r9_selected_transport_passed": 11,
       "r9_review_verdict": "BLOCKED two Medium",
       "r9_independent_passed": 26,
-      "r9_independent_EROFS": 25
+      "r9_independent_EROFS": 25,
+      "r10_helper_passed": 47,
+      "r10_transport_passed": 11
     }
   },
   "operational_health": {
