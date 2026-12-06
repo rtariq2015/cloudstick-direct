@@ -1,5 +1,7 @@
 # Evidence-driven roadmap
 
+Current next boundary (2026-12-06T14:28:21.694021Z): [choose the USB consistency requirement](ARCHITECTURE.md#smallest-practical-direction-and-owner-decision) before any storage implementation. Read-only assessment complete; no live changes authorized, no prior attempt reset.
+
 Updated: 2026-12-06T13:11:10.515922Z (UTC). Milestone 0 remains a provisional recovered baseline, not a production release.
 
 ## Current repair work

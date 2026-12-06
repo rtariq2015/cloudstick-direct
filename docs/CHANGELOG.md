@@ -1,5 +1,11 @@
 # Project changelog
 
+## USB consistency requirement decision — 2026-12-06T14:28:21.694021Z
+
+Existing-source assessment completed: Pi-local locks and read-only remounts do not exclude host writes; website/ZIP checks detect some changes but do not create a coherent snapshot. No safe small refresh-only fix under continuously writable/no-eject USB was established. Recommended requirement: host completes and safely releases storage, then a controlled exclusive reading window. Host support is unknown; cable-connected and continuously writable are different. See [architecture assessment](ARCHITECTURE.md#smallest-practical-direction-and-owner-decision). No code/Pi changes or tests this task, no observed-corruption claim. Main board14 closed/2 open; input mitigation remains installed. Existing bot reviews are historical; fixed Astrahigh assessment exited0. PR2 draft/provisional/unmerged.
+
+Next: Owner decides whether trustworthy downloads may require a controlled exclusive reading window after the connected computer finishes saving and safely releases the drive. If continuous writing is mandatory, retain the limitation; no small refresh patch is justified.
+
 ## Input protection installed and verified — 2026-12-06T14:18:41.002361Z
 
 The accepted15s header/body input mitigation (source commit3c01c6e) is installed on the Pi. Separate read-only verification at 2026-12-06T14:18:41.002361Z confirms exact expected source hash, syntax, active/running website and expected unauthenticated HEAD401 with authentication challenge. Private configuration preserved; no file-download or live slow-client test. Original rollout terminal output was unavailable after terminal host loss; installation was verified without replaying mutation. Protected code backup was not directly rechecked. Worker26 tests passed; independent reviewer22 passed/4 sandbox fixture errors, optional socket smoke sandbox-denied. Main board remains14 closed/2 open: whole-request HTTP duration and writable-FAT consistency. No fresh CodeRabbit/Pullfrog approval or hardware qualification. PR2 remains provisional, draft and unmerged.

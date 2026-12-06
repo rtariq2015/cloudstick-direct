@@ -1,5 +1,73 @@
 # Existing component interactions
 
+## USB consistency assessment — 2026-12-06T14:28:21.694021Z
+
+This assessment inspected the existing source at commit
+`adeef119ac3aaa925195af868f43ed8ba763f60c`. It made no application changes,
+ran no tests and accessed no device. It identifies a consistency risk; it is not
+evidence that files have actually been corrupted.
+
+The [gadget service](../installer/payload/etc/systemd/system/cloudstick-gadget.service)
+presents the FAT image writable (`ro=0`). The
+[refresh script](../installer/payload/usr/local/sbin/cloudstick-direct-refresh)
+takes a Pi-local lock, defers if the local mount is busy, then remounts the same
+image read-only. The [timer](../installer/payload/etc/systemd/system/cloudstick-direct-refresh.timer)
+starts after five seconds and schedules ten seconds after refresh becomes inactive.
+None of these steps tells the USB host to finish saving or prevents it from writing.
+
+Open website descriptors can defer an ordinary unmount. This avoids that local
+disruption but does not freeze the backing blocks. A remount may still encounter
+a host update in progress. Directory entries, allocation metadata and file bytes
+can represent different moments.
+
+| Existing check | What it does | What it cannot establish |
+|---|---|---|
+| Single-download source preparation and connection abort | Avoids a second error response corrupting a started download | That the file is a completed, coherent host version |
+| Bulk expected-length, growth and before/after metadata checks | Rejects some observable file changes | A dataset-wide snapshot; cached or same-size changes can escape detection |
+| ZIP CRC verification | Validates the captured archive bytes | Agreement with the host's completed original dataset |
+| Descriptor-relative traversal and listing/search limits | Restricts access and resource use | One consistent generation across enumeration and later download |
+| Mount-presence check and GET retry | Helps tolerate temporary unavailable mounts | Freshness, host completion or snapshot consistency |
+
+These checks are in the existing [website source](../installer/payload/home/pi/cloudstick-direct-v2/server.py).
+Pi flock, extra refreshes, repeated hashes, idle-time guesses and copying a changing
+image do not supply the missing exclusion guarantee.
+
+### Smallest practical direction and owner decision
+
+For trustworthy acquisition, require the host to finish and safely release the
+drive, exclude further host writes, release the old Pi view and acquire a fresh
+read-only view for a controlled read window. End that window before allowing host
+writes again. This is a proposed operating contract, not implemented behavior.
+Target-host Safe Eject/completion support is unknown. Abruptly disconnecting an
+active writer does not prove its earlier writes completed.
+
+The USB cable could remain plugged in while the medium is logically released or
+unavailable, if host/gadget behavior supports that reliably. **Physically connected
+does not mean continuously available for writing.** The existing source does not
+establish that supported exclusive-window workflow.
+
+Existing [maintenance admission](../installer/payload/opt/cloudstick-storage/coordinator.py)
+and [backup orchestration](../installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py)
+provide offline-operation precedent: locks, detached-controller admission and
+service/mount coordination. They are not a drop-in website fix; UDC detachment
+alone does not establish completed host flushing. Their live operations remain gated.
+
+Recommended decision: **allow host completion plus an exclusive reading window
+as a requirement**. If continuous writable, no-eject operation is mandatory, retain
+this issue as unresolved; a small refresh patch cannot meet that guarantee.
+
+The requirement choice does not authorize implementation, automatic detach/rebind,
+active-image changes, service changes or hardware/host tests. Once the requirement
+and supported host procedure are known, prepare one bounded proposal with explicit
+preconditions, restoration/rollback, fail-closed behavior and synthetic acceptance
+checks before requesting any live authorization.
+
+Fixed read-only architecture assessment: gpt-6-astra/high, approval never,
+exit0, finished 2026-12-06T14:25:43.568668Z. The assessment accepted no implementation
+or physical behavior. Dated deployed-source inventories are historical evidence,
+not a new live-state measurement. Main findings remain **14 closed / 2 open**.
+
+
 The USB host writes a conventional FAT image through g_mass_storage. A Linux
 read-only loop view at `/mnt/cloudstick_ro` exposes a configured folder to the
 Python website. Refresh uses the original locking/remount mechanism. Locks among
