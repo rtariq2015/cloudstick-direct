@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-Coordinator packaging mistake changed two review-instruction files after checksums were recorded; independent review correctly rejected that bundle. Restored the exact original pinned copies from immutable R10, without changing manifest/runtime code/payload/commands. Complete manifest/checksums/prior247artifacts now match; shipped12receipt/verification checks and actual run--check pass. Independent confirmation of this exact repair is pending. Application remains uninstalled; no new Pi/upload action. Earlier missing receipt metadata and ACL corrections remain fixed.
+R11 repaired bundle independently ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION. Exact manifest/pins/checksums and247priorfiles match; actual run--check and shipped12receiptchecks pass. Private-home ACL cleanup corrections, restored unchanged receipt metadata and original review-document pins are verified. Fresh private upload/password retry is ready under existing owner instruction. No application installation confirmed yet; dated22:20originalsource/website verification remains latest. No publicsharing/USB/network/credential changes.
 
-Next: Obtain repaired-bundle acceptance, then open fresh private file-upload/password terminal under existing owner retry approval.
+Next: Open fresh terminal, validate upload, request owner password only at actualsudo cue, run accepted guarded update once and verify success receipt/metadata/website; unknown outcome requires inspection, never replay.
 
-Owner: no new approval needed. Wait for fresh active password terminal, never type after STOP. Private folders/USB/network/credentials unchanged.
+Owner: use the fresh terminal only at its actualsudo cue; password invisible whiletyping. Never type after STOP/shellreturn. Existing approval/explicitretry retained.

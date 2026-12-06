@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:55:20.879507Z",
+  "updated_at": "2026-12-06T22:59:28.333467Z",
   "development": {
-    "milestone": "Exact bundle pins repaired; independent confirmation",
-    "overall_status": "Coordinator packaging mistake changed two review-instruction files after checksums were recorded; independent review correctly rejected that bundle. Restored the exact original pinned copies from immutable R10, without changing manifest/runtime code/payload/commands. Complete manifest/checksums/prior247artifacts now match; shipped12receipt/verification checks and actual run--check pass. Independent confirmation of this exact repair is pending. Application remains uninstalled; no new Pi/upload action. Earlier missing receipt metadata and ACL corrections remain fixed.",
+    "milestone": "Private-home file update accepted; fresh password retry ready",
+    "overall_status": "R11 repaired bundle independently ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION. Exact manifest/pins/checksums and247priorfiles match; actual run--check and shipped12receiptchecks pass. Private-home ACL cleanup corrections, restored unchanged receipt metadata and original review-document pins are verified. Fresh private upload/password retry is ready under existing owner instruction. No application installation confirmed yet; dated22:20originalsource/website verification remains latest. No publicsharing/USB/network/credential changes.",
     "source_version": {
-      "git_sha": "79e79aa67ab8d11a62152174f647f1355cf5a036",
+      "git_sha": "f0c0e24a86289e214f8a9d246860de5c47af36c6",
       "sha_semantics": "Latest verified project/report commit at preparation; application source remains b529660 and merge4de75fc. Subsequent report commit resolved from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Single targeted independent confirmation of exact repaired pins and complete receipt checks before owner password retry."
+      "One fresh owner-authenticated private-home-compatible file upload/install and verification."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1029,10 +1029,17 @@
         "sha_semantics": "Application baseline; findings concerned private bundle documentation pins.",
         "finished_at": "2026-12-06T22:52:32.529979Z",
         "result": "BLOCKED two stale REVIEWinstructionfilepins introducedafterpackaging; actual receiptclean/capture and12supplementalchecks passed. RestoringexactimmutableR10copies fixespinswithout runtime/manifestchange. CoordinatorreranallchecksPASS; independentrepairconfirmationpending. NoPi/newupload."
+      },
+      {
+        "reviewer": "R11 exact repaired-pin fixed confirmation",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Application baseline; private updater exactmanifestcc74aa68 verified.",
+        "finished_at": "2026-12-06T22:57:20.769619Z",
+        "result": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION.36manifest/37checksums/247priorfiles exact; actualrun--checkPASS and shipped12/12receiptchecksPASS. Restoredreviewdocs exact, R1metadata present, R10runtime/commands unchanged. Guardsabsent; conditionalruntimeauth/ACL/preimages, noPi/newupload or hardwareacceptance."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-03: missing receipt metadata fixed; coordinator review-document checksum inconsistency corrected by restoring exact pinned copies. All localchecksPASS; fixed confirmation pending before live retry.",
+      "Updater package fixes independently accepted. Remaining live prerequisites: ownerauthentication/runtimeACL/preimage checks; no installation result yet.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -1040,7 +1047,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Obtain repaired-bundle acceptance, then open fresh private file-upload/password terminal under existing owner retry approval.",
+    "next_action": "Open fresh terminal, validate upload, request owner password only at actualsudo cue, run accepted guarded update once and verify success receipt/metadata/website; unknown outcome requires inspection, never replay.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": true,
     "pi_activity": "Private staging file uploaded previously. Fresh scoped readonly22:20UTC verified both original source hashes/websiteunchanged and no updatehelper running. No successful application update, USB/network/credential change or hardware qualification.",
@@ -1982,7 +1989,7 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "exact original review pins restored; all localchecksPASS, independentconfirmationpending",
+      "status": "R11 independently accepted; fresh ownerTTY retry ready",
       "package_preparation_attempts": 12,
       "review_attempts": 9,
       "maximum_attempts": 2,
@@ -2038,7 +2045,9 @@
       "r10_helper_passed": 47,
       "r10_transport_passed": 11,
       "r11_artifact_checks_passed": 12,
-      "repaired_bundle_checks_passed": 12
+      "repaired_bundle_checks_passed": 12,
+      "r11_verdict": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION",
+      "r11_independent_receipt_checks": 12
     }
   },
   "operational_health": {
