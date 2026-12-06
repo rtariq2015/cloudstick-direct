@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.
+R4 installation-helper candidate corrects the three R3 review findings: final abort/deadline boundary, explicit pending-break lease release, and cleanup before recovery service calls. All75 local methods passed, zero skips/errors/failures, including real owned-kernel pending-break cleanup and descriptor-reuse checks. Separate fixed review is pending; no Pi/transport/install action. Accepted application source remains merged and unchanged. Owner-authorized continuation and all earlier counters retained.
 
-Next: Reproduce the three R3 helper findings, correct them with focused regressions and owned-kernel lease tests, then obtain fixed independent review before one private owner-terminal installation.
+Next: Complete targeted independent review, then execute one guarded owner-authenticated maintenance update if accepted and verify hashes/metadata/website before reporting installed.
 
-Existing owner continuation covers this work. No repeated approval or password entry needed while correction/review proceeds. USB/network/credentials unchanged; no blind replay.
+Owner action: no repeated approval required under retained continuation; private password entry only when the active terminal is ready. USB/network/credentials unchanged.

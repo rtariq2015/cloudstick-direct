@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:30:46.687820Z — R4 maintenance correction tested
+
+R4 installation-helper candidate corrects the three R3 review findings: final abort/deadline boundary, explicit pending-break lease release, and cleanup before recovery service calls. All75 local methods passed, zero skips/errors/failures, including real owned-kernel pending-break cleanup and descriptor-reuse checks. Separate fixed review is pending; no Pi/transport/install action. Accepted application source remains merged and unchanged. Owner-authorized continuation and all earlier counters retained.
+
+
 ## 2026-12-06T21:24:41.375610Z — Protected update review findings
 
 R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:24:41.375610Z",
+  "updated_at": "2026-12-06T21:30:46.687820Z",
   "development": {
-    "milestone": "HTTP merged; targeted installation helper corrections",
-    "overall_status": "R3 protected installation review is BLOCKED on three concrete helper defects: missing final abort/deadline check before commit, pending lease-break state mistaken for released ownership, and recovery service calls before lease cleanup. No Pi/transport/installation action occurred. Owner-authorized continuation is correcting only these paths and adding regressions; application source remains accepted/merged. Worker61passes are separate from independent36passes/25 read-only fixture errors/seven supplemental scenarios. Prior preparation/review counts remain recorded.",
+    "milestone": "Corrected HTTP maintenance candidate R4; independent review pending",
+    "overall_status": "R4 installation-helper candidate corrects the three R3 review findings: final abort/deadline boundary, explicit pending-break lease release, and cleanup before recovery service calls. All75 local methods passed, zero skips/errors/failures, including real owned-kernel pending-break cleanup and descriptor-reuse checks. Separate fixed review is pending; no Pi/transport/install action. Accepted application source remains merged and unchanged. Owner-authorized continuation and all earlier counters retained.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "R4 scoped correction of final commit boundary and owned-lease cleanup/service ordering; independent review follows."
+      "Targeted fixed independent R4 package review; installation remains pending acceptance and private owner TTY."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -239,6 +239,15 @@
         "errors": 0,
         "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
         "details": "26 retained runner/cleanup +9 real local kernel lease/FD/inode +13 guards/transforms/preservation +5 publication/rollback +8 historical vulnerability reproductions. Old reproductions are not fixed candidate acceptance. Root ownership/service effects simulated. Modeled forced expiry, no global sysctl changes. Not Pi capability/installation evidence; independent package review pending."
+      },
+      {
+        "scope": "R4 maintenance helper correction",
+        "passed": 75,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+        "details": "Retained61 plus14 focused new methods: final commit abort/deadline/journal crossing, owned lease cleanup/recovery ordering, real kernel pending-break writer release and FD reuse. Retained61 includes8 historical vulnerability reproductions. Root/service effects remain simulated; no Pi readiness or installation claim. Independent review pending."
       }
     ],
     "test_refresh": {
@@ -953,7 +962,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Reproduce the three R3 helper findings, correct them with focused regressions and owned-kernel lease tests, then obtain fixed independent review before one private owner-terminal installation.",
+    "next_action": "Complete targeted independent review, then execute one guarded owner-authenticated maintenance update if accepted and verify hashes/metadata/website before reporting installed.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi access, transport, source change, service restart or permission change in either HTTP installation preparation attempt. Current Pi retains the previously installed version; health unknown since dated snapshot.",
@@ -1895,12 +1904,12 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R3 review blocked; R4 three scoped corrections underway",
+      "status": "R4 corrected candidate ready for independent review",
       "package_preparation_attempts": 4,
-      "review_attempts": 2,
+      "review_attempts": 3,
       "maximum_attempts": 2,
       "execution_attempts": 0,
-      "package_test_passed": 61,
+      "package_test_passed": 75,
       "package_test_skipped": 0,
       "pi_modified": false,
       "source_or_hardware_acceptance": false,
@@ -1916,7 +1925,7 @@
       "continuation_implementation_attempts": 2,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 1,
+      "continuation_review_attempts": 2,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
