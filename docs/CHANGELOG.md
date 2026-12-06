@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-06T01:54:58Z — Six protected files recovered; inventoried source gap closed
+
+The owner approved R1. One administrator read at 2026-12-06T01:47:22.858787Z
+recovered six files (27,200 bytes), all equal to their selected original exports
+and public candidate. The earlier 43 plus these six provide 49 inventoried hash
+matches across dated collections: zero unreadable paths and five rollback references.
+Payload, installer/test logic, manifests and pins are unchanged. Raw bytes remain
+private. Normal SSH/sudo audit records may occur; no application, configuration,
+permission, service, network or image state was changed. Ordinary collection remains
+2/2; R1 is consumed. Focused evidence review/publication follows within existing
+approval, without a full code-audit reset or hardware/merge claim. Entries below are
+historical snapshots at their stated times.
+
 ## Protected-source acquisition decision — 2026-12-06T01:44:45Z
 
 The owner requested the remaining six files. [Exact bounded R1 package summary](PROTECTED-SOURCE-ACQUISITION.md): one administrator read of six fixed source paths,private output,no live changes,no automaticretry;12 local synthetic safety tests pass. No Pi connection or sudo executed. Ordinary collection remains2/2; no reset. The concrete private command/program hashes are ready. **Next: owner approves that specific administrator-read exception**, then continue existing local reconciliation/review/sanitized draftPR2 publication automatically. Known findings,hardware limits and owner merge boundary remain.

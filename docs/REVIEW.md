@@ -40,8 +40,10 @@ and maintenance substitutes session validation. Real credential/session/socket/
 polkit/browser integration and physical qualification remain unverified. Probe 401
 proves challenge reachability, not valid credentials or authenticated file access.
 No Pi access occurred in attempt 2. Later bounded read-only recovery confirms
-43 current original source hashes and five rollback references, with six paths
-still inaccessible; full equivalence and acceptance remain blocked. See
+all49 inventoried original source hashes across two dated collections and five rollback
+references. The six protected paths are now recovered and equal the original/candidate;
+earlier reviewer source-gap statements describe their older evidence, not current gaps.
+Overall acceptance remains provisional; this is not physical qualification. See
 [deployed evidence](DEPLOYED-BASELINE.md), [known issues](KNOWN-ISSUES.md),
 [baseline](BASELINE.md) and [roadmap](ROADMAP.md). Deployment remains prohibited.
 

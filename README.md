@@ -112,6 +112,7 @@ updates and isolated tests. It has not been deployed. Read the
 [security](docs/SECURITY.md), [recovery](docs/RECOVERY.md),
 [deployment/operations](docs/DEPLOYMENT.md), [known issues](docs/KNOWN-ISSUES.md)
 and [roadmap](docs/ROADMAP.md). [Deployed-source reconciliation](docs/DEPLOYED-BASELINE.md)
-now confirms 43 original payload hashes against the working reference device;
-six source paths remain inaccessible. Historical functional claims remain historical;
+now confirms all 49 inventoried original payload hashes across two dated collections;
+the six protected-file access gaps are closed. This is not an atomic whole-device snapshot.
+Historical functional claims remain historical;
 new read-only source/configuration observations do not renew physical qualification.

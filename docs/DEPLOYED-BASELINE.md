@@ -1,8 +1,9 @@
 # Deployed reference versus distributable baseline
 
-Read-only collection on December 5, 2026 recovered **43 current payload files and
-five rollback references** from the dedicated working device. All 43 current file
-SHA256 values exactly match the selected **original export** hashes already recorded
+Two owner-authorized dated collections recovered **all49 inventoried payload files
+and five rollback references** from the dedicated working device:43 files at
+2026-12-05T21:53:37.290749Z and the remaining six at2026-12-06T01:47:22.858787Z.
+All49 file SHA256 values exactly match the selected **original export** hashes already recorded
 in [SOURCE-INVENTORY.json](SOURCE-INVENTORY.json), including the latest website and
 Guardian from Final Update. This establishes those source bytes' deployed provenance;
 it does not establish every feature's behavior or hardware qualification.
@@ -16,13 +17,17 @@ copies and raw configuration responses stay outside Git. No image bytes, USB fil
 credentials, authentication data, private endpoint or deployment folder value were
 read into the distributable baseline.
 
-## Remaining access gaps
+## Six-file access gap closed
 
-Update: the owner requested acquisition; [R1 administrator-read package](PROTECTED-SOURCE-ACQUISITION.md) is prepared and awaits its exact privilege exception. No new read occurred and the six equivalence states below remain unknown.
+The owner explicitly approved the [R1 administrator-read package](PROTECTED-SOURCE-ACQUISITION.md).
+One fixed-path sudo export recovered the following six files, totaling27200bytes.
+Each exactly matches both its selected original export and current public candidate.
+No application source, installer, test logic, manifest or engine pin changed.
 
-The following six payload files were not read. Four were skipped because earlier
-collection established denied parent directories; two were newly denied. No sudo,
-permission changes, service restart or access bypass was attempted.
+Earlier ordinary reads had exhausted2/2 and left these paths unknown. That counter
+was preserved; the owner approved a distinct, one-time administrator read, not a
+silent retry, permission change or bypass. The exception is consumed and grants no
+further privileged access. Raw bytes remain private and were never executed.
 
 - `opt/cloudstick/desktop_mode.py`
 - `usr/local/sbin/cloudstick-direct-refresh`
@@ -31,14 +36,16 @@ permission changes, service restart or access bypass was attempted.
 - `usr/local/lib/cloudstick/publish_clock.py`
 - `etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf`
 
-Their candidate bytes still have export provenance, but current deployed equivalence
-is **unknown**. Recover readable copies through an approved export/access package
-before declaring full source equivalence. No broader collection attempt is implied;
-the persistent logical source-collection budget is now two attempts including the
-earlier enumeration. Original handoff/start/import materials and a nested historical
-archive also remain unresolved evidence, not invented or silently imported.
+There are now **zero unreadable paths within the49-file payload inventory**. This is
+coverage across two dated observations, not an atomic filesystem snapshot or proof
+that every source/dependency anywhere on the host was inventoried. Private transport,
+credentials, configuration stores, USB data/image contents and backups were excluded.
+O_NOATIME source reads changed no application/configuration/permission/service/network/
+image state; normal SSH/sudo authentication and audit records may still be written.
+Original handoff/start/import material, uncaptured legacy helper dependencies and a
+nested historical archive remain explicit limitations, not fabricated source.
 
-## What was observed now
+## Earlier runtime metadata — December5; not refreshed by the six-file export
 
 These are collection-time metadata observations, separate from historical handoff
 claims. They are not functional, destructive or hardware acceptance tests.
@@ -46,13 +53,13 @@ claims. They are not functional, destructive or hardware acceptance tests.
 | Component | Deployed observation | Candidate / evidence distinction |
 |---|---|---|
 | Website | UI service enabled and running; source matches Final Update | Historical browser verification remains historical; new authenticated downloads were not exercised |
-| Gadget | Service enabled, active/exited; backing image metadata reports 17,179,869,184 bytes | Image contents were not opened or hashed; one loaded drop-in remains unreadable |
-| Read-only view | Mount metadata reports VFAT, `ro`, `noatime` | Does not establish a snapshot or safe concurrent host writes; refresh script remains unreadable |
+| Gadget | Service enabled, active/exited; backing image metadata reports 17,179,869,184 bytes | Image contents were not opened or hashed; loaded drop-in source hash is now confirmed separately |
+| Read-only view | Mount metadata reports VFAT, `ro`, `noatime` | Does not establish a snapshot or safe concurrent host writes; refresh script hash is now confirmed separately |
 | Refresh | Timer enabled/listed, service oneshot inactive at snapshot | Inactive oneshot is not proof of failure; timer metadata is not refresh behavior verification |
 | Guardian / Wi-Fi | Guardian source and Wi-Fi modules match selected exports; timer enabled/listed | Failover is therefore not safely dismissed as absent from this working setup; physical recovery behavior remains untested |
-| Clock | Timer enabled/listed; service definition and publisher drop-in recovered | Actual clock/publisher source unreadable; do not substitute installer source as confirmed deployment |
+| Clock | Timer enabled/listed; service definition and publisher drop-in recovered | Clock/publisher source now matches selected export; source match is not correction/recovery qualification |
 | Backup status | Timer enabled/listed, publisher source matches export | No real backup/catalog contents read; actual successful production backup remains unverified |
-| Maintenance | Socket enabled/listening; unit runs under dedicated maintenance account | Server unreadable. Candidate's missing repair authorization does not prove the deployed device lacks a separately installed policy |
+| Maintenance | Socket enabled/listening; unit runs under dedicated maintenance account | Server source now confirmed; candidate's missing repair authorization still does not prove deployed policy is absent |
 | Funnel | Read-only configuration reports proxy to loopback port 8091 | Actual public endpoint omitted; no external connectivity/authenticated access request performed |
 | Storage / backup / restoration | Accessible modules/tests/pins match selected export bytes | Presence is not automatic execution; physical-console gates and missing live qualification remain |
 
@@ -97,7 +104,7 @@ accessed.
 ## Review and acceptance
 
 The existing baseline underwent full independent source/privacy review, CodeRabbit
-and Pullfrog review. New collection establishes 43 original source matches, so those
+and Pullfrog review. New collection closes the remaining six hash gaps, so the
 unchanged bytes are not being repeatedly audited as new implementation. Review
 findings and the failed Pullfrog approval check remain outstanding; successful review
 runs and 35 passing/one skipped synthetic tests are not deployment approval.
@@ -105,5 +112,6 @@ runs and 35 passing/one skipped synthetic tests are not deployment approval.
 The evidence-only update changes documentation/inventories, not payload, installer
 logic, manifests, engine pins or test code. It requires a bounded independent check
 of the new mappings and claims before publication. Full baseline acceptance remains
-provisional because of six source gaps, missing historical evidence, known defects
-and separate physical qualification. The working device is preserved.
+provisional because of missing historical/helper evidence, known defects and separate
+physical qualification. The inventoried source-access blocker is closed. The working
+application/configuration remains unchanged; source capture is not deployment approval.

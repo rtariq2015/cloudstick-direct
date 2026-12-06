@@ -1,5 +1,15 @@
 # External website observation and review
 
+## Later source-access update — 2026-12-06T01:54:58Z
+
+Approved R1 recovered the six protected files, all equal to original exports and
+the public candidate. All 49 inventoried hashes are confirmed across two dated
+collections. Source-recovery steps in the earlier ChatGPT/Pullfrog plan are complete
+within that inventory. Earlier advice and screenshots retain their actual times;
+no website change or new physical qualification occurred. See
+[current provenance](DEPLOYED-BASELINE.md). The remainder is the earlier website/
+advisory record, not a new live review.
+
 Updated: **2026-12-06T01:33:49Z (UTC)**. Diagnostics observation: **2026-12-06T01:22:31.550Z**. Milestone 0 remains provisional. Source/report
 head before this report: `cdc5ba59e6db5750bec0b9165d9f9abfcffda3f0`.
 Owner-authorized bounded observation used the existing signed-in Orca browser;

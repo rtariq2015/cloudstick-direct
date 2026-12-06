@@ -1,5 +1,13 @@
 # Unified status and communication architecture
 
+## Source coverage update — 2026-12-06T01:54:58Z
+
+The approved R1 read closed the six inventoried source gaps: all 49 original hashes
+are confirmed across two dated collections, with no payload change.
+[Source coverage limits](DEPLOYED-BASELINE.md) remain distinct from device health.
+Earlier advisory records retain their 43/6 context and reviewed SHAs; their gap
+statements are superseded. No diagnostic exporter or AI application integration was added.
+
 ## Final advisory comparison — 2026-12-06T01:33:49Z
 
 ChatGPT reviewed three attached screenshots and agreed with the bounded approach. [Supplemental Pullfrog review](https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6207467418) of exact `b1bafa4` found no blocking report issues and one timestamp-label correction, now applied. Pullfrog had no image input; coordinator and ChatGPT supplied visual assessment. Its public-handler paraphrase is qualified against source in the [combined report and proposed plan](EXTERNAL-WEBSITE-REVIEW.md). No app/Pi changes, further review runs, implementation, merge or budget reset. Six source gaps and prior code findings remain; owner reviews the proposed next scope.
@@ -101,7 +109,8 @@ receive no extra permissions from the JSON format.
 ## Existing diagnostics: source evaluation, not new live tests
 
 Paths below refer to `installer/payload/`. The website and accessible Guardian/storage
-source match recovered deployed originals; six protected source paths remain unknown.
+source match recovered deployed originals. The later approved six-file export closed
+all inventoried source gaps;49 original hashes are confirmed across two dated collections.
 No endpoint or script below was invoked for this reporting task.
 
 | Operational field | Existing source/input | Interpretation and export constraint |
@@ -114,7 +123,7 @@ No endpoint or script below was invoked for this reporting task.
 | Storage capacity | Storage audit reads image stat and root disk free; website displays capacity | Export numeric aggregate bytes with units/time, not file inventories, host identifiers or mount detail. Image size and available disk space are different measurements |
 | Memory | Website `?cs4=health`, `server.py:635` reads MemAvailable/MemTotal/swap, temperature/Wi-Fi/uptime | Memory fields are MiB in source. Allowlist only required aggregates; do not export Wi-Fi identifiers or raw system files. No fresh memory measurement taken here |
 | Service health | Diagnostics checks units; storage audit returns service map | Distinguish service, socket and timer states; inactive oneshot between runs is not failure. No whole-device green status inferred from partial checks |
-| Installed version | UI8.2, support7.0 and storage8.3.3-readiness are existing component labels | No verified unified installed Git SHA/build stamp. Report unknown; source-hash matches cover43/49 files and do not imply an installed release version |
+| Installed version | UI8.2, support7.0 and storage8.3.3-readiness are existing component labels | No verified unified installed Git SHA/build stamp. Source-hash evidence covers49/49 inventoried files across two dated collections; that does not imply an installed release version |
 
 Read-only JSON route candidates are relative paths `/?cs4=health`,
 `/?cs4=diagnostics` and `/?cs4=storage-manager`. Public access uses the existing
@@ -161,4 +170,5 @@ existing disabled repair/restore boundaries must remain intact.
 
 For now: static GitHub Markdown/JSON reporting is implemented; live diagnostic
 integration, installed-version stamping and all device modifications are deferred.
-The six protected-source gap and full baseline acceptance boundary remain unchanged.
+The six protected-source gap is now closed by the later bounded read. Full baseline
+acceptance, inherited findings and separate hardware/owner merge boundaries remain.

@@ -18,9 +18,12 @@ from selected bytes; these are not third-party dependency locks.
 
 Private inventory preserves all exported member hashes and mtimes. Initial remote
 enumeration stopped at access denials. A later owner-authorized, bounded read-only
-collection recovered 43 current payload files and five rollback references. All 43
-current hashes match the selected original export hashes, including Final Update
-website/Guardian. Six source paths remain inaccessible. See the per-file
+collection recovered 43 current payload files and five rollback references. A separately
+approved one-time administrator export recovered the remaining six at
+2026-12-06T01:47:22.858787Z. All49 inventoried file hashes match their selected
+original exports across these dated collections, including Final Update website/Guardian.
+The new six also exactly match the sanitized candidate, so no payload changed.
+This is not a simultaneous/full-host snapshot or a release qualification. See the per-file
 [deployed inventory](DEPLOYED-INVENTORY.json) and [runtime versus installer matrix](DEPLOYED-BASELINE.md).
 Sanitized candidate hashes remain distinct from original deployed hashes. This is
 source provenance and configuration evidence, not behavioral or deployment acceptance.

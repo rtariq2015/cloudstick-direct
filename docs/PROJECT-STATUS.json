@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T01:44:45Z",
+  "updated_at": "2026-12-06T01:54:58Z",
   "development": {
     "milestone": "0 \u2014 audit, source recovery, consolidation and independent review",
-    "overall_status": "Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.",
+    "overall_status": "All 49 inventoried source files reconciled; focused evidence review and publication in progress. Overall acceptance remains provisional because of inherited defects, historical/helper gaps and separate qualification.",
     "source_version": {
-      "git_sha": "0b2b8086fa71a5f6cca7f2b1e478769d5e4c4ad5",
+      "git_sha": "7258160a09c430e38ca0870fa6d6163a83470b29",
       "sha_semantics": "Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/milestone-0-baseline",
-      "deployed_equivalence": "43 of 49 selected original payload hashes confirmed; five rollback references collected; six current files inaccessible. Sanitized candidate hashes are separate from deployed hashes."
+      "deployed_equivalence": "All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release."
     },
     "pull_requests": [
       {
@@ -19,29 +19,26 @@
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
-        "verified_head_sha": "0b2b8086fa71a5f6cca7f2b1e478769d5e4c4ad5",
-        "checks_at_verified_head": "Final factual reporting head not rereviewed;prior Pullfrog runSUCCESS/approvalFAILURE onb1bafa4;priorCodeRabbit findings ona4ff665 remain."
+        "verified_head_sha": "7258160a09c430e38ca0870fa6d6163a83470b29",
+        "checks_at_verified_head": "No fresh review/check claimed for reporting preparation head;older CodeRabbit/Pullfrog findings and approval failures retain reviewed-SHA limits."
       }
     ],
     "active_tasks": [
-      "Six-file acquisition task blocked pending exact R1 administrator-read approval;package preparation completed;no remote execution or application workers.",
-      "Full baseline acceptance still blocked by six inaccessible files and retained findings."
+      "The approved export of six files is complete. Targeted provenance/status integration and independent evidence review/publication continue. No application workers or further Pi reads are authorized."
     ],
     "completed_work": [
       "Sanitized existing source/installer and original provenance.",
       "Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.",
-      "43 deployed original-hash matches, five rollback references; six gaps explicit.",
       "Reviewed deployed-evidence documentation published in e6d37cc.",
       "Public Markdown/JSON reporting and source-only diagnostics assessment.",
       "Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance.",
       "ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.",
-      "Prepared exact one-shot six-file administrator export package R1;12local synthetic boundary tests pass. No Pi connection/sudo execution; old unprivileged2/2 unchanged."
+      "R1 completed once: six source files (27,200 bytes) recovered privately and equal to both original exports and public candidate. The earlier 43 plus these six cover all 49 inventoried paths across two dated collections; five rollback references retained; no payload changes."
     ],
     "remaining_work": [
-      "Six protected source files and missing historical evidence.",
-      "Verified defects under new bounded fix scope.",
-      "Separately approved physical qualification.",
-      "Owner baseline/merge review; no deployment approval."
+      "Focused evidence review/publication, then owner review of the provisional baseline and any merge decision.",
+      "Missing historical handoff/start/import material, a nested historical archive and uncaptured legacy helper dependencies remain explicit.",
+      "Inherited source-proven defects require bounded fix approval; physical qualification remains separate."
     ],
     "automated_tests": [
       {
@@ -62,7 +59,7 @@
         "details": "Payload verifier and54-path mapping/privacy checks passed; existing provenance1test passed. This is not an additional full-suite or hardware pass."
       },
       {
-        "scope": "Current reporting-only update",
+        "scope": "Reporting mechanism setup (historical)",
         "evidence_class": "reporting_validation",
         "details": "JSON/Markdown consistency, required-field/link/diff/privacy checks only. No application suite rerun or new independent code-review cycle. No device tests."
       },
@@ -72,6 +69,14 @@
         "skipped": 0,
         "evidence_class": "synthetic_exporter_boundary_tests_not_application_or_device_tests",
         "details": "Fixed paths/checksums,atime,symlinks/FIFO,caps,sourcechange,root/noargs and unapproved-execution refusal;noSSH/sudo/device run. Utility staysprivateinsidecoordination sidecar."
+      },
+      {
+        "scope": "Protected-six provenance update",
+        "passed": 1,
+        "skipped": 0,
+        "evidence_class": "local_existing_provenance_test_plus_integrity_mapping_checks",
+        "source_sha": "7258160a09c430e38ca0870fa6d6163a83470b29",
+        "details": "Payload inventory/checksums/syntax/pins PASS; 49 current + 5 rollback session/hash mappings and 6 new exact candidate bytes PASS. Existing provenance 1 test passed; full unchanged 35 pass/1 skip not rerun. No behavioral/device/hardware test."
       }
     ],
     "reviews": [
@@ -118,7 +123,7 @@
       }
     ],
     "defects_and_blockers": [
-      "Six inaccessible files and missing historical evidence.",
+      "Six-file access blocker CLOSED;remaining historical/helper evidence and inherited defects prevent fully verified reproducible/production acceptance.",
       "Concurrent writable-FAT snapshot/incomplete-read risk.",
       "Backup/recovery ownership, locking, admission and durability.",
       "Protected-listener status mismatch, catalog atime comparison.",
@@ -127,15 +132,14 @@
       "Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred."
     ],
     "required_owner_approvals": [
-      "Approve exact CD-PROTECTED-SIX-20261206-R1 one-time administrator source-read exception;no general sudo/live changes. All commandbytes/hashes/privateoutput/limits are in coordinator package.",
-      "New bounded fixes and separate hardware scopes.",
-      "Explicit merge;no release/deployment."
+      "No further approval needed for the completed R1 read or included local reconciliation. Owner baseline and merge decisions remain.",
+      "New bounded fixes and separate hardware scopes; no deployment or release."
     ],
-    "next_action": "Owner approves exact R1 read-only administrator export,or supplies approved readable copies of the six source files. Then one recorded attempt,private recovery/hashcomparison/sanitation/relevant checks/independent review of genuine deltas/update same draftPR2;stop failure or final baseline approval. Do not repeat exhausted ordinary reads.",
-    "suggested_owner_prompt": "Approve CD-PROTECTED-SIX-20261206-R1: one fixed read-only administrator export of the six listed source files,with its recorded limits and private terminal authentication. Continue the existing local baseline reconciliation and sanitized draftPR2 workflow. No Pi changes,unrelated fixes,merge or retry resets.",
+    "next_action": "Complete focused independent evidence review and publish to existing draft PR #2; then stop for owner review of the reconciled provisional baseline and its limits. No repeat collection, reset of exhausted budgets, merge or live change.",
+    "suggested_owner_prompt": "Review the reconciled 49-file provisional baseline in PR #2 and its remaining historical, helper and integrity limitations. Prepare one bounded next essential-fix scope with acceptance criteria and existing attempt limits; no live changes or merge.",
     "pi_modified": false,
-    "attempt_budget_state": "Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task.",
-    "pi_activity": "no new Pi access or sudo for package preparation; prior approved browser observations remain separately dated; no application/configuration changes"
+    "attempt_budget_state": "Ordinary collection remains 2/2. R1 completed once and is consumed. Targeted local evidence integration is 2/2 after adapting the older inventory metadata format; no further correction approach or reset. Focused independent review has a separate bounded counter.",
+    "pi_activity": "one explicitly approved administrator read of fixed source paths; no application, configuration, permission, service, network or image changes; normal SSH/sudo audit records possible"
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
@@ -242,14 +246,14 @@
       },
       {
         "name": "installed_application_version",
-        "evidence_class": "partial_source_equivalence",
+        "evidence_class": "inventoried_source_hash_evidence_across_dated_collections",
         "value": {
           "installed_git_sha": null,
-          "matched_current_original_files": 43,
+          "matched_current_original_files": 49,
           "selected_payload_files": 49
         },
-        "limit": "No unified installed build/version stamp verified. UI8.2/support7.0/storage8.3.3-readiness labels are component strings, not a release SHA.",
-        "observed_at": null,
+        "limit": "43hashesobservedDec5+6Dec6;notatomic/wholehost. No unifiedinstalledbuildstamp. UI/component labels not releaseSHA.",
+        "observed_at": "2026-12-06T01:47:22.858787Z",
         "current": false,
         "status": "not_a_current_measurement"
       },
@@ -357,15 +361,23 @@
   },
   "protected_source_acquisition": {
     "package_id": "CD-PROTECTED-SIX-20261206-R1",
-    "status": "prepared_execution_not_approved",
+    "status": "completed_six_original_and_candidate_matches",
     "public_summary": "docs/PROTECTED-SOURCE-ACQUISITION.md",
     "native_task": "task_41b40128369c",
     "native_gate": "gate_5750127b2cd6",
-    "administrator_read_attempts": 0,
+    "administrator_read_attempts": 1,
     "ordinary_collection_attempts": 2,
     "ordinary_collection_budget": 2,
     "synthetic_boundary_tests_passed": 12,
-    "pi_access_executed": false,
-    "private_details_published": false
+    "pi_access_executed": true,
+    "private_details_published": false,
+    "remote_invocations": 1,
+    "exception_consumed": true,
+    "observed_at": "2026-12-06T01:47:22.858787Z",
+    "source_bytes": 27200,
+    "recovered": 6,
+    "original_matches": 6,
+    "candidate_matches": 6,
+    "new_application_source_published": false
   }
 }

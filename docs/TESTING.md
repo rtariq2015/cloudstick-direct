@@ -65,7 +65,8 @@ summaries or hooks. No learning writes were needed. Generated maps stay excluded
 ## Deployed evidence update
 
 The read-only source collection is evidence retrieval, not a Pi test run. Its
-43 original-source matches and six inaccessible paths are recorded separately in
+49 inventoried original-source matches across two dated collections, with the six
+protected gaps closed, are recorded separately in
 [DEPLOYED-INVENTORY.json](DEPLOYED-INVENTORY.json). Payload, provisioner, manifests,
 engine pins and test code are unchanged in this documentation/inventory update.
 Local payload verification and the existing public provenance regression check

@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-06T01:44:45Z (UTC). **Milestone:** 0 — audit, source recovery, consolidation and independent review.
-**Overall status:** Provisional baseline published; full acceptance blocked by source gaps and unresolved findings.
+**Updated:** 2026-12-06T01:54:58Z (UTC). **Milestone:** 0 — audit, source recovery, consolidation and independent review.
+**Overall status:** All 49 inventoried source files reconciled; focused evidence review and publication in progress. Overall acceptance remains provisional because of inherited defects, historical/helper gaps and separate qualification.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `0b2b8086fa71a5f6cca7f2b1e478769d5e4c4ad5` — Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference. |
+| Latest verified project commit | `7258160a09c430e38ca0870fa6d6163a83470b29` — Verified head at preparation; reporting commit is resolved from PR/history, avoiding self-reference. |
 | Authorized branch / active PR | `rtariq2015/milestone-0-baseline`; [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) OPEN / DRAFT → main; nothing merged |
-| Active tasks | Six-file acquisition task blocked pending exact R1 administrator-read approval;package preparation completed;no remote execution or application workers.; Full baseline acceptance still blocked by six inaccessible files and retained findings. |
-| Completed tasks | Sanitized existing source/installer and original provenance.; Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.; 43 deployed original-hash matches, five rollback references; six gaps explicit.; Reviewed deployed-evidence documentation published in e6d37cc.; Public Markdown/JSON reporting and source-only diagnostics assessment.; Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance.; ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.; Prepared exact one-shot six-file administrator export package R1;12local synthetic boundary tests pass. No Pi connection/sudo execution; old unprivileged2/2 unchanged. |
-| Remaining tasks | Six protected source files and missing historical evidence.; Verified defects under new bounded fix scope.; Separately approved physical qualification.; Owner baseline/merge review; no deployment approval. |
-| Source reconciliation | 43 of 49 selected original payload hashes confirmed; five rollback references collected; six current files inaccessible. Sanitized candidate hashes are separate from deployed hashes. |
-| Automated test results | Original full isolated suite: 35 passed / 1 skipped; Deployed-evidence update: 1 passed / 0 skipped; Current reporting-only update: reporting validation only; no app suite rerun; Protected-source export utility,local fixtures only: 12 passed / 0 skipped |
+| Active tasks | The approved export of six files is complete. Targeted provenance/status integration and independent evidence review/publication continue. No application workers or further Pi reads are authorized. |
+| Completed tasks | Sanitized existing source/installer and original provenance.; Isolated tests, fixed independent reviews and CodeRabbit/Pullfrog comparison.; Reviewed deployed-evidence documentation published in e6d37cc.; Public Markdown/JSON reporting and source-only diagnostics assessment.; Owner-authenticated Orca website observation: safe navigation, resource/storage snapshots, one17-check operational suite, desktop/mobile screenshots; no file downloads or maintenance.; ChatGPT reviewed3 attached safe screenshots; supplemental Pullfrog COMMENTED review of b1bafa4 found no blocking reporting issues, one timestamp-label correction now applied. Combined proposed plan recorded; no code fixes.; R1 completed once: six source files (27,200 bytes) recovered privately and equal to both original exports and public candidate. The earlier 43 plus these six cover all 49 inventoried paths across two dated collections; five rollback references retained; no payload changes. |
+| Remaining tasks | Focused evidence review/publication, then owner review of the provisional baseline and any merge decision.; Missing historical handoff/start/import material, a nested historical archive and uncaptured legacy helper dependencies remain explicit.; Inherited source-proven defects require bounded fix approval; physical qualification remains separate. |
+| Source reconciliation | All 49 inventoried selected-original hashes confirmed across two dated collections (43 + 6); zero unreadable payload paths; five rollback references. The new six also equal the candidate. This is not an atomic or whole-host snapshot, or proof of an installed release. |
+| Automated test results | Original full isolated suite: 35 passed / 1 skipped; Deployed-evidence update: 1 passed / 0 skipped; Reporting mechanism setup (historical): reporting validation only; no app suite rerun; Protected-source export utility,local fixtures only: 12 passed / 0 skipped; Protected-six provenance update: 1 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | CodeRabbit (a4ff665): COMMENTED;8Major,21Minor,1nit;runSUCCESS is not approval;findings outstanding.; Pullfrog (a4ff665): COMMENTED;runSUCCESS,approvalFAILURE;35pass1skip reported;no auto-fixes.; Fixed independent consultation (a4ff665): Accepted provisional public source tree only;no deployment/full acceptance.; Fixed independent evidence review (e6d37cc): Accepted43matches/6unknown/5rollback evidence tree after stale-status correction;no remaining delta findings.; Owner-selected ChatGPT advisory conversation (b1bafa4): Two bounded advisory exchanges completed,3 attached screenshots reviewed; retain design,clarify remote restrictions/browser-only access/freshness; optional Overview expansion deferred. No live access or full-code acceptance.; Pullfrog supplemental reporting-delta advisory (b1bafa4): COMMENTED;runSUCCESS in4m6s,but pullfrog-approval FAILURE. No blocking reporting issues;one nonblocking update-time label corrected. No PNGvision;public-handler paraphrase qualified. Review binds b1bafa4,not later-head approval;original findings remain. |
-| Outstanding defects and blockers | Six inaccessible files and missing historical evidence.; Concurrent writable-FAT snapshot/incomplete-read risk.; Backup/recovery ownership, locking, admission and durability.; Protected-listener status mismatch, catalog atime comparison.; Guardian rollback budget, maintenance queue/session and download-error integrity.; Resource/capability/dependency gaps; physical qualification incomplete.; Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred. |
-| Raspberry Pi modified? | **No** — no new Pi access or sudo for package preparation; prior approved browser observations remain separately dated; no application/configuration changes |
-| Required owner approvals | Approve exact CD-PROTECTED-SIX-20261206-R1 one-time administrator source-read exception;no general sudo/live changes. All commandbytes/hashes/privateoutput/limits are in coordinator package.; New bounded fixes and separate hardware scopes.; Explicit merge;no release/deployment. |
-| Exact recommended next action | Owner approves exact R1 read-only administrator export,or supplies approved readable copies of the six source files. Then one recorded attempt,private recovery/hashcomparison/sanitation/relevant checks/independent review of genuine deltas/update same draftPR2;stop failure or final baseline approval. Do not repeat exhausted ordinary reads. |
-| Suggested owner prompt | Approve CD-PROTECTED-SIX-20261206-R1: one fixed read-only administrator export of the six listed source files,with its recorded limits and private terminal authentication. Continue the existing local baseline reconciliation and sanitized draftPR2 workflow. No Pi changes,unrelated fixes,merge or retry resets. |
-| Attempt budgets | Existing collection, consolidation and evidence-review counters remain recorded; exhausted attempts are not reset. Reporting setup remains its existing task. |
+| Outstanding defects and blockers | Six-file access blocker CLOSED;remaining historical/helper evidence and inherited defects prevent fully verified reproducible/production acceptance.; Concurrent writable-FAT snapshot/incomplete-read risk.; Backup/recovery ownership, locking, admission and durability.; Protected-listener status mismatch, catalog atime comparison.; Guardian rollback budget, maintenance queue/session and download-error integrity.; Resource/capability/dependency gaps; physical qualification incomplete.; Website W1-W7 are evidence-based presentation proposals; full visual/file/error/performance coverage remains limited. No implementation approval is inferred. |
+| Raspberry Pi modified? | **No** — one explicitly approved administrator read of fixed source paths; no application, configuration, permission, service, network or image changes; normal SSH/sudo audit records possible |
+| Required owner approvals | No further approval needed for the completed R1 read or included local reconciliation. Owner baseline and merge decisions remain.; New bounded fixes and separate hardware scopes; no deployment or release. |
+| Exact recommended next action | Complete focused independent evidence review and publish to existing draft PR #2; then stop for owner review of the reconciled provisional baseline and its limits. No repeat collection, reset of exhausted budgets, merge or live change. |
+| Suggested owner prompt | Review the reconciled 49-file provisional baseline in PR #2 and its remaining historical, helper and integrity limitations. Prepare one bounded next essential-fix scope with acceptance criteria and existing attempt limits; no live changes or merge. |
+| Attempt budgets | Ordinary collection remains 2/2. R1 completed once and is consumed. Targeted local evidence integration is 2/2 after adapting the older inventory metadata format; no further correction approach or reset. Focused independent review has a separate bounded counter. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-06T01:22:31.550Z**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -43,9 +43,11 @@ activation reference under `reference/`. [Baseline](BASELINE.md) records provena
 and component classifications. Original four test groups now reproduce 27 passes
 and one skipped privileged fixture locally; additional consolidation regressions
 are described in [TESTING.md](TESTING.md). Independent reviews of baseline `a4ff665`
-are complete and draft PR #2 is published. Later read-only recovery confirms 43
-selected original payload hashes and five rollback references, with six current
-source paths still inaccessible. Full equivalence and acceptance remain blocked.
+are complete and draft PR #2 is published. Two dated read-only collections now confirm
+all49 inventoried selected original payload hashes, plus five rollback references.
+The six protected-source gaps are closed without payload changes. Full baseline
+acceptance remains provisional because inherited defects, missing historical evidence
+and separate qualification limits remain; this is not a whole-host/atomic snapshot.
 No live change or hardware test was performed. The device descriptions and
 measurements below are retained historical evidence.
 
@@ -83,7 +85,7 @@ The developer's Raspberry Pi Zero 2 W runs a 16 GiB FAT32 USB gadget, a read-onl
 ## Remaining work
 
 - [x] Publish a sanitized provisional application/installer baseline in draft PR #2.
-- [ ] Complete authoritative source reconciliation: 43 current payload hashes match selected exports; six files remain inaccessible.
+- [x] Reconcile all49 inventoried payload paths against selected original exports across two dated collections; six protected gaps closed.
 - [ ] Resolve confirmed review findings through a separately bounded fix scope; Pullfrog's approval check remains failed.
 - [ ] Complete coordinated live image activation and interrupted-operation recovery.
 - [ ] Physically qualify backup and 16 GiB restoration with safe host disconnection and local console access.
@@ -106,8 +108,10 @@ protected loopback port 8091. No stored files/images/authentication data were op
 no authenticated browser/USB test was run, and the device was unchanged.
 
 The latest deployed website/Guardian bytes exactly match Final Update exports.
-All 43 readable payload files match selected original source hashes; five rollback
-references were recovered privately. Six inaccessible paths prevent full equivalence.
+All49 inventoried payload files have deployed-hash evidence matching selected originals
+across two dated collections; five rollback references were recovered privately.
+The six new files also equal the public candidate. No whole-host or simultaneous
+snapshot completeness is inferred, and source presence does not prove behavior.
 The selected package query found no `mtools` package; dependency qualification remains.
 Existing isolated tests report 35 passes/one privileged skip, with an additional
 Pullfrog-reported reproduction. Independent reviews are complete for baseline

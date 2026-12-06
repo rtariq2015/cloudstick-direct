@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "collected_utc": "2026-12-05T21:53:37.290749+00:00",
-  "method": "trusted unprivileged read-only SSH; explicit source allowlist, no image/data/authentication reads or device changes",
+  "collected_utc": "2026-12-06T01:47:22.858787+00:00",
+  "method": "Two dated bounded source collections; 43 unprivileged plus 6 fixed-path approved administrator reads; not atomic/full-host snapshot",
   "current_payload_total": 49,
-  "current_collected": 43,
-  "current_selected_export_exact_matches": 43,
+  "current_collected": 49,
+  "current_selected_export_exact_matches": 49,
   "rollback_collected": 5,
-  "current_unreadable": 6,
+  "current_unreadable": 0,
   "rows": [
     {
       "path": "etc/systemd/system/cloudstick-backup-status.service",
@@ -26,7 +26,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "32aabb171a3dee76e426747665d0e4840dfb1ead88f41027d419060265fb5419"
+      "sanitized_candidate_sha256": "32aabb171a3dee76e426747665d0e4840dfb1ead88f41027d419060265fb5419",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-backup-status.timer",
@@ -46,7 +48,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "dad7df2d07779d032e99486300ff15eaa41a71fe2177b764a60ca4f107ce2ff1"
+      "sanitized_candidate_sha256": "dad7df2d07779d032e99486300ff15eaa41a71fe2177b764a60ca4f107ce2ff1",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-clock.service",
@@ -66,7 +70,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d06f948ead28f7a8c0c66605d5231e9bcbbae8d2c8a94dac321d67e815a784cd"
+      "sanitized_candidate_sha256": "d06f948ead28f7a8c0c66605d5231e9bcbbae8d2c8a94dac321d67e815a784cd",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-clock.service.d/guardian.conf",
@@ -86,7 +92,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "e9c23bd03e6adec880a7591b1c680c5bff370e54df92c65b4c3e327700b4a2b3"
+      "sanitized_candidate_sha256": "e9c23bd03e6adec880a7591b1c680c5bff370e54df92c65b4c3e327700b4a2b3",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-clock.timer",
@@ -106,7 +114,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "3e172b76b85a9582596b67ef314ec86f40c34d2faf8b269c2b46439297b6584c"
+      "sanitized_candidate_sha256": "3e172b76b85a9582596b67ef314ec86f40c34d2faf8b269c2b46439297b6584c",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-clock.timer.d/interval.conf",
@@ -126,7 +136,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d88839a4c9ee9feb1296ffa397e3e71182169b9d3163493ebfa91e2906a4ca82"
+      "sanitized_candidate_sha256": "d88839a4c9ee9feb1296ffa397e3e71182169b9d3163493ebfa91e2906a4ca82",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-direct-refresh.service",
@@ -146,7 +158,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "9c58f83912fca0092a23218fc228c64a561dc4018fd8076b7fad35a481a98aba"
+      "sanitized_candidate_sha256": "9c58f83912fca0092a23218fc228c64a561dc4018fd8076b7fad35a481a98aba",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-direct-refresh.timer",
@@ -166,7 +180,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "67fcdde1f69956afbe482d3a066ef3762c89dddf4e1129038fe74f10595c24fe"
+      "sanitized_candidate_sha256": "67fcdde1f69956afbe482d3a066ef3762c89dddf4e1129038fe74f10595c24fe",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-direct-ui.service",
@@ -186,7 +202,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "61c77e34a1716fe476bc0109854c6918da3736477f53128e6eaaef5431c22246"
+      "sanitized_candidate_sha256": "61c77e34a1716fe476bc0109854c6918da3736477f53128e6eaaef5431c22246",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-gadget.service",
@@ -206,7 +224,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "951e10fd037ae5c8390175b12056394626e7cbbcdcb1be374e8b23569dfe8f90"
+      "sanitized_candidate_sha256": "951e10fd037ae5c8390175b12056394626e7cbbcdcb1be374e8b23569dfe8f90",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-guardian.service",
@@ -226,7 +246,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "948e3df2bb313277b89e006a926a0f820871790acd191360f739977c099ce0ff"
+      "sanitized_candidate_sha256": "948e3df2bb313277b89e006a926a0f820871790acd191360f739977c099ce0ff",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-guardian.service.d/recovery.conf",
@@ -246,7 +268,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "3dbd3149f0fea5dc2aa0a659b30ed76b123e41bd0f7458a2397c5a497bf004ff"
+      "sanitized_candidate_sha256": "3dbd3149f0fea5dc2aa0a659b30ed76b123e41bd0f7458a2397c5a497bf004ff",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf",
@@ -266,7 +290,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "76bf68c075f4f519770085b67ccd7e8e4a0c1a87a494a4c360c24db9dd388fa3"
+      "sanitized_candidate_sha256": "76bf68c075f4f519770085b67ccd7e8e4a0c1a87a494a4c360c24db9dd388fa3",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-guardian.timer",
@@ -286,7 +312,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "c96d8d8356e182849d771ed82746c2201bed6b85e844bd139b999c34d1c4e093"
+      "sanitized_candidate_sha256": "c96d8d8356e182849d771ed82746c2201bed6b85e844bd139b999c34d1c4e093",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-maintenance.service",
@@ -306,7 +334,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d5ee894eadc305f17c422bd6c1b867a9cf53cee6032552eee1fa88497188247b"
+      "sanitized_candidate_sha256": "d5ee894eadc305f17c422bd6c1b867a9cf53cee6032552eee1fa88497188247b",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-maintenance.socket",
@@ -326,7 +356,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "fd18026b055e112171c6c78b69d767e51e569c4e2f62d844f8e0e5a2487521ed"
+      "sanitized_candidate_sha256": "fd18026b055e112171c6c78b69d767e51e569c4e2f62d844f8e0e5a2487521ed",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "etc/tmpfiles.d/cloudstick-direct.conf",
@@ -350,7 +382,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "8c0b097b030ef854e90fa2a5d864bbbb99294ae2812e3d3034405f448ec48233"
+      "sanitized_candidate_sha256": "8c0b097b030ef854e90fa2a5d864bbbb99294ae2812e3d3034405f448ec48233",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "home/pi/cloudstick-direct-v2/server.py",
@@ -366,7 +400,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "203f2f2670d355cd4236b81a62c9b889f254acaf528e5ed1e893a862a819a460"
+      "sanitized_candidate_sha256": "203f2f2670d355cd4236b81a62c9b889f254acaf528e5ed1e893a862a819a460",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "home/pi/cloudstick-direct-v2/server.py.before-mount-retry-1796492493057854773",
@@ -375,7 +411,9 @@
       "sha256": "bfd430fc81809913aa5e669f0529bdeb5c3082eee84a28b64c445d5433fd8afa",
       "mtime_ns": 1796492302290292616,
       "size": 84647,
-      "original_export_matches": []
+      "original_export_matches": [],
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "home/pi/cloudstick-direct-v2/server.py.before-original-files-1796492302287672773",
@@ -397,7 +435,9 @@
           "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
           "member": "CloudStick_Private_Baseline_Checkpoint/source/home/pi/cloudstick-direct-v2/server.py"
         }
-      ]
+      ],
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "home/pi/cloudstick-direct-v2/server.py.before-probe-v2-1796495361654049981",
@@ -406,7 +446,9 @@
       "sha256": "0ba5af6d4ec01883f9d7d210e727181310f357e45ebef79e9baa7a1c17c3f0ef",
       "mtime_ns": 1796494207294172915,
       "size": 86135,
-      "original_export_matches": []
+      "original_export_matches": [],
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "home/pi/cloudstick-direct-v2/server.py.before-public-diag-1796494207275266974",
@@ -415,7 +457,9 @@
       "sha256": "d0da63e6f95fa51d91e98988707c56b516b53af1402057fb22c17186b1d3b07a",
       "mtime_ns": 1796492493074236695,
       "size": 85612,
-      "original_export_matches": []
+      "original_export_matches": [],
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/guardian.py",
@@ -431,7 +475,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "bb4f106e29da2fb09b98f9f3aa6ac07c53db4abb70b170160829db01f7472ed4"
+      "sanitized_candidate_sha256": "bb4f106e29da2fb09b98f9f3aa6ac07c53db4abb70b170160829db01f7472ed4",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/guardian.py.before-probe-v2-1796495360965394528",
@@ -453,7 +499,9 @@
           "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
           "member": "CloudStick_Private_Baseline_Checkpoint/source/opt/cloudstick-guardian/guardian.py"
         }
-      ]
+      ],
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/storage_manager.py",
@@ -481,7 +529,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d55a72176c2497d4c3f2c864a153d9657f7ade4f356b7ac4762751c5c5152ea5"
+      "sanitized_candidate_sha256": "d55a72176c2497d4c3f2c864a153d9657f7ade4f356b7ac4762751c5c5152ea5",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/web_auth.py",
@@ -509,7 +559,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "c355bf11334a7b4a1e1f304d35bce38714c0834b1ae4ecafa49702c3a1248f54"
+      "sanitized_candidate_sha256": "c355bf11334a7b4a1e1f304d35bce38714c0834b1ae4ecafa49702c3a1248f54",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/wifi_controller.py",
@@ -537,7 +589,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d0c6f28fec68e1032e3e00cd57627e0ccc03962475d84041a98ea5884e97dc57"
+      "sanitized_candidate_sha256": "d0c6f28fec68e1032e3e00cd57627e0ccc03962475d84041a98ea5884e97dc57",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/wifi_decision.py",
@@ -565,7 +619,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "1f21039a1be4cc62238a92f2baafc2321cbd0609c9d7d2ae1240d6eaa87f17f1"
+      "sanitized_candidate_sha256": "1f21039a1be4cc62238a92f2baafc2321cbd0609c9d7d2ae1240d6eaa87f17f1",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-guardian/wifi_selection.py",
@@ -593,7 +649,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "3953c9bafaaaa9ebd06e1c7225e0f63fd7b04196270771860737432ed23a6dac"
+      "sanitized_candidate_sha256": "3953c9bafaaaa9ebd06e1c7225e0f63fd7b04196270771860737432ed23a6dac",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
@@ -629,7 +687,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94"
+      "sanitized_candidate_sha256": "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
@@ -665,7 +725,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "7982c62e17095b31b4c6921354e296faba7391303f10df6efc35f2468c5c971c"
+      "sanitized_candidate_sha256": "7982c62e17095b31b4c6921354e296faba7391303f10df6efc35f2468c5c971c",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
@@ -701,7 +763,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "3e0b919d3593fdce8547c92c94cdf7d2f6128ec6fbb94b6fd29f1667345c36b4"
+      "sanitized_candidate_sha256": "3e0b919d3593fdce8547c92c94cdf7d2f6128ec6fbb94b6fd29f1667345c36b4",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup-release-v1/backup_executor.py",
@@ -729,7 +793,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d66f10f47fc46e1950ffd2016f7e736eaf97af162cc77a7349ee9c4caaea2ebb"
+      "sanitized_candidate_sha256": "d66f10f47fc46e1950ffd2016f7e736eaf97af162cc77a7349ee9c4caaea2ebb",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json",
@@ -757,7 +823,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "9faf81677603029cdee62c9fa8730583aa10eb37b06d2e0d854a26f11f6b8c95"
+      "sanitized_candidate_sha256": "9faf81677603029cdee62c9fa8730583aa10eb37b06d2e0d854a26f11f6b8c95",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup-release-v1/file_backup.py",
@@ -785,7 +853,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58"
+      "sanitized_candidate_sha256": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup-release-v1/test_integration.py",
@@ -813,7 +883,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d1484682fdafffede62b6a6fa50e422e86d58e3e9b413d6aea889567eb1d2119"
+      "sanitized_candidate_sha256": "d1484682fdafffede62b6a6fa50e422e86d58e3e9b413d6aea889567eb1d2119",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup_catalog.py",
@@ -841,7 +913,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "e21d790c37b391c16150b101372195ec7a2c924735a7856a05e70bb689c9244c"
+      "sanitized_candidate_sha256": "e21d790c37b391c16150b101372195ec7a2c924735a7856a05e70bb689c9244c",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/backup_manager.py",
@@ -869,7 +943,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "f2de1a7727bd3b7541bbf9ab4ee0699da0a71130fcfcbcdbb8e7d04c0d71b4db"
+      "sanitized_candidate_sha256": "f2de1a7727bd3b7541bbf9ab4ee0699da0a71130fcfcbcdbb8e7d04c0d71b4db",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/compressed_recovery.py",
@@ -897,7 +973,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "32f66a22ca8270dce6e2050a0498943bfb3a4aac3ccebc3859f69091ab004dfa"
+      "sanitized_candidate_sha256": "32f66a22ca8270dce6e2050a0498943bfb3a4aac3ccebc3859f69091ab004dfa",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/coordinator.py",
@@ -929,7 +1007,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "82c4c6b59deec2b4b051b23ce07ec4e3c17761caebe69ec3b268067bdd42f985"
+      "sanitized_candidate_sha256": "82c4c6b59deec2b4b051b23ce07ec4e3c17761caebe69ec3b268067bdd42f985",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/file_backup.py",
@@ -961,7 +1041,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "8b7336e3a971128d0db01b75bc397066e99d6453d31ce1400a867dcfd88630df"
+      "sanitized_candidate_sha256": "8b7336e3a971128d0db01b75bc397066e99d6453d31ce1400a867dcfd88630df",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/publish_backup_status.py",
@@ -989,7 +1071,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "dc2f19379a603e476116e49f903ce070778798a34cbfcba519ab690c037474ec"
+      "sanitized_candidate_sha256": "dc2f19379a603e476116e49f903ce070778798a34cbfcba519ab690c037474ec",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/restore-release-v1/candidate_core.py",
@@ -1021,7 +1105,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "e8f1859cbc7c2180e89ca4eaebe5ef499f08f3fac76445a18964b3b40fe618de"
+      "sanitized_candidate_sha256": "e8f1859cbc7c2180e89ca4eaebe5ef499f08f3fac76445a18964b3b40fe618de",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/restore-release-v1/pins.json",
@@ -1053,7 +1139,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "1cc40697db769967538522d540f30166de8ea8368a54486d18c4da6a942acfdd"
+      "sanitized_candidate_sha256": "1cc40697db769967538522d540f30166de8ea8368a54486d18c4da6a942acfdd",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
@@ -1085,7 +1173,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "2abcdb1c22d876eae7488b6afb5ae7b4ee8958472fddac2ffc91ab7364f4fe46"
+      "sanitized_candidate_sha256": "2abcdb1c22d876eae7488b6afb5ae7b4ee8958472fddac2ffc91ab7364f4fe46",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/restore-release-v1/test_candidate.py",
@@ -1117,7 +1207,9 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d626daf7c1d05e1f635381564f3069b6175727b0bd732e8ee1d0e334e4986f44"
+      "sanitized_candidate_sha256": "d626daf7c1d05e1f635381564f3069b6175727b0bd732e8ee1d0e334e4986f44",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-storage/storage_core.py",
@@ -1149,17 +1241,69 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "d5a44381ed4398aee77e54bbda711653425b19b194148ecbc5c3440ef60963da"
+      "sanitized_candidate_sha256": "d5a44381ed4398aee77e54bbda711653425b19b194148ecbc5c3440ef60963da",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick/desktop_mode.py",
       "kind": "current_payload",
-      "collection_status": "permission-denied-no-retry"
+      "collection_status": "collected",
+      "sha256": "3b9ddfb6ac434501b09bb1f2f7ec2523a23c0d0b7a6111ab575449db2130f310",
+      "mtime_ns": 1795786137945513634,
+      "size": 13671,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_Source.tar.gz",
+          "member": "opt/cloudstick/desktop_mode.py"
+        },
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/opt/cloudstick/desktop_mode.py"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick/desktop_mode.py"
+        },
+        {
+          "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
+          "member": "CloudStick_Private_Baseline_Checkpoint/source/opt/cloudstick/desktop_mode.py"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "3b9ddfb6ac434501b09bb1f2f7ec2523a23c0d0b7a6111ab575449db2130f310",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     },
     {
       "path": "usr/local/sbin/cloudstick-direct-refresh",
       "kind": "current_payload",
-      "collection_status": "permission-denied-no-retry"
+      "collection_status": "collected",
+      "sha256": "5ce666def317fca2ef4dd0cef15b57414c6366262485cfbbff971afab7f70983",
+      "mtime_ns": 1796135826634113629,
+      "size": 550,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_Source.tar.gz",
+          "member": "usr/local/sbin/cloudstick-direct-refresh"
+        },
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/usr/local/sbin/cloudstick-direct-refresh"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/usr/local/sbin/cloudstick-direct-refresh"
+        },
+        {
+          "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
+          "member": "CloudStick_Private_Baseline_Checkpoint/source/usr/local/sbin/cloudstick-direct-refresh"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "5ce666def317fca2ef4dd0cef15b57414c6366262485cfbbff971afab7f70983",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     },
     {
       "path": "usr/local/sbin/cloudstick-maintenance",
@@ -1183,28 +1327,147 @@
         }
       ],
       "matches_selected_original_source": true,
-      "sanitized_candidate_sha256": "24c65d0c49b07f3a9836d03b25750c7f2f747a2565177011e7acf0f996246bf8"
+      "sanitized_candidate_sha256": "24c65d0c49b07f3a9836d03b25750c7f2f747a2565177011e7acf0f996246bf8",
+      "collection_session": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00"
     },
     {
       "path": "opt/cloudstick-maintenance/server.py",
       "kind": "current_payload",
-      "collection_status": "known-permission-denied-skipped"
+      "collection_status": "collected",
+      "sha256": "0f4dcb31303625fc5a5507c2b788ab212c94cd2fd0acca0995a50330c6a757f8",
+      "mtime_ns": 1796320664406959248,
+      "size": 6266,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/opt/cloudstick-maintenance/server.py"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/opt/cloudstick-maintenance/server.py"
+        },
+        {
+          "archive": "CloudStick_Maintenance_Source.tar.gz",
+          "member": "opt/cloudstick-maintenance/server.py"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "0f4dcb31303625fc5a5507c2b788ab212c94cd2fd0acca0995a50330c6a757f8",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     },
     {
       "path": "etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf",
       "kind": "current_payload",
-      "collection_status": "known-permission-denied-skipped"
+      "collection_status": "collected",
+      "sha256": "b135882847d06587aee1ea886bf177cedbced1c1eec05f74f57caedccc64fa36",
+      "mtime_ns": 1795786138255439280,
+      "size": 98,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "b135882847d06587aee1ea886bf177cedbced1c1eec05f74f57caedccc64fa36",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     },
     {
       "path": "usr/local/lib/cloudstick/publish_clock.py",
       "kind": "current_payload",
-      "collection_status": "known-permission-denied-skipped"
+      "collection_status": "collected",
+      "sha256": "5158de5bed449d478b392b9694fd0de8a5c82f2a22df9b5d179b6bdcdae07fc3",
+      "mtime_ns": 1796216693242999446,
+      "size": 650,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_Source.tar.gz",
+          "member": "usr/local/lib/cloudstick/publish_clock.py"
+        },
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/usr/local/lib/cloudstick/publish_clock.py"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/publish_clock.py"
+        },
+        {
+          "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
+          "member": "CloudStick_Private_Baseline_Checkpoint/source/usr/local/lib/cloudstick/publish_clock.py"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "5158de5bed449d478b392b9694fd0de8a5c82f2a22df9b5d179b6bdcdae07fc3",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     },
     {
       "path": "usr/local/lib/cloudstick/clock_recovery.py",
       "kind": "current_payload",
-      "collection_status": "known-permission-denied-skipped"
+      "collection_status": "collected",
+      "sha256": "1cad0c9dfb176c3b98d3fe23d9984ce93a2bdf4abf525894e124d994fe0ae57a",
+      "mtime_ns": 1796314114541866361,
+      "size": 5965,
+      "original_export_matches": [
+        {
+          "archive": "CloudStick_Baseline_Source.tar.gz",
+          "member": "usr/local/lib/cloudstick/clock_recovery.py"
+        },
+        {
+          "archive": "CloudStick_Baseline_V1.tar.gz",
+          "member": "CloudStick_Baseline_V1/payload/usr/local/lib/cloudstick/clock_recovery.py"
+        },
+        {
+          "archive": "CloudStick_Fresh_Installer_V1.tar.gz",
+          "member": "CloudStick_Fresh_Installer_V1/payload/usr/local/lib/cloudstick/clock_recovery.py"
+        },
+        {
+          "archive": "CloudStick_Private_Baseline_Checkpoint.tar.gz",
+          "member": "CloudStick_Private_Baseline_Checkpoint/source/usr/local/lib/cloudstick/clock_recovery.py"
+        }
+      ],
+      "matches_selected_original_source": true,
+      "sanitized_candidate_sha256": "1cad0c9dfb176c3b98d3fe23d9984ce93a2bdf4abf525894e124d994fe0ae57a",
+      "collection_session": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00"
     }
   ],
-  "limits": "Raw source and device configuration private; matching original export hashes do not imply sanitized candidate byte identity, behavior or hardware acceptance."
+  "limits": {
+    "initial_collection": "Raw source and device configuration private; matching original export hashes do not imply sanitized candidate byte identity, behavior or hardware acceptance.",
+    "source_coverage": "Only49 inventoried payload paths; no entire-host completeness or behavioral qualification claim",
+    "protected_r1": {
+      "files": 6,
+      "source_bytes": 27200,
+      "per_file_cap": 262144,
+      "total_cap": 1048576,
+      "remote_invocations": 1,
+      "application_configuration_mutations": false,
+      "normal_ssh_sudo_audit_events_possible": true
+    }
+  },
+  "initial_collected_utc": "2026-12-05T21:53:37.290749+00:00",
+  "collection_sessions": [
+    {
+      "id": "initial-unprivileged",
+      "observed_at": "2026-12-05T21:53:37.290749+00:00",
+      "current_files": 43,
+      "rollback_references": 5,
+      "method": "Bounded unprivileged read-only source collection"
+    },
+    {
+      "id": "protected-six-r1",
+      "observed_at": "2026-12-06T01:47:22.858787+00:00",
+      "current_files": 6,
+      "rollback_references": 0,
+      "method": "Owner-approved fixed-path administrator read-only package R1; consumed once"
+    }
+  ]
 }

@@ -8,9 +8,11 @@ Milestone 0 is a provisional source recovery, not a production release.
 - Published: independent review 2 accepted the frozen provisional public snapshot;
   draft PR #2 is open. CodeRabbit/Pullfrog reviewed the same baseline; outstanding
   feedback includes a failed Pullfrog approval check. Owner retains merge authority.
-- Deployed reconciliation: 43 selected original source hashes confirmed and five
-  rollback references collected. [Six inaccessible files](DEPLOYED-BASELINE.md)
-  and missing historical material prevent full equivalence. No bypass or broad retry.
+- Deployed reconciliation: all49 inventoried original source hashes confirmed across
+  two dated collections, plus five rollback references. The [six protected gaps](DEPLOYED-BASELINE.md)
+  are closed by an explicitly approved fixed-path read, with no payload change.
+  Missing historical material, inherited findings and qualification limits remain;
+  no entire-host/atomic snapshot claim, bypass or attempt reset.
 - Published evidence update: independently checked deployed-source documentation
   and inventory are in `e6d37cc` on the existing PR. Persistent status reporting is
   part of the normal workflow; [NEXT-STEPS.md](NEXT-STEPS.md) carries current priorities
