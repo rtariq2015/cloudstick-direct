@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## Website deployment preparation — 2026-12-06T03:16:26.887079+00:00
+
+Website-only R2 package passed14 offline fake tests. Final fixed read-only reviewer accepted its exact pinned transport for ONE READ-ONLY PREFLIGHT, independently reran3 correction tests, and found no blockers to requesting that approval. Package digest: `05363e1cd5eafdde9aab425491293eda733bdc462bfcb23cecd3201f89d4ab7d`. No Pi access, file replacement or service restart occurred. Live prerequisites remain unknown. Recovery-related deployment is excluded. Exact preflight approval is pending; this is not deployment readiness. Preparation/review2/2; no prior budget reset.
+
+
 ## 2026-12-06T02:49:43Z — Recovery HTTP review accepted; candidate only
 
 The fixed independent reviewer accepted commit 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690 (tree 6d367b471db8d293d375354f65c20116947f15f0) with no scoped blockers. Exact protected401/local200 behavior, closed error responses, redirect rejection, unchanged recovery guards and transitive hashes were verified. Selected local tests:27passes;no live recovery/hardware claim. Earlier download fix retained. Final coordinator receipt is factual reporting after the reviewed code tree; no extra review cycle. Candidate NOT deployed. Current bounded task ends at draftPR publication/owner review; earlier pending-review notes below are historical.

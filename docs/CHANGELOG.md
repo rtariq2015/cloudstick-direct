@@ -1,5 +1,10 @@
 # Project changelog
 
+## Website deployment preparation — 2026-12-06T03:16:26.887079+00:00
+
+Website-only R2 package passed14 offline fake tests. Final fixed read-only reviewer accepted its exact pinned transport for ONE READ-ONLY PREFLIGHT, independently reran3 correction tests, and found no blockers to requesting that approval. Package digest: `05363e1cd5eafdde9aab425491293eda733bdc462bfcb23cecd3201f89d4ab7d`. No Pi access, file replacement or service restart occurred. Live prerequisites remain unknown. Recovery-related deployment is excluded. Exact preflight approval is pending; this is not deployment readiness. Preparation/review2/2; no prior budget reset.
+
+
 ## 2026-12-06T02:49:43Z — Recovery HTTP candidate accepted
 
 Fix 47dc20f3ef147dfdf3e3ce7a1227a03f5ba2c690 accepted by one independent fixed review, exact tree 6d367b471db8d293d375354f65c20116947f15f0, no scoped blockers. Selected27tests pass (focused4,baseline8,provenance1,backup8,restore6); verifier/integrity/status/diff checks pass. Original18failures+oneharnesserror is not19applicationbugs. Strict401/200 verification rejects wrong responses/redirects/timeouts and leaves safety/journal gates unchanged. Candidate only;no Pi/recoveryactivation/merge/deployment. No broader audit or fix cycle.
