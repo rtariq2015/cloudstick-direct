@@ -1,5 +1,11 @@
 # Testing and completed verification
 
+## 2026-12-06T18:36:26.698340Z — Merge complete; Pi installation blocked
+
+PR #3 merged normally at 2026-12-06T18:16:23Z as 76e7e77bd4502b253eaae29f827b739ec8ae663c under explicit owner approval for both merge and installation. A-01/A-02 source fixes are complete on main, not installed. Installation package R2 final review is **BLOCKED (High)**: local runner cleanup can leave a transport descendant alive after its parent exits. Independent fake-child reproduction confirmed it; no real transport ran. Worker 34 offline passes remain separate from reviewer 28 passes/six read-only fixture errors and five supplemental passes. Preparation **2/2** and review **2/2** are exhausted, live invocation **0**. Native gate gate_7fa76e73132c asks for one bounded local cleanup repair/regression and one fixed review; all counters and existing installation approval remain. No Pi change or automatic third attempt.
+
+Earlier dated candidate and draft-PR descriptions below are historical snapshots.
+
 ## A-01 independent review accepted — 2026-12-06T18:12:13.246724Z
 
 A-01 is independently accepted for source publication in [draft PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3), alongside accepted A-02. A-01 source commit 131a652c430294f4368443f55a10b83e918ec857 has exact reviewed tree 2bf9a73d9ba2bb36e5325da618a66f67d415a81a. Worker results: **38 passed, one root-only skip**; independent results: **nine test methods and 16 supplemental full-coordinator memory scenarios passed**, plus payload/status/diff verification. The worker's initial fixture-permission and stale-checksum failures, and the reviewer's corrected audit-script/tool limitations, remain disclosed separately. Neither correction is merged or Pi-installed. Each uses implementation 1/2 and review 1/2; old exhausted budgets remain unchanged.

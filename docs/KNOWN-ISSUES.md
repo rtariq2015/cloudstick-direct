@@ -1,15 +1,16 @@
 # Known issues and evidence gaps
 
-Updated 2026-12-06T18:12:13.246724Z. A-01 and A-02 source corrections are independently accepted in draft PR #3, not merged or installed. The original two broader limitations remain.
+Updated 2026-12-06T18:36:26.698340Z. A-01/A-02 merged, not installed. INSTALL-01 blocks live installation; original two limitations remain.
 
 ## Current source findings
 
 | ID | Severity / status | Source evidence and effect |
 |---|---|---|
+| INSTALL-01 | High; blocked before live execution | Local installation runner skips group cleanup after its leader exits; a transport descendant can remain attached to terminal input. Independently reproduced offline. Preparation/review2/2 exhausted; gate gate_7fa76e73132c requires bounded owner reassessment. No Pi invocation. |
 | K-01 | Original open limitation | Writable FAT plus Pi read-only view has no snapshot guarantee. Connected/writable operation and partial guards retained. |
 | K-02 | Original open limitation | Whole-request lifetime uncapped; 15-second input protection installed/full HTTP 2/2 exhausted. |
-| A-01 | Source fix accepted; draft PR #3 | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) reject redirects and close HTTPError responses. Direct protected-401/local-200 predicates and other gates remain. 38 worker passes/one skip; independent review accepted. Not merged or Pi-installed. |
-| A-02 | Source fix accepted; draft PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Not merged or Pi-installed. |
+| A-01 | Source fix merged; PR #3 | [Coordinator](../installer/payload/opt/cloudstick-storage/coordinator.py#L345) and [provisioner](../installer/provision.py#L289) reject redirects and close HTTPError responses. Direct protected-401/local-200 predicates and other gates remain. 38 worker passes/one skip; independent review accepted. Merged; not Pi-installed. |
+| A-02 | Source fix merged; PR #3 | [ZIP response](../installer/payload/home/pi/cloudstick-direct-v2/server.py#L238) now marks response started before sending headers, avoiding a second response after caught header/stream errors. 41 worker methods passed; scoped independent review accepted. Merged; not Pi-installed. |
 | R-01 | Low; reporting copy corrected | Removed the unconditional “nothing merged” phrase and stale branch/PR wording. Reporting text only, no backend/Pi logic changed. |
 
 ## Capabilities and verification gaps

@@ -1,5 +1,7 @@
 # CloudStick Direct handoff
 
+Current update 2026-12-06T18:36:26.698340Z: PR #3 merged normally at 2026-12-06T18:16:23Z as 76e7e77bd4502b253eaae29f827b739ec8ae663c under explicit owner approval for both merge and installation. A-01/A-02 source fixes are complete on main, not installed. Installation package R2 final review is **BLOCKED (High)**: local runner cleanup can leave a transport descendant alive after its parent exits. Independent fake-child reproduction confirmed it; no real transport ran. Worker 34 offline passes remain separate from reviewer 28 passes/six read-only fixture errors and five supplemental passes. Preparation **2/2** and review **2/2** are exhausted, live invocation **0**. Native gate gate_7fa76e73132c asks for one bounded local cleanup repair/regression and one fixed review; all counters and existing installation approval remain. No Pi change or automatic third attempt.
+
 ## Read current status first
 
 Use main. Start with [Latest Project Update for ChatGPT](docs/PROJECT-STATUS.md#latest-project-update-for-chatgpt), [JSON](docs/PROJECT-STATUS.json), [file/component coverage](docs/BASELINE.md), [findings](docs/KNOWN-ISSUES.md), [testing](docs/TESTING.md) and [one focus list](docs/ROADMAP.md).

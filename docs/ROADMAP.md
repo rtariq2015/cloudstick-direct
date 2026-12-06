@@ -1,5 +1,7 @@
 # Focus and roadmap
 
+Current update 2026-12-06T18:36:26.698340Z: both audit source fixes merged in PR #3. Installation is blocked by local launcher cleanup; resolve gate gate_7fa76e73132c before any live execution. The previous draft/acceptance focus below is historical. Future installer direction remains proposed, not approved implementation.
+
 Updated 2026-12-06T18:12:13.246724Z. This is the current priority list; old candidate proposals are not new tasks.
 
 ## Completed
