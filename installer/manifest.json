@@ -72,7 +72,7 @@
     "mode": 420
   },
   "home/pi/cloudstick-direct-v2/server.py": {
-    "sha256": "223af372901bad95bff1428a06df7aa02bafb5824e096ab2f07310f854f1e5d1",
+    "sha256": "3f019348f60be3c313a4322866dba88c1cdca3d9b0603ccede7e43958dd2a823",
     "mode": 420
   },
   "opt/cloudstick/desktop_mode.py": {
@@ -88,7 +88,7 @@
     "mode": 420
   },
   "opt/cloudstick-guardian/web_auth.py": {
-    "sha256": "c355bf11334a7b4a1e1f304d35bce38714c0834b1ae4ecafa49702c3a1248f54",
+    "sha256": "3e11a8fff785a88250e2b74620e654b43d5ff5a82b417eb7c0a2f991f25ceefc",
     "mode": 420
   },
   "opt/cloudstick-guardian/wifi_controller.py": {

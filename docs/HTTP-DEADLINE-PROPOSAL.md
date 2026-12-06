@@ -1,6 +1,6 @@
 # HTTP deadline — bounded scope proposal
 
-Current decision 2026-12-06T19:54:42.281818Z: a different [cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md) is proposed, pending owner approval for one implementation and one review. The earlier full-deadline attempts below remain2/2 exhausted; no implementation or reset occurred.
+Current decision 2026-12-06T20:10:07Z: owner approved the distinct [cooperative alternative](HTTP-COOPERATIVE-PROPOSAL.md); staged local candidate awaiting ONE fixed review. Old asynchronous full-deadline2/2 remains exhausted; no reset, automatic fix cycle or Pi deployment. Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
 
 Latest receipt (2026-12-06T14:18:41.002361Z): input-only15s protection is independently accepted and installed; exact source/syntax/service/HEAD401 verified. This does not implement the600s whole-request policy. No live timing or authenticated-download test; worker26pass and independent22pass/4sandbox-errors remain distinct.
 

@@ -1,12 +1,18 @@
 # Cooperative HTTP deadline — one-alternative proposal
 
 Proposal ID: **CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1**.
-Prepared: 2026-12-06T19:53:24.855080Z. Status: **owner decision pending; no implementation**.
+Prepared: 2026-12-06T19:53:24.855080Z. Status: **owner approved; staged local candidate awaiting ONE fixed review**.
 
 The two earlier full-deadline implementation attempts remain **2/2 exhausted**.
 This requests **one separately authorized implementation attempt and one fixed
 independent review**, preserving consumed counters. It uses cooperative checks,
 not asynchronous signals or cancellation.
+
+## Candidate receipt — 2026-12-06T20:10:07Z
+
+Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
+
+New public bounds are behavior changes: over-limit listings fail with503, path-component overflow414; no incomplete listing is presented as complete. Credential oversize fails closed. Diagnostic oversize is unavailable; storage oversize returns503. Total expiry closes silently. Temporary command output is time-bounded, not a hard disk quota. [Tests](TESTING.md) record exact methods and exclusions.
 
 ## Contract and explicit limits
 

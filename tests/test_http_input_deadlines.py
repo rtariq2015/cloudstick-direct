@@ -78,7 +78,7 @@ class InputDeadlines(unittest.TestCase):
         h = cls.__new__(cls)
         h.request = sock
         h.client_address = ('synthetic', 1)
-        h.server = SimpleNamespace(server_port=8091)
+        h.server = SimpleNamespace(server_port=8091, request_budget=self.ns["RequestBudget"]())
         h.setup()
         self.addCleanup(h.finish)
         if method:
@@ -143,7 +143,7 @@ class InputDeadlines(unittest.TestCase):
         self.assertIn(b' 409 ', sock.output)
         self.assert_idle(h, sock)
 
-    def test_no_deadline_in_auth_handler_or_response(self):
+    def test_total_expiry_in_handler_prevents_response(self):
         def auth(h):
             self.assert_idle(h, h.connection)
             self.clock[0] += 100
@@ -158,7 +158,8 @@ class InputDeadlines(unittest.TestCase):
             h.wfile.write(b'synthetic response')
         with patch.object(self.ns['Handler'], 'do_GET', work):
             h, sock = self.request([(1, b'GET / HTTP/1.0\r\n\r\n')])
-        self.assertIn(b' 200 ', sock.output)
+        self.assertEqual(sock.output, b'')
+        self.assertTrue(h.close_connection)
         self.assert_idle(h, sock)
 
     def test_body_disarmed_before_processing(self):
@@ -180,7 +181,10 @@ class InputDeadlines(unittest.TestCase):
         self.clock[0] += 100
         sock.chunks.append((10, b'HEAD / HTTP/1.1\r\n\r\n'))
         h.handle_one_request()
-        self.assertEqual(sock.output.count(b' 405 '), 2)
+        self.assertEqual(sock.output.count(b' 405 '), 1)
+        fresh, next_sock = self.request([(10, b'HEAD / HTTP/1.1\r\n\r\n')])
+        self.assertEqual(next_sock.output.count(b' 405 '), 1)
+        self.assertIsNot(h._budget, fresh._budget)
         self.assert_idle(h, sock)
 
     def test_parser_failure_eof_and_cleanup(self):
@@ -223,7 +227,7 @@ class InputDeadlines(unittest.TestCase):
         h = cls.__new__(cls)
         h.request = sock
         h.client_address = ('synthetic', 1)
-        h.server = SimpleNamespace(server_port=8091)
+        h.server = SimpleNamespace(server_port=8091, request_budget=self.ns["RequestBudget"]())
         h.setup()
         with patch.object(sock.raw, 'readinto', side_effect=OSError('synthetic read failure')):
             try:

@@ -1,5 +1,30 @@
 # Testing and completed verification
 
+## 2026-12-06T20:10:07Z — Cooperative HTTP candidate:87 passed/one root-only skip
+
+Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
+
+New focused39 methods cover admission, cumulative output, slow headers/body, buffered expiry, response start, late auth/cache/lockout, credential limits and owned failures, hidden/large directories, path/HTML/status/output caps, child timeout/creation-expiry cleanup, individual final-chunk withholding, ZIP preparation/finalization/CRC/streaming expiry and silent setup expiry. Existing regressions retain security/change/CRC/local-control coverage. Synthetic installer-format credentials pass; no actual credentials or device data used.
+
+Final distinct-method commands (each exit0; repeats are not added):
+
+| Command | Passed | Skipped |
+|---|---:|---:|
+| `python3 -B tests/test_http_cooperative_deadline.py` |39|0|
+| `python3 -B tests/test_http_input_deadlines.py` |14|0|
+| `python3 -B tests/test_baseline.py` |8|0|
+| `python3 -B tests/test_download_changes.py` |10|0|
+| `python3 -B tests/test_bulk_response.py` |5|0|
+| `python3 -B tests/test_diagnostics_mount.py` |3|0|
+| `python3 -B tests/test_provenance.py` |1|0|
+| `python3 -B installer/test_provision.py` |7|1|
+
+`python3 -B installer/install.py verify`, status renderer write/check and Git diff/privacy checks pass separately. Root-only permission fixture skipped; no sudo. Final source syntax is checked by payload verifier without bytecode artifacts.
+
+Original red reproduction: run focused cumulative-progress method against the exact base server using existing HTTP_INPUT_SOURCE loader and a candidate RequestBudget fixture supplied only as an ignored server attribute. It fails once:61 chunks over610 virtual seconds versus expected59 before600. Candidate passes; no real timing/listener claim. Exact private command/report retained with coordinator.
+
+Disclosed corrections: initial focused27-method run had1 failure/9 error records caused by missing parsed-request fixture fields and HTTP/0.9 status-line expectation; corrected fixtures then passed. Initial installer inventory check found two generated py_compile bytecode files; removed exactly those generated files and reran installer suite/verifier successfully. One documentation patch rejected its unmatched heading atomically; reapplied with correct headings. No source safety failure or separate review-fix cycle occurred. Historical135/1skip, A-0241 and A-0138 remain separate evidence.
+
 ## 2026-12-06T19:16:00.905458Z — Audit fixes installed and verified
 
 Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.

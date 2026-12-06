@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T19:54:42.281818Z",
+  "updated_at": "2026-12-06T20:10:07Z",
   "development": {
-    "milestone": "USB operating-limit disposition and cooperative HTTP alternative decision",
-    "overall_status": "A-01/A-02 remain merged, installed and selected-file verified. Current task performed one read-only source assessment, with no code edits or Pi actions. USB remains connected/writable with installed guards and previously accepted consistency risk. A bounded cooperative 600-second HTTP alternative is proposed, not implemented; explicit owner decision is needed for ONE additional implementation and ONE review, preserving old HTTP2/2 exhaustion.",
+    "milestone": "Cooperative HTTP alternative: local candidate awaiting fixed review",
+    "overall_status": "Owner approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1. One local candidate implements a cooperative 600-second public-request application budget and explicit processing caps. Worker validation: 87 passed, one root-only skip. Candidate is staged only, NOT deployed, independently accepted or published. Prior full-HTTP2/2 remains exhausted; separate implementation1/1 consumed, fixed review pending. A-01/A-02 installation remains historical; USB connected/writable accepted risk is retained.",
     "source_version": {
-      "git_sha": "7b3079d74ece7e81deea36a1a7428d1888718f42",
-      "sha_semantics": "Verified current source assessed before this factual proposal/report update; no application changes in this task.",
+      "git_sha": "562736808516fb6ee52df96af9d6d26372564211",
+      "sha_semantics": "Verified clean base before uncommitted cooperative candidate; exact staged tree supplied privately to coordinator.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "main",
+      "branch": "rtariq2015/http-cooperative-deadline",
       "deployed_equivalence": "A-01/A-02 four-file update separately verified at 2026-12-06T19:14:28.276619Z. Website and restore-pin file retain private/formatting variants with validated hashes; coordinator and backup pins match reviewed public candidate. This is selected-file installation evidence, not a whole-device release stamp.",
       "latest_application_commit": "131a652c430294f4368443f55a10b83e918ec857"
     },
@@ -40,7 +40,7 @@
       }
     ],
     "active_tasks": [
-      "Read-only assessment completed. Native task task_39034d9e15b0 blocked by owner gate gate_2077d32aaa08; no active implementation or Pi operation."
+      "Coordinator obtains ONE fixed independent review of the exact staged candidate; this worker launches no reviewer or publication."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -54,7 +54,8 @@
       "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed",
       "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3",
       "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
-      "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z"
+      "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z",
+      "Owner-approved cooperative HTTP local candidate: shared admission budget, bounded public work/auth/output, synthetic expiry and ownership regressions; not reviewed or deployed."
     ],
     "component_status": [
       {
@@ -65,7 +66,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -74,8 +75,8 @@
       },
       {
         "component": "HTTP/resource protection",
-        "status": "**Completed partial mitigation:** separate 15-second header/body input windows; existing ZIP size/traversal/time bounds.",
-        "remaining": "**Open:** whole-request duration. Two source attempts exhausted; no automatic third attempt. Single-threaded HTTP and expensive authentication/diagnostics still compete for resources."
+        "status": "Local cooperative candidate: 600-second admission budget; public processing/output caps; 15-second input/idle and ZIP phase limits retained.",
+        "remaining": "Fixed independent candidate review and accepted publication pending. NOT deployed. No exact wall-clock closure guarantee; old HTTP2/2 exhausted."
       },
       {
         "component": "Gadget/refresh/mount",
@@ -109,13 +110,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -134,7 +135,7 @@
       }
     ],
     "remaining_work": [
-      "Decide CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1: one implementation plus one fixed review; cooperative application deadline with explicit new bounds, not exact wall-clock closure.",
+      "ONE fixed independent review of exact staged candidate; stop on rejection, with no automatic fix/review cycle. Coordinator handles accepted draft PR publication separately.",
       "USB needs no new small patch or repeated risk acknowledgement under the retained connected/writable requirement. Consistency risk remains an accepted limitation, not a solved snapshot problem.",
       "Finish this USB/HTTP disposition before separately scoping the existing basic installer, test release and spare-Pi qualification."
     ],
@@ -206,6 +207,16 @@
         "completed_at": "2026-12-06T18:04:34.699107Z",
         "evidence_class": "local_synthetic_disposable",
         "details": "4 verification HTTP + 4 legacy HTTP + 8 baseline + 1 provenance + 7 provisioner + 8 backup + 6 restore passed; root-only provisioner fixture skipped. Installer verify PASS. Original focused run: 4 methods, 26 subtest failures (20 redirect acceptance, six cleanup). Initial backup run under inherited umask0002: 3 passed/3 failures/2 errors from unsafe fixture permissions; documented invocation-local umask077 rerun 8 passed. Initial provenance failed stale candidate hash; authorized candidate-only refresh then 1 passed. Not hardware acceptance."
+      },
+      {
+        "scope": "Cooperative HTTP local candidate",
+        "passed": 87,
+        "skipped": 1,
+        "failures": 0,
+        "errors": 0,
+        "completed_at": "2026-12-06T20:10:07Z",
+        "evidence_class": "local_synthetic_disposable",
+        "details": "39 new cooperative + 14 input + 8 baseline + 10 download + 5 ZIP response + 3 diagnostics + 1 provenance + 7 provisioner passed. Root fixture skipped; no sudo. Original cumulative test: one expected failure, 61 chunks over610s versus candidate59 before600s. Initial new fixture run had1 failure/9 errors; fixtures corrected. Initial payload inventory error from generated py_compile files corrected by removing only those two files; verifier passes. Separate from historical135/A-0241/A-0138. See TESTING.md."
       }
     ],
     "test_refresh": {
@@ -452,7 +463,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -869,20 +880,19 @@
     ],
     "defects_and_blockers": [
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
-      "K-02: whole-request HTTP limit unimplemented. One cooperative alternative proposed in HTTP-COOPERATIVE-PROPOSAL.md; old attempts2/2 remain exhausted, new allowance pending.",
+      "K-02: cooperative HTTP candidate implemented locally; ONE fixed independent review pending. Not closed/deployed; no exact wall-clock closure guarantee. Old full-HTTP2/2 remains exhausted.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "Approve one cooperative HTTP implementation attempt and one fixed review under CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1; native gate gate_2077d32aaa08.",
-      "Proposal changes include bounded listings/config/output and silent closure on total expiry; application budget is not an exact wall-clock cutoff.",
-      "No new USB risk acknowledgement is requested; no automatic Pi deployment, merge, installer development, release or hardware test."
+      "Existing approval covers this one implementation and one fixed review; no new prompt required for that review.",
+      "Coordinator owns accepted publication; worker must not commit/push/create PR. Merge, Pi installation, release and hardware work remain gated."
     ],
-    "next_action": "Owner decides gate_2077d32aaa08 for the concrete cooperative HTTP alternative. If approved, implement once locally, test, independently review once and publish an accepted draft PR; no automatic retry or Pi change.",
-    "suggested_owner_prompt": "Approve CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1: one local implementation and one independent review, preserving old attempts and the USB connected/writable accepted-risk decision.",
+    "next_action": "Coordinator reviews exact staged tree once using the fixed independent route; stop if rejected. Publish one accepted draft PR to main only under coordinator authority.",
+    "suggested_owner_prompt": "No new approval needed for the already-authorized fixed review; await coordinator result.",
     "pi_modified": false,
-    "pi_activity": "No Pi access or modification during this read-only assessment/proposal. Both audit fixes remain installed per dated 19:14UTC verification; that observation is historical, not fresh live telemetry.",
+    "pi_activity": "No Pi access/change in candidate task. A-01/A-02 remain installed only per dated2026-12-06T19:14:28.276619Z evidence; current device health is unknown.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Original full-HTTP implementation2/2 remains exhausted; input-only mitigation1/1 completed. Current assessment1/1 completed; proposed alternative implementation0/1 and review0/1 are not authorized yet. All earlier deployment/source/exception counters retained.",
+    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; cooperative implementation1/1 consumed, review0/1 pending. No automatic second implementation or review-fix cycle. Prior counters retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1787,8 +1797,8 @@
     },
     "http_cooperative_proposal": {
       "id": "CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1",
-      "status": "pending owner decision; no implementation",
-      "task": "task_39034d9e15b0",
+      "status": "owner approved; local staged candidate awaiting fixed review",
+      "task": "task_6778360a91c7",
       "gate": "gate_2077d32aaa08",
       "document": "docs/HTTP-COOPERATIVE-PROPOSAL.md",
       "seconds": 600,
@@ -1796,8 +1806,14 @@
       "proposed_implementation_attempts": 1,
       "proposed_review_attempts": 1,
       "prior_exhausted_attempts": 2,
-      "source_implementation_started": false,
-      "pi_actions_authorized": false
+      "source_implementation_started": true,
+      "pi_actions_authorized": false,
+      "source_implementation_attempts_used": 1,
+      "review_attempts_used": 0,
+      "candidate_source_hashes": {
+        "home/pi/cloudstick-direct-v2/server.py": "3f019348f60be3c313a4322866dba88c1cdca3d9b0603ccede7e43958dd2a823",
+        "opt/cloudstick-guardian/web_auth.py": "3e11a8fff785a88250e2b74620e654b43d5ff5a82b417eb7c0a2f991f25ceefc"
+      }
     },
     "usb_operating_disposition": {
       "requirement": "connected and writable during normal operation",

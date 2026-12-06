@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-06T20:10:07Z — Cooperative HTTP local candidate
+
+Owner-approved CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 implementation1/1 produced a staged local candidate on `rtariq2015/http-cooperative-deadline`, clean base`562736808516fb6ee52df96af9d6d26372564211`. Worker validation:87 passed/one root-only skip. Fixed independent review0/1 pending; candidate NOT accepted, published or deployed. Old full-HTTP2/2 remains exhausted; no automatic second implementation or review-fix cycle. No Pi access/change, fresh bot review, merge or hardware acceptance.
+
+Shared admission budget covers public parsing/auth/handlers/transfers with bounded traversal, credential/status/command processing and output. Local controls and path/change/CRC guards retained. [Validation and disclosed corrections](TESTING.md); original/deployed provenance remains unchanged. Earlier dated records below are historical.
+
 ## 2026-12-06T19:54:42.281818Z — USB disposition and bounded HTTP alternative proposed
 
 One fixed read-only architecture assessment of source7b3079d completed at 2026-12-06T19:50:26.235396Z, actual gpt-6-astra/high, exit0. No code edits, tests, source execution, Pi or network actions. It proposes a cooperative 600-second public-request budget with bounded authentication/traversal/status/output and ordinary cleanup; no asynchronous alarm or exact wall-clock guarantee. Proposal CD-HTTP-COOPERATIVE-ALTERNATIVE-20261206-R1 requests ONE local implementation and ONE fixed review, preserving old HTTP2/2 exhaustion; gate gate_2077d32aaa08 pending. USB connected/writable normal operation and previously accepted residual risk remain, with installed change guards and no claimed snapshot guarantee. Installer work follows this disposition; no automatic redesign, repeated audit or Pi action.
