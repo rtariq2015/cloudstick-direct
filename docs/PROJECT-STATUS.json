@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T21:54:23.077140Z",
+  "updated_at": "2026-12-06T21:59:16.746245Z",
   "development": {
-    "milestone": "Complete compact launch packaging under verified argument limit",
-    "overall_status": "The accepted update remains unchanged and not installed. R6 compact representation is54057bytes but its build hit a coordinator-imposed32768byte guard; that guard was overly conservative, not the operating-system limit. R7 uses a strict65536byte argument bound plus total argv/environment checks and harmless local launch tests. The earlier176793byte invocation failed E2BIG before SSH could spawn; no Pi action or password failure occurred. Packaging tests/review remain before fresh owner terminal.",
+    "milestone": "Private file-based HTTP update transfer packaging",
+    "overall_status": "Owner proposed uploading the update as a file. Coordinator is preparing private direct SSH staging and a small checksum-verifying execution command; no Google Drive or public link is needed. Exact independently accepted R5 maintenance payload remains unchanged. R7 compact route completed37focused tests and harmless launch checks, but is preserved unused in favor of file transfer. No Pi/upload/installation action yet. Prior E2BIG attempt did not start SSH; consumed guard and all counters retained.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Finish compact packaging with corrected64KiB bound, decoded-payload identity and harmless local exec checks, then independent packaging review."
+      "Prepare private file upload, exact-hash in-memory loader and one coordinated owner-authenticated execution; focused tests and independent transfer review follow."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -985,7 +985,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Complete compact binding/negative/argument geometry tests and targeted review; open fresh terminal only afterward. Keep consumed original guard and exact accepted maintenance payload.",
+    "next_action": "Validate private staging/loader/transport binding without changing the accepted update, obtain targeted review, then open one fresh private password terminal.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": false,
     "pi_activity": "No Pi operation: exact oversized local command could not execute; harmless same-kernel E2BIG probe confirmed pre-spawn failure. Prior installation observations remain historical.",
@@ -1927,8 +1927,8 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R7 compact packaging, corrected coordinator64KiB cap",
-      "package_preparation_attempts": 7,
+      "status": "private file-based transfer packaging",
+      "package_preparation_attempts": 8,
       "review_attempts": 4,
       "maximum_attempts": 2,
       "execution_attempts": 1,
@@ -1945,7 +1945,7 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 5,
+      "continuation_implementation_attempts": 6,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
       "continuation_review_attempts": 3,
@@ -1964,7 +1964,9 @@
       "r5_independent_passed": 27,
       "r5_independent_errors": 0,
       "execution1_result": "E2BIG before exec; no transport/Pi action",
-      "compact_argument_cap_bytes": 65536
+      "compact_argument_cap_bytes": 65536,
+      "r7_unused_focused_passed": 37,
+      "transfer_method": "private existing SSH file staging; no public/cloud share"
     }
   },
   "operational_health": {

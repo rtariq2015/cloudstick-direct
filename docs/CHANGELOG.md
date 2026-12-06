@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T21:59:16.746245Z — Private file-transfer approach selected
+
+Owner proposed uploading the update as a file. Coordinator is preparing private direct SSH staging and a small checksum-verifying execution command; no Google Drive or public link is needed. Exact independently accepted R5 maintenance payload remains unchanged. R7 compact route completed37focused tests and harmless launch checks, but is preserved unused in favor of file transfer. No Pi/upload/installation action yet. Prior E2BIG attempt did not start SSH; consumed guard and all counters retained.
+
+
 ## 2026-12-06T21:54:23.077140Z — Compact command bound corrected
 
 The accepted update remains unchanged and not installed. R6 compact representation is54057bytes but its build hit a coordinator-imposed32768byte guard; that guard was overly conservative, not the operating-system limit. R7 uses a strict65536byte argument bound plus total argv/environment checks and harmless local launch tests. The earlier176793byte invocation failed E2BIG before SSH could spawn; no Pi action or password failure occurred. Packaging tests/review remain before fresh owner terminal.

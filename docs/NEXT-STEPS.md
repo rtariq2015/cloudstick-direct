@@ -1,7 +1,7 @@
 # Next steps and priorities
 
-R5 remains independently accepted, but its first local invocation stopped before SSH could spawn: one command argument was176793bytes and the same-kernel harmless probe reproduced E2BIG. This was not a password failure and no Pi operation occurred. R6 will compact the transport representation while preserving the reviewed update payload byte-for-byte, then verify/review that packaging change before a fresh one-shot invocation. Consumed R5 guard is retained; no blind replay or source changes.
+Owner proposed uploading the update as a file. Coordinator is preparing private direct SSH staging and a small checksum-verifying execution command; no Google Drive or public link is needed. Exact independently accepted R5 maintenance payload remains unchanged. R7 compact route completed37focused tests and harmless launch checks, but is preserved unused in favor of file transfer. No Pi/upload/installation action yet. Prior E2BIG attempt did not start SSH; consumed guard and all counters retained.
 
-Next: Finish compact command binding/argument-limit tests and independent packaging review, then open a fresh private owner terminal; do not type into the stopped old terminal.
+Next: Validate private staging/loader/transport binding without changing the accepted update, obtain targeted review, then open one fresh private password terminal.
 
-Owner action: wait for a fresh terminal; never enter passwords after STOP or shell return. Existing installation/continuation approval retained.
+Owner action: no manual upload, public link or Drive sharing required. Wait for the fresh private password terminal. USB/network/credentials unchanged.
