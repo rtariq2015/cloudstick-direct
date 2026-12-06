@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-06T22:48:58.512164Z — Success-receipt metadata restored
+
+R10 independent review passed both ACL cleanup corrections(26checks) but found a missing local success-receipt metadata file. R11 restores the unchanged accepted metadata file and pins it; all runtime Python, maintenance payload and upload/root commands are byte-identical to R10.12coordinator checks passed, including the original missing-file reproduction, actual shipped clean/capture with harmless synthetic success, malformed receipt rejection and dependency verification. Targeted metadata-only review pending. No upload or Pi action; source remains unchanged per dated22:20 verification.
+
+
 ## 2026-12-06T22:41:22.276464Z — Private-home cleanup fixes tested
 
 R10 corrects both R9 ACL cleanup findings: all private-home validation/restoration failures latch recovery closed, and complete state-specific original-group/ownership/mode checks precede ACL removal.47helper tests and11selected transfer tests passed; two original defects reproduced against R9. Application transformations remain unchanged; fresh file-transfer binding is pinned to the corrected maintenance payload. Independent review pending. No upload/new Pi action; dated22:20 source/website observation remains the latest.

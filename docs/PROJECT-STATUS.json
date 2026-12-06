@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T22:41:22.276464Z",
+  "updated_at": "2026-12-06T22:48:58.512164Z",
   "development": {
-    "milestone": "Private-home cleanup corrections tested; targeted independent review",
-    "overall_status": "R10 corrects both R9 ACL cleanup findings: all private-home validation/restoration failures latch recovery closed, and complete state-specific original-group/ownership/mode checks precede ACL removal.47helper tests and11selected transfer tests passed; two original defects reproduced against R9. Application transformations remain unchanged; fresh file-transfer binding is pinned to the corrected maintenance payload. Independent review pending. No upload/new Pi action; dated22:20 source/website observation remains the latest.",
+    "milestone": "ACL corrections reviewed; receipt metadata restored for final artifact check",
+    "overall_status": "R10 independent review passed both ACL cleanup corrections(26checks) but found a missing local success-receipt metadata file. R11 restores the unchanged accepted metadata file and pins it; all runtime Python, maintenance payload and upload/root commands are byte-identical to R10.12coordinator checks passed, including the original missing-file reproduction, actual shipped clean/capture with harmless synthetic success, malformed receipt rejection and dependency verification. Targeted metadata-only review pending. No upload or Pi action; source remains unchanged per dated22:20 verification.",
     "source_version": {
       "git_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
       "sha_semantics": "Verified merge commit at report preparation; factual reporting commit resolved from file history.",
@@ -52,7 +52,7 @@
       }
     ],
     "active_tasks": [
-      "Targeted fixed independent review of the two ACL cleanup corrections and refreshed payload binding."
+      "Targeted independent check of restored receipt artifact and actual success parsing; no new code correction."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1015,10 +1015,17 @@
         "sha_semantics": "Application baseline; findings concern private updater ACL cleanup.",
         "finished_at": "2026-12-06T22:34:32.881737Z",
         "result": "BLOCKED two Medium: cleanup identity/attribute reads outside latch; missing original GID validation.26independentpasses/25EROFSfixture errors; worker35helper+11transport separate. LinuxACLbounds/newpayloadbindings and original application transforms verified. No Pi/newupload/edits."
+      },
+      {
+        "reviewer": "R10 cleanup/binding fixed review",
+        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+        "sha_semantics": "Application baseline; review concerns private updater bundle.",
+        "finished_at": "2026-12-06T22:44:49.185227Z",
+        "result": "Both ACL cleanup corrections passed26targetedchecks. BLOCKED Medium only because package-local R1-manifest.json missing: actual synthetic validreceipt clean raisedFileNotFoundError. R11 restores unchanged accepted metadata; no runtime code/command changes. NoPi/transport."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-HTTP-02: R9 private-home cleanup needs persistent latch on all validation-read failures and complete original-group/state checks; R10 scoped correction underway.",
+      "INSTALL-HTTP-03: missing success-receipt metadata restored in R11; exact unchanged runtime bundle under targeted artifact review. ACL cleanup corrections passed previous review; no live installation success.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "K-02 cooperative source accepted and merged PR4; Pi installation pending. Exact wall-clock closure remains outside contract; old budgets retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
@@ -1026,7 +1033,7 @@
     "required_owner_approvals": [
       "Owner continuation and current installation approved; no repetitive prompt for these tasks. Private owner TTY authentication needed at execution. No unrelated features, USB/network/credential changes, whole-user freeze, release or blind execution replay."
     ],
-    "next_action": "Obtain independent acceptance, then open a fresh private upload/password attempt under the owner's retry instruction and verify installation results.",
+    "next_action": "Obtain metadata/bundle acceptance, then open fresh private upload/password attempt under retained owner retry approval.",
     "suggested_owner_prompt": "No further prompt required during authorized continuation; enter password privately only in the active terminal when ready.",
     "pi_modified": true,
     "pi_activity": "Private staging file uploaded previously. Fresh scoped readonly22:20UTC verified both original source hashes/websiteunchanged and no updatehelper running. No successful application update, USB/network/credential change or hardware qualification.",
@@ -1968,9 +1975,9 @@
       "hardware_qualification_implied": false
     },
     "http_cooperative_installation": {
-      "status": "R10 cleanup corrections tested; independent review pending",
-      "package_preparation_attempts": 10,
-      "review_attempts": 7,
+      "status": "R11 metadata dependency restored; targeted artifact review",
+      "package_preparation_attempts": 11,
+      "review_attempts": 8,
       "maximum_attempts": 2,
       "execution_attempts": 2,
       "package_test_passed": 81,
@@ -1986,10 +1993,10 @@
       "owner_continuation": "CD-HTTP-INSTALL-CONTINUE-20261206-R1",
       "prior_preparation_attempts_retained": 2,
       "old_counters_reset": false,
-      "continuation_implementation_attempts": 8,
+      "continuation_implementation_attempts": 9,
       "architecture_finished_at": "2026-12-06T21:03:30.623042Z",
       "temporary_effects": "Short website-only pause/start and temporary protection of its existing code-file hierarchy; restore original metadata. No USB/network/credential change.",
-      "continuation_review_attempts": 6,
+      "continuation_review_attempts": 7,
       "kernel_test_methods": 9,
       "historical_vulnerability_reproductions_in_total": 8,
       "review2_verdict": "BLOCKED",
@@ -2022,7 +2029,8 @@
       "r9_independent_passed": 26,
       "r9_independent_EROFS": 25,
       "r10_helper_passed": 47,
-      "r10_transport_passed": 11
+      "r10_transport_passed": 11,
+      "r11_artifact_checks_passed": 12
     }
   },
   "operational_health": {
