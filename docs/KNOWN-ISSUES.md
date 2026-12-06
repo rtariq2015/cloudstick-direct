@@ -1,5 +1,9 @@
 # Open issues and missing evidence
 
+## Backup receipt ordering fix installed — 2026-12-06T12:12:54.805211Z
+
+Reviewed code `b234775` /447eeb8f installedexecutor5ab79e99 and actualrestorepin4cda7c1c (reviewedJSONvalues, originalformat/otherentries retained). Code-pin hashes/syntaxPASS; protectedoriginalpair. Journalrecordsverificationbefore exposing receipt; recoverreportsarchiveverification and explicitly doesnotcheckpublication. Worker40passes, independentfocused7/provenance1passed with10tempfixtureerrors separately. No realbackup/restore/journal/image/service actions. Main16: **10 Pi-source fixes + 1 local installer fix; 5 open**.
+
 ## Backup receipt ordering final correction — 2026-12-06T12:06:23.716420Z
 
 Final logical attempt2/2 retains journal-before-receipt ordering. Explicit recover retains RECOVERY_COMPLETE for service recovery, labels backup_verified as archive verification recorded, and states receipt publication not checked. Catalog/restore still require the actual receipt; no new journal fields or republishing. Seven focused memory tests cover true/false explicit recovery with no receipt inspection and a receipt visible before directory-sync failure: durable verification precedes visibility, outer main raises, owned recovery runs and no BACKUP_COMPLETE prints. Fresh selected suites: focused7, ownership6, backup8, restore6, provenance1, catalog4, baseline8 (40 passes); verifier/status/diff pass. Prior38 and original three ordering failures are historical attempt1 evidence. Candidate NOT installed; nine Pi-source fixes + one local installer fix + six open unchanged. No Pi/network/service/hardware, commit/push or external review in this task. Separate fixed independent review pending; no automatic third implementation attempt.
