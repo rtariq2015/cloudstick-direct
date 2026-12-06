@@ -1,8 +1,6 @@
 # Focus and roadmap
 
-Current update 2026-12-06T18:36:26.698340Z: both audit source fixes merged in PR #3. Installation is blocked by local launcher cleanup; resolve gate gate_7fa76e73132c before any live execution. The previous draft/acceptance focus below is historical. Future installer direction remains proposed, not approved implementation.
-
-Updated 2026-12-06T18:12:13.246724Z. This is the current priority list; old candidate proposals are not new tasks.
+Current update 2026-12-06T19:16:00.905458Z: both audit fixes are merged, installed and selected-file verified. Installation task is complete; earlier blocked/draft descriptions are historical.
 
 ## Completed
 
@@ -10,8 +8,8 @@ Accepted main/source baseline; original 13 Pi-source + 1 installer fixes; partia
 
 ## Focus now
 
-1. A-02 ZIP partial-header boundary: accepted source in draft PR #3; no merge or Pi installation.
-2. A-01 coordinator/provisioner redirects: source correction independently accepted in the same draft PR #3; no merge or Pi installation.
+1. A-02 ZIP response boundary: merged and installed; selected-file verification passed.
+2. A-01 coordinator/provisioner redirects: merged and installed with coherent dependency pins; selected-file verification passed.
 3. Select a capability/qualification gap only for an operation the owner needs. Check version/evidence first; no blanket repeat of historical labs.
 
 ## Future installer proposal

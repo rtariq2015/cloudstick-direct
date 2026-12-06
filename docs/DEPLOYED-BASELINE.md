@@ -1,5 +1,13 @@
 # Deployed reference versus distributable baseline
 
+## 2026-12-06T19:16:00.905458Z — Audit fixes installed and verified
+
+Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.
+
+Worker/reviewer results remain separate: A-02 worker41 passes; A-01 worker38 passes/one root skip; R3 launcher worker36 passes and independent28 passes/eight read-only fixture errors. Earlier failed package reviews and consumed attempts remain historical; owner explicitly approved one cleanup exception and one replacement authentication attempt. No additional application tests were rerun for this factual report.
+
+Earlier dated pending/draft/blocked/not-installed statements below are historical records.
+
 Two owner-authorized dated collections recovered **all49 inventoried payload files
 and five rollback references** from the dedicated working device:43 files at
 2026-12-05T21:53:37.290749Z and the remaining six at2026-12-06T01:47:22.858787Z.

@@ -1,6 +1,8 @@
 # CloudStick Direct handoff
 
-Current update 2026-12-06T18:36:26.698340Z: PR #3 merged normally at 2026-12-06T18:16:23Z as 76e7e77bd4502b253eaae29f827b739ec8ae663c under explicit owner approval for both merge and installation. A-01/A-02 source fixes are complete on main, not installed. Installation package R2 final review is **BLOCKED (High)**: local runner cleanup can leave a transport descendant alive after its parent exits. Independent fake-child reproduction confirmed it; no real transport ran. Worker 34 offline passes remain separate from reviewer 28 passes/six read-only fixture errors and five supplemental passes. Preparation **2/2** and review **2/2** are exhausted, live invocation **0**. Native gate gate_7fa76e73132c asks for one bounded local cleanup repair/regression and one fixed review; all counters and existing installation approval remain. No Pi change or automatic third attempt.
+Current update 2026-12-06T19:16:00.905458Z: Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.
+
+Current merge/install scope is complete. No worker, automatic repair or background continuation remains. Next installer work is a separate bounded milestone; old budgets stay recorded. Earlier dated context is historical.
 
 ## Read current status first
 

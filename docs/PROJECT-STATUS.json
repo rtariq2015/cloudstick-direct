@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-06T18:36:26.698340Z",
+  "updated_at": "2026-12-06T19:16:00.905458Z",
   "development": {
     "milestone": "A-01 exact-endpoint local candidate; implementation 1/2, review 0/2; A-02 accepted",
-    "overall_status": "Owner approved both merge and installation. PR #3 is merged: both audit source fixes are on main. Pi installation has not started: final local launcher review is BLOCKED by a reproduced surviving-child cleanup defect. Preparation 2/2 and review 2/2 are exhausted; execution attempts remain zero. One bounded repair/review exception requires owner decision. No Pi changes occurred.",
+    "overall_status": "Both audit fixes are merged and installed on the working Pi. Separate read-only verification at 2026-12-06T19:14:28.276619Z matched all four installed hashes to the validated success receipt; website/coordinator syntax and both dependency pin mappings passed. Website active/running with expected unauthenticated HEAD 401 and authentication challenge. Private website configuration and restore-pin formatting were preserved by anchored transformations; protected originals were backed up before replacement. Only the website service restarted. No USB/image/mount/network/authentication changes or backup/restoration operation. No new authenticated download, fault injection or full hardware qualification.",
     "source_version": {
-      "git_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
-      "sha_semantics": "Verified history-preserving merge of PR #3 before this factual reporting update; resolve reporting commit from file history.",
+      "git_sha": "6b996d151ae8539ff7abe6486e22f2770b1dd1ad",
+      "sha_semantics": "Last verified main HEAD before this factual installation-completion report; application corrections merged as 76e7e77. Resolve reporting SHA from GitHub history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
-      "deployed_equivalence": "Merged A-01/A-02 fixes are not installed on the Pi. No live transport, current device hash/health collection or device mutation occurred in the blocked installation task.",
+      "deployed_equivalence": "A-01/A-02 four-file update separately verified at 2026-12-06T19:14:28.276619Z. Website and restore-pin file retain private/formatting variants with validated hashes; coordinator and backup pins match reviewed public candidate. This is selected-file installation evidence, not a whole-device release stamp.",
       "latest_application_commit": "131a652c430294f4368443f55a10b83e918ec857"
     },
     "pull_requests": [
@@ -40,7 +40,7 @@
       }
     ],
     "active_tasks": [
-      "Native task task_7d64e17146a4 blocked by decision gate gate_7fa76e73132c; no active worker or live Pi operation."
+      "Current approved merge/install task completed; no active implementation or device operation."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -53,7 +53,8 @@
       "Reconciled fresh Pi metadata and organized completed work, current focus and evidence limits",
       "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed",
       "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3",
-      "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained"
+      "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
+      "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z"
     ],
     "component_status": [
       {
@@ -133,10 +134,10 @@
       }
     ],
     "remaining_work": [
-      "Owner decision on ONE bounded local launcher process-group cleanup repair/regression and ONE independent review; previous preparation/review counters stay exhausted.",
-      "If separately accepted, proceed with the already approved four-file Pi installation and website-only restart/private authentication; no new installation approval is being requested.",
-      "Original writable-FAT and whole-request HTTP limitations remain; full-HTTP attempts remain 2/2 exhausted.",
-      "Existing installer completion is future scope; no feature development or automatic hardware tests."
+      "Separately scope completion of the existing basic installer for supported desktop/headless setups; no replacement application or diagnostic engine.",
+      "Prepare a clearly labelled test release and a separately approved spare-Pi qualification plan before new features.",
+      "Original writable-FAT consistency and whole-request HTTP limits remain; full-HTTP attempts stay exhausted.",
+      "Keep completed historical backup/recovery evidence; repeat a test only for a specific changed version or unresolved requirement."
     ],
     "new_audit_findings": [
       {
@@ -148,7 +149,7 @@
           "installer/provision.py:289"
         ],
         "evidence": "Default urllib redirects can produce final 401/200 after an initial redirect. Backup executor uses coordinator verification; other gates still apply. Stage09's separate fix remains valid.",
-        "status": "Source fix independently accepted and merged in PR #3; not installed on Pi.",
+        "status": "Source fix independently accepted, merged in PR #3, installed and selected-file verified on Pi at 2026-12-06T19:14:28.276619Z",
         "runtime_failure_observed": false
       },
       {
@@ -159,7 +160,7 @@
           "installer/payload/home/pi/cloudstick-direct-v2/server.py:238"
         ],
         "evidence": "Original synthetic partial-header failure attempted send_error(503); candidate marks response started before send_response(200), so caught header/stream failures close without a second response.",
-        "status": "Source fix independently accepted and merged in PR #3; not installed on Pi.",
+        "status": "Source fix independently accepted, merged in PR #3, installed and selected-file verified on Pi at 2026-12-06T19:14:28.276619Z",
         "runtime_failure_observed": false
       }
     ],
@@ -168,8 +169,9 @@
       "new_static_application_findings": 0,
       "reporting_copy_issue_fixed": 1,
       "additional_source_fix_accepted_not_merged": 0,
-      "additional_source_fix_merged_not_installed": 2,
-      "installation_launcher_blockers": 1
+      "additional_source_fix_merged_not_installed": 0,
+      "installation_launcher_blockers": 0,
+      "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
       {
@@ -854,25 +856,29 @@
         "reviewer": "Final installation launcher review",
         "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
         "result": "BLOCKED, High at local runner.py:90: cleanup skips the owned local group if its leader already exited, leaving transport descendants with terminal stdin. Reproduced with a fake child; reviewer cleaned that synthetic group. Actual fixed gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T18:34:20.166447Z. 28 suite methods passed, six read-only fixture errors before assertions, five supplemental scenarios passed. All artifact pins/R1 preservation passed. No live invocation. Exit 0 is not acceptance."
+      },
+      {
+        "reviewer": "Owner-approved R3 cleanup exception review",
+        "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
+        "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, actual fixed gpt-6.1-sol high/read-only/approval never, exit0 at 2026-12-06T18:46:45.226286Z. Manifest87598676 and runner0cedebb8; remote apply unchanged. Independent28 passes/eight EROFS fixture errors before assertions, including both descendant fixtures; worker36 passes and original R2 reproduction remain separate. All pins/preservation checks passed. No reviewer live/hardware test."
       }
     ],
     "defects_and_blockers": [
-      "INSTALL-01 High: local launcher's failure cleanup can leave SSH descendants alive after leader exit. Installation blocked, no Pi invocation; bounded repair/review exception pending.",
       "K-01 original: writable-FAT consistency unresolved; connected/writable requirement retained.",
       "K-02 original: whole-request lifetime uncapped; partial input protection installed/full HTTP 2/2 exhausted.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
     ],
     "required_owner_approvals": [
-      "Existing BOTH merge/install approval is retained; merge completed.",
-      "Approve ONE bounded launcher cleanup correction/regression and ONE fixed review beyond exhausted preparation2/2/review2/2, without resetting earlier counters. Native gate gate_7fa76e73132c.",
-      "No Pi execution until launcher acceptance; no new application, USB/image/network or installer-development scope."
+      "No approval is needed to complete this already approved installation report.",
+      "Future installer development, release publication and spare-device hardware qualification need their own bounded scope; no automatic implementation or release.",
+      "No automatic further full-HTTP retry, storage redesign or new feature work."
     ],
-    "next_action": "Owner decides gate_7fa76e73132c: one bounded local descendant-cleanup correction plus regression and one fixed review. If accepted, use existing installation authorization; do not run current R2.",
-    "suggested_owner_prompt": "Approve one bounded local launcher cleanup correction and one independent review; retain all previous counters and the existing installation approval.",
-    "pi_modified": false,
-    "pi_activity": "No Pi/SSH transport or installation attempt occurred; ATTEMPT-LOCAL.json and RESULT-LOCAL.json absent. Only GitHub merge and local package/tests/reviews occurred.",
+    "next_action": "Define a bounded milestone to finish the existing installer and its desktop/headless setup flow, with synthetic tests and a separate spare-Pi qualification/test-release plan. Preserve this working Pi.",
+    "suggested_owner_prompt": "Prepare the bounded plan for completing the existing basic CloudStick installer, desktop/headless setup, test release and spare-Pi testing; preserve the working Pi.",
+    "pi_modified": true,
+    "pi_activity": "Yes: exactly four source/pin files replaced with protected backups; cloudstick-direct-ui.service restarted and selected health verified. Private settings preserved. No USB/gadget/refresh/image/mount/network/credentials changes, real backup/restore or fresh installer execution.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "A-01 and A-02 each implementation1/2 and source review1/2. Installation preparation2/2 and review2/2 exhausted; live execution0. No automatic third attempt or counter reset. Full-request HTTP2/2 remains exhausted.",
+    "attempt_budget_state": "Prior preparation2/2 and review2/2 retained. Owner's single cleanup exception used implementation1/1 and review1/1. First live invocation ended without a result; owner explicitly requested one replacement. Total live invocations2; replacement succeeded. No counter reset or automatic replay. A-01/A-02 source implementation/review1 each; full-HTTP2/2 exhausted.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1704,29 +1710,31 @@
       "not_equivalent_to": "All current BackupV1/restoration/full16GiB workflow and hardware qualification"
     },
     "zip_response_boundary_candidate": {
-      "status": "source fix merged in PR #3; not installed",
+      "status": "merged and installed; selected-file verification passed",
       "implementation_attempt": 1,
       "implementation_maximum": 2,
       "review_cycles": 1,
       "candidate_server_sha256": "223af372901bad95bff1428a06df7aa02bafb5824e096ab2f07310f854f1e5d1",
-      "installed": false,
+      "installed": true,
       "reviewed_tree": "1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b",
       "source_commit": "3a75fe9810623345ad12d325fe9576d9bec89307",
       "pull_request": 3,
-      "merged": true
+      "merged": true,
+      "verified_at": "2026-12-06T19:14:28.276619Z"
     },
     "verification_http_candidate": {
-      "status": "source fix merged in PR #3; not installed",
+      "status": "merged and installed; selected-file verification passed",
       "implementation_attempt": 1,
       "review_cycles": 1,
-      "installed": false,
+      "installed": true,
       "base_sha": "181a420ab2276faa268b82732fcf7356b481302d",
       "passed": 38,
       "skipped": 1,
       "review_attempts": 1,
       "reviewed_tree": "2bf9a73d9ba2bb36e5325da618a66f67d415a81a",
       "source_commit": "131a652c430294f4368443f55a10b83e918ec857",
-      "merged": true
+      "merged": true,
+      "verified_at": "2026-12-06T19:14:28.276619Z"
     },
     "future_installer_proposal": {
       "status": "owner interest recorded; future implementation not approved",
@@ -1741,26 +1749,43 @@
       "boundaries": "Each installation supplies its own credentials, network and Tailscale authorization. No copying private configuration, new AI integration, paid service, replacement diagnostic engine or automatic installation. Coherent interface can reuse current website while services remain separate."
     },
     "installation_status": {
-      "status": "blocked before first live invocation",
+      "status": "installed and separately verified",
       "merge_commit": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
-      "package": "CD-AUDIT-FIXES-INSTALL-R2",
-      "manifest_sha256": "bd456ef3bf45a073c46383b9615f48493c07ab2c41b1d84998367f5420abb1bc",
+      "package": "CD-AUDIT-FIXES-INSTALL-R3",
+      "manifest_sha256": "87598676ce34ce27c1092316ca3745be71c71b688cb2acb65b8e12f753b9f714",
       "preparation_attempts": 2,
       "review_attempts": 2,
-      "execution_attempts": 0,
-      "worker_offline_tests_passed": 34,
+      "execution_attempts": 2,
+      "worker_offline_tests_passed": 36,
       "review_passed_methods": 28,
-      "review_fixture_errors": 6,
-      "review_supplemental_passed": 5,
-      "gate": "gate_7fa76e73132c",
-      "repair_authorized": false,
-      "existing_installation_authorization_retained": true
+      "review_fixture_errors": 8,
+      "review_supplemental_passed": null,
+      "gate": "gate_7fa76e73132c resolved by explicit owner exception",
+      "repair_authorized": true,
+      "existing_installation_authorization_retained": true,
+      "exception_implementation_attempts": 1,
+      "exception_review_attempts": 1,
+      "verified_at": "2026-12-06T19:14:28.276619Z",
+      "website_state": "active/running",
+      "unauthenticated_HEAD": 401,
+      "auth_challenge": true,
+      "syntax": "PASS",
+      "pin_consistency": "PASS",
+      "source_files_updated": 4,
+      "website_restart_only": true,
+      "physical_acceptance": false,
+      "installed_hashes": {
+        "home/pi/cloudstick-direct-v2/server.py": "1c132900ef7e7a7df2d2570f9413724a9d57f18f3983c9117d7836c11d1f19ce",
+        "opt/cloudstick-storage/coordinator.py": "a5fec868aead16ce6714d3a000080852fafe5f28ec234f91a6b4bced1818c537",
+        "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": "6c5f3fecea80f75074c60b14eab5bf07f4e394d0ef4ef1789ee2ddbb00334f92",
+        "opt/cloudstick-storage/restore-release-v1/pins.json": "b00f29ddbdc3e73c29936b8b471222bd97d5a8d0ec4c32c3532d6ef9968e6029"
+      }
     }
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
-    "snapshot_observed_at": "2026-12-06T16:38:44.785904Z",
-    "snapshot_purpose": "Read-only source/services/resources16:38,dependencies16:41,permission/absolute-path metadata17:00; per-field dates, not live/atomic.",
+    "snapshot_observed_at": "2026-12-06T19:14:28.276619Z",
+    "snapshot_purpose": "Latest selected installation hashes/syntax/pin/website observations at19:14; earlier metrics retain their individual timestamps. Not live or whole-device telemetry.",
     "current_device_health": "unknown_since_snapshot",
     "live_collection_enabled": false,
     "automatic_refresh_enabled": false,
@@ -2149,6 +2174,30 @@
         "current": false,
         "status": "dated_snapshot",
         "limit": "No probe contents/tools invoked; PATH distinguished from absolute-path absence."
+      },
+      {
+        "name": "audit_fix_installation_verification",
+        "evidence_class": "owner_authorized_installation_and_separate_read_only_verification",
+        "observed_at": "2026-12-06T19:14:28.276619Z",
+        "current": false,
+        "status": "snapshot_only",
+        "value": {
+          "files": 4,
+          "installed_hashes": {
+            "home/pi/cloudstick-direct-v2/server.py": "1c132900ef7e7a7df2d2570f9413724a9d57f18f3983c9117d7836c11d1f19ce",
+            "opt/cloudstick-storage/coordinator.py": "a5fec868aead16ce6714d3a000080852fafe5f28ec234f91a6b4bced1818c537",
+            "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": "6c5f3fecea80f75074c60b14eab5bf07f4e394d0ef4ef1789ee2ddbb00334f92",
+            "opt/cloudstick-storage/restore-release-v1/pins.json": "b00f29ddbdc3e73c29936b8b471222bd97d5a8d0ec4c32c3532d6ef9968e6029"
+          },
+          "syntax": "PASS",
+          "dependency_pins": "PASS",
+          "website_service": "active/running",
+          "unauthenticated_HEAD": 401,
+          "auth_challenge": true,
+          "private_settings_preserved": true,
+          "website_restart_only": true
+        },
+        "limit": "Selected code/pin installation and loopback challenge only; no authenticated file transfer, concurrent-write, actual backup/restoration, fresh installation, network failover or full hardware acceptance. Earlier resource metrics were not remeasured."
       }
     ],
     "historical_observations": [
