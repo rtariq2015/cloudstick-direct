@@ -6,7 +6,8 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into a standard USB mass-storage
 
 [Latest project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Draft baseline PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2)
 
-> **Development prototype — December 6, 2026**  
+> **Development prototype — December 6, 2026**
+>
 > Existing USB storage, website and remote access have historical working-device verification. Eight tracked software fixes are installed; eight main findings remain open. Physical backup/restoration and fresh-device installation qualification are unfinished. This is a provisional baseline, not a production release.
 >
 > **Where to find current work:** development and status updates are collected in **draft PR #2**, on `rtariq2015/milestone-0-baseline`. The default branch stays unchanged until the owner approves a merge.
