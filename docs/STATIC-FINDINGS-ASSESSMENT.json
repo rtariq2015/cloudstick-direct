@@ -1,0 +1,3627 @@
+{
+  "schema_version": 1,
+  "task_id": "CD-STATIC-ASSESS-20261207",
+  "assessment_commit": "a31d20a76ad4926c2aae4325939b0f01b74d8a30",
+  "scan_base_commit": "f24516fc0766a3b2961322d58eb18f06df1d2a26",
+  "scope": "Retained scanner findings on unchanged sanitized public installer/payload only",
+  "tool_versions": {
+    "Ruff": "0.17.6",
+    "Bandit": "1.9.4"
+  },
+  "retained_report_hashes": {
+    "ruff.json": "e938d993ffecfab6f091100b9d75da222f46b7000b60cf2fcb86ba85676fd410",
+    "bandit.json": "e8193b9b4803149cae2242aec598ac5cc340effc92dafcdbc5c710a9fa410d7d"
+  },
+  "source_sha256": {
+    "installer/payload/home/pi/cloudstick-direct-v2/server.py": "3f019348f60be3c313a4322866dba88c1cdca3d9b0603ccede7e43958dd2a823",
+    "installer/payload/opt/cloudstick-guardian/guardian.py": "bb4f106e29da2fb09b98f9f3aa6ac07c53db4abb70b170160829db01f7472ed4",
+    "installer/payload/opt/cloudstick-guardian/storage_manager.py": "d55a72176c2497d4c3f2c864a153d9657f7ade4f356b7ac4762751c5c5152ea5",
+    "installer/payload/opt/cloudstick-guardian/web_auth.py": "3e11a8fff785a88250e2b74620e654b43d5ff5a82b417eb7c0a2f991f25ceefc",
+    "installer/payload/opt/cloudstick-guardian/wifi_controller.py": "68a9f2cad6193c1137bba0fb53a411ede4176e33569fd76cff834f4a4a61fb83",
+    "installer/payload/opt/cloudstick-guardian/wifi_decision.py": "1f21039a1be4cc62238a92f2baafc2321cbd0609c9d7d2ae1240d6eaa87f17f1",
+    "installer/payload/opt/cloudstick-guardian/wifi_selection.py": "c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923",
+    "installer/payload/opt/cloudstick-maintenance/server.py": "c299882445b34114c27aba0c61a288e5c52f803695d86696508f4cb767f7a8af",
+    "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py": "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
+    "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py": "1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3",
+    "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py": "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624",
+    "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py": "5ab79e991dc2ab84c0dc364d298ff8feb0ece0dd083db94f5baaec11d2a18f9d",
+    "installer/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58",
+    "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py": "d1484682fdafffede62b6a6fa50e422e86d58e3e9b413d6aea889567eb1d2119",
+    "installer/payload/opt/cloudstick-storage/backup_catalog.py": "6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24",
+    "installer/payload/opt/cloudstick-storage/backup_manager.py": "f2de1a7727bd3b7541bbf9ab4ee0699da0a71130fcfcbcdbb8e7d04c0d71b4db",
+    "installer/payload/opt/cloudstick-storage/compressed_recovery.py": "32f66a22ca8270dce6e2050a0498943bfb3a4aac3ccebc3859f69091ab004dfa",
+    "installer/payload/opt/cloudstick-storage/coordinator.py": "a5fec868aead16ce6714d3a000080852fafe5f28ec234f91a6b4bced1818c537",
+    "installer/payload/opt/cloudstick-storage/file_backup.py": "8b7336e3a971128d0db01b75bc397066e99d6453d31ce1400a867dcfd88630df",
+    "installer/payload/opt/cloudstick-storage/publish_backup_status.py": "dc2f19379a603e476116e49f903ce070778798a34cbfcba519ab690c037474ec",
+    "installer/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py": "e8f1859cbc7c2180e89ca4eaebe5ef499f08f3fac76445a18964b3b40fe618de",
+    "installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py": "2abcdb1c22d876eae7488b6afb5ae7b4ee8958472fddac2ffc91ab7364f4fe46",
+    "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py": "d626daf7c1d05e1f635381564f3069b6175727b0bd732e8ee1d0e334e4986f44",
+    "installer/payload/opt/cloudstick-storage/storage_core.py": "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
+    "installer/payload/opt/cloudstick/desktop_mode.py": "3b9ddfb6ac434501b09bb1f2f7ec2523a23c0d0b7a6111ab575449db2130f310",
+    "installer/payload/usr/local/lib/cloudstick/clock_recovery.py": "1cad0c9dfb176c3b98d3fe23d9984ce93a2bdf4abf525894e124d994fe0ae57a",
+    "installer/payload/usr/local/lib/cloudstick/publish_clock.py": "5158de5bed449d478b392b9694fd0de8a5c82f2a22df9b5d179b6bdcdae07fc3"
+  },
+  "summary": {
+    "total_findings": 233,
+    "ruff": 133,
+    "bandit": 100,
+    "groups": 48,
+    "confirmed_defects": 0,
+    "dispositions": {
+      "style-maintainability": 75,
+      "contextual-warning": 74,
+      "test-only": 74,
+      "needs-more-evidence": 10
+    },
+    "bandit_scan_errors": 0,
+    "new_scanner_runs": 0,
+    "new_tests": 0,
+    "source_fixes": 0,
+    "payload_source_identical_to_scan_base": true
+  },
+  "assessment": {
+    "schema_version": 1,
+    "assessment_commit": "a31d20a76ad4926c2aae4325939b0f01b74d8a30",
+    "scope": {
+      "task_id": "CD-STATIC-ASSESS-20261207",
+      "attempt": "1/2",
+      "source_root": "installer/payload",
+      "source_reference_format": "Paths relative to source_root; comma-separated line numbers",
+      "basis": "Retained Ruff 0.17.6:133 diagnostics with nondefault rule selection; Bandit 1.9.4:100 diagnostics, zero retained error records; 27 exact-matched public source files",
+      "provenance": "Coordinator-verified source hashes and unchanged payload since f24516fc0766a3b2961322d58eb18f06df1d2a26 reused; no scan rerun",
+      "limits": "No assurance about differing private deployed variants or current device state. Historical index coverage of 44 counterparts/25 Python files does not expand report coverage. Non-Python, shell, systemd, new helpers and source outside the 27 report files remain unassessed.",
+      "counts": {
+        "confirmed-defect": 0,
+        "contextual-warning": 74,
+        "style-maintainability": 75,
+        "test-only": 74,
+        "needs-more-evidence": 10
+      },
+      "confirmed_defect_groups": 0,
+      "total_groups": 48,
+      "total_findings": 233,
+      "unique_ids": 233,
+      "missing_ids": [],
+      "duplicate_ids": [],
+      "checks": "Read-only source/context and AST inspection; fixed launch receipt and CLI header checked; in-memory disposition accounting. No source imports, tests, scans, fixes, writes, Trail, device or network operations.",
+      "installer_planning": "No confirmed finding blocks planning. Specify trusted executable resolution before claiming privileged execution readiness; existing approval and qualification gates remain.",
+      "finished_utc": "2026-12-07T05:18:55Z"
+    },
+    "groups": [
+      {
+        "id": "I001-application",
+        "finding_ids": [
+          "R001",
+          "R009",
+          "R012",
+          "R016",
+          "R024",
+          "R026",
+          "R030",
+          "R031",
+          "R035",
+          "R037",
+          "R038",
+          "R044",
+          "R054",
+          "R058",
+          "R082",
+          "R085",
+          "R088",
+          "R090",
+          "R091",
+          "R097",
+          "R099",
+          "R103",
+          "R114",
+          "R124",
+          "R128",
+          "R133"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Import ordering only; retain execution timing of local and appended imports.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:1,544,869,1164",
+          "opt/cloudstick-guardian/guardian.py:4,131",
+          "opt/cloudstick-guardian/web_auth.py:2",
+          "opt/cloudstick-guardian/wifi_controller.py:2",
+          "opt/cloudstick-guardian/wifi_decision.py:2",
+          "opt/cloudstick-guardian/wifi_selection.py:2",
+          "opt/cloudstick-maintenance/server.py:1",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:6",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:7",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:7",
+          "opt/cloudstick-storage/backup_catalog.py:2",
+          "opt/cloudstick-storage/backup_manager.py:2",
+          "opt/cloudstick-storage/coordinator.py:1,232,327",
+          "opt/cloudstick-storage/publish_backup_status.py:2",
+          "opt/cloudstick-storage/restore-release-v1/candidate_core.py:2",
+          "opt/cloudstick-storage/restore-release-v1/restore_candidate.py:3",
+          "opt/cloudstick-storage/storage_core.py:6",
+          "opt/cloudstick/desktop_mode.py:6",
+          "usr/local/lib/cloudstick/clock_recovery.py:7",
+          "usr/local/lib/cloudstick/publish_clock.py:1"
+        ]
+      },
+      {
+        "id": "I001-fixtures",
+        "finding_ids": [
+          "R063",
+          "R072",
+          "R087",
+          "R106"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Import ordering in synthetic fixtures/self-tests; no functional defect established.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:268",
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:2",
+          "opt/cloudstick-storage/backup_manager.py:115",
+          "opt/cloudstick-storage/restore-release-v1/test_candidate.py:1"
+        ],
+        "proposed_action": "Defer cosmetic changes."
+      },
+      {
+        "id": "F401-application",
+        "finding_ids": [
+          "R002",
+          "R003",
+          "R004",
+          "R010",
+          "R027",
+          "R059",
+          "R069",
+          "R086",
+          "R094",
+          "R100"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Unused imports; no demonstrated behavior defect.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:11,12,13,555",
+          "opt/cloudstick-guardian/storage_manager.py:3",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:7",
+          "opt/cloudstick-storage/backup-release-v1/file_backup.py:7",
+          "opt/cloudstick-storage/backup_manager.py:6",
+          "opt/cloudstick-storage/file_backup.py:7",
+          "opt/cloudstick-storage/restore-release-v1/candidate_core.py:3"
+        ]
+      },
+      {
+        "id": "F401-fixtures",
+        "finding_ids": [
+          "R073",
+          "R074",
+          "R107",
+          "R108"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Unused imports in synthetic test harnesses.",
+        "source_references": [
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:5,9",
+          "opt/cloudstick-storage/restore-release-v1/test_candidate.py:1"
+        ],
+        "proposed_action": "Defer cosmetic changes."
+      },
+      {
+        "id": "C408-application",
+        "finding_ids": [
+          "R047",
+          "R048",
+          "R049",
+          "R050",
+          "R062",
+          "R065",
+          "R066",
+          "R104",
+          "R115",
+          "R116",
+          "R117",
+          "R118"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Dictionary literal preference; existing constructors preserve intended records.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:417,453,568,632",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:257",
+          "opt/cloudstick-storage/backup-release-v1/backup_executor.py:166,239",
+          "opt/cloudstick-storage/restore-release-v1/restore_candidate.py:53",
+          "opt/cloudstick-storage/storage_core.py:140,238,252,320"
+        ]
+      },
+      {
+        "id": "C408-fixtures",
+        "finding_ids": [
+          "R052",
+          "R076",
+          "R078",
+          "R079",
+          "R109",
+          "R110",
+          "R111",
+          "R112",
+          "R119",
+          "R120",
+          "R122"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Dictionary literal preference in synthetic fixtures, self-tests and lab reporting.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:743",
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:38,72,86",
+          "opt/cloudstick-storage/restore-release-v1/test_candidate.py:14,22,46",
+          "opt/cloudstick-storage/storage_core.py:345,365,393"
+        ],
+        "proposed_action": "Defer cosmetic changes."
+      },
+      {
+        "id": "SIM117-application",
+        "finding_ids": [
+          "R006",
+          "R070",
+          "R071",
+          "R095",
+          "R096",
+          "R101"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Nested context managers retain ordered acquisition and cleanup.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:414",
+          "opt/cloudstick-storage/backup-release-v1/file_backup.py:94,372",
+          "opt/cloudstick-storage/file_backup.py:89,365",
+          "opt/cloudstick-storage/restore-release-v1/candidate_core.py:205"
+        ]
+      },
+      {
+        "id": "SIM117-fixtures",
+        "finding_ids": [
+          "R077",
+          "R081"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Nested patch contexts intentionally bound fixture substitutions; no cleanup defect established.",
+        "source_references": [
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:40,108"
+        ],
+        "proposed_action": "Defer cosmetic changes."
+      },
+      {
+        "id": "SIM102-application",
+        "finding_ids": [
+          "R014",
+          "R015",
+          "R084"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Nested conditions preserve guarded source-change validation and catalog rejection.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:1123,1144",
+          "opt/cloudstick-storage/backup_catalog.py:162"
+        ]
+      },
+      {
+        "id": "UP017-application",
+        "finding_ids": [
+          "R018",
+          "R020",
+          "R083",
+          "R098",
+          "R129"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Existing timezone.utc is valid; alias modernization depends on supported Python.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:1217,1276",
+          "opt/cloudstick-storage/backup_catalog.py:78",
+          "opt/cloudstick-storage/publish_backup_status.py:31",
+          "usr/local/lib/cloudstick/clock_recovery.py:51"
+        ]
+      },
+      {
+        "id": "FURB167-application",
+        "finding_ids": [
+          "R125"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "re.M and re.MULTILINE are aliases.",
+        "source_references": [
+          "opt/cloudstick/desktop_mode.py:30"
+        ]
+      },
+      {
+        "id": "UP031-application",
+        "finding_ids": [
+          "R131"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Numeric percent formatting produces the intended date argument.",
+        "source_references": [
+          "usr/local/lib/cloudstick/clock_recovery.py:115"
+        ]
+      },
+      {
+        "id": "launch-metadata",
+        "finding_ids": [
+          "R022",
+          "R023",
+          "R043",
+          "R053",
+          "R057",
+          "R064",
+          "R102",
+          "R113",
+          "R127"
+        ],
+        "classification": "style-maintainability",
+        "priority": "low",
+        "rationale": "Shebang/mode presentation warnings. Guardian service explicitly invokes /usr/bin/python3, so its leading blank line/non-executable source does not break that launch; no supported direct-exec failure is established.",
+        "source_references": [
+          "opt/cloudstick-guardian/guardian.py:1,2",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:1",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:1",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:1",
+          "opt/cloudstick-storage/backup-release-v1/backup_executor.py:1",
+          "opt/cloudstick-storage/restore-release-v1/restore_candidate.py:1",
+          "opt/cloudstick-storage/storage_core.py:1",
+          "usr/local/lib/cloudstick/clock_recovery.py:1"
+        ],
+        "proposed_action": "Align executable metadata with the approved installer launch contract."
+      },
+      {
+        "id": "json-shadowing",
+        "finding_ids": [
+          "R007",
+          "R017"
+        ],
+        "classification": "style-maintainability",
+        "priority": "info",
+        "rationale": "Function-local json imports shadow an unused module import; these are not duplicate function implementations or a call-order defect.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:467,1165"
+        ]
+      },
+      {
+        "id": "validation-exception",
+        "finding_ids": [
+          "R008",
+          "R021"
+        ],
+        "classification": "contextual-warning",
+        "priority": "info",
+        "rationale": "Non-dict JSON deliberately raises ValueError; both request boundaries catch ValueError and TypeError and reject the request. Changing exception type offers no correctness gain.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:496,1320"
+        ]
+      },
+      {
+        "id": "module-imports",
+        "finding_ids": [
+          "B001",
+          "B006",
+          "B007",
+          "B008",
+          "B010",
+          "B012",
+          "B014",
+          "B021",
+          "B031",
+          "B033",
+          "B036",
+          "B063",
+          "B069",
+          "B081",
+          "B083",
+          "B090",
+          "B092",
+          "B099",
+          "B100"
+        ],
+        "classification": "contextual-warning",
+        "priority": "info",
+        "rationale": "Importing subprocess alone is not a vulnerability; relevant calls and trust limits are dispositioned separately.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:10,554,869,1164",
+          "opt/cloudstick-guardian/guardian.py:4",
+          "opt/cloudstick-guardian/storage_manager.py:6",
+          "opt/cloudstick-guardian/wifi_controller.py:2",
+          "opt/cloudstick-guardian/wifi_decision.py:2",
+          "opt/cloudstick-guardian/wifi_selection.py:2",
+          "opt/cloudstick-maintenance/server.py:7",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:13",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:7",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:7",
+          "opt/cloudstick-storage/compressed_recovery.py:8",
+          "opt/cloudstick-storage/coordinator.py:8",
+          "opt/cloudstick-storage/publish_backup_status.py:5",
+          "opt/cloudstick-storage/storage_core.py:6",
+          "opt/cloudstick/desktop_mode.py:11",
+          "usr/local/lib/cloudstick/clock_recovery.py:13"
+        ]
+      },
+      {
+        "id": "website-commands",
+        "finding_ids": [
+          "R005",
+          "B002",
+          "B003"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Internal argv calls use no shell. Diagnostics return rc to their checks; storage-manager rejects nonzero rc. Popen kills/reaps as needed and returns child status. Bare-name PATH trust is not established by argv safety.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:238,242"
+        ]
+      },
+      {
+        "id": "support-journal",
+        "finding_ids": [
+          "R019",
+          "B009"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Absolute journalctl executable, fixed component units and enumerated period arguments; journal_available explicitly reflects returncode==0.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:1246"
+        ]
+      },
+      {
+        "id": "guardian-run",
+        "finding_ids": [
+          "R025",
+          "B011"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Wrapper returns rc and callers check it before health decisions; fixed argv/no shell. Executable lookup through PATH remains an environment assumption.",
+        "source_references": [
+          "opt/cloudstick-guardian/guardian.py:13"
+        ]
+      },
+      {
+        "id": "storage-status",
+        "finding_ids": [
+          "R028",
+          "R029",
+          "B013"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Wrapper returns rc; readiness audit displays is-active stdout or unknown. Activation and production resize remain disabled. Nonzero is expected for inactive units; no unsafe activation follows the unused rc.",
+        "source_references": [
+          "opt/cloudstick-guardian/storage_manager.py:26,125"
+        ],
+        "proposed_action": "Optional hardening: distinguish command failure from reported inactive state without enabling activation."
+      },
+      {
+        "id": "wifi-run",
+        "finding_ids": [
+          "R032",
+          "B015"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Wrapper returns rc; active-profile, candidate, activation and connectivity callers inspect results. UUID operands come from selected NetworkManager profiles; argv has no shell, and timeout/budget failures are handled.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_controller.py:54"
+        ]
+      },
+      {
+        "id": "wifi-connectivity",
+        "finding_ids": [
+          "R036",
+          "B023",
+          "B030"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Connectivity requires rc==0 plus HTTP204 from fixed URLs. Selector uses check_output with a fixed script and -I, propagating failed exit. Partial executable trust is separately unresolved.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_decision.py:15,96"
+        ]
+      },
+      {
+        "id": "wifi-selection",
+        "finding_ids": [
+          "B032"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "check_output rejects failed nmcli calls; argv uses fixed operations and saved-profile UUID operands without shell evaluation. Trusted executable lookup remains assumed.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_selection.py:6"
+        ]
+      },
+      {
+        "id": "maintenance-command",
+        "finding_ids": [
+          "R039",
+          "R040",
+          "B034",
+          "B035"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Authenticated request selects verb and unit from allowlists; systemctl path is absolute. repair checks command rc and relevant active-state rc. One-shot start success is labeled command completion requiring diagnostics.",
+        "source_references": [
+          "opt/cloudstick-maintenance/server.py:194,200"
+        ]
+      },
+      {
+        "id": "storage-command-wrappers",
+        "finding_ids": [
+          "B037",
+          "B064",
+          "B072",
+          "B093"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Wrappers use check=True, bounded calls and argv with fixed tools and guarded local workspace/image/unit operands. This does not establish PATH integrity or authorize maintenance.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:34",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:29",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:82",
+          "opt/cloudstick-storage/storage_core.py:21"
+        ]
+      },
+      {
+        "id": "lab-returncodes",
+        "finding_ids": [
+          "R045",
+          "R046",
+          "R051",
+          "R055",
+          "R121",
+          "B040",
+          "B047",
+          "B055",
+          "B067",
+          "B098"
+        ],
+        "classification": "test-only",
+        "priority": "low",
+        "rationale": "Disposable lab cleanup requires mountpoint rc==32 before removal; systemd lab requires masked start to fail. check=True would erase expected-status distinctions. No lab executed.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:179,347,700",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:154",
+          "opt/cloudstick-storage/storage_core.py:388"
+        ]
+      },
+      {
+        "id": "coordinator-status",
+        "finding_ids": [
+          "R089",
+          "B085"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Single fixed-unit stdout is returned as a state even with nonzero rc; empty output or caught launch/timeout errors become unknown. Restoration requires exact active. Nonzero normally represents inactivity; no source-proven false-active result established.",
+        "source_references": [
+          "opt/cloudstick-storage/coordinator.py:44"
+        ],
+        "proposed_action": "Optional hardening: explicitly reject unexpected rc/stdout combinations."
+      },
+      {
+        "id": "coordinator-mount",
+        "finding_ids": [
+          "R092",
+          "R093",
+          "B087",
+          "B089"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "findmnt and losetup require rc==0 before mount verification succeeds; argv uses a fixed mount path and parsed mount source without a shell. PATH lookup remains separately unresolved.",
+        "source_references": [
+          "opt/cloudstick-storage/coordinator.py:369,387"
+        ]
+      },
+      {
+        "id": "decompress",
+        "finding_ids": [
+          "B082"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Absolute nice/zstd paths; registry-selected archive checked for resolved containment, ownership, private permissions, size and hashes. Successful exit, decompressed size/hash and final archive digest are required.",
+        "source_references": [
+          "opt/cloudstick-storage/compressed_recovery.py:75"
+        ]
+      },
+      {
+        "id": "publish-backup",
+        "finding_ids": [
+          "B091"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Absolute isolated Python invokes a fixed catalog script with check=True and timeout; failed catalog execution cannot silently publish success.",
+        "source_references": [
+          "opt/cloudstick-storage/publish_backup_status.py:13"
+        ]
+      },
+      {
+        "id": "path-observer",
+        "finding_ids": [
+          "B022",
+          "B029"
+        ],
+        "classification": "needs-more-evidence",
+        "priority": "medium",
+        "rationale": "curl and python3 resolve through inherited PATH. Fixed argv and observation-only behavior do not establish effective PATH directory ownership/writability. No attacker-controlled executable or exploit demonstrated.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_decision.py:15,96"
+        ],
+        "proposed_action": "Planning question: will supported launch contexts guarantee trusted PATH directories or use absolute executable paths?"
+      },
+      {
+        "id": "path-labs",
+        "finding_ids": [
+          "B039",
+          "B046",
+          "B054",
+          "B066",
+          "B097"
+        ],
+        "classification": "needs-more-evidence",
+        "priority": "medium",
+        "rationale": "Explicit disposable root labs resolve mountpoint/systemctl through PATH. Return-code checks are sound, but executable trust depends on the operator launch environment; no hostile PATH evidenced.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:179,347,700",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:154",
+          "opt/cloudstick-storage/storage_core.py:388"
+        ],
+        "proposed_action": "Specify trusted executable resolution before privileged lab qualification; no lab execution needed for this assessment."
+      },
+      {
+        "id": "path-coordinator",
+        "finding_ids": [
+          "B084",
+          "B086",
+          "B088"
+        ],
+        "classification": "needs-more-evidence",
+        "priority": "medium",
+        "rationale": "Coordinator resolves systemctl/findmnt/losetup through PATH. Fixed argv and result checks do not establish which binaries supported launch environments select.",
+        "source_references": [
+          "opt/cloudstick-storage/coordinator.py:44,369,387"
+        ],
+        "proposed_action": "Planning question: does the coordinator launch contract guarantee trusted PATH directories, or should executable paths be pinned?"
+      },
+      {
+        "id": "zip-temp",
+        "finding_ids": [
+          "B004",
+          "B005"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "/var/tmp free-space query opens no named file; TemporaryFile creates a secure temporary stream for staged ZIP output. No predictable writable filename is opened. Hard disk-quota guarantees are outside this diagnostic.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:408,410"
+        ]
+      },
+      {
+        "id": "lab-temp",
+        "finding_ids": [
+          "B038",
+          "B045",
+          "B053",
+          "B065",
+          "B094",
+          "B095",
+          "B096"
+        ],
+        "classification": "test-only",
+        "priority": "low",
+        "rationale": "Disposable labs use unique private mkdtemp directories. storage_core private_lab additionally requires resolved /var/tmp parent, root ownership and exact0700. No fixed attacker-selected temporary filename is opened.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:153,319,668",
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:146",
+          "opt/cloudstick-storage/storage_core.py:266,361,362"
+        ]
+      },
+      {
+        "id": "assert-wifi",
+        "finding_ids": [
+          "B016",
+          "B017",
+          "B018",
+          "B019",
+          "B020",
+          "B024",
+          "B025",
+          "B026",
+          "B027",
+          "B028"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Assertions are confined to explicit self_test functions; operational validation uses ordinary conditionals. Optimized Python suppresses self-test checks, not production safety validation here.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_controller.py:165,166,167,168,169",
+          "opt/cloudstick-guardian/wifi_decision.py:70,71,75,81,85"
+        ]
+      },
+      {
+        "id": "assert-storage",
+        "finding_ids": [
+          "B041",
+          "B042",
+          "B043",
+          "B044",
+          "B048",
+          "B049",
+          "B050",
+          "B051",
+          "B052",
+          "B056",
+          "B057",
+          "B058",
+          "B059",
+          "B060",
+          "B061",
+          "B062",
+          "B074",
+          "B075",
+          "B076",
+          "B077",
+          "B078",
+          "B079",
+          "B080"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Stage04 synthetic self-tests and backup_manager.backup_lab_test use self-created fixtures/archives. These assertions are not production restore admission guards. Optimized self-test output cannot establish validation.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage04.py:194,195,196,197,365,367,368,374,379,713,714,715,725,729,732,743",
+          "opt/cloudstick-storage/backup_manager.py:175,192,196,197,208,209,211"
+        ]
+      },
+      {
+        "id": "exec-stage07",
+        "finding_ids": [
+          "R056",
+          "B068"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "load04 reads its fixed sibling once, requires SHA04 match, then compiles/executes those bytes with a non-main module name. This is pinned dependency loading.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage07.py:165"
+        ]
+      },
+      {
+        "id": "exec-stage09",
+        "finding_ids": [
+          "R060",
+          "R061",
+          "B070",
+          "B071"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "load_deps checks fixed sibling digests before executing those bytes. load_coordinator checks protected directories/manifest/files, exact manifest keys and content digests before executing verified coordinator bytes.",
+        "source_references": [
+          "opt/cloudstick-storage/CloudStick_Storage_Stage09.py:32,62"
+        ]
+      },
+      {
+        "id": "exec-fixture",
+        "finding_ids": [
+          "R075",
+          "B073"
+        ],
+        "classification": "test-only",
+        "priority": "low",
+        "rationale": "Integration harness executes local candidate backup source after substituting its dependency location. No untrusted request supplies code; the test checkout remains trusted.",
+        "source_references": [
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:25"
+        ]
+      },
+      {
+        "id": "loop-fixture",
+        "finding_ids": [
+          "R080"
+        ],
+        "classification": "test-only",
+        "priority": "info",
+        "rationale": "Closure captures _fn as a default. Late-bound name affects only an idx assignment immediately overwritten using _fn.__name__ before use; no wrong argument binding occurs.",
+        "source_references": [
+          "opt/cloudstick-storage/backup-release-v1/test_integration.py:94"
+        ],
+        "proposed_action": "Optional cleanup: remove the dead first idx computation."
+      },
+      {
+        "id": "exceptions-website",
+        "finding_ids": [
+          "R011",
+          "R013"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "DeadlineExpired is explicitly re-raised before broad catches. Other errors mark HTTPS clock unverified or return storage-status503; failure does not become health success.",
+        "source_references": [
+          "home/pi/cloudstick-direct-v2/server.py:722,893"
+        ]
+      },
+      {
+        "id": "exceptions-wifi",
+        "finding_ids": [
+          "R033",
+          "R034"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "ActivationDeferred has a separate path. Unexpected trial failure marks unsuccessful and triggers rollback; rollback exceptions mark restored=False and report local-attention failure.",
+        "source_references": [
+          "opt/cloudstick-guardian/wifi_controller.py:299,306"
+        ]
+      },
+      {
+        "id": "exceptions-maintenance",
+        "finding_ids": [
+          "R041",
+          "R042"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Worker and thread-start exceptions persist failed intent instead of leaving accepted repair pending; failure is not reported as success.",
+        "source_references": [
+          "opt/cloudstick-maintenance/server.py:238,282"
+        ]
+      },
+      {
+        "id": "exceptions-backup",
+        "finding_ids": [
+          "R067",
+          "R068"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Recovery catch reports refused recovery; outer BaseException is re-raised. CLI catch prints STOP and exits1 with unfinished-transaction guidance. Interrupts do not become successful backup completion.",
+        "source_references": [
+          "opt/cloudstick-storage/backup-release-v1/backup_executor.py:262,272"
+        ]
+      },
+      {
+        "id": "exceptions-cli",
+        "finding_ids": [
+          "R105",
+          "R123"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Restore-candidate and storage-core CLI boundaries report STOP and exit1; catches provide terminal failure reporting.",
+        "source_references": [
+          "opt/cloudstick-storage/restore-release-v1/restore_candidate.py:79",
+          "opt/cloudstick-storage/storage_core.py:405"
+        ]
+      },
+      {
+        "id": "exceptions-desktop",
+        "finding_ids": [
+          "R126"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Failure retains/recreates the identity marker to block automatic capture, then raises recovery-guidance ValueError; permit cleanup remains in finally.",
+        "source_references": [
+          "opt/cloudstick/desktop_mode.py:247"
+        ]
+      },
+      {
+        "id": "exceptions-clock",
+        "finding_ids": [
+          "R130",
+          "R132"
+        ],
+        "classification": "contextual-warning",
+        "priority": "low",
+        "rationale": "Per-source errors are logged by type and skipped, while two agreeing valid sources remain required. Final catch emits sanitized failed status and exits1.",
+        "source_references": [
+          "usr/local/lib/cloudstick/clock_recovery.py:64,155"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "R001",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R002",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 11,
+      "column": 8,
+      "message": "`json` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R003",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 12,
+      "column": 8,
+      "message": "`urllib.request` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R004",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 13,
+      "column": 8,
+      "message": "`traceback` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R005",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 238,
+      "column": 20,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "website-commands",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R006",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 414,
+      "column": 21,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R007",
+      "tool": "Ruff",
+      "rule": "F811",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 467,
+      "column": 16,
+      "message": "Redefinition of unused `json` from line 11: `json` redefined here",
+      "group_id": "json-shadowing",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R008",
+      "tool": "Ruff",
+      "rule": "TRY004",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 496,
+      "column": 17,
+      "message": "Prefer `TypeError` exception for invalid type",
+      "group_id": "validation-exception",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R009",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 544,
+      "column": 17,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R010",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 555,
+      "column": 28,
+      "message": "`urllib.request` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R011",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 722,
+      "column": 28,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-website",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R012",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 869,
+      "column": 21,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R013",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 893,
+      "column": 28,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-website",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R014",
+      "tool": "Ruff",
+      "rule": "SIM102",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1123,
+      "column": 29,
+      "message": "Use a single `if` statement instead of nested `if` statements",
+      "group_id": "SIM102-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R015",
+      "tool": "Ruff",
+      "rule": "SIM102",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1144,
+      "column": 33,
+      "message": "Use a single `if` statement instead of nested `if` statements",
+      "group_id": "SIM102-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R016",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1164,
+      "column": 5,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R017",
+      "tool": "Ruff",
+      "rule": "F811",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1165,
+      "column": 12,
+      "message": "Redefinition of unused `json` from line 11: `json` redefined here",
+      "group_id": "json-shadowing",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R018",
+      "tool": "Ruff",
+      "rule": "UP017",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1217,
+      "column": 35,
+      "message": "Use `datetime.UTC` alias",
+      "group_id": "UP017-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R019",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1246,
+      "column": 20,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "support-journal",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R020",
+      "tool": "Ruff",
+      "rule": "UP017",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1276,
+      "column": 36,
+      "message": "Use `datetime.UTC` alias",
+      "group_id": "UP017-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R021",
+      "tool": "Ruff",
+      "rule": "TRY004",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1320,
+      "column": 21,
+      "message": "Prefer `TypeError` exception for invalid type",
+      "group_id": "validation-exception",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R022",
+      "tool": "Ruff",
+      "rule": "EXE004",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 1,
+      "column": 1,
+      "message": "Avoid whitespace before shebang",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R023",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 2,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R024",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 4,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R025",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 13,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "guardian-run",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R026",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 131,
+      "column": 5,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R027",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-guardian/storage_manager.py",
+      "line": 3,
+      "column": 8,
+      "message": "`os` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R028",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-guardian/storage_manager.py",
+      "line": 26,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "storage-status",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R029",
+      "tool": "Ruff",
+      "rule": "RUF059",
+      "path": "installer/payload/opt/cloudstick-guardian/storage_manager.py",
+      "line": 125,
+      "column": 9,
+      "message": "Unpacked variable `rc` is never used",
+      "group_id": "storage-status",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R030",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/web_auth.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R031",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R032",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 54,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "wifi-run",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R033",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 299,
+      "column": 16,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-wifi",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R034",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 306,
+      "column": 24,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-wifi",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R035",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R036",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 15,
+      "column": 22,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "wifi-connectivity",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R037",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_selection.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R038",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 1,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R039",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 194,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "maintenance-command",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R040",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 200,
+      "column": 17,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "maintenance-command",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R041",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 238,
+      "column": 12,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-maintenance",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R042",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 282,
+      "column": 20,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-maintenance",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R043",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R044",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 6,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R045",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 179,
+      "column": 15,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "R046",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 347,
+      "column": 12,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "R047",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 417,
+      "column": 13,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R048",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 453,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R049",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 568,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R050",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 632,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R051",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 700,
+      "column": 14,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "R052",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 743,
+      "column": 33,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R053",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R054",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 7,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R055",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 154,
+      "column": 12,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "R056",
+      "tool": "Ruff",
+      "rule": "S102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 165,
+      "column": 32,
+      "message": "Use of `exec` detected",
+      "group_id": "exec-stage07",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R057",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R058",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 7,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R059",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 7,
+      "column": 74,
+      "message": "`time` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R060",
+      "tool": "Ruff",
+      "rule": "S102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 32,
+      "column": 9,
+      "message": "Use of `exec` detected",
+      "group_id": "exec-stage09",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R061",
+      "tool": "Ruff",
+      "rule": "S102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 62,
+      "column": 5,
+      "message": "Use of `exec` detected",
+      "group_id": "exec-stage09",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R062",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 257,
+      "column": 22,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R063",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 268,
+      "column": 5,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R064",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R065",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "line": 166,
+      "column": 15,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R066",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "line": 239,
+      "column": 30,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R067",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "line": 262,
+      "column": 24,
+      "message": "Do not catch blind exception: `BaseException`",
+      "group_id": "exceptions-backup",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R068",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "line": 272,
+      "column": 13,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-backup",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R069",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py",
+      "line": 7,
+      "column": 8,
+      "message": "`tempfile` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R070",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py",
+      "line": 94,
+      "column": 13,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R071",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/file_backup.py",
+      "line": 372,
+      "column": 17,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R072",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R073",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 5,
+      "column": 8,
+      "message": "`json` imported but unused",
+      "group_id": "F401-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R074",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 9,
+      "column": 8,
+      "message": "`shutil` imported but unused",
+      "group_id": "F401-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R075",
+      "tool": "Ruff",
+      "rule": "S102",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 25,
+      "column": 1,
+      "message": "Use of `exec` detected",
+      "group_id": "exec-fixture",
+      "classification": "test-only"
+    },
+    {
+      "id": "R076",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 38,
+      "column": 30,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R077",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 40,
+      "column": 13,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R078",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 72,
+      "column": 29,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R079",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 86,
+      "column": 20,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R080",
+      "tool": "Ruff",
+      "rule": "B023",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 94,
+      "column": 53,
+      "message": "Function definition does not bind loop variable `name`",
+      "group_id": "loop-fixture",
+      "classification": "test-only"
+    },
+    {
+      "id": "R081",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 108,
+      "column": 13,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R082",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/backup_catalog.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R083",
+      "tool": "Ruff",
+      "rule": "UP017",
+      "path": "installer/payload/opt/cloudstick-storage/backup_catalog.py",
+      "line": 78,
+      "column": 17,
+      "message": "Use `datetime.UTC` alias",
+      "group_id": "UP017-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R084",
+      "tool": "Ruff",
+      "rule": "SIM102",
+      "path": "installer/payload/opt/cloudstick-storage/backup_catalog.py",
+      "line": 162,
+      "column": 5,
+      "message": "Use a single `if` statement instead of nested `if` statements",
+      "group_id": "SIM102-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R085",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R086",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 6,
+      "column": 22,
+      "message": "`datetime.datetime` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R087",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 115,
+      "column": 5,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R088",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 1,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R089",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 44,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "coordinator-status",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R090",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 232,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R091",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 327,
+      "column": 5,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R092",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 369,
+      "column": 13,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "coordinator-mount",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R093",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 387,
+      "column": 16,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "coordinator-mount",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R094",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/file_backup.py",
+      "line": 7,
+      "column": 8,
+      "message": "`tempfile` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R095",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/file_backup.py",
+      "line": 89,
+      "column": 13,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R096",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/file_backup.py",
+      "line": 365,
+      "column": 17,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R097",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/publish_backup_status.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R098",
+      "tool": "Ruff",
+      "rule": "UP017",
+      "path": "installer/payload/opt/cloudstick-storage/publish_backup_status.py",
+      "line": 31,
+      "column": 13,
+      "message": "Use `datetime.UTC` alias",
+      "group_id": "UP017-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R099",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py",
+      "line": 2,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R100",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py",
+      "line": 3,
+      "column": 21,
+      "message": "`pathlib.Path` imported but unused",
+      "group_id": "F401-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R101",
+      "tool": "Ruff",
+      "rule": "SIM117",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/candidate_core.py",
+      "line": 205,
+      "column": 17,
+      "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "group_id": "SIM117-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R102",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R103",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+      "line": 3,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R104",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+      "line": 53,
+      "column": 30,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R105",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+      "line": 79,
+      "column": 13,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-cli",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R106",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 1,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R107",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 1,
+      "column": 52,
+      "message": "`sys` imported but unused",
+      "group_id": "F401-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R108",
+      "tool": "Ruff",
+      "rule": "F401",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 1,
+      "column": 57,
+      "message": "`os` imported but unused",
+      "group_id": "F401-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R109",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 14,
+      "column": 23,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R110",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 14,
+      "column": 79,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R111",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 22,
+      "column": 16,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R112",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "line": 46,
+      "column": 21,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R113",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R114",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 6,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R115",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 140,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R116",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 238,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R117",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 252,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R118",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 320,
+      "column": 12,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R119",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 345,
+      "column": 15,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R120",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 365,
+      "column": 33,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R121",
+      "tool": "Ruff",
+      "rule": "PLW1510",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 388,
+      "column": 14,
+      "message": "`subprocess.run` without explicit `check` argument",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "R122",
+      "tool": "Ruff",
+      "rule": "C408",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 393,
+      "column": 22,
+      "message": "Unnecessary `dict()` call (rewrite as a literal)",
+      "group_id": "C408-fixtures",
+      "classification": "test-only"
+    },
+    {
+      "id": "R123",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 405,
+      "column": 12,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-cli",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R124",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/opt/cloudstick/desktop_mode.py",
+      "line": 6,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R125",
+      "tool": "Ruff",
+      "rule": "FURB167",
+      "path": "installer/payload/opt/cloudstick/desktop_mode.py",
+      "line": 30,
+      "column": 81,
+      "message": "Use of regular expression alias `re.M`",
+      "group_id": "FURB167-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R126",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/opt/cloudstick/desktop_mode.py",
+      "line": 247,
+      "column": 20,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-desktop",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R127",
+      "tool": "Ruff",
+      "rule": "EXE001",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 1,
+      "column": 1,
+      "message": "Shebang is present but file is not executable",
+      "group_id": "launch-metadata",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R128",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 7,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R129",
+      "tool": "Ruff",
+      "rule": "UP017",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 51,
+      "column": 55,
+      "message": "Use `datetime.UTC` alias",
+      "group_id": "UP017-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R130",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 64,
+      "column": 16,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-clock",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R131",
+      "tool": "Ruff",
+      "rule": "UP031",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 115,
+      "column": 44,
+      "message": "Use format specifiers instead of percent format",
+      "group_id": "UP031-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "R132",
+      "tool": "Ruff",
+      "rule": "BLE001",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 155,
+      "column": 12,
+      "message": "Do not catch blind exception: `Exception`",
+      "group_id": "exceptions-clock",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "R133",
+      "tool": "Ruff",
+      "rule": "I001",
+      "path": "installer/payload/usr/local/lib/cloudstick/publish_clock.py",
+      "line": 1,
+      "column": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "group_id": "I001-application",
+      "classification": "style-maintainability"
+    },
+    {
+      "id": "B001",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 10,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B002",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 238,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "website-commands",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B003",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 242,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "website-commands",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B004",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 408,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "zip-temp",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B005",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 410,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "zip-temp",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B006",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 554,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B007",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 869,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B008",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1164,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B009",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/home/pi/cloudstick-direct-v2/server.py",
+      "line": 1246,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "support-journal",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B010",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 4,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B011",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/guardian.py",
+      "line": 13,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "guardian-run",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B012",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-guardian/storage_manager.py",
+      "line": 6,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B013",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/storage_manager.py",
+      "line": 26,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "storage-status",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B014",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 2,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B015",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 54,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "wifi-run",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B016",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 165,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B017",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 166,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B018",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 167,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B019",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 168,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B020",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_controller.py",
+      "line": 169,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B021",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 2,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B022",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 15,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-observer",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B023",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 15,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "wifi-connectivity",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B024",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 70,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B025",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 71,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B026",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 75,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B027",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 81,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B028",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 85,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-wifi",
+      "classification": "test-only"
+    },
+    {
+      "id": "B029",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 96,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-observer",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B030",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_decision.py",
+      "line": 96,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "wifi-connectivity",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B031",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_selection.py",
+      "line": 2,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B032",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-guardian/wifi_selection.py",
+      "line": 6,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "wifi-selection",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B033",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 7,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B034",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 194,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "maintenance-command",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B035",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-maintenance/server.py",
+      "line": 200,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "maintenance-command",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B036",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 13,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B037",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 34,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "storage-command-wrappers",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B038",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 153,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B039",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 179,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-labs",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B040",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 179,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "B041",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 194,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B042",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 195,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B043",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 196,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B044",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 197,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B045",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 319,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B046",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 347,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-labs",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B047",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 347,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "B048",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 365,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B049",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 367,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B050",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 368,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B051",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 374,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B052",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 379,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B053",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 668,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B054",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 700,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-labs",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B055",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 700,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "B056",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 713,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B057",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 714,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B058",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 715,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B059",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 725,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B060",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 729,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B061",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 732,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B062",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "line": 743,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B063",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 7,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B064",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 29,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "storage-command-wrappers",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B065",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 146,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B066",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 154,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-labs",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B067",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 154,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "B068",
+      "tool": "Bandit",
+      "rule": "B102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "line": 165,
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "message": "Use of exec detected.",
+      "group_id": "exec-stage07",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B069",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 7,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B070",
+      "tool": "Bandit",
+      "rule": "B102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 32,
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "message": "Use of exec detected.",
+      "group_id": "exec-stage09",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B071",
+      "tool": "Bandit",
+      "rule": "B102",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 62,
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "message": "Use of exec detected.",
+      "group_id": "exec-stage09",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B072",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "line": 82,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "storage-command-wrappers",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B073",
+      "tool": "Bandit",
+      "rule": "B102",
+      "path": "installer/payload/opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "line": 25,
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "message": "Use of exec detected.",
+      "group_id": "exec-fixture",
+      "classification": "test-only"
+    },
+    {
+      "id": "B074",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 175,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B075",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 192,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B076",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 196,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B077",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 197,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B078",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 208,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B079",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 209,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B080",
+      "tool": "Bandit",
+      "rule": "B101",
+      "path": "installer/payload/opt/cloudstick-storage/backup_manager.py",
+      "line": 211,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "group_id": "assert-storage",
+      "classification": "test-only"
+    },
+    {
+      "id": "B081",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/compressed_recovery.py",
+      "line": 8,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B082",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/compressed_recovery.py",
+      "line": 75,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "decompress",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B083",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 8,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B084",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 44,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-coordinator",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B085",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 44,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "coordinator-status",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B086",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 369,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-coordinator",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B087",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 369,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "coordinator-mount",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B088",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 387,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-coordinator",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B089",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/coordinator.py",
+      "line": 387,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "coordinator-mount",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B090",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/publish_backup_status.py",
+      "line": 5,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B091",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/publish_backup_status.py",
+      "line": 13,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "publish-backup",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B092",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 6,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B093",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 21,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "storage-command-wrappers",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B094",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 266,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B095",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 361,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B096",
+      "tool": "Bandit",
+      "rule": "B108",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 362,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "message": "Probable insecure usage of temp file/directory.",
+      "group_id": "lab-temp",
+      "classification": "test-only"
+    },
+    {
+      "id": "B097",
+      "tool": "Bandit",
+      "rule": "B607",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 388,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Starting a process with a partial executable path",
+      "group_id": "path-labs",
+      "classification": "needs-more-evidence"
+    },
+    {
+      "id": "B098",
+      "tool": "Bandit",
+      "rule": "B603",
+      "path": "installer/payload/opt/cloudstick-storage/storage_core.py",
+      "line": 388,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "subprocess call - check for execution of untrusted input.",
+      "group_id": "lab-returncodes",
+      "classification": "test-only"
+    },
+    {
+      "id": "B099",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/opt/cloudstick/desktop_mode.py",
+      "line": 11,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    },
+    {
+      "id": "B100",
+      "tool": "Bandit",
+      "rule": "B404",
+      "path": "installer/payload/usr/local/lib/cloudstick/clock_recovery.py",
+      "line": 13,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "group_id": "module-imports",
+      "classification": "contextual-warning"
+    }
+  ],
+  "independent_review": {
+    "review1": "Source/ledger/context/privacy checks passed; formalpublicationBLOCKED stale canonicalfacts",
+    "review2": "Allcandidate/ledgerhashes/counts/limits passed; formalpublicationBLOCKED pendingconfirmationwording",
+    "review2_finished_utc": "2026-12-07T05:29:56.452007Z",
+    "post_review_reporting": "Coordinator recorded actual completedverdict; no acceptance or thirdreview claimed",
+    "publication": "Owner explicitly approved reporting-onlypublication after bothcompletedchecks; formalBLOCKEDreportingverdicts retained, no independentacceptance or thirdreview claimed",
+    "budget": "2/2 consumed"
+  },
+  "limits": [
+    "All retained diagnostics accounted for, not proof the program has no defects.",
+    "27 sanitized public payload files only; private deployed variants and other files unassessed.",
+    "Ruff used nondefault rule selection; no new scan/configuration change.",
+    "Ten partial executable-path findings need launch-environment evidence; no exploit demonstrated.",
+    "Source fixes, installer implementation and device actions remain separately gated."
+  ],
+  "owner_publication_approval": {
+    "approved_candidate_tree": "106b6f88eae63e4ede3f3cabc1326b869af1c388",
+    "scope": "reporting-only, no findings/source/code changes",
+    "basis": "explicit owner chat Approve"
+  }
+}

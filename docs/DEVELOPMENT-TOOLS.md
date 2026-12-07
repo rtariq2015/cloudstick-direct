@@ -172,3 +172,12 @@ refresh, application edits, broad application suite rerun or retry reset occurre
 ## Final verification record
 
 Ten distinct corrected tooling tests passed; the same ten passed again in fresh minimal-environment processes, alongside16locked-version checks and desktop/mobile offline smoke. Independent review recovered6task selections and verified the guard corrections with14browser-memory and6wheel-memory cases plus environment/pin/syntax/status checks. Read-only fixture restrictions and two corrected reviewer harness errors remain disclosed. No actual Orca restart or guarantee of future agent compliance is claimed. Baseline findings remain133Ruff/100Bandit; they are not233confirmedbugs. No further automatic correction/review cycle is available for this task.
+
+
+## ShellCheck/Bats finalization (CD-PDI)
+
+Pinned official ShellCheck0.12.0 (GPL3) and Bats1.14.0, commit eb7f42f8d608ac693d7a4b67474f6714ea68cfc5 (MIT-style), reuse retained native prefixes. tools/dev/native-tools.lock.json records archive/manifest hashes and explicit relative prefixes; no global fallback or reinstall. The setup helper is an explicit separately authorized action, never automatic.
+
+Shell language/shebang changes, including extensionless installer, recovery and service setup, select `sh tools/dev/check.sh shellcheck <explicit paths>` and relevant `sh tools/dev/check.sh bats` synthetic contracts, followed by fixed review. Python installer scripts select Python checks. `python3 -B tools/dev/native_persistence.py` verifies fresh-process versions, wrapper ShellCheck, Bats9, expected-failure control, missing-binding closure, old environment versions and global hash preservation. Installation, tracked configuration, functional verification and coordinator-selected future usage are separate claims; no Orca restart, daemon, hooks or OS enforcement.
+
+Owner removed unaccepted Gitleaks from active roadmap: no precommit/publication requirement. Inactive files/install remain in private retained checkout. Manual privacy/diff and accepted independent review/publication boundaries remain. Existing five-tool bindings/guards and unchanged Bats9 evidence are retained.

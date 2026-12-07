@@ -6,6 +6,12 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
+[Verified readiness](docs/VERIFIED-READINESS.md): the bounded device baseline,
+ShellCheck/Bats configuration and existing-agent SSH recovery are documented with
+their limits. Actual Orca-restart local recovery passed; Decision Gate's idle-turn
+button-only continuation remains unsupported. The existing spare-SD installer is
+the next proposed development scope, with no production deployment implied.
+
 > The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
 
 ## See the existing website
@@ -38,12 +44,12 @@ Stored files are read-only through the website. Normal USB stays writable; safe 
 - Source/installer consolidated; 13 Pi-source corrections and 1 installer correction completed.
 - Partial input/download safeguards installed; normal individual and one-file ZIP checks passed.
 - Historical disposable backup/restore, reconstruction, rollback/service/timer/rehearsal and one-time 4 → 16 GiB expansion recorded as completed within their scopes.
-- Latest local refresh: **135 passed, 1 root-only skip**. [Commands, versions and limits](docs/TESTING.md).
-- All 49 selected payload files reviewed; 43 fresh Pi hashes accounted for, 6 protected paths rely on dated evidence. [Coverage](docs/BASELINE.md).
+- Recorded local application refresh: **135 passed, 1 root-only skip**, tied to its dated source scope. [Commands, versions and limits](docs/TESTING.md).
+- All 49 selected payload files reviewed; latest bounded device snapshot accounts for 43 hashes, while 6 protected paths remain unread. [Dated baseline and coverage](docs/PHYSICAL-DEVICE-INTELLIGENCE.md).
 
 ## What needs attention
 
-The ZIP response and redirect-verification fixes are merged and installed on the reference Pi, with selected hashes, syntax, integrity pins and website health verified. Writable-FAT consistency remains an accepted operating limitation for connected/writable use. A [bounded cooperative HTTP deadline](docs/HTTP-COOPERATIVE-PROPOSAL.md) is proposed, not implemented. Current full-workflow and fresh-device qualification gaps are recorded separately.
+The ZIP response, redirect-verification and [cooperative HTTP deadline](docs/HTTP-COOPERATIVE-PROPOSAL.md) fixes are merged and installed on the reference Pi, with dated selected-file and service observations. The HTTP budget is cooperative, with documented blocking-I/O/scheduling exclusions. Writable-FAT consistency remains an accepted operating limitation for connected/writable use. Full-workflow and fresh-device qualification gaps are recorded separately; a dated observation is not current live health.
 
 See [focus](docs/NEXT-STEPS.md) and [findings](docs/KNOWN-ISSUES.md). Completed labs are not automatically repeated.
 

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-07T04:48:51.115483+00:00",
+  "evidence_class": "read-only-shallow-metadata-no-content",
+  "operation_status": "success",
+  "roots_complete": 3,
+  "scanned_entries": 51,
+  "known_path_exclusions": 17,
+  "additional_regular_entries": 28,
+  "additional_directories": 6,
+  "categories": [
+    {
+      "kind": "directory",
+      "category": "cache",
+      "count": 2
+    },
+    {
+      "kind": "directory",
+      "category": "unknown-excluded",
+      "count": 4
+    },
+    {
+      "kind": "regular",
+      "category": "unknown-excluded",
+      "count": 28
+    }
+  ],
+  "content_bytes_collected": 0,
+  "unknown_names_exported": false,
+  "limits": [
+    "Name-pattern categories are tentative, not verified function or source eligibility.",
+    "Opaque IDs cannot correlate entries with older enumeration.",
+    "No recursive traversal, protected reads, source export or current-file hashes.",
+    "Successful metadata collection does not complete deployed-source indexing."
+  ]
+}

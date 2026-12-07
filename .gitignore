@@ -11,3 +11,5 @@ graft/
 # Isolated development tools and synthetic evidence
 .venv-devtools/
 .devtools/
+# Explicit retained development environment may be a local symlink.
+.venv-devtools

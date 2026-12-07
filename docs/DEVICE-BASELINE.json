@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "report_generated_utc": "2026-12-07T02:26:34.768082Z",
+  "milestone": "CD-PDI-20261207",
+  "status": "bounded read-only baseline collected; coverage gaps retained",
+  "development_source": {
+    "repository": "rtariq2015/cloudstick-direct",
+    "github_main_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
+    "verified_reference_files": 49,
+    "verification_method": "GitHub tree blob IDs matched recomputed local Git object IDs; SHA256 computed from those verified bytes."
+  },
+  "deployed_snapshot": {
+    "collection_started_utc": "2026-12-07T02:24:21.624665+00:00",
+    "device_git_commit": null,
+    "git_commit_limit": "File-subset equality does not identify the complete installed version.",
+    "current_health": "Unknown after dated snapshot; no automatic refresh."
+  },
+  "file_counts": {
+    "matches-verified-github-main": 38,
+    "matches-known-original-or-deployed-reference; differs-from-main": 4,
+    "protected-not-read": 6,
+    "matches-retained-installed-receipt; differs-from-main": 1
+  },
+  "files": [
+    {
+      "path": "etc/systemd/system/cloudstick-backup-status.service",
+      "status": "collected",
+      "sha256": "32aabb171a3dee76e426747665d0e4840dfb1ead88f41027d419060265fb5419",
+      "size_bytes": 324,
+      "observed_utc": "2026-12-07T02:24:21.624805+00:00",
+      "duration_seconds": 0.010617,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-backup-status.timer",
+      "status": "collected",
+      "sha256": "dad7df2d07779d032e99486300ff15eaa41a71fe2177b764a60ca4f107ce2ff1",
+      "size_bytes": 190,
+      "observed_utc": "2026-12-07T02:24:21.635506+00:00",
+      "duration_seconds": 0.001669,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-clock.service",
+      "status": "collected",
+      "sha256": "d06f948ead28f7a8c0c66605d5231e9bcbbae8d2c8a94dac321d67e815a784cd",
+      "size_bytes": 483,
+      "observed_utc": "2026-12-07T02:24:21.637228+00:00",
+      "duration_seconds": 0.008788,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-clock.service.d/guardian.conf",
+      "status": "collected",
+      "sha256": "e9c23bd03e6adec880a7591b1c680c5bff370e54df92c65b4c3e327700b4a2b3",
+      "size_bytes": 128,
+      "observed_utc": "2026-12-07T02:24:21.646079+00:00",
+      "duration_seconds": 0.002643,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-clock.timer",
+      "status": "collected",
+      "sha256": "3e172b76b85a9582596b67ef314ec86f40c34d2faf8b269c2b46439297b6584c",
+      "size_bytes": 211,
+      "observed_utc": "2026-12-07T02:24:21.648780+00:00",
+      "duration_seconds": 0.001833,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-clock.timer.d/interval.conf",
+      "status": "collected",
+      "sha256": "d88839a4c9ee9feb1296ffa397e3e71182169b9d3163493ebfa91e2906a4ca82",
+      "size_bytes": 84,
+      "observed_utc": "2026-12-07T02:24:21.650674+00:00",
+      "duration_seconds": 0.003261,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-direct-refresh.service",
+      "status": "collected",
+      "sha256": "9c58f83912fca0092a23218fc228c64a561dc4018fd8076b7fad35a481a98aba",
+      "size_bytes": 157,
+      "observed_utc": "2026-12-07T02:24:21.653995+00:00",
+      "duration_seconds": 0.008829,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-direct-refresh.timer",
+      "status": "collected",
+      "sha256": "67fcdde1f69956afbe482d3a066ef3762c89dddf4e1129038fe74f10595c24fe",
+      "size_bytes": 150,
+      "observed_utc": "2026-12-07T02:24:21.662883+00:00",
+      "duration_seconds": 0.001671,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-direct-ui.service",
+      "status": "collected",
+      "sha256": "c1b13a6eedc66e8e0083d4745210ac7f4f975fd7aea3a3295808daf6544800cf",
+      "size_bytes": 284,
+      "observed_utc": "2026-12-07T02:24:21.664606+00:00",
+      "duration_seconds": 0.00167,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-known-original-or-deployed-reference; differs-from-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-gadget.service",
+      "status": "collected",
+      "sha256": "951e10fd037ae5c8390175b12056394626e7cbbcdcb1be374e8b23569dfe8f90",
+      "size_bytes": 287,
+      "observed_utc": "2026-12-07T02:24:21.666337+00:00",
+      "duration_seconds": 0.009214,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.675613+00:00",
+      "duration_seconds": 0.000624,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-guardian.service",
+      "status": "collected",
+      "sha256": "948e3df2bb313277b89e006a926a0f820871790acd191360f739977c099ce0ff",
+      "size_bytes": 386,
+      "observed_utc": "2026-12-07T02:24:21.676277+00:00",
+      "duration_seconds": 0.008379,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-guardian.service.d/recovery.conf",
+      "status": "collected",
+      "sha256": "3dbd3149f0fea5dc2aa0a659b30ed76b123e41bd0f7458a2397c5a497bf004ff",
+      "size_bytes": 42,
+      "observed_utc": "2026-12-07T02:24:21.684721+00:00",
+      "duration_seconds": 0.002698,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf",
+      "status": "collected",
+      "sha256": "76bf68c075f4f519770085b67ccd7e8e4a0c1a87a494a4c360c24db9dd388fa3",
+      "size_bytes": 30,
+      "observed_utc": "2026-12-07T02:24:21.687477+00:00",
+      "duration_seconds": 0.001857,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-guardian.timer",
+      "status": "collected",
+      "sha256": "c96d8d8356e182849d771ed82746c2201bed6b85e844bd139b999c34d1c4e093",
+      "size_bytes": 150,
+      "observed_utc": "2026-12-07T02:24:21.689391+00:00",
+      "duration_seconds": 0.001891,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-maintenance.service",
+      "status": "collected",
+      "sha256": "d5ee894eadc305f17c422bd6c1b867a9cf53cee6032552eee1fa88497188247b",
+      "size_bytes": 389,
+      "observed_utc": "2026-12-07T02:24:21.691336+00:00",
+      "duration_seconds": 0.001736,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/systemd/system/cloudstick-maintenance.socket",
+      "status": "collected",
+      "sha256": "fd18026b055e112171c6c78b69d767e51e569c4e2f62d844f8e0e5a2487521ed",
+      "size_bytes": 226,
+      "observed_utc": "2026-12-07T02:24:21.693136+00:00",
+      "duration_seconds": 0.001655,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "etc/tmpfiles.d/cloudstick-direct.conf",
+      "status": "collected",
+      "sha256": "0323edff97f67ffc753059f825da2090f40ad3153b12d1fc2830d88a8a652e79",
+      "size_bytes": 47,
+      "observed_utc": "2026-12-07T02:24:21.694858+00:00",
+      "duration_seconds": 0.002619,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-known-original-or-deployed-reference; differs-from-main"
+    },
+    {
+      "path": "home/pi/cloudstick-direct-v2/server.py",
+      "status": "collected",
+      "sha256": "0cf99afeca34f3cf79900f54c9093589391b3de506358315887f1e15b1218111",
+      "size_bytes": 103286,
+      "observed_utc": "2026-12-07T02:24:21.697529+00:00",
+      "duration_seconds": 0.01545,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-known-original-or-deployed-reference; differs-from-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/guardian.py",
+      "status": "collected",
+      "sha256": "b0715963908df41a162af01a8d67362890f084408eb657fec4d1eaf8b0309148",
+      "size_bytes": 4478,
+      "observed_utc": "2026-12-07T02:24:21.713036+00:00",
+      "duration_seconds": 0.000656,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-known-original-or-deployed-reference; differs-from-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/storage_manager.py",
+      "status": "collected",
+      "sha256": "d55a72176c2497d4c3f2c864a153d9657f7ade4f356b7ac4762751c5c5152ea5",
+      "size_bytes": 3442,
+      "observed_utc": "2026-12-07T02:24:21.713717+00:00",
+      "duration_seconds": 0.001423,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/web_auth.py",
+      "status": "collected",
+      "sha256": "3e11a8fff785a88250e2b74620e654b43d5ff5a82b417eb7c0a2f991f25ceefc",
+      "size_bytes": 4580,
+      "observed_utc": "2026-12-07T02:24:21.715180+00:00",
+      "duration_seconds": 0.001444,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/wifi_controller.py",
+      "status": "collected",
+      "sha256": "68a9f2cad6193c1137bba0fb53a411ede4176e33569fd76cff834f4a4a61fb83",
+      "size_bytes": 9018,
+      "observed_utc": "2026-12-07T02:24:21.716662+00:00",
+      "duration_seconds": 0.000549,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/wifi_decision.py",
+      "status": "collected",
+      "sha256": "1f21039a1be4cc62238a92f2baafc2321cbd0609c9d7d2ae1240d6eaa87f17f1",
+      "size_bytes": 2819,
+      "observed_utc": "2026-12-07T02:24:21.717233+00:00",
+      "duration_seconds": 0.000358,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-guardian/wifi_selection.py",
+      "status": "collected",
+      "sha256": "c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923",
+      "size_bytes": 2311,
+      "observed_utc": "2026-12-07T02:24:21.717609+00:00",
+      "duration_seconds": 0.000417,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-maintenance/server.py",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.718052+00:00",
+      "duration_seconds": 0.005158,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "opt/cloudstick-storage/CloudStick_Storage_Stage04.py",
+      "status": "collected",
+      "sha256": "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
+      "size_bytes": 35818,
+      "observed_utc": "2026-12-07T02:24:21.723251+00:00",
+      "duration_seconds": 0.005978,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/CloudStick_Storage_Stage07.py",
+      "status": "collected",
+      "sha256": "1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3",
+      "size_bytes": 12207,
+      "observed_utc": "2026-12-07T02:24:21.729283+00:00",
+      "duration_seconds": 0.002043,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/CloudStick_Storage_Stage09.py",
+      "status": "collected",
+      "sha256": "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624",
+      "size_bytes": 19192,
+      "observed_utc": "2026-12-07T02:24:21.731369+00:00",
+      "duration_seconds": 0.002185,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup-release-v1/backup_executor.py",
+      "status": "collected",
+      "sha256": "5ab79e991dc2ab84c0dc364d298ff8feb0ece0dd083db94f5baaec11d2a18f9d",
+      "size_bytes": 12995,
+      "observed_utc": "2026-12-07T02:24:21.733595+00:00",
+      "duration_seconds": 0.0031,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json",
+      "status": "collected",
+      "sha256": "6c5f3fecea80f75074c60b14eab5bf07f4e394d0ef4ef1789ee2ddbb00334f92",
+      "size_bytes": 577,
+      "observed_utc": "2026-12-07T02:24:21.736742+00:00",
+      "duration_seconds": 0.008081,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup-release-v1/file_backup.py",
+      "status": "collected",
+      "sha256": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58",
+      "size_bytes": 11821,
+      "observed_utc": "2026-12-07T02:24:21.744873+00:00",
+      "duration_seconds": 0.001962,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup-release-v1/test_integration.py",
+      "status": "collected",
+      "sha256": "d1484682fdafffede62b6a6fa50e422e86d58e3e9b413d6aea889567eb1d2119",
+      "size_bytes": 8214,
+      "observed_utc": "2026-12-07T02:24:21.746878+00:00",
+      "duration_seconds": 0.001665,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup_catalog.py",
+      "status": "collected",
+      "sha256": "6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24",
+      "size_bytes": 4451,
+      "observed_utc": "2026-12-07T02:24:21.748589+00:00",
+      "duration_seconds": 0.000522,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/backup_manager.py",
+      "status": "collected",
+      "sha256": "f2de1a7727bd3b7541bbf9ab4ee0699da0a71130fcfcbcdbb8e7d04c0d71b4db",
+      "size_bytes": 5957,
+      "observed_utc": "2026-12-07T02:24:21.749145+00:00",
+      "duration_seconds": 0.001761,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/compressed_recovery.py",
+      "status": "collected",
+      "sha256": "32f66a22ca8270dce6e2050a0498943bfb3a4aac3ccebc3859f69091ab004dfa",
+      "size_bytes": 4306,
+      "observed_utc": "2026-12-07T02:24:21.750976+00:00",
+      "duration_seconds": 0.001545,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/coordinator.py",
+      "status": "collected",
+      "sha256": "a5fec868aead16ce6714d3a000080852fafe5f28ec234f91a6b4bced1818c537",
+      "size_bytes": 10176,
+      "observed_utc": "2026-12-07T02:24:21.752559+00:00",
+      "duration_seconds": 0.001797,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/file_backup.py",
+      "status": "collected",
+      "sha256": "8b7336e3a971128d0db01b75bc397066e99d6453d31ce1400a867dcfd88630df",
+      "size_bytes": 11362,
+      "observed_utc": "2026-12-07T02:24:21.754400+00:00",
+      "duration_seconds": 0.001881,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/publish_backup_status.py",
+      "status": "collected",
+      "sha256": "dc2f19379a603e476116e49f903ce070778798a34cbfcba519ab690c037474ec",
+      "size_bytes": 1942,
+      "observed_utc": "2026-12-07T02:24:21.756318+00:00",
+      "duration_seconds": 0.000457,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/restore-release-v1/candidate_core.py",
+      "status": "collected",
+      "sha256": "e8f1859cbc7c2180e89ca4eaebe5ef499f08f3fac76445a18964b3b40fe618de",
+      "size_bytes": 8127,
+      "observed_utc": "2026-12-07T02:24:21.756796+00:00",
+      "duration_seconds": 0.002572,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/restore-release-v1/pins.json",
+      "status": "collected",
+      "sha256": "b00f29ddbdc3e73c29936b8b471222bd97d5a8d0ec4c32c3532d6ef9968e6029",
+      "size_bytes": 821,
+      "observed_utc": "2026-12-07T02:24:21.759424+00:00",
+      "duration_seconds": 0.001328,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-retained-installed-receipt; differs-from-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/restore-release-v1/restore_candidate.py",
+      "status": "collected",
+      "sha256": "2abcdb1c22d876eae7488b6afb5ae7b4ee8958472fddac2ffc91ab7364f4fe46",
+      "size_bytes": 4701,
+      "observed_utc": "2026-12-07T02:24:21.760794+00:00",
+      "duration_seconds": 0.001491,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/restore-release-v1/test_candidate.py",
+      "status": "collected",
+      "sha256": "d626daf7c1d05e1f635381564f3069b6175727b0bd732e8ee1d0e334e4986f44",
+      "size_bytes": 3878,
+      "observed_utc": "2026-12-07T02:24:21.762328+00:00",
+      "duration_seconds": 0.001232,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick-storage/storage_core.py",
+      "status": "collected",
+      "sha256": "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
+      "size_bytes": 19825,
+      "observed_utc": "2026-12-07T02:24:21.763603+00:00",
+      "duration_seconds": 0.00241,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    },
+    {
+      "path": "opt/cloudstick/desktop_mode.py",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.766058+00:00",
+      "duration_seconds": 0.004869,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "usr/local/lib/cloudstick/clock_recovery.py",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.770967+00:00",
+      "duration_seconds": 0.000344,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "usr/local/lib/cloudstick/publish_clock.py",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.771328+00:00",
+      "duration_seconds": 0.000224,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "usr/local/sbin/cloudstick-direct-refresh",
+      "status": "unreadable-protected",
+      "errno": 13,
+      "observed_utc": "2026-12-07T02:24:21.771567+00:00",
+      "duration_seconds": 0.000266,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "protected-not-read"
+    },
+    {
+      "path": "usr/local/sbin/cloudstick-maintenance",
+      "status": "collected",
+      "sha256": "24c65d0c49b07f3a9836d03b25750c7f2f747a2565177011e7acf0f996246bf8",
+      "size_bytes": 3795,
+      "observed_utc": "2026-12-07T02:24:21.771850+00:00",
+      "duration_seconds": 0.001539,
+      "evidence_class": "bounded-read-only-observation",
+      "comparison": "matches-verified-github-main"
+    }
+  ],
+  "untracked_discovery": {
+    "status": "bounded shallow metadata only",
+    "entry_kinds": {
+      "regular": 28,
+      "directory": 6
+    },
+    "directories_observed": 6,
+    "directories_protected": 3,
+    "limit": "28 regular entries and6directories outside the known path list are opaque and unclassified. They are not proven untracked application files. Unknown names/contents withheld; no recursion."
+  },
+  "health": {
+    "status": "collected",
+    "uptime_seconds": 117360.59,
+    "load_1_5_15": [
+      0.17822265625,
+      0.189453125,
+      0.18017578125
+    ],
+    "cpu_count": 4,
+    "MemAvailable_KiB": 200856,
+    "root_capacity_bytes": 62254190592,
+    "root_available_bytes": 33018916864,
+    "observed_utc": "2026-12-07T02:24:21.818524+00:00",
+    "duration_seconds": 0.000659,
+    "evidence_class": "bounded-read-only-observation"
+  },
+  "temperature": {
+    "status": "collected",
+    "temperature_C": 38.628,
+    "observed_utc": "2026-12-07T02:24:21.819203+00:00",
+    "duration_seconds": 0.000194,
+    "evidence_class": "bounded-read-only-observation"
+  },
+  "services": [
+    {
+      "unit": "cloudstick-backup-status.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 815827000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:21.819414+00:00",
+      "duration_seconds": 0.046382,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-backup-status.timer",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "Result": "success",
+        "NRestarts": null,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": null
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:21.865852+00:00",
+      "duration_seconds": 0.036192,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-clock.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 1083255000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:21.902091+00:00",
+      "duration_seconds": 0.045553,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-clock.timer",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "Result": "success",
+        "NRestarts": null,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": null
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:21.947689+00:00",
+      "duration_seconds": 0.035381,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-direct-refresh.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 540193000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:21.983116+00:00",
+      "duration_seconds": 0.046207,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-direct-refresh.timer",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "Result": "success",
+        "NRestarts": null,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": null
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.029370+00:00",
+      "duration_seconds": 0.036405,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-direct-ui.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 54159378000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.065822+00:00",
+      "duration_seconds": 0.046337,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-gadget.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "exited",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 537854000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.112202+00:00",
+      "duration_seconds": 0.051163,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-guardian.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 2739580000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.163409+00:00",
+      "duration_seconds": 0.045583,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-guardian.timer",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "Result": "success",
+        "NRestarts": null,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": null
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.209041+00:00",
+      "duration_seconds": 0.034957,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-maintenance.service",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "NRestarts": 0,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": null
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.244044+00:00",
+      "duration_seconds": 0.045154,
+      "evidence_class": "bounded-read-only-observation"
+    },
+    {
+      "unit": "cloudstick-maintenance.socket",
+      "status": "collected",
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "listening",
+        "Result": "success",
+        "NRestarts": null,
+        "MemoryCurrent": null,
+        "CPUUsageNSec": 2561000
+      },
+      "units": {
+        "MemoryCurrent": "bytes",
+        "CPUUsageNSec": "nanoseconds",
+        "NRestarts": "count"
+      },
+      "observed_utc": "2026-12-07T02:24:22.289243+00:00",
+      "duration_seconds": 0.049643,
+      "evidence_class": "bounded-read-only-observation"
+    }
+  ],
+  "service_summary": {
+    "selected_units": 12,
+    "failed_units": [],
+    "interpretation": "Inactive successful timer/socket-triggered services are not necessarily faults. Unit state is not functional hardware acceptance. Per-service memory accounting was unavailable."
+  },
+  "source_difference_interpretation": "Five known-reference/receipt variants differ from public main. This alone is not a defect or proof of outdated code; private configuration and preservation formatting may differ intentionally. No replacement proposed.",
+  "fleet": {
+    "version": "1.5.1",
+    "status": "restricted standalone Pi integration unsupported",
+    "settings_changed": false,
+    "fallback": "On-demand reviewed SSH snapshot and sanitized Markdown/JSON; no Fleet import capability claimed."
+  },
+  "trail": {
+    "scope": [
+      "installer",
+      "tools",
+      "tests"
+    ],
+    "status": "Development-checkout structural build, freshness, skeleton retrieval and consistency passed in retained preparation evidence.",
+    "device_source_indexed": false,
+    "limit": "Deployed/private contents were not copied or indexed; six protected source paths remain unverified."
+  },
+  "tooling": {
+    "shellcheck": "0.12.0 independently accepted scoped configuration",
+    "bats_core": "1.14.0 independently accepted scoped configuration; retained Bats9 evidence",
+    "gitleaks": "Inactive; removed from active roadmap; no accepted gate or complete secret-scanning claim."
+  },
+  "verification": {
+    "collection_method": "Independent PDI review1 and guard-only confirmation accepted exact code/pins.",
+    "live_results": "Runner schema-validated, then coordinator compared against verified source and retained receipts; this live report has not received an additional independent review.",
+    "guard_independent_checks": 4,
+    "original_review_targeted_checks": 67,
+    "worker_evidence_reused": "11tooling,6collector,10transport,6SSH-context,4guard checks; fresh-process controls and Bats9; distinct counts, not one combined suite.",
+    "successful_transport_seconds": 2.184548,
+    "old_failed_ssh_attempt_preserved": true,
+    "automatic_replay": false
+  },
+  "limits": [
+    "49known paths only;43readable and6protected, not full installed-filesystem coverage.",
+    "No unknown-file contents, source exports, credentials, addresses, serials, machine IDs or logs copied.",
+    "No Pi installs, permissions, services, USB, Tailscale or production file mutations; reads may affect atime/accounting.",
+    "Cooperative remote90s/local100s limits, not hard realtime or crash/hardware qualification.",
+    "No active performance stress test; one resource snapshot only.",
+    "Installer implementation/deployment/release remains separately scoped."
+  ]
+}

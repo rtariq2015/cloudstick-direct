@@ -1,0 +1,23 @@
+{
+  "shellcheck": {
+    "version": "0.12.0",
+    "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz",
+    "sha256": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
+    "size": 1446328,
+    "archive": "shellcheck-v0.12.0.linux.x86_64.tar.xz",
+    "manifest_sha256": "fe51bbdd8e6b6ea69900d65537c2bda5e13208e062cbde7c01ee7089db35248e",
+    "license": "GPL-3.0",
+    "prefix": "../final-tooling-extension/.devtools/native/shellcheck-0.12.0"
+  },
+  "bats-core": {
+    "version": "1.14.0",
+    "commit": "eb7f42f8d608ac693d7a4b67474f6714ea68cfc5",
+    "url": "https://codeload.github.com/bats-core/bats-core/tar.gz/eb7f42f8d608ac693d7a4b67474f6714ea68cfc5",
+    "sha256": "845574549f4c9777bf02fcdf307f1bf347d40c66920fb6b47dcc8fdfa065ac39",
+    "size": 183454,
+    "archive": "bats-core-1.14.0.tar.gz",
+    "manifest_sha256": "af1c91718e85cbaa116a51b103e22b13b8c77573ff08315ea2bb1a5e2f8ff70b",
+    "license": "MIT-style",
+    "prefix": "../final-tooling-extension/.devtools/native/bats-core-1.14.0"
+  }
+}

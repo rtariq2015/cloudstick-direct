@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_six_durable_scenarios():
     policy = json.loads((ROOT / 'tools/dev/policy.json').read_text())
     scenarios = {row['task']: row for row in policy['scenarios']}
-    assert set(scenarios) == {'docs-only', 'purePythonbug', 'UIlayout', 'auth/downloadsecurity', 'dependencyrefresh', 'routine-worker-status'}
+    assert set(scenarios) == {'docs-only', 'purePythonbug', 'UIlayout', 'auth/downloadsecurity', 'dependencyrefresh', 'routine-worker-status', 'shell-script'}
+    assert 'shellcheck' in scenarios['shell-script']['checks']
     assert scenarios['docs-only']['checks'] == ['renderer', 'diff', 'privacy']
     assert 'browser' in scenarios['UIlayout']['checks']
     assert 'browser' in scenarios['auth/downloadsecurity']['checks']

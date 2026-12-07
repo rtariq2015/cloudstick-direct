@@ -3,6 +3,10 @@ set -eu
 umask 077
 cd "$(dirname "$0")/../.."
 case "${1:-}" in
+ shellcheck|bats|native-versions)
+  exec /usr/bin/python3 -I -B tools/dev/native_check.py "$@" ;;
+esac
+case "${1:-}" in
  properties|ruff|bandit|browser|environment) ;;
  *) echo 'Use properties, ruff, bandit, browser, or environment' >&2; exit 2 ;;
 esac

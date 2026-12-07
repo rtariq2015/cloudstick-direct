@@ -2,15 +2,126 @@
   "id": "CD-DEVTOOLS-20261206-task-selection-v1",
   "authority": "AGENTS.md and docs/DEVELOPMENT-TOOLS.md; existing native tasks and sidecar ledger",
   "execution": "Coordinator invokes commands inside explicit approved scope; no scheduler or permission enforcement",
-  "commands": ["environment", "properties", "ruff", "bandit", "browser"],
-  "scenarios": [
-    {"task": "docs-only", "paths": ["docs/NEXT-STEPS.md"], "checks": ["renderer", "diff", "privacy"], "route": "notes:gpt-6-luna:low"},
-    {"task": "purePythonbug", "paths": ["installer/payload/opt/cloudstick-storage/backup_catalog.py"], "checks": ["targeted-existing-tests", "properties-if-search-changed", "ruff", "bandit", "relevant-final-regressions", "fixed-independent-review"], "route": "coding:gpt-6.1-sol:medium"},
-    {"task": "UIlayout", "paths": ["installer/payload/home/pi/cloudstick-direct-v2/server.py:STYLE/SCRIPT"], "checks": ["targeted-existing-tests", "browser", "ruff", "bandit", "relevant-final-regressions", "fixed-independent-review"], "route": "coding:gpt-6.1-sol:medium"},
-    {"task": "auth/downloadsecurity", "paths": ["installer/payload/home/pi/cloudstick-direct-v2/server.py:download", "installer/payload/opt/cloudstick-guardian/web_auth.py"], "checks": ["targeted-existing-security-tests", "properties-if-search-changed", "ruff", "bandit", "browser", "relevant-final-regressions", "fixed-independent-review"], "route": "coding:gpt-6.1-sol:medium;critical-integrity-consult:architecture:gpt-6-astra:high"},
-    {"task": "dependencyrefresh", "paths": ["tools/dev/requirements.lock", "tools/dev/check.sh"], "checks": ["wheel-hashes-licenses-entrypoints", "OSV", "environment", "properties", "scanner-canaries", "browser", "fresh-process-persistence", "fixed-independent-review"], "route": "coding:gpt-6.1-sol:medium"},
-    {"task": "routine-worker-status", "paths": [], "checks": ["native-task-evidence", "task-update-or-worker-done", "Umlando-on-completion-or-real-stop"], "route": "notes:gpt-6-luna:low"}
+  "commands": [
+    "environment",
+    "properties",
+    "ruff",
+    "bandit",
+    "browser",
+    "shellcheck",
+    "bats",
+    "native-versions"
   ],
-  "dedup_key": ["relevant-source-content-sha256", "exact-command", "tool-version", "configuration-sha256", "environment-platform"],
-  "reuse": "Only successful compatible same-content evidence in existing STATE/native task reports; rerun changed inputs or unresolved failure; blocked review never pass"
+  "scenarios": [
+    {
+      "task": "docs-only",
+      "paths": [
+        "docs/NEXT-STEPS.md"
+      ],
+      "checks": [
+        "renderer",
+        "diff",
+        "privacy"
+      ],
+      "route": "notes:gpt-6-luna:low"
+    },
+    {
+      "task": "purePythonbug",
+      "paths": [
+        "installer/payload/opt/cloudstick-storage/backup_catalog.py"
+      ],
+      "checks": [
+        "targeted-existing-tests",
+        "properties-if-search-changed",
+        "ruff",
+        "bandit",
+        "relevant-final-regressions",
+        "fixed-independent-review"
+      ],
+      "route": "coding:gpt-6.1-sol:medium"
+    },
+    {
+      "task": "UIlayout",
+      "paths": [
+        "installer/payload/home/pi/cloudstick-direct-v2/server.py:STYLE/SCRIPT"
+      ],
+      "checks": [
+        "targeted-existing-tests",
+        "browser",
+        "ruff",
+        "bandit",
+        "relevant-final-regressions",
+        "fixed-independent-review"
+      ],
+      "route": "coding:gpt-6.1-sol:medium"
+    },
+    {
+      "task": "auth/downloadsecurity",
+      "paths": [
+        "installer/payload/home/pi/cloudstick-direct-v2/server.py:download",
+        "installer/payload/opt/cloudstick-guardian/web_auth.py"
+      ],
+      "checks": [
+        "targeted-existing-security-tests",
+        "properties-if-search-changed",
+        "ruff",
+        "bandit",
+        "browser",
+        "relevant-final-regressions",
+        "fixed-independent-review"
+      ],
+      "route": "coding:gpt-6.1-sol:medium;critical-integrity-consult:architecture:gpt-6-astra:high"
+    },
+    {
+      "task": "dependencyrefresh",
+      "paths": [
+        "tools/dev/requirements.lock",
+        "tools/dev/check.sh"
+      ],
+      "checks": [
+        "wheel-hashes-licenses-entrypoints",
+        "OSV",
+        "environment",
+        "properties",
+        "scanner-canaries",
+        "browser",
+        "fresh-process-persistence",
+        "fixed-independent-review"
+      ],
+      "route": "coding:gpt-6.1-sol:medium"
+    },
+    {
+      "task": "routine-worker-status",
+      "paths": [],
+      "checks": [
+        "native-task-evidence",
+        "task-update-or-worker-done",
+        "Umlando-on-completion-or-real-stop"
+      ],
+      "route": "notes:gpt-6-luna:low"
+    },
+    {
+      "task": "shell-script",
+      "paths": [
+        "tools/dev/check.sh",
+        "installer/recover",
+        "service-setup.sh"
+      ],
+      "checks": [
+        "shellcheck",
+        "bats-relevant-synthetic-and-contract-tests",
+        "fixed-independent-review"
+      ],
+      "route": "coding:gpt-6.1-sol:medium"
+    }
+  ],
+  "dedup_key": [
+    "relevant-source-content-sha256",
+    "exact-command",
+    "tool-version",
+    "configuration-sha256",
+    "environment-platform"
+  ],
+  "reuse": "Only successful compatible same-content evidence in existing STATE/native task reports; rerun changed inputs or unresolved failure; blocked review never pass",
+  "classification": "Shell language/shebang including extensionless installer/recovery/service setup selects ShellCheck and relevant Bats; Python selects Python checks. Coordinator policy only, no hooks or daemon."
 }

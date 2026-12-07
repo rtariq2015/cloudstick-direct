@@ -1,5 +1,49 @@
 # Known issues and evidence gaps
 
+## Static analysis disposition — not233confirmed bugs
+
+Ten executable-path findings need launch-environment evidence before privileged
+qualification; no exploit established. Other diagnostics are contextual/style/test
+warnings in the completed assessment; source checks passed, owner approved reporting-only publication after the completed reporting-only blocks; formal verdicts retained. No fixes/device action.
+See [report and limits](STATIC-FINDINGS-ASSESSMENT.md).
+
+
+
+## DSI coverage limitation — metadata operation completed
+
+The approved metadata-only snapshot tentatively categorizes2of6additional directories
+as caches.28regular files/fourdirectories remain unknown; no content or names exported.
+The43file public reconstruction and24Python-file Trail graph are mixed-date partial
+coverage, with six excluded variants/protected paths. No claim of complete current
+deployed-source indexing. Further source access/sanitization is not authorized by the
+consumed metadata package; any privileged read remains separately gated.
+
+
+## Latest — consolidated verified readiness draft
+
+ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded
+device baseline and explicit DecisionGate/Fleet/Gitleaks limits. See
+[verified readiness](VERIFIED-READINESS.md). No new Pi/application/Gitleaks operation.
+Prior dated preparation/blocker entries below are historical where superseded.
+
+## Latest Physical Device Intelligence coverage limits
+
+Successful2026-12-07T02:24:21Z collection supersedes the earlier SSH access blocker.
+Six selected files remain protected, and28regular/6directory entries outside the
+known list remain opaque and unclassified. No permission changes or further reads
+were attempted. Five readable differences from main match retained original/deployed
+evidence; none alone proves a fault or outdatedness. Fleet's restricted standalone
+Pi integration is unsupported; no settings changed. Measurements are a dated
+snapshot, not current live health or complete filesystem/hardware acceptance.
+
+## Physical Device Intelligence — current collection blocker
+
+The accepted unprivileged one-shot collection exited SSH255 without validated
+output. Sanitized evidence cannot identify authentication, host-trust or connectivity
+cause. Installed source and health were not observed; historical reports do not prove
+current state. The receipt is consumed: no replay, privileged fallback, host-key
+relaxation or Tailscale change. Existing trusted SSH access is the next dependency.
+
 ## 2026-12-07T00:50:07.938737Z — Integration audit finalized
 
 **Focused audit complete.** Main Trail is independently accepted and fresh:59files/816nodes/2102edges; skeleton/callers retrieval works. [Consolidated state matrix](INTEGRATION-STATUS.md) distinguishes installed/enabled/configured/operational/automatic. Five tools remain operational in retained environment; GitHub connector works, standalone GitHub MCP/Context7/Serena remain unconfigured as current duplicates. Optional panel/editor smokes are limited; no teams/queue/cloud actions. Historical Pullfrog workflow success did not mean approval (approval check FAILED); CodeRabbit PR5check SKIPPED. Final reporting check confirmed prior corrections, found inherited commit-label wording, and coordinator corrected it against Git metadata under the standing factual-report rule; no third review claimed. No Pi/app/global change or old-suite rerun.
@@ -464,3 +508,58 @@ Attempt1/2 stopped without application edits. The actual public wrapper accepted
 Next: coordinator reassesses the smallest cancellation-safe ownership change before attempt2/2; no naive alarm wrapper publication.
 
 </details>
+
+
+## CD-PDI local preparation — 2026-12-07T01:42:58.671722Z
+
+ShellCheck0.12.0 and Bats1.14.0 are installed in the retained native prefix, configured explicitly for this topic checkout and functionally verified in fresh processes. Bats9 synthetic contracts remain unchanged; they do not implement or validate an installer. Eleven tooling tests and six focused private collector/comparison tests pass. Initial tooling run found the checkout browser binding absent (10pass/1fail); reusing the existing approved browser cache resolved it, then11passed, without download. Previous five-tool guards/configuration remain; global configuration allowlist hashes unchanged.
+
+Prepared private fixed49path hash/shallow-metadata/health package; no source export, app import/execution, privileged operation or live collection. Dated installed hashes are references, never current health. Exact GitHub main SHA/file comparison awaits coordinator read-only verification. Fleet1.5.1 required safe Pi integration unsupported per fixed architecture assessment; no Fleet config/pairing or adapter added. Independent review pending; no commit/push/merge. Gitleaks removed from active roadmap by owner; retained inactive privately, never invoked or made a publication gate. Existing installer roadmap remains proposed and unimplemented.
+
+Next: coordinator independently reviews exact staged tree and private package; resolves GitHub main comparison, then considers bounded read-only collection under current milestone authority.
+
+## 2026-12-07T03:54:57.280220+00:00 — Deployed-System Intelligence local candidate
+
+Local tooling/tests and index-selection rules prepared against PR6baseaeff4085.
+38dated and5historical public-equal blobs reconstructed;6excluded.
+No new Pi access or application/installer edits. Independent review, bounded transport
+adapter and exact metadata-package approval remain coordinator work. See
+[coverage and limits](DEPLOYED-SYSTEM-INTELLIGENCE.md). Prior reports below retain
+their historical scope; no new bot/independent approval or publication is claimed.
+
+## 2026-12-07T04:01:13.164200Z — DSI preparation dependencies completed locally
+
+Tentative metadata categorization now excludes exact original49paths from additional
+counts; names/contents stay private and categories never establish source eligibility.
+Private pinned one-shot adapter reuses accepted drain/resolver, verifies offline,
+and consumes a receipt before any connection; no live operation occurred.
+9metadata and9adapter tests passed; initial9results and unchanged snapshot/index
+evidence retained. Coordinator independent review and exact owner package approval
+are next; no publication/SSH/auth probe, source export, app/installer change or retry reset.
+The initial Trail background-upkeep uncertainty remains. See
+[coverage](DEPLOYED-SYSTEM-INTELLIGENCE.md).
+
+## 2026-12-07T04:11:18.936985Z — DSI review1 blocked; correction2 awaits final review
+
+Review1/2 BLOCKED exact tree9d898d9badf7f5fbea128830d80e997926d55f83 and R2package
+for swallowed deadline and detected-entry-change success propagation. Correction2/2
+propagates deadline to main failure and preserves changed/unavailable root states.
+7new regression methods passed, including10deadline-phase subcases and original-defect
+reproductions; previous adapter/snapshot/index evidence reused. R3package and corrected
+candidate await coordinator review2/2; no third automatic cycle or owner execution
+approval implied. No source export, Pi/socket/auth operation, publication or app/installer
+change. Snapshot43 remains mixed-date public reconstruction; initial Trail upkeep
+uncertainty retained. See [scope and limits](DEPLOYED-SYSTEM-INTELLIGENCE.md).
+
+## 2026-12-07T05:06:04.306149Z — Maximum safely eligible LOCAL historical view44
+
+Added only the already-identified old public maintenance blob with per-file commit/date;
+existing43source bytes preserved.44public mappings=38dated+6historical;5deployed variants
+excluded. One necessary refresh passed:25Python files/312nodes/967edges;19nonparsed
+counterparts present. Freshness, six maintenance functions/nine imports/caller relations
+and existing backup query verified; prior tests reused, no broad tests/scanners.
+Current-device coverage remains partial; unknown28regular/fourdirs and2tentative caches
+stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/source
+export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
+read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
+See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
