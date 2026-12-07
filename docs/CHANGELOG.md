@@ -1,5 +1,42 @@
 # Project changelog
 
+## 2026-12-07 — final combined integration accepted
+
+Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.
+
+
+## 2026-12-07 — supplementary findings addressed in combined candidate
+
+CodeRabbit parent review produced11findings; Pullfrog DeepSeek prior-head review found no confirmed hardening defect. Dependent candidate corrects five tooling/SSH issues plus six reporting issues, retains original eleven hardening hashes, and passes27distinct affected Python methods, Bats9 and fresh-process native persistence. Independent exact-candidate review is pending; no merge/Pi changes.
+
+
+## 2026-12-07 — integration source verification and deferred proposals
+
+Verified PR6→PR7 ancestry, reviewed component/source/test/pin identity and current draft/CI/review limits without repeating application tests. Documented nine deferred features and a proposed owner merge package; no merges, installer implementation or Pi operations. See [integration readiness](INTEGRATION-READINESS.md) and [future proposals](FUTURE-FEATURES.md).
+
+
+## Current — owner approved dedicated hardening draft publication
+
+Independent review1accepted the scoped ten-call source candidate. Ownerapproval
+covers onecommit/push/dedicateddraftPR basedon readinessPR6 only; no merge, installation
+or installerdevelopment. ActualPR/head/checkevidence is recorded aftercreation in
+GitHubmetadata. Allsource/tests/candidatepins unchanged; only approvalreceipt added.
+Earlier pendingapproval entries below are historical.
+
+
+## Current — hardening accepted; draft code-publication decision next
+
+The separate fixed Codex reviewer accepted the ten-call candidate, not a Pi install.
+54distinct worker tests passed; independent6passes/1temporaryfixtureblocked.
+Only code-publication approval is requested now: dedicated draftPR dependent onPR6,
+no merge/install/installer implementation. No further tests/reviews are needed for
+this factual review receipt; previous pending entries below are historical.
+
+
+## 2026-12-07 — focused local executable-path hardening candidate
+
+Updated 2026-12-07T11:56:37.536946Z. Replaced ten direct basename calls with declared Debian13 paths and refreshed only dependent candidate pins/inventory. 54distinct synthetic/relevant tests passed; scans retain40Ruff/51Bandit warnings, no B607 on affected files. Independent review pending; no publication or Pi change. Prior reporting-only records below are historical. See [focused report](EXECUTABLE-PATH-HARDENING.md).
+
 ## Current — owner approved reporting-only publication
 
 The owner approved publication of the seven documentation files after both checks

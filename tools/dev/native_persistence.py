@@ -9,6 +9,11 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def python_binding():
+    path = ROOT / ".venv-devtools"
+    return "symlink" if path.is_symlink() else "directory" if path.is_dir() else "absent"
+
+
 def main():
     os.umask(0o077)
     spec = importlib.util.spec_from_file_location("old_persistence", ROOT / "tools/dev/verify_persistence.py")
@@ -33,7 +38,7 @@ def main():
         native = importlib.util.module_from_spec(native_spec)
         native_spec.loader.exec_module(native)
         p = subprocess.run([native.tool("bats-core"), "--tap", str(path)],
-                           cwd=outside, env=env, capture_output=True, timeout=15)
+                           cwd=outside, env=native.clean_env(), capture_output=True, timeout=15)
         runner_detected = p.returncode == 1 and b"not ok 1" in p.stdout
         # Missing installation stays closed even with a usable global PATH.
         fake = Path(outside) / "missing"
@@ -52,7 +57,7 @@ def main():
     report = {"passed": passed, "commands": results, "global_allowlist_unchanged": unchanged,
               "bats_expected_bad_detected": runner_detected, "missing_binding_closed": missing_closed,
               "fresh_process_only": True, "orcarestart": False,
-              "python_binding": ".venv-devtools symlink to retained approved environment; no reinstall"}
+              "python_binding": python_binding()}
     output = ROOT / ".devtools/artifacts/native-persistence.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n")

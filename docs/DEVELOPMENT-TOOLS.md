@@ -25,6 +25,16 @@ sh tools/dev/check.sh bandit > .devtools/bandit.json
 python3 -B tools/dev/measure.py sh tools/dev/check.sh properties
 ```
 
+Native positive controls are selected separately with
+`CLOUDSTICK_NATIVE_CONTROLS=1 sh tools/dev/check.sh properties` after approved
+native setup. The default suite explicitly skips those controls and provides no
+native success evidence. Selected controls and direct native checks fail closed
+for missing, changed or unsafe installations. Automatic shell/native task selection
+still requires the native checks. Native inventory validation permits only the exact
+Bats fixture links qualified from the hash-pinned archive and recorded in the lock.
+Targets must match and resolve within its fixture tree; other symlinks and extra
+files fail before native execution.
+
 Setup downloads only hash-locked binary wheels from official PyPI, then installs
 offline with no compilation into `.venv-devtools`. Initial wheel review used
 `python3 -B tools/dev/audit_wheels.py`; this regenerates the lock and should be used

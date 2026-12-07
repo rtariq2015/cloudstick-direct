@@ -385,7 +385,7 @@ def lab_test():
     mounts=[m]+[work/n/k for n in ('shrink','expand','failure') for k in ('source-mount','candidate-mount')]
     for p in images:assert_released(p)
     for p in mounts:
-        need(subprocess.run(['mountpoint','-q',str(p)]).returncode==32,'Mount release not proven');p.rmdir()
+        need(subprocess.run(['/usr/bin/mountpoint','-q',str(p)]).returncode==32,'Mount release not proven');p.rmdir()
     for p in images:p.unlink()
     for n in ('shrink','expand','failure'):
         p=work/n;(p/'state.json').unlink();p.rmdir()

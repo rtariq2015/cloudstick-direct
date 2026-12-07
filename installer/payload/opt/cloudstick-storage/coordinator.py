@@ -14,13 +14,13 @@ GIB = 1024**3
 
 EXPECTED = {
     "storage_core.py":
-        "24573e7c1b40cc7d635a8fe0b8e06cd5794e00a1b8892a8510e904da7e5fc7fc",
+        "1828e95f68473ed22e01324872f7f7136af616379f12a60425e745b5dbb6fd88",
     "CloudStick_Storage_Stage04.py":
-        "09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94",
+        "7a6e5a10c29565a622049e9837e2bc4db730c0606cc34d08cb887ed0d7790294",
     "CloudStick_Storage_Stage07.py":
-        "1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3",
+        "554dcc174bb8cce4942fe2da6c02573058b2f94c030b2edc6de009c2868c1840",
     "CloudStick_Storage_Stage09.py":
-        "1f1f7b792d5a7754c2494cd913044ef791df25a99d901224c4fa5ca7b11ad624"
+        "2d68a772ab34b2c8349b9e03b12b6d2f5274dfbb543078262d821f600da13b84"
 }
 
 def verify_components():
@@ -42,7 +42,7 @@ def verify_components():
 def service_status(unit):
     try:
         r = subprocess.run(
-            ["systemctl", "is-active", unit],
+            ['/usr/bin/systemctl', "is-active", unit],
             capture_output=True,
             text=True,
             timeout=10
@@ -367,7 +367,7 @@ def verify_services_restored():
     results["local_administration"] = http_status(8092) == 200
 
     mount = subprocess.run(
-        ["findmnt", "-rn", "-M", "/mnt/cloudstick_ro",
+        ['/usr/bin/findmnt', "-rn", "-M", "/mnt/cloudstick_ro",
          "-o", "SOURCE,FSTYPE,OPTIONS"],
         capture_output=True,
         text=True,
@@ -385,7 +385,7 @@ def verify_services_restored():
 
     if mounted_correctly:
         loop = subprocess.run(
-            ["losetup", "-n", "-O", "BACK-FILE", fields[0]],
+            ['/usr/sbin/losetup', "-n", "-O", "BACK-FILE", fields[0]],
             capture_output=True,
             text=True,
             timeout=10

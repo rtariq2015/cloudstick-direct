@@ -1,5 +1,20 @@
 # Focus and roadmap
 
+## Current integration and deferred features
+
+Prepare PR #6 before dependent PR #7 for owner-approved merging. No merge or Pi
+change is authorized by integration preparation. Keep the existing installer floor
+unchanged: first finish its bounded staging/preflight/safety/testing scope.
+
+[Future feature proposals](FUTURE-FEATURES.md) records device identity, multi-device
+management, nightly QA backups, optional Rclone destinations, persistent checksum
+deduplication, backup verification/recovery/history, scheduled maintenance/reboot,
+central health and QA tracking/downloads. These are deferred proposals only.
+Optional capabilities and private configuration need clear version boundaries; this
+documentation adds no formats, APIs, databases, dependencies or background services.
+Earlier historical current-focus entries below retain their original dates.
+
+
 Latest2026-12-07: [bounded device baseline](PHYSICAL-DEVICE-INTELLIGENCE.md) collected;
 43hashes accounted for,6protected paths retained as gaps. ShellCheck/Bats independently
 accepted; Gitleaks inactive and removed from active roadmap. Fleet Pi integration

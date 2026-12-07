@@ -86,6 +86,30 @@ class ContextTests(unittest.TestCase):
                 self.assertNotIn('RAW_SENTINEL', str(result))
                 self.assertEqual(result['status'], 'ready' if code == 0 else 'unavailable')
 
+    def test_manager_quoted_owned_sockets(self):
+        for name, suffix in [('agent space', "'agent space'"),
+                             ('agent space', "$'agent\\x20space'"),
+                             ('agent\tquote\'', "$'agent\\tquote\\\''")]:
+            with self.subTest(suffix=suffix):
+                path = str(Path(self.temp.name) / name)
+                with socket.socket(socket.AF_UNIX) as server:
+                    server.bind(path)
+                    server.listen(2)
+                    raw = ('SSH_AUTH_SOCK=' + ("$'" + self.temp.name + '/' + suffix[2:]
+                           if suffix.startswith("$'") else "'" + self.temp.name + '/' + name + "'") + '\n').encode()
+                    real_validate = context.validate_socket
+                    with patch.object(context, 'validate_socket', side_effect=lambda value:
+                            value if value.endswith('/bus') else real_validate(value)), \
+                            patch.object(context.subprocess, 'run', return_value=
+                                subprocess.CompletedProcess([], 0, raw, b'')):
+                        self.assertEqual(context.manager_socket(), path)
+                Path(path).unlink()
+
+    def test_bad_manager_quoting(self):
+        for value in ("$'/bad", "'/bad", "$'/bad\\q'", "$'/bad\\x00'", "$'/bad'junk'", '/two paths'):
+            with self.subTest(value=value), self.assertRaises(context.ContextError):
+                context.decode_manager_value(value)
+
 
 if __name__ == '__main__':
     unittest.main()

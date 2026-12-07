@@ -1,13 +1,16 @@
 # Deployed-source intelligence preparation
 
-## Current — maximum safe local coverage accepted; static findings next
+## Current — maximum safe local coverage accepted; static assessment completed
 
 The44counterpart historical view and coverage matrix passed final bounded provenance
 verification2/2.25Python files are indexed;19supporting counterparts are present but
 not parsed. Fiveknown deployed variants and unclassified extras remain excluded.
 Current-device completeness is unknown. Metadata/checksum investigations are closed;
-no new Pi reads or source export are planned. Next: read-only assessment of retained
-Ruff/Bandit findings on unchanged sanitized public code, not fixes or installer execution.
+no new Pi reads or source export are planned. The retained Ruff/Bandit assessment
+of all233diagnostics is complete and published in PR6 under the owner reporting-only
+approval. PR7 contains the separately reviewed ten-call hardening candidate;
+platform trust and dynamic-wrapper qualification remain bounded installer work.
+Next: finish ordered PR integration preparation, then the existing installer roadmap.
 Earlier next-step/approval-pending entries below are historical.
 
 
@@ -50,9 +53,10 @@ current-device source coverage or the entire DSI milestone. Unknown28regular/fou
 directories and2tentative cache directories remain ineligible pending owner classification.
 Stopped hash-comparison preparation stays stopped; no commands/tests/history search
 were resumed. The [minimal3component source-access proposal](SOURCE-ACQUISITION-PROPOSAL.md)
-is planning only, with no raw mixed source export or sanitizer implementation. Next
-is the already-requested read-only Ruff/Bandit assessment of sanitized public app
-source; fixes and installer implementation are not inferred.
+is planning only, with no raw mixed source export or sanitizer implementation.
+The separate static assessment is now completed; see STATIC-FINDINGS-ASSESSMENT.md.
+The next current activity is PR6/PR7 integration, then the bounded installer roadmap;
+this source-intelligence report itself grants no implementation or device access.
 
 ## Historical metadata acceptance and previous43file preparation
 

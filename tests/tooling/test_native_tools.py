@@ -1,5 +1,6 @@
 """Isolated positive controls; generated canaries never enter Git."""
 import importlib.util
+import os
 from pathlib import Path
 import secrets
 import subprocess
@@ -13,12 +14,14 @@ spec.loader.exec_module(native)
 
 
 class NativeChecks(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("CLOUDSTICK_NATIVE_CONTROLS") == "1",
+                         "native positive controls not selected; no native success evidence")
     def test_shellcheck_positive_controls(self):
         binary = native.tool("shellcheck")
         for text, expected in [("#!/bin/sh\nprintf '%s\\n' \"$1\"\n", 0),
                                ("#!/bin/sh\necho $1\n", 1),
                                ("#!/bin/sh\nif then\n", 1)]:
-            p = subprocess.run([binary, "--format=json", "-"], input=text, text=True, capture_output=True, timeout=10)
+            p = subprocess.run([binary, "--format=json", "-"], input=text, text=True, capture_output=True, timeout=10, env=native.clean_env())
             self.assertEqual(p.returncode, expected)
 
 

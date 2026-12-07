@@ -9,8 +9,8 @@ from pathlib import Path
 from contextlib import contextmanager
 
 DEPS = {
-    'CloudStick_Storage_Stage04.py': '09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94',
-    'CloudStick_Storage_Stage07.py': '1248e6f08e8d5fd3740ce47ddc420a15bded93e93fefb374cedf7018b08028e3',
+    'CloudStick_Storage_Stage04.py': '7a6e5a10c29565a622049e9837e2bc4db730c0606cc34d08cb887ed0d7790294',
+    'CloudStick_Storage_Stage07.py': '554dcc174bb8cce4942fe2da6c02573058b2f94c030b2edc6de009c2868c1840',
 }
 ROOT=Path('/var/backups/cloudstick')
 WORK=ROOT/'storage-v09-preparation'
