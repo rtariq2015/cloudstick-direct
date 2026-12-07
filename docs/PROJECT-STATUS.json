@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T19:30:09.631020Z",
+  "updated_at": "2026-12-07T21:29:00.915389Z",
   "development": {
-    "milestone": "Authenticated backup preferences source independently accepted",
-    "overall_status": "Fixed primary Sol high read-only review1/2 ACCEPTED exact14-path tree42612636eb7091bf9c6d000e6db6859e274ff2ab without blocking source defects. Independent60actual-helper/request and18SCRIPT assertions plus scope/hash/AST/unit/provenance/renderer/diff checks pass; worker88cases/86subtests/25property examples retained with3overlapping final rechecks, not91distinct cases. Candidate-only local-maintenance preferences/status, uploads disabled; exactly2StateDirectory directives preserve nonroot sandbox. Ruff28/Bandit12 inherited/test-context findings retained, not clean. Coordinator factual acceptance receipts only precede same-draftPR8 update. No deployment/provider/OAuth/source acquisition/active scheduler or phone remote-maintenance capability.",
+    "milestone": "Manual-selection local candidate independently accepted for draft PR8 update",
+    "overall_status": "Final independent review2/2 ACCEPTED exact14-path tree db3fc883d60323dbc99082b63ab7b8272c0e50e2, no remaining scoped blockers. Command20 postflight and no-eject wording corrected; original review1 BLOCKED and all evidence retained. Correction12cases/50subtests includes seven new modeled boundary cases; original25cases/50subtests/native history reused, not additional fresh runs. Owner requires connected AND usable USB/no eject/continuing downloads. Preview is memory-only, Not checked, Upload selected disabled; source assurance/provider/recovery unqualified and scheduling deferred. No Pi/cloud/source adapter or deployment.",
     "source_version": {
-      "git_sha": "cf861dabbe0d8cdac57b5305e078e806c16d7af7",
-      "sha_semantics": "Last verified published draftPR8 commit at report preparation; exact new settings candidate independently accepted, factual receipts follow. Actual updated head is recorded in GitHub PR metadata/coordination state after push.",
+      "git_sha": "ee097623d0f8fc856919286e140a57770b4f39e4",
+      "sha_semantics": "Verified clean published feature draftPR8 baseline; manual selection/preview candidate is staged locally, uncommitted and not yet independently accepted.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -22,8 +22,8 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/direct-rclone-local-20261207",
-        "verified_head_sha": "cf861dabbe0d8cdac57b5305e078e806c16d7af7",
-        "checks_at_verified_head": "Prior published cf861da: CodeRabbit draft-not-reviewed comment; no approval, no formal reviews/check rollup. New settings update head/checks recorded after push."
+        "verified_head_sha": "ee097623d0f8fc856919286e140a57770b4f39e4",
+        "checks_at_verified_head": "Coordinator task supplies existing draftPR8 published baseline; local HEAD verifiedee09762. Prior settings/native fixed acceptance remains scoped to prior trees; no fresh bot or manual-candidate independent acceptance claimed."
       },
       {
         "number": 7,
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Coordinator prepares accepted source and factual receipts for same draftPR8 update."
+      "Coordinator factual receipt consolidation and authorized ordinary publication to existing draft PR8; no merge/deployment."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -129,7 +129,8 @@
       "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
       "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action.",
       "Direct Rclone laptop fixture proof:12 passed; checksum copy/history/check, same-size corruption, path admission and modeled timeout. No production payload changes.",
-      "Local source-only settings candidate: exact schema/revision guarded private atomic persistence, existing maintenance auth/control boundary, disabled/honest readiness and local-only website preferences; two StateDirectory directives. Not installed or independently accepted."
+      "Local source-only settings candidate: exact schema/revision guarded private atomic persistence, existing maintenance auth/control boundary, disabled/honest readiness and local-only website preferences; two StateDirectory directives. Not installed or independently accepted.",
+      "Local manual-first candidate:8new native selected-file cases plus client-only selection preview; actual native missing-list exit0 reproduced and refused by source postflight. Existing settings/backend/unit/schema untouched."
     ],
     "component_status": [
       {
@@ -209,14 +210,18 @@
       },
       {
         "component": "Cloud backup preferences",
-        "status": "Local source candidate: authenticated save/read/revision persistence and local-only panel; public maintenance remains disabled. Fixed independent review pending.",
+        "status": "Prior source scope independently accepted at tree42612636 and preserved unchanged in this task: private revisioned local-maintenance preferences; public maintenance disabled. Not installed.",
         "remaining": "No provider, schedule activation, source acquisition, uploads or live-state acceptance; StateDirectory deployment checks required."
+      },
+      {
+        "component": "Manual cloud-backup selection",
+        "status": "Memory-only disabled preview; local command-budget/wording correction1 awaits final fixed review2/2. Prior25case evidence retained.",
+        "remaining": "No-eject source assurance with usable connected USB and continuing downloads unproven; provider/manual upload absent, scheduling deferred."
       }
     ],
     "remaining_work": [
-      "Publish independently accepted settings/status source plus factual receipt to existing draftPR8, no merge.",
-      "Production source admission throughout transfer, Drive/OAuth/native provider/history behavior and active scheduler still unimplemented/unqualified.",
-      "Future exact deployment must verify systemd/version/effective unit and absent-or-expected private path ownership/content/links before any start; no Pi access authorized."
+      "Final fixed independent review2/2; only accepted sanitized update to existing draftPR8 by coordinator.",
+      "No-eject source assurance with connected/usable USB and continuing website downloads is unproven; provider/manual upload API remain absent, scheduling deferred."
     ],
     "new_audit_findings": [
       {
@@ -395,6 +400,20 @@
         "subtests_passed": 86,
         "command": "pytest tests/test_cloud_backup_settings.py tests/test_cloud_backup_browser.py tests/test_maintenance_accepted_job.py tests/test_maintenance_responsiveness.py tests/test_provenance.py -q",
         "limits": "Synthetic local only; no live systemd/sandbox/provider/device acceptance. Accepted native12 unchanged/not rerun."
+      },
+      {
+        "scope": "Manual local candidate:20native fixture cases (12existing rerun once+8new),2manual SCRIPT browser cases,2affected settings browser cases,1provenance case; overlapping13case recheck after glob refusal plus8case selected-budget recheck; distinct count25; final1no-native history-depth admission check overlaps those cases",
+        "passed": 25,
+        "skipped": 0,
+        "subtests_passed": 50,
+        "limits": "Actual native commands only owned synthetic ordinary-file fixtures. Missing-list exit0/postflight failure and corrupted destination covered; nativeMD5 distinct from independentSHA256. Offline desktop/mobile local+remote preview mocks are not remote-control/device/provider acceptance."
+      },
+      {
+        "scope": "Manual correction1 only:7actual-method boundary cases with simulated subprocess;2manual+2settings SCRIPT browser rechecks;1provenance49 case. Earlier25cases/50subtests/native repeated-call history retained, not rerun/newlycounted.",
+        "passed": 12,
+        "skipped": 0,
+        "subtests_passed": 50,
+        "limits": "No native Rclone command/provider/device operation in correction. Boundary prior18/19/20, postflight, cleanup and21st refusal modeled with owned fixtures."
       }
     ],
     "test_refresh": {
@@ -1272,6 +1291,20 @@
         "finished_at": "2026-12-07T19:28:24.097902+00:00",
         "model_effort": "gpt-6.1-sol high, read-only/approvalnever, header/argv verified",
         "result": "ACCEPTED no blocking source defects for same-draft update. Independent60helper/request+18SCRIPT assertions; exact14paths/AST/unit/49facts/3candidate hashes/r1preservation/renderer/diff verified. Worker88cases with86subtests/25examples and3overlapping rechecks retained. Ruff28/Bandit12 contextual findings; Python-only Trail structure/prose absent. Service identity/ancestors/one process assumed; real systemd/path/Drive/source/scheduler/Pi acceptance excluded."
+      },
+      {
+        "reviewer": "Manual selected-file fixed independent review1/2",
+        "reviewed_sha": "a9e679288770d6fd7f5a8a6ddf37b00328130fb1",
+        "sha_semantics": "Exact rejected staged tree, not approval of correction",
+        "result": "BLOCKED twoP2: command20 executes but postflight rejects; owner direction misstated as pending release choice.41focused memory checks+3simulated invocation-boundary probes passed. Retained25cases/50subtests and native evidence reused; final2/2 review still required."
+      },
+      {
+        "reviewer": "Manual selected-file fixed independent review2/2",
+        "reviewed_sha": "db3fc883d60323dbc99082b63ab7b8272c0e50e2",
+        "sha_semantics": "Exact accepted candidate tree; subsequent coordinator factual docs only",
+        "finished_at": "2026-12-07T21:27:49.387322Z",
+        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; header and argv verified",
+        "result": "ACCEPTED no remaining scoped blockers; bothP2 resolved, exact14paths/hash/patch/49provenance/backend/unit/schema/nonSCRIPT and65prior evidence files verified. Retained correction12cases/50subtests and original25cases/50subtests; no native/browser/full-suite reruns. Local candidate only; source/provider/recovery unqualified; no third review loop."
       }
     ],
     "defects_and_blockers": [
@@ -1282,14 +1315,17 @@
       "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each.",
       "Stable production read-only source view and Google backend behavior unqualified; fixture proof is not finished cloud feature.",
-      "Settings source candidate awaiting fixed independent review; StateDirectory live compatibility/directory state unknown. Ruff28notices=25inherited production+3test-only bounded exec; Bandit12inherited=10LOW+2MEDIUM legacy tmp paths, no new helper notices or suppressions."
+      "Prior settings source independently accepted at tree42612636; StateDirectory live compatibility/directory state remain unknown. Historical settings Ruff28/Bandit12 contextual findings retained; no current manual-candidate acceptance implied.",
+      "Manual upload/source assurance is unproven under the owner requirement: USB connected and usable without eject/release, continuing website downloads. Preview stays memory-only/disabled; provider/upload API absent, scheduling deferred, current-device maintenance on hold.",
+      "Manual review1/2 BLOCKED twoP2 findings; local correction1 passes focused checks but final fixed review2/2 pending. No acceptance inferred from tests."
     ],
     "required_owner_approvals": [
-      "PR6/PR7 ordered merges already completed; historical package unchanged.",
-      "Local source-only settings and exact persistence amendment authorized; coordinator may update existing draftPR8 after independent acceptance. Merge, deployment, Pi/service/state writes, cloud authorization/transfers and scheduling activation remain separately gated."
+      "Historical approved packages and accepted prior settings/native source scope preserved.",
+      "Current manual correction needs final fixed independent review2/2 before coordinator accepted same-draftPR8 update; no third automatic cycle or budget reset.",
+      "USB must remain connected and usable without eject/release, with website downloads continuing; this requirement is settled, not pending. Source assurance remains unproven, no weaker backup contract authorized; production/provider/deployment operations still separately gated and scheduling deferred."
     ],
-    "next_action": "Update same draftPR8 with accepted source; owner reviews source/UI and next safe-source/provider scope. No automatic merge or production operation.",
-    "suggested_owner_prompt": "Review draftPR8 preferences/status changes and remaining source/Drive setup requirements; no deployment is requested by the draft.",
+    "next_action": "Publish independently accepted local selection candidate to existing draft PR8; retain source-assurance/provider boundaries before real upload implementation.",
+    "suggested_owner_prompt": "Review the corrected manual-first preview and unproven source assurance under the connected, usable USB and continuing-download requirements.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2716,7 +2752,7 @@
       "deploy_authorized": false
     },
     "cloud_backup_settings": {
-      "state": "local_source_candidate_review_pending",
+      "state": "prior_source_scope_independently_accepted",
       "prior_stop": "Resolved source-only by coordinator service-owned StateDirectory amendment; r1 evidence retained.",
       "preferences_only": true,
       "uploads_enabled": false,
@@ -2725,9 +2761,43 @@
       "source_admission": "unqualified",
       "last_verified_upload": null,
       "native_harness_changed": false,
-      "independent_review": "pending",
+      "independent_review": "ACCEPTED exact prior settings tree42612636eb7091bf9c6d000e6db6859e274ff2ab; not acceptance of new manual-selection candidate",
       "production_installed": false,
       "device_maintenance": "on hold"
+    },
+    "manual_cloud_backup": {
+      "state": "accepted_final_review2_local_only",
+      "owner_direction": "manual first; USB connected AND usable, no eject/release, website downloads continue",
+      "scheduling": "deferred",
+      "upload_api_implemented": false,
+      "provider_connected": false,
+      "uploads_enabled": false,
+      "preview": "memory-only draft; Not checked, no job/source authority",
+      "settings_backend_unit_schema_changed": false,
+      "real_source_provider_device_acceptance": false,
+      "usb_release_route": "not selected; not a pending choice",
+      "source_assurance": "unproven",
+      "weaker_backup_contract_authorized": false,
+      "reviewed_tree": "db3fc883d60323dbc99082b63ab7b8272c0e50e2"
+    },
+    "source_assurance_observations": {
+      "source": "latest coordinator-supplied synthetic evidence for this correction; observation times not supplied",
+      "observed_at": null,
+      "observations": [
+        {
+          "evidence_class": "local synthetic",
+          "result": "Regular-file byte streaming and separate-listener servicing demonstrated locally; observed mutations/truncation fail."
+        },
+        {
+          "evidence_class": "local synthetic",
+          "result": "Directory HTML can yield native success."
+        },
+        {
+          "evidence_class": "MODEL",
+          "result": "Unchanged-metadata changed-stream can yield native success."
+        }
+      ],
+      "limits": "Not real scanner/provider coherence, no-eject readiness, hardware acceptance or authorization of weaker backup semantics."
     }
   },
   "operational_health": {

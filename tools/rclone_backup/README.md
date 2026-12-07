@@ -1,5 +1,70 @@
 # Direct ordinary-file backup qualification
 
+## Manual-first selected-file candidate (2026-12-07)
+
+The owner selected manual uploads first; scheduling is deferred. This increment
+qualifies selection in developer-owned synthetic trees and adds a client-only
+Files selection preview. It does not implement an upload API or connect a provider.
+The owner requires USB to remain connected and usable, without eject or release,
+while website downloads continue. Release is not the selected route or an
+unanswered choice. Source assurance under this requirement remains unproven.
+
+`Fixture.select(["relative/file.txt"])` captures exact regular-file identities and
+SHA256 bytes inside the fixture. Pass its returned snapshot to
+`Fixture.run("copy", selection)` or `Fixture.run("check", selection)`. The actual
+existing laptop binary supports `--files-from-raw`; only that native list flag is
+used, with the same fixed local source/destination, empty config, minimal child
+environment, single transfer/checker, retry settings and timeout. Whole-fixture
+`run(operation)` semantics remain available and its original12cases were rerun
+once because the harness API changed.
+
+Selection is bounded to32unique exact names,2048encoded list bytes,256bytes per
+name,eight relative components and16KiB selected contents within the existing
+64KiB/100entry fixture budget. Projected destination growth, worst-case history
+parents/files, metadata and one native temporary entry are reserved before execution.
+Copy also reserves the per-job history nesting within the eight-directory depth
+budget, so a source at that limit can be refused before any native invocation.
+Empty, absolute, traversal, glob, drive/remote syntax,
+control/newline names, folders, symlinks/hardlinks/special files and stale source
+identities are refused. Leading/trailing whitespace, `#` and `;` are literal
+filenames, not shell instructions or list comments. No selection expansion or
+include/exclude filter is added. The sole extra local file is a private0600bounded
+name list outside the source tree, removed after the command; no data staging.
+
+Actual native Rclone can return exit0 when a listed source disappears. The test
+suite reproduces this behavior, then rejects it: every requested source must
+exist and retain its captured identity/bytes before and after the command, and
+every requested destination must match SHA256 before an exit0 result is reported
+as selection-verified. A command may already have copied bytes before a postflight
+rejection; no success receipt, rollback or blind retry is invented. This is a
+single-owner fixture contract, not a live filesystem lease or transaction engine.
+Native local MD5 check and independent fixture SHA256 comparisons are distinct;
+Google missing-hash/fallback behavior remains unqualified. Unselected corruption
+does not fail a selected-only check and is never reported as verified. Native
+history retains only displaced selected bytes; destination-only files remain.
+
+Files checkboxes feed a bounded, memory-only draft preview. File rows show
+“Not checked”; folders are excluded. Preview uses safe text construction, clears
+on selection/metadata changes and refresh, and does not store filenames/tokens,
+log them, call bulk ZIP export or create a job. The existing ZIP download control
+remains separate. “Upload selected” stays disabled even with injected ready
+booleans. Ordinary authenticated remote read-only browsing may preview the draft;
+public maintenance remains disabled and no upload privilege is added. Mocked
+browser coverage is not phone remote-control or live source acceptance.
+
+Stable separate report storage and coherent no-eject source access have not been
+established. A read-only mount does not exclude host writes, and midnight/mtime
+is no authority. The latest coordinator-supplied synthetic evidence demonstrates
+regular-file byte streaming and separate-listener servicing locally, with observed
+mutations/truncation rejected. Directory HTML and an unchanged-metadata changed-stream
+MODEL can nevertheless yield native success. This is not real scanner/provider
+coherence, no-eject readiness or hardware acceptance, and does not authorize a
+weaker real-data backup contract. No no-eject uploader is promised or implemented.
+No source acquisition, ZIP, second data copy, provider/OAuth, service, mount,
+schedule or Pi operation occurs in this candidate. Accepted maintenance persistence,
+settings schema and stored preferences remain unchanged. Fixed independent review2/2 accepted corrected tree db3fc883 for the local-only
+candidate and authorized draft publication; this is not real-upload acceptance.
+
 Developer-only local fixture proof for CD-DIRECT-RCLONE-LOCAL-20261207-R1.
 Run `python3 tools/rclone_backup/qualification.py`; it accepts no source/remote
 arguments. Run the existing pytest environment against `tests/test_rclone_backup.py`.
@@ -23,13 +88,14 @@ unqualified; there are no ready-to-run Google commands or credential configurati
 
 ## Required source admission before any future production transfer
 
-An already separately authorized stable read-only source view must cover the
-**entire transfer**, with exclusive acquisition and overlap admission established
-outside this prototype. The legacy backup executor lines137–220 controls locks,
+Source assurance must cover the **entire transfer** while USB remains connected
+and usable without eject/release and website downloads continue. That assurance
+has not been established. The legacy backup executor lines137–220 controls locks,
 detach, service masks/recovery and a read-only mount before ZIP creation; Stage04
 offline_gate around line545 requires persistent masks, gadget/controller/image
 release and no website mount. These source references were supplied in task scope;
-neither entrypoint is imported or executed here. They are not direct upload APIs.
+neither entrypoint is imported or executed here. These historical offline ZIP-path
+requirements are not the owner's selected manual-upload route or direct upload APIs.
 Scanner-attached continuous reads, idle/midnight/mtime heuristics and a simultaneous
 host-writable filesystem are not qualified stable views. If admission is unavailable,
 defer: no ZIP, second full copy, USB-image read or concurrent scanner-read fallback.
@@ -39,6 +105,9 @@ Only one qualification process owns each fixture. Admission rejects symbolic and
 hard links, special files, overlapping roles and noncanonical traversal before
 native invocation; no test reads rejected targets. Bounds: 100 entries, 64KiB total,
 eight directory levels, 20 invocations per fixture, 15 seconds per native command.
+Command admission enforces the20-effect limit separately from full read-only
+fixture/selection verification: command20 can complete postflight, while21 is
+refused before effects. Failure cleanup does not reset or increase the counter.
 Native output is small under these fixtures/log settings and checked against32KiB
 after capture; this is not a hard streaming-output quota for arbitrary commands.
 `subprocess.run` kills and reaps the direct native child on timeout; no child-spawning

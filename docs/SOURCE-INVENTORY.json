@@ -366,7 +366,7 @@
     "source": "CloudStick_Final_Update",
     "source_mtime": 1796495361,
     "source_sha256": "6cfbcfbec9f7a8fc9aa8da9f9841719cabdc4e127ca3b47b0f05128e1f0aa506",
-    "sha256": "260c4ec18907ccdbb7fcfe17275acf25985bd23f397c67c844a46b4d27f726ca",
+    "sha256": "52dc497013a7a893034a7d68a560de547197ebb5a288a5d578f2ee78e16b1df5",
     "purpose": "pi",
     "decision": "distribute sanitized candidate",
     "reconciliation": "selected canonical installer layout; Final Update website/Guardian; inventoried deployed original hash confirmed in dated collection; sanitized candidate tracked separately",
