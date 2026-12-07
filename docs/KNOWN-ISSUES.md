@@ -1,5 +1,14 @@
 # Known issues and evidence gaps
 
+## Native Rclone local qualification accepted
+
+2026-12-07T18:43:12.716290Z — Fixed independent Sol high read-only review1/2 ACCEPTED exact tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Independent17memory checks and scope/identity/renderer/diff passed; worker12pytest/3native demo commands retained, no native rerun. Ruff clean/Bandit2LOW, structural Trail fresh/optional prose absent. Only factual receipt/status cleanup after review. Dedicated sanitized draft authorized; no merge or cloud/Pi access. Historical PR6/7 merge approval field reconciled as completed.
+
+## 2026-12-07T18:36:44.008204Z — Native direct-copy laptop qualification
+
+Owner selected same-path incremental native copy, no ZIP or second complete staging copy. Twelve laptop synthetic fixture tests pass; production/cloud feature and stable safe-read source admission remain unqualified. Custom catalogue candidate and counters preserved unused; device maintenance on hold. Base9759634; PR6/7 merged per task dispatch. Fixed independent review pending; no fresh CodeRabbit/Pullfrog approval. See [contract](../tools/rclone_backup/README.md). Next: Coordinator reviews exact staged tree; publish only after accepted independent review and valid authority. No worker commit/push.
+
+
 ## Current — combined integration accepted; owner merge gate remains
 
 All11CodeRabbit findings are source-checked and addressed in the accepted dependent candidate. Parent PR6 alone remains uncorrected; do not use it as the completed tooling integration. Primary final acceptance is for the combined stack. Prior-SHA bot comments and run checks are not current-head approval; production/device/security-completeness limits persist. Correction passes2/2 exhausted; exact ordered merge approval outstanding.

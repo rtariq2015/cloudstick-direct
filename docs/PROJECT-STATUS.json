@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T13:09:52.307786Z",
+  "updated_at": "2026-12-07T18:43:12.716290Z",
   "development": {
-    "milestone": "Combined PR6/PR7 candidate independently accepted; owner merge decision next",
-    "overall_status": "Independent Codex Sol high accepted exact combined tree f24a9db463598ec386cce9d3435a9b2c6847b354 with no scoped blockers. Dependent PR7 corrects all11source-checked CodeRabbit findings from parent PR6; parent alone remains incomplete. Worker27distinct Python methods/Bats9/native persistence passed; independent53memory scenarios and two actual inventory validations with process mocked passed. Original11hardening hashes preserved. Source correction passes2/2 exhausted. Publish accepted candidate and factual receipt, then exact-head owner approval for PR6\u2192PR7. No merge or Pi changes.",
+    "milestone": "Native Rclone local qualification independently accepted",
+    "overall_status": "Fixed Sol high read-only review1/2 ACCEPTED exact9-path tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Worker12pytest cases and3native demo commands retained; independent17in-memory cases/identity/renderer/diff passed, no native rerun. Ruff clean/Bandit2LOW fixed subprocess notices; structural Trail fresh/optional prose absent. Coordinator adds factual acceptance/status receipts only before authorized dedicated draft publication. No production source-view, Google/backend/OAuth, scheduling/website/Pi/device acceptance. Current-device update remains on hold; custom catalogue unused, old counters preserved.",
     "source_version": {
-      "git_sha": "cb20071b4691c67e263e8089366bea7e860688f0",
-      "sha_semantics": "Last verified published integration-documentation commit; final source/tooling corrections are staged separately pending primary review and publication. Current final publication SHA belongs in PR metadata/file history.",
+      "git_sha": "9759634eadc938b9724c53764a8c80e910624f81",
+      "sha_semantics": "Verified merged main at report preparation; exact accepted candidate is staged separately. Actual publication commit is recorded in PR metadata and coordination state afterward.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/executable-path-hardening",
+      "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -17,26 +17,26 @@
       {
         "number": 7,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/7",
-        "state": "OPEN",
-        "draft": true,
+        "state": "CLOSED",
+        "draft": false,
         "base_branch": "rtariq2015/verified-readiness",
         "head_branch": "rtariq2015/executable-path-hardening",
         "verified_head_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
         "verified_at": "2026-12-07T12:22:26.860745+00:00",
-        "merged": false,
-        "checks_at_verified_head": "At cb20071 Pullfrog runSUCCESS and approvalFAILURE, review6221519734 COMMENTED/no confirmed hardening defects, DeepSeek-v4-pro; CodeRabbit rate-limited/NEUTRAL. New local tooling corrections not reviewed by that prior-head bot result."
+        "merged": true,
+        "checks_at_verified_head": "At cb20071 Pullfrog runSUCCESS and approvalFAILURE, review6221519734 COMMENTED/no confirmed hardening defects, DeepSeek-v4-pro; CodeRabbit rate-limited/NEUTRAL. New local tooling corrections not reviewed by that prior-head bot result. Historical checks above; task dispatch confirms merged PR6/7 baseline9759634. No fresh bot review for this local candidate."
       },
       {
         "number": 6,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/6",
-        "state": "OPEN",
-        "draft": true,
+        "state": "CLOSED",
+        "draft": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/verified-readiness",
         "verified_head_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
         "verified_at": "2026-12-07T12:22:26.860745+00:00",
-        "checks_at_verified_head": "At b180ee7 CodeRabbit runSUCCESS, actual review6221494973 COMMENTED with11findings. Parent-only findings remain; dependent final candidate carries corrections. No application CI Actions.",
-        "merged": false
+        "checks_at_verified_head": "At b180ee7 CodeRabbit runSUCCESS, actual review6221494973 COMMENTED with11findings. Parent-only findings remain; dependent final candidate carries corrections. No application CI Actions. Historical checks above; task dispatch confirms merged PR6/7 baseline9759634. No fresh bot review for this local candidate.",
+        "merged": true
       },
       {
         "number": 5,
@@ -88,7 +88,7 @@
       }
     ],
     "active_tasks": [
-      "Publish accepted combined correction and verify exact remote heads, then request ordered owner merge approval."
+      "Coordinator prepares authorized sanitized dedicated draft; local qualification/review complete."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -116,7 +116,8 @@
       "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps.",
       "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
       "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
-      "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action."
+      "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action.",
+      "Direct Rclone laptop fixture proof:12 passed; checksum copy/history/check, same-size corruption, path admission and modeled timeout. No production payload changes."
     ],
     "component_status": [
       {
@@ -196,9 +197,8 @@
       }
     ],
     "remaining_work": [
-      "Exact-head owner merge approval for both PRs together; parent-only tooling remains incomplete.",
-      "Under approval only: mark ready/merge PR6, verify ancestry, retarget/check/merge PR7; stop on changed heads/conflicts/unapproved findings.",
-      "Resume existing bounded offline installer milestone after consolidation; nine future features deferred; production work separately gated."
+      "Independent review; conditional sanitized draft publication by coordinator.",
+      "Separately authorized stable read-only source admission covering entire transfer; production/cloud retry/hash/version qualification and thin settings/status integration remain proposed."
     ],
     "new_audit_findings": [
       {
@@ -361,6 +361,11 @@
         "skipped": 0,
         "command": "Retained targeted tooling tests plus separately recorded package/transport/guard commands",
         "details": "11tooling checks final pass; initial binding fixture failure corrected without download. Separately6collector,10transport,6SSHcontext,4guard checks and Bats9/freshprocess evidence. Not a summed unique suite or new broad rerun. Nine Ruff/nine Bandit findings recorded, not clean scans or confirmed defects."
+      },
+      {
+        "scope": "Direct Rclone local fixture tests/test_rclone_backup.py at uncommitted candidate based9759634",
+        "passed": 12,
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -1224,6 +1229,12 @@
         "finished_at": "2026-12-07T12:03:39.898388Z",
         "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchheader/argv verified bycourier/coordinator",
         "result": "ACCEPTED localcandidateforrequestingseparatecode-publicationapproval. Tenliteralchanges/7candidatepinchanges,17paths/49payloadhashes/8inventoryhashes/originalfieldspreservation pass. Independent6tests passed/1fixtureblocked, worker54retained. No runtime/Pi/hardware/fullcommandsecurityacceptance."
+      },
+      {
+        "reviewer": "Direct Rclone fixed independent review",
+        "reviewed_sha": "9880f40897a8039c36683e8ba903dfff12c37e18",
+        "result": "ACCEPTED no scoped blockers. Independent17in-memory cases/identities/renderer/diff pass; worker12pytest/3native commands retained separately. Ruff clean; Bandit2LOW B404/B603. Native fixture not rerun. Only bounded laptop fixture qualification and authorized sanitized draft publication; no provider/Pi/full feature acceptance.",
+        "sha_semantics": "Exact candidate tree, not commit; later coordinator edits only factual receipts"
       }
     ],
     "defects_and_blockers": [
@@ -1232,17 +1243,19 @@
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
       "Statictriagecompleted; tenPATHtrust contextgaps beforeprivilegedqualification. FormalreviewreportingBLOCKEDverdicts retained; ownerapproved reporting-onlypublication withoutthirdreview. No sourcefixes or bugfreeclaim.",
       "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
-      "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
+      "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each.",
+      "Stable production read-only source view and Google backend behavior unqualified; fixture proof is not finished cloud feature."
     ],
     "required_owner_approvals": [
-      "Exact-head ordered merge package remains unapproved. Production Pi changes, commissioning and deployment require separate approval."
+      "PR6/PR7 ordered merges already completed; no further approval requested for that historical package.",
+      "This accepted local qualification has draft-publication authority only. New merge, production source admission, Google authorization/transfers, Pi/service/scheduling/website integration need separate approved scope."
     ],
-    "next_action": "Publish accepted combined candidate, collect actual remote heads/checks, then request exact-head owner approval for the ordered merge package. No further implementation loop or production deployment.",
-    "suggested_owner_prompt": "Approve the exact final PR6 and PR7 heads as one ordered integration package: PR6 first, then retarget/check/merge PR7; no Pi deployment.",
+    "next_action": "Publish one sanitized dedicated draft with accepted code/tests and factual review receipt; then owner reviews proposed next integration scope.",
+    "suggested_owner_prompt": "Review the native Rclone qualification draft; choose the next bounded safe-source/settings integration scope. No production change is requested by the draft.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
+    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",

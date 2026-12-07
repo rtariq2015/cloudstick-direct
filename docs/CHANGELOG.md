@@ -1,5 +1,14 @@
 # Project changelog
 
+## Native Rclone local qualification accepted
+
+2026-12-07T18:43:12.716290Z — Fixed independent Sol high read-only review1/2 ACCEPTED exact tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Independent17memory checks and scope/identity/renderer/diff passed; worker12pytest/3native demo commands retained, no native rerun. Ruff clean/Bandit2LOW, structural Trail fresh/optional prose absent. Only factual receipt/status cleanup after review. Dedicated sanitized draft authorized; no merge or cloud/Pi access. Historical PR6/7 merge approval field reconciled as completed.
+
+## 2026-12-07T18:36:44.008204Z — Native direct-copy laptop qualification
+
+Owner selected same-path incremental native copy, no ZIP or second complete staging copy. Twelve laptop synthetic fixture tests pass; production/cloud feature and stable safe-read source admission remain unqualified. Custom catalogue candidate and counters preserved unused; device maintenance on hold. Base9759634; PR6/7 merged per task dispatch. Fixed independent review pending; no fresh CodeRabbit/Pullfrog approval. See [contract](../tools/rclone_backup/README.md). Next: Coordinator reviews exact staged tree; publish only after accepted independent review and valid authority. No worker commit/push.
+
+
 ## 2026-12-07 — final combined integration accepted
 
 Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.
