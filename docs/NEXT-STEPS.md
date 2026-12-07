@@ -1,4 +1,8 @@
+# Next steps and priorities
 
+## 2026-12-07T00:29:23.642123Z — Tooling merged into main
+
+Owner approved and [PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) merged normally at **2026-12-07T00:28:18Z**, merge `b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4`. Main is synchronized and tooling/config/tests match accepted commit9898ce1/treee4f16da9. Persistent automatic task-selection rules are now on the default branch; reuse the retained tooling-worktree environment instead of reinstalling it. Fresh checkouts require explicit local setup once. Existing ten tooling tests, fresh-process16-version/desktop-mobile checks and independent fresh-session review remain valid; no unchanged tests rerun for this merge/report. CodeRabbit check SKIPPED, Pullfrog not invoked; no bot approval inferred. No Pi/application/global configuration changes. All prior retry counters and limitations remain. No approval pending for tooling; next proposed scope is the existing fresh installer for a spare SD card.
 
 ## 2026-12-07T00:24:24.378821Z — Development tooling setup accepted
 

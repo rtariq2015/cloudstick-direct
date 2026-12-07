@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T00:24:24.378821Z",
+  "updated_at": "2026-12-07T00:29:23.642123Z",
   "development": {
-    "milestone": "CD-DEVTOOLS \u2014 configuration, functional testing and fresh-session review complete; draft PR #5",
-    "overall_status": "Five project-local development tools are configured and tested with persistent task/stage selection rules, exact versions/hashes and isolated caches. Fixed independent review2/2 accepted the tooling commit and fresh-session rule recovery with no blocking findings. Ten distinct tooling tests and fresh-process16-version/desktop-mobile checks passed; existing87regressions/one root-only skip remain separate. Draft PR #5 is open for owner review; rules/environment are ready in its retained worktree, default-branch adoption awaits merge approval. No production application, Pi or global configuration changes in this task. Cooperative HTTP remains installed per earlier23:43:17Z evidence, not a new health measurement.",
+    "milestone": "CD-DEVTOOLS complete \u2014 tooling rules merged into main",
+    "overall_status": "Owner-approved PR #5 merged normally into main at2026-12-07T00:28:18Z. Five configured local tools, persistent task/stage selection rules and their documentation are now on the default branch. Main checkout fast-forwarded; tooling/config/tests match the independently accepted version. Existing tooling-worktree environment remains available without a duplicate installation. Ten tooling tests, fresh-process16-version/two-viewport checks and independent fresh-session selection review remain valid; no unchanged application tests rerun. No Pi, production application or global configuration changes. CodeRabbit current PR check SKIPPED, Pullfrog not invoked; fixed independent review accepted.",
     "source_version": {
-      "git_sha": "9898ce14d97e6814069edfb844be12da0884203b",
-      "sha_semantics": "Reviewed tooling commit9898ce1/treee4f16da9; latest application source b529660 and merge4de75fc unchanged. Later factual reporting commit resolves from PR history, not a new code-review claim.",
+      "git_sha": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
+      "sha_semantics": "Owner-approved merge commit at report preparation; accepted tooling commit9898ce1/treee4f16da9 unchanged. Subsequent reporting commit resolved from file history. Application source b529660 unchanged.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/devtools-optimization",
+      "branch": "main",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -17,12 +17,14 @@
       {
         "number": 5,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/5",
-        "state": "OPEN",
-        "draft": true,
-        "merged": false,
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
         "base_branch": "main",
         "verified_head_sha": "9898ce14d97e6814069edfb844be12da0884203b",
-        "checks_at_verified_head": "At tooling commit9898ce1, CodeRabbit posted Draft PR not reviewed; no formal review/check rollup. Pullfrog not invoked. This skip is not approval; fixed independent review accepted exact tooling tree."
+        "checks_at_verified_head": "At PR head4997a4a, CodeRabbit check completed SKIPPED; no formal GitHub review, Pullfrog not invoked. Fixed independent review2/2 accepted exact tooling tree; skip is not bot approval.",
+        "merge_commit_sha": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
+        "merged_at": "2026-12-07T00:28:18Z"
       },
       {
         "number": 4,
@@ -62,7 +64,7 @@
       }
     ],
     "active_tasks": [
-      "None executing: configured tooling ready in the topic worktree; draft PR #5 awaits owner review/merge decision."
+      "None: tooling configuration, validation, persistence review and approved merge complete."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -81,7 +83,8 @@
       "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending.",
       "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed.",
       "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
-      "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes."
+      "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes.",
+      "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun."
     ],
     "component_status": [
       {
@@ -161,9 +164,8 @@
       }
     ],
     "remaining_work": [
-      "Owner review of draft PR #5; merge is not automatic. Retain worktree/environment for immediate authorized tooling use.",
-      "After merge, fresh checkouts explicitly bootstrap the project environment once; no global fallback or automatic download on routine tasks.",
-      "Existing fresh installer completion remains a separate proposed scope; USB consistency and cooperative timing limits remain."
+      "Use persistent task-based tool selection during future approved work. Fresh checkouts need their explicit one-time project-local environment setup; retained tooling environment remains ready.",
+      "Next proposed project work: scope completion of the existing installer for a spare SD card. No new installer implementation, release or hardware qualification is authorized by this merge."
     ],
     "new_audit_findings": [
       {
@@ -1102,13 +1104,13 @@
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
-      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Default-branch adoption of new tooling rules awaits owner-approved PR5 merge."
+      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Tooling rules are merged into main; no adoption blocker."
     ],
     "required_owner_approvals": [
-      "Review draft PR #5 and explicitly approve merge when ready. No merge/release/production changes authorized by this tooling task."
+      "None for completed tooling merge. Any next implementation/deployment/release task retains its applicable scope and approval boundaries."
     ],
-    "next_action": "Owner reviews draft PR #5. Coordinator uses tracked task-selection rules and retained tooling-worktree commands during future approved tasks; default-branch adoption follows approved merge.",
-    "suggested_owner_prompt": "Review PR #5 with me, or approve merging it after reviewing the documented tooling limits.",
+    "next_action": "Await owner choice of next bounded task; the existing fresh installer is the proposed next milestone.",
+    "suggested_owner_prompt": "Let us scope completion of the existing installer for a spare SD card.",
     "pi_modified": false,
     "pi_activity": "No Pi access or changes during CD-DEVTOOLS. Prior cooperative HTTP installation/23:43:17Z snapshot remains historical; no new device health observation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2130,7 +2132,7 @@
       "physical_acceptance": false
     },
     "tooling_evaluation": {
-      "status": "configured, functional and fresh-session verified; independently accepted; draft PR5 published",
+      "status": "configured, tested, persistence verified, independently accepted and merged",
       "tools": {
         "pytest": "9.2.0",
         "hypothesis": "6.170.32",
@@ -2150,7 +2152,7 @@
       "implementation_attempts": 2,
       "prior_counters_preserved": true,
       "draft_pr": 5,
-      "default_branch_adoption": "pending owner-approved merge",
+      "default_branch_adoption": "complete: tracked rules/config on main; installed environment retained in tooling worktree",
       "production_source_unchanged": true,
       "global_configuration_unchanged": "checked allowlist, not all system state",
       "ruff_baseline_findings": 133,
@@ -2165,7 +2167,11 @@
         "OSV name/version no-match is dated and not security certification",
         "Optional Trail prose absent; structural graph fresh",
         "No new third-party plugin/MCP, global hooks or competing orchestration enabled"
-      ]
+      ],
+      "pr_state": "MERGED",
+      "merge_commit": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
+      "merged_at": "2026-12-07T00:28:18Z",
+      "environment_reinstalled": false
     }
   },
   "operational_health": {

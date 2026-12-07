@@ -2,7 +2,7 @@
 
 This tooling candidate is development-computer only. Cooperative HTTP remains
 installed as recorded in the canonical status; these tools do not change the device.
-Independent tooling review2/2 accepted commit9898ce14d97e6814069edfb844be12da0884203b, treee4f16da905e2fd69f7a9fbe558cf8f1ebc978071. [Draft PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) is open; default-branch adoption awaits owner-approved merge. The installed environment and persistent rules are ready in the retained tooling worktree.
+Independent tooling review2/2 accepted commit9898ce14d97e6814069edfb844be12da0884203b, treee4f16da905e2fd69f7a9fbe558cf8f1ebc978071. [PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) merged into main under owner approval on December7UTC. Tracked rules and configuration are now on the default branch; the installed environment remains ready in the retained tooling worktree, so no duplicate installation is needed.
 
 The lock targets CPython 3.12, Linux x86_64 with compatible manylinux/glibc wheels.
 It contains pytest 9.2.0, Hypothesis 6.170.32, Ruff 0.17.6, Bandit 1.9.4 and
