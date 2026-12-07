@@ -13,7 +13,7 @@ def internet_available():
     for url in urls:
         try:
             result = subprocess.run(
-                ["curl", "-sS", "-o", "/dev/null",
+                ['/usr/bin/curl', "-sS", "-o", "/dev/null",
                  "-w", "%{http_code}",
                  "--max-time", "5", url],
                 capture_output=True,
@@ -94,7 +94,7 @@ def main():
         return
 
     output = subprocess.check_output(
-        ["python3", "-I", SELECTOR],
+        ['/usr/bin/python3', "-I", SELECTOR],
         text=True,
         timeout=90
     )

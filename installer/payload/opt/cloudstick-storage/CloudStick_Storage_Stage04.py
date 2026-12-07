@@ -176,7 +176,7 @@ def lab_test():
         raise RuntimeError('Capacity or source preservation verification failed')
     for target in (a,b):
         # rmdir also refuses a still-mounted mount point; do not use rmtree here.
-        check=subprocess.run(['mountpoint','-q',str(target)],capture_output=True)
+        check=subprocess.run(['/usr/bin/mountpoint','-q',str(target)],capture_output=True)
         if check.returncode!=32: raise RuntimeError('Cannot confirm lab mount is released')
         target.rmdir()
     for img in (src,dst):
@@ -344,7 +344,7 @@ def stage_test():
     images=(source,backup,restored,ready,failure/'candidate.partial.img')
     for img in images: assert_released(img)
     for mountpoint in (m,good/'source-mount',good/'candidate-mount',failure/'source-mount',failure/'candidate-mount'):
-        if subprocess.run(['mountpoint','-q',str(mountpoint)],capture_output=True).returncode!=32:
+        if subprocess.run(['/usr/bin/mountpoint','-q',str(mountpoint)],capture_output=True).returncode!=32:
             raise RuntimeError('Cannot confirm mount released')
         mountpoint.rmdir()
     for img in images: img.unlink()
@@ -697,7 +697,7 @@ def test04():
     mounts=[m]+[w/n for w in (good,failed) for n in ('source-mount','candidate-mount')]
     for img in images: assert_released(img)
     for target in mounts:
-        need(subprocess.run(['mountpoint','-q',str(target)],capture_output=True).returncode==32,
+        need(subprocess.run(['/usr/bin/mountpoint','-q',str(target)],capture_output=True).returncode==32,
              'Cannot confirm mount release')
         target.rmdir()
     for img in images: img.unlink()

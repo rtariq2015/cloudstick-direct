@@ -1,5 +1,27 @@
 # Project changelog
 
+## Current — owner approved dedicated hardening draft publication
+
+Independent review1accepted the scoped ten-call source candidate. Ownerapproval
+covers onecommit/push/dedicateddraftPR basedon readinessPR6 only; no merge, installation
+or installerdevelopment. ActualPR/head/checkevidence is recorded aftercreation in
+GitHubmetadata. Allsource/tests/candidatepins unchanged; only approvalreceipt added.
+Earlier pendingapproval entries below are historical.
+
+
+## Current — hardening accepted; draft code-publication decision next
+
+The separate fixed Codex reviewer accepted the ten-call candidate, not a Pi install.
+54distinct worker tests passed; independent6passes/1temporaryfixtureblocked.
+Only code-publication approval is requested now: dedicated draftPR dependent onPR6,
+no merge/install/installer implementation. No further tests/reviews are needed for
+this factual review receipt; previous pending entries below are historical.
+
+
+## 2026-12-07 — focused local executable-path hardening candidate
+
+Updated 2026-12-07T11:56:37.536946Z. Replaced ten direct basename calls with declared Debian13 paths and refreshed only dependent candidate pins/inventory. 54distinct synthetic/relevant tests passed; scans retain40Ruff/51Bandit warnings, no B607 on affected files. Independent review pending; no publication or Pi change. Prior reporting-only records below are historical. See [focused report](EXECUTABLE-PATH-HARDENING.md).
+
 ## Current — owner approved reporting-only publication
 
 The owner approved publication of the seven documentation files after both checks

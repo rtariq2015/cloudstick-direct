@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T11:45:16.930709Z",
+  "updated_at": "2026-12-07T12:08:30.130538Z",
   "development": {
-    "milestone": "CD-STATIC-ASSESS complete; owner approved reporting-only publication",
-    "overall_status": "All233retained findings triaged in48groups:0confirmed diagnostic-backed defects,75style,74contextual,74test-only,10PATHtrust needs-evidence. Both checks completed and confirmed technicalfacts; formalpublicationverdicts BLOCKED reportingwording, preserved. Owner explicitly approved reporting-only publication without thirdreview. No rescans/tests/sourcefix/Piactions or merge/deployment. DSImaxsafelocal44coverageclosedwithgaps; return to existing installer roadmap.",
+    "milestone": "Ten-call hardening independently accepted; owner approved draft code publication",
+    "overall_status": "Independent review1accepted ten-call candidate with no blocking scopedfindings;54distinct workerpasses and6independentpasses/1fixtureblocked. Owner approved onecommit/ordinarypush/dedicatedDRAFT PR basedon readinessPR6branch, not merge/install. Acceptedsource/tests/pins unchanged; factual approvalreceipt added. CurrentPi/historicaldeviceindex unchanged. Otherdynamicwrappers/platformtrust outside scope.",
     "source_version": {
-      "git_sha": "a31d20a76ad4926c2aae4325939b0f01b74d8a30",
-      "sha_semantics": "Verified published PR6 head at report preparation; assessment source is unchanged public payload. Pending reporting commit is resolved through PRmetadata/filehistory, not embedded as its own SHA.",
+      "git_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
+      "sha_semantics": "Last verified base commit at local report preparation; current hardening changes staged separately and not committed/published. Existing PR6 remains the published reporting baseline.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/verified-readiness",
+      "branch": "rtariq2015/executable-path-hardening",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -76,7 +76,7 @@
       }
     ],
     "active_tasks": [
-      "Publish the seven owner-approved documentation files to existing draftPR6, preserving truthful reviewhistory; then return to existing spare-SD installer scope."
+      "Owner-approved dedicated code draft publication from rtariq2015/executable-path-hardening to rtariq2015/verified-readiness; actualPR/head/checks recorded inGitHubmetadata after publication."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -103,7 +103,8 @@
       "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged.",
       "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps.",
       "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
-      "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges."
+      "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
+      "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action."
     ],
     "component_status": [
       {
@@ -1205,6 +1206,14 @@
         "finished_at": "2026-12-07T05:29:56.452007Z",
         "model_effort": "gpt-6-luna low/read-onlyapprovalnever, launchverified",
         "result": "BLOCKED publicationpending-wording only. Allhashes/counts/limits/renderer/diffpass. No thirdreview; coordinatorrecordedcompletedverdictandholdsreportpublicationforownerdisposition."
+      },
+      {
+        "reviewer": "Ten-call executable-path source consultation1/2",
+        "reviewed_sha": "a93c987162be42135c8c62aab0becaf9b1cdef62",
+        "sha_semantics": "Exact17path localcandidate tree; later coordinator factual reviewreceipt only",
+        "finished_at": "2026-12-07T12:03:39.898388Z",
+        "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchheader/argv verified bycourier/coordinator",
+        "result": "ACCEPTED localcandidateforrequestingseparatecode-publicationapproval. Tenliteralchanges/7candidatepinchanges,17paths/49payloadhashes/8inventoryhashes/originalfieldspreservation pass. Independent6tests passed/1fixtureblocked, worker54retained. No runtime/Pi/hardware/fullcommandsecurityacceptance."
       }
     ],
     "defects_and_blockers": [
@@ -1218,8 +1227,8 @@
     "required_owner_approvals": [
       "Owner approval required before merging PR6. Installer implementation, spare-device/hardware work and any release/production action need separate explicit scope."
     ],
-    "next_action": "Complete owner-approved reporting publication, then resume existing installer roadmap; no sourcefix/livehardware/production authority granted by reportapproval.",
-    "suggested_owner_prompt": "Continue the existing installer roadmap within its approved boundaries; keep current Pi unchanged.",
+    "next_action": "Inspect actual-head checks and dedicated hardening draftPR; obtain separate owner disposition before any merge or Pi installation. Installerimplementation remains separatelygated.",
+    "suggested_owner_prompt": "Review the published hardening draft and its parent readinessPR6; no automatic merge or install.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2603,6 +2612,43 @@
         "source_fixes": false,
         "pi_changes": false
       }
+    },
+    "executable_path_hardening": {
+      "status": "independently_accepted_owner_approved_draft_publication",
+      "base_commit": "b180ee71396d0e8d317c7d0e17466b183fec411e",
+      "reviewed_tree": "a93c987162be42135c8c62aab0becaf9b1cdef62",
+      "changed_calls": 10,
+      "changed_paths": 17,
+      "worker_distinct_tests": 54,
+      "independent_tests_passed": 6,
+      "independent_fixture_blocked": 1,
+      "scans": {
+        "scope": "sixaffectedPythonfiles",
+        "ruff_findings": 40,
+        "bandit_findings": 51,
+        "B607": 0,
+        "errors": 0,
+        "clean_security_scan": false
+      },
+      "review_attempt": 1,
+      "max_review_attempts": 2,
+      "review_finished_utc": "2026-12-07T12:03:39.898388Z",
+      "publication_authorized": true,
+      "pi_changed": false,
+      "installer_started": false,
+      "limits": "Otherdynamicwrappers/shebangs outside scope; fixedDebian13aarch64 packagepaths notinstalledPipresence/trust guarantee.",
+      "publication_scope": {
+        "source_branch": "rtariq2015/executable-path-hardening",
+        "base_branch": "rtariq2015/verified-readiness",
+        "dependent_parent_pr": 6,
+        "draft": true,
+        "approved_tree": "ab3ed3e48509306d91eb8f2f4799d76ffeba75a5",
+        "post_approval_delta": "factual owner-approval receipt only; source/tests/pins unchanged",
+        "actual_pr_number_and_head": "recorded in PRmetadata/coordination after creation; not fabricated here"
+      },
+      "owner_approval": "Explicit owner chat I approve for codepublicationonly",
+      "merge_authorized": false,
+      "deploy_authorized": false
     }
   },
   "operational_health": {
@@ -3155,5 +3201,22 @@
       "finished_at": "2026-12-06T02:02:58.171891Z",
       "remaining_privileged_invocations": 0
     }
+  },
+  "executable_path_hardening": {
+    "updated_at": "2026-12-07T11:56:37.536946Z",
+    "report": "docs/EXECUTABLE-PATH-HARDENING.md",
+    "scope": "ten direct calls in five files; Stage09 and manifests change pins only",
+    "state": "local_candidate_review_pending",
+    "base_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
+    "distinct_tests_passed": 54,
+    "ruff_findings": 40,
+    "bandit_findings": 51,
+    "bandit_B607_on_affected_files": 0,
+    "pi_changed": false,
+    "published": false,
+    "independent_review": "pending; no reviewed SHA yet",
+    "code_rabbit": "not invoked on local candidate; earlier draft skips are not approval",
+    "pullfrog": "not invoked",
+    "remaining": "Fixed independent review; coordinator scope/publication decision; platform presence and remaining dynamic wrappers unqualified"
   }
 }

@@ -1,5 +1,17 @@
 # Known issues and evidence gaps
 
+## Ten executable-path call sites — local hardening accepted
+
+Independent review1accepted the candidate; ownerapproved draft codepublication.
+Piinstallation/merge remain gated. Ten directcalls avoid inheritedPATH, while otherwrappers/shebangs
+and trusted installedbinary requirements remain outside scope. No claim that ten
+deployed vulnerabilities were found or that the existing Pi was changed.
+
+
+## Current — executable-path coverage remains bounded
+
+Updated 2026-12-07T11:56:37.536946Z. Ten previously needs-context calls have a local preventive candidate, not deployed vulnerability proof or hardware acceptance. Independent review/publication is pending; other dynamic wrappers and env shebangs retain PATH dependence and require the future installer launch contract. Dated device coverage/hash observations remain historical. Earlier unresolved-ten wording below describes the pre-candidate assessment. See [focused report](EXECUTABLE-PATH-HARDENING.md).
+
 ## Static analysis disposition — not233confirmed bugs
 
 Ten executable-path findings need launch-environment evidence before privileged

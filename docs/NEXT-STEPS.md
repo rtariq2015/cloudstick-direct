@@ -1,5 +1,36 @@
 # Next steps and priorities
 
+## Current — owner approved dedicated hardening draft publication
+
+Independent review1accepted the scoped ten-call source candidate. Ownerapproval
+covers onecommit/push/dedicateddraftPR basedon readinessPR6 only; no merge, installation
+or installerdevelopment. ActualPR/head/checkevidence is recorded aftercreation in
+GitHubmetadata. Allsource/tests/candidatepins unchanged; only approvalreceipt added.
+Earlier pendingapproval entries below are historical.
+
+
+## Current — hardening accepted; draft code-publication decision next
+
+The separate fixed Codex reviewer accepted the ten-call candidate, not a Pi install.
+54distinct worker tests passed; independent6passes/1temporaryfixtureblocked.
+Only code-publication approval is requested now: dedicated draftPR dependent onPR6,
+no merge/install/installer implementation. No further tests/reviews are needed for
+this factual review receipt; previous pending entries below are historical.
+
+
+## Current — ten-call local hardening candidate awaits code review
+
+The reporting-only assessment publication is complete in PR6 at b180ee7.
+The new isolated hardening candidate changes ten direct executable selections and
+required candidate hashes only; 54 distinct synthetic/regression tests passed.
+Fixed independent code review is next. Source publication requires separate
+authorization; no installer implementation or Pi changes have occurred.
+Earlier pending report/publication entries below are historical.
+
+## Current — local executable-path candidate awaits review
+
+Updated 2026-12-07T11:56:37.536946Z. Coordinator: independently review the exact staged candidate and its seven focused tests plus47existing regressions. Suggested owner prompt after acceptance: Review the focused hardening result before defining installer development scope. No code publication or installer execution is currently authorized. See [focused report](EXECUTABLE-PATH-HARDENING.md).
+
 ## Current — owner approved reporting-only publication
 
 The owner approved publication of the seven documentation files after both checks

@@ -9,7 +9,7 @@ from pathlib import Path
 
 VERSION='0.7'
 UNIT_MODES=(0o600,0o644,0o640,0o444)
-SHA04='09e370234ebf49613e6cee970417019fbdbaedd08eb56314fa468a9547927b94'
+SHA04='7a6e5a10c29565a622049e9837e2bc4db730c0606cc34d08cb887ed0d7790294'
 BASE=Path('/etc/systemd/system')
 ROOT=Path('/var/backups/cloudstick')
 WORK=ROOT/'storage-v07-rehearsal'
@@ -151,7 +151,7 @@ def systemd_test():
     need(props(u)['ActiveState']=='active','Fixture did not start')
     install_masks(w,BASE,(u,),0);reload();run('systemctl','stop',u)
     need(inactive_mask(u),'Fixture mask failed')
-    denied=subprocess.run(['systemctl','start',u],capture_output=True,timeout=30)
+    denied=subprocess.run(['/usr/bin/systemctl','start',u],capture_output=True,timeout=30)
     need(denied.returncode!=0 and inactive_mask(u),'Masked start not rejected')
     j=restore_files(w,BASE,(u,),0);reload();run('systemctl','start',u)
     need(props(u)['ActiveState']=='active','Restored fixture did not start')
