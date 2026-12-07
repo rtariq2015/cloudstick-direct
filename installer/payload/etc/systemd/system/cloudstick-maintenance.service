@@ -13,5 +13,7 @@ PrivateTmp=true
 RuntimeDirectory=cloudstick-maintenance-state
 RuntimeDirectoryMode=0700
 RuntimeDirectoryPreserve=yes
+StateDirectory=cloudstick-maintenance
+StateDirectoryMode=0700
 UMask=0077
 MemoryMax=64M

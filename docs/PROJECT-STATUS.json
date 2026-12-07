@@ -1,19 +1,30 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T18:43:12.716290Z",
+  "updated_at": "2026-12-07T19:30:09.631020Z",
   "development": {
-    "milestone": "Native Rclone local qualification independently accepted",
-    "overall_status": "Fixed Sol high read-only review1/2 ACCEPTED exact9-path tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Worker12pytest cases and3native demo commands retained; independent17in-memory cases/identity/renderer/diff passed, no native rerun. Ruff clean/Bandit2LOW fixed subprocess notices; structural Trail fresh/optional prose absent. Coordinator adds factual acceptance/status receipts only before authorized dedicated draft publication. No production source-view, Google/backend/OAuth, scheduling/website/Pi/device acceptance. Current-device update remains on hold; custom catalogue unused, old counters preserved.",
+    "milestone": "Authenticated backup preferences source independently accepted",
+    "overall_status": "Fixed primary Sol high read-only review1/2 ACCEPTED exact14-path tree42612636eb7091bf9c6d000e6db6859e274ff2ab without blocking source defects. Independent60actual-helper/request and18SCRIPT assertions plus scope/hash/AST/unit/provenance/renderer/diff checks pass; worker88cases/86subtests/25property examples retained with3overlapping final rechecks, not91distinct cases. Candidate-only local-maintenance preferences/status, uploads disabled; exactly2StateDirectory directives preserve nonroot sandbox. Ruff28/Bandit12 inherited/test-context findings retained, not clean. Coordinator factual acceptance receipts only precede same-draftPR8 update. No deployment/provider/OAuth/source acquisition/active scheduler or phone remote-maintenance capability.",
     "source_version": {
-      "git_sha": "9759634eadc938b9724c53764a8c80e910624f81",
-      "sha_semantics": "Verified merged main at report preparation; exact accepted candidate is staged separately. Actual publication commit is recorded in PR metadata and coordination state afterward.",
+      "git_sha": "cf861dabbe0d8cdac57b5305e078e806c16d7af7",
+      "sha_semantics": "Last verified published draftPR8 commit at report preparation; exact new settings candidate independently accepted, factual receipts follow. Actual updated head is recorded in GitHub PR metadata/coordination state after push.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
+      {
+        "number": 8,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/8",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/direct-rclone-local-20261207",
+        "verified_head_sha": "cf861dabbe0d8cdac57b5305e078e806c16d7af7",
+        "checks_at_verified_head": "Prior published cf861da: CodeRabbit draft-not-reviewed comment; no approval, no formal reviews/check rollup. New settings update head/checks recorded after push."
+      },
       {
         "number": 7,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/7",
@@ -88,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Coordinator prepares authorized sanitized dedicated draft; local qualification/review complete."
+      "Coordinator prepares accepted source and factual receipts for same draftPR8 update."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -117,7 +128,8 @@
       "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
       "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
       "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action.",
-      "Direct Rclone laptop fixture proof:12 passed; checksum copy/history/check, same-size corruption, path admission and modeled timeout. No production payload changes."
+      "Direct Rclone laptop fixture proof:12 passed; checksum copy/history/check, same-size corruption, path admission and modeled timeout. No production payload changes.",
+      "Local source-only settings candidate: exact schema/revision guarded private atomic persistence, existing maintenance auth/control boundary, disabled/honest readiness and local-only website preferences; two StateDirectory directives. Not installed or independently accepted."
     ],
     "component_status": [
       {
@@ -194,11 +206,17 @@
         "component": "Status/tests/reviews",
         "status": "Consolidation complete;135 local tests passed/1 root-only skip;49 payload files read.",
         "remaining": "Source review, local tests and historical physical work remain separate evidence. Historical bot reviews are not fresh approval."
+      },
+      {
+        "component": "Cloud backup preferences",
+        "status": "Local source candidate: authenticated save/read/revision persistence and local-only panel; public maintenance remains disabled. Fixed independent review pending.",
+        "remaining": "No provider, schedule activation, source acquisition, uploads or live-state acceptance; StateDirectory deployment checks required."
       }
     ],
     "remaining_work": [
-      "Independent review; conditional sanitized draft publication by coordinator.",
-      "Separately authorized stable read-only source admission covering entire transfer; production/cloud retry/hash/version qualification and thin settings/status integration remain proposed."
+      "Publish independently accepted settings/status source plus factual receipt to existing draftPR8, no merge.",
+      "Production source admission throughout transfer, Drive/OAuth/native provider/history behavior and active scheduler still unimplemented/unqualified.",
+      "Future exact deployment must verify systemd/version/effective unit and absent-or-expected private path ownership/content/links before any start; no Pi access authorized."
     ],
     "new_audit_findings": [
       {
@@ -366,6 +384,17 @@
         "scope": "Direct Rclone local fixture tests/test_rclone_backup.py at uncommitted candidate based9759634",
         "passed": 12,
         "skipped": 0
+      },
+      {
+        "scope": "Settings scope blocker report only: no application changes or app/native tests; renderer/diff/unchanged-source verification only"
+      },
+      {
+        "scope": "Settings/status local source: actual maintenance/config/auth/error/concurrency/unit tests, existing maintenance regressions, provenance49, offline actual SCRIPT desktop/mobile; 25property examples; final3browser/provenance rechecks after SCRIPT spacing",
+        "passed": 88,
+        "skipped": 0,
+        "subtests_passed": 86,
+        "command": "pytest tests/test_cloud_backup_settings.py tests/test_cloud_backup_browser.py tests/test_maintenance_accepted_job.py tests/test_maintenance_responsiveness.py tests/test_provenance.py -q",
+        "limits": "Synthetic local only; no live systemd/sandbox/provider/device acceptance. Accepted native12 unchanged/not rerun."
       }
     ],
     "test_refresh": {
@@ -1235,6 +1264,14 @@
         "reviewed_sha": "9880f40897a8039c36683e8ba903dfff12c37e18",
         "result": "ACCEPTED no scoped blockers. Independent17in-memory cases/identities/renderer/diff pass; worker12pytest/3native commands retained separately. Ruff clean; Bandit2LOW B404/B603. Native fixture not rerun. Only bounded laptop fixture qualification and authorized sanitized draft publication; no provider/Pi/full feature acceptance.",
         "sha_semantics": "Exact candidate tree, not commit; later coordinator edits only factual receipts"
+      },
+      {
+        "reviewer": "Thin Rclone settings primary independent review1/2",
+        "reviewed_sha": "42612636eb7091bf9c6d000e6db6859e274ff2ab",
+        "sha_semantics": "Exact staged tree, not commit; coordinator factual receipts only afterward",
+        "finished_at": "2026-12-07T19:28:24.097902+00:00",
+        "model_effort": "gpt-6.1-sol high, read-only/approvalnever, header/argv verified",
+        "result": "ACCEPTED no blocking source defects for same-draft update. Independent60helper/request+18SCRIPT assertions; exact14paths/AST/unit/49facts/3candidate hashes/r1preservation/renderer/diff verified. Worker88cases with86subtests/25examples and3overlapping rechecks retained. Ruff28/Bandit12 contextual findings; Python-only Trail structure/prose absent. Service identity/ancestors/one process assumed; real systemd/path/Drive/source/scheduler/Pi acceptance excluded."
       }
     ],
     "defects_and_blockers": [
@@ -1244,18 +1281,19 @@
       "Statictriagecompleted; tenPATHtrust contextgaps beforeprivilegedqualification. FormalreviewreportingBLOCKEDverdicts retained; ownerapproved reporting-onlypublication withoutthirdreview. No sourcefixes or bugfreeclaim.",
       "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each.",
-      "Stable production read-only source view and Google backend behavior unqualified; fixture proof is not finished cloud feature."
+      "Stable production read-only source view and Google backend behavior unqualified; fixture proof is not finished cloud feature.",
+      "Settings source candidate awaiting fixed independent review; StateDirectory live compatibility/directory state unknown. Ruff28notices=25inherited production+3test-only bounded exec; Bandit12inherited=10LOW+2MEDIUM legacy tmp paths, no new helper notices or suppressions."
     ],
     "required_owner_approvals": [
-      "PR6/PR7 ordered merges already completed; no further approval requested for that historical package.",
-      "This accepted local qualification has draft-publication authority only. New merge, production source admission, Google authorization/transfers, Pi/service/scheduling/website integration need separate approved scope."
+      "PR6/PR7 ordered merges already completed; historical package unchanged.",
+      "Local source-only settings and exact persistence amendment authorized; coordinator may update existing draftPR8 after independent acceptance. Merge, deployment, Pi/service/state writes, cloud authorization/transfers and scheduling activation remain separately gated."
     ],
-    "next_action": "Publish one sanitized dedicated draft with accepted code/tests and factual review receipt; then owner reviews proposed next integration scope.",
-    "suggested_owner_prompt": "Review the native Rclone qualification draft; choose the next bounded safe-source/settings integration scope. No production change is requested by the draft.",
+    "next_action": "Update same draftPR8 with accepted source; owner reviews source/UI and next safe-source/provider scope. No automatic merge or production operation.",
+    "suggested_owner_prompt": "Review draftPR8 preferences/status changes and remaining source/Drive setup requirements; no deployment is requested by the draft.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused.",
+    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2676,6 +2714,20 @@
       "owner_approval": "Explicit owner chat I approve for codepublicationonly",
       "merge_authorized": false,
       "deploy_authorized": false
+    },
+    "cloud_backup_settings": {
+      "state": "local_source_candidate_review_pending",
+      "prior_stop": "Resolved source-only by coordinator service-owned StateDirectory amendment; r1 evidence retained.",
+      "preferences_only": true,
+      "uploads_enabled": false,
+      "scheduler_active": false,
+      "destination_connected": false,
+      "source_admission": "unqualified",
+      "last_verified_upload": null,
+      "native_harness_changed": false,
+      "independent_review": "pending",
+      "production_installed": false,
+      "device_maintenance": "on hold"
     }
   },
   "operational_health": {

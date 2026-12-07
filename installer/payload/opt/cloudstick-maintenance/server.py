@@ -1,13 +1,17 @@
 import hashlib
 import hmac
 import json
+import os
+import re
 import secrets
-import socket
 import select
+import socket
+import stat
 import subprocess
-import time
 import threading
+import time
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 AUTH = json.loads(Path(
     "/opt/cloudstick-maintenance/auth.json"
@@ -28,6 +32,164 @@ START_ALLOWED = {
 
 state_lock = threading.RLock()
 active_job = None
+
+# Preferences only: no provider, timer, source path or upload dispatch.
+CLOUD_BACKUP = Path("/var/lib/cloudstick-maintenance/cloud-backup.json")
+CLOUD_BACKUP_LIMIT = 2048
+
+
+def cloud_backup_preferences(value):
+    fields = {"destination_alias", "destination_folder", "timezone", "daily_time",
+              "schedule_requested"}
+    if not isinstance(value, dict) or set(value) != fields:
+        raise ValueError("Invalid preferences")
+    alias, folder, zone, daily = (value[k] for k in (
+        "destination_alias", "destination_folder", "timezone", "daily_time"))
+    if not isinstance(alias, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,31}", alias):
+        raise ValueError("Invalid destination alias")
+    if (not isinstance(folder, str) or not 1 <= len(folder) <= 128
+            or len(folder.split("/")) > 4
+            or any(part in (".", "..") or not re.fullmatch(
+                r"[A-Za-z0-9][A-Za-z0-9 _.-]{0,63}", part) for part in folder.split("/"))):
+        raise ValueError("Invalid destination folder")
+    if (not isinstance(zone, str) or len(zone) > 64
+            or not re.fullmatch(r"[A-Za-z0-9_+-]+(?:/[A-Za-z0-9_+-]+){0,2}", zone)
+            or (zone != "UTC" and "/" not in zone)):
+        raise ValueError("Select an IANA timezone")
+    try:
+        ZoneInfo(zone)
+    except ZoneInfoNotFoundError as exc:
+        raise ValueError("Unknown IANA timezone") from exc
+    if not isinstance(daily, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", daily):
+        raise ValueError("Select a daily HH:MM time")
+    if type(value["schedule_requested"]) is not bool:
+        raise ValueError("Invalid schedule preference")
+    return {k: value[k] for k in sorted(fields)}
+
+
+def cloud_backup_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate field")
+        result[key] = value
+    return result
+
+
+def cloud_backup_metadata(info, directory=False):
+    expected_mode = 0o700 if directory else 0o600
+    expected_type = stat.S_ISDIR if directory else stat.S_ISREG
+    if (not expected_type(info.st_mode) or stat.S_IMODE(info.st_mode) != expected_mode
+            or info.st_uid != os.geteuid() or info.st_gid != os.getegid()
+            or (not directory and (info.st_nlink != 1 or info.st_size > CLOUD_BACKUP_LIMIT))):
+        raise ValueError("Unsafe settings metadata")
+
+
+def cloud_backup_read(directory):
+    try:
+        expected = os.stat(CLOUD_BACKUP.name, dir_fd=directory, follow_symlinks=False)
+    except FileNotFoundError:
+        return None
+    cloud_backup_metadata(expected)
+    fd = os.open(CLOUD_BACKUP.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                 dir_fd=directory)
+    try:
+        before = os.fstat(fd)
+        cloud_backup_metadata(before)
+        if (before.st_dev, before.st_ino) != (expected.st_dev, expected.st_ino):
+            raise ValueError("Settings changed before read")
+        raw = os.read(fd, CLOUD_BACKUP_LIMIT + 1)
+        after = os.fstat(fd)
+        if len(raw) > CLOUD_BACKUP_LIMIT or any(
+                getattr(after, field) != getattr(before, field) for field in (
+                    "st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink",
+                    "st_size", "st_mtime_ns", "st_ctime_ns")):
+            raise ValueError("Settings changed during read")
+        value = json.loads(raw, object_pairs_hook=cloud_backup_object)
+        if (not isinstance(value, dict) or set(value) != {"schema_version", "revision", "preferences"}
+                or type(value["schema_version"]) is not int or value["schema_version"] != 1
+                or type(value["revision"]) is not int or not 1 <= value["revision"] <= 2147483647):
+            raise ValueError("Invalid stored settings")
+        value["preferences"] = cloud_backup_preferences(value["preferences"])
+        return value
+    finally:
+        os.close(fd)
+
+
+def cloud_backup_status(value):
+    return {"configured": value is not None,
+            "revision": value["revision"] if value else 0,
+            "preferences": value["preferences"] if value else None,
+            "readiness": {"destination_connected": False, "source_admission": "unqualified",
+                          "scheduler_installed": False, "scheduler_active": False,
+                          "uploads_enabled": False, "last_verified_upload": None,
+                          "verified_file_count": None},
+            "copy_policy": "same-path incremental copy; retain destination-only files",
+            "previous_versions": "native per-job history proposed; not activated"}
+
+
+def cloud_backup_request(data):
+    save = data["action"] == "cloud-backup-save"
+    fields = {"action", "session", "preferences", "expected_revision"} if save else {"action", "session"}
+    if set(data) != fields:
+        return 400, {"message": "Unrecognized settings fields"}, None
+    try:
+        if save:
+            preferences = cloud_backup_preferences(data["preferences"])
+            revision = data["expected_revision"]
+            if type(revision) is not int or not 0 <= revision < 2147483647:
+                raise ValueError("Invalid expected revision")
+    except ValueError as exc:
+        return 400, {"message": str(exc)}, None
+    # Fixed unit identity and trusted root-managed /var/lib ancestors; one service
+    # process plus state_lock serializes cooperating writers, not hostile root.
+    with state_lock:
+        directory = None
+        temporary = None
+        try:
+            directory = os.open(CLOUD_BACKUP.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            cloud_backup_metadata(os.fstat(directory), directory=True)
+            current = cloud_backup_read(directory)
+            if save:
+                if revision != (current["revision"] if current else 0):
+                    return 409, {"message": "Preferences changed; reload before saving"}, None
+                value = {"schema_version": 1, "revision": revision + 1, "preferences": preferences}
+                raw = (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+                if len(raw) > CLOUD_BACKUP_LIMIT:
+                    raise ValueError("Settings too large")
+                candidate = ".cloud-backup-" + secrets.token_hex(16)
+                fd = os.open(candidate, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                             0o600, dir_fd=directory)
+                temporary = candidate
+                try:
+                    os.fchmod(fd, 0o600)
+                    with os.fdopen(fd, "wb", closefd=False) as target:
+                        target.write(raw)
+                        target.flush()
+                        os.fsync(fd)
+                    cloud_backup_metadata(os.fstat(fd))
+                finally:
+                    os.close(fd)
+                os.replace(temporary, CLOUD_BACKUP.name, src_dir_fd=directory, dst_dir_fd=directory)
+                temporary = None
+                os.fsync(directory)
+                current = value
+            result = cloud_backup_status(current)
+            result["message"] = ("Preferences saved; automatic uploads not activated" if save
+                                 else "Preferences only; uploads disabled")
+            return 200, result, None
+        except (OSError, ValueError, RecursionError):
+            # A failed directory fsync can follow replacement: never claim save
+            # success or blindly replay; reload/reconcile the current revision.
+            return 503, {"message": "Settings state unavailable; reload before retrying"}, None
+        finally:
+            if temporary is not None and directory is not None:
+                try:
+                    os.unlink(temporary, dir_fd=directory)
+                except OSError:
+                    pass
+            if directory is not None:
+                os.close(directory)
 
 def read_state(name, default):
     with state_lock:
@@ -139,6 +301,9 @@ def request(data):
         }, None
 
 
+
+    if action in ("cloud-backup-settings", "cloud-backup-status", "cloud-backup-save"):
+        return cloud_backup_request(data)
 
     if action == "support":
         return 200, {"authorized": True}, None

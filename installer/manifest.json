@@ -60,7 +60,7 @@
     "mode": 420
   },
   "etc/systemd/system/cloudstick-maintenance.service": {
-    "sha256": "d5ee894eadc305f17c422bd6c1b867a9cf53cee6032552eee1fa88497188247b",
+    "sha256": "6f6ab97c13f0143c22a75b42aed40725ffb1b285f3eaebe3f924768843ed2098",
     "mode": 420
   },
   "etc/systemd/system/cloudstick-maintenance.socket": {
@@ -72,7 +72,7 @@
     "mode": 420
   },
   "home/pi/cloudstick-direct-v2/server.py": {
-    "sha256": "3f019348f60be3c313a4322866dba88c1cdca3d9b0603ccede7e43958dd2a823",
+    "sha256": "260c4ec18907ccdbb7fcfe17275acf25985bd23f397c67c844a46b4d27f726ca",
     "mode": 420
   },
   "opt/cloudstick/desktop_mode.py": {
@@ -104,7 +104,7 @@
     "mode": 420
   },
   "opt/cloudstick-maintenance/server.py": {
-    "sha256": "c299882445b34114c27aba0c61a288e5c52f803695d86696508f4cb767f7a8af",
+    "sha256": "7574eeace6c35dc1487b6b21f1c9ba4b5a7517596fe17eb53e43f8edc7fe9e8a",
     "mode": 420
   },
   "opt/cloudstick-storage/CloudStick_Storage_Stage04.py": {

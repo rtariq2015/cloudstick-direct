@@ -1,5 +1,19 @@
 # Project changelog
 
+## Backup preferences source independently accepted
+
+2026-12-07T19:30:09.631020Z — Primary fixed Sol high read-only review1/2 ACCEPTED exact tree42612636eb7091bf9c6d000e6db6859e274ff2ab for same-draftPR8 update. Independent60helper/request+18SCRIPT assertions and14path/hash/AST/unit/49originalfacts/3candidatehash checks pass; worker88cases/86subtests/25property examples and3overlapping rechecks retained. Ruff28/Bandit12 inherited/test-context findings remain. Only factual receipt docs changed after review. Preferences/local-only maintenance panel do not connect Drive or activate uploads/timer. No phone remote maintenance, source acquisition, systemd/Pi/provider/hardware acceptance. Future deployment refuses unexpected path metadata/content and needs separate authorization.
+
+## 2026-12-07T19:19:30.981868Z — Authenticated preferences local candidate
+
+Thin authenticated local maintenance preferences/readiness UI implemented as a local source candidate on draftPR8 basecf861da. Service persistence amendment resolves the earlier source contract: exactly two StateDirectory directives, service-owned0700parent/0600file. 88scoped tests/86subtests and25property examples pass; desktop/mobile mocked browser covers local settings and public controls disabled. No upload/provider/timer/source acquisition exists; source admission remains unqualified. Fixed independent review required before coordinator updates the same draft; no merge/deploy/Pi or live settings write. Payload/provenance49 verification passes; website nonSCRIPT AST and existing maintenance auth/repair bodies preserved. Ruff/Bandit inherited/contextual notices retained without suppression. Earlier permission stop below is historical, resolved for source by coordinator amendment, not live installation. Existing native harness/test bytes unchanged and not rerun; custom catalogue/old counters preserved. Next: Coordinator fixed independent review of staged settings candidate with existing worker evidence and r1 preservation proofs; publish only accepted sanitized scope to existing draftPR8.
+
+
+## 2026-12-07T19:05:57.188312Z — Settings persistence blocked before application edits
+
+Accepted native-copy qualification remains published in open draftPR8 atcf861da. New local settings increment stopped before application edits: maintenance runs as cloudstick-maint with ProtectSystem=strict, incompatible with proposed root-owned0700 persistent directory and no writable persistent service path. Exact source-only service/ownership amendment required; no upload/UI settings capability delivered. Existing unit has only /run RuntimeDirectory; adding the proposed tmpfiles entry cannot resolve persistent access. Next: Review source-only amendment for existing maintenance service persistent writable directory and ownership contract; no application implementation until dependency is resolved. No application/native tests, commit/push, service/config/Pi/cloud effects. Existing native harness unchanged; old counters preserved.
+
+
 ## Native Rclone local qualification accepted
 
 2026-12-07T18:43:12.716290Z — Fixed independent Sol high read-only review1/2 ACCEPTED exact tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Independent17memory checks and scope/identity/renderer/diff passed; worker12pytest/3native demo commands retained, no native rerun. Ruff clean/Bandit2LOW, structural Trail fresh/optional prose absent. Only factual receipt/status cleanup after review. Dedicated sanitized draft authorized; no merge or cloud/Pi access. Historical PR6/7 merge approval field reconciled as completed.

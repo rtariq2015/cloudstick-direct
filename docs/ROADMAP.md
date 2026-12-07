@@ -1,5 +1,19 @@
 # Focus and roadmap
 
+## Backup preferences source independently accepted
+
+2026-12-07T19:30:09.631020Z — Primary fixed Sol high read-only review1/2 ACCEPTED exact tree42612636eb7091bf9c6d000e6db6859e274ff2ab for same-draftPR8 update. Independent60helper/request+18SCRIPT assertions and14path/hash/AST/unit/49originalfacts/3candidatehash checks pass; worker88cases/86subtests/25property examples and3overlapping rechecks retained. Ruff28/Bandit12 inherited/test-context findings remain. Only factual receipt docs changed after review. Preferences/local-only maintenance panel do not connect Drive or activate uploads/timer. No phone remote maintenance, source acquisition, systemd/Pi/provider/hardware acceptance. Future deployment refuses unexpected path metadata/content and needs separate authorization.
+
+## Direct-copy preferences local candidate (2026-12-07)
+
+Authenticated local settings/readiness and the exact service-owned StateDirectory
+amendment are implemented locally; fixed independent review precedes any update to
+existing draftPR8. Preferences do not connect a destination or activate uploads or
+scheduling. Production stable source admission, target systemd/state-directory
+verification and all live operations remain separately gated. Earlier persistence
+scope stop is preserved as history. See [current status](PROJECT-STATUS.md) and
+[feature contract](../tools/rclone_backup/README.md).
+
 ## Native Rclone local qualification accepted
 
 2026-12-07T18:43:12.716290Z — Fixed independent Sol high read-only review1/2 ACCEPTED exact tree9880f40897a8039c36683e8ba903dfff12c37e18 with no blockers. Independent17memory checks and scope/identity/renderer/diff passed; worker12pytest/3native demo commands retained, no native rerun. Ruff clean/Bandit2LOW, structural Trail fresh/optional prose absent. Only factual receipt/status cleanup after review. Dedicated sanitized draft authorized; no merge or cloud/Pi access. Historical PR6/7 merge approval field reconciled as completed.
