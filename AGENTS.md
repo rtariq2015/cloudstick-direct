@@ -12,6 +12,12 @@ no deep/network summaries, init/hooks, learning writes or cache/source staging.
 Unknown source stays excluded pending separate allowlist/privacy approval. This
 selection policy grants no SSH, privileged read, source export or device authority.
 
+Resolve each historical file's public_commit override and checksum observation date
+from SOURCE-MAP before using its graph answer. The44file historical view includes
+an older maintenance version from a different commit; current/development maintenance
+code and the five excluded public counterparts are references only. See
+docs/COVERAGE-MATRIX.md for parsed/present/excluded layers and explicit limits.
+
 ## Existing-agent SSH context readiness
 
 Before an explicitly approved SSH task, run `python3 -B tools/ssh_context.py --check`

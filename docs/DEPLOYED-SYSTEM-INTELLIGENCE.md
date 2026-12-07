@@ -1,5 +1,66 @@
 # Deployed-source intelligence preparation
 
+## Current — maximum safe local coverage accepted; static findings next
+
+The44counterpart historical view and coverage matrix passed final bounded provenance
+verification2/2.25Python files are indexed;19supporting counterparts are present but
+not parsed. Fiveknown deployed variants and unclassified extras remain excluded.
+Current-device completeness is unknown. Metadata/checksum investigations are closed;
+no new Pi reads or source export are planned. Next: read-only assessment of retained
+Ruff/Bandit findings on unchanged sanitized public code, not fixes or installer execution.
+Earlier next-step/approval-pending entries below are historical.
+
+
+## Current — maximum safely eligible local historical view
+
+The local view now has44public counterparts:38dated public-equal and6historical
+public-equal. Only the already identified old maintenance blob was added; existing43
+bytes are unchanged. Its public commit a4ff66502169e34b28842e79f05e542730ebdffc and
+6266-byte Git blob f9985da85c927c7fdc2aa0b1c80cf18f88078c11 match the retained
+2026-12-06T01:47:22.858787+00:00 inventory evidence. This is historical equality,
+not a current protected-file read. Five deployed variants remain excluded.
+
+One bounded structural refresh succeeded first attempt:25Python files/312nodes/967edges,
+1new parse and24cached replays. Freshness and maintenance functions/imports/callers
+plus an existing backup query passed.19other eligible files are present, not parsed.
+No deep/LSP/network/learning/init/hooks were used; DO_NOT_TRACK=1 CI=1 and private
+TRAIL_HOME/explicit source/cache were set. Initial first-build uncertainty remains.
+See [all49path evidence layers](COVERAGE-MATRIX.md) and [structured matrix](COVERAGE-MATRIX.json).
+
+Use historical source root <private-dsi-root>/historical-public-snapshot, graph root
+<private-dsi-root>/index/graft, and TRAIL_HOME=<private-dsi-root>/index/.trail-home.
+Resolve each SOURCE-MAP public_commit override and observation date; the old maintenance
+file has a different commit from the43base. Development uses the authorized checkout
+and its separately bound fresh graph. Excluded components and later public maintenance
+code are development REFERENCES ONLY, never silently deployed-source substitutes.
+Private INDEX-BINDINGS.json records concrete bindings; this document discloses no host
+or control endpoint.
+
+Reproduction: in a fresh private reconstruction, use the unchanged public
+tools/deployed_snapshot.py reconstruct(repo, new_destination, saved43base_manifest)
+with private local-coverage-final-r1/base43-source-manifest.json. Then run the private
+local-coverage-final-r1/augment_maintenance.py once at its explicit bound paths. It
+verifies the single fixed public blob against public inventory, preserves43bytes and
+adds only that file with its own commit/date. It refuses an already augmented root.
+Do not pass the44mixed-commit manifest to the unchanged single-commit base builder.
+No generic tool change or private-source acquisition is implied.
+
+This completes maximum safely eligible LOCAL reconstruction in this scope, not full
+current-device source coverage or the entire DSI milestone. Unknown28regular/four
+directories and2tentative cache directories remain ineligible pending owner classification.
+Stopped hash-comparison preparation stays stopped; no commands/tests/history search
+were resumed. The [minimal3component source-access proposal](SOURCE-ACQUISITION-PROPOSAL.md)
+is planning only, with no raw mixed source export or sanitizer implementation. Next
+is the already-requested read-only Ruff/Bandit assessment of sanitized public app
+source; fixes and installer implementation are not inferred.
+
+## Historical metadata acceptance and previous43file preparation
+
+The following earlier records retain their dates and prior source/review scope.
+References to43files,6exclusions or pending approvals below describe that earlier
+state; the44file matrix above is the current LOCAL mapping. Accepted/consumed metadata
+receipts and exhausted correction budgets are unchanged and grant no further access.
+
 ## Current — approved metadata collection succeeded; source coverage partial
 
 At2026-12-07T04:48:51Z, the reviewed R3one-shot succeeded across three roots:

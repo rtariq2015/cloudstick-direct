@@ -542,3 +542,16 @@ candidate await coordinator review2/2; no third automatic cycle or owner executi
 approval implied. No source export, Pi/socket/auth operation, publication or app/installer
 change. Snapshot43 remains mixed-date public reconstruction; initial Trail upkeep
 uncertainty retained. See [scope and limits](DEPLOYED-SYSTEM-INTELLIGENCE.md).
+
+## 2026-12-07T05:06:04.306149Z — Maximum safely eligible LOCAL historical view44
+
+Added only the already-identified old public maintenance blob with per-file commit/date;
+existing43source bytes preserved.44public mappings=38dated+6historical;5deployed variants
+excluded. One necessary refresh passed:25Python files/312nodes/967edges;19nonparsed
+counterparts present. Freshness, six maintenance functions/nine imports/caller relations
+and existing backup query verified; prior tests reused, no broad tests/scanners.
+Current-device coverage remains partial; unknown28regular/fourdirs and2tentative caches
+stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/source
+export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
+read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
+See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
