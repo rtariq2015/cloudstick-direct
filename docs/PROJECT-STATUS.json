@@ -21,7 +21,7 @@
         "draft": false,
         "merged": true,
         "base_branch": "main",
-        "verified_head_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+        "verified_head_sha": "4997a4ad33c13ee22e7a1ec539ec8abbda881807",
         "checks_at_verified_head": "At PR head4997a4a, CodeRabbit check completed SKIPPED; no formal GitHub review, Pullfrog not invoked. Fixed independent review2/2 accepted exact tooling tree; skip is not bot approval.",
         "merge_commit_sha": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
         "merged_at": "2026-12-07T00:28:18Z"
