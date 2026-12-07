@@ -1,5 +1,17 @@
 # CloudStick Direct working rules
 
+## Deployed-source index selection
+
+For deployed-source questions use the separately bound private snapshot/index and
+SOURCE-MAP evidence classes described in docs/DEPLOYED-SYSTEM-INTELLIGENCE.md.
+Development questions use the development checkout/index. Never silently substitute
+public candidate code for a differing deployed hash or historical evidence for current
+device state. Require freshness and exact source mapping; disclose parser/relation
+gaps. Use DO_NOT_TRACK=1, CI=1, invocation-local TRAIL_HOME and explicit root/cache;
+no deep/network summaries, init/hooks, learning writes or cache/source staging.
+Unknown source stays excluded pending separate allowlist/privacy approval. This
+selection policy grants no SSH, privileged read, source export or device authority.
+
 ## Existing-agent SSH context readiness
 
 Before an explicitly approved SSH task, run `python3 -B tools/ssh_context.py --check`

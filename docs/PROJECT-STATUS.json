@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T03:43:28.490866Z",
+  "updated_at": "2026-12-07T04:50:13.340829Z",
   "development": {
-    "milestone": "Verified readiness draft PR6 published; owner review pending",
-    "overall_status": "ShellCheck0.12.0/Bats1.14.0 scoped integration independently accepted; existing five tools preserved. Dated device snapshot:43of49files hashed,38GitHub matches and5known variants,6protected; unknown shallow entries unclassified. Existing-agent passwordless SSH probe and actual Orca-restart local recovery passed without credentials/settings/Pi changes. DecisionGate idle-turn button-only continuation failed; mobilechat/livewait fallback only. Gitleaks inactive/off roadmap. No production application edits, merge or release.",
+    "milestone": "CD-DSI metadata collected; deployed-source coverage remains partial",
+    "overall_status": "Owner-approved R3metadata one-shot succeeded at2026-12-07T04:48:51Z. Three roots complete,51entries scanned/17known paths excluded; additional28regular entries and6directories. Two directories tentatively cache;28regular/four directories remain unknown. No contents or unknown names exported. Independent final review2/2 accepted collector/configuration; live result schema-validated/coordinator reconciled, not separately independently reviewed. Historical43public-blob reconstruction/Python24file index is not complete current deployed source. No Pi files/services/settings changed.",
     "source_version": {
-      "git_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
-      "sha_semantics": "Verified published candidate commit at preparation of this reporting-only update. Resolve this reporting commit from PR head/file history. Application payload unchanged from main d5923fce98144333bfbabea52fdefd039aaac335.",
+      "git_sha": "aeff408563136cf180271163724d70062168caa1",
+      "sha_semantics": "Locally verified PR6 base at preparation; staged DSI candidate uncommitted/unpublished. No fresh remote verification or deployed equivalence implied.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/verified-readiness",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -76,8 +76,7 @@
       }
     ],
     "active_tasks": [
-      "Draft PR6 published with reviewed components and sanitized evidence; owner review/merge decision pending.",
-      "Next proposed work: bounded existing installer development for a spare SD card, not yet implemented or deployed."
+      "Assess smallest safe path for remaining unknown entries and excluded deployed variants; no new collection or elevated read currently authorized."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -101,7 +100,8 @@
       "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added.",
       "CD-PDI local preparation: retained ShellCheck/Bats bindings, synthetic tests, development-only Trail freshness/retrieval/consistency, private bounded collector and offline comparator; no production action.",
       "CD-PDI bounded baseline at2026-12-07T02:24:21Z:43hashes collected,38GitHub matches and5known variants;6protected paths,0missing. Twelve selected units nonfailed. ShellCheck/Bats scoped configuration independently accepted. No production mutations or repeated collection.",
-      "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged."
+      "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged.",
+      "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps."
     ],
     "component_status": [
       {
@@ -1169,6 +1169,14 @@
         "reviewer": "CodeRabbit",
         "reviewed_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
         "result": "NOT REVIEWED: draft PR skipped explicitly in bot comment; no approval. Pullfrog not invoked, no hosted Actions/check runs observed."
+      },
+      {
+        "reviewer": "DSI final fixed independent consultation2/2",
+        "reviewed_sha": "5ba586d3148b7caff4235646b4f45bd4713f6339",
+        "sha_semantics": "Exact reviewed local candidate tree; later coordinator factual reporting only",
+        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; launch verified",
+        "finished_at": "2026-12-07T04:15:48.772370Z",
+        "result": "ACCEPTED sanitized draft candidate and package for REQUESTING one owner-approved metadata collection; three collector methods/ten deadline phases, guarded check, pins/index/renderer/diffs passed. Four adapter regressions retained. No live operation or milestone completion."
       }
     ],
     "defects_and_blockers": [
@@ -1182,10 +1190,10 @@
     "required_owner_approvals": [
       "Owner approval required before merging PR6. Installer implementation, spare-device/hardware work and any release/production action need separate explicit scope."
     ],
-    "next_action": "Review draft PR6 and its evidence/limits; then authorize bounded existing-installer spare-SD development. Do not merge or deploy automatically.",
-    "suggested_owner_prompt": "Review PR6 and prepare the existing spare-SD installer milestone; preserve protected-file, DecisionGate, Fleet and authentication limits.",
+    "next_action": "Reuse successful metadata and source evidence; prepare a bounded privacy/access disposition for remaining source gaps, with elevated reads separately gated. No metadata replay or third collector correction.",
+    "suggested_owner_prompt": "Continue only approved local disposition work; request exact additional access if necessary.",
     "pi_modified": false,
-    "pi_activity": "Historical owner-approved read-only baseline at2026-12-07T02:24:21Z and one authorized SSH true probe at03:11UTC; no new Pi operation during consolidation. No production mutation.",
+    "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -2428,6 +2436,67 @@
       "verified_source_candidate_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
       "independent_check": "Accepted 26path tree7c43c63e4d7e01de9155d95c84e1c61cf26baed1;12component copies match reviewed hashes. Later factual reporting update only, no source review reset.",
       "hosted_checks": "At verified source head no Actions/status/check runs; CodeRabbit draft NOT REVIEWED, Pullfrog not invoked."
+    },
+    "deployed_system_intelligence": {
+      "status": "metadata_success_source_coverage_partial",
+      "report": "docs/DEPLOYED-SYSTEM-INTELLIGENCE.md",
+      "local_tests": "Correction2:3collector+4adapter-path regression methods pass, including10deadline-phase subcases and rejected-behavior reproductions. Prior9adapter and snapshot/index tests retained without rerun.",
+      "limits": "43public reconstructed files are mixed-date references;6exclusions remain. Metadata categories are tentative. Initial Trail background-upkeep uncertainty remains.",
+      "publication": "accepted source/configuration and factual results ready for draft update",
+      "adapter": "R3one-shot owner-approved in chat, consumed once, exit0; no replay or further invocation authorized",
+      "prior_scan_evidence": "Initial candidate Ruff1style/Bandit4low; not rerun for dependency completion.",
+      "review1": {
+        "verdict": "BLOCKED publication and metadata package",
+        "tree": "9d898d9badf7f5fbea128830d80e997926d55f83",
+        "package_sha256": "0a346f5e421f43e8cfad860854b3d585caf15834d6ce657e46df4733968eeb20",
+        "completed_utc": "2026-12-07T04:07:02.305881Z",
+        "findings": "High swallowed TimeoutError; Medium changed entry could leave root complete; unavailable metadata likewise incomplete."
+      },
+      "correction_cycle": 2,
+      "maximum_correction_cycles": 2,
+      "final_review": {
+        "status": "accepted scoped candidate and approval request only",
+        "tree": "5ba586d3148b7caff4235646b4f45bd4713f6339",
+        "package_sha256": "696e0cb4b83eae0559cbd66623be08fd9430d68ac25cb550377d8cbf6f530f67",
+        "execution": "Owner explicitly approved R3; single invocation consumed successfully",
+        "live_operations": 1
+      },
+      "metadata_observation": {
+        "schema_version": 1,
+        "observed_at_utc": "2026-12-07T04:48:51.115483+00:00",
+        "evidence_class": "read-only-shallow-metadata-no-content",
+        "operation_status": "success",
+        "roots_complete": 3,
+        "scanned_entries": 51,
+        "known_path_exclusions": 17,
+        "additional_regular_entries": 28,
+        "additional_directories": 6,
+        "categories": [
+          {
+            "kind": "directory",
+            "category": "cache",
+            "count": 2
+          },
+          {
+            "kind": "directory",
+            "category": "unknown-excluded",
+            "count": 4
+          },
+          {
+            "kind": "regular",
+            "category": "unknown-excluded",
+            "count": 28
+          }
+        ],
+        "content_bytes_collected": 0,
+        "unknown_names_exported": false,
+        "limits": [
+          "Name-pattern categories are tentative, not verified function or source eligibility.",
+          "Opaque IDs cannot correlate entries with older enumeration.",
+          "No recursive traversal, protected reads, source export or current-file hashes.",
+          "Successful metadata collection does not complete deployed-source indexing."
+        ]
+      }
     }
   },
   "operational_health": {

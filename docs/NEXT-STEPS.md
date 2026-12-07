@@ -1,5 +1,25 @@
 # Next steps and priorities
 
+## Current — approved metadata collection succeeded; source coverage partial
+
+At2026-12-07T04:48:51Z, the reviewed R3one-shot succeeded across three roots:
+51entries scanned,17known-path exclusions,28additional regular entries/sixdirectories.
+Two directories match a cache-name pattern;28regular entries/fourdirectories remain
+unknown. Names and contents were not exported. This is tentative metadata classification,
+not complete deployed-source inventory or indexing. No new protected reads/source
+export/Pi changes. Operation consumed once; no replay. Next assess the smallest safe
+source/privacy disposition; any elevated access needs exact owner approval. Earlier
+pending-approval/review paragraphs below retain their historical preparation context.
+
+
+## Current — DSI collection approval pending
+
+Final independent review2/2 accepted corrected candidate tree5ba586d3 and R3package
+for requesting ONE unprivileged metadata-only collection. Owner approval is pending;
+no connection, protected read or source export occurred. Rejected R2 stays blocked,
+correction2/review2 exhausted. Metadata categories do not establish source eligibility
+or complete deployed coverage. Older next-step entries below are historical.
+
 ## Published readiness draft
 
 [PR #6](https://github.com/rtariq2015/cloudstick-direct/pull/6) contains the reviewed
@@ -90,3 +110,36 @@ ShellCheck0.12.0 and Bats1.14.0 are installed in the retained native prefix, con
 Prepared private fixed49path hash/shallow-metadata/health package; no source export, app import/execution, privileged operation or live collection. Dated installed hashes are references, never current health. Exact GitHub main SHA/file comparison awaits coordinator read-only verification. Fleet1.5.1 required safe Pi integration unsupported per fixed architecture assessment; no Fleet config/pairing or adapter added. Independent review pending; no commit/push/merge. Gitleaks removed from active roadmap by owner; retained inactive privately, never invoked or made a publication gate. Existing installer roadmap remains proposed and unimplemented.
 
 Next: coordinator independently reviews exact staged tree and private package; resolves GitHub main comparison, then considers bounded read-only collection under current milestone authority.
+
+## 2026-12-07T03:54:57.280220+00:00 — Deployed-System Intelligence local candidate
+
+Local tooling/tests and index-selection rules prepared against PR6baseaeff4085.
+38dated and5historical public-equal blobs reconstructed;6excluded.
+No new Pi access or application/installer edits. Independent review, bounded transport
+adapter and exact metadata-package approval remain coordinator work. See
+[coverage and limits](DEPLOYED-SYSTEM-INTELLIGENCE.md). Prior reports below retain
+their historical scope; no new bot/independent approval or publication is claimed.
+
+## 2026-12-07T04:01:13.164200Z — DSI preparation dependencies completed locally
+
+Tentative metadata categorization now excludes exact original49paths from additional
+counts; names/contents stay private and categories never establish source eligibility.
+Private pinned one-shot adapter reuses accepted drain/resolver, verifies offline,
+and consumes a receipt before any connection; no live operation occurred.
+9metadata and9adapter tests passed; initial9results and unchanged snapshot/index
+evidence retained. Coordinator independent review and exact owner package approval
+are next; no publication/SSH/auth probe, source export, app/installer change or retry reset.
+The initial Trail background-upkeep uncertainty remains. See
+[coverage](DEPLOYED-SYSTEM-INTELLIGENCE.md).
+
+## 2026-12-07T04:11:18.936985Z — DSI review1 blocked; correction2 awaits final review
+
+Review1/2 BLOCKED exact tree9d898d9badf7f5fbea128830d80e997926d55f83 and R2package
+for swallowed deadline and detected-entry-change success propagation. Correction2/2
+propagates deadline to main failure and preserves changed/unavailable root states.
+7new regression methods passed, including10deadline-phase subcases and original-defect
+reproductions; previous adapter/snapshot/index evidence reused. R3package and corrected
+candidate await coordinator review2/2; no third automatic cycle or owner execution
+approval implied. No source export, Pi/socket/auth operation, publication or app/installer
+change. Snapshot43 remains mixed-date public reconstruction; initial Trail upkeep
+uncertainty retained. See [scope and limits](DEPLOYED-SYSTEM-INTELLIGENCE.md).
