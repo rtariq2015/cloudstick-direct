@@ -1,6 +1,17 @@
 # PR integration readiness
 
+## Final primary acceptance receipt
+
+Independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` for sanitized combined-candidate publication, with no blocking scoped findings. It independently verified53in-memory scenarios, both actual installed inventories with process execution mocked, ten official fixture links,17staged paths and all11original hardening hashes. Worker27distinct Python methods/Bats9/native persistence evidence was retained separately. Correction passes2/2 are exhausted. Acceptance applies to the combined stack only; parent PR6 alone remains incomplete. No merge, deployment, hardware or complete-security approval is conferred. Earlier pending language below records preparation before this completed review.
+
+
 Prepared 2026-12-07 from PR #6 head `b180ee71396d0e8d317c7d0e17466b183fec411e` and PR #7 source head `ba2286607e779b6ea4706a8c18d7fef51bc075f5`. Subsequent integration documentation is recorded by PR head and file history; these hashes identify the verified source, not this report's own commit.
+
+## Current combined-candidate supplement
+
+The subsequent CodeRabbit parent review returned11findings; Pullfrog completed the prior dependent head review using the owner's existing paid DeepSeek route, with no confirmed hardening defects and no approval. See the [complete disposition](SUPPLEMENTARY-REVIEW.md). Earlier cost uncertainty below describes preparation before the owner clarified the existing paid route; it is superseded by this receipt. No subscription or credential change was made.
+
+Five source/tooling corrections and six reporting corrections are carried in dependent PR7. Parent PR6 alone remains uncorrected; only the final reviewed combined stack can be called the completed integration. The merge package must preserve both source revisions, apply no production operations between merges, and stop on changed heads, conflicts or findings requiring unapproved work. The new exact candidate awaits primary Codex review; previous bot results are not acceptance of these corrections. Correction passes2/2 are exhausted.
 
 ## Dependency and primary acceptance
 

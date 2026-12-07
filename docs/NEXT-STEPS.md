@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Current — combined candidate accepted; exact-head owner merge decision
+
+The fixed Codex reviewer accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354`; source, pinned fixture metadata and all11hardening hashes verified. Publish the accepted candidate and factual receipt, then request the two final remote heads as one ordered merge package: PR6 first, ancestry check, retarget/check/merge PR7. Parent alone remains incomplete. No third correction loop, no Pi deployment. Then resume the existing bounded offline installer milestone. Earlier pending/current sections below are historical.
+
+
+## Current — final integration candidate awaits primary review
+
+The bounded correction is complete:27distinct Python methods, Bats9 and native persistence passed. Review the exact combined candidate once; no third implementation loop. If accepted, publish corrections and request owner approval for the two exact PR heads in order. Parent PR6 alone retains the reported issues; corrected integration requires dependent PR7. Pullfrog prior-head COMMENTED and CodeRabbit runSUCCESS are not approval of new corrections. See SUPPLEMENTARY-REVIEW.md. Earlier pending/current sections are historical.
+
+
 ## Current — ordered integration preparation
 
 PR6 b180ee7 precedes PR7 ba228660. Primary source hashes match accepted candidates. Complete supplementary review, then request owner approval for ordinary merge of PR6, ancestry verification, retargeting PR7 to main and final checks before PR7 merge. CI absence and bot draft skips are not approval. See [integration readiness](INTEGRATION-READINESS.md). Resume the existing offline installer floor after consolidation; all nine [future features](FUTURE-FEATURES.md) remain deferred. Earlier current/pending sections below are historical.

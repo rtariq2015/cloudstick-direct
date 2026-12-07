@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-07 — final combined integration accepted
+
+Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.
+
+
+## 2026-12-07 — supplementary findings addressed in combined candidate
+
+CodeRabbit parent review produced11findings; Pullfrog DeepSeek prior-head review found no confirmed hardening defect. Dependent candidate corrects five tooling/SSH issues plus six reporting issues, retains original eleven hardening hashes, and passes27distinct affected Python methods, Bats9 and fresh-process native persistence. Independent exact-candidate review is pending; no merge/Pi changes.
+
+
 ## 2026-12-07 — integration source verification and deferred proposals
 
 Verified PR6→PR7 ancestry, reviewed component/source/test/pin identity and current draft/CI/review limits without repeating application tests. Documented nine deferred features and a proposed owner merge package; no merges, installer implementation or Pi operations. See [integration readiness](INTEGRATION-READINESS.md) and [future proposals](FUTURE-FEATURES.md).

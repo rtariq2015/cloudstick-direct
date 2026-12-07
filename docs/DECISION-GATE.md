@@ -31,14 +31,16 @@ engine or global OS authorization mechanism. No Pi control is added.
    ONE native Orca operational waiter task for that exact ID. The waiter only calls
    get_decision/wait_decision and returns worker_done with the decision ID/outcome;
    it cannot approve, resolve, change scope or execute the protected action. Confirm
-   dispatch before yielding. Its worker_done wakes the coordinator using existing
-   orchestration; the coordinator then re-reads Decision Gate and the operation
-   receipt before acting. This uses one of the maximum two worker slots, no nested
+   dispatch before yielding. The worker_done handoff is not qualified for an ended
+   coordinator turn in this project. Until an actual end-to-end wake is recorded,
+   retain a live foreground wait or explicit owner chat, then re-read Decision Gate
+   and the operation receipt before acting. This uses one of the maximum two worker slots, no nested
    agents, daemon, new plugin or external messaging engine. Do not launch a third
    worker; free a slot or retain a foreground wait. Pending segments are not failed
    attempts and create no new card. Transient actual tool errors remain bounded to
    two; cancellation/runtime loss is recorded, never approval. A final answer may
-   promise continuation only when a verified live waiter task owns that exact ID.
+   promise unattended continuation only after that exact wake path has passed a
+   recorded end-to-end test; an active waiter alone is insufficient evidence.
 3. On a result, get_decision and verify decisionId, workspace, taskRef and the bound
    card/options. Only explicit decided/option/approved-option authorizes that exact
    scope. Rejection option, dismissal, missing/unknown/custom/ambiguous response,
@@ -62,7 +64,7 @@ new card or effects. Never replay completed or uncertain claimed operations.
 Plugin history may be pruned (default100) and asynchronous persistence may fail;
 canonical project state and operation receipts preserve consumed authorizations.
 
-Explicit mobile chat such as Approve <decisionId> or Reject <decisionId> is a
+Explicit mobile chat such as `Approve <decisionId>` or `Reject <decisionId>` is a
 supported owner-input route. An unqualified Approved applies only when one current,
 unambiguous exact request exists. Record chat origin, bound scope and message evidence.
 When available, mirror that explicit owner choice with the installed supported panel
@@ -90,8 +92,9 @@ prevent automatic duplicate execution, while uncertain effects need reconciliati
 
 Active-wait continuation, native-worker handoff and new-session record recovery
 are distinct. The plugin alone does not awaken an ended/crashed/offline chat.
-A running registered waiter can wake its coordinator via worker_done; if that
-worker/runtime is gone, session recovery must reconcile pending state before
+A worker_done handoff may resume an active coordinator, but wake after an ended
+turn remains unproven here. Use a live foreground wait or explicit owner chat; if
+the worker/runtime is gone, session recovery must reconcile pending state before
 continuing. No offline wake guarantee is claimed. Mobile chat input is supported as above;
 mobile access to the sidebar button is not assumed or independently established.
 

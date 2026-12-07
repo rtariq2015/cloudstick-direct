@@ -18,6 +18,18 @@
     "archive": "bats-core-1.14.0.tar.gz",
     "manifest_sha256": "af1c91718e85cbaa116a51b103e22b13b8c77573ff08315ea2bb1a5e2f8ff70b",
     "license": "MIT-style",
-    "prefix": "../final-tooling-extension/.devtools/native/bats-core-1.14.0"
+    "prefix": "../final-tooling-extension/.devtools/native/bats-core-1.14.0",
+    "fixture_symlinks": {
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/setup_file/setup_file1.bats": "setup_file.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/setup_file/setup_file2.bats": "setup_file.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/setup_file/setup_file3.bats": "setup_file.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/suite/parallel2.bats": "parallel1.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/suite/parallel3.bats": "parallel1.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/parallel/suite/parallel4.bats": "parallel1.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/suite/recursive_with_symlinks/subsuite": "../recursive/subsuite",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/suite/recursive_with_symlinks/test.bats": "../recursive/test.bats",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/suite_setup_teardown/pick_up_toplevel/folder1/setup_suite.bash": "../setup_suite.bash",
+      "bats-core-eb7f42f8d608ac693d7a4b67474f6714ea68cfc5/test/fixtures/suite_setup_teardown/pick_up_toplevel/folder2/setup_suite.bash": "../setup_suite.bash"
+    }
   }
 }

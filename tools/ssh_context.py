@@ -5,6 +5,8 @@ The returned path is private caller data. CLI output is deliberately allowlisted
 import argparse
 import json
 import os
+import re
+import shlex
 from pathlib import Path
 import socket
 import stat
@@ -39,6 +41,45 @@ def validate_socket(value):
         raise ContextError() from None
 
 
+def decode_manager_value(value):
+    """Decode systemd shell quoting as data, with no shell evaluation."""
+    try:
+        if value.startswith("$'"):
+            if not value.endswith("'"):
+                raise ValueError()
+            body = value[2:-1]
+            result = []
+            escapes = {'a': '\a', 'b': '\b', 'f': '\f', 'n': '\n',
+                       'r': '\r', 't': '\t', 'v': '\v', '\\': '\\',
+                       "'": "'", '"': '"', 's': ' '}
+            while body:
+                if body[0] == "'":
+                    raise ValueError()
+                if body[0] != '\\':
+                    result.append(body[0])
+                    body = body[1:]
+                    continue
+                match = re.match(r"\\(?:[abfnrtv\\'\"s]|[0-7]{3}|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})", body)
+                if not match:
+                    raise ValueError()
+                code = match.group()[1:]
+                result.append(escapes[code] if code in escapes else
+                              chr(int(code if code[0].isdigit() else code[1:],
+                                      8 if code[0].isdigit() else 16)))
+                body = body[len(match.group()):]
+            decoded = ''.join(result)
+        else:
+            words = shlex.split(value)
+            if len(words) != 1:
+                raise ValueError()
+            decoded = words[0]
+        if not decoded or '\0' in decoded:
+            raise ValueError()
+        return decoded
+    except (ValueError, OverflowError):
+        raise ContextError() from None
+
+
 def manager_socket():
     """Read manager registration with a fixed local bus, never inherited bus URLs."""
     runtime = Path('/run/user') / str(os.getuid())
@@ -56,7 +97,7 @@ def manager_socket():
                   if line.startswith(b'SSH_AUTH_SOCK=')]
         if len(values) != 1:
             raise ContextError()
-        return validate_socket(values[0])
+        return validate_socket(decode_manager_value(values[0]))
     except (OSError, UnicodeError, subprocess.SubprocessError):
         raise ContextError() from None
 

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T12:22:26.860745Z",
+  "updated_at": "2026-12-07T13:09:52.307786Z",
   "development": {
-    "milestone": "PR6 and dependent PR7 integration preparation; future proposals deferred",
-    "overall_status": "Published source heads verified in dependency order: PR6 b180ee7 then PR7 ba228660. Reviewed source/test/pin hashes preserved. Primary Codex hardening review accepted; CI absent and CodeRabbit draft skips are not approvals. Integration documentation and supplementary free public review are being prepared. No merge, installer execution or Pi change authorized by preparation.",
+    "milestone": "Combined PR6/PR7 candidate independently accepted; owner merge decision next",
+    "overall_status": "Independent Codex Sol high accepted exact combined tree f24a9db463598ec386cce9d3435a9b2c6847b354 with no scoped blockers. Dependent PR7 corrects all11source-checked CodeRabbit findings from parent PR6; parent alone remains incomplete. Worker27distinct Python methods/Bats9/native persistence passed; independent53memory scenarios and two actual inventory validations with process mocked passed. Original11hardening hashes preserved. Source correction passes2/2 exhausted. Publish accepted candidate and factual receipt, then exact-head owner approval for PR6\u2192PR7. No merge or Pi changes.",
     "source_version": {
-      "git_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
-      "sha_semantics": "Last verified published source commit at integration report preparation. Later documentation commit is resolved from PR head/file history; no self-referential commit hash is claimed.",
+      "git_sha": "cb20071b4691c67e263e8089366bea7e860688f0",
+      "sha_semantics": "Last verified published integration-documentation commit; final source/tooling corrections are staged separately pending primary review and publication. Current final publication SHA belongs in PR metadata/file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/executable-path-hardening",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -24,7 +24,7 @@
         "verified_head_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
         "verified_at": "2026-12-07T12:22:26.860745+00:00",
         "merged": false,
-        "checks_at_verified_head": "No CI/status/Actions or submitted review at initial integration verification; CodeRabbit explicitly skipped draft. Manual supplementary full review to be requested after documentation publication. Pullfrog not invoked because zero additional model cost unverified."
+        "checks_at_verified_head": "At cb20071 Pullfrog runSUCCESS and approvalFAILURE, review6221519734 COMMENTED/no confirmed hardening defects, DeepSeek-v4-pro; CodeRabbit rate-limited/NEUTRAL. New local tooling corrections not reviewed by that prior-head bot result."
       },
       {
         "number": 6,
@@ -35,7 +35,7 @@
         "head_branch": "rtariq2015/verified-readiness",
         "verified_head_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
         "verified_at": "2026-12-07T12:22:26.860745+00:00",
-        "checks_at_verified_head": "No CI/status/Actions or submitted review at initial integration verification; CodeRabbit explicitly skipped draft. Manual supplementary full review to be requested after documentation publication. Pullfrog not invoked because zero additional model cost unverified.",
+        "checks_at_verified_head": "At b180ee7 CodeRabbit runSUCCESS, actual review6221494973 COMMENTED with11findings. Parent-only findings remain; dependent final candidate carries corrections. No application CI Actions.",
         "merged": false
       },
       {
@@ -88,7 +88,7 @@
       }
     ],
     "active_tasks": [
-      "Finalize integration documentation and obtain eligible supplementary review against published heads."
+      "Publish accepted combined correction and verify exact remote heads, then request ordered owner merge approval."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -196,9 +196,9 @@
       }
     ],
     "remaining_work": [
-      "Classify actual supplementary review results without repeating successful tests.",
-      "Owner-approved merge package: PR6 to main, verify ancestry, retarget PR7 and verify unchanged head/diff before its merge.",
-      "Resume bounded offline installer scope after consolidation; future features remain deferred."
+      "Exact-head owner merge approval for both PRs together; parent-only tooling remains incomplete.",
+      "Under approval only: mark ready/merge PR6, verify ancestry, retarget/check/merge PR7; stop on changed heads/conflicts/unapproved findings.",
+      "Resume existing bounded offline installer milestone after consolidation; nine future features deferred; production work separately gated."
     ],
     "new_audit_findings": [
       {
@@ -1237,8 +1237,8 @@
     "required_owner_approvals": [
       "Exact-head ordered merge package remains unapproved. Production Pi changes, commissioning and deployment require separate approval."
     ],
-    "next_action": "Publish integration documentation, request CodeRabbit full review for each public PR, inspect actual results, then present exact-head owner merge package. No Pullfrog dispatch without verified no-additional-cost eligibility.",
-    "suggested_owner_prompt": "Review PR6 and PR7 integration readiness and exact final heads before authorizing the ordered merge package; no production deployment.",
+    "next_action": "Publish accepted combined candidate, collect actual remote heads/checks, then request exact-head owner approval for the ordered merge package. No further implementation loop or production deployment.",
+    "suggested_owner_prompt": "Approve the exact final PR6 and PR7 heads as one ordered integration package: PR6 first, then retarget/check/merge PR7; no Pi deployment.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2378,7 +2378,11 @@
         },
         "directories_observed": 6,
         "directories_protected": 3,
-        "limit": "28 regular entries and6directories outside the known path list are opaque and unclassified. They are not proven untracked application files. Unknown names/contents withheld; no recursion."
+        "limit": "28 regular entries and6directories outside the known path list are opaque and unclassified. They are not proven untracked application files. Unknown names/contents withheld; no recursion.",
+        "observed_at_utc": null,
+        "evidence_class": "historical-bounded-shallow-metadata",
+        "units": "entry counts",
+        "time_limit": "Original observation time is not recorded in this aggregate; later metadata collection time is not substituted. Not current device state."
       },
       "fleet": {
         "version": "1.5.1",
@@ -2574,7 +2578,7 @@
         "finished_utc": "2026-12-07T05:11:25.084619Z",
         "limits": "No newTrail/scans/tests/Pireads;44historicalview, notcurrentdevicecomplete"
       },
-      "followup": "Statictriage and bothcheckscompleted; reportingpublicationgatedpendingownerdisposition; no newsource/hashinvestigation."
+      "followup": "Static triage and both checks completed; owner-approved reporting-only publication completed in PR6 at b180ee7. Continue PR6/PR7 integration, then bounded installer roadmap; no new source/hash investigation or device access."
     },
     "static_findings_assessment": {
       "status": "assessment_complete_owner_approved_reporting_publication",
@@ -3230,7 +3234,7 @@
     "remaining": "Supplementary feedback and owner-approved ordered merge package; platform trust/dynamic wrappers outside scope"
   },
   "integration_readiness": {
-    "prepared_at": "2026-12-07T12:22:26.860745+00:00",
+    "prepared_at": "2026-12-07T13:03:28.716531Z",
     "source_heads": {
       "6": "b180ee71396d0e8d317c7d0e17466b183fec411e",
       "7": "ba2286607e779b6ea4706a8c18d7fef51bc075f5"
@@ -3240,14 +3244,36 @@
       7
     ],
     "source_identity_verified": true,
-    "primary_gate": "Independent Codex source acceptance retained with exact hash mapping; reporting-only exception disclosed",
+    "primary_gate": "ACCEPTED final combined tree f24a9db463598ec386cce9d3435a9b2c6847b354; no blocking scoped findings",
     "ci": "Absent at initial verification, not passed",
-    "coderabbit": "Draft skips; manual full review pending request",
-    "pullfrog": "Not invoked: additional model cost unverified",
+    "coderabbit": "PR6 b180ee7 COMMENTED with11findings, runSUCCESS; PR7 free-tier rate limit/NEUTRAL, no approval",
+    "pullfrog": "PR7 cb20071 COMMENTED, no confirmed hardening defects; DeepSeek-v4-pro existing paid route owner-confirmed; runSUCCESS/approvalFAILURE, no approval",
     "future_features": "Nine proposals documented; none implemented",
     "merge_authorized": false,
     "pi_operations": false,
     "report": "docs/INTEGRATION-READINESS.md",
-    "documentation_check": "Accepted bounded Luna low read-only check, 20261207T123422Z-readonly-check-0b44b2b2; 11 hashes and documentation/privacy/merge boundaries passed. No source test rerun."
+    "documentation_check": "Accepted bounded Luna low read-only check, 20261207T123422Z-readonly-check-0b44b2b2; 11 hashes and documentation/privacy/merge boundaries passed. No source test rerun.",
+    "correction": {
+      "implementation_passes": 2,
+      "maximum_passes": 2,
+      "distinct_python_methods": 27,
+      "bats_distinct": 9,
+      "native_persistence": "passed",
+      "eleven_hardening_hashes": "unchanged",
+      "primary_review": "ACCEPTED exact combined candidate; publication/merge effects remain distinct",
+      "parent_alone_corrected": false
+    },
+    "supplementary_report": "docs/SUPPLEMENTARY-REVIEW.md",
+    "final_primary_review": {
+      "tree": "f24a9db463598ec386cce9d3435a9b2c6847b354",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "finished_utc": "2026-12-07T13:08:29.575603+00:00",
+      "independent_memory_scenarios": 53,
+      "actual_inventory_checks_mocked_process": 2,
+      "source_fix_passes": 2,
+      "source_fix_max": 2,
+      "parent_alone_accepted": false
+    }
   }
 }

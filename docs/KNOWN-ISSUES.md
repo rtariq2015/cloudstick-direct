@@ -1,5 +1,15 @@
 # Known issues and evidence gaps
 
+## Current — combined integration accepted; owner merge gate remains
+
+All11CodeRabbit findings are source-checked and addressed in the accepted dependent candidate. Parent PR6 alone remains uncorrected; do not use it as the completed tooling integration. Primary final acceptance is for the combined stack. Prior-SHA bot comments and run checks are not current-head approval; production/device/security-completeness limits persist. Correction passes2/2 exhausted; exact ordered merge approval outstanding.
+
+
+## Current — parent findings corrected only in dependent candidate
+
+CodeRabbit returned11parent findings. The dependent final candidate addresses five tooling/SSH issues and six reporting issues; exact primary review remains pending. Parent-only code is uncorrected, and PR7 bot results predate these changes. Correction passes2/2 exhausted; a blocking review stops further implementation. No source/hardware/security-completeness claim. See SUPPLEMENTARY-REVIEW.md.
+
+
 ## Current integration limits
 
 No confirmed scoped primary hardening-review blocker remains. Hosted CI is absent; CodeRabbit draft reviews were skipped and manual review is pending. Pullfrog zero-additional-model-cost eligibility is unverified, so it is not dispatched. Merge authorization is outstanding. Dynamic executable wrappers, current device equivalence, writable-USB consistency and the installer desktop-helper dependency remain outside this acceptance. See [integration readiness](INTEGRATION-READINESS.md). Earlier issue entries retain their historical context.
@@ -30,8 +40,9 @@ See [report and limits](STATIC-FINDINGS-ASSESSMENT.md).
 
 The approved metadata-only snapshot tentatively categorizes2of6additional directories
 as caches.28regular files/fourdirectories remain unknown; no content or names exported.
-The43file public reconstruction and24Python-file Trail graph are mixed-date partial
-coverage, with six excluded variants/protected paths. No claim of complete current
+The44counterpart public reconstruction and25Python-file Trail graph are mixed-date
+partial coverage, with five excluded deployed variants. See COVERAGE-MATRIX.md for
+the current local mapping; earlier43/24/six counts are historical. No claim of complete current
 deployed-source indexing. Further source access/sanitization is not authorized by the
 consumed metadata package; any privileged read remains separately gated.
 
