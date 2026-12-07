@@ -1,19 +1,31 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T03:36:46.756717Z",
+  "updated_at": "2026-12-07T03:43:28.490866Z",
   "development": {
-    "milestone": "Verified local tooling, bounded device baseline and SSH readiness; dedicated draft publication",
+    "milestone": "Verified readiness draft PR6 published; owner review pending",
     "overall_status": "ShellCheck0.12.0/Bats1.14.0 scoped integration independently accepted; existing five tools preserved. Dated device snapshot:43of49files hashed,38GitHub matches and5known variants,6protected; unknown shallow entries unclassified. Existing-agent passwordless SSH probe and actual Orca-restart local recovery passed without credentials/settings/Pi changes. DecisionGate idle-turn button-only continuation failed; mobilechat/livewait fallback only. Gitleaks inactive/off roadmap. No production application edits, merge or release.",
     "source_version": {
-      "git_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
-      "sha_semantics": "Local verified base at preparation; GitHub main not rechecked in this task. Uncommitted candidate staged separately for coordinator review.",
+      "git_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+      "sha_semantics": "Verified published candidate commit at preparation of this reporting-only update. Resolve this reporting commit from PR head/file history. Application payload unchanged from main d5923fce98144333bfbabea52fdefd039aaac335.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/physical-device-intelligence",
+      "branch": "rtariq2015/verified-readiness",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
+      {
+        "number": 6,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/6",
+        "state": "OPEN",
+        "draft": true,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/verified-readiness",
+        "verified_head_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+        "verified_at": "2026-12-07T03:43:28.490866Z",
+        "checks_at_verified_head": "No statuses/check runs or push/PR Actions runs observed. CodeRabbit explicitly did not review draft; Pullfrog not invoked. Not a CI or bot approval.",
+        "merged": false
+      },
       {
         "number": 5,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/5",
@@ -64,8 +76,8 @@
       }
     ],
     "active_tasks": [
-      "Consolidate reviewed components and sanitized evidence into one dedicated draft PR; independent provenance/privacy verification before publication.",
-      "Prepare existing installer spare-SD scope; no installer implementation or deployment authorized by this report."
+      "Draft PR6 published with reviewed components and sanitized evidence; owner review/merge decision pending.",
+      "Next proposed work: bounded existing installer development for a spare SD card, not yet implemented or deployed."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1145,6 +1157,18 @@
         "finished_at": "2026-12-07T02:52:09Z",
         "model_effort": "gpt-6.1-sol high/read-only, actual launch verified",
         "result": "No confirmed resolver security defect; sixteen supplemental in-memory scenarios passed. CHANGES REQUESTED on two stale authoritative reporting fields, corrected under factual-report rule without source changes or a new source-review claim."
+      },
+      {
+        "reviewer": "Read-only publication provenance/privacy check",
+        "reviewed_sha": "7c43c63e4d7e01de9155d95c84e1c61cf26baed1",
+        "sha_semantics": "Exact 26file source/report candidate tree, later published as95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+        "model_effort": "gpt-6-luna low/read-only/approvalnever, actual launch verified",
+        "result": "ACCEPTED draft provenance/privacy:26staged paths/blobs,12reviewed component hashes, renderer/diff, bounded evidence/limits. No newsource semantics/hardware/merge acceptance. Factual PR metadata updated by coordinator afterward."
+      },
+      {
+        "reviewer": "CodeRabbit",
+        "reviewed_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+        "result": "NOT REVIEWED: draft PR skipped explicitly in bot comment; no approval. Pullfrog not invoked, no hosted Actions/check runs observed."
       }
     ],
     "defects_and_blockers": [
@@ -1156,10 +1180,10 @@
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
-      "No further approval needed for this already requested dedicated draft/reporting preparation. Owner merge approval required; no merge, release, deployment, credential or production changes authorized."
+      "Owner approval required before merging PR6. Installer implementation, spare-device/hardware work and any release/production action need separate explicit scope."
     ],
-    "next_action": "Review the dedicated draft with current-head evidence; then approve bounded existing-installer spare-SD development scope. Never replay consumed device/auth probes.",
-    "suggested_owner_prompt": "Review the readiness draft, then scope existing installer development for a spare SD card; keep the current Pi unchanged.",
+    "next_action": "Review draft PR6 and its evidence/limits; then authorize bounded existing-installer spare-SD development. Do not merge or deploy automatically.",
+    "suggested_owner_prompt": "Review PR6 and prepare the existing spare-SD installer milestone; preserve protected-file, DecisionGate, Fleet and authentication limits.",
     "pi_modified": false,
     "pi_activity": "Historical owner-approved read-only baseline at2026-12-07T02:24:21Z and one authorized SSH true probe at03:11UTC; no new Pi operation during consolidation. No production mutation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2394,11 +2418,16 @@
       "limits": "No new service/bridge/plugin permissions. Native waiter ended pending; no offline-wake or generic crash-proof exactly-once guarantee."
     },
     "readiness_publication": {
-      "status": "Prepared draft candidate; not published at report preparation",
+      "status": "Published dedicated draft PR6; reporting update follows checked source candidate",
       "base_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
       "branch": "rtariq2015/verified-readiness",
       "source_provenance": "Tools/config/tests are byte-identical to reviewed component trees; reporting/operator text consolidated.",
-      "publication_sha": "Resolve actual PR head/file history; no self-referential extra reporting commit."
+      "publication_sha": "Resolve actual PR head/file history; no self-referential extra reporting commit.",
+      "pr_number": 6,
+      "pr_url": "https://github.com/rtariq2015/cloudstick-direct/pull/6",
+      "verified_source_candidate_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+      "independent_check": "Accepted 26path tree7c43c63e4d7e01de9155d95c84e1c61cf26baed1;12component copies match reviewed hashes. Later factual reporting update only, no source review reset.",
+      "hosted_checks": "At verified source head no Actions/status/check runs; CodeRabbit draft NOT REVIEWED, Pullfrog not invoked."
     }
   },
   "operational_health": {

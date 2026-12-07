@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Published readiness draft
+
+[PR #6](https://github.com/rtariq2015/cloudstick-direct/pull/6) contains the reviewed
+ShellCheck/Bats and existing-agent source, sanitized device baseline and current
+limits. Source candidate95d6a6754e66be13c351f9802c49c6fd9ec10c4a matches accepted
+tree7c43c63e4d7e01de9155d95c84e1c61cf26baed1. CodeRabbit did not review the draft;
+no hosted Actions/check runs were observed; Pullfrog was not invoked. Owner merge
+approval is required. Next prepare the existing spare-SD installer scope; no Pi or
+application changes, automatic merge/release/deployment or repeated old audits.
+
 ## Latest — consolidated verified readiness draft
 
 ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded

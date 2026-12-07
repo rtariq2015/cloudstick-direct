@@ -1,5 +1,14 @@
 # Project changelog
 
+## 2026-12-07 — Consolidated readiness draft published
+
+Published [draft PR #6](https://github.com/rtariq2015/cloudstick-direct/pull/6),
+source candidate95d6a6754e66be13c351f9802c49c6fd9ec10c4a, after independent
+provenance/privacy acceptance of26paths and12unchanged reviewed component copies.
+One meaningful tooling/report commit; this subsequent update records actual PR and
+check metadata, not its own SHA. CodeRabbit draft not reviewed; no Actions/check
+runs observed, Pullfrog not invoked. No application/Pi change, merge or release.
+
 ## Latest — consolidated verified readiness draft
 
 ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded
