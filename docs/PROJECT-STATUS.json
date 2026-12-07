@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T21:29:00.915389Z",
+  "updated_at": "2026-12-07T23:40:16.830819Z",
   "development": {
-    "milestone": "Manual-selection local candidate independently accepted for draft PR8 update",
-    "overall_status": "Final independent review2/2 ACCEPTED exact14-path tree db3fc883d60323dbc99082b63ab7b8272c0e50e2, no remaining scoped blockers. Command20 postflight and no-eject wording corrected; original review1 BLOCKED and all evidence retained. Correction12cases/50subtests includes seven new modeled boundary cases; original25cases/50subtests/native history reused, not additional fresh runs. Owner requires connected AND usable USB/no eject/continuing downloads. Preview is memory-only, Not checked, Upload selected disabled; source assurance/provider/recovery unqualified and scheduling deferred. No Pi/cloud/source adapter or deployment.",
+    "milestone": "Local synthetic Filen connector independently accepted; native runtime qualification remains",
+    "overall_status": "Owner-authorized publicationguard successor independently ACCEPTED exact local synthetic tree009f3ae26c017880d924a4d55b366b1c5dae836c, no scoped blocker. Storage/cleanup failures latch uncertainty under same lock before exposure; jobstate updates only after successfulstore. Retained13focusedmethods/3subcases and prioroverlapping165/26/sourcecanceltests, no broad rerun. Old implementation2/2/review2/2 BLOCKED retained; one newconfirmation consumed. Processlifetime latch lostatrestart; no crash/hardwaredurabilityclaim. Production runtimefalse/nativeparentadapterfailclosed; nativeHOME/stdin/resources/metadata andPi provisioning remain unqualified. No Pi/cloud/credential effects from sourcework.",
     "source_version": {
-      "git_sha": "ee097623d0f8fc856919286e140a57770b4f39e4",
-      "sha_semantics": "Verified clean published feature draftPR8 baseline; manual selection/preview candidate is staged locally, uncommitted and not yet independently accepted.",
+      "git_sha": "6a2a61aeb3b97cb760f446ca16142ddce471f4d6",
+      "sha_semantics": "Last verified local HEAD before uncommitted manual Filen candidate; this patch is not independently reviewed or published.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Coordinator factual receipt consolidation and authorized ordinary publication to existing draft PR8; no merge/deployment."
+      "Consolidate factual acceptance and conditional existing draftPR8 source publication; then qualify outstanding native runtime assumptions using generated-only laptop scope."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -130,7 +130,10 @@
       "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action.",
       "Direct Rclone laptop fixture proof:12 passed; checksum copy/history/check, same-size corruption, path admission and modeled timeout. No production payload changes.",
       "Local source-only settings candidate: exact schema/revision guarded private atomic persistence, existing maintenance auth/control boundary, disabled/honest readiness and local-only website preferences; two StateDirectory directives. Not installed or independently accepted.",
-      "Local manual-first candidate:8new native selected-file cases plus client-only selection preview; actual native missing-list exit0 reproduced and refused by source postflight. Existing settings/backend/unit/schema untouched."
+      "Local manual-first candidate:8new native selected-file cases plus client-only selection preview; actual native missing-list exit0 reproduced and refused by source postflight. Existing settings/backend/unit/schema untouched.",
+      "Manual Filen implementation1/2: complete synthetic local source/job/child-pipe/readback flow; source and UI failure/cancel/retry tests, integrity/provenance and scoped regressions passed. No native provider or Pi qualification.",
+      "Correction implementation2/2: reproduced P1/P2 with actual handler/HTTPResponse and actual worker/cancel APIs; five new regression cases now pass plus seven directly impacted existing cases. Prior review1 BLOCKED remains recorded.",
+      "Successor publication guard: exact post-replace/directory-fsync visibility gap reproduced; process-lifetime guard and copy-before-store update added. Five new regression methods with three prepublication fault subcases and eight impacted existing cases pass."
     ],
     "component_status": [
       {
@@ -220,6 +223,8 @@
       }
     ],
     "remaining_work": [
+      "Final fixed review2/2 of corrected candidate; stop if blocked, no third automatic cycle. Real native/provider/Pi testing remains separately gated.",
+      "Fixed independent review of exact staged manual Filen candidate; conditional publication by coordinator only after acceptance. Target/native qualification and provisioning remain separate, production disabled.",
       "Final fixed independent review2/2; only accepted sanitized update to existing draftPR8 by coordinator.",
       "No-eject source assurance with connected/usable USB and continuing website downloads is unproven; provider/manual upload API remain absent, scheduling deferred."
     ],
@@ -414,6 +419,30 @@
         "skipped": 0,
         "subtests_passed": 50,
         "limits": "No native Rclone command/provider/device operation in correction. Boundary prior18/19/20, postflight, cleanup and21st refusal modeled with owned fixtures."
+      },
+      {
+        "scope": "Manual Filen impacted auth/deadline/download/responsiveness/settings regression run (synthetic)",
+        "passed": 165,
+        "skipped": 0,
+        "limits": "53 subtests; earlier overlap with focused flow. No native/cloud/Pi calls."
+      },
+      {
+        "scope": "Final manual Filen flow/properties/desktop-mobile UI/settings UI/provenance",
+        "passed": 26,
+        "skipped": 0,
+        "limits": "68 subtests; includes synthetic actual child pipes and 120 generated guard examples. Additional changed concurrent-download test passed; accepted-job6 unchanged passed. Counts are overlapping runs, not additive."
+      },
+      {
+        "scope": "Manual Filen two-finding correction: five new regression methods plus seven impacted existing cases",
+        "passed": 12,
+        "skipped": 0,
+        "limits": "Distinct correction cases, source subcases include empty/nonempty/EOF-extra/truncation/final-metadata and worker failure; no browser/native/cloud/Pi reruns. Prior165/26 runs remain overlapping historical evidence."
+      },
+      {
+        "scope": "Publication-visibility successor, five new actual-method tests plus eight impacted methods",
+        "passed": 13,
+        "skipped": 0,
+        "limits": "Three owned prepublication fault subcases also pass; no broad/browser/native suite rerun. Process-lifetime visibility only, no crash/power-loss qualification."
       }
     ],
     "test_refresh": {
@@ -1305,9 +1334,18 @@
         "finished_at": "2026-12-07T21:27:49.387322Z",
         "model_effort": "gpt-6.1-sol high/read-only/approvalnever; header and argv verified",
         "result": "ACCEPTED no remaining scoped blockers; bothP2 resolved, exact14paths/hash/patch/49provenance/backend/unit/schema/nonSCRIPT and65prior evidence files verified. Retained correction12cases/50subtests and original25cases/50subtests; no native/browser/full-suite reruns. Local candidate only; source/provider/recovery unqualified; no third review loop."
+      },
+      {
+        "reviewer": "Manual Filen publicationguard successor fixed confirmation",
+        "reviewed_sha": "009f3ae26c017880d924a4d55b366b1c5dae836c",
+        "sha_semantics": "exact accepted local synthetic tree; coordinator factualdocs only afterward",
+        "finished_at": "2026-12-07T23:37:16.003201Z",
+        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; header/argv verified",
+        "result": "ACCEPTED no scoped blocker; static/AST and memory-only5methodchecks with12faultpoints plus normalcompletion/latecancel,169indexblobs/49payloadpins/provenance/evidence/patch/privacy verified. Retained13methods/3subcases, scopedRuff7/Bandit4 findings andTrail80files1119nodes. Processlifetime/restart/native/Pi limits remain."
       }
     ],
     "defects_and_blockers": [
+      "Manual Filen native readiness unavailable: target systemd/resources/auth, stdin buffering and native parent-listing/new-folder semantics are unqualified. Default runtime gate false; fixture parent adapter is not native evidence. Fixed independent source review pending.",
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
@@ -1324,12 +1362,12 @@
       "Current manual correction needs final fixed independent review2/2 before coordinator accepted same-draftPR8 update; no third automatic cycle or budget reset.",
       "USB must remain connected and usable without eject/release, with website downloads continuing; this requirement is settled, not pending. Source assurance remains unproven, no weaker backup contract authorized; production/provider/deployment operations still separately gated and scheduling deferred."
     ],
-    "next_action": "Publish independently accepted local selection candidate to existing draft PR8; retain source-assurance/provider boundaries before real upload implementation.",
-    "suggested_owner_prompt": "Review the corrected manual-first preview and unproven source assurance under the connected, usable USB and continuing-download requirements.",
+    "next_action": "Publish accepted source and factual receipts to existing draftPR8; retain defaultdisabled production gates, then qualify native stdin/metadata/resources before any live-button/Pi claim.",
+    "suggested_owner_prompt": "Consider one bounded correction of the completion-persistence visibility defect, retaining all old counters and no Pi/live operations.",
     "pi_modified": false,
-    "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
+    "pi_activity": "No Pi/SSH/network/config/credential/cloud operation in manual Filen implementation; prior dated evidence remains historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged.",
+    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged. Manual Filen implementation1/2 used; review not launched by worker; no budget reset, no automatic native retries. Correction implementation2/2 consumed for P1/P2 only; review1/2 BLOCKED tree06a16341 retained, final review2/2 pending; no third automatic cycle. Owner explicitly authorized ONE publication-visibility successor and ONE fixed confirmation, not reset of exhausted implementation2/2/review2/2; successor correction1 used, confirmation pending, no further loop.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2798,6 +2836,109 @@
         }
       ],
       "limits": "Not real scanner/provider coherence, no-eject readiness, hardware acceptance or authorization of weaker backup semantics."
+    },
+    "filen_evaluation": {
+      "status": "synthetic_laptop_roundtrip_passed",
+      "review": "2/2 BLOCKED",
+      "actual_cloud_attempts": 0,
+      "pi_changes": false,
+      "source_changes": false,
+      "offline_evidence": "9help/version successes and3expectednegative refusals; ARM64static only",
+      "blocker": "proposed credential isolation did not exclude existing environment and legacy login import",
+      "beta": "official publicbeta not recommended for critical production backups",
+      "third_cycle": false,
+      "current_review": "exacttrialaccepted; original blocked reviews retained",
+      "cloud_native_calls": 3,
+      "uploaded_generated_files": 2,
+      "verified_readbacks": 2,
+      "verified_bytes": 1255,
+      "credential_contents_read": false,
+      "integration_enabled": false,
+      "scope": "laptop generated-file roundtrip only; no production acceptance"
+    },
+    "filen_manual_integration": {
+      "status": "local_synthetic_source_accepted",
+      "scope": "manualbutton/providerstream/verifiedstatus only",
+      "uploads_installed": false,
+      "pi_changes": false,
+      "provider_beta": true,
+      "scheduler": "deferred",
+      "real_reports": "excluded",
+      "source_base_sha": "6a2a61aeb3b97cb760f446ca16142ddce471f4d6",
+      "production_enabled": false,
+      "runtime_qualified": false,
+      "native_parent_metadata_qualified": false,
+      "local_checks": {
+        "impacted_run": 165,
+        "final_focused_run": 26,
+        "accepted_job_regression": 6,
+        "additional_concurrent_download": 1
+      },
+      "review": "Owner-authorized narrow successor confirmation ACCEPTED; prior BLOCKED verdicts retained",
+      "publication": "coordinator preparing accepted draft update",
+      "limits": "Fixture execution only; native stdin, buffering, account, resources, HOME/isolation and target acceptance unavailable.",
+      "tool_checks": {
+        "payload_verifier": "pass",
+        "provenance49": "pass; original source/export/mtime facts preserved",
+        "status_renderer": "pass",
+        "ruff": "scoped two payloads25 before/26 after; four added signatures, three removed; not clean",
+        "bandit": "scoped two payloads12 before/13 after; one new fixed-argv subprocess warning; not clean",
+        "trail": "78 parsed files;1079 nodes; structural graph fresh, no drift; optional prose context missing/pending1079; consistency no findings; embedded JS/API relations incomplete",
+        "tool_reuse": "existing retained tools environment reused directly; no installation or global configuration change",
+        "correction_scans": "Ruff26/Bandit13 retained; changed Python only, signatures compared, no clean-scan claim."
+      },
+      "correction_cases": 12,
+      "implementation_attempt": 2,
+      "implementation_limit": "2/2 consumed",
+      "review_history": [
+        {
+          "tree": "06a16341d98e2c60e6503becd3edbd8c7a113211",
+          "review": 1,
+          "result": "BLOCKED",
+          "findings": [
+            "P1 final source failure hidden after Content-Length satisfied",
+            "P2 accepted cancel overwritten by completed"
+          ]
+        },
+        {
+          "tree": "510287abb9778d2e7032a94d5f9c1e8c4657e822",
+          "review": 2,
+          "result": "BLOCKED",
+          "findings": [
+            "post-replace completion visible after directory fsync failed"
+          ]
+        }
+      ],
+      "correction_trail": "79 parsed files/1099nodes; graph fresh with no drift; context missing/pending1099, no prose/network/notes; dynamic embedded JS/API relations remain limited.",
+      "reviewed_tree": "009f3ae26c017880d924a4d55b366b1c5dae836c",
+      "review_limit": "2/2 consumed",
+      "owner_button_test_ready": false,
+      "publication_guard": {
+        "authority": "new explicit owner-approved successor group; old counters retained",
+        "confirmation": "ACCEPTED one fixed confirmation; source tree009f3ae2; source/runtime qualification distinct",
+        "scope": "process-lifetime sticky uncertainty; no automatic reset",
+        "tests": {
+          "new_methods": 5,
+          "prepublication_subcases": 3,
+          "impacted_methods": 8
+        },
+        "restart_limit": "Latch is in memory and lost at restart; receipts cannot prove prior directory-fsync success after crash or power loss. No durable uncertainty marker or crash-consistency qualification introduced.",
+        "scans": {
+          "ruff": {
+            "before": 7,
+            "after": 7,
+            "added": [],
+            "removed": []
+          },
+          "bandit": {
+            "before": 4,
+            "after": 4,
+            "added": [],
+            "removed": []
+          }
+        },
+        "trail": "80 parsed files/1119nodes; graph fresh, context missing/pending1119; no prose/network/notes; targeted storage retrieval and consistency performed."
+      }
     }
   },
   "operational_health": {

@@ -10,6 +10,13 @@ import stat
 import subprocess
 import threading
 import time
+import signal
+import struct
+import pwd
+import selectors
+import urllib.request
+import unicodedata
+from urllib.parse import quote
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -32,6 +39,394 @@ START_ALLOWED = {
 
 state_lock = threading.RLock()
 active_job = None
+
+# Experimental manual Filen adapter. Qualification is a source-controlled gate,
+# never a browser preference or a private configuration assertion.
+MANUAL_CONFIG = Path('/var/lib/cloudstick-maintenance/manual-filen.json')
+MANUAL_BINARY = Path('/opt/cloudstick-filen/filen')
+MANUAL_NATIVE_CONFIG = Path('/var/lib/cloudstick-maintenance/filen/config')
+MANUAL_AUTH = MANUAL_NATIVE_CONFIG / 'filen-cli-auth-config.txt'
+MANUAL_CWD = Path('/var/lib/cloudstick-maintenance/filen/home')
+MANUAL_RUNTIME_QUALIFIED = False
+MANUAL_RECORD = 'manual-filen-jobs.json'
+manual_sessions = {}
+manual_previews = {}
+manual_cancel = threading.Event()
+manual_thread = None
+# Process-lifetime uncertainty latch. Recovery writes never clear it.
+manual_publication_error = False
+
+
+def manual_paths(paths):
+    if not isinstance(paths, list) or not 1 <= len(paths) <= 32:
+        raise ValueError('selection')
+    seen, total = set(), 0
+    for path in paths:
+        if not isinstance(path, str):
+            raise ValueError('selection')
+        parts = path.split('/')
+        encoded = path.encode('utf-8')
+        total += len(encoded) + 1
+        if (len(encoded) > 256 or total > 2048 or len(parts) > 8
+                or any(not p or p.startswith('.') or p.endswith((' ', '.')) for p in parts)
+                or any(unicodedata.category(c).startswith('C') or c in '\\:*?[]' for c in path)
+                or path.casefold() in seen):
+            raise ValueError('selection')
+        seen.add(path.casefold())
+    return paths
+
+
+def manual_private(path, directory=False, read=False, limit=16384):
+    # Walk every component without following links; never read native auth bytes.
+    with __import__('contextlib').ExitStack() as stack:
+        parent = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
+        stack.callback(os.close, parent)
+        for component in path.parts[1:-1]:
+            parent = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                             dir_fd=parent)
+            stack.callback(os.close, parent)
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                     | (os.O_DIRECTORY if directory else 0), dir_fd=parent)
+        stack.callback(os.close, fd)
+        info = os.fstat(fd)
+        valid_type = stat.S_ISDIR if directory else stat.S_ISREG
+        if (not valid_type(info.st_mode) or info.st_uid != os.geteuid()
+                or stat.S_IMODE(info.st_mode) != (0o700 if directory else 0o600)
+                or (not directory and (info.st_nlink != 1 or info.st_size > limit))):
+            raise ValueError('private-config')
+        if read:
+            raw = os.read(fd, limit + 1)
+            after = os.fstat(fd)
+            fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+            if len(raw) > limit or any(getattr(info, f) != getattr(after, f) for f in fields):
+                raise ValueError('private-config')
+            return raw
+
+
+def manual_configuration():
+    value = json.loads(manual_private(MANUAL_CONFIG, read=True),
+                       object_pairs_hook=cloud_backup_object)
+    if (not isinstance(value, dict) or set(value) != {
+            'schema_version', 'enabled', 'binary_sha256', 'destination'}
+            or type(value['schema_version']) is not int or value['schema_version'] != 1
+            or type(value['enabled']) is not bool
+            or not isinstance(value['binary_sha256'], str)
+            or not re.fullmatch('[0-9a-f]{64}', value['binary_sha256'])):
+        raise ValueError('private-config')
+    manual_paths([value['destination']])
+    if not value['enabled']:
+        raise ValueError('disabled')
+    if not MANUAL_RUNTIME_QUALIFIED:
+        raise ValueError('runtime-unqualified')
+    manual_private(MANUAL_NATIVE_CONFIG, directory=True)
+    manual_private(MANUAL_CWD, directory=True)
+    manual_private(MANUAL_AUTH)
+    # The executable is a fixed trusted reference, never supplied by configuration.
+    fd = os.open(MANUAL_BINARY, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+                or info.st_nlink != 1 or info.st_mode & 0o022 or info.st_size > 128 * 1024 * 1024):
+            raise ValueError('binary-unavailable')
+        digest = hashlib.sha256()
+        while True:
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                break
+            digest.update(chunk)
+        if digest.hexdigest() != value['binary_sha256']:
+            raise ValueError('binary-unavailable')
+    finally:
+        os.close(fd)
+    return value
+
+
+def manual_records():
+    raw = manual_private(MANUAL_CONFIG.parent / MANUAL_RECORD, read=True, limit=65536)
+    value = json.loads(raw, object_pairs_hook=cloud_backup_object)
+    if not isinstance(value, list) or len(value) > 32:
+        raise ValueError('receipts-unavailable')
+    return value
+
+
+def manual_load():
+    try:
+        return manual_records()
+    except FileNotFoundError:
+        return []
+
+
+def manual_store(records):
+    global manual_publication_error
+    with state_lock:
+        try:
+            _manual_store(records)
+        except Exception:
+            # Includes post-replace directory-fsync and cleanup failures. Set
+            # before releasing the lock so no request can publish uncertain data.
+            manual_publication_error = True
+            raise
+
+
+def _manual_store(records):
+    # Intent and final receipts survive service activation and machine restart.
+    directory = os.open(MANUAL_CONFIG.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    name = '.manual-' + secrets.token_hex(16)
+    try:
+        cloud_backup_metadata(os.fstat(directory), directory=True)
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=directory)
+        with os.fdopen(fd, 'wb') as dest:
+            dest.write(json.dumps(records, separators=(',', ':')).encode())
+            dest.flush()
+            os.fsync(dest.fileno())
+        os.replace(name, MANUAL_RECORD, src_dir_fd=directory, dst_dir_fd=directory)
+        os.fsync(directory)
+    finally:
+        try:
+            os.unlink(name, dir_fd=directory)
+        except FileNotFoundError:
+            pass
+        os.close(directory)
+
+
+def manual_public(job):
+    return {k: job[k] for k in ('id', 'state', 'verified', 'count', 'category', 'updated')}
+
+
+def manual_update(job, state, category=''):
+    with state_lock:
+        candidate = {**job, 'state': state, 'category': category, 'updated': int(time.time())}
+        records = manual_load()
+        records = [candidate if item['id'] == job['id'] else item for item in records]
+        manual_store(records)
+        job.update(candidate)
+
+
+def manual_checkpoint(deadline):
+    if manual_cancel.is_set():
+        raise ValueError('cancelled')
+    if time.monotonic() >= deadline:
+        raise ValueError('timeout')
+
+
+def manual_process(config, operation, path, deadline, source=None, expected=None):
+    argv = [str(MANUAL_BINARY), '--skip-update', '--no-log-file', '--config-dir',
+            str(MANUAL_NATIVE_CONFIG), '--concurrency', '1', '--memory-budget-bytes',
+            '4194304', '--no-input', '--auth-config-path', str(MANUAL_AUTH)]
+    argv += ['upload', '-', path] if operation == 'upload' else ['download', path, '-']
+    manual_checkpoint(deadline)
+    proc = subprocess.Popen(argv, env={}, cwd=MANUAL_CWD, start_new_session=True,
+                            stdin=subprocess.PIPE if source is not None else subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL if source is not None else subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, bufsize=0)
+    digest, count = hashlib.sha256(), 0
+    try:
+        with selectors.DefaultSelector() as ready:
+            pipe = proc.stdin if source is not None else proc.stdout
+            os.set_blocking(pipe.fileno(), False)
+            ready.register(pipe, selectors.EVENT_WRITE if source is not None else selectors.EVENT_READ)
+            pending = b''
+            while True:
+                manual_checkpoint(deadline)
+                if source is not None and not pending:
+                    pending = source.read(min(65536, expected - count + 1))
+                    if not pending:
+                        break
+                if not ready.select(min(0.1, max(0, deadline - time.monotonic()))):
+                    continue
+                if source is not None:
+                    written = os.write(pipe.fileno(), pending)
+                    chunk, pending = pending[:written], pending[written:]
+                else:
+                    chunk = os.read(pipe.fileno(), 65536)
+                    if not chunk:
+                        break
+                count += len(chunk)
+                if count > expected:
+                    raise ValueError('length-mismatch')
+                digest.update(chunk)
+            pipe.close()
+            while proc.poll() is None:
+                manual_checkpoint(deadline)
+                time.sleep(0.02)
+            if proc.returncode != 0:
+                raise ValueError('native-failed')
+            if count != expected:
+                raise ValueError('length-mismatch')
+            return digest.hexdigest()
+    finally:
+        # Kill the owned group even when its leader has already exited.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        if proc.stdin is not None:
+            proc.stdin.close()
+        if proc.stdout is not None:
+            proc.stdout.close()
+        proc.wait(timeout=2)
+
+
+def manual_parent_check(config, path, deadline):
+    # Native parent-listing schema and new-folder semantics are not qualified.
+    # Trusted synthetic fixtures replace this exact adapter in local tests only.
+    raise ValueError('destination-metadata-unqualified')
+
+
+class ManualNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def run_manual_backup(job, preview, config):
+    deadline = time.monotonic() + 600
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), ManualNoRedirect())
+        for item in preview['files']:
+            manual_checkpoint(deadline)
+            path = config['destination'] + '/' + item['path']
+            manual_parent_check(config, path, deadline)
+            manual_update(job, 'uploading')
+            request = urllib.request.Request('http://127.0.0.1:8092/api/backup-source/'
+                                             + quote(item['path'], safe='/'),
+                                             headers={'X-CloudStick-Source': preview['source']})
+            with opener.open(request, timeout=1) as source:
+                if source.status != 200 or source.headers.get('Content-Length') != str(item['size']):
+                    raise ValueError('source-unavailable')
+                uploaded = manual_process(config, 'upload', path, deadline, source, item['size'])
+            manual_update(job, 'verifying')
+            received = manual_process(config, 'download', path, deadline, expected=item['size'])
+            if not hmac.compare_digest(uploaded, received):
+                raise ValueError('hash-mismatch')
+            job['verified'] += 1
+            manual_update(job, 'verifying')
+        # Cancellation and completion linearize at the same reentrant lock.
+        # The final verifying receipt alone does not decide the terminal state.
+        with state_lock:
+            manual_checkpoint(deadline)
+            manual_update(job, 'completed')
+    except Exception as error:
+        safe = {'cancelled', 'timeout', 'length-mismatch', 'native-failed', 'hash-mismatch',
+                'source-unavailable', 'destination-metadata-unqualified'}
+        category = str(error) if isinstance(error, ValueError) and str(error) in safe else 'transfer-unavailable'
+        manual_update(job, 'cancelled' if category == 'cancelled' else 'failed', category)
+
+
+def manual_request(data):
+    global manual_thread
+    now = time.monotonic()
+    with state_lock:
+        if manual_publication_error:
+            return 503, {'category': 'backup-persistence-uncertain'}, None
+        try:
+            action = data.get('action')
+            fields = {'session': {'action', 'capability'},
+                      'preview': {'action', 'capability', 'files', 'source', 'finished'},
+                      'start': {'action', 'capability', 'preview', 'key'},
+                      'status': {'action', 'capability', 'job'},
+                      'cancel': {'action', 'capability', 'job'}}
+            if action not in fields or set(data) != fields[action]:
+                raise ValueError('request')
+            token = data['capability']
+            if not isinstance(token, str) or len(token) > 64:
+                raise ValueError('capability')
+            owner = hashlib.sha256(token.encode()).hexdigest()
+            for old in list(manual_sessions):
+                if manual_sessions[old] < now:
+                    del manual_sessions[old]
+            if action == 'session':
+                if not token:
+                    if len(manual_sessions) >= 32:
+                        raise ValueError('sessions-full')
+                    token = secrets.token_hex(32)
+                    owner = hashlib.sha256(token.encode()).hexdigest()
+                elif owner not in manual_sessions:
+                    return 401, {'category': 'session-expired'}, None
+                manual_sessions[owner] = now + 900
+                try:
+                    manual_configuration()
+                    readiness = 'experimental-fixture-ready'
+                except FileNotFoundError:
+                    readiness = 'disabled'
+                except ValueError as error:
+                    readiness = {'disabled': 'disabled', 'runtime-unqualified': 'configured-unchecked'}.get(
+                        str(error), 'unavailable')
+                except OSError:
+                    readiness = 'unavailable'
+                return 200, {'capability': token, 'readiness': readiness}, None
+            if manual_sessions.get(owner, 0) <= now:
+                return 401, {'category': 'session-expired'}, None
+            manual_sessions[owner] = now + 900
+            for old in list(manual_previews):
+                if manual_previews[old]['expires'] < now:
+                    del manual_previews[old]
+            records = manual_load()
+            # A restarted activation cannot replay an interrupted intent.
+            if manual_thread is None or not manual_thread.is_alive():
+                changed = False
+                for record in records:
+                    if record['state'] in ('queued', 'uploading', 'verifying'):
+                        record.update(state='unknown', category='interrupted', updated=int(time.time()))
+                        changed = True
+                if changed:
+                    manual_store(records)
+            if action in ('status', 'cancel'):
+                job = next((r for r in records if r['id'] == data['job'] and r['owner'] == owner), None)
+                if job is None:
+                    return 404, {'category': 'job-unavailable'}, None
+                if action == 'cancel' and job['state'] in ('queued', 'uploading', 'verifying'):
+                    manual_cancel.set()
+                    return 200, {**manual_public(job), 'cancel_accepted': True}, None
+                if action == 'cancel':
+                    return 200, {**manual_public(job), 'cancel_accepted': False}, None
+                return 200, manual_public(job), None
+            config = manual_configuration()
+            if action == 'preview':
+                files = data['files']
+                if (data['finished'] is not True or not isinstance(files, list)
+                        or any(not isinstance(f, dict) or set(f) != {'path', 'size'} for f in files)):
+                    raise ValueError('selection')
+                manual_paths([f['path'] for f in files])
+                if (any(type(f['size']) is not int or f['size'] < 0 for f in files)
+                        or sum(f['size'] for f in files) > 128 * 1024 * 1024
+                        or not isinstance(data['source'], str) or not re.fullmatch('[0-9a-f]{64}', data['source'])):
+                    raise ValueError('selection')
+                if len(manual_previews) >= 32:
+                    raise ValueError('previews-full')
+                key = secrets.token_hex(16)
+                manual_previews[key] = {'files': files, 'source': data['source'], 'owner': owner,
+                                        'expires': now + 120, 'config': config}
+                return 200, {'preview': key, 'count': len(files)}, None
+            if not isinstance(data['key'], str) or not re.fullmatch('[0-9a-f]{32}', data['key']):
+                raise ValueError('request')
+            binding = hashlib.sha256((owner + data['key']).encode()).hexdigest()
+            previous = next((r for r in records if r['binding'] == binding), None)
+            if previous is not None:
+                return 202, manual_public(previous), None
+            preview = manual_previews.get(data['preview'])
+            if preview is None or preview['owner'] != owner or preview['config'] != config:
+                return 409, {'category': 'preview-expired'}, None
+            if any(r['state'] in ('queued', 'uploading', 'verifying') for r in records):
+                return 409, {'category': 'backup-busy'}, None
+            if (active_job is not None and active_job.is_alive()) or len(records) >= 32:
+                return 409, {'category': 'capacity'}, None
+            job = {'id': secrets.token_hex(16), 'binding': binding, 'owner': owner,
+                   'selection': hashlib.sha256(json.dumps(preview['files'], sort_keys=True).encode()).hexdigest(),
+                   'config': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
+                   'state': 'queued', 'verified': 0, 'count': len(preview['files']), 'category': '',
+                   'updated': int(time.time())}
+            records.append(job)
+            manual_store(records)  # No child or cloud effects before durable acceptance.
+            manual_cancel.clear()
+            manual_thread = threading.Thread(target=run_manual_backup, args=(job, preview, config), daemon=False)
+            try:
+                manual_thread.start()
+            except RuntimeError:
+                manual_update(job, 'failed', 'worker-unavailable')
+            return 202, manual_public(job), None
+        except (OSError, ValueError, TypeError, KeyError, UnicodeError):
+            return 503, {'category': 'backup-unavailable'}, None
 
 # Preferences only: no provider, timer, source path or upload dispatch.
 CLOUD_BACKUP = Path("/var/lib/cloudstick-maintenance/cloud-backup.json")
@@ -412,7 +807,8 @@ try:
 
     while True:
         if not select.select([listener], [], [], 30)[0]:
-            if active_job is not None and active_job.is_alive():
+            if ((active_job is not None and active_job.is_alive())
+                    or (manual_thread is not None and manual_thread.is_alive())):
                 continue
             break
         conn, _ = listener.accept()
@@ -422,13 +818,22 @@ try:
             with conn:
                 conn.settimeout(5)
                 with conn.makefile("rb") as source:
-                    raw = source.readline(4097)
+                    raw = source.readline(16385)
 
-                if len(raw) > 4096:
+                if len(raw) > 16384:
                     continue
 
-                data = json.loads(raw)
-                code, result, job = request(data)
+                data = json.loads(raw, object_pairs_hook=cloud_backup_object)
+                if isinstance(data, dict) and data.get('action') == 'manual-backup':
+                    peer = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+                    if peer[1] != pwd.getpwnam('pi').pw_uid or set(data) != {'action', 'request'}:
+                        code, result, job = 403, {'category': 'caller-denied'}, None
+                    else:
+                        code, result, job = manual_request(data['request'])
+                elif len(raw) <= 4096:
+                    code, result, job = request(data)
+                else:
+                    code, result, job = 400, {'message': 'Request too large'}, None
 
                 conn.sendall(json.dumps({
                     "code": code,
@@ -449,5 +854,7 @@ try:
                 job["message"] = "Maintenance worker could not start."
                 save_state("job.json", job)
 finally:
+    if manual_thread is not None and manual_thread.ident is not None:
+        manual_thread.join()
     if active_job is not None and active_job.ident is not None:
         active_job.join()

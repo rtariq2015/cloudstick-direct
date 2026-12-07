@@ -72,7 +72,7 @@
     "mode": 420
   },
   "home/pi/cloudstick-direct-v2/server.py": {
-    "sha256": "52dc497013a7a893034a7d68a560de547197ebb5a288a5d578f2ee78e16b1df5",
+    "sha256": "aa793aca5196ebb5ba502d246e5cee4d74542303b2f4122c1e1e74521964f46e",
     "mode": 420
   },
   "opt/cloudstick/desktop_mode.py": {
@@ -104,7 +104,7 @@
     "mode": 420
   },
   "opt/cloudstick-maintenance/server.py": {
-    "sha256": "7574eeace6c35dc1487b6b21f1c9ba4b5a7517596fe17eb53e43f8edc7fe9e8a",
+    "sha256": "3b3900a81772b70cfbd65f48b5c23bc2160c2d368e41b66ad4eff17e40122c3d",
     "mode": 420
   },
   "opt/cloudstick-storage/CloudStick_Storage_Stage04.py": {

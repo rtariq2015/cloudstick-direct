@@ -1,116 +1,77 @@
-"""Actual SCRIPT, synthetic file rows, no real network/upload or source access."""
+"""Actual SCRIPT click-through; synthetic intercepted replies, no cloud calls."""
 import html
 import runpy
 from pathlib import Path
 from urllib.parse import quote, urlsplit
-
 import pytest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_HTML = runpy.run_path(str(ROOT / "tools/dev/browser_smoke.py"))["HTML"]
-NAMES = ["reports/ leading #;file.txt", "literal <b>.txt", "folder"]
+BASE_HTML = runpy.run_path(str(ROOT / 'tools/dev/browser_smoke.py'))['HTML']
+NAME = 'Reports/literal <b>.bin'
+ROW = (f'<div class="item" data-name="{html.escape(NAME,quote=True)}" data-size="4" '
+       f'data-date="1" data-folder="0" data-url="/{quote(NAME)}">'
+       '<input class="bulk-check" type="checkbox"><div class="info"><a>Fixture</a></div>'
+       '<button class="star">Favorite</button></div>')
+HTML = BASE_HTML.replace('<div id="files"></div>','<div id="files">'+ROW+'</div>')
 
 
-def synthetic_rows():
-    rows = []
-    for index, name in enumerate(NAMES):
-        url = "/" + quote(name)
-        title = html.escape(name.rsplit("/", 1)[-1], quote=True)
-        rows.append(f'<div class="item" data-name="{title}" data-size="4" data-date="1" '
-                    f'data-folder="{int(index == 2)}" data-url="{url}">'
-                    f'<input class="bulk-check" type="checkbox" aria-label="Select {title}">'
-                    f'<span class="ico">F</span><div class="info"><a href="{url}">{title}</a></div>'
-                    '<button class="star">Favorite</button></div>')
-    return "".join(rows)
-
-
-HTML = BASE_HTML.replace('<div id="files"></div>', '<div id="files">' + synthetic_rows() + '</div>')
-
-
-@pytest.mark.parametrize("width,height", [(1440, 1000), (390, 844)])
-def test_manual_selection_preview(width, height, tmp_path):
-    unexpected, errors = [], []
-    state = {"refresh_error": False}
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(chromium_sandbox=True)
-        context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+@pytest.mark.parametrize('width,height',[(1440,1000),(390,844)])
+def test_manual_button_fixture(width,height,tmp_path):
+    calls, errors, unexpected = [], [], []
+    state = {'readiness':'experimental-fixture-ready','terminal':'completed','lost':False}
+    with sync_playwright() as p:
+        browser=p.chromium.launch(chromium_sandbox=True)
+        context=browser.new_context(viewport={'width':width,'height':height},service_workers='block')
         def route(route):
-            request = route.request
-            url = urlsplit(request.url)
-            if (request.method != "GET" or url.netloc not in ("127.0.0.1:8092", "cloudstick.invalid")
-                    or url.path != "/" or url.query):
-                unexpected.append((request.method, request.url))
-                route.abort()
-                return
-            route.fulfill(status=503 if state["refresh_error"] else 200,
-                          content_type="text/html", body=HTML)
-        context.route("**/*", route)
-        page = context.new_page()
-        page.on("pageerror", lambda error: errors.append(str(error)))
+            req=route.request;url=urlsplit(req.url)
+            if url.netloc=='cloudstick.invalid' and req.method=='GET' and url.path=='/' and not url.query:
+                route.fulfill(content_type='text/html',body=HTML);return
+            if url.netloc!='cloudstick.invalid' or req.method!='POST' or url.path!='/api/backup':
+                unexpected.append(req.url);route.abort();return
+            data=req.post_data_json;calls.append(data)
+            assert req.headers['x-cloudstick-backup']=='1'
+            action=data['action']
+            if action=='session':
+                route.fulfill(json={'capability':'a'*64,'readiness':state['readiness']});return
+            if action=='preview':
+                assert data['finished'] is True and data['paths']==[NAME]
+                route.fulfill(json={'preview':'b'*32,'count':1});return
+            if action=='start' and state['lost']:
+                state['lost']=False;route.abort();return
+            terminal='queued' if action=='start' else 'cancelled' if action=='cancel' else state['terminal']
+            route.fulfill(status=202 if action=='start' else 200,json={'id':'c'*32,'state':terminal,
+                'verified':int(terminal=='completed'),'count':1,'category':'' if terminal in ('queued','completed','uploading') else 'synthetic-'+terminal,'updated':1})
+        context.route('**/*',route)
+        page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
         try:
-            for origin in ("http://127.0.0.1:8092", "https://cloudstick.invalid"):
-                page.goto(origin + "/")
-                upload = page.get_by_role("button", name="Upload selected", exact=True)
-                preview = page.get_by_role("button", name="Preview selected files", exact=True)
-                listing = page.locator("#manual-preview-list")
-                assert upload.is_disabled() and preview.is_disabled()
-                page.get_by_text("Uploads disabled. USB must remain connected and usable, without eject, while website downloads continue. Source assurance is unproven and provider setup is absent; no ZIP or full-copy fallback.", exact=True).wait_for()
-                assert "USB-release window decision is pending" not in page.locator("body").inner_text()
-                assert page.locator(".cs-backup-state").filter(has_text="Not checked").count() == 2
-                assert page.locator(".cs-backup-state").filter(has_text="Folders excluded").count() == 1
-                regular = page.locator('.item[data-folder="0"] .bulk-check')
-                regular.nth(0).check()
-                regular.nth(1).check()
-                preview.click()
-                assert listing.locator("li").count() == 2
-                assert set(listing.locator("li").all_text_contents()) == {name + " — Not checked" for name in NAMES[:2]}
-                assert listing.locator("b").count() == 0
-                page.get_by_text("2 files in draft preview; source identities and cloud status not verified. Uploads remain disabled.", exact=True).wait_for()
-                page.evaluate("window.uploads_enabled=true;window.source_safe=true;window.destination_connected=true;document.body.dataset.ready='true'")
-                assert upload.is_disabled()
-                assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
-                page.screenshot(path=str(tmp_path / f"manual-{width}-{urlsplit(origin).hostname}.png"), full_page=True)
-                # A changed DOM listing is stale even if its selected URL survives.
-                page.locator('.item[data-folder="0"]').first.evaluate("row=>row.dataset.size='8'")
-                page.locator("#sort").dispatch_event("change")
-                page.get_by_text("Selection changed or became stale; preview again.", exact=True).wait_for()
-                assert listing.locator("li").count() == 0 and upload.is_disabled()
-                preview.click()
-                page.locator('.item[data-folder="1"] .bulk-check').check()
-                preview.click()
-                page.get_by_text("Folders are excluded. Select regular files only.", exact=True).wait_for()
-                assert listing.locator("li").count() == 0
-                page.locator("#bulk-clear").click()
-                assert preview.is_disabled() and upload.is_disabled()
-                # Duplicate rows must not broaden a Set containing one URL.
-                page.locator('.item[data-folder="0"]').first.evaluate("row=>row.after(row.cloneNode(true))")
-                page.locator("#sort").dispatch_event("change")
-                page.locator('.item[data-folder="0"] .bulk-check').first.check()
-                preview.click()
-                page.get_by_text("Selection is duplicate, stale or exceeds 32 files. Choose again.", exact=True).wait_for()
-                page.locator("#refresh").click()
-                page.get_by_text("Updated just now · Auto-refresh on", exact=True).wait_for()
-                assert page.locator('.bulk-check:checked').count() == 0
-                assert listing.locator("li").count() == 0 and preview.is_disabled()
-                page.locator('.item[data-folder="0"]').first.evaluate("row=>row.dataset.url='/../escape'")
-                regular.nth(0).check()
-                preview.click()
-                page.get_by_text("Unsafe or oversized draft filename list. Choose regular files again.", exact=True).wait_for()
-                assert listing.locator("li").count() == 0 and upload.is_disabled()
-                page.locator("#refresh").click()
-                page.get_by_text("Updated just now · Auto-refresh on", exact=True).wait_for()
-                regular.nth(0).check()
-                preview.click()
-                # Refresh clears the draft even if the listing is identical or fails.
-                state["refresh_error"] = True
-                page.locator("#refresh").click()
-                page.get_by_text("Refresh unavailable · Retry", exact=True).wait_for()
-                assert page.locator('.bulk-check:checked').count() == 0
-                assert listing.locator("li").count() == 0 and upload.is_disabled()
-                state["refresh_error"] = False
-                assert not page.evaluate("JSON.stringify(localStorage).includes('leading')||JSON.stringify(localStorage).includes('literal')")
-            assert unexpected == [] and errors == []
+            page.goto('https://cloudstick.invalid/')
+            preview=page.get_by_role('button',name='Preview selected files',exact=True)
+            start=page.get_by_role('button',name='Back up selected',exact=True)
+            notice=page.locator('#manual-preview-notice')
+            page.locator('.bulk-check').check();preview.click()
+            assert 'Confirm these reports' in notice.inner_text()
+            assert not calls and start.is_disabled()
+            page.locator('#manual-finished').check();preview.click()
+            page.get_by_text('1 regular files admitted.',exact=False).wait_for()
+            assert page.locator('#manual-preview-list b').count()==0
+            state['lost']=True;start.click()
+            page.get_by_text('Acceptance uncertain:',exact=False).wait_for();start.click()
+            page.get_by_text('Backed up — all 1 files verified at',exact=False).wait_for()
+            starts=[x for x in calls if x['action']=='start']
+            assert len(starts)==2 and starts[0]['key']==starts[1]['key']
+            for terminal in ('failed','uploading'):
+                state['terminal']=terminal;preview.click()
+                page.get_by_text('1 regular files admitted.',exact=False).wait_for();start.click()
+                if terminal=='uploading':
+                    page.get_by_role('button',name='Cancel backup',exact=True).click()
+                    page.get_by_text('cancelled · 0/1 files verified · synthetic-cancelled',exact=True).wait_for()
+                else:
+                    page.get_by_text('failed · 0/1 files verified · synthetic-failed',exact=True).wait_for()
+            state['readiness']='disabled';preview.click()
+            page.get_by_text('Experimental Filen provider unavailable or runtime unqualified.',exact=True).wait_for()
+            assert start.is_disabled() and not errors and not unexpected
+            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+            page.screenshot(path=str(tmp_path/f'SYNTHETIC-manual-{width}.png'),full_page=True)
         finally:
-            context.close()
-            browser.close()
+            context.close();browser.close()

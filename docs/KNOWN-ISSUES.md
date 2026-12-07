@@ -1,5 +1,40 @@
 # Known issues and evidence gaps
 
+## 2026-12-07T23:40:16.830819Z — Local synthetic Filen connector accepted
+
+Owner-authorized publicationguard successor independently ACCEPTED exact local synthetic tree009f3ae26c017880d924a4d55b366b1c5dae836c, no scoped blocker. Storage/cleanup failures latch uncertainty under same lock before exposure; jobstate updates only after successfulstore. Retained13focusedmethods/3subcases and prioroverlapping165/26/sourcecanceltests, no broad rerun. Old implementation2/2/review2/2 BLOCKED retained; one newconfirmation consumed. Processlifetime latch lostatrestart; no crash/hardwaredurabilityclaim. Production runtimefalse/nativeparentadapterfailclosed; nativeHOME/stdin/resources/metadata andPi provisioning remain unqualified. No Pi/cloud/credential effects from sourcework. Coordinator is preparing existing draftPR8 update; only factualdocs differ afterreview. No currentheadhostedreview/CIapproval asserted. The actual Pi button is NOT ready; no deployment. Earlier datedpending/blockedrecords are preserved history.
+
+## 2026-12-07T23:30:05.749383Z — Publication-visibility successor candidate
+
+Completion-persistence visibility has a narrowly qualified process-lifetime guard candidate, awaiting ONE fixed confirmation. Post-replace and recovery failures block status/admission even if completed bytes remain on disk; a later successful write cannot clear uncertainty. The in-memory latch is lost at process restart: disk receipts cannot prove earlier directory-fsync success after crash/power loss. No durable crash marker or hardware durability guarantee is introduced. Native/runtime/provider/Pi gaps remain unchanged.
+
+
+## 2026-12-07T23:25:47.605389Z — Manual Filen final source review2/2 blocked
+
+Final manualFilen source review2/2 BLOCKED tree510287ab: a post-replace directoryfsync failure can release terminal lock before recovery, allowing authenticatedstatus to brieflyreturncompleted beforefailed. Prior sourcefinalization/cancellation fixes hold;12distinct correctionmethods and previousoverlapping165/26evidence retained. Implementation2/2 and review2/2 consumed, no automaticthirdloop/sourcepublication/syntheticowner-testacceptance. Runtimefalse/nativeparentadapterfailclosed, no Pi or liveprovider changes. Earlier native1255byteFilencloudtrial remains successful, not fullbuttonacceptance. Smallest unperformed proposal: keep completion visibility failclosed until durable publication succeeds; uncertainty must not appear completed. New explicit bounded authorization is required before any further correction/review. Current factual reporting edits remain local; rejected stagedtree/source and private evidence are preserved, not published.
+
+## 2026-12-07T23:18:22.322923Z — Manual Filen two-finding correction
+
+P1/P2 from review1 BLOCKED tree06a16341 have scoped candidate fixes and five passing new regressions plus seven impacted cases; independent final review2/2 remains pending, so they are not independently closed yet. Native/runtime/stdin/destination-metadata/HOME qualification gaps remain unchanged, production disabled; no third automatic cycle.
+
+
+## 2026-12-07T23:04:35.027183Z — Manual Filen local candidate
+
+Manual Filen production remains unavailable by default. The unchanged systemd boundary is not laptop sandbox equivalence; 64MiB/native resources, fixed-HOME/legacy-fallback behavior, stdin buffering and native relevant-parent/new-folder checks are unqualified. Production parent adapter fails closed; trusted fixture adapter tests detected casefold conflicts. No rollback/version/skip-unchanged guarantee. Exact staged source review pending; prior reviews do not cover this patch. See [integration limits](MANUAL-FILEN.md).
+
+
+## 2026-12-07T22:43:13.424248Z — Manual Filen integration development authorized
+
+Owner requested connecting Filen to Backup button after successful synthetic laptop transfer. Scope is thin authenticated manual integration, bounded source streaming, verification and status, using existing tools/job primitives. One source architecture pass precedes automatic scoped implementation, synthetic tests and independent review. No new catalogue/scheduler, Pi credential provisioning, deployment, service or real-report effects. Connected usable USB/no eject and continuing downloads remain required; source completion is operator-asserted, not a snapshot guarantee. Filen CLI remains beta. Existing draftPR8 source6a2a61a is not an installed working backup feature.
+
+## 2026-12-07T22:37:25.126864Z — Filen synthetic cloud roundtrip passed
+
+Owner-authorized Filen generated-file trial PASSED on laptop: one native nested-tree upload and two exact-path streamed readbacks all exit0;627+628=1255bytes, both SHA256 match. Fixed exact-command review ACCEPTED manifest594a04ff. No credentialcontents read by agent, no real reports/Pi/globalinstall/deployment. Prior BLOCKED preparations and counters retained. Filen beta, PiOS/resources, sourcecoherence, versions/resume/unchangedskip and CloudStick UI integration remain unqualified. Existing draftPR8 at6a2a61a remains not merged; current trial/status artifacts are local, not published. Earlier dated stopped states are historical, not erased. No repeat or cleanup was performed.
+
+## 2026-12-07T22:16:43.646778Z — Filen evaluation stopped at final review
+
+Offline startup/help/refusal checks passed, but no cloud upload or Pi test occurred. Final independent review2/2 blocked proposed login isolation: existing credential environment or legacy import could take precedence before prompts. Preserve evidence; no third loop, provider migration or working-backup claim. Google/Rclone preparation remains retained and gated. Draft PR8 source unchanged at6a2a61a; uploads remain disabled. These are local unpublished reporting facts.
+
 ## 2026-12-07T21:29:00.915389Z — Manual-selection final review2/2 accepted
 
 Final independent review2/2 ACCEPTED exact14-path tree db3fc883d60323dbc99082b63ab7b8272c0e50e2, no remaining scoped blockers. Command20 postflight and no-eject wording corrected; original review1 BLOCKED and all evidence retained. Correction12cases/50subtests includes seven new modeled boundary cases; original25cases/50subtests/native history reused, not additional fresh runs. Owner requires connected AND usable USB/no eject/continuing downloads. Preview is memory-only, Not checked, Upload selected disabled; source assurance/provider/recovery unqualified and scheduling deferred. No Pi/cloud/source adapter or deployment. Coordinator is publishing the accepted source and factual receipts to existing draft PR8. Current-head hosted bot approval is not asserted. Real backup/source assurance remains gated; no merge or deployment. Earlier dated pending-review entries are historical.
