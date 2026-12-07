@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T05:12:55.068301Z",
+  "updated_at": "2026-12-07T11:45:16.930709Z",
   "development": {
-    "milestone": "CD-DSI maximum safely eligible local coverage accepted; read-only static findings assessment next",
-    "overall_status": "Maximum safe local pass accepted in provenancecheck2/2:44publiccounterparts(38dated+6historical),25Python indexed/312nodes/967edges,19supporting files notparsed. Fiveknown deployed variants and unclassifiedextraentries remain excluded; fullcurrentdevicecoverage unknown. Metadata/checksum investigation closed byownersteering. No further Pi access or sourceexport. Proceed to requested read-only Ruff/Bandit findings assessment; no fixes/installerimplementation inferred.",
+    "milestone": "CD-STATIC-ASSESS complete; owner approved reporting-only publication",
+    "overall_status": "All233retained findings triaged in48groups:0confirmed diagnostic-backed defects,75style,74contextual,74test-only,10PATHtrust needs-evidence. Both checks completed and confirmed technicalfacts; formalpublicationverdicts BLOCKED reportingwording, preserved. Owner explicitly approved reporting-only publication without thirdreview. No rescans/tests/sourcefix/Piactions or merge/deployment. DSImaxsafelocal44coverageclosedwithgaps; return to existing installer roadmap.",
     "source_version": {
-      "git_sha": "901eb1ef31512b28bba9c1408f72cab0127dc24e",
-      "sha_semantics": "Locally verified clean base for this docs/index-only completion. Coordinator identified base as published to existing draft PR6; no new remote verification, commit or publication by this worker.",
+      "git_sha": "a31d20a76ad4926c2aae4325939b0f01b74d8a30",
+      "sha_semantics": "Verified published PR6 head at report preparation; assessment source is unchanged public payload. Pending reporting commit is resolved through PRmetadata/filehistory, not embedded as its own SHA.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/verified-readiness",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -76,7 +76,7 @@
       }
     ],
     "active_tasks": [
-      "Publish accepted local coverage matrix and proceed to read-only Ruff/Bandit finding disposition using retained same-content scan evidence."
+      "Publish the seven owner-approved documentation files to existing draftPR6, preserving truthful reviewhistory; then return to existing spare-SD installer scope."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -102,7 +102,8 @@
       "CD-PDI bounded baseline at2026-12-07T02:24:21Z:43hashes collected,38GitHub matches and5known variants;6protected paths,0missing. Twelve selected units nonfailed. ShellCheck/Bats scoped configuration independently accepted. No production mutations or repeated collection.",
       "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged.",
       "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps.",
-      "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh."
+      "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
+      "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges."
     ],
     "component_status": [
       {
@@ -184,7 +185,7 @@
     "remaining_work": [
       "Five known deployed variants remain excluded;44historical mappings do not establish current device or dependency completeness.",
       "Unknown28regular entries/fourdirectories and2tentative cache directories remain ineligible pending owner classification; no investigation resumed.",
-      "Next: already-requested read-only Ruff/Bandit assessment of sanitized public application source; no fixes implied.",
+      "All233staticfindings triaged; tenPATHtrust contextgaps remain forinstallerlaunchcontract. Bothreviewscomplete, ownerapproved reporting-onlypublication; no furtherreviewcycle or automaticfixes.",
       "Any later optional3component source acquisition requires owner classification/privacy review and exact access approval, including protected current maintenance; installer scope/implementation remains separately gated.",
       "DecisionGate ended-turn wake limitation persists; Gitleaks inactive; no new tooling or production authority."
     ],
@@ -1188,21 +1189,37 @@
         "finished_at": "2026-12-07T05:11:25.084619Z",
         "model_effort": "gpt-6-luna low/read-only/approvalnever, launch verified",
         "result": "ACCEPTED bounded sanitized publication: sidecar hashes,43basepreservation/44manifest, historical publicblob/date,10path/index hashes, renderer/diff; retrieval accepted as recorded, notrerun. First check blocked ambiguous sidecar reference; corrected absolutepaths, no source/index changes. Notfullcurrentdevicecoverage."
+      },
+      {
+        "reviewer": "Statictriage independent confirmation1/2",
+        "reviewed_sha": "8921dacdd00533df075945583e1d441dd9a733ca",
+        "sha_semantics": "Rejected reporting candidate; sourceclassifications passed, stale summaryblockedpublication",
+        "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchverified",
+        "finished_at": "2026-12-07T05:26:58.455118Z",
+        "result": "BLOCKED publication solelystalesourceversion/remainingtasks/blockers. All233IDs/48groups/27hashes andtargetedhighriskcontext passed, noclassification/privacyblocker. Correctedstatusfactsawaitconfirmation2; norescans/tests/fixes."
+      },
+      {
+        "reviewer": "Statictriage reportingconfirmation2/2",
+        "reviewed_sha": "107a32785f497bda0bf1fc4394a1b2289a928364",
+        "sha_semantics": "Finalcheckedreporttree; coordinatorcompletionreceiptupdatedafterward",
+        "finished_at": "2026-12-07T05:29:56.452007Z",
+        "model_effort": "gpt-6-luna low/read-onlyapprovalnever, launchverified",
+        "result": "BLOCKED publicationpending-wording only. Allhashes/counts/limits/renderer/diffpass. No thirdreview; coordinatorrecordedcompletedverdictandholdsreportpublicationforownerdisposition."
       }
     ],
     "defects_and_blockers": [
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
-      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Tooling rules are merged into main; no adoption blocker.",
+      "Statictriagecompleted; tenPATHtrust contextgaps beforeprivilegedqualification. FormalreviewreportingBLOCKEDverdicts retained; ownerapproved reporting-onlypublication withoutthirdreview. No sourcefixes or bugfreeclaim.",
       "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
       "Owner approval required before merging PR6. Installer implementation, spare-device/hardware work and any release/production action need separate explicit scope."
     ],
-    "next_action": "Assess retained Ruff133/Bandit100 findings against unchanged sanitized public payload source. Classify evidence-backed issues versus context/style/test warnings; no automatic fixes, extra source collection, installs or production changes.",
-    "suggested_owner_prompt": "Continue read-only static-findings assessment; present any proposed fixes and installer implementation scope for approval.",
+    "next_action": "Complete owner-approved reporting publication, then resume existing installer roadmap; no sourcefix/livehardware/production authority granted by reportapproval.",
+    "suggested_owner_prompt": "Continue the existing installer roadmap within its approved boundaries; keep current Pi unchanged.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2254,7 +2271,7 @@
         "errors": 0
       },
       "limitations": [
-        "Findings need triage, not automatic app edits",
+        "All233retaineddiagnostics triaged;10executable-resolution findings need context. No automatic app edits or fullsecurityclean claim.",
         "Browser unsupported-host fallback worked; no general platform qualification",
         "OSV name/version no-match is dated and not security certification",
         "Optional Trail prose absent; structural graph fresh",
@@ -2538,7 +2555,54 @@
         "finished_utc": "2026-12-07T05:11:25.084619Z",
         "limits": "No newTrail/scans/tests/Pireads;44historicalview, notcurrentdevicecomplete"
       },
-      "followup": "Read-only Ruff/Bandit assessment; acquisitionproposal remains unapproved and no further source/hash investigations active"
+      "followup": "Statictriage and bothcheckscompleted; reportingpublicationgatedpendingownerdisposition; no newsource/hashinvestigation."
+    },
+    "static_findings_assessment": {
+      "status": "assessment_complete_owner_approved_reporting_publication",
+      "source_commit": "a31d20a76ad4926c2aae4325939b0f01b74d8a30",
+      "scan_base": "f24516fc0766a3b2961322d58eb18f06df1d2a26",
+      "source_files": 27,
+      "findings": 233,
+      "groups": 48,
+      "confirmed_defects": 0,
+      "dispositions": {
+        "style-maintainability": 75,
+        "contextual-warning": 74,
+        "test-only": 74,
+        "needs-more-evidence": 10
+      },
+      "payload_unchanged": true,
+      "new_scans": 0,
+      "new_tests": 0,
+      "fixes": 0,
+      "report": "docs/STATIC-FINDINGS-ASSESSMENT.md",
+      "ledger": "docs/STATIC-FINDINGS-ASSESSMENT.json",
+      "route": "gpt-6.1-sol medium/read-only/approvalnever, launch verified",
+      "launch_finished_utc": "2026-12-07T05:21:28.970721Z",
+      "limits": "All retained diagnostics accounted for, not proof the program has no defects.; 27 sanitized public payload files only; private deployed variants and other files unassessed.; Ruff used nondefault rule selection; no new scan/configuration change.; Ten partial executable-path findings need launch-environment evidence; no exploit demonstrated.; Source fixes, installer implementation and device actions remain separately gated.",
+      "review1": {
+        "verdict": "publication blocked stale reporting only",
+        "tree": "8921dacdd00533df075945583e1d441dd9a733ca",
+        "finding_classifications": "confirmed within scope; no counterexample in targeted checks",
+        "finished_utc": "2026-12-07T05:26:58.455118Z"
+      },
+      "review2": {
+        "verdict": "BLOCKED publication only because final-confirmation wording was still pending during the check",
+        "tree": "107a32785f497bda0bf1fc4394a1b2289a928364",
+        "finished_utc": "2026-12-07T05:29:56.452007Z",
+        "checks": "Allcandidate/ledger/source/summaryhashes,233counts,renderer/diff pass",
+        "coordinator_post_review_update": "Recorded actual completedverdict after processfinished; no formalacceptance claimed",
+        "further_review_authorized": false
+      },
+      "owner_disposition": {
+        "approval": "explicit owner chat Approve following exact reporting-onlyrequest",
+        "approved_candidate_tree": "106b6f88eae63e4ede3f3cabc1326b869af1c388",
+        "scope": "seven documentationfiles and existingdraftPR6 metadata only",
+        "review_history": "formalBLOCKEDreportingverdicts preserved; not independentpublicationacceptance",
+        "no_third_review": true,
+        "source_fixes": false,
+        "pi_changes": false
+      }
     }
   },
   "operational_health": {

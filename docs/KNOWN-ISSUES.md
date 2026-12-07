@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Static analysis disposition — not233confirmed bugs
+
+Ten executable-path findings need launch-environment evidence before privileged
+qualification; no exploit established. Other diagnostics are contextual/style/test
+warnings in the completed assessment; source checks passed, owner approved reporting-only publication after the completed reporting-only blocks; formal verdicts retained. No fixes/device action.
+See [report and limits](STATIC-FINDINGS-ASSESSMENT.md).
+
+
 
 ## DSI coverage limitation — metadata operation completed
 

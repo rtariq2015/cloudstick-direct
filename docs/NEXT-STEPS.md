@@ -1,5 +1,44 @@
 # Next steps and priorities
 
+## Current — owner approved reporting-only publication
+
+The owner approved publication of the seven documentation files after both checks
+completed. Formal reporting-only BLOCKED verdicts are preserved; no independent
+publication acceptance or third review is claimed. All233dispositions are unchanged.
+No code, tests, scans or Pi operations. Return to the existing spare-SD installer
+roadmap; report approval itself grants no hardware or production authority.
+Earlier pending owner/review entries below are historical.
+
+
+## Current — assessment and both checks completed; owner publication disposition
+
+All233findings are triaged; substantive ledger/source checks passed. Both review
+verdicts withheld publication on reporting wording. The coordinator now records
+completed review2 truthfully; independent publication acceptance is not claimed.
+The2/2review budget is consumed; no third loop. Exact reporting-only publication
+awaits owner disposition. No source changes, rescans, tests or Pi actions occurred.
+Earlier pending-confirmation entries below are historical.
+
+
+## Current — triage complete; reporting correction awaits final confirmation
+
+Independent review1 confirmed all233dispositions and targeted source context.
+Publication was blocked only by stale commit/task/blocker labels; these are now
+corrected. Final confirmation2/2 is next, without repeat scans or source changes.
+Then publish the report and prepare the existing installer scope. Older future-triage
+entries below are historical; ten PATHtrust findings remain unresolved.
+
+## Current — static findings triaged; independent confirmation pending
+
+All233retained public-source diagnostics classified exactly once in48groups:
+0confirmed diagnostic-backed defects,74contextual warnings,75style/maintainability,
+74test-only,10needing launch-PATH evidence. No new scan/test/fix or Pi operation.
+Independent confirmation precedes publication. Then prepare existing spare-SD
+installer scope; no implementation/hardware/release approval is inferred.
+Maximum safe local44counterpart coverage is closed with exclusions.
+See [assessment](STATIC-FINDINGS-ASSESSMENT.md). Older next actions are historical.
+
+
 ## Current — maximum safe local coverage accepted; static findings next
 
 The44counterpart historical view and coverage matrix passed final bounded provenance
