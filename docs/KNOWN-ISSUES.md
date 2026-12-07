@@ -1,5 +1,10 @@
 # Known issues and evidence gaps
 
+## Current integration limits
+
+No confirmed scoped primary hardening-review blocker remains. Hosted CI is absent; CodeRabbit draft reviews were skipped and manual review is pending. Pullfrog zero-additional-model-cost eligibility is unverified, so it is not dispatched. Merge authorization is outstanding. Dynamic executable wrappers, current device equivalence, writable-USB consistency and the installer desktop-helper dependency remain outside this acceptance. See [integration readiness](INTEGRATION-READINESS.md). Earlier issue entries retain their historical context.
+
+
 ## Ten executable-path call sites — local hardening accepted
 
 Independent review1accepted the candidate; ownerapproved draft codepublication.

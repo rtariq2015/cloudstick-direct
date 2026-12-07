@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T12:08:30.130538Z",
+  "updated_at": "2026-12-07T12:22:26.860745Z",
   "development": {
-    "milestone": "Ten-call hardening independently accepted; owner approved draft code publication",
-    "overall_status": "Independent review1accepted ten-call candidate with no blocking scopedfindings;54distinct workerpasses and6independentpasses/1fixtureblocked. Owner approved onecommit/ordinarypush/dedicatedDRAFT PR basedon readinessPR6branch, not merge/install. Acceptedsource/tests/pins unchanged; factual approvalreceipt added. CurrentPi/historicaldeviceindex unchanged. Otherdynamicwrappers/platformtrust outside scope.",
+    "milestone": "PR6 and dependent PR7 integration preparation; future proposals deferred",
+    "overall_status": "Published source heads verified in dependency order: PR6 b180ee7 then PR7 ba228660. Reviewed source/test/pin hashes preserved. Primary Codex hardening review accepted; CI absent and CodeRabbit draft skips are not approvals. Integration documentation and supplementary free public review are being prepared. No merge, installer execution or Pi change authorized by preparation.",
     "source_version": {
-      "git_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
-      "sha_semantics": "Last verified base commit at local report preparation; current hardening changes staged separately and not committed/published. Existing PR6 remains the published reporting baseline.",
+      "git_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
+      "sha_semantics": "Last verified published source commit at integration report preparation. Later documentation commit is resolved from PR head/file history; no self-referential commit hash is claimed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/executable-path-hardening",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -15,15 +15,27 @@
     },
     "pull_requests": [
       {
+        "number": 7,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/7",
+        "state": "OPEN",
+        "draft": true,
+        "base_branch": "rtariq2015/verified-readiness",
+        "head_branch": "rtariq2015/executable-path-hardening",
+        "verified_head_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
+        "verified_at": "2026-12-07T12:22:26.860745+00:00",
+        "merged": false,
+        "checks_at_verified_head": "No CI/status/Actions or submitted review at initial integration verification; CodeRabbit explicitly skipped draft. Manual supplementary full review to be requested after documentation publication. Pullfrog not invoked because zero additional model cost unverified."
+      },
+      {
         "number": 6,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/6",
         "state": "OPEN",
         "draft": true,
         "base_branch": "main",
         "head_branch": "rtariq2015/verified-readiness",
-        "verified_head_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
-        "verified_at": "2026-12-07T03:43:28.490866Z",
-        "checks_at_verified_head": "No statuses/check runs or push/PR Actions runs observed. CodeRabbit explicitly did not review draft; Pullfrog not invoked. Not a CI or bot approval.",
+        "verified_head_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
+        "verified_at": "2026-12-07T12:22:26.860745+00:00",
+        "checks_at_verified_head": "No CI/status/Actions or submitted review at initial integration verification; CodeRabbit explicitly skipped draft. Manual supplementary full review to be requested after documentation publication. Pullfrog not invoked because zero additional model cost unverified.",
         "merged": false
       },
       {
@@ -76,7 +88,7 @@
       }
     ],
     "active_tasks": [
-      "Owner-approved dedicated code draft publication from rtariq2015/executable-path-hardening to rtariq2015/verified-readiness; actualPR/head/checks recorded inGitHubmetadata after publication."
+      "Finalize integration documentation and obtain eligible supplementary review against published heads."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -184,11 +196,9 @@
       }
     ],
     "remaining_work": [
-      "Five known deployed variants remain excluded;44historical mappings do not establish current device or dependency completeness.",
-      "Unknown28regular entries/fourdirectories and2tentative cache directories remain ineligible pending owner classification; no investigation resumed.",
-      "All233staticfindings triaged; tenPATHtrust contextgaps remain forinstallerlaunchcontract. Bothreviewscomplete, ownerapproved reporting-onlypublication; no furtherreviewcycle or automaticfixes.",
-      "Any later optional3component source acquisition requires owner classification/privacy review and exact access approval, including protected current maintenance; installer scope/implementation remains separately gated.",
-      "DecisionGate ended-turn wake limitation persists; Gitleaks inactive; no new tooling or production authority."
+      "Classify actual supplementary review results without repeating successful tests.",
+      "Owner-approved merge package: PR6 to main, verify ancestry, retarget PR7 and verify unchanged head/diff before its merge.",
+      "Resume bounded offline installer scope after consolidation; future features remain deferred."
     ],
     "new_audit_findings": [
       {
@@ -1225,10 +1235,10 @@
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
-      "Owner approval required before merging PR6. Installer implementation, spare-device/hardware work and any release/production action need separate explicit scope."
+      "Exact-head ordered merge package remains unapproved. Production Pi changes, commissioning and deployment require separate approval."
     ],
-    "next_action": "Inspect actual-head checks and dedicated hardening draftPR; obtain separate owner disposition before any merge or Pi installation. Installerimplementation remains separatelygated.",
-    "suggested_owner_prompt": "Review the published hardening draft and its parent readinessPR6; no automatic merge or install.",
+    "next_action": "Publish integration documentation, request CodeRabbit full review for each public PR, inspect actual results, then present exact-head owner merge package. No Pullfrog dispatch without verified no-additional-cost eligibility.",
+    "suggested_owner_prompt": "Review PR6 and PR7 integration readiness and exact final heads before authorizing the ordered merge package; no production deployment.",
     "pi_modified": false,
     "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -3206,17 +3216,38 @@
     "updated_at": "2026-12-07T11:56:37.536946Z",
     "report": "docs/EXECUTABLE-PATH-HARDENING.md",
     "scope": "ten direct calls in five files; Stage09 and manifests change pins only",
-    "state": "local_candidate_review_pending",
+    "state": "published_source_independently_accepted",
     "base_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
     "distinct_tests_passed": 54,
     "ruff_findings": 40,
     "bandit_findings": 51,
     "bandit_B607_on_affected_files": 0,
     "pi_changed": false,
-    "published": false,
-    "independent_review": "pending; no reviewed SHA yet",
-    "code_rabbit": "not invoked on local candidate; earlier draft skips are not approval",
+    "published": true,
+    "independent_review": "Accepted tree a93c987162be42135c8c62aab0becaf9b1cdef62; exact source/test/pin hashes retained at ba2286607e779b6ea4706a8c18d7fef51bc075f5",
+    "code_rabbit": "Draft skipped; manual full review requested after integration documentation publication",
     "pullfrog": "not invoked",
-    "remaining": "Fixed independent review; coordinator scope/publication decision; platform presence and remaining dynamic wrappers unqualified"
+    "remaining": "Supplementary feedback and owner-approved ordered merge package; platform trust/dynamic wrappers outside scope"
+  },
+  "integration_readiness": {
+    "prepared_at": "2026-12-07T12:22:26.860745+00:00",
+    "source_heads": {
+      "6": "b180ee71396d0e8d317c7d0e17466b183fec411e",
+      "7": "ba2286607e779b6ea4706a8c18d7fef51bc075f5"
+    },
+    "order": [
+      6,
+      7
+    ],
+    "source_identity_verified": true,
+    "primary_gate": "Independent Codex source acceptance retained with exact hash mapping; reporting-only exception disclosed",
+    "ci": "Absent at initial verification, not passed",
+    "coderabbit": "Draft skips; manual full review pending request",
+    "pullfrog": "Not invoked: additional model cost unverified",
+    "future_features": "Nine proposals documented; none implemented",
+    "merge_authorized": false,
+    "pi_operations": false,
+    "report": "docs/INTEGRATION-READINESS.md",
+    "documentation_check": "Accepted bounded Luna low read-only check, 20261207T123422Z-readonly-check-0b44b2b2; 11 hashes and documentation/privacy/merge boundaries passed. No source test rerun."
   }
 }

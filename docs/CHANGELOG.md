@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-07 — integration source verification and deferred proposals
+
+Verified PR6→PR7 ancestry, reviewed component/source/test/pin identity and current draft/CI/review limits without repeating application tests. Documented nine deferred features and a proposed owner merge package; no merges, installer implementation or Pi operations. See [integration readiness](INTEGRATION-READINESS.md) and [future proposals](FUTURE-FEATURES.md).
+
+
 ## Current — owner approved dedicated hardening draft publication
 
 Independent review1accepted the scoped ten-call source candidate. Ownerapproval

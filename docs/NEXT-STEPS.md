@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## Current — ordered integration preparation
+
+PR6 b180ee7 precedes PR7 ba228660. Primary source hashes match accepted candidates. Complete supplementary review, then request owner approval for ordinary merge of PR6, ancestry verification, retargeting PR7 to main and final checks before PR7 merge. CI absence and bot draft skips are not approval. See [integration readiness](INTEGRATION-READINESS.md). Resume the existing offline installer floor after consolidation; all nine [future features](FUTURE-FEATURES.md) remain deferred. Earlier current/pending sections below are historical.
+
+
 ## Current — owner approved dedicated hardening draft publication
 
 Independent review1accepted the scoped ten-call source candidate. Ownerapproval
