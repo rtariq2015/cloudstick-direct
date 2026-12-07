@@ -1,5 +1,31 @@
 # CloudStick Direct working rules
 
+## Existing-agent SSH context readiness
+
+Before an explicitly approved SSH task, run `python3 -B tools/ssh_context.py --check`
+and use its importable resolver to obtain private caller context. See
+[SSH-READINESS.md](docs/SSH-READINESS.md). Prefer valid inherited SSH_AUTH_SOCK;
+when absent recover only existing user-manager registration. Invalid context stops.
+Never switch agents, unlock/add keys, edit global configuration or prompt for passwords.
+Readiness grants no remote-operation authority: retain exact task/owner/DecisionGate,
+package and pinned host-trust approvals. Maximum two failed operations; preserve old
+counters. Never blindly reconnect or replay after uncertain remote effects. A reconnect
+is a new connection for a newly authorized task, not resumption of unknown effects.
+No unattended authentication promise when asleep/offline/locked or agent unavailable.
+
+## Decision Gate continuation limits
+
+Use [DECISION-GATE.md](docs/DECISION-GATE.md) for genuine task-bound approvals.
+Keep ask_decision/wait_decision active on the same card while waiting. The installed
+plugin cannot awaken an ended coordinator turn; the tested native waiter ended
+pending and is not a qualified unattended default. One explicit mobile chat owner
+decision is the supported fallback, recorded/mirrored to the exact card when possible.
+Never infer approval from pending/history alone. Re-read exact scope/option IDs and
+existing one-use receipts before effects; reject/dismiss authorizes no action.
+Preserve old retries and claimed/completed receipts across sessions. No new daemon,
+bridge, nested worker or promise of offline wake/crash-proof exactly-once effects.
+
+
 ## Automatic local tool selection in approved tasks
 
 At every new task/session read canonical status, approval and changed paths, then
@@ -89,3 +115,6 @@ KNOWN-ISSUES as relevant. GitHub is the portable development-status source of tr
 native receipts and the private authorization ledger still prove execution and
 approval. Reconcile contradictions, never publish raw private records. External
 review tools and ChatGPT receive sanitized status, never Pi credentials/control.
+
+
+CD-PDI tooling selection: shell language/shebang changes, including extensionless installer, recovery and service setup, select pinned ShellCheck and relevant synthetic Bats via tools/dev/check.sh; Python installer scripts retain Python checks. Native bindings and fresh-process verification are in tools/dev/native-tools.lock.json and native_persistence.py. Owner removed unaccepted Gitleaks from active roadmap; no Gitleaks precommit/publication gate. Manual privacy and fixed review boundaries remain, with no hooks or daemon.

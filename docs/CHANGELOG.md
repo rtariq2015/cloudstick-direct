@@ -1,5 +1,32 @@
 # Project changelog
 
+## Latest — consolidated verified readiness draft
+
+ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded
+device baseline and explicit DecisionGate/Fleet/Gitleaks limits. See
+[verified readiness](VERIFIED-READINESS.md). No new Pi/application/Gitleaks operation.
+Prior dated preparation/blocker entries below are historical where superseded.
+
+## 2026-12-07 02:24 UTC — Read-only device baseline collected
+
+Owner-approved guard-r1 invocation succeeded once in2.18seconds. Hashed43of49known
+files:38match exact GitHub main,5match retained original/deployed receipts,6protected
+not read,0missing. Selected12units nonfailed; sanitized resource/service snapshot
+saved in DEVICE-BASELINE.json. Unknown shallow entries remain unclassified. Prior
+failed attempt, guard review history and counters retained. No source export,
+privilege elevation, production change, Gitleaks action or publication. Installer
+scope preparation is next, subject to existing hardware/deployment boundaries.
+
+## 2026-12-07 — Tooling accepted; device collection blocked
+
+Independent review accepted ShellCheck0.12.0/Bats1.14.0 and the bounded unprivileged
+collector/transport. Verified49 source references against exact GitHub main
+d5923fce98144333bfbabea52fdefd039aaac335. One-shot SSH returned255 without a validated
+report; device inventory/comparison/health remain unobserved. Preserved receipts,
+old counters and sanitized evidence; no replay, production changes or publication.
+Gitleaks inactive; Fleet restricted standalone Pi integration unsupported. Partial
+progress is not device/hardware acceptance.
+
 ## 2026-12-07T00:50:07.938737Z — Integration audit finalized
 
 **Focused audit complete.** Main Trail is independently accepted and fresh:59files/816nodes/2102edges; skeleton/callers retrieval works. [Consolidated state matrix](INTEGRATION-STATUS.md) distinguishes installed/enabled/configured/operational/automatic. Five tools remain operational in retained environment; GitHub connector works, standalone GitHub MCP/Context7/Serena remain unconfigured as current duplicates. Optional panel/editor smokes are limited; no teams/queue/cloud actions. Historical Pullfrog workflow success did not mean approval (approval check FAILED); CodeRabbit PR5check SKIPPED. Final reporting check confirmed prior corrections, found inherited commit-label wording, and coordinator corrected it against Git metadata under the standing factual-report rule; no third review claimed. No Pi/app/global change or old-suite rerun.
@@ -628,3 +655,12 @@ Next: coordinator obtains separate fixed independent review of the staged tree; 
 Attempt1/2 stopped without application edits. The actual public wrapper accepted a modeled320-second request with10-second progress gaps; this is synthetic control flow, not a real socket timing result. Injecting a BaseException at the existing root ownership handoff registers the same FD for two closes. Other acquisition/cleanup windows need cancellation-safe design before an asynchronous alarm is suitable. No candidate, deployment, new bot review or hardware acceptance. Main16 remains13 installed source fixes +1 local installer +2 open. Baseline8/diagnostics3/provenance1 pass; payload verifier/status/diff pass. Verified base4f58209757d501304927409f6dc2350224dc8820, existing PR2 branch; no remote recheck. No Pi access/change in this task.
 
 Next: coordinator reassesses the smallest cancellation-safe ownership change before attempt2/2; no naive alarm wrapper publication.
+
+
+## CD-PDI local preparation — 2026-12-07T01:42:58.671722Z
+
+ShellCheck0.12.0 and Bats1.14.0 are installed in the retained native prefix, configured explicitly for this topic checkout and functionally verified in fresh processes. Bats9 synthetic contracts remain unchanged; they do not implement or validate an installer. Eleven tooling tests and six focused private collector/comparison tests pass. Initial tooling run found the checkout browser binding absent (10pass/1fail); reusing the existing approved browser cache resolved it, then11passed, without download. Previous five-tool guards/configuration remain; global configuration allowlist hashes unchanged.
+
+Prepared private fixed49path hash/shallow-metadata/health package; no source export, app import/execution, privileged operation or live collection. Dated installed hashes are references, never current health. Exact GitHub main SHA/file comparison awaits coordinator read-only verification. Fleet1.5.1 required safe Pi integration unsupported per fixed architecture assessment; no Fleet config/pairing or adapter added. Independent review pending; no commit/push/merge. Gitleaks removed from active roadmap by owner; retained inactive privately, never invoked or made a publication gate. Existing installer roadmap remains proposed and unimplemented.
+
+Next: coordinator independently reviews exact staged tree and private package; resolves GitHub main comparison, then considers bounded read-only collection under current milestone authority.

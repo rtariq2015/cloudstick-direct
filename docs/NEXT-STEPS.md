@@ -1,5 +1,34 @@
 # Next steps and priorities
 
+## Latest — consolidated verified readiness draft
+
+ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded
+device baseline and explicit DecisionGate/Fleet/Gitleaks limits. See
+[verified readiness](VERIFIED-READINESS.md). No new Pi/application/Gitleaks operation.
+Prior dated preparation/blocker entries below are historical where superseded.
+
+## Latest — bounded device baseline collected
+
+Collection succeeded at2026-12-07T02:24:21Z. Of49selected files,38match GitHub,
+5match known deployed/original receipts,6remain protected; none missing. No
+unaccounted readable difference after retained-receipt reconciliation. Twelve
+selected units were nonfailed. Unknown shallow entries remain unclassified.
+See [baseline and limits](PHYSICAL-DEVICE-INTELLIGENCE.md) and
+[structured measurements](DEVICE-BASELINE.json). Earlier SSH255 records below
+are historical; no new connection is needed now. Next prepare the existing
+spare-SD installer scope; preserve coverage gaps and production boundaries.
+
+## 2026-12-07 — Physical device collection access blocker
+
+ShellCheck/Bats and the bounded read-only collector are independently accepted.
+All49 GitHub source references are verified at main d5923fce98144333bfbabea52fdefd039aaac335.
+One-shot SSH exited255 without a validated device report; cause unknown in sanitized
+evidence. Preserve the consumed receipt; do not replay. Restore existing trusted SSH
+access without changing keys/trust/network/production settings; record any replacement
+invocation separately. Inventory and health remain unknown. Fleet integration is
+unsupported; Gitleaks inactive. See [disposition](PHYSICAL-DEVICE-INTELLIGENCE.md).
+No installer implementation, commit or push occurred.
+
 ## 2026-12-07T00:50:07.938737Z — Integration audit finalized
 
 **Focused audit complete.** Main Trail is independently accepted and fresh:59files/816nodes/2102edges; skeleton/callers retrieval works. [Consolidated state matrix](INTEGRATION-STATUS.md) distinguishes installed/enabled/configured/operational/automatic. Five tools remain operational in retained environment; GitHub connector works, standalone GitHub MCP/Context7/Serena remain unconfigured as current duplicates. Optional panel/editor smokes are limited; no teams/queue/cloud actions. Historical Pullfrog workflow success did not mean approval (approval check FAILED); CodeRabbit PR5check SKIPPED. Final reporting check confirmed prior corrections, found inherited commit-label wording, and coordinator corrected it against Git metadata under the standing factual-report rule; no third review claimed. No Pi/app/global change or old-suite rerun.
@@ -42,3 +71,12 @@ Accepted R11 fresh private upload completed with validated receipt and reached t
 Next: Enter Pi account sudo password only at active cue in fresh terminal, then coordinator validates receipt and scoped verification; no typing after STOP or blind replay.
 
 Use CloudStick update — fresh password terminal only. Keep password out of chat; no characters appear while typing, press Enter once.
+
+
+## CD-PDI local preparation — 2026-12-07T01:42:58.671722Z
+
+ShellCheck0.12.0 and Bats1.14.0 are installed in the retained native prefix, configured explicitly for this topic checkout and functionally verified in fresh processes. Bats9 synthetic contracts remain unchanged; they do not implement or validate an installer. Eleven tooling tests and six focused private collector/comparison tests pass. Initial tooling run found the checkout browser binding absent (10pass/1fail); reusing the existing approved browser cache resolved it, then11passed, without download. Previous five-tool guards/configuration remain; global configuration allowlist hashes unchanged.
+
+Prepared private fixed49path hash/shallow-metadata/health package; no source export, app import/execution, privileged operation or live collection. Dated installed hashes are references, never current health. Exact GitHub main SHA/file comparison awaits coordinator read-only verification. Fleet1.5.1 required safe Pi integration unsupported per fixed architecture assessment; no Fleet config/pairing or adapter added. Independent review pending; no commit/push/merge. Gitleaks removed from active roadmap by owner; retained inactive privately, never invoked or made a publication gate. Existing installer roadmap remains proposed and unimplemented.
+
+Next: coordinator independently reviews exact staged tree and private package; resolves GitHub main comparison, then considers bounded read-only collection under current milestone authority.

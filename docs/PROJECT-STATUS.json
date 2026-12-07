@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T00:50:07.938737Z",
+  "updated_at": "2026-12-07T03:36:46.756717Z",
   "development": {
-    "milestone": "Focused integration state audit complete; main Trail independently verified",
-    "overall_status": "Focused audit completed with explicit installed/enabled/configured/operational/automatic distinctions. Main Trail structural index is independently ACCEPTED:59Pythonfiles/816nodes/2102edges, freshness/skeleton/callers/root bindings pass. Existing GitHub connector operational; no standalone GitHub MCP, Context7 or Serena added because current benefit does not justify overlap. Five developer tools resolve all16versions; unchanged prior functional evidence reused. Optional panels/synthetic SQLite editor only received bounded load smokes. Historical Pullfrog workflow SUCCESS but approval FAILURE; CodeRabbit latestPR5 SKIPPED. Final report check passed both prior corrections and found a reporting-commit label error, corrected by coordinator against Git metadata; no third review claimed. No Pi, production application or global configuration changes.",
+    "milestone": "Verified local tooling, bounded device baseline and SSH readiness; dedicated draft publication",
+    "overall_status": "ShellCheck0.12.0/Bats1.14.0 scoped integration independently accepted; existing five tools preserved. Dated device snapshot:43of49files hashed,38GitHub matches and5known variants,6protected; unknown shallow entries unclassified. Existing-agent passwordless SSH probe and actual Orca-restart local recovery passed without credentials/settings/Pi changes. DecisionGate idle-turn button-only continuation failed; mobilechat/livewait fallback only. Gitleaks inactive/off roadmap. No production application edits, merge or release.",
     "source_version": {
-      "git_sha": "db7d032b4ab299e482d8f355b83b5dec3173f45c",
-      "sha_semantics": "Verified main commit at report preparation; db7d032 is a single-parent reporting commit. Actual owner-approved PR5 merge is b068d5f; accepted tooling9898ce1/treee4f16da9 and applicationb529660 unchanged. Later report commit resolves from file history.",
+      "git_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
+      "sha_semantics": "Local verified base at preparation; GitHub main not rechecked in this task. Uncommitted candidate staged separately for coordinator review.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "main",
+      "branch": "rtariq2015/physical-device-intelligence",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -64,7 +64,8 @@
       }
     ],
     "active_tasks": [
-      "None: focused audit and accepted main Trail configuration complete; report publication is the final coordinator action."
+      "Consolidate reviewed components and sanitized evidence into one dedicated draft PR; independent provenance/privacy verification before publication.",
+      "Prepare existing installer spare-SD scope; no installer implementation or deployment authorized by this report."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -85,7 +86,10 @@
       "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
       "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes.",
       "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun.",
-      "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added."
+      "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added.",
+      "CD-PDI local preparation: retained ShellCheck/Bats bindings, synthetic tests, development-only Trail freshness/retrieval/consistency, private bounded collector and offline comparator; no production action.",
+      "CD-PDI bounded baseline at2026-12-07T02:24:21Z:43hashes collected,38GitHub matches and5known variants;6protected paths,0missing. Twelve selected units nonfailed. ShellCheck/Bats scoped configuration independently accepted. No production mutations or repeated collection.",
+      "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged."
     ],
     "component_status": [
       {
@@ -165,9 +169,9 @@
       }
     ],
     "remaining_work": [
-      "Use task-based integrations in future approved work, preserving operational-evidence limits and current-worktree Trail root binding.",
-      "Optional queue/team/full-plugin workflows remain deliberately unexercised; a fresh Orca restart and universal agent-compliance enforcement are not claimed.",
-      "Existing fresh installer remains the next separately scoped project proposal."
+      "Six protected device paths and opaque unknown entries remain coverage gaps; no elevation or further collection implied.",
+      "DecisionGate cannot wake an ended coordinator; actual button-only unattended E2E did not pass. Gitleaks inactive, no renewed tooling expansion.",
+      "Installer development/qualification/release require their own exact scope and approval; retain historical completed recovery labs."
     ],
     "new_audit_findings": [
       {
@@ -321,6 +325,15 @@
         "command": "sh tools/dev/check.sh properties; python3 -B tools/dev/verify_persistence.py",
         "evidence_class": "local_synthetic_and_fresh_process",
         "details": "Ten distinct tests including actual guard/pytest injection/hash mismatch regressions. The same ten rerun in fresh minimal-environment process are not twenty distinct tests. Sixteen locked versions, desktop1440/mobile390 offline browser pass, checked global config hashes unchanged. Existing87pass/1root skip retained separately. Not an actual Orca restart or hardware test."
+      },
+      {
+        "scope": "PDI local bounded collector/tooling/transport preparation",
+        "passed": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "command": "Retained targeted tooling tests plus separately recorded package/transport/guard commands",
+        "details": "11tooling checks final pass; initial binding fixture failure corrected without download. Separately6collector,10transport,6SSHcontext,4guard checks and Bats9/freshprocess evidence. Not a summed unique suite or new broad rerun. Nine Ruff/nine Bandit findings recorded, not clean scans or confirmed defects."
       }
     ],
     "test_refresh": {
@@ -1116,6 +1129,22 @@
         "finished_at": "2026-12-07T00:48:47.257476Z",
         "model_effort": "gpt-6.1-sol high/read-only/approval never; actual launch verified",
         "result": "Both requested Pullfrog-verdict and canonical-record corrections PASS. BLOCKED only because source_version called reporting commitdb7d032 a merge commit. Coordinator verified Git parents and changed that field to Verified main commit at report preparation. No third review claimed. Eight-file scope/renderer/whitespace/privacy/app-tool-test immutability pass; Trail configuration acceptance unchanged."
+      },
+      {
+        "reviewer": "PDI scoped fixed review1 plus guard-only confirmation",
+        "reviewed_sha": "957d837ee8f6416d9d7b7b57420d46bcf9b46ffc",
+        "sha_semantics": "Tooling staged tree; final collection private package pinned separately",
+        "finished_at": "2026-12-07T02:18:20.564049Z",
+        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; actual launches verified",
+        "result": "ShellCheck/Bats and bounded collector ACCEPTED. PDIreview2 blocked missing predecessor guard; one owner-approved guard correction/confirmation accepted with4in-memory checks. Live report schema-validated and coordinator-reconciled, no extra independent live-results review or hardware/publication/merge acceptance."
+      },
+      {
+        "reviewer": "Existing-agent SSH source review1",
+        "reviewed_sha": "091257fe919c8893b7ea050ca01523941167e98b",
+        "sha_semantics": "Reviewed component tree; reporting later corrected by coordinator",
+        "finished_at": "2026-12-07T02:52:09Z",
+        "model_effort": "gpt-6.1-sol high/read-only, actual launch verified",
+        "result": "No confirmed resolver security defect; sixteen supplemental in-memory scenarios passed. CHANGES REQUESTED on two stale authoritative reporting fields, corrected under factual-report rule without source changes or a new source-review claim."
       }
     ],
     "defects_and_blockers": [
@@ -1123,15 +1152,16 @@
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
       "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Tooling rules are merged into main; no adoption blocker.",
-      "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees."
+      "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
+      "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
-      "None for the current focused audit/reporting; no new production/global/paid permission requested."
+      "No further approval needed for this already requested dedicated draft/reporting preparation. Owner merge approval required; no merge, release, deployment, credential or production changes authorized."
     ],
-    "next_action": "Publish the consolidated integration matrix, then await the next owner-approved project task.",
-    "suggested_owner_prompt": "Let us scope the existing installer for a spare SD card.",
+    "next_action": "Review the dedicated draft with current-head evidence; then approve bounded existing-installer spare-SD development scope. Never replay consumed device/auth probes.",
+    "suggested_owner_prompt": "Review the readiness draft, then scope existing installer development for a spare SD card; keep the current Pi unchanged.",
     "pi_modified": false,
-    "pi_activity": "No Pi access or application modification during focused integration audit; prior device observations remain historical.",
+    "pi_activity": "Historical owner-approved read-only baseline at2026-12-07T02:24:21Z and one authorized SSH true probe at03:11UTC; no new Pi operation during consolidation. No production mutation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -2239,12 +2269,142 @@
       "reporting_confirmation": "Both requested corrections passed. Final check BLOCKED on inherited source-SHA wording only; coordinator corrected label against Git parent metadata under standing factual-report policy. No third review or new code/config correction cycle.",
       "status": "complete; new Trail configuration independently accepted; factual report finalized",
       "prior_budgets_preserved": true
+    },
+    "physical_device_intelligence": {
+      "status": "bounded read-only baseline collected; coverage gaps retained",
+      "report": "docs/DEVICE-BASELINE.json",
+      "github_reference": {
+        "repository": "rtariq2015/cloudstick-direct",
+        "github_main_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
+        "verified_reference_files": 49,
+        "verification_method": "GitHub tree blob IDs matched recomputed local Git object IDs; SHA256 computed from those verified bytes."
+      },
+      "deployed_snapshot": {
+        "collection_started_utc": "2026-12-07T02:24:21.624665+00:00",
+        "device_git_commit": null,
+        "git_commit_limit": "File-subset equality does not identify the complete installed version.",
+        "current_health": "Unknown after dated snapshot; no automatic refresh."
+      },
+      "file_counts": {
+        "matches-verified-github-main": 38,
+        "matches-known-original-or-deployed-reference; differs-from-main": 4,
+        "protected-not-read": 6,
+        "matches-retained-installed-receipt; differs-from-main": 1
+      },
+      "untracked_discovery": {
+        "status": "bounded shallow metadata only",
+        "entry_kinds": {
+          "regular": 28,
+          "directory": 6
+        },
+        "directories_observed": 6,
+        "directories_protected": 3,
+        "limit": "28 regular entries and6directories outside the known path list are opaque and unclassified. They are not proven untracked application files. Unknown names/contents withheld; no recursion."
+      },
+      "fleet": {
+        "version": "1.5.1",
+        "status": "restricted standalone Pi integration unsupported",
+        "settings_changed": false,
+        "fallback": "On-demand reviewed SSH snapshot and sanitized Markdown/JSON; no Fleet import capability claimed."
+      },
+      "trail": {
+        "scope": [
+          "installer",
+          "tools",
+          "tests"
+        ],
+        "status": "Development-checkout structural build, freshness, skeleton retrieval and consistency passed in retained preparation evidence.",
+        "device_source_indexed": false,
+        "limit": "Deployed/private contents were not copied or indexed; six protected source paths remain unverified."
+      },
+      "tooling": {
+        "shellcheck": "0.12.0 independently accepted scoped configuration",
+        "bats_core": "1.14.0 independently accepted scoped configuration; retained Bats9 evidence",
+        "gitleaks": "Inactive; removed from active roadmap; no accepted gate or complete secret-scanning claim."
+      },
+      "verification": {
+        "collection_method": "Independent PDI review1 and guard-only confirmation accepted exact code/pins.",
+        "live_results": "Runner schema-validated, then coordinator compared against verified source and retained receipts; this live report has not received an additional independent review.",
+        "guard_independent_checks": 4,
+        "original_review_targeted_checks": 67,
+        "worker_evidence_reused": "11tooling,6collector,10transport,6SSH-context,4guard checks; fresh-process controls and Bats9; distinct counts, not one combined suite.",
+        "successful_transport_seconds": 2.184548,
+        "old_failed_ssh_attempt_preserved": true,
+        "automatic_replay": false
+      },
+      "limits": [
+        "49known paths only;43readable and6protected, not full installed-filesystem coverage.",
+        "No unknown-file contents, source exports, credentials, addresses, serials, machine IDs or logs copied.",
+        "No Pi installs, permissions, services, USB, Tailscale or production file mutations; reads may affect atime/accounting.",
+        "Cooperative remote90s/local100s limits, not hard realtime or crash/hardware qualification.",
+        "No active performance stress test; one resource snapshot only.",
+        "Installer implementation/deployment/release remains separately scoped."
+      ]
+    },
+    "ssh_authentication": {
+      "review1": {
+        "verdict": "CHANGES REQUESTED for stale reporting fields; no confirmed resolver security defect",
+        "finished_utc": "2026-12-07T02:52:09Z",
+        "independent_memory_checks": 16,
+        "reviewed_tree": "091257fe919c8893b7ea050ca01523941167e98b",
+        "reporting_resolution": "Coordinator corrected active tasks/approvals/current action under factual-report rule; no source edit or new review claimed",
+        "limits": "Nine tests/freshprocess/Trail are retained worker evidence. NewSSH/restart/reboot/phone operation not verified."
+      },
+      "status": "local agent persistence verified across real Orca restart",
+      "decision_id": "dec_682c774563aa",
+      "new_connections": 1,
+      "real_orca_restart_verified": true,
+      "reboot_or_locked_keyring_unattended_verified": false,
+      "remote_operation_approval_required": true,
+      "probe": {
+        "decisionId": "dec_682c774563aa",
+        "package_sha256": "691942a0de8c71cdbd521551559bd1ae2ac18593f785311d34d96eafc266c81e",
+        "started_utc": "2026-12-07T03:11:06.705249+00:00",
+        "status": "success",
+        "automatic_retry": false,
+        "exit": 0,
+        "agent_source": "user_manager",
+        "finished_utc": "2026-12-07T03:11:07.934474+00:00"
+      },
+      "credentials_or_authsettings_changed": false,
+      "phone_approval_limit": "Native DecisionGate decision stored; coordinator resumed only after ownerchat. One explicit mobilechat approval is the supported fallback.",
+      "restart_test": {
+        "test": "CD-SSH-ORCA-RESTART-20261207",
+        "status": "PASS actual Orca restart and local existing-agent recovery",
+        "verified_utc": "2026-12-07T03:32:34.135670Z",
+        "process_identity_changed": true,
+        "runtime_id_changed": true,
+        "checkpoint_files_unchanged": 11,
+        "clean_environment_agent": {
+          "status": "ready",
+          "source": "user_manager",
+          "identity_count": 6
+        },
+        "new_postrestart_pi_connections": 0,
+        "limits": "Local context persistence verified, not a new postrestart SSH authentication/reboot/keyringunlock/offline test. Previously approved passwordless true probe succeeded before restart. DecisionGate idle-turn wake limitation separate."
+      },
+      "postrestart_ssh_connection_tested": false
+    },
+    "decision_gate_continuation": {
+      "version": "0.1.0",
+      "binding_and_receipt_policy": "Final scoped review accepted; eight independent in-memory checks, previous four disposable tests retained.",
+      "automatic_idle_turn_wake": "NOT SUPPORTED by installed plugin; real approval was stored but later ownerchat resumed coordinator.",
+      "actual_click_to_resume_e2e": "DID NOT PASS; no claim of unattended button-only completion.",
+      "supported_fallback": "Live active ask/wait, or one explicit owner mobilechat approval bound to current scope and consumed exactly once via existing receipt.",
+      "limits": "No new service/bridge/plugin permissions. Native waiter ended pending; no offline-wake or generic crash-proof exactly-once guarantee."
+    },
+    "readiness_publication": {
+      "status": "Prepared draft candidate; not published at report preparation",
+      "base_sha": "d5923fce98144333bfbabea52fdefd039aaac335",
+      "branch": "rtariq2015/verified-readiness",
+      "source_provenance": "Tools/config/tests are byte-identical to reviewed component trees; reporting/operator text consolidated.",
+      "publication_sha": "Resolve actual PR head/file history; no self-referential extra reporting commit."
     }
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",
-    "snapshot_observed_at": "2026-12-06T19:14:28.276619Z",
-    "snapshot_purpose": "Latest selected installation hashes/syntax/pin/website observations at19:14; earlier metrics retain their individual timestamps. Not live or whole-device telemetry.",
+    "snapshot_observed_at": "2026-12-07T02:24:21.624665+00:00",
+    "snapshot_purpose": "Owner-approved bounded unprivileged application hash and hardware/service baseline",
     "current_device_health": "unknown_since_snapshot",
     "live_collection_enabled": false,
     "automatic_refresh_enabled": false,
@@ -2674,6 +2834,43 @@
           "auth_challenge": true
         },
         "limit": "No authenticated download, USB-content inspection, stress/fault-injection, hard timing guarantee or whole-device hardware acceptance. Current health after observation unknown."
+      },
+      {
+        "name": "physical_device_intelligence_snapshot",
+        "evidence_class": "bounded-read-only-observation",
+        "observed_at": "2026-12-07T02:24:21.624665+00:00",
+        "current": false,
+        "status": "observed-with-coverage-limits",
+        "value": {
+          "health": {
+            "status": "collected",
+            "uptime_seconds": 117360.59,
+            "load_1_5_15": [
+              0.17822265625,
+              0.189453125,
+              0.18017578125
+            ],
+            "cpu_count": 4,
+            "MemAvailable_KiB": 200856,
+            "root_capacity_bytes": 62254190592,
+            "root_available_bytes": 33018916864,
+            "observed_utc": "2026-12-07T02:24:21.818524+00:00",
+            "duration_seconds": 0.000659,
+            "evidence_class": "bounded-read-only-observation"
+          },
+          "temperature": {
+            "status": "collected",
+            "temperature_C": 38.628,
+            "observed_utc": "2026-12-07T02:24:21.819203+00:00",
+            "duration_seconds": 0.000194,
+            "evidence_class": "bounded-read-only-observation"
+          },
+          "selected_units": 12,
+          "failed_units": 0,
+          "files_hashed": 43,
+          "protected_files": 6
+        },
+        "limit": "Dated resource/unit snapshot only; not current health, full inventory or hardware acceptance. No automatic refresh."
       }
     ],
     "historical_observations": [

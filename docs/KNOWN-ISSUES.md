@@ -1,5 +1,30 @@
 # Known issues and evidence gaps
 
+## Latest — consolidated verified readiness draft
+
+ShellCheck/Bats configuration and SSH readiness are consolidated with the bounded
+device baseline and explicit DecisionGate/Fleet/Gitleaks limits. See
+[verified readiness](VERIFIED-READINESS.md). No new Pi/application/Gitleaks operation.
+Prior dated preparation/blocker entries below are historical where superseded.
+
+## Latest Physical Device Intelligence coverage limits
+
+Successful2026-12-07T02:24:21Z collection supersedes the earlier SSH access blocker.
+Six selected files remain protected, and28regular/6directory entries outside the
+known list remain opaque and unclassified. No permission changes or further reads
+were attempted. Five readable differences from main match retained original/deployed
+evidence; none alone proves a fault or outdatedness. Fleet's restricted standalone
+Pi integration is unsupported; no settings changed. Measurements are a dated
+snapshot, not current live health or complete filesystem/hardware acceptance.
+
+## Physical Device Intelligence — current collection blocker
+
+The accepted unprivileged one-shot collection exited SSH255 without validated
+output. Sanitized evidence cannot identify authentication, host-trust or connectivity
+cause. Installed source and health were not observed; historical reports do not prove
+current state. The receipt is consumed: no replay, privileged fallback, host-key
+relaxation or Tailscale change. Existing trusted SSH access is the next dependency.
+
 ## 2026-12-07T00:50:07.938737Z — Integration audit finalized
 
 **Focused audit complete.** Main Trail is independently accepted and fresh:59files/816nodes/2102edges; skeleton/callers retrieval works. [Consolidated state matrix](INTEGRATION-STATUS.md) distinguishes installed/enabled/configured/operational/automatic. Five tools remain operational in retained environment; GitHub connector works, standalone GitHub MCP/Context7/Serena remain unconfigured as current duplicates. Optional panel/editor smokes are limited; no teams/queue/cloud actions. Historical Pullfrog workflow success did not mean approval (approval check FAILED); CodeRabbit PR5check SKIPPED. Final reporting check confirmed prior corrections, found inherited commit-label wording, and coordinator corrected it against Git metadata under the standing factual-report rule; no third review claimed. No Pi/app/global change or old-suite rerun.
@@ -464,3 +489,12 @@ Attempt1/2 stopped without application edits. The actual public wrapper accepted
 Next: coordinator reassesses the smallest cancellation-safe ownership change before attempt2/2; no naive alarm wrapper publication.
 
 </details>
+
+
+## CD-PDI local preparation — 2026-12-07T01:42:58.671722Z
+
+ShellCheck0.12.0 and Bats1.14.0 are installed in the retained native prefix, configured explicitly for this topic checkout and functionally verified in fresh processes. Bats9 synthetic contracts remain unchanged; they do not implement or validate an installer. Eleven tooling tests and six focused private collector/comparison tests pass. Initial tooling run found the checkout browser binding absent (10pass/1fail); reusing the existing approved browser cache resolved it, then11passed, without download. Previous five-tool guards/configuration remain; global configuration allowlist hashes unchanged.
+
+Prepared private fixed49path hash/shallow-metadata/health package; no source export, app import/execution, privileged operation or live collection. Dated installed hashes are references, never current health. Exact GitHub main SHA/file comparison awaits coordinator read-only verification. Fleet1.5.1 required safe Pi integration unsupported per fixed architecture assessment; no Fleet config/pairing or adapter added. Independent review pending; no commit/push/merge. Gitleaks removed from active roadmap by owner; retained inactive privately, never invoked or made a publication gate. Existing installer roadmap remains proposed and unimplemented.
+
+Next: coordinator independently reviews exact staged tree and private package; resolves GitHub main comparison, then considers bounded read-only collection under current milestone authority.

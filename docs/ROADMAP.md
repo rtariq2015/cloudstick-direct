@@ -1,5 +1,11 @@
 # Focus and roadmap
 
+Latest2026-12-07: [bounded device baseline](PHYSICAL-DEVICE-INTELLIGENCE.md) collected;
+43hashes accounted for,6protected paths retained as gaps. ShellCheck/Bats independently
+accepted; Gitleaks inactive and removed from active roadmap. Fleet Pi integration
+unsupported; timestamped sanitized reports are the fallback. Earlier dated pending
+HTTP/install statements below are historical; those installations were completed.
+
 Current update 2026-12-06T20:27:26Z: cooperative HTTP source candidate independently accepted and published in [draft PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4), source b5296601053fa7821b2b6d3b12e80a12e493f4bd / reviewed tree86d2a4977201c8f2d725ac91f0a11d79f84d61f8. Implementation87 passes/one root skip; independent46 passes,41 fixture-blocked methods/57 environment errors,one root skip,29 supplemental memory passes. No blocking findings; CodeRabbit skipped draft, Pullfrog not invoked. NOT merged or installed; owner disposition is next. Prior dated pending entries below are historical. No Pi action, new installer scope, release, extra fix cycle or budget reset. Latest [status](PROJECT-STATUS.md).
 
 
@@ -11,11 +17,30 @@ Accepted main/source baseline; original 13 Pi-source + 1 installer fixes; partia
 
 ## Focus now
 
-1. Decide the [cooperative HTTP alternative](HTTP-COOPERATIVE-PROPOSAL.md), one implementation and one review. Preserve exhausted prior attempts.
+1. Prepare the existing installer's spare-SD development scope from the verified source and bounded deployed baseline; preserve protected/unknown-entry coverage gaps.
 2. Keep the existing USB operating requirement and accepted residual risk; no snapshot-guarantee claim or new USB engine.
-3. Complete the existing installer after this disposition, then separately approved test release/spare-Pi testing before new features.
+3. Complete only separately approved installer development and spare-device qualification, then consider release and new features under their own approval boundaries.
 
 ## Future installer proposal
+
+### Next bounded installer scope to approve
+
+Reuse existing installer/provisioner and website; do not introduce another GUI or
+diagnostic engine. First target a spare SD card and Pi Zero2W, leaving the current
+device unchanged. Keep Raspberry Pi Imager's Lite/desktop OS choice explicit;
+identify the existing desktop-helper gap before promising desktop commissioning.
+The new owner supplies their own Wi-Fi, website credentials and Tailscale login;
+no device credentials, endpoint literals or user files enter a release artifact.
+
+Proposed development acceptance: deterministic pinned staging package; explicit
+dependency/configuration preflight; clear first-install versus upgrade paths;
+repeat-install safety; failure and rollback instructions; Bats tests tied to actual
+installer behavior with mocked commands; relevant existing Python/ShellCheck tests;
+independent review before a dedicated draft PR. Reuse completed backup/recovery labs
+as dated evidence rather than restarting them. Track six protected-source and opaque
+discovery gaps from the baseline; do not assume private variants are distributable.
+Live spare-device commissioning, releases and production changes are separate gates.
+This is prepared scope, not approval to implement, flash, deploy or publish a release.
 
 The owner wants another compatible Pi to be reproducibly set up without repeating manual work. Reuse and complete the existing fresh installer, guiding application/services, USB gadget/storage, website authentication and the new owner's own Tailscale authorization. Use the website/Control Center as the coherent interface where practical; services may remain separate. First establish a stable version, then separately scope installer completion and testing on a spare Pi, followed by additional features. This records future direction, not execution, hardware, deployment or architecture-change approval. Private credentials/configuration and files must not enter a distributable package.
 
@@ -26,3 +51,6 @@ Connected/writable USB remains required, with residual consistency risk. Full-re
 Specific gaps include current Backup V1/reconstruction/activation integration, fresh commissioning, desktop helpers, full failover/captive portal and power-loss behavior. A roadmap grants no Pi change, installation, hardware qualification, release or new engine.
 
 [Current status](PROJECT-STATUS.md), [next-step decision](NEXT-STEPS.md), [findings](KNOWN-ISSUES.md), [completed evidence](TESTING.md). Earlier proposals remain in Git history and dated chronology.
+
+
+CD-PDI-20261207: bounded baseline collected and documented with explicit coverage limitations. No Pi modifications or further live collection authorized by this record. Preserve old counters and accepted tooling; prepare installer resumption without starting production operations.
