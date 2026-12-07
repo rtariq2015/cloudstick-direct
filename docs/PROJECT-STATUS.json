@@ -1,19 +1,29 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T00:13:35.872694Z",
+  "updated_at": "2026-12-07T00:24:24.378821Z",
   "development": {
-    "milestone": "Cooperative HTTP installed and independently read-back verified",
-    "overall_status": "Owner manual protected installation returned INSTALLED with backups. Separate unprivileged verification at 2026-12-06T23:43:17Z matched both installed hashes to the receipt, passed source syntax, confirmed original private folder permissions and active/running website with expected HEAD401 authentication challenge. Cooperative HTTP is now installed. Only the website was restarted; USB/network/credentials unchanged. This is selected-file installation verification, not authenticated download, fault-injection or full hardware acceptance. Separate CD-DEVTOOLS-20261206 local tooling candidate: five isolated tools, 87 existing passes/one root skip, two property tests and synthetic desktop/mobile smoke passed; Ruff133/Bandit100 findings retained. Tooling independent review and coordinator draft publication pending; no new Pi action or old budget reset. Owner scope completion adds durable task-selection rules, explicit setup stages and fresh-process verification; six tooling tests pass. New independent fresh-session review remains pending; no application regression rerun or new Pi observation. Fixed tooling review1 blocked three guard defects while recovering all six task rules; implementation2/2 now passes10tooling tests and fresh-process desktop/mobile smoke. Final fixed review2/2 remains pending, no publication or Pi change.",
+    "milestone": "CD-DEVTOOLS \u2014 configuration, functional testing and fresh-session review complete; draft PR #5",
+    "overall_status": "Five project-local development tools are configured and tested with persistent task/stage selection rules, exact versions/hashes and isolated caches. Fixed independent review2/2 accepted the tooling commit and fresh-session rule recovery with no blocking findings. Ten distinct tooling tests and fresh-process16-version/desktop-mobile checks passed; existing87regressions/one root-only skip remain separate. Draft PR #5 is open for owner review; rules/environment are ready in its retained worktree, default-branch adoption awaits merge approval. No production application, Pi or global configuration changes in this task. Cooperative HTTP remains installed per earlier23:43:17Z evidence, not a new health measurement.",
     "source_version": {
-      "git_sha": "f24516fc0766a3b2961322d58eb18f06df1d2a26",
-      "sha_semantics": "Latest verified project/report commit at preparation; application source remains b529660 and merge4de75fc. Subsequent report commit resolved from file history.",
+      "git_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+      "sha_semantics": "Reviewed tooling commit9898ce1/treee4f16da9; latest application source b529660 and merge4de75fc unchanged. Later factual reporting commit resolves from PR history, not a new code-review claim.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/devtools-optimization",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
+      {
+        "number": 5,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/5",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "verified_head_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+        "checks_at_verified_head": "At tooling commit9898ce1, CodeRabbit posted Draft PR not reviewed; no formal review/check rollup. Pullfrog not invoked. This skip is not approval; fixed independent review accepted exact tooling tree."
+      },
       {
         "number": 4,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/4",
@@ -52,7 +62,7 @@
       }
     ],
     "active_tasks": [
-      "CD-DEVTOOLS implementation2/2: three tooling review guards corrected locally; fixed independent review2/2 of final staged tree pending before publication."
+      "None executing: configured tooling ready in the topic worktree; draft PR #5 awaits owner review/merge decision."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -70,7 +80,8 @@
       "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed.",
       "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending.",
       "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed.",
-      "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history."
+      "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
+      "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes."
     ],
     "component_status": [
       {
@@ -150,8 +161,9 @@
       }
     ],
     "remaining_work": [
-      "Existing fresh-installer completion and reproducibility work is the next proposed milestone, requiring its bounded scope/acceptance decision.",
-      "Retain connected/writable USB snapshot limitation and cooperative HTTP timing exclusions; no repeated redesign or implied hardware acceptance."
+      "Owner review of draft PR #5; merge is not automatic. Retain worktree/environment for immediate authorized tooling use.",
+      "After merge, fresh checkouts explicitly bootstrap the project environment once; no global fallback or automatic download on routine tasks.",
+      "Existing fresh installer completion remains a separate proposed scope; USB consistency and cooperative timing limits remain."
     ],
     "new_audit_findings": [
       {
@@ -295,6 +307,16 @@
         "command": "python3 -I -S -B test_quiet.py (private sidecar; mocked reads only)",
         "limits": "Worker and independent reviewer each ran 31 grouped checks; separate runs, not 62 distinct tests. No actual deployed-source transformation or hardware acceptance.",
         "scope": "R13 read-only diagnostic warning containment"
+      },
+      {
+        "scope": "CD-DEVTOOLS corrected local configuration and persistence",
+        "passed": 10,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "command": "sh tools/dev/check.sh properties; python3 -B tools/dev/verify_persistence.py",
+        "evidence_class": "local_synthetic_and_fresh_process",
+        "details": "Ten distinct tests including actual guard/pytest injection/hash mismatch regressions. The same ten rerun in fresh minimal-environment process are not twenty distinct tests. Sixteen locked versions, desktop1440/mobile390 offline browser pass, checked global config hashes unchanged. Existing87pass/1root skip retained separately. Not an actual Orca restart or hardware test."
       }
     ],
     "test_refresh": {
@@ -1054,20 +1076,41 @@
         "sha_semantics": "Private updater payload hash, not application Git SHA. R13 diagnostic hash1a12aa78; application source b529660 unchanged.",
         "finished_at": "2026-12-06T23:36:34.847013Z",
         "result": "R12 transformation accepted; diagnostic SyntaxWarning disclosure blocked full R12. R13 diagnostic-only correction accepted for checksum transfer and owner READ-ONLY deployed transformation validation: independent31passes/no errors; runtime unchanged,353priorartifacts preserved. Not live installation/hardware acceptance."
+      },
+      {
+        "reviewer": "Tooling independent review1/2",
+        "reviewed_sha": "132a429d2ef6643a46da52bdb12552e67ae601d0",
+        "sha_semantics": "Pre-correction tooling tree, not current approval",
+        "finished_at": "2026-12-07T00:09:34.652101Z",
+        "result": "BLOCKED three Medium: browser overflow did not fail, pytest inherited options/plugins, wheel hash assert optimized away. Six fresh-session tool selections recovered. Corrections reproduced original3failures and fixed within implementation2."
+      },
+      {
+        "reviewer": "Tooling final fixed consultation review2/2",
+        "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+        "reviewed_tree": "e4f16da905e2fd69f7a9fbe558cf8f1ebc978071",
+        "finished_at": "2026-12-07T00:21:20.994422Z",
+        "model_effort": "gpt-6.1-sol high, read-only, approval never; actual argv/header verified",
+        "result": "ACCEPTED scoped developer-tool configuration/persistence for draft publication, no blockers. Independent14browser-memory and6wheel-memory cases, hostile pytest isolation,16versions/wheel records, shell/AST/status/payload/diff and six fresh-session scenarios pass. Worker10tests/freshprocess/browser results retained separately. EROFS and two corrected reviewer harness errors disclosed; no actual Orca restart/Pi/bot/hardware acceptance. Review2/2 consumed."
+      },
+      {
+        "reviewer": "CodeRabbit draft PR5",
+        "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+        "result": "SKIPPED: bot explicitly posted Draft PR not reviewed. No manual review or auto-fix triggered; not code approval."
       }
     ],
     "defects_and_blockers": [
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
-      "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps."
+      "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
+      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Default-branch adoption of new tooling rules awaits owner-approved PR5 merge."
     ],
     "required_owner_approvals": [
-      "Current HTTP installation scope complete; no approval pending for this completed update. Fresh installer execution, release and new hardware qualification require the applicable separate bounded scope."
+      "Review draft PR #5 and explicitly approve merge when ready. No merge/release/production changes authorized by this tooling task."
     ],
-    "next_action": "Present completion to owner, then scope the existing fresh installer for replication on a spare SD card; do not alter the working device or publish a release without the applicable approval.",
-    "suggested_owner_prompt": "Let us scope the existing installer so I can reproduce CloudStick Direct on a spare SD card.",
-    "pi_modified": true,
-    "pi_activity": "Owner manual two-file HTTP update succeeded with backups. Temporary website-code hierarchy protection was restored; only website service restarted. Separate23:43:17Z read-only verification passed. USB/image/mount/network/Funnel/credentials unchanged.",
+    "next_action": "Owner reviews draft PR #5. Coordinator uses tracked task-selection rules and retained tooling-worktree commands during future approved tasks; default-branch adoption follows approved merge.",
+    "suggested_owner_prompt": "Review PR #5 with me, or approve merging it after reviewing the documented tooling limits.",
+    "pi_modified": false,
+    "pi_activity": "No Pi access or changes during CD-DEVTOOLS. Prior cooperative HTTP installation/23:43:17Z snapshot remains historical; no new device health observation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -2087,16 +2130,42 @@
       "physical_acceptance": false
     },
     "tooling_evaluation": {
-      "authorization": "CD-DEVTOOLS-20261206",
-      "status": "implementation2/2 corrections staged; final fixed review2/2 pending",
-      "base_sha": "f24516fc0766a3b2961322d58eb18f06df1d2a26",
-      "branch": "rtariq2015/devtools-optimization",
-      "tests": "Original three guard defects reproduced:3failed/6passed; corrected focused suite10passed, controlled fresh environment/version/properties/browser checks passed; global config allowlist unchanged. Historical87application passes/1root skip not rerun.",
-      "findings": "Ruff133; Bandit100 (87low/13medium), not automatically fixed",
-      "pi_actions": "none; prior HTTP installation unchanged",
-      "reviews": "Fixed review1 BLOCKED tree132a429d: three Medium tooling guard defects, six task-rule recovery passed; implementation2/2 corrected, review2/2 pending. No current-head approval, Pullfrog unchanged.",
-      "evidence": "docs/DEVELOPMENT-TOOLS.md",
-      "persistence_limits": "Controlled fresh shell/Python processes, not Orca restart; staged tracked policy, not yet published; instructions are not platform enforcement"
+      "status": "configured, functional and fresh-session verified; independently accepted; draft PR5 published",
+      "tools": {
+        "pytest": "9.2.0",
+        "hypothesis": "6.170.32",
+        "ruff": "0.17.6",
+        "bandit": "1.9.4",
+        "playwright": "1.65.3"
+      },
+      "locked_packages": 16,
+      "configuration": "AGENTS.md, tools/dev/policy.json, tools/dev/check.sh, tools/dev/requirements.lock",
+      "usage": "docs/DEVELOPMENT-TOOLS.md",
+      "candidate_matrix": "docs/TOOLING-EVALUATION.md",
+      "automatic_usage": "Coordinator policy during approved sessions, not background scheduling or OS enforcement",
+      "persistence": "Fresh minimal-environment processes and separate fresh fixed-reviewer sessions; no Orca restart performed",
+      "reviewed_commit": "9898ce14d97e6814069edfb844be12da0884203b",
+      "reviewed_tree": "e4f16da905e2fd69f7a9fbe558cf8f1ebc978071",
+      "review_attempts": 2,
+      "implementation_attempts": 2,
+      "prior_counters_preserved": true,
+      "draft_pr": 5,
+      "default_branch_adoption": "pending owner-approved merge",
+      "production_source_unchanged": true,
+      "global_configuration_unchanged": "checked allowlist, not all system state",
+      "ruff_baseline_findings": 133,
+      "bandit_baseline_findings": {
+        "low": 87,
+        "medium": 13,
+        "errors": 0
+      },
+      "limitations": [
+        "Findings need triage, not automatic app edits",
+        "Browser unsupported-host fallback worked; no general platform qualification",
+        "OSV name/version no-match is dated and not security certification",
+        "Optional Trail prose absent; structural graph fresh",
+        "No new third-party plugin/MCP, global hooks or competing orchestration enabled"
+      ]
     }
   },
   "operational_health": {
