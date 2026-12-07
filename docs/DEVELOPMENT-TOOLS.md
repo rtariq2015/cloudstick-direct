@@ -1,5 +1,8 @@
 # Isolated local development tools
 
+For installed/enabled/configured/operational/automatic distinctions and the verified
+main Trail index, see [the focused integration audit](INTEGRATION-STATUS.md).
+
 This tooling candidate is development-computer only. Cooperative HTTP remains
 installed as recorded in the canonical status; these tools do not change the device.
 Independent tooling review2/2 accepted commit9898ce14d97e6814069edfb844be12da0884203b, treee4f16da905e2fd69f7a9fbe558cf8f1ebc978071. [PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) merged into main under owner approval on December7UTC. Tracked rules and configuration are now on the default branch; the installed environment remains ready in the retained tooling worktree, so no duplicate installation is needed.

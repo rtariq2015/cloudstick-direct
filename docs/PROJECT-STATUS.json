@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T00:29:23.642123Z",
+  "updated_at": "2026-12-07T00:50:07.938737Z",
   "development": {
-    "milestone": "CD-DEVTOOLS complete \u2014 tooling rules merged into main",
-    "overall_status": "Owner-approved PR #5 merged normally into main at2026-12-07T00:28:18Z. Five configured local tools, persistent task/stage selection rules and their documentation are now on the default branch. Main checkout fast-forwarded; tooling/config/tests match the independently accepted version. Existing tooling-worktree environment remains available without a duplicate installation. Ten tooling tests, fresh-process16-version/two-viewport checks and independent fresh-session selection review remain valid; no unchanged application tests rerun. No Pi, production application or global configuration changes. CodeRabbit current PR check SKIPPED, Pullfrog not invoked; fixed independent review accepted.",
+    "milestone": "Focused integration state audit complete; main Trail independently verified",
+    "overall_status": "Focused audit completed with explicit installed/enabled/configured/operational/automatic distinctions. Main Trail structural index is independently ACCEPTED:59Pythonfiles/816nodes/2102edges, freshness/skeleton/callers/root bindings pass. Existing GitHub connector operational; no standalone GitHub MCP, Context7 or Serena added because current benefit does not justify overlap. Five developer tools resolve all16versions; unchanged prior functional evidence reused. Optional panels/synthetic SQLite editor only received bounded load smokes. Historical Pullfrog workflow SUCCESS but approval FAILURE; CodeRabbit latestPR5 SKIPPED. Final report check passed both prior corrections and found a reporting-commit label error, corrected by coordinator against Git metadata; no third review claimed. No Pi, production application or global configuration changes.",
     "source_version": {
-      "git_sha": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
-      "sha_semantics": "Owner-approved merge commit at report preparation; accepted tooling commit9898ce1/treee4f16da9 unchanged. Subsequent reporting commit resolved from file history. Application source b529660 unchanged.",
+      "git_sha": "db7d032b4ab299e482d8f355b83b5dec3173f45c",
+      "sha_semantics": "Verified main commit at report preparation; db7d032 is a single-parent reporting commit. Actual owner-approved PR5 merge is b068d5f; accepted tooling9898ce1/treee4f16da9 and applicationb529660 unchanged. Later report commit resolves from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "main",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -64,7 +64,7 @@
       }
     ],
     "active_tasks": [
-      "None: tooling configuration, validation, persistence review and approved merge complete."
+      "None: focused audit and accepted main Trail configuration complete; report publication is the final coordinator action."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -84,7 +84,8 @@
       "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed.",
       "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
       "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes.",
-      "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun."
+      "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun.",
+      "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added."
     ],
     "component_status": [
       {
@@ -164,8 +165,9 @@
       }
     ],
     "remaining_work": [
-      "Use persistent task-based tool selection during future approved work. Fresh checkouts need their explicit one-time project-local environment setup; retained tooling environment remains ready.",
-      "Next proposed project work: scope completion of the existing installer for a spare SD card. No new installer implementation, release or hardware qualification is authorized by this merge."
+      "Use task-based integrations in future approved work, preserving operational-evidence limits and current-worktree Trail root binding.",
+      "Optional queue/team/full-plugin workflows remain deliberately unexercised; a fresh Orca restart and universal agent-compliance enforcement are not claimed.",
+      "Existing fresh installer remains the next separately scoped project proposal."
     ],
     "new_audit_findings": [
       {
@@ -1098,21 +1100,38 @@
         "reviewer": "CodeRabbit draft PR5",
         "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
         "result": "SKIPPED: bot explicitly posted Draft PR not reviewed. No manual review or auto-fix triggered; not code approval."
+      },
+      {
+        "reviewer": "Focused integration audit fixed review1/2",
+        "reviewed_sha": "d530b1809a51c415126c9b8fc87a10d9c6ce68fa",
+        "sha_semantics": "Staged audit/config tree based on db7d032; not an application source commit",
+        "finished_at": "2026-12-07T00:44:43.194741Z",
+        "model_effort": "gpt-6.1-sol high/read-only/approval never, actual launch verified",
+        "result": "Trail configuration ACCEPTED:59fingerprints,816nodes/2102edges/freshness/status/skeleton/callers/sourceAST/rootbinding/ignored65generatedfiles unchanged; no structural drift. Matrix publication BLOCKED only on historical Pullfrog approval failure omission and canonical recording assertion. Both reporting corrections prepared for confirmation; no code/config fix or app test rerun."
+      },
+      {
+        "reviewer": "Focused integration audit final reporting confirmation2/2",
+        "reviewed_sha": "ff30563815dd91718c2d6ab86a78c1941d3aae42",
+        "sha_semantics": "Pre-publication staged audit/report tree, not application source SHA",
+        "finished_at": "2026-12-07T00:48:47.257476Z",
+        "model_effort": "gpt-6.1-sol high/read-only/approval never; actual launch verified",
+        "result": "Both requested Pullfrog-verdict and canonical-record corrections PASS. BLOCKED only because source_version called reporting commitdb7d032 a merge commit. Coordinator verified Git parents and changed that field to Verified main commit at report preparation. No third review claimed. Eight-file scope/renderer/whitespace/privacy/app-tool-test immutability pass; Trail configuration acceptance unchanged."
       }
     ],
     "defects_and_blockers": [
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
-      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Tooling rules are merged into main; no adoption blocker."
+      "Tooling setup has no remaining scoped review blocker. Ruff133/Bandit100 baseline findings require evidence-based future triage; no application fixes authorized here. Tooling rules are merged into main; no adoption blocker.",
+      "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees."
     ],
     "required_owner_approvals": [
-      "None for completed tooling merge. Any next implementation/deployment/release task retains its applicable scope and approval boundaries."
+      "None for the current focused audit/reporting; no new production/global/paid permission requested."
     ],
-    "next_action": "Await owner choice of next bounded task; the existing fresh installer is the proposed next milestone.",
-    "suggested_owner_prompt": "Let us scope completion of the existing installer for a spare SD card.",
+    "next_action": "Publish the consolidated integration matrix, then await the next owner-approved project task.",
+    "suggested_owner_prompt": "Let us scope the existing installer for a spare SD card.",
     "pi_modified": false,
-    "pi_activity": "No Pi access or changes during CD-DEVTOOLS. Prior cooperative HTTP installation/23:43:17Z snapshot remains historical; no new device health observation.",
+    "pi_activity": "No Pi access or application modification during focused integration audit; prior device observations remain historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {
@@ -2172,6 +2191,54 @@
       "merge_commit": "b068d5f1b8c3b453ec1f8f5830fde7db34d57ff4",
       "merged_at": "2026-12-07T00:28:18Z",
       "environment_reinstalled": false
+    },
+    "integration_state_audit": {
+      "authorization": "CD-INTEGRATION-AUDIT-20261207",
+      "report": "docs/INTEGRATION-STATUS.md",
+      "state_definitions": [
+        "installed",
+        "enabled",
+        "configured",
+        "operational",
+        "automatic"
+      ],
+      "Trail": {
+        "version": "0.29.0",
+        "main_before": "codeMap null",
+        "main_now": "structural graph inSync",
+        "files": 59,
+        "nodes": 816,
+        "edges": 2102,
+        "cache": ".devtools/trail-map",
+        "scope": [
+          "installer",
+          "tools",
+          "tests"
+        ],
+        "verified_retrieval": [
+          "browser_smoke.py skeleton",
+          "require_clean_result callers"
+        ],
+        "independent_config_verdict": "ACCEPTED",
+        "prose_summaries": "not generated; not required for structural use",
+        "automatic_use": "conditional coordinator policy and observed invocations, not universal hook or guaranteed compliance"
+      },
+      "github": "existing connector operational; standalone official MCP server not installed",
+      "Context7": "catalog available, unconnected; no added benefit currently justified",
+      "Serena": "not detected/configured; no added benefit currently justified",
+      "CodeRabbit": "PR5 check SKIPPED; not review approval",
+      "Pullfrog": "historical workflow SUCCESS and pullfrog SUCCESS; pullfrog-approval FAILURE/outstanding feedback. No current run/settings revalidation.",
+      "optional_panels": "AgentPool/Pitwall/Regia/FleetMonitor panel-open smokes succeeded, not full queue/telemetry validation",
+      "SQLite": "synthetic editor-open smoke only; no full SQL roundtrip",
+      "Ensemble": "globally running but unselected; no team invoked",
+      "skills_records": 55,
+      "five_tool_versions": "16locked versions resolve via retained environment; prior unchanged functional evidence reused",
+      "new_configuration": "ignored main structural index and project-sidecar paths/flags; .graft exclusion",
+      "new_global_or_paid_or_Pi_changes": false,
+      "review_attempt": 2,
+      "reporting_confirmation": "Both requested corrections passed. Final check BLOCKED on inherited source-SHA wording only; coordinator corrected label against Git parent metadata under standing factual-report policy. No third review or new code/config correction cycle.",
+      "status": "complete; new Trail configuration independently accepted; factual report finalized",
+      "prior_budgets_preserved": true
     }
   },
   "operational_health": {
