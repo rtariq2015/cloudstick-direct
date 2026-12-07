@@ -1,0 +1,359 @@
+[
+  {
+    "name": "bandit",
+    "version": "1.9.4",
+    "wheel": "bandit-1.9.4-py3-none-any.whl",
+    "sha256": "f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "PyYAML>=5.3.1",
+      "stevedore>=1.20.0",
+      "rich",
+      "colorama>=0.3.9; platform_system == \"Windows\"",
+      "PyYAML; extra == \"yaml\"",
+      "tomli>=1.1.0; python_version < \"3.11\" and extra == \"toml\"",
+      "GitPython>=3.1.30; extra == \"baseline\"",
+      "sarif-om>=1.0.4; extra == \"sarif\"",
+      "jschema-to-python>=1.2.3; extra == \"sarif\"",
+      "coverage>=4.5.4; extra == \"test\"",
+      "fixtures>=3.0.0; extra == \"test\"",
+      "flake8>=4.0.0; extra == \"test\"",
+      "stestr>=2.5.0; extra == \"test\"",
+      "testscenarios>=0.5.0; extra == \"test\"",
+      "testtools>=2.3.0; extra == \"test\"",
+      "beautifulsoup4>=4.8.0; extra == \"test\"",
+      "pylint==1.9.4; extra == \"test\""
+    ],
+    "licenses": [
+      "bandit-1.9.4.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {
+      "bandit-1.9.4.dist-info/entry_points.txt": "[bandit.blacklists]\ncalls = bandit.blacklists.calls:gen_blacklist\nimports = bandit.blacklists.imports:gen_blacklist\n\n[bandit.formatters]\ncsv = bandit.formatters.csv:report\ncustom = bandit.formatters.custom:report\nhtml = bandit.formatters.html:report\njson = bandit.formatters.json:report\nsarif = bandit.formatters.sarif:report\nscreen = bandit.formatters.screen:report\ntxt = bandit.formatters.text:report\nxml = bandit.formatters.xml:report\nyaml = bandit.formatters.yaml:report\n\n[bandit.plugins]\nany_other_function_with_shell_equals_true = bandit.plugins.injection_shell:any_other_function_with_shell_equals_true\nassert_used = bandit.plugins.asserts:assert_used\ndjango_extra_used = bandit.plugins.django_sql_injection:django_extra_used\ndjango_mark_safe = bandit.plugins.django_xss:django_mark_safe\ndjango_rawsql_used = bandit.plugins.django_sql_injection:django_rawsql_used\nexec_used = bandit.plugins.exec:exec_used\nflask_debug_true = bandit.plugins.app_debug:flask_debug_true\nhardcoded_bind_all_interfaces = bandit.plugins.general_bind_all_interfaces:hardcoded_bind_all_interfaces\nhardcoded_password_default = bandit.plugins.general_hardcoded_password:hardcoded_password_default\nhardcoded_password_funcarg = bandit.plugins.general_hardcoded_password:hardcoded_password_funcarg\nhardcoded_password_string = bandit.plugins.general_hardcoded_password:hardcoded_password_string\nhardcoded_sql_expressions = bandit.plugins.injection_sql:hardcoded_sql_expressions\nhardcoded_tmp_directory = bandit.plugins.general_hardcoded_tmp:hardcoded_tmp_directory\nhashlib_insecure_functions = bandit.plugins.hashlib_insecure_functions:hashlib\nhuggingface_unsafe_download = bandit.plugins.huggingface_unsafe_download:huggingface_unsafe_download\njinja2_autoescape_false = bandit.plugins.jinja2_templates:jinja2_autoescape_false\nlinux_commands_wildcard_injection = bandit.plugins.injection_wildcard:linux_commands_wildcard_injection\nlogging_config_insecure_listen = bandit.plugins.logging_config_insecure_listen:logging_config_insecure_listen\nmarkupsafe_markup_xss = bandit.plugins.markupsafe_markup_xss:markupsafe_markup_xss\nparamiko_calls = bandit.plugins.injection_paramiko:paramiko_calls\npytorch_load = bandit.plugins.pytorch_load:pytorch_load\nrequest_with_no_cert_validation = bandit.plugins.crypto_request_no_cert_validation:request_with_no_cert_validation\nrequest_without_timeout = bandit.plugins.request_without_timeout:request_without_timeout\nset_bad_file_permissions = bandit.plugins.general_bad_file_permissions:set_bad_file_permissions\nsnmp_insecure_version = bandit.plugins.snmp_security_check:snmp_insecure_version_check\nsnmp_weak_cryptography = bandit.plugins.snmp_security_check:snmp_crypto_check\nssh_no_host_key_verification = bandit.plugins.ssh_no_host_key_verification:ssh_no_host_key_verification\nssl_with_bad_defaults = bandit.plugins.insecure_ssl_tls:ssl_with_bad_defaults\nssl_with_bad_version = bandit.plugins.insecure_ssl_tls:ssl_with_bad_version\nssl_with_no_version = bandit.plugins.insecure_ssl_tls:ssl_with_no_version\nstart_process_with_a_shell = bandit.plugins.injection_shell:start_process_with_a_shell\nstart_process_with_no_shell = bandit.plugins.injection_shell:start_process_with_no_shell\nstart_process_with_partial_path = bandit.plugins.injection_shell:start_process_with_partial_path\nsubprocess_popen_with_shell_equals_true = bandit.plugins.injection_shell:subprocess_popen_with_shell_equals_true\nsubprocess_without_shell_equals_true = bandit.plugins.injection_shell:subprocess_without_shell_equals_true\ntarfile_unsafe_members = bandit.plugins.tarfile_unsafe_members:tarfile_unsafe_members\ntrojansource = bandit.plugins.trojansource:trojansource\ntry_except_continue = bandit.plugins.try_except_continue:try_except_continue\ntry_except_pass = bandit.plugins.try_except_pass:try_except_pass\nuse_of_mako_templates = bandit.plugins.mako_templates:use_of_mako_templates\nweak_cryptographic_key = bandit.plugins.weak_cryptographic_key:weak_cryptographic_key\nyaml_load = bandit.plugins.yaml_load:yaml_load\n\n[console_scripts]\nbandit = bandit.cli.main:main\nbandit-baseline = bandit.cli.baseline:main\nbandit-config-generator = bandit.cli.config_generator:main\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "greenlet",
+    "version": "3.5.6",
+    "wheel": "greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "975736b002ed080d124cf81a79cb7e05cb26d6b3f5c7a7b651c0fcce70353aa1",
+    "license": "MIT AND PSF-2.0",
+    "dependencies": [
+      "Sphinx; extra == \"docs\"",
+      "furo; extra == \"docs\"",
+      "objgraph; extra == \"test\"",
+      "psutil; extra == \"test\"",
+      "setuptools; extra == \"test\""
+    ],
+    "licenses": [
+      "greenlet-3.5.6.dist-info/licenses/",
+      "greenlet-3.5.6.dist-info/licenses/LICENSE",
+      "greenlet-3.5.6.dist-info/licenses/LICENSE.PSF"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "hypothesis",
+    "version": "6.170.32",
+    "wheel": "hypothesis-6.170.32-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "37aac49ab70149a83f56935c09cc8104a3b5bf2fb0765429568889af2f0ae897",
+    "license": "MPL-2.0",
+    "dependencies": [
+      "sortedcontainers>=2.1.0,<3.0.0",
+      "black>=20.8b0 ; extra == 'all'",
+      "click>=7.0 ; extra == 'all'",
+      "crosshair-tool>=0.0.116 ; extra == 'all'",
+      "django>=5.2 ; extra == 'all'",
+      "dpcontracts>=0.4 ; extra == 'all'",
+      "hypothesis-crosshair>=0.0.33 ; extra == 'all'",
+      "lark>=0.10.1 ; extra == 'all'",
+      "libcst>=0.3.16 ; extra == 'all'",
+      "numpy>=1.23.2 ; extra == 'all'",
+      "pandas>=1.5 ; extra == 'all'",
+      "pytest>=4.6 ; extra == 'all'",
+      "python-dateutil>=1.4 ; extra == 'all'",
+      "pytz>=2014.1 ; extra == 'all'",
+      "redis>=3.0.0 ; extra == 'all'",
+      "rich>=9.0.0 ; extra == 'all'",
+      "tzdata>=2026.6 ; (sys_platform == 'emscripten' and extra == 'all') or (sys_platform == 'win32' and extra == 'all')",
+      "watchdog>=4.0.0 ; extra == 'all'",
+      "click>=7.0 ; extra == 'cli'",
+      "black>=20.8b0 ; extra == 'cli'",
+      "rich>=9.0.0 ; extra == 'cli'",
+      "libcst>=0.3.16 ; extra == 'codemods'",
+      "hypothesis-crosshair>=0.0.33 ; extra == 'crosshair'",
+      "crosshair-tool>=0.0.116 ; extra == 'crosshair'",
+      "python-dateutil>=1.4 ; extra == 'dateutil'",
+      "django>=5.2 ; extra == 'django'",
+      "dpcontracts>=0.4 ; extra == 'dpcontracts'",
+      "black>=20.8b0 ; extra == 'ghostwriter'",
+      "lark>=0.10.1 ; extra == 'lark'",
+      "numpy>=1.23.2 ; extra == 'numpy'",
+      "pandas>=1.5 ; extra == 'pandas'",
+      "pytest>=4.6 ; extra == 'pytest'",
+      "pytz>=2014.1 ; extra == 'pytz'",
+      "redis>=3.0.0 ; extra == 'redis'",
+      "watchdog>=4.0.0 ; extra == 'watchdog'",
+      "tzdata>=2026.6 ; (sys_platform == 'emscripten' and extra == 'zoneinfo') or (sys_platform == 'win32' and extra == 'zoneinfo')"
+    ],
+    "licenses": [
+      "hypothesis-6.170.32.dist-info/licenses/LICENSE.txt"
+    ],
+    "entrypoints": {
+      "hypothesis-6.170.32.dist-info/entry_points.txt": "[console_scripts]\nhypothesis=hypothesis.extra.cli:main\n[pytest11]\nhypothesispytest=_hypothesis_pytestplugin\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "wheel": "iniconfig-2.3.1-py3-none-any.whl",
+    "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "license": "MIT",
+    "dependencies": [],
+    "licenses": [
+      "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "4.3.0",
+    "wheel": "markdown_it_py-4.3.0-py3-none-any.whl",
+    "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+    "license": null,
+    "dependencies": [
+      "mdurl~=0.1",
+      "psutil ; extra == \"benchmarking\"",
+      "pytest ; extra == \"benchmarking\"",
+      "pytest-benchmark ; extra == \"benchmarking\"",
+      "markdown~=3.4 ; extra == \"compare\"",
+      "mistletoe~=1.0 ; extra == \"compare\"",
+      "mistune~=3.0 ; extra == \"compare\"",
+      "panflute~=2.3 ; extra == \"compare\"",
+      "markdown-it-pyrs ; extra == \"compare\"",
+      "coverage ; extra == \"coverage\"",
+      "pytest-cov ; extra == \"coverage\"",
+      "linkify-it-py>=1,<3 ; extra == \"linkify\"",
+      "mdit-py-plugins>=0.5.0 ; extra == \"plugins\"",
+      "gprof2dot ; extra == \"profiling\"",
+      "mdit-py-plugins>=0.5.0 ; extra == \"rtd\"",
+      "myst-parser ; extra == \"rtd\"",
+      "pyyaml ; extra == \"rtd\"",
+      "sphinx ; extra == \"rtd\"",
+      "sphinx-copybutton ; extra == \"rtd\"",
+      "sphinx-design ; extra == \"rtd\"",
+      "sphinx-book-theme~=1.0 ; extra == \"rtd\"",
+      "jupyter_sphinx ; extra == \"rtd\"",
+      "ipykernel ; extra == \"rtd\"",
+      "flit_core>=3.4,<5 ; extra == \"testing\"",
+      "pytest ; extra == \"testing\"",
+      "pytest-regressions ; extra == \"testing\"",
+      "pytest-timeout ; extra == \"testing\"",
+      "requests ; extra == \"testing\""
+    ],
+    "licenses": [
+      "markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+      "markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it"
+    ],
+    "entrypoints": {
+      "markdown_it_py-4.3.0.dist-info/entry_points.txt": "[console_scripts]\nmarkdown-it=markdown_it.cli.parse:main\n\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "mdurl",
+    "version": "0.1.2",
+    "wheel": "mdurl-0.1.2-py3-none-any.whl",
+    "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+    "license": null,
+    "dependencies": [],
+    "licenses": [
+      "mdurl-0.1.2.dist-info/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "wheel": "packaging-26.4-py3-none-any.whl",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "dependencies": [],
+    "licenses": [
+      "packaging/licenses/__init__.py",
+      "packaging/licenses/_spdx.py",
+      "packaging-26.4.dist-info/licenses/LICENSE",
+      "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "playwright",
+    "version": "1.65.3",
+    "wheel": "playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
+    "sha256": "e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "greenlet<4.0.0,>=3.1.1"
+    ],
+    "licenses": [
+      "playwright/driver/LICENSE",
+      "playwright/driver/package/LICENSE",
+      "playwright/driver/package/lib/serverRegistry.js.LICENSE",
+      "playwright/driver/package/lib/utilsBundle.js.LICENSE",
+      "playwright/driver/package/lib/webp_codec.LICENSE",
+      "playwright-1.65.3.dist-info/licenses/",
+      "playwright-1.65.3.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {
+      "playwright-1.65.3.dist-info/entry_points.txt": "[console_scripts]\nplaywright = playwright.__main__:main\n\n[pyinstaller40]\nhook-dirs = playwright._impl.__pyinstaller:get_hook_dirs\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "wheel": "pluggy-1.7.0-py3-none-any.whl",
+    "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "license": "MIT",
+    "dependencies": [],
+    "licenses": [
+      "pluggy-1.7.0.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "wheel": "pygments-2.21.0-py3-none-any.whl",
+    "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "license": "BSD-2-Clause",
+    "dependencies": [
+      "colorama>=0.4.6; extra == 'windows-terminal'"
+    ],
+    "licenses": [
+      "pygments-2.21.0.dist-info/licenses/AUTHORS",
+      "pygments-2.21.0.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {
+      "pygments-2.21.0.dist-info/entry_points.txt": "[console_scripts]\npygmentize = pygments.cmdline:main\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "wheel": "pytest-9.2.0-py3-none-any.whl",
+    "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "license": "MIT",
+    "dependencies": [
+      "colorama>=0.4; sys_platform == \"win32\"",
+      "exceptiongroup>=1; python_version < \"3.11\"",
+      "iniconfig>=2",
+      "packaging>=24",
+      "pluggy<2,>=1.6",
+      "pygments>=2.15",
+      "tomli>=2; python_version < \"3.11\"",
+      "argcomplete; extra == \"dev\"",
+      "asynctest; python_version < \"3.11\" and extra == \"dev\"",
+      "attrs>=23.1; extra == \"dev\"",
+      "coverage>=7.5; extra == \"dev\"",
+      "hypothesis>=6.75; extra == \"dev\"",
+      "mock; extra == \"dev\"",
+      "numpy>=1.26; extra == \"dev\"",
+      "pexpect>=4.9; extra == \"dev\"",
+      "pytest-xdist>=3.5; extra == \"dev\"",
+      "pyyaml; extra == \"dev\"",
+      "requests; extra == \"dev\"",
+      "setuptools; extra == \"dev\"",
+      "xmlschema; extra == \"dev\""
+    ],
+    "licenses": [
+      "pytest-9.2.0.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {
+      "pytest-9.2.0.dist-info/entry_points.txt": "[console_scripts]\npy.test = _pytest.config:_console_main\npytest = _pytest.config:_console_main\n"
+    },
+    "pth": []
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.4",
+    "wheel": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+    "license": "MIT",
+    "dependencies": [],
+    "licenses": [
+      "pyyaml-6.0.4.dist-info/licenses/",
+      "pyyaml-6.0.4.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "rich",
+    "version": "15.0.0",
+    "wheel": "rich-15.0.0-py3-none-any.whl",
+    "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+    "license": "MIT",
+    "dependencies": [
+      "ipywidgets (>=7.5.1,<9) ; extra == \"jupyter\"",
+      "markdown-it-py (>=2.2.0)",
+      "pygments (>=2.13.0,<3.0.0)"
+    ],
+    "licenses": [
+      "rich-15.0.0.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "ruff",
+    "version": "0.17.6",
+    "wheel": "ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4",
+    "license": "MIT",
+    "dependencies": [],
+    "licenses": [
+      "ruff-0.17.6.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "sortedcontainers",
+    "version": "2.4.0",
+    "wheel": "sortedcontainers-2.4.0-py2.py3-none-any.whl",
+    "sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+    "license": "Apache 2.0",
+    "dependencies": [],
+    "licenses": [
+      "sortedcontainers-2.4.0.dist-info/LICENSE"
+    ],
+    "entrypoints": {},
+    "pth": []
+  },
+  {
+    "name": "stevedore",
+    "version": "5.10.0",
+    "wheel": "stevedore-5.10.0-py3-none-any.whl",
+    "sha256": "47c48dc09e75933106c1bba0a7690eef3b5acecdb807df6d47cc40b2532fa927",
+    "license": "Apache-2.0",
+    "dependencies": [],
+    "licenses": [
+      "stevedore-5.10.0.dist-info/licenses/AUTHORS",
+      "stevedore-5.10.0.dist-info/licenses/LICENSE"
+    ],
+    "entrypoints": {
+      "stevedore-5.10.0.dist-info/entry_points.txt": "[stevedore.example.formatter]\nfield = stevedore.example2.fields:FieldList\nplain = stevedore.example.simple:Simple\nsimple = stevedore.example.simple:Simple\n\n[stevedore.test.extension]\ne1 = stevedore.tests.test_extension:BrokenExtension\ne2 = stevedore.tests.notfound:UnimportableExtension\nt1 = stevedore.tests.test_extension:FauxExtension\nt2 = stevedore.tests.test_extension:FauxExtension\n"
+    },
+    "pth": []
+  }
+]

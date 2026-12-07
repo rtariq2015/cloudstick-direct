@@ -6,3 +6,7 @@ graft/
 *.zip
 *.tar.gz
 .env
+
+# Isolated development tools and synthetic evidence
+.venv-devtools/
+.devtools/
