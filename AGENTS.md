@@ -1,5 +1,22 @@
 # CloudStick Direct working rules
 
+## Automatic local tool selection in approved tasks
+
+At every new task/session read canonical status, approval and changed paths, then
+apply [DEVELOPMENT-TOOLS.md](docs/DEVELOPMENT-TOOLS.md#automatic-task-selection)
+and tracked tools/dev/policy.json. The existing coordinator automatically invokes
+the selected checks during approved sessions, using durable same-content evidence
+deduplication; setup/downloads are separate explicit actions. Documentation/status
+only: renderer, diff and privacy. Python changes: targeted tests, relevant properties,
+read-only Ruff/Bandit and final relevant regressions. UI/public web handlers: also
+offline browser smoke. Dependencies/tooling: wheel/license/hash/OSV checks, impacted
+smokes and fresh-process persistence. Fixed raspi-agent independent review precedes
+authorized sanitized draft publication; skipped/pending review never means approval.
+Unknown scope requires classification before execution, never broad/live testing.
+Max two workers and persistent two-attempt/approval rules remain authoritative;
+this is agent policy, not an OS scheduler, sandbox or resource enforcement boundary.
+Ensemble teams are not selected and must not be spawned for this project.
+
 Milestone 0 recovers existing source; it does not authorize a rebuild or deployment.
 Read HANDOFF.md and docs/BASELINE.md before work. Preserve existing exports privately.
 Use synthetic fixtures, isolated local directories and existing tools. Never import
