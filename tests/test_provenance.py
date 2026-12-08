@@ -14,7 +14,7 @@ class Provenance(unittest.TestCase):
         self.assertEqual(len({r['path'] for r in rows}), 49)
         manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
         retired = ['opt/cloudstick-storage/backup_manager.py', 'opt/cloudstick-storage/compressed_recovery.py']
-        modified = {'opt/cloudstick/desktop_mode.py': 'e0757ee232d8d8b06a4008ddd3990049c065b75d389b81c3e330095472cfcf3c'}
+        modified = {'opt/cloudstick/desktop_mode.py': '8b32ee432fd654cfe5f1a00d9e996524b9a2b4f315d9d6725d248ddb8c8484ff'}
         self.assertEqual(set(manifest), {r['path'] for r in rows} - set(retired))
         for name in retired:
             self.assertFalse((ROOT / 'installer/payload' / name).exists())

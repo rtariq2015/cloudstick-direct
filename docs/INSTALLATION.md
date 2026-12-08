@@ -51,8 +51,12 @@ Browser repair authorization is deliberately **unprovisioned**: no sealed root
 approval or polkit policy is installed. Maintenance can authenticate while systemd
 repair actions are denied. Do not add permissions to make those actions work.
 
-Full desktop switching has a known missing dependency: `desktop_mode.py:146`
-imports `atomic_write` and `sync_path` from an uncaptured legacy `installer`
-module. The retained startup guard operates independently; it does not establish
-a complete working mode transition. No replacement module is supplied.
+The maintained installer retains the USB gadget startup
+safety guard. Unsupported automatic desktop switching
+and its obsolete backup-service dependencies have been retired.
+
+The Linux graphical desktop is unaffected.
+Automatic USB role switching is not provided by this installer.
+Historical implementations remain available in Git history.
+
 See [review disposition](REVIEW.md) and [inherited blockers](KNOWN-ISSUES.md).
