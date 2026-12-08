@@ -100,3 +100,10 @@ review and separate owner approval. No Pi file or service has changed in this ph
 ## Isolated Filen state correction (local candidate)
 
 Owner-approved CD-FILEN-STATE-ISOLATION-20261208-R1 isolates all new Filen/manual preferences, jobs, policy, config and HOME under /var/lib/cloudstick-filen. Existing root-owned maintenance state is outside this installation: no read, migration or permission change. Only the four path constants and StateDirectory name change; schema, ownership checks, sandbox and64MiB limit remain. A new manual package corrects the exact historical maintenance baseline to PR4 and reuses the staged native asset. Independent confirmation is pending; no source/service install, credentials or target qualification occurred. Uploads remain disabled.
+
+
+## Optional supplied auditor assessment
+
+The supplied auditor was independently statically assessed and left unselected as supplied. Its3fixed anchors,79declared evidence pairs,16code files and3body comparisons match; strict full-folder coverage excludes72generated files/25directories. Git2.43 lacks its required flag, and its historical source contract no longer describes the authorized published checkout. Three whole-document accepted hashes were withheld;57tests remain external reports. No auditor execution or environment/source/package/Pi changes. Existing manual installation acceptance is preserved; this optional assessment does not block those instructions.
+
+Artifact identity: b220b9afaf6365b64766430e8a8858f84c46ab604780f62efb21bff5b542d5bf. This record is a compatibility decision, not a security certification or new installer defect. Do not change the real source index or accepted hashes simply to satisfy its historical snapshot checks.

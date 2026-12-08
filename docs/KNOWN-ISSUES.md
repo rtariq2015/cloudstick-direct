@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-08T12:03:40.380981Z — Supplied auditor assessment closed, unselected
+
+The supplied auditor was independently statically assessed and left unselected as supplied. Its3fixed anchors,79declared evidence pairs,16code files and3body comparisons match; strict full-folder coverage excludes72generated files/25directories. Git2.43 lacks its required flag, and its historical source contract no longer describes the authorized published checkout. Three whole-document accepted hashes were withheld;57tests remain external reports. No auditor execution or environment/source/package/Pi changes. Existing manual installation acceptance is preserved; this optional assessment does not block those instructions.
+
+Return to the existing owner-run installation steps. No compatibility rewrite, Git upgrade, pin changes or old-budget reset is authorized. Earlier dated entries retain their historical meaning.
+
 ## 2026-12-08T11:15:54.797368Z — Exact owner installation commands accepted
 
 The isolated Filen source and exact owner-run staging/install commands are independently accepted. Existing root-private maintenance state stays untouched; new Filen state uses /var/lib/cloudstick-filen. The corrected package pins the owner-confirmed PR4 maintenance source and stages code in checked root ownership before helper execution. Source5/package2/custody10/Bats2 checks passed by group; ShellCheck0findings, scoped21Ruff/9LOWBandit retained, not clean scans. Structural Trail checks passed with missing prose disclosed. Final independent checker passed once with errors=[] and verified exact source/package/command identities. No application/service changes occurred on the Pi: old R2 stopped at preflight; owner staging/transfer directories exist. Uploads disabled; actual ARM/native/combined64MiB/cloud/button acceptance and private setup remain unqualified. All old counters preserved.

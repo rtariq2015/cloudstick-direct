@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T11:15:54.797368Z",
+  "updated_at": "2026-12-08T12:03:40.380981Z",
   "development": {
     "milestone": "Isolated Filen connector and owner installation commands accepted; awaiting operator execution",
-    "overall_status": "The isolated Filen source and exact owner-run staging/install commands are independently accepted. Existing root-private maintenance state stays untouched; new Filen state uses /var/lib/cloudstick-filen. The corrected package pins the owner-confirmed PR4 maintenance source and stages code in checked root ownership before helper execution. Source5/package2/custody10/Bats2 checks passed by group; ShellCheck0findings, scoped21Ruff/9LOWBandit retained, not clean scans. Structural Trail checks passed with missing prose disclosed. Final independent checker passed once with errors=[] and verified exact source/package/command identities. No application/service changes occurred on the Pi: old R2 stopped at preflight; owner staging/transfer directories exist. Uploads disabled; actual ARM/native/combined64MiB/cloud/button acceptance and private setup remain unqualified. All old counters preserved.",
+    "overall_status": "The isolated Filen source and exact owner-run staging/install commands are independently accepted. Existing root-private maintenance state stays untouched; new Filen state uses /var/lib/cloudstick-filen. The corrected package pins the owner-confirmed PR4 maintenance source and stages code in checked root ownership before helper execution. Source5/package2/custody10/Bats2 checks passed by group; ShellCheck0findings, scoped21Ruff/9LOWBandit retained, not clean scans. Structural Trail checks passed with missing prose disclosed. Final independent checker passed once with errors=[] and verified exact source/package/command identities. No application/service changes occurred on the Pi: old R2 stopped at preflight; owner staging/transfer directories exist. Uploads disabled; actual ARM/native/combined64MiB/cloud/button acceptance and private setup remain unqualified. All old counters preserved. Separately supplied replacement auditor assessed and unselected as incompatible with current Git/input coverage/historical source snapshot; no new required gate or application changes.",
     "source_version": {
-      "git_sha": "44cd3ca235cdca8103611bc01082cbbd621049b5",
-      "sha_semantics": "Last verified HEAD before publication of accepted tree0d2f007 and factual review receipts; actual publication SHA is recorded in PR metadata/coordination state.",
+      "git_sha": "696425da22d2e88b6c65469427d06010db519d7c",
+      "sha_semantics": "Last verified project HEAD before this documentation-only external-auditor assessment receipt; application source and reviewed installation package unchanged.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Provide accepted corrected code-only transfer/staging/install commands in owner trusted terminals; await actual success or STOP receipt."
+      "Owner-run previously accepted corrected code-only transfer/staging/install; await actual copy, success or STOP receipt. No additional auditor work."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1367,7 +1367,7 @@
       "Owner decides whether to execute the exact reviewed manual installation commands; no agent Pi operation is authorized.",
       "Private credential handoff, generated cloud/native/runtime qualification and upload enablement require separate exact authorization."
     ],
-    "next_action": "Owner copies the small corrected code package, then follows exact reviewed root staging/install commands. Reuse existing staged native asset. No coordinator Pi execution; assess receipt before any next phase.",
+    "next_action": "Resume the existing accepted manual code-only transfer/staging/install instructions; do not rewrite the supplied auditor, upgrade Git or alter acceptance inputs to force PASS. Private setup and target qualification still follow installation.",
     "suggested_owner_prompt": "Here is the copy, staging or installation success/STOP message. Assess it without another install or retry.",
     "pi_modified": false,
     "pi_activity": "Owner transferred/staged earlier R2 files; its first preflight refused before application writes/service stops. Corrected package not executed. No new agent Pi actions.",
@@ -3035,6 +3035,22 @@
         "review_limit": "Initial git write-tree attempt was rejected by read-only sandbox; completed checker verified unchanged index/tree.",
         "prior_failures": "All failed reviews, fixture/harness errors and exhausted groups remain retained; no reset.",
         "execution_boundary": "Owner-run commands only; no coordinator Pi execution, credential provisioning or upload authorization."
+      },
+      "external_auditor_assessment": {
+        "status": "closed; statically assessed, incompatible as supplied, unselected",
+        "auditor_sha256": "b220b9afaf6365b64766430e8a8858f84c46ab604780f62efb21bff5b542d5bf",
+        "attachment_syntax": "PASS via ast.parse; auditor not executed",
+        "independent_review": "gpt-6.1-sol high, read-only; exit0; completion observed by courier2026-12-08T12:00:21Z, exact launcher exit time unavailable",
+        "matched": "3 fixed anchors,79 declared evidence pairs,16 code-only files,3 fixed-body comparisons",
+        "incompatibilities": [
+          "72 generated regular files and25directories outside required complete-package coverage",
+          "Installed Git2.43.0 rejects required --no-lazy-fetch option",
+          "Historical HEAD44cd3ca/tree0d2f007/13staged contract differs from authorized published696425d"
+        ],
+        "trusted_document_hashes": "All three acceptances withheld; current checksums were not promoted to accepted pins.",
+        "limits": "Git internal reads lack Python no-follow protection;57tests remain externally reported, test sources not attached or independently run.",
+        "existing_acceptance": "Existing installer/source acceptance preserved. This is not a new mandatory installation gate.",
+        "actions": "No auditor execution, Git upgrade, manifest rewrite, cache removal, worktree reset, pin weakening, application/package edits or Pi changes."
       }
     },
     "filen_state_isolation": {
