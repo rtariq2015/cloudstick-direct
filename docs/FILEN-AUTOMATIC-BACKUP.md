@@ -166,6 +166,6 @@ backups. Preserve those artifacts. Raw journal output may include private file
 names and should not be posted publicly.
 
 See [current project status](PROJECT-STATUS.md),
-[next steps](NEXT-STEPS.md) and [known issues](KNOWN-ISSUES.md). The older
-[manual connector](MANUAL-FILEN.md) and [maintenance runtime](FILEN-RUNTIME.md)
-documents describe a separate source candidate, not the enabled automatic service.
+[next steps](NEXT-STEPS.md) and [known issues](KNOWN-ISSUES.md). The previous experimental backup implementations
+are retired and preserved in Git history under closed PR #8.
+They are not part of the maintained automatic backup architecture.

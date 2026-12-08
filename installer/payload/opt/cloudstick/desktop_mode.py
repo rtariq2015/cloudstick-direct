@@ -3,7 +3,6 @@
 Disabled until this device's role-switch interface and recovery have been qualified.
 Never mounts or replaces storage, edits credentials, resets queue rows or reboots.
 """
-from contextlib import contextmanager
 import configparser
 import fcntl
 import json
@@ -71,19 +70,6 @@ def service_start_allowed(root=Path('/')):
         return False
 
 
-@contextmanager
-def backup_cycle():
-    """Hold across an entire scan/upload cycle, including all child processes."""
-    with BACKUP_LOCK.open('a') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            yield False
-            return
-        try:
-            yield not paused()
-        finally:
-            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 class DesktopMode:

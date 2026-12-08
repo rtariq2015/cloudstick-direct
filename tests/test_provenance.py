@@ -13,7 +13,11 @@ class Provenance(unittest.TestCase):
         self.assertEqual(len(rows), 49)
         self.assertEqual(len({r['path'] for r in rows}), 49)
         manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
-        self.assertEqual(set(manifest), {r['path'] for r in rows})
+        retired = ['opt/cloudstick-storage/backup_manager.py', 'opt/cloudstick-storage/compressed_recovery.py']
+        modified = {'opt/cloudstick/desktop_mode.py': 'e0757ee232d8d8b06a4008ddd3990049c065b75d389b81c3e330095472cfcf3c'}
+        self.assertEqual(set(manifest), {r['path'] for r in rows} - set(retired))
+        for name in retired:
+            self.assertFalse((ROOT / 'installer/payload' / name).exists())
         provision = json.loads((ROOT / 'docs/INSTALLER-PROVENANCE.json').read_text())
         for r in rows + [provision]:
             with self.subTest(path=r['path']):
@@ -24,10 +28,13 @@ class Provenance(unittest.TestCase):
                 self.assertEqual(r['source_mtime_units'], 'seconds since Unix epoch (UTC)')
                 self.assertEqual(r['source_mtime_origin'], 'original tar archive member mtime')
                 path = ROOT / r['path'] if r is provision else ROOT / 'installer/payload' / r['path']
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), r['sha256'])
+                if r is not provision and r['path'] in retired:
+                    continue
+                expected = modified.get(r['path'], r['sha256']) if r is not provision else r['sha256']
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
                 if r is not provision:
                     self.assertEqual(r['source_archive'], r['source'] + '.tar.gz')
                     self.assertTrue(r['source_member_path'] == r['path'] or r['source_member_path'].endswith('/' + r['path']))
-                    self.assertEqual(manifest[r['path']]['sha256'], r['sha256'])
+                    self.assertEqual(manifest[r['path']]['sha256'], expected)
 
 if __name__ == '__main__': unittest.main(verbosity=2)
