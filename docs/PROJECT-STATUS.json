@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T01:28:28.185746Z",
+  "updated_at": "2026-12-08T02:32:04.059480Z",
   "development": {
-    "milestone": "Manual Filen source accepted; basic Pi platform match confirmed by owner",
-    "overall_status": "Accepted source published in draft PR8 at39a960a. Owner terminal confirms aarch64,64-bit user space and Python3.13.5: basic match for retained static ARM64 native asset. Displayed available RAM191MiB and root free31GiB are dated owner readings, not service qualification or current health. Existing maintenance limit64MiB and sandbox retained; StateDirectory is absent and needs the two accepted settings. No ARM native execution, credential provisioning, installation or live Backup button acceptance. Automated helper failed locally and ordinary SSH returned255; no automated retry/helper repair. Existing tests/reviews/counters preserved.",
+    "milestone": "Owner-run connector/client install commands independently accepted; not installed",
+    "overall_status": "Final independent confirmation ACCEPTED owner-run connector/client installation commands only. Original failed byte assertion was three quote-only reserializations; reviewer verified full AST/string semantics with seven mapper fixtures/23 refusals, seven pins/14manifest/15checksum/eight provenance entries. Coordinator separately verified six exact Git-linked inputs. Preparation2/2 and one confirmation consumed; original failed check retained, no corrections/reset. Target preflight may refuse unknown installed variants. No Pi installation or native ARM execution; uploads remain disabled pending private setup and genuine target qualification. Basic ARM64 platform match is owner-provided; no new health claim.",
     "source_version": {
-      "git_sha": "39a960afa003217c92f02268a0bb48366cae9b0e",
-      "sha_semantics": "Last verified source HEAD at preparation of this factual owner-compatibility report.",
+      "git_sha": "539c9776f6797f3112f8a6f639ed338a316dba73",
+      "sha_semantics": "Last verified HEAD at preparation of this installation-command review receipt; source remains39a960a.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Finalize one owner-run installation/qualification package using the existing working terminal; no further compatibility metadata investigation."
+      "Provide exact accepted owner-run installation commands; await actual operator receipt. No coordinator Pi execution."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -1359,8 +1359,8 @@
     "required_owner_approvals": [
       "Exact reviewed read-only target readiness collection before any SSH; separate exact authorization for credential/configuration provisioning, deployment and service changes."
     ],
-    "next_action": "Prepare exact manual installation, private credential handoff, generated-file qualification and rollback commands for independent review and separate owner approval before changes.",
-    "suggested_owner_prompt": "Complete the one manual installation package and request approval once its changes, test and rollback are reviewable. Do not reopen SSH helper work.",
+    "next_action": "Owner may run the reviewed connector/client installation commands in normal trusted terminals; stop on any error and do not rerun. Then assess receipt before private authentication/runtime qualification or any upload test.",
+    "suggested_owner_prompt": "Here is the installation success or STOP message; assess it without another installation or retry.",
     "pi_modified": false,
     "pi_activity": "No Pi/SSH/network/config/credential/cloud operation in manual Filen implementation; prior dated evidence remains historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2994,6 +2994,15 @@
         "pi_button_ready": false,
         "pi_modified": false,
         "limit": "Owner-provided terminal output only. Timestamp of measurement unavailable; no new device-health or runtime proof."
+      },
+      "manual_install_commands": {
+        "verdict": "ACCEPTED FOR PROVIDING OWNER-RUN CONNECTOR/CLIENT INSTALL COMMANDS ONLY",
+        "finished_at": "2026-12-08T02:29:35.213785+00:00",
+        "preparation_attempts": 2,
+        "confirmation_invocations": 1,
+        "pi_executed": false,
+        "uploads_enabled": false,
+        "limits": "Actual private target matching, native ARM/combined64MiB/cloud/rollback execution unverified; stop on target mismatch. Credentials/runtime policy excluded."
       }
     }
   },

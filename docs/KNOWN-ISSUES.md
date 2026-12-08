@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-08T02:32:04.059480Z — Owner-run installation commands accepted
+
+Final independent confirmation ACCEPTED owner-run connector/client installation commands only. Original failed byte assertion was three quote-only reserializations; reviewer verified full AST/string semantics with seven mapper fixtures/23 refusals, seven pins/14manifest/15checksum/eight provenance entries. Coordinator separately verified six exact Git-linked inputs. Preparation2/2 and one confirmation consumed; original failed check retained, no corrections/reset. Target preflight may refuse unknown installed variants. No Pi installation or native ARM execution; uploads remain disabled pending private setup and genuine target qualification. Basic ARM64 platform match is owner-provided; no new health claim.
+
+No Pi changes. Owner terminal execution is next; authentication/runtime qualification and actual button readiness remain separate. Earlier dated blocked/pending entries are preserved history.
+
 ## 2026-12-08T01:28:28.185746Z — Owner confirms basic Pi platform compatibility
 
 Owner terminal output confirms the basic ARM64/64-bit/Python3.13 platform match. The maintenance service still lacks StateDirectory and0700 mode; retain its64MiB cap and existing sandbox. Prepare one owner-run installation package with file backups/rollback, two connector payloads, pinned ARM64 binary, the two directory directives, private auth handoff and generated-only qualification. No further metadata/SSH-helper investigation. Native ARM execution and actual button use remain unqualified; no Pi changes occurred. Measurement time is unavailable; do not infer current health from the displayed RAM/disk readings. Earlier failed automated attempts and all old counters remain retained.
