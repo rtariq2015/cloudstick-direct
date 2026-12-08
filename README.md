@@ -1,6 +1,6 @@
 # CloudStick Direct
 
-**A USB drive for your equipment. A protected website for your files.**
+**USB storage, protected remote access and automatic cloud backup.**
 
 CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB storage with authenticated, read-only browser access. The computer saves normally; authorized users browse and download individual files or ZIPs without client software.
 
@@ -13,6 +13,24 @@ button-only continuation remains unsupported. The existing spare-SD installer is
 the next proposed development scope, with no production deployment implied.
 
 > The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
+
+## Current working architecture
+
+CloudStick Direct now operates with two independent functions:
+
+- CloudStick website: protected file browsing and downloads through Tailscale.
+- Native Filen: automatic one-way backup of new and modified USB files.
+
+Filen uses its own persistent synchronization state, a 60-second debounce
+and a five-minute periodic scan. The website does not control Filen.
+
+Rclone has been removed from the reference Pi.
+
+See [Consolidated baseline](docs/CONSOLIDATED-BASELINE.md)
+and [Automatic Filen backup](docs/FILEN-AUTOMATIC-BACKUP.md).
+
+The automatic service has passed generated-file testing.
+Full scanner, reboot and large-file qualification remains pending.
 
 ## See the existing website
 
@@ -60,9 +78,11 @@ flowchart LR
     A[Authorized USB host] -->|Writes files| B[Pi USB storage]
     B -->|Read-only view| C[Authenticated website]
     C -->|HTTPS through Tailscale Funnel| D[Authorized browser]
+    B -->|Read-only view| E[Native Filen backup]
+    E --> F[Filen cloud storage]
 ```
 
-Original files stay on the Pi. Funnel provides remote access, not cloud backup. Local locks/remounts and file-change checks cannot guarantee a coherent snapshot while the host writes.
+Original files stay on the Pi, with independent Filen cloud backup. Funnel provides remote access, not cloud backup. Local locks/remounts and file-change checks cannot guarantee a coherent snapshot while the host writes.
 
 ## Source and documentation
 

@@ -1,5 +1,21 @@
 # Focus and roadmap
 
+## Current priority — December 8, 2026
+
+- PR #6 and PR #7 are merged.
+- Physical Pi organizational cleanup is completed.
+- Native Filen automatic backup is installed and tested with generated files.
+- Rclone is removed from the reference Pi.
+- Manual website backup experiments remain historical.
+- Consolidate the current architecture and refresh Trail-Code.
+- Complete remaining backup and website qualification.
+- Prepare the unified installer for a spare SD card.
+
+Future features remain deferred until the consolidated baseline is stable.
+
+Earlier roadmap entries below are historical and are not active instructions.
+
+
 ## Current integration and deferred features
 
 Prepare PR #6 before dependent PR #7 for owner-approved merging. No merge or Pi
