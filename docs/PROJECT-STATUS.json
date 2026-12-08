@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T21:32:03.689891Z",
+  "updated_at": "2026-12-08T22:32:22.322695Z",
   "development": {
-    "milestone": "CloudStick Direct consolidation",
-    "overall_status": "Manual device cleanup completed. Independent native Filen automatic backup is installed and passed generated-file testing. Rclone removed. Website source unchanged. PR6 and PR7 merged. Documentation consolidation underway.",
+    "milestone": "Architecture and source cleanup completed",
+    "overall_status": "Manual Pi cleanup, repository consolidation and bounded obsolete source removal completed. PR9 and PR10 merged. Experimental PR8 closed. Installer integrity and 197 local regression tests passed. Trail-Code synchronized with cleaned development source.",
     "source_version": {
-      "git_sha": "9759634eadc938b9724c53764a8c80e910624f81",
-      "sha_semantics": "Verified merged development baseline before documentation-only consolidation. This is not deployed-source equivalence.",
+      "git_sha": "1a339c4ef97e3e869b15273bb0af8dccd7cd58dc",
+      "sha_semantics": "Merged source-cleanup baseline, not proof of deployed-source equivalence.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-consolidated",
+      "branch": "main",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -92,8 +92,7 @@
       }
     ],
     "active_tasks": [
-      "Consolidate current architecture documentation",
-      "Preserve historical experimental branches"
+      "Prepare verified recovery backup of the working Raspberry Pi"
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -201,12 +200,12 @@
       }
     ],
     "remaining_work": [
-      "Complete website download verification",
-      "Qualify larger Filen transfers and resource consumption",
-      "Verify reboot and mount-loss recovery",
-      "Verify actual scanner transfers",
-      "Refresh Trail-Code against consolidated source",
-      "Complete the existing spare-SD installer"
+      "Complete working Pi recovery backup",
+      "Reconcile remaining deployed source",
+      "Integrate native Filen into the installer",
+      "Qualify fresh installation on a spare SD card",
+      "Verify scanner transfers, larger uploads and reboot recovery",
+      "Verify historical recovery compatibility"
     ],
     "new_audit_findings": [
       {
@@ -1243,10 +1242,9 @@
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
-      "Consolidation PR merge requires owner approval.",
-      "Production changes, commissioning and deployment require separate approval."
+      "Production deployment and physical installer qualification require separate owner approval."
     ],
-    "next_action": "Publish documentation-only consolidation for owner review. Preserve experimental PR8 separately.",
+    "next_action": "Preserve the working system and prepare recovery backup before unified installer development.",
     "suggested_owner_prompt": "Review the consolidated baseline before approving its merge.",
     "pi_modified": true,
     "pi_activity": "Owner installed independent native Filen backup, archived historical development files and removed Rclone. Active website source checksum unchanged. Generated-file automatic backup passed. Documentation consolidation itself makes no Pi changes.",
