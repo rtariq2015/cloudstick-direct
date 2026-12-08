@@ -47,7 +47,8 @@ MANUAL_BINARY = Path('/opt/cloudstick-filen/filen')
 MANUAL_NATIVE_CONFIG = Path('/var/lib/cloudstick-maintenance/filen/config')
 MANUAL_AUTH = MANUAL_NATIVE_CONFIG / 'filen-cli-auth-config.txt'
 MANUAL_CWD = Path('/var/lib/cloudstick-maintenance/filen/home')
-MANUAL_RUNTIME_QUALIFIED = False
+MANUAL_POLICY = MANUAL_CONFIG.parent / 'manual-filen-runtime.json'
+manual_last_preflight = None
 MANUAL_RECORD = 'manual-filen-jobs.json'
 manual_sessions = {}
 manual_previews = {}
@@ -68,7 +69,7 @@ def manual_paths(paths):
         encoded = path.encode('utf-8')
         total += len(encoded) + 1
         if (len(encoded) > 256 or total > 2048 or len(parts) > 8
-                or any(not p or p.startswith('.') or p.endswith((' ', '.')) for p in parts)
+                or any(not p or p.startswith(('.', '-')) or ':' in p or p.endswith((' ', '.')) for p in parts)
                 or any(unicodedata.category(c).startswith('C') or c in '\\:*?[]' for c in path)
                 or path.casefold() in seen):
             raise ValueError('selection')
@@ -76,7 +77,7 @@ def manual_paths(paths):
     return paths
 
 
-def manual_private(path, directory=False, read=False, limit=16384):
+def manual_private(path, directory=False, read=False, limit=16384, owner=None, mode=None):
     # Walk every component without following links; never read native auth bytes.
     with __import__('contextlib').ExitStack() as stack:
         parent = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
@@ -90,8 +91,8 @@ def manual_private(path, directory=False, read=False, limit=16384):
         stack.callback(os.close, fd)
         info = os.fstat(fd)
         valid_type = stat.S_ISDIR if directory else stat.S_ISREG
-        if (not valid_type(info.st_mode) or info.st_uid != os.geteuid()
-                or stat.S_IMODE(info.st_mode) != (0o700 if directory else 0o600)
+        if (not valid_type(info.st_mode) or info.st_uid != (os.geteuid() if owner is None else owner)
+                or stat.S_IMODE(info.st_mode) != (mode if mode is not None else 0o700 if directory else 0o600)
                 or (not directory and (info.st_nlink != 1 or info.st_size > limit))):
             raise ValueError('private-config')
         if read:
@@ -116,13 +117,44 @@ def manual_configuration():
     manual_paths([value['destination']])
     if not value['enabled']:
         raise ValueError('disabled')
-    if not MANUAL_RUNTIME_QUALIFIED:
+    try:
+        policy = json.loads(manual_private(MANUAL_POLICY, read=True, owner=0, mode=0o444),
+                            object_pairs_hook=cloud_backup_object)
+    except FileNotFoundError:
+        raise ValueError('runtime-unqualified') from None
+    if (not isinstance(policy, dict) or set(policy) != {
+            'schema_version', 'binary_sha256', 'environment', 'qualification_id',
+            'machine_id_sha256', 'max_job_bytes'}
+            or type(policy['schema_version']) is not int or policy['schema_version'] != 1
+            or policy['binary_sha256'] != value['binary_sha256']
+            or policy['environment'] not in ('local-qualified', 'target-qualified')
+            or not isinstance(policy['qualification_id'], str)
+            or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', policy['qualification_id'])
+            or type(policy['max_job_bytes']) is not int
+            or not 1 <= policy['max_job_bytes'] <= 128 * 1024 * 1024
+            or policy['machine_id_sha256'] != hashlib.sha256(
+                Path('/etc/machine-id').read_bytes()).hexdigest()):
         raise ValueError('runtime-unqualified')
+    manual_private(MANUAL_CONFIG.parent, directory=True)
+    manual_private(MANUAL_NATIVE_CONFIG.parent, directory=True)
     manual_private(MANUAL_NATIVE_CONFIG, directory=True)
     manual_private(MANUAL_CWD, directory=True)
+    for name in ('config', 'cache', 'data'):
+        manual_private(MANUAL_CWD / name, directory=True)
     manual_private(MANUAL_AUTH)
     # The executable is a fixed trusted reference, never supplied by configuration.
-    fd = os.open(MANUAL_BINARY, os.O_RDONLY | os.O_NOFOLLOW)
+    parent = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        for part in MANUAL_BINARY.parts[1:-1]:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            os.close(parent)
+            parent = child
+            info = os.fstat(parent)
+            if info.st_uid != 0 or info.st_mode & 0o022:
+                raise ValueError('binary-unavailable')
+        fd = os.open(MANUAL_BINARY.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+    finally:
+        os.close(parent)
     try:
         info = os.fstat(fd)
         if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
@@ -138,7 +170,7 @@ def manual_configuration():
             raise ValueError('binary-unavailable')
     finally:
         os.close(fd)
-    return value
+    return {**value, 'max_job_bytes': policy['max_job_bytes']}
 
 
 def manual_records():
@@ -214,13 +246,18 @@ def manual_process(config, operation, path, deadline, source=None, expected=None
     argv = [str(MANUAL_BINARY), '--skip-update', '--no-log-file', '--config-dir',
             str(MANUAL_NATIVE_CONFIG), '--concurrency', '1', '--memory-budget-bytes',
             '4194304', '--no-input', '--auth-config-path', str(MANUAL_AUTH)]
-    argv += ['upload', '-', path] if operation == 'upload' else ['download', path, '-']
+    if operation not in ('upload', 'download', 'list'):
+        raise ValueError('native-failed')
+    argv += (['upload', '-', path] if operation == 'upload' else
+             ['--json', 'ls', '-l', path] if operation == 'list' else ['download', path, '-'])
     manual_checkpoint(deadline)
-    proc = subprocess.Popen(argv, env={}, cwd=MANUAL_CWD, start_new_session=True,
+    env = {'HOME': str(MANUAL_CWD), 'XDG_CONFIG_HOME': str(MANUAL_CWD / 'config'),
+           'XDG_CACHE_HOME': str(MANUAL_CWD / 'cache'), 'XDG_DATA_HOME': str(MANUAL_CWD / 'data')}
+    proc = subprocess.Popen(argv, env=env, cwd=MANUAL_CWD, start_new_session=True,
                             stdin=subprocess.PIPE if source is not None else subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL if source is not None else subprocess.PIPE,
                             stderr=subprocess.DEVNULL, bufsize=0)
-    digest, count = hashlib.sha256(), 0
+    digest, count, metadata = hashlib.sha256(), 0, bytearray()
     try:
         with selectors.DefaultSelector() as ready:
             pipe = proc.stdin if source is not None else proc.stdout
@@ -246,15 +283,17 @@ def manual_process(config, operation, path, deadline, source=None, expected=None
                 if count > expected:
                     raise ValueError('length-mismatch')
                 digest.update(chunk)
+                if operation == 'list':
+                    metadata.extend(chunk)
             pipe.close()
             while proc.poll() is None:
                 manual_checkpoint(deadline)
                 time.sleep(0.02)
             if proc.returncode != 0:
                 raise ValueError('native-failed')
-            if count != expected:
+            if operation != 'list' and count != expected:
                 raise ValueError('length-mismatch')
-            return digest.hexdigest()
+            return bytes(metadata) if operation == 'list' else digest.hexdigest()
     finally:
         # Kill the owned group even when its leader has already exited.
         try:
@@ -268,10 +307,52 @@ def manual_process(config, operation, path, deadline, source=None, expected=None
         proc.wait(timeout=2)
 
 
-def manual_parent_check(config, path, deadline):
-    # Native parent-listing schema and new-folder semantics are not qualified.
-    # Trusted synthetic fixtures replace this exact adapter in local tests only.
-    raise ValueError('destination-metadata-unqualified')
+def manual_listing(config, path, deadline):
+    root = config['destination']
+    if path != root and not path.startswith(root + '/'):
+        raise ValueError('destination-metadata-unqualified')
+    config['_calls'] = config.get('_calls', 0) + 1
+    if config['_calls'] > 640:
+        raise ValueError('destination-metadata-unqualified')
+    raw = manual_process(config, 'list', path, min(deadline, time.monotonic() + 20), expected=65536)
+    rows = json.loads(raw, object_pairs_hook=cloud_backup_object)
+    if not isinstance(rows, list) or len(rows) > 256:
+        raise ValueError('destination-metadata-unqualified')
+    result = {}
+    for row in rows:
+        if not isinstance(row, dict) or not {'name', 'type', 'uuid'} <= row.keys():
+            raise ValueError('destination-metadata-unqualified')
+        name = row['name']
+        manual_paths([name])
+        if ('/' in name or name.casefold() in result or row['type'] not in ('file', 'directory')
+                or not isinstance(row['uuid'], str) or not re.fullmatch(
+                    r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', row['uuid'])
+                or (row['type'] == 'file' and (type(row.get('size')) is not int
+                    or not 0 <= row['size'] <= 128 * 1024 * 1024))):
+            raise ValueError('destination-metadata-unqualified')
+        result[name.casefold()] = row
+    return result
+
+
+def manual_parent_check(config, path, deadline, expected_size=None):
+    root = config['destination']
+    if not path.startswith(root + '/'):
+        raise ValueError('destination-metadata-unqualified')
+    parts = path[len(root) + 1:].split('/')
+    manual_paths(['/'.join(parts)])
+    parent = root
+    for index, name in enumerate(parts):
+        rows = manual_listing(config, parent, deadline)
+        row = rows.get(name.casefold())
+        if row is None:
+            if expected_size is not None:
+                raise ValueError('destination-metadata-unqualified')
+            return  # Successful listing of an existing parent establishes absence.
+        kind = 'file' if index == len(parts) - 1 else 'directory'
+        if row['name'] != name or row['type'] != kind or (
+                expected_size is not None and kind == 'file' and row['size'] != expected_size):
+            raise ValueError('destination-metadata-unqualified')
+        parent += '/' + name
 
 
 class ManualNoRedirect(urllib.request.HTTPRedirectHandler):
@@ -280,8 +361,12 @@ class ManualNoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def run_manual_backup(job, preview, config):
+    global manual_last_preflight
     deadline = time.monotonic() + 600
     try:
+        config = dict(config)
+        manual_listing(config, config['destination'], deadline)
+        manual_last_preflight = int(time.time())
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), ManualNoRedirect())
         for item in preview['files']:
             manual_checkpoint(deadline)
@@ -299,6 +384,7 @@ def run_manual_backup(job, preview, config):
             received = manual_process(config, 'download', path, deadline, expected=item['size'])
             if not hmac.compare_digest(uploaded, received):
                 raise ValueError('hash-mismatch')
+            manual_parent_check(config, path, deadline, expected_size=item['size'])
             job['verified'] += 1
             manual_update(job, 'verifying')
         # Cancellation and completion linearize at the same reentrant lock.
@@ -346,7 +432,7 @@ def manual_request(data):
                 manual_sessions[owner] = now + 900
                 try:
                     manual_configuration()
-                    readiness = 'experimental-fixture-ready'
+                    readiness = 'configured-unchecked'
                 except FileNotFoundError:
                     readiness = 'disabled'
                 except ValueError as error:
@@ -354,7 +440,8 @@ def manual_request(data):
                         str(error), 'unavailable')
                 except OSError:
                     readiness = 'unavailable'
-                return 200, {'capability': token, 'readiness': readiness}, None
+                return 200, {'capability': token, 'readiness': readiness,
+                             'last_native_preflight': manual_last_preflight}, None
             if manual_sessions.get(owner, 0) <= now:
                 return 401, {'category': 'session-expired'}, None
             manual_sessions[owner] = now + 900
@@ -389,7 +476,7 @@ def manual_request(data):
                     raise ValueError('selection')
                 manual_paths([f['path'] for f in files])
                 if (any(type(f['size']) is not int or f['size'] < 0 for f in files)
-                        or sum(f['size'] for f in files) > 128 * 1024 * 1024
+                        or sum(f['size'] for f in files) > config.get('max_job_bytes', 0)
                         or not isinstance(data['source'], str) or not re.fullmatch('[0-9a-f]{64}', data['source'])):
                     raise ValueError('selection')
                 if len(manual_previews) >= 32:

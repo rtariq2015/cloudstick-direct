@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T23:40:16.830819Z",
+  "updated_at": "2026-12-08T01:06:34.447160Z",
   "development": {
-    "milestone": "Local synthetic Filen connector independently accepted; native runtime qualification remains",
-    "overall_status": "Owner-authorized publicationguard successor independently ACCEPTED exact local synthetic tree009f3ae26c017880d924a4d55b366b1c5dae836c, no scoped blocker. Storage/cleanup failures latch uncertainty under same lock before exposure; jobstate updates only after successfulstore. Retained13focusedmethods/3subcases and prioroverlapping165/26/sourcecanceltests, no broad rerun. Old implementation2/2/review2/2 BLOCKED retained; one newconfirmation consumed. Processlifetime latch lostatrestart; no crash/hardwaredurabilityclaim. Production runtimefalse/nativeparentadapterfailclosed; nativeHOME/stdin/resources/metadata andPi provisioning remain unqualified. No Pi/cloud/credential effects from sourcework.",
+    "milestone": "CD-FILEN-ADAPTER-RUNTIME-20261207-R1 source accepted; target readiness gated",
+    "overall_status": "Adapter/runtime source independently ACCEPTED at tree 2451c6bbc3c57cee331350a0fc2f0b026bd75331. 77 focused test items and 12 property subtests retained; six combined synthetic desktop/mobile cases passed using a native filesystem stub. Earlier five real native calls verified only a generated 628-byte laptop transfer. Private delta evidence corrected without source changes. Runtime defaults disabled until administrator policy and target qualification; Pi/ARM/combined 64MiB service/larger transfers and deployment remain unqualified. Ruff26/Bandit13 contextual findings retained, not clean scans. No current-head CI or bot approval; no Pi changes. Old counters preserved.",
     "source_version": {
-      "git_sha": "6a2a61aeb3b97cb760f446ca16142ddce471f4d6",
-      "sha_semantics": "Last verified local HEAD before uncommitted manual Filen candidate; this patch is not independently reviewed or published.",
+      "git_sha": "1bd31f6a879efe524ebdb15438c8e350f287ed94",
+      "sha_semantics": "Last verified HEAD at report preparation; accepted source tree and subsequent publication receipt recorded separately.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Consolidate factual acceptance and conditional existing draftPR8 source publication; then qualify outstanding native runtime assumptions using generated-only laptop scope."
+      "Publish accepted source and factual receipts to existing draft PR8; prepare bounded read-only target readiness package for separate approval."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -223,10 +223,9 @@
       }
     ],
     "remaining_work": [
-      "Final fixed review2/2 of corrected candidate; stop if blocked, no third automatic cycle. Real native/provider/Pi testing remains separately gated.",
-      "Fixed independent review of exact staged manual Filen candidate; conditional publication by coordinator only after acceptance. Target/native qualification and provisioning remain separate, production disabled.",
-      "Final fixed independent review2/2; only accepted sanitized update to existing draftPR8 by coordinator.",
-      "No-eject source assurance with connected/usable USB and continuing website downloads is unproven; provider/manual upload API remain absent, scheduling deferred."
+      "Prepare one bounded read-only target readiness package; independent review then exact owner authorization before SSH.",
+      "Qualify ARM/userspace, target permissions/service/resource constraints and native transfer limits before separately approved provisioning/deployment.",
+      "Actual Pi Backup button, larger-file buffering and crash/restart uncertainty remain unqualified; scheduling and folder mirroring deferred."
     ],
     "new_audit_findings": [
       {
@@ -1345,7 +1344,6 @@
       }
     ],
     "defects_and_blockers": [
-      "Manual Filen native readiness unavailable: target systemd/resources/auth, stdin buffering and native parent-listing/new-folder semantics are unqualified. Default runtime gate false; fixture parent adapter is not native evidence. Fixed independent source review pending.",
       "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
       "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
       "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
@@ -1354,20 +1352,19 @@
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each.",
       "Stable production read-only source view and Google backend behavior unqualified; fixture proof is not finished cloud feature.",
       "Prior settings source independently accepted at tree42612636; StateDirectory live compatibility/directory state remain unknown. Historical settings Ruff28/Bandit12 contextual findings retained; no current manual-candidate acceptance implied.",
-      "Manual upload/source assurance is unproven under the owner requirement: USB connected and usable without eject/release, continuing website downloads. Preview stays memory-only/disabled; provider/upload API absent, scheduling deferred, current-device maintenance on hold.",
-      "Manual review1/2 BLOCKED twoP2 findings; local correction1 passes focused checks but final fixed review2/2 pending. No acceptance inferred from tests."
+      "Manual Filen source accepted at tree2451c6bb; production disabled absent private qualified runtime policy. Target ARM/service ownership/combined64MiB/resources and larger native transfers remain unqualified. No current Pi button testing or deployment.",
+      "Source finalization detects selected mutations but cannot prove scanner flush or coherent writable-FAT snapshot. Operator completion assertion is not automatic producer proof.",
+      "Publication uncertainty latch is process-local and lost at restart; no crash-consistency or power-loss qualification."
     ],
     "required_owner_approvals": [
-      "Historical approved packages and accepted prior settings/native source scope preserved.",
-      "Current manual correction needs final fixed independent review2/2 before coordinator accepted same-draftPR8 update; no third automatic cycle or budget reset.",
-      "USB must remain connected and usable without eject/release, with website downloads continuing; this requirement is settled, not pending. Source assurance remains unproven, no weaker backup contract authorized; production/provider/deployment operations still separately gated and scheduling deferred."
+      "Exact reviewed read-only target readiness collection before any SSH; separate exact authorization for credential/configuration provisioning, deployment and service changes."
     ],
-    "next_action": "Publish accepted source and factual receipts to existing draftPR8; retain defaultdisabled production gates, then qualify native stdin/metadata/resources before any live-button/Pi claim.",
-    "suggested_owner_prompt": "Consider one bounded correction of the completion-persistence visibility defect, retaining all old counters and no Pi/live operations.",
+    "next_action": "Prepare and review a bounded read-only Pi runtime readiness package, then request exact owner approval. No connection, provisioning, service change or deployment is authorized by source acceptance.",
+    "suggested_owner_prompt": "Review the exact read-only target readiness package when prepared; keep real uploads disabled until target qualification and separately approved deployment.",
     "pi_modified": false,
     "pi_activity": "No Pi/SSH/network/config/credential/cloud operation in manual Filen implementation; prior dated evidence remains historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged. Manual Filen implementation1/2 used; review not launched by worker; no budget reset, no automatic native retries. Correction implementation2/2 consumed for P1/P2 only; review1/2 BLOCKED tree06a16341 retained, final review2/2 pending; no third automatic cycle. Owner explicitly authorized ONE publication-visibility successor and ONE fixed confirmation, not reset of exhausted implementation2/2/review2/2; successor correction1 used, confirmation pending, no further loop.",
+    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged. Manual Filen implementation1/2 used; review not launched by worker; no budget reset, no automatic native retries. Correction implementation2/2 consumed for P1/P2 only; review1/2 BLOCKED tree06a16341 retained, final review2/2 pending; no third automatic cycle. Owner explicitly authorized ONE publication-visibility successor and ONE fixed confirmation, not reset of exhausted implementation2/2/review2/2; successor correction1 used, confirmation pending, no further loop. Adapter/runtime separate review1/2 ACCEPTED with no source correction cycle; private evidence-only correction preserves source and all old exhausted groups.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1793,7 +1790,18 @@
         ],
         "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset. Legacysharedlock implementation1/2, independentreview1/2, publication/install1/2 completed; guardedhash/owner/pinchecks beforewrites, no prior reset. Guardian budget implementation attempt1/2; previous counters retained. Guardian budget final implementation2/2 completed; independent review2/2 exhausted including interrupted1, completed2 blocked first candidate. No automatic third implementation or new review task; all prior counters preserved. Guardian sourceimplementation2/2; review1interrupted and review2BLOCKED preserved; ownerexplicitONE review3exception completedACCEPTED, no counterreset/globalpolicychange. Sourcepublication/install1/2 completed, no new retryrights. HTTPsourceattempt1safestop/noappedit; fixedarchitectureassessment1/2 completed; sourceattempt2 unconsumed pendingduration/scopechoice. No sourcefixedcandidate/independentreviewclaim orcounterreset. HTTP source attempt2/2 stopped with no application edits and no complete safe candidate; zero automatic source attempts remain. ApprovedHTTPR1 finalsourceattempt2/2 consumed with no appedits/safecandidate; no automaticthird, nativegate5e435cbb pendingdisposition. Priorattempt1/report retained. Existing12testpasses andvirtualboundarydemonstrations notimplementationacceptance. Separately owner-approved CD-HTTP-INPUT-DEADLINES-20261206-R1 uses its sole implementation attempt1/1; original whole-request attempts2/2 remain exhausted. Narrow input-only implementation1/1, independentreview1/1 accepted; minimalwebsiteinstallation1 completed and separately verified without mutationreplay. Originalwhole-request2/2 remainexhausted; boardcountsunchanged. USB consistency: one new owner-requested bounded read-only architecture assessment attempt1 completed; no implementation attempt or live authorization. Prior budgets unchanged. Observed-change safeguards implementation attempt1/2 consumed; no reset of earlier counters. Observed-change mitigation implementation1/2, fixedreview1/2 accepted; minimal website installation1 completed/verified; oldwholeHTTP2/2/input1/1 unchanged.",
         "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA. Rollback durability code installed: storage_core24573e7c, coordinatorfcd2fed7, backup pins468562f2; actual restore pinsce9cadd1 retains original formatting and equals accepted JSON. Dated receipt 2026-12-06T11:40:19.261257Z. Maintenance accepted-job source installed as9b4b6416; no restart/livejob and currentprocessversion notverified. Backupexecutor now5ab79e99, actualrestorepin4cda7c1c with matchingreviewedJSON and retainedformat; receipt 2026-12-06T12:12:54.805211Z. Maintenance nowc2998824, replacing9b4 while retaining accepted-jobfix; no restart/livejob, existingprocessversion unknown. LegacysharedlockcodeinstalledStage091f1f7b79/coordinatorf9fa8654/backuppin1dfa27e9/actualrestorepinf0b0c1c0, allcodepinsPASS 2026-12-06T12:36:05.920557Z. Guardiancontroller68a9f2ca installed 2026-12-06T13:11:10.515922Z; privateconfig/networkprofiles/services unchanged, no triggeredfailover. Latest input-only website source verified 2026-12-06T14:18:41.002361Z asb8c3d5fe49d4f2c31edb4f9bfbb561c527380007d9c19016d01e8595a1676100; private settings and prior download/diagnostics deltas preserved by exact minimal hunk patch. Observed-change guardsdd17fb4 installed; separate read-only verification at 2026-12-06T14:53:13.373751+00:00 confirms website82a10da761ae485d529cc70141f1b3223bced223f878c099fbf8d33e1ca88a6f."
-      }
+      },
+      "pre_adapter_acceptance_remaining_work": [
+        "Final fixed review2/2 of corrected candidate; stop if blocked, no third automatic cycle. Real native/provider/Pi testing remains separately gated.",
+        "Fixed independent review of exact staged manual Filen candidate; conditional publication by coordinator only after acceptance. Target/native qualification and provisioning remain separate, production disabled.",
+        "Final fixed independent review2/2; only accepted sanitized update to existing draftPR8 by coordinator.",
+        "No-eject source assurance with connected/usable USB and continuing website downloads is unproven; provider/manual upload API remain absent, scheduling deferred."
+      ],
+      "superseded_manual_candidate_blockers": [
+        "Manual Filen native readiness unavailable: target systemd/resources/auth, stdin buffering and native parent-listing/new-folder semantics are unqualified. Default runtime gate false; fixture parent adapter is not native evidence. Fixed independent source review pending.",
+        "Manual upload/source assurance is unproven under the owner requirement: USB connected and usable without eject/release, continuing website downloads. Preview stays memory-only/disabled; provider/upload API absent, scheduling deferred, current-device maintenance on hold.",
+        "Manual review1/2 BLOCKED twoP2 findings; local correction1 passes focused checks but final fixed review2/2 pending. No acceptance inferred from tests."
+      ]
     },
     "live_website_deployment": {
       "observed_at": "2026-12-06T14:53:13.373751+00:00",
@@ -2875,8 +2883,8 @@
         "additional_concurrent_download": 1
       },
       "review": "Owner-authorized narrow successor confirmation ACCEPTED; prior BLOCKED verdicts retained",
-      "publication": "coordinator preparing accepted draft update",
-      "limits": "Fixture execution only; native stdin, buffering, account, resources, HOME/isolation and target acceptance unavailable.",
+      "publication": "Accepted for existing draft PR8 update; actual publication SHA recorded in PR metadata and coordinator ledger.",
+      "limits": "Source accepted; tiny generated laptop native trial and combined native-stub E2E are separate evidence. Target provisioning, ARM, combined service memory, large-file buffering and actual Pi button remain unqualified.",
       "tool_checks": {
         "payload_verifier": "pass",
         "provenance49": "pass; original source/export/mtime facts preserved",
@@ -2938,6 +2946,39 @@
           }
         },
         "trail": "80 parsed files/1119nodes; graph fresh, context missing/pending1119; no prose/network/notes; targeted storage retrieval and consistency performed."
+      },
+      "native_qualification": {
+        "status": "passed_small_laptop_generated_trial",
+        "native_calls": 5,
+        "stdin_bytes": 628,
+        "readback_sha256_match": true,
+        "metadata_checks": 3,
+        "received_application_bytes": 1972,
+        "native_peak_RSS_KiB": 20024,
+        "units": "laptop per-invocation peak RSS, not combinedservice or Pi",
+        "scope_limits": "smallgenerateddata only; no largefile/fullstagingabsence/accountconcurrency/ARM/target qualification"
+      },
+      "adapter_runtime": {
+        "review": {
+          "verdict": "ACCEPTED source and conditional existing draft PR8 publication",
+          "tree": "2451c6bbc3c57cee331350a0fc2f0b026bd75331",
+          "review": "adapter/runtime review1/2; previous exhausted groups remain closed",
+          "finished_at": "2026-12-08T00:59:39.179102Z",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "checks": "171 blobs; 49 provenance records; 16 memory-only cases; candidate patch, renderer and diff verified",
+          "private_delta_correction": "Original wrong website baseline preserved; corrected private patch reconstructs all 14 paths. Source and accepted tree unchanged."
+        },
+        "combined_e2e": {
+          "result": "6 synthetic desktop/mobile cases passed",
+          "flow": "actual SCRIPT, website validation, backend worker/store and HTTP source; native filesystem stub",
+          "checks": "queued receipt before listing; same-key one-upload idempotency; nested 628-byte SHA256 roundtrip; destination-only preservation; corrupt readback; cancellation; 24 public negatives",
+          "limits": "No real Filen call, persistent preview or Pi website change. Auth and socket transport fixture substitutions disclosed."
+        },
+        "source_tests": 77,
+        "property_subtests": 12,
+        "target_qualified": false,
+        "owner_button_test_ready": false
       }
     }
   },

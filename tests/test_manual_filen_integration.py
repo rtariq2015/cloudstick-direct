@@ -37,11 +37,20 @@ def maintenance():
 
 
 STUB = r'''
-import sys, pathlib, time
+import sys, pathlib, time, json, os
 args=sys.argv
 cwd=pathlib.Path.cwd()
+assert os.environ['HOME']==str(cwd)
+assert os.environ['XDG_CONFIG_HOME']==str(cwd/'config')
+assert 'DBUS_SESSION_BUS_ADDRESS' not in os.environ
+assert '--auth-config-path' in args and '--no-input' in args
 if (cwd/'hang').exists():time.sleep(30)
 if (cwd/'fail').exists():sys.exit(7)
+if 'ls' in args:
+ target=cwd/'remote'/args[-1]
+ if not target.is_dir():sys.exit(8)
+ rows=[dict(name=p.name,type='directory' if p.is_dir() else 'file',uuid='00000000-0000-0000-0000-000000000001',size=p.stat().st_size) for p in target.iterdir()]
+ sys.stdout.write(json.dumps(rows));sys.exit(0)
 op=next(x for x in args if x in ('upload','download'))
 i=args.index(op)
 path=args[i+2] if op=='upload' else args[i+1]
@@ -79,9 +88,9 @@ class Integration(unittest.TestCase):
         self.stub.chmod(0o700)
         self.m['MANUAL_BINARY'] = self.stub
         self.config = {'destination': 'fixture-backup', 'enabled': True, 'schema_version': 1,
-                       'binary_sha256': hashlib.sha256(self.stub.read_bytes()).hexdigest()}
+                       'binary_sha256': hashlib.sha256(self.stub.read_bytes()).hexdigest(), 'max_job_bytes': 128*1024*1024}
         self.m['manual_configuration'] = lambda: dict(self.config)
-        self.m['manual_parent_check'] = self.parents
+        (self.root / 'remote' / 'fixture-backup').mkdir(parents=True)
         self.session = self.call('session', capability='')[1]['capability']
         self.tree = self.root / 'source'
         (self.tree / 'qualification' / 'Reports').mkdir(parents=True)
@@ -220,7 +229,7 @@ class Integration(unittest.TestCase):
         def checked(*args, **kwargs):
             records = self.m['manual_load']()
             self.assertEqual(len(records),1)
-            self.assertIn(records[0]['state'],('uploading','verifying'))
+            self.assertIn(records[0]['state'],('queued','uploading','verifying'))
             self.assertTrue(records[0]['selection'])
             return process(*args, **kwargs)
         self.m['manual_process'] = checked
@@ -292,7 +301,7 @@ class Integration(unittest.TestCase):
     def test_private_config_does_not_read_auth(self):
         actual = maintenance()
         actual['MANUAL_CONFIG'] = self.root/'config.json'
-        actual['MANUAL_CONFIG'].write_text(json.dumps(self.config))
+        actual['MANUAL_CONFIG'].write_text(json.dumps({k:v for k,v in self.config.items() if k != 'max_job_bytes'}))
         actual['MANUAL_CONFIG'].chmod(0o600)
         with self.assertRaisesRegex(ValueError,'runtime-unqualified'):
             actual['manual_configuration']()

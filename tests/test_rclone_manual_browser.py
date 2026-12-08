@@ -19,7 +19,7 @@ HTML = BASE_HTML.replace('<div id="files"></div>','<div id="files">'+ROW+'</div>
 @pytest.mark.parametrize('width,height',[(1440,1000),(390,844)])
 def test_manual_button_fixture(width,height,tmp_path):
     calls, errors, unexpected = [], [], []
-    state = {'readiness':'experimental-fixture-ready','terminal':'completed','lost':False}
+    state = {'readiness':'configured-unchecked','terminal':'completed','lost':False}
     with sync_playwright() as p:
         browser=p.chromium.launch(chromium_sandbox=True)
         context=browser.new_context(viewport={'width':width,'height':height},service_workers='block')
@@ -69,7 +69,7 @@ def test_manual_button_fixture(width,height,tmp_path):
                 else:
                     page.get_by_text('failed · 0/1 files verified · synthetic-failed',exact=True).wait_for()
             state['readiness']='disabled';preview.click()
-            page.get_by_text('Experimental Filen provider unavailable or runtime unqualified.',exact=True).wait_for()
+            page.get_by_text('Experimental Filen provider unavailable or runtime policy missing.',exact=True).wait_for()
             assert start.is_disabled() and not errors and not unexpected
             assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
             page.screenshot(path=str(tmp_path/f'SYNTHETIC-manual-{width}.png'),full_page=True)

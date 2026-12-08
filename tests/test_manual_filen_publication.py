@@ -22,7 +22,8 @@ class Publication(unittest.TestCase):
                       owner=hashlib.sha256(self.token.encode()).hexdigest(),binding='c'*64)
         self.m['manual_store']([self.prior,self.job])
         self.m['manual_configuration']=lambda:{'destination':'fixture'}
-        self.m['manual_parent_check']=lambda *args:None
+        self.m['manual_parent_check']=lambda *args,**kwargs:None
+        self.m['manual_listing']=lambda *args:{}
         self.m['manual_process']=lambda *args,**kwargs:'a'*64
         class Source:
             status=200;headers={'Content-Length':'1'}

@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## 2026-12-08T01:06:34.447160Z — Adapter/runtime source accepted
+
+Adapter/runtime source independently ACCEPTED at tree 2451c6bbc3c57cee331350a0fc2f0b026bd75331. 77 focused test items and 12 property subtests retained; six combined synthetic desktop/mobile cases passed using a native filesystem stub. Earlier five real native calls verified only a generated 628-byte laptop transfer. Private delta evidence corrected without source changes. Runtime defaults disabled until administrator policy and target qualification; Pi/ARM/combined 64MiB service/larger transfers and deployment remain unqualified. Ruff26/Bandit13 contextual findings retained, not clean scans. No current-head CI or bot approval; no Pi changes. Old counters preserved.
+
+Actual Pi Backup button is not installed or ready for owner testing. Next: bounded read-only target readiness package, independent review and separate owner approval before connection. No production change or credential transfer is implied. Earlier dated pending entries below are historical.
+
+2026-12-08T00:48:46.446292Z — Coordinator: fixed independent review of exact staged adapter/runtime candidate, then conditional draftPR8 publication. No actual button/cloud test offer before review. Target provisioning/preflight/deployment remains separately gated; see FILEN-RUNTIME.md.
+
+## 2026-12-08T00:40:13.773198Z — Native Filen generated qualification passed
+
+Newexactowner-approved native qualification PASSED all5calls: bounded known-test-parent JSON,628byte stdin PDF upload,newsubfolder creation, exactSHA256 readback andpost-listing schema.1972receivedapplicationbytes; peakper-invocationnativeRSS20024KiB(19.6MiB) onlaptoponly. No Pi/source/deployment/configchanges. Accepted connector source remains1bd31f6 in draftPR8; productionruntimefalse/nativeparentadapter still failclosed until validated behavior is incorporated and targetqualified. No realbutton/Pi/full128MiBstreaming or largefile/no-staging/RAM guarantee. Previous reports and counters retained. No retry/cleanup performed; testchild remainsinexistinggeneratedfolder. Statusupdate is local/unpublished; no newsourcecommit orPioperation.
+
 ## 2026-12-07T23:40:16.830819Z — Local synthetic Filen connector accepted
 
 Owner-authorized publicationguard successor independently ACCEPTED exact local synthetic tree009f3ae26c017880d924a4d55b366b1c5dae836c, no scoped blocker. Storage/cleanup failures latch uncertainty under same lock before exposure; jobstate updates only after successfulstore. Retained13focusedmethods/3subcases and prioroverlapping165/26/sourcecanceltests, no broad rerun. Old implementation2/2/review2/2 BLOCKED retained; one newconfirmation consumed. Processlifetime latch lostatrestart; no crash/hardwaredurabilityclaim. Production runtimefalse/nativeparentadapterfailclosed; nativeHOME/stdin/resources/metadata andPi provisioning remain unqualified. No Pi/cloud/credential effects from sourcework. Coordinator is preparing existing draftPR8 update; only factualdocs differ afterreview. No currentheadhostedreview/CIapproval asserted. The actual Pi button is NOT ready; no deployment. Earlier datedpending/blockedrecords are preserved history.
