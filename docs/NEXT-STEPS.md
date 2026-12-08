@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-08T20:00:27.645639Z — Native Filen automatic backup: current publication
+
+Current action: publish the detailed [native automatic-backup guide](FILEN-AUTOMATIC-BACKUP.md), exact installed reference unit and accumulated sanitized evidence to existing draft PR8. The owner enabled the independent service and observed enabled/active/running; generated actual-USB text is visible. Preserve native state and existing website/refresh. Whole-mount outage/recovery, reboot and exact remote hashes remain untested; do not rerun completed upload trials or claim full USB completion. Earlier dated instructions are history, not the current action.
+
 ## 2026-12-08T12:03:40.380981Z — Supplied auditor assessment closed, unselected
 
 The supplied auditor was independently statically assessed and left unselected as supplied. Its3fixed anchors,79declared evidence pairs,16code files and3body comparisons match; strict full-folder coverage excludes72generated files/25directories. Git2.43 lacks its required flag, and its historical source contract no longer describes the authorized published checkout. Three whole-document accepted hashes were withheld;57tests remain external reports. No auditor execution or environment/source/package/Pi changes. Existing manual installation acceptance is preserved; this optional assessment does not block those instructions.
@@ -362,3 +366,248 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+
+## 2026-12-08T13:10:35.720841+00:00 — Website compatibility correction stopped
+
+Owner-run installation stopped before application/service changes. The focused package correction could not establish exact correspondence between public source and private website customizations. Three evidence groups passed; two synthetic variants reproduced the mapper refusal; no corrected package or target success. Preserve stages/backups and all prior counters. Next requires narrowly scoped owner-local read-only structural comparison, with no raw private source/config export. No installer retry or guard bypass.
+
+
+## 2026-12-08T13:16:53.361616Z — Read-only comparison packaging confirmation blocked
+
+Six offline checks passed, but the one independent confirmation found an extra leading command newline and one-byte read/output accounting discrepancies against declared exact limits. No Pi command or private-source access occurred. Confirmation consumed; no automatic repair/retry. Smallest proposed successor is diagnostic packaging and exact byte accounting only, with new owner approval. This establishes no installer/button readiness.
+
+
+## 2026-12-08T13:22:00.430673Z — Read-only comparison byte-fix accepted
+
+One owner-authorized successor corrected only exact command bytes and read/output byte accounting. Nine offline methods passed; fixed independent confirmation accepted the exact owner-run read-only command. Prior failed groups/counters remain preserved. Await sanitized owner result; no Pi execution, installer retry, source mapping or actual button acceptance claimed.
+
+
+## 2026-12-08T13:24:07.531210Z — Owner structural comparison completed
+
+Owner-run pinned read-only comparison succeeded:41 public regions, zero unmatched installed regions, one fewer top-level conditional, literal shared-folder initializer and changed SCRIPT/handler regions. Handler node-type counts match; this is not full AST or literal equivalence. Public baseline contains a folder-validation conditional; its absence on target is a hypothesis requiring exact refusal-based mapping rather than assumed equality. No application/service change or installer retry. Next proposed scope: one local narrowly constrained mapper successor and independent review after owner authorization; all old counters retained.
+
+
+## 2026-12-08T13:39:59.808660Z — Standalone Filen program setup first
+
+Owner requested installing/configuring the native program before returning to website integration. Prepared exact standard-OS owner commands reusing the retained ARM64 binary and fresh isolated private service-owned directories. Four shell syntax/four exact payload checks pass; independent review active. No agent Pi/native/cloud execution, website/service/USB change or file upload. Private login/unencrypted credential-storage choice belongs to owner terminal. All old packages/counters retained; actual native operation and button readiness unknown.
+
+
+## 2026-12-08T13:47:17.111751Z — Native-only setup commands accepted
+
+Final fixed review2/2 accepted exact standalone install/version/private-login/persistence commands. Mandatory guard correction only; eight focused regressions/five original reproductions and four syntax/four exact wrapper checks retained. Owner installation/version is next, private login/persistence only after preceding success. No agent Pi/native/provider execution, website/service/USB change or button acceptance. Prior rejected packages and counters retained; one owner attempt per command, stop on error/partial state.
+
+
+## 2026-12-08T13:48:38.680977Z — Owner installed standalone Filen client
+
+Owner terminal returned the exact reviewed INSTALLED message after native binary/private directory setup. No website/service/USB change or login from that command. Owner-reported receipt, not independent target readback; native ARM execution/version still pending. Do not rerun install. Next is accepted version command, then private login/persistence after success. No report uploads or actual Backup button acceptance.
+
+
+## 2026-12-08T13:49:36.602367Z — Filen native version runs on Pi
+
+Owner version command returned Filen CLI0.3.1 after installed-binary pin check, running as the existing service account with fixed private HOME/config. This proves native startup/version only. Private native login next, followed by persistence after intentional saving; no account output/secrets returned. Website/service/USB unchanged and no upload/button/combined64MiB acceptance.
+
+
+## 2026-12-08T13:51:32.180711Z — Native Filen owner login succeeded
+
+Owner terminal reports successful native login and intentional private auth-file saving after unavailable system keyring. Account identifiers/credential content not retained. Next is accepted fresh-process --no-input whoami with explicit auth path and metadata checks. No repeat login, cloud transfer, website/service/USB change or actual Backup button acceptance.
+
+
+## 2026-12-08T13:52:45.085673Z — Standalone Filen setup completed on Pi
+
+Owner terminal confirms successful fresh-process --no-input whoami with explicit private auth after binary pin and997:983:600:1 metadata checks. Installation/CLI0.3.1 ARM startup/private login were already observed. Native client/auth setup is complete; no further install/login repeats. Account output and secrets not retained. Fresh process is not reboot/restart/service64MiB/transfer/readback/button qualification. Website/services/USB unchanged in this milestone. Future target generated-only transfer or website integration requires separately scoped reviewed authority; all prior packages/counters retained.
+
+
+## 2026-12-08T14:02:12.087174Z — Private pi-user Filen login accepted
+
+Owner approved aligning native Filen with pi-owned read-only USB access through one new private pi-user login. Fixed independent confirmation accepted the exact unprivileged command and root-access permission checks; no mount/USB permission/source/website/service change or upload. Existing service profile preserved. Owner execution pending; credentials/account output stay private. Earlier standalone service-profile install/login success remains valid within its separate scope.
+
+
+## 2026-12-08T14:04:29.837152Z — Pi-user Filen login and USB root access confirmed
+
+Owner command passed normal-user USB-root read/execute tests, created a fresh private pi profile and completed native login with intentional private auth saving. Account output/credentials not retained. Existing service profile and mount/permissions unchanged. No actual USB file read, upload, registered sync pair, new-profile fresh-process authentication or website button acceptance. Current step complete; follow owner one-step workflow, no repeat login or live transfer without separate exact scope.
+
+
+## 2026-12-08T14:22:35.320835Z — Generated-only upload reviewed; owner approval pending
+
+Owner created the empty generated test cloud folder and27byte local fixture. One fixed independent review accepted the exact native --skip-existing upload only for requesting NEW cloud approval. Decision Gate card is pending; no coordinator or owner upload execution observed. One owner invocation/120second timeout plus5second kill grace, no retry/cleanup/USB reports/website/service/mount changes. Completion marker is not checksum integrity or proof of a newly uploaded object; later readback separate. All prior groups retained.
+
+
+## 2026-12-08T14:24:18.153011Z — Exact generated upload approved by owner chat
+
+Owner explicitly approved the unchanged reviewed one-call27byte generated upload to the created test folder. Approval bound once to exact package/command; native sidebar card remains pending, separate from valid chat authorization, and later duplicates cannot authorize replay. Exact owner command released; no execution outcome yet. Skip existing entries, stop on error/uncertain effects, no retry/cleanup or USB reports/website/service/mount changes.
+
+
+## 2026-12-08T14:25:46.607610Z — Pi native generated upload succeeded
+
+Owner terminal reported native upload of one27byte generated file and final completion marker, not a skip. Native reported6.8seconds; measurement wall time unavailable, receipt time is not measurement time. One owner cloud invocation consumed; no replay. No actual USB reports, website/service/mount changes or independent checksum readback/button acceptance. Next one-step action is owner visual inspection of the exact harmless test file in Filen.
+
+
+## 2026-12-08T14:27:33.883650Z — Filen test file visible with expected content
+
+Owner screenshot shows the exact generated test filename and expected harmless text after the native Pi27byte upload. Tiny native upload and readable cloud content confirmed; visual text is not exact-byte checksum/readback or actual USB report/button acceptance. No further native install/login/upload needed. No website/service/USB changes. Next separate proposed scope is a minimal compatible website connector using the working native client, preserving old stopped groups and explicit installation gates.
+
+
+## 2026-12-08T14:48:50.481938Z — Native localBackup generated qualification prepared
+
+Owner requested one-way automatic setup and created two harmless nested local fixtures62bytes total. Prepared two native --once passes using localBackup, persistent native database and source admission guards: first uploads nesting; second intentionally tests unchanged skipping, not a retry. Four local inventory/scope methods and two syntax/two payload checks pass. Independent review active; new exact owner cloud approval required. No actual USB reports, native test calls, service/scheduler or live automatic setup. Website button remains deferred; old groups/counters preserved.
+
+
+## 2026-12-08T14:51:13.040518Z — Native localBackup two-pass package reviewed
+
+Fixed independent review accepted exact generated-only62byte nested-folder proposal ONLY for requesting new owner cloud approval. Two intentional --once passes, persistent native sync database, localBackup retains destination-only test file; first result must be accepted before second is released. Exact grouped approval pending; no sync/automatic service/USB/source/website changes. Markers alone do not prove counts; second must show0uploads/downloads with no errors or unexpected actions. Prior groups/counters retained.
+
+
+## 2026-12-08T14:57:25.458537Z — Generated localBackup group approved
+
+Owner explicitly approved both unchanged reviewed one-shot test commands in chat; exact native card/package binding retained once separately from the pending sidebar card. First command released, second withheld until accepted first events/counts/hierarchy/no unexpected source actions. No second approval needed for dependency-ready pass2. No execution outcome yet; no real USB data/continuous service/scheduler/website action.
+
+
+## 2026-12-08T14:59:10.057499Z — Native localBackup generated pass1 succeeded
+
+Owner JSON shows expected2files/62uploaded bytes and two nested cloud directories, four planned actions, with no errors/conflicts/downloads/deletions/moves/held actions or interruption and final marker. One of two approved native invocations consumed. Owner visual tree/retained destination-only fixture check is next; pass2 remains dependency-gated under existing grouped approval. No repeat first pass, automatic sync/scheduler/real USB data or website changes.
+
+
+## 2026-12-08T15:02:30.065167Z — Generated hierarchy and destination-only retention confirmed
+
+Owner screenshots confirm root test30bytes, retained original destination-only27byte fixture and32byte nested test within2026, consistent with native Reports/2026 events. First pass accepted; exact unchanged second pass released under existing grouped approval, no new prompt. One native invocation remains; preflight refuses unexpected source entries before sync. Expect zero upload/download files/bytes and no errors/conflicts/unexpected actions. No automatic schedule or real USB data enabled.
+
+
+## 2026-12-08T15:04:19.809649Z — Native generated localBackup qualification complete
+
+Second owner process planned0actions and transferred0files/bytes in either direction, with no errors/conflicts/deletions/moves/held actions and final marker. Its source guards passed. Combined with accepted first62byte/two-file pass and owner hierarchy/retention screenshots, native persisted tracking and unchanged skip are demonstrated for this fixture. Both grouped invocations consumed; no third pass/retry. Automatic real USB backup remains off; source eligibility/timing, host-write/refresh admission and exact recurring-operation approval remain. Website deferred; no live USB report access or scheduler/service change.
+
+
+## 2026-12-08T15:59:08.080851Z — Quiet-save test script frozen; independent review active
+
+Seventeen final offline methods passed (earlier sixteen overlap); two local implementation attempts consumed. Read-only scans retain thirteen Ruff and four Bandit notices, including one medium inert negative-test path, with no suppression or clean-scan claim. Exact standalone generated-only script is under fixed independent review1; no Pi/native/cloud test, automatic USB backup or website change. Next: evaluate review, then request new exact owner cloud approval before one manual test attempt. Prior counters and evidence remain preserved.
+
+
+## 2026-12-08T16:01:56.719949Z — Quiet-save review1 blocked on final-output drain
+
+Fixed independent review1 reproduced Child.finish skipping buffered final native output after group exit while reporting valid drain, allowing the readback gate. Seventeen retained offline methods and contextual nonblocking scanner notices do not resolve this defect. Original candidate/evidence preserved; both local attempts remain consumed. Proposed smallest successor: bounded drain through EOF with existing caps, fail-closed readback admission and focused regressions, one local correction/one final confirmation after renewed approval. No target/native/cloud execution or website/USB/service change.
+
+
+## 2026-12-08T16:06:54.048900Z — Owner approved narrow cleanup correction
+
+Owner approved only the final-output drain/readback fix, focused offline checks and one final review, explicitly asking to keep it simple. One existing coding worker is active on the private successor; frozen original and old counters preserved. No added features, Pi/cloud execution, website/USB/service or scheduler changes.
+
+
+## 2026-12-08T16:14:38.931992Z — Narrow quiet-save correction frozen for final confirmation
+
+Only shutdown draining and explicit EOF admission changed. One impacted run passed26methods (17existing plus9focused); read-only scans retain17Ruff/4Bandit contextual notices. Coordinator verified script/manifest/commands pins and the bounded two-method diff, then launched the one fixed final confirmation. Original artifacts and counters retained; no actual Pi/native/cloud test, feature expansion, USB/website/service change.
+
+
+## 2026-12-08T16:18:13.273876Z — Quiet-save final review accepted for exact test approval
+
+Final independent confirmation accepted corrected script2d5327b for requesting one generated-only387byte/nine-chunk80second experiment, maximum2native invocations. Actual memory probes verified both EOF drains and refusal before readback for invalid/missing/partial output;26reported tests reused,17Ruff/4Bandit contextually nonblocking but nonclean. Both reviews and successor correction consumed; no automatic loop. Exact owner cloud approval pending; no target/native/cloud execution or USB/website/service/scheduler change.
+
+
+## 2026-12-08T16:30:40.783378Z — Owner approved generated-only quiet-save trial
+
+Owner explicitly approved the unchanged reviewed copy/run package in chat, bound once to its exact pins and Decision Gate record. Manual directory-creation step A released; SCP and sole run follow after successful prerequisite receipts without further approval. No actual native/cloud invocation yet; agent Pi access remains unauthorized. One test attempt/max2native invocations, no rerun or actual USB/website/service/scheduler changes.
+
+
+## 2026-12-08T16:45:06.350610Z — Owner quiet-save trial INCONCLUSIVE after timing observation
+
+Owner-pasted generated-only result shows9writes over80.273seconds and first upload event61.809seconds after final close, consistent with configured60second delay for this case; event timing is not source-open/network or actual USB/scanner completion proof. One native request, exit0, reaped/group gone/bothEOF/no forced termination; final-output validation failed and exact trigger was not retained. No readback/remote hash verification. Sole owner attempt consumed and stop applied; no replay, follow-up call, automatic fix, schedule, USB or website/service change. Existing original/successor/reviewer evidence retained.
+
+
+## 2026-12-08T16:49:26.344712Z — Generated quiet-save cloud text visually confirmed
+
+Owner screenshot displays quiet-case1-r1.txt with all9expected public lines, chunks01through09. Combined with first observed upload event61.809seconds after final write, this demonstrates visible complete text and timing for this generated-file case. Automatic result remains INCONCLUSIVE because final-output validation failed and readback was withheld; no exact remote byte/hash verification. One trial consumed; no rerun or script correction. Actual USB/scanner/coherent-source and automatic schedule remain unqualified/off; website/services unchanged.
+
+
+## 2026-12-08T16:52:32.228463Z — Automatic USB request classified; source contract unresolved
+
+Owner asked to enable automation after the generated-file visual check. Existing evidence supports visible generated text and an observed61.809second event delay only. Actual USB source freshness/completion while another host writes remains unqualified; no weaker source contract is inferred from the request. Clarify completed-source requirement versus planning explicitly experimental best-effort copies before any exact enabling package. No new native/cloud/Pi/read/source/service/scheduler operation, research loop or counter reset.
+
+
+## 2026-12-08T17:03:03.022505Z — Reliable source-handoff recommendation clarified
+
+Targeted retained-source/help review and official Linux MSG documentation confirm Pi read-only remount/lock and Filen debounce/full-scan timers do not prove coherent completed host writes. Recommended minimal reliable direction remains host completion plus safe release and exclusive reading through copy/check, with cable connected but host USB access temporarily unavailable. This conflicts with the prior uninterrupted-access requirement and is a proposal only; host support remains unknown. Longer quiet/scheduled waits reduce some timing overlap but are not a consistency solution. No new code, test, Pi/cloud/USB/service change or architecture-review loop.
+
+
+## 2026-12-08T17:16:03.373119Z — Owner scoped native independent USB backup implementation
+
+Owner explicitly directs existing Filen Local Backup as an independent service: existing read-only USB source/refresh and60second delay/native tracking; no website integration/custom engine/ejection/redesign/nine-line rerun. Practical synthetic actual-USB, complete contents, changed/unchanged and temporary-source-loss behavior must be verified before enabling. Owner confirms current USB connection to Linux laptop; narrow unprivileged laptop mount metadata identifies the writable device, with no existing file content read. One existing coding worker prepares the native unit/config and bounded commissioning package; fixed review and exact protected command package follow. Old source assessments/trials/counters preserved, no repeated theoretical assessment, Pi/cloud transfer or service change.
+
+
+## 2026-12-08T17:47:30.726810Z — Native USB candidate frozen; commissioning review active
+
+Worker delivered direct native pi-user Local Backup service plus generated-only actual-USB helpers/commands.11distinct Python checks,2overlapping affected rechecks, Bats3 and ShellCheck0; Ruff27/Bandit3LOW retained. Coordinator verified four frozen pins and bound current laptop device UUID/byte-size using metadata only, outside immutable package. PhaseA omits privileged installation/production enable; review1 assesses commissioning and conditional unit separately.1continuous native plus5exact readbacks planned, no calls performed. Missing mount/source-recovery evidence cannot enable production. Website/refresh/old profiles and all historical counters preserved; no test, Pi/cloud/USB write or service change yet.
+
+
+## 2026-12-08T17:52:35.295803Z — Native commissioning review1 found two shell guard defects
+
+Fixed review1 reproduced phaseA summary-failure masking (pipeline0,1,0 yet wrapper0) and phaseB early-existing-unit-path guard fallthrough, both Bash AND-list/set-e behavior. Both scopes BLOCKED; direct native unit design otherwise matches scope. Frozen57manifest/pins and fixture191write/324readback bytes verified; retained11Python/twooverlapping/Bats3/ShellCheck0 and contextual scans reused. First source-proven review correction is active under the owner implementation scope; initial preparation2/2 and review1 BLOCKED remain preserved, with final review2 next and no automatic further loop. No native/Pi/cloud/USB/service/website action or new component.
+
+
+## 2026-12-08T18:02:23.964937Z — Two native shell guards corrected; final review2 active
+
+Successor replaces only the summary/tee AND-list and per-unit-path absence AND-list with mandatory independent tests.9actual-extracted-snippet Bats contracts pass (2expected-red original reproductions/7corrected behavior), ShellCheck0. Unit/native/Python/fixture/target behavior and rejected artifacts unchanged; prior Python/scans reused by identity. Coordinator verified5pins and regenerated phaseA with retained device binding, still excluding privileged install/enable. Final review2 dispatched; no automatic further loop, owner-code execution, native/Pi/cloud/USB/service effect or website change.
+
+
+## 2026-12-08T18:05:52.213463Z — Owner simplified to one harmless USB file
+
+Final review2 did not assess code: reviewer read courier instructions, attempted a nested launcher which failed in its intentional read-only sandbox, then exited. No child reviewer or code acceptance; counters/evidence retained, no automatic third launch or sandbox relaxation. Owner explicitly requested a tiny laptop file-creation script and direct native Filen test. Prepared a single fresh-folder/text-file script, syntax checked, not executed; automatic USB watcher remains off. Complex helper/privileged-install route set aside; website/USB refresh/old profiles unchanged and no new USB/Pi/cloud effects.
+
+
+## 2026-12-08T18:13:52.060862Z — Actual USB synthetic file created; direct native watcher next
+
+Owner laptop block created and synced one harmless text file in a fresh USB test directory. Prepared a direct native Local Backup command using a fresh private native DB, existing explicit saved auth, existing generated cloud root,60second debounce/300second full scan and15minute timeout. Syntax/ShellCheck pass; command not executed by agent. Initial upload then watching is distinct from a notification-delay test. No rejected complex helper, website/refresh change, credential copy, root service installation or permanent enable. Runtime result pending.
+
+
+## 2026-12-08T18:22:40.827290Z — Actual USB upload and unchanged skipping demonstrated
+
+Owner Pi native output reports localBackup of the laptop-created USB fixture:1file/38bytes, followed by a separate0action/0upload-byte pass with no errors/conflicts/downloads/deletions/interruption. This demonstrates the actual laptop-to-USB-to-Pi native transfer and unchanged skipping for one file; exact cloud bytes and changed-file/refresh-loss behavior remain separate. Original native watcher is15minute bounded test, not a permanent service. Prepared one tiny25byte append to the owned fixture (modified63bytes) for use only while that watcher remains active. No second native process/replay, website/refresh/root-service change or auto-enable.
+
+
+## 2026-12-08T18:27:58.104149Z — Native changed-upload evidence pending; one source-size check next
+
+Owner host update block completed (expected38+25=63bytes). Latest native log still contains only initial38byte upload and two0action passes; timestamps do not establish which pass followed the host update. No changed-upload success or native/refresh failure inferred. Next is one read-only size check of the exact generated file on Pi to separate source visibility from sync detection. No restart, remount, code change or repeated watcher.
+
+
+## 2026-12-08T18:29:59.290230Z — Pi sees updated actual-USB fixture
+
+Owner read-only stat of the exact generated file reports63bytes, matching the laptop append. Current Pi visibility of that update is demonstrated; no stale-view or native-sync failure inferred from older zero-action passes without timestamps. Need original watcher liveness/latest pass after this observation. No new native invocation, remount, website/refresh/service change or automatic enable.
+
+
+## 2026-12-08T18:34:25.993431Z — Watcher absence confirmed; preserve state on restart
+
+Owner exact-profile process check reports TEST_STOPPED. An attempted setup replay had already stopped at existing-directory guard before a second native launch. Prepared existing-state native restart with the same900second bound, exact source/cloud/auth/flags and persistent database; no mkdir/reset/delete. Original stop reason unknown,63byte Pi fixture visible, changed upload still not demonstrated. No automatic third watcher, permanent service, USB/refresh/website or credential change.
+
+
+## 2026-12-08T18:48:22.982983Z — Fresh native process reports zero pending changes
+
+Owner existing-state restart runs and reports3clean0action/0upload-byte passes, no errors/conflicts/downloads/deletions. Pi previously saw modified63byte source. Zero pending may reflect an unposted earlier successful update; it is not proof of changed-upload failure or complete cloud bytes. Next inspect the exact existing generated cloud file for both expected lines.2native watcher invocations observed, no third process/replay or configuration/service change.
+
+
+## 2026-12-08T19:10:58.937798Z — Actual USB update visibly confirmed; startup service next
+
+Owner screenshot shows both expected usb-test.txt lines, including laptop append, after initial38byte upload/Pi63byte source and fresh-process zero-action passes. Actual USB new/modified visible text and native unchanged skipping are demonstrated for this fixture; exact remote bytes/hash/update timestamp are not supplied. Native LocalBackup retention is distinct from one-way mirroring; missing source must not delete cloud files. Minimal unchanged-unit/manualOS service plan prepared,4shell blocks syntax checked, no target effect. Privileged setup remains unexecuted/unapproved; old final review2 procedural failure/counters retained. Whole-mount live-loss recovery remains untested; no further normal-file trial or custom engine.
+
+
+## 2026-12-08T19:18:29.565597Z — Minimal startup-service check disposition; owner setup proceeds
+
+One fixed readonly-check ran as verified Luna low/read-only and exited0; its BLOCKED claim that systemctl link/daemon-reload lacked sudo contradicts both displayed and hash-verified source, which already includes sudo. Coordinator rejected the sole finding factually; no source edit/retry or independent ACCEPTED claim. Owner explicitly continued the explained startup-service task after actual USB tests. Next owner creates new permanent cloud destination at Drive root; normal manual setup follows, with no agent Pi/root action. Existing unit/command hashes retained, service still off, whole-mount-loss fault testing still unclaimed.
+
+
+## 2026-12-08T19:25:19.527547Z — Service unit transferred; owner protected install next
+
+Owner SCP reports public native unit1344bytes copied to fresh Pi staging. Prepared next block verifies exact unit SHA, absent unit/drop-ins, fresh protected root directory, no-force systemd link, effective FragmentPath/User/Group and empty drop-ins. This is owner-run new-service installation under explicit startup-service continuation; no activation or agent Pi/root access yet. Existing services/config/auth/USB/website/refresh preserved; failed/partial state must be retained without blind replay.
+
+
+## 2026-12-08T19:29:54.640132Z — Native service linked; owner activation next
+
+Owner terminal created the expected new service symlink to the protected unit after provided source/target hash and fresh-name installation guards. Postguard return code was not separately printed; activation repeats FragmentPath/drop-in/User/Group and actual mounted-vfat-ro checks. Owner activation released under existing explicit startup-service task, with structured state requested. No agent Pi/root action, website/refresh/USB architecture change or enabled/running claim yet.
+
+
+## 2026-12-08T19:31:34.530066Z — Activation status absent; exact property check next
+
+Owner activation block returned to prompt with no systemctl status lines. Early guard termination is likely; enabled/running state is UNKNOWN, not successful. One read-only effective-unit property query is next to distinguish path/drop-in/user state from source-mount readiness. No activation replay, install retry, source/website/refresh change or agent target operation.
+
+
+## 2026-12-08T19:55:52.747487Z — Independent native Filen backup enabled and running
+
+Owner terminal confirms UnitFileState=enabled, ActiveState=active and SubState=running after enabling the installed native Local Backup unit. The earlier start guard compared the linked FragmentPath with its target literally; owner metadata identified that mismatch, with no unit or backup-setting change. Owner screenshot following requested permanent-destination navigation shows both generated usb-test.txt lines; parent breadcrumb is not displayed. Actual USB new/modified text and unchanged zero-action passes remain demonstrated within the fixture. Native60second debounce/300second scan and boot start are configured; website/USB refresh unchanged. No further file test, agent Pi/cloud/root action or source publication. Reboot, exact remote hash, whole-USB completion and deliberate whole-mount outage/recovery remain untested. Local HEAD c4257d1 retained; prior independent-review/counter limits are unchanged. Next: preserve the running native service and its state; do not claim unperformed outage qualification.

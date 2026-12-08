@@ -1,5 +1,13 @@
 # Focus and roadmap
 
+## 2026-12-08T20:00:27.645639Z — Native Filen automatic backup: current publication
+
+Independent native Local Backup is now owner-observed enabled/running. Current publication documents the actual configuration and synthetic/USB results; it adds no uploader engine, website integration or USB redesign. Preserve normal operation and state. Whole-mount outage/recovery and reboot remain unverified; no architectural extension or repeated successful nine-line trial is planned. [Current guide](FILEN-AUTOMATIC-BACKUP.md).
+
+## 2026-12-08T17:16:03.373119Z — Independent native Filen commissioning focus
+
+Follow the current owner-scoped native Local Backup implementation and actual-USB synthetic checks recorded in PROJECT-STATUS.json. Preserve the website and USB refresh; retain60second debounce/native state. Enable independent service only after actual content/change/unchanged and mount-availability checks pass. No custom uploader, website integration, eject/disconnect or repeated nine-line test. Earlier manual-only, scheduling-deferred and release-window proposals below are historical and do not override this current scope.
+
 ## 2026-12-07T21:29:00.915389Z — Manual-selection final review2/2 accepted
 
 Final independent review2/2 ACCEPTED exact14-path tree db3fc883d60323dbc99082b63ab7b8272c0e50e2, no remaining scoped blockers. Command20 postflight and no-eject wording corrected; original review1 BLOCKED and all evidence retained. Correction12cases/50subtests includes seven new modeled boundary cases; original25cases/50subtests/native history reused, not additional fresh runs. Owner requires connected AND usable USB/no eject/continuing downloads. Preview is memory-only, Not checked, Upload selected disabled; source assurance/provider/recovery unqualified and scheduling deferred. No Pi/cloud/source adapter or deployment. Coordinator is publishing the accepted source and factual receipts to existing draft PR8. Current-head hosted bot approval is not asserted. Real backup/source assurance remains gated; no merge or deployment. Earlier dated pending-review entries are historical.
@@ -106,3 +114,8 @@ Specific gaps include current Backup V1/reconstruction/activation integration, f
 
 
 CD-PDI-20261207: bounded baseline collected and documented with explicit coverage limitations. No Pi modifications or further live collection authorized by this record. Preserve old counters and accepted tooling; prepare installer resumption without starting production operations.
+
+
+## 2026-12-08T19:55:52.747487Z — Independent native Filen backup enabled and running
+
+Owner terminal confirms UnitFileState=enabled, ActiveState=active and SubState=running after enabling the installed native Local Backup unit. The earlier start guard compared the linked FragmentPath with its target literally; owner metadata identified that mismatch, with no unit or backup-setting change. Owner screenshot following requested permanent-destination navigation shows both generated usb-test.txt lines; parent breadcrumb is not displayed. Actual USB new/modified text and unchanged zero-action passes remain demonstrated within the fixture. Native60second debounce/300second scan and boot start are configured; website/USB refresh unchanged. No further file test, agent Pi/cloud/root action or source publication. Reboot, exact remote hash, whole-USB completion and deliberate whole-mount outage/recovery remain untested. Local HEAD c4257d1 retained; prior independent-review/counter limits are unchanged. Next: preserve the running native service and its state; do not claim unperformed outage qualification.

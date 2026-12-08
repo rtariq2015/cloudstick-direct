@@ -1,5 +1,11 @@
 # Experimental manual Filen runtime contract
 
+Current automatic USB backup uses the independent native service described in
+[FILEN-AUTOMATIC-BACKUP.md](FILEN-AUTOMATIC-BACKUP.md). This document covers the
+separate manual website connector source candidate, which was not deployed as
+part of the automatic-service setup. Its disabled/runtime statements apply to
+that candidate, not to the owner-enabled native service.
+
 This source contract does not provision a runtime. Default absence disables backup.
 The administrator must separately provision the existing fixed binary, native auth
 and directories; no browser field admits a provider or qualifies the machine.

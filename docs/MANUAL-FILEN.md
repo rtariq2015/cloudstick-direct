@@ -1,5 +1,11 @@
 # Experimental manual Filen integration
 
+Current automatic USB backup uses the independent native service described in
+[FILEN-AUTOMATIC-BACKUP.md](FILEN-AUTOMATIC-BACKUP.md). This document covers the
+separate manual website connector source candidate, which was not deployed as
+part of the automatic-service setup. Its disabled/runtime statements apply to
+that candidate, not to the owner-enabled native service.
+
 This source candidate connects **Back up selected** to a dedicated authenticated
 API and one asynchronous maintenance worker. It is tested with synthetic trees,
 an intercepted browser API and actual stub-provider child pipes. It is not enabled

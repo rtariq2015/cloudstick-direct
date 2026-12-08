@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T12:03:40.380981Z",
+  "updated_at": "2026-12-08T20:02:26.100559Z",
   "development": {
-    "milestone": "Isolated Filen connector and owner installation commands accepted; awaiting operator execution",
-    "overall_status": "The isolated Filen source and exact owner-run staging/install commands are independently accepted. Existing root-private maintenance state stays untouched; new Filen state uses /var/lib/cloudstick-filen. The corrected package pins the owner-confirmed PR4 maintenance source and stages code in checked root ownership before helper execution. Source5/package2/custody10/Bats2 checks passed by group; ShellCheck0findings, scoped21Ruff/9LOWBandit retained, not clean scans. Structural Trail checks passed with missing prose disclosed. Final independent checker passed once with errors=[] and verified exact source/package/command identities. No application/service changes occurred on the Pi: old R2 stopped at preflight; owner staging/transfer directories exist. Uploads disabled; actual ARM/native/combined64MiB/cloud/button acceptance and private setup remain unqualified. All old counters preserved. Separately supplied replacement auditor assessed and unselected as incompatible with current Git/input coverage/historical source snapshot; no new required gate or application changes.",
+    "milestone": "Publish independent native Filen automatic-backup setup and owner verification",
+    "overall_status": "Owner terminal confirms independent native Filen Local Backup service enabled and active/running. Owner screenshot shows both expected lines of the actual USB generated test file after requested permanent-destination navigation; parent breadcrumb is not displayed. Earlier actual USB initial38byte upload, modified63byte Pi visibility/cloud text and zero-action unchanged passes are retained. Website and USB refresh remain unchanged. Native60second debounce/300second full scan and persistent state configured; boot start enabled, reboot not tested. Complete whole-USB backup, exact remote hash and deliberate whole-mount outage/recovery remain unverified. No agent Pi/native/cloud/root action or new upload trial.",
     "source_version": {
-      "git_sha": "696425da22d2e88b6c65469427d06010db519d7c",
-      "sha_semantics": "Last verified project HEAD before this documentation-only external-auditor assessment receipt; application source and reviewed installation package unchanged.",
+      "git_sha": "c4257d184dad3f28000f6986b4cee87761a9e1a4",
+      "sha_semantics": "Verified topic HEAD before this reporting/reference-unit publication. Application payloads unchanged; the report publication SHA is recorded in PR metadata, not embedded in its own commit.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
-      "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
+      "latest_application_commit": "696425da22d2e88b6c65469427d06010db519d7c"
     },
     "pull_requests": [
       {
@@ -22,8 +22,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/direct-rclone-local-20261207",
-        "verified_head_sha": "ee097623d0f8fc856919286e140a57770b4f39e4",
-        "checks_at_verified_head": "Coordinator task supplies existing draftPR8 published baseline; local HEAD verifiedee09762. Prior settings/native fixed acceptance remains scoped to prior trees; no fresh bot or manual-candidate independent acceptance claimed."
+        "verified_head_sha": "c4257d184dad3f28000f6986b4cee87761a9e1a4",
+        "checks_at_verified_head": "Remote metadata verified open/draft at c4257d1 before reporting publication; fresh final-head checks will be collected after ordinary push. No hosted code approval inferred.",
+        "verified_at": "2026-12-08T20:00:27.645639Z"
       },
       {
         "number": 7,
@@ -99,7 +100,7 @@
       }
     ],
     "active_tasks": [
-      "Owner-run previously accepted corrected code-only transfer/staging/install; await actual copy, success or STOP receipt. No additional auditor work."
+      "Documentation/privacy review completed with two wording clarifications applied; publish the reporting/reference-only update to existing draft PR8 and verify remote head/checks."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -133,7 +134,8 @@
       "Local manual-first candidate:8new native selected-file cases plus client-only selection preview; actual native missing-list exit0 reproduced and refused by source postflight. Existing settings/backend/unit/schema untouched.",
       "Manual Filen implementation1/2: complete synthetic local source/job/child-pipe/readback flow; source and UI failure/cancel/retry tests, integrity/provenance and scoped regressions passed. No native provider or Pi qualification.",
       "Correction implementation2/2: reproduced P1/P2 with actual handler/HTTPResponse and actual worker/cancel APIs; five new regression cases now pass plus seven directly impacted existing cases. Prior review1 BLOCKED remains recorded.",
-      "Successor publication guard: exact post-replace/directory-fsync visibility gap reproduced; process-lifetime guard and copy-before-store update added. Five new regression methods with three prepublication fault subcases and eight impacted existing cases pass."
+      "Successor publication guard: exact post-replace/directory-fsync visibility gap reproduced; process-lifetime guard and copy-before-store update added. Five new regression methods with three prepublication fault subcases and eight impacted existing cases pass.",
+      "Owner commissioned independent native Filen automatic USB Local Backup: actual USB new/modified text visible, unchanged passes transfer zero; native service enabled and active/running. Website and existing refresh preserved. See FILEN-AUTOMATIC-BACKUP.md for exact evidence and limits."
     ],
     "component_status": [
       {
@@ -214,17 +216,22 @@
       {
         "component": "Cloud backup preferences",
         "status": "Prior source scope independently accepted at tree42612636 and preserved unchanged in this task: private revisioned local-maintenance preferences; public maintenance disabled. Not installed.",
-        "remaining": "No provider, schedule activation, source acquisition, uploads or live-state acceptance; StateDirectory deployment checks required."
+        "remaining": "Separate historical manual website source candidate, not installed or selected for current automation. See FILEN-AUTOMATIC-BACKUP.md for the independent native service. Prior source/runtime limits remain scoped to this component."
       },
       {
         "component": "Manual cloud-backup selection",
         "status": "Memory-only disabled preview; local command-budget/wording correction1 awaits final fixed review2/2. Prior25case evidence retained.",
-        "remaining": "No-eject source assurance with usable connected USB and continuing downloads unproven; provider/manual upload absent, scheduling deferred."
+        "remaining": "Separate historical manual website source candidate, not installed or selected for current automation. See FILEN-AUTOMATIC-BACKUP.md for the independent native service. Prior source/runtime limits remain scoped to this component."
+      },
+      {
+        "component": "Independent native Filen automatic backup",
+        "status": "Owner installed Filen CLI0.3.1 ARM64 and enabled independent native localBackup; dated terminal enabled/active/running and generated USB text visible.60second debounce/300second scan; website/refresh unchanged.",
+        "remaining": "Whole-mount outage/recovery, reboot, full USB completion and exact remote hashes unverified. Reference unit and detailed guide published as documentation; not an installer change or manual website deployment."
       }
     ],
     "remaining_work": [
-      "Owner-run exact reviewed code transfer, root staging and connector/client installation; stop on failure, no automatic rerun.",
-      "Separate owner-controlled private Filen setup and generated-only native ARM/combined64MiB/runtime qualification before uploads or real button testing."
+      "Deliberate temporary whole-mount outage/recovery, reboot, complete whole-USB backup and exact remote fixture checksums remain unverified; do not repeat completed normal-file trials.",
+      "Manual website connector remains a separate undeployed source candidate; automatic Filen service is independent."
     ],
     "new_audit_findings": [
       {
@@ -1347,6 +1354,17 @@
         "finished_at": "2026-12-07T23:37:16.003201Z",
         "model_effort": "gpt-6.1-sol high/read-only/approvalnever; header/argv verified",
         "result": "ACCEPTED no scoped blocker; static/AST and memory-only5methodchecks with12faultpoints plus normalcompletion/latecancel,169indexblobs/49payloadpins/provenance/evidence/patch/privacy verified. Retained13methods/3subcases, scopedRuff7/Bandit4 findings andTrail80files1119nodes. Processlifetime/restart/native/Pi limits remain."
+      },
+      {
+        "reviewer": "Bounded native Filen reporting/privacy check",
+        "scope": "Documentation and exact installed reference-unit publication only",
+        "reviewed_sha": "c4257d184dad3f28000f6986b4cee87761a9e1a4 + current reporting/reference diff",
+        "result": "Approve bounded documentation/reference publication with two factual wording corrections; coordinator applied installed-unit wording and explicit prior-owner-Pi-change/publication-no-Pi-action qualifier. No second review or application/hardware acceptance claimed.",
+        "actual_model": "gpt-6-luna",
+        "actual_effort": "low",
+        "sandbox": "read-only; approval never; fixed notes launcher",
+        "evidence": "Private fixed-launcher receipt retained; no raw transcript published.",
+        "limits": "One documentation check only; old application/installer counters and verdicts unchanged. Renderer/diff and unit hash verified, not live testing."
       }
     ],
     "defects_and_blockers": [
@@ -1361,16 +1379,16 @@
       "Manual Filen source accepted at tree2451c6bb; production disabled absent private qualified runtime policy. Target ARM/service ownership/combined64MiB/resources and larger native transfers remain unqualified. No current Pi button testing or deployment.",
       "Source finalization detects selected mutations but cannot prove scanner flush or coherent writable-FAT snapshot. Operator completion assertion is not automatic producer proof.",
       "Publication uncertainty latch is process-local and lost at restart; no crash-consistency or power-loss qualification.",
-      "Current isolated source/owner command acceptance does not establish actual target preflight, ARM execution, combined64MiB, private authentication or live backup-button readiness. Uploads remain disabled."
+      "Manual website connector remains uninstalled and disabled; its maintenance64MiB/private-runtime constraints do not describe the independent pi-user Filen service. Native ARM execution and independent enabled/running state were owner-observed, with large-file/combined-resource qualification still unverified."
     ],
     "required_owner_approvals": [
-      "Owner decides whether to execute the exact reviewed manual installation commands; no agent Pi operation is authorized.",
-      "Private credential handoff, generated cloud/native/runtime qualification and upload enablement require separate exact authorization."
+      "Owner explicitly authorized GitHub publication of the completed work and detailed notes. Existing native automatic-service authorization and observed owner activation are retained.",
+      "Merge/release and additional device, credential, destination, website or USB changes are outside this reporting publication; none are performed."
     ],
-    "next_action": "Resume the existing accepted manual code-only transfer/staging/install instructions; do not rewrite the supplied auditor, upgrade Git or alter acceptance inputs to force PASS. Private setup and target qualification still follow installation.",
-    "suggested_owner_prompt": "Here is the copy, staging or installation success/STOP message. Assess it without another install or retry.",
-    "pi_modified": false,
-    "pi_activity": "Owner transferred/staged earlier R2 files; its first preflight refused before application writes/service stops. Corrected package not executed. No new agent Pi actions.",
+    "next_action": "Publish this reporting/reference-only change to existing draft PR8, verify its head and check/review states, and retain the documented mount-outage/reboot/integrity limitations. Preserve the existing native service and state; no further Pi action.",
+    "suggested_owner_prompt": "Read the automatic-backup guide and PR8 update. The independent service is enabled/running; remaining mount-outage and reboot checks are explicitly untested.",
+    "pi_modified": true,
+    "pi_activity": "Prior owner execution installed/enabled the independent native Filen service and configured private native profiles/authentication; this documentation/reference publication performs no Pi action. Owner status showed enabled/active/running. Website, maintenance service and USB refresh remain unchanged; no agent Pi/root/native/cloud action.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset. Direct Rclone separate local review1/2 ACCEPTED, no fix cycle used; prior catalogue/updater budgets unchanged and unused. Settings source separate review1/2 ACCEPTED, no review-fix cycle used; initial persistence dependency source-only amendment retained, old budgets unchanged. Manual Filen implementation1/2 used; review not launched by worker; no budget reset, no automatic native retries. Correction implementation2/2 consumed for P1/P2 only; review1/2 BLOCKED tree06a16341 retained, final review2/2 pending; no third automatic cycle. Owner explicitly authorized ONE publication-visibility successor and ONE fixed confirmation, not reset of exhausted implementation2/2/review2/2; successor correction1 used, confirmation pending, no further loop. Adapter/runtime separate review1/2 ACCEPTED with no source correction cycle; private evidence-only correction preserves source and all old exhausted groups. CD-FILEN-STATE-ISOLATION-20261208-R1 explicit successor: implementation/validation1/1 consumed with blocked validation; one fixed independent confirmation remains, no nested worker or reset of any prior group.",
     "reporting_copy_correction": {
@@ -3067,6 +3085,248 @@
       "review": "One independent confirmation pending; previous source/R2 acceptance does not approve changed candidate",
       "publication": "Not authorized/performed",
       "native_target": "UNQUALIFIED; credentials absent/not provisioned; uploads disabled"
+    },
+    "website_compatibility_r1": {
+      "status": "BLOCKED",
+      "evidence": "Private coordinator report; no new package",
+      "groups_passed": 3,
+      "synthetic_refusals_reproduced": 2,
+      "corrected_mapping_successes": 0,
+      "confirmation_run": false,
+      "pi_changes": false
+    },
+    "structure_comparison_r1": {
+      "status": "BLOCKED",
+      "offline_checks_passed": 6,
+      "independent_confirmation": "BLOCKED for leading newline and cap+1 read/output accounting",
+      "confirmation_consumed": 1,
+      "pi_execution": false,
+      "automatic_correction_authorized": false
+    },
+    "structure_comparison_bytefix_r1": {
+      "status": "OWNER_READ_ONLY_COMPARISON_COMPLETED",
+      "offline_test_methods": 9,
+      "review_model": "gpt-6.1-sol high",
+      "review_finished_utc": "2026-12-08T13:21:12.661274Z",
+      "target_execution": true,
+      "installation_acceptance": false,
+      "result_limits": "41 public regions/no unmatched installed regions; one fewer top-level If; handler node-type counts match but exact equivalence unproven. No app execution or change from diagnostic."
+    },
+    "filen_native_only_setup": {
+      "status": "COMPLETE_OWNER_REPORTED_NATIVE_SETUP",
+      "owner_authorized": true,
+      "syntax_checks": 4,
+      "exact_payload_checks": 4,
+      "pi_execution": true,
+      "website_changes": false,
+      "uploads": false,
+      "scope": "Native program installation and private login only",
+      "review1": "BLOCKED: mandatory chained Bash tests could continue",
+      "correction2": "Mandatory tests separated;8 focused regressions pass with5 original failures reproduced;4 syntax/4 exact-payload checks pass",
+      "old_evidence_preserved": true,
+      "review_finished_utc": "2026-12-08T13:46:11.100989Z",
+      "review_settings": "gpt-6.1-sol high read-only approval never; actual header/argv supersede opening prose medium",
+      "version": "Filen CLI 0.3.1",
+      "login": true,
+      "persistence": true,
+      "owner_install_success": true,
+      "observed_received_utc": "2026-12-08T13:48:38.680977Z",
+      "evidence_class": "owner_terminal_execution_receipts",
+      "native_version_received_utc": "2026-12-08T13:49:36.602367Z",
+      "private_auth_storage_choice": "Owner chose native unencrypted private auth fallback; content never read by coordinator",
+      "login_received_utc": "2026-12-08T13:51:32.180711Z",
+      "persistence_received_utc": "2026-12-08T13:52:45.085673Z",
+      "limits": "Fresh process only; not reboot/service/transfer/button acceptance",
+      "cloud_transfer": false,
+      "website_button": false
+    },
+    "pi_user_filen_login": {
+      "status": "COMPLETE_OWNER_PI_LOGIN_USB_ROOT_ACCESS",
+      "review_finished_utc": "2026-12-08T14:01:18.437847Z",
+      "owner_execution": true,
+      "existing_service_profile": "preserved",
+      "mount_changes": false,
+      "uploads": false,
+      "usb_root_read_execute": true,
+      "private_login": true,
+      "owner_receipt_received_utc": "2026-12-08T14:04:29.837152Z",
+      "fresh_process_auth": false,
+      "limits": "No file contents, sync binding or website button qualification"
+    },
+    "pi_generated_upload": {
+      "status": "COMPLETE_NATIVE_UPLOAD_VISUAL_TEST_CONTENT",
+      "source_type": "generated harmless fixture, not USB reports",
+      "source_bytes": 27,
+      "native_invocations": 1,
+      "overwrite": "skip-existing",
+      "review_finished_utc": "2026-12-08T14:19:01.542960Z",
+      "actual_execution": true,
+      "integrity_verified": false,
+      "limits": "Native exit0 is command completion only; skipped existing file is not a newly verified upload. Later exact readback remains separate.",
+      "approval_source": "explicit_owner_mobile_chat",
+      "approval_processed_once": true,
+      "uploaded_files": 1,
+      "uploaded_bytes": 27,
+      "owner_receipt_received_utc": "2026-12-08T14:25:46.607610Z",
+      "native_reported_duration_seconds": 6.8,
+      "measurement_time": "not supplied",
+      "native_reported_uploaded_not_skipped": true,
+      "website_button": false,
+      "owner_remote_file_visible": true,
+      "owner_visible_text_matches": true,
+      "visual_receipt_received_utc": "2026-12-08T14:27:33.883650Z",
+      "integrity_limit": "Visible text matches; no exact remote checksum/readback"
+    },
+    "native_oneway_sync": {
+      "status": "GENERATED_TWO_PASS_QUALIFICATION_COMPLETE",
+      "mode": "localBackup",
+      "owner_fixture_ready": true,
+      "source_files": 2,
+      "source_bytes": 62,
+      "intended_native_passes": 2,
+      "native_passes_executed": 2,
+      "cloud_execution_approved": true,
+      "automatic_sync_enabled": false,
+      "website_deferred": true,
+      "limits": "Demonstrated unchanged same-path fixture skip, nesting and destination-only retention; not global dedup or automatic writable-USB source safety.",
+      "review_finished_utc": "2026-12-08T14:49:48.146049Z",
+      "approval_source": "explicit_owner_chat",
+      "pass1_command_released": true,
+      "pass2_command_released": true,
+      "first_uploaded_files": 2,
+      "first_uploaded_bytes": 62,
+      "first_remote_dirs_created": 2,
+      "first_downloaded_bytes": 0,
+      "first_errors": 0,
+      "first_deletions": 0,
+      "pass1_owner_receipt_received_utc": "2026-12-08T14:59:10.057499Z",
+      "pass1_owner_tree_confirmed": true,
+      "destination_only_old_fixture_retained": true,
+      "second_planned_actions": 0,
+      "second_uploaded_files": 0,
+      "second_uploaded_bytes": 0,
+      "second_downloaded_files": 0,
+      "second_downloaded_bytes": 0,
+      "second_errors": 0,
+      "second_deletions": 0,
+      "pass2_owner_receipt_received_utc": "2026-12-08T15:04:19.809649Z",
+      "source_guard_second_pass_succeeded": true
+    },
+    "native_quiet_case1": {
+      "status": "VISUAL_CONTENT_CONFIRMED_AUTOMATED_RESULT_RETAINED_INCONCLUSIVE",
+      "owner_requested": true,
+      "native_quiet_seconds": 60,
+      "source_byte_limit": 4096,
+      "proposed_native_invocations": 2,
+      "actual_native_invocations": 1,
+      "cloud_execution_approved": true,
+      "actual_USB_test": false,
+      "website_changes": false,
+      "scope": "One normal locally generated slow-save case only; not host-write/coherent USB completion assurance.",
+      "offline_unique_methods": 17,
+      "local_attempts_used": 2,
+      "counts_overlap": true,
+      "ruff_findings": 17,
+      "bandit_findings": 4,
+      "scan_limit": "Read-only notices, not confirmed defects or clean scans; one medium Bandit notice is an inert negative test path.",
+      "review": "Final fixed confirmation accepted exact corrected script for requesting owner cloud approval; no scoped blocker. Original review1 BLOCKED remains history.",
+      "script_sha256": "314be43c24a7661c31c2d14cf9068780de352d3a8894ff39321eeb88b570fa90",
+      "owner_trial_attempts_used": 1,
+      "review_attempts_used": 2,
+      "remaining_correction_authorized": true,
+      "correction_limit": "One successor local correction/validation and one final confirmation; original counters retained",
+      "corrected_script_sha256": "2d5327b49227753635f5640d7ae05f08f9c65cb971594c32b17eb084933bf58f",
+      "corrected_offline_methods": 26,
+      "correction_attempts_used": 1,
+      "final_confirmation_started": true,
+      "execution_state": "Owner receipt reports INCONCLUSIVE sync_cleanup_uncertain; no readback ran",
+      "owner_trial_attempt_reserved": false,
+      "timing_observation_seconds": 61.809,
+      "writer_duration_seconds": 80.273,
+      "cleanup_receipt": {
+        "exit_code": 0,
+        "reaped": true,
+        "group_gone": true,
+        "pipes_eof": true,
+        "forced": false,
+        "drain_valid": false
+      },
+      "exact_runtime_rejection_cause": "Still unknown; visual confirmation does not identify the shutdown rejection",
+      "remote_integrity_verified": false,
+      "automatic_usb_backup_enabled": false,
+      "visual_expected_lines": 9,
+      "visual_last_chunk": "09",
+      "visual_content_confirmed": true,
+      "visual_confirmation_received_utc": "2026-12-08T16:49:26.344712Z"
+    },
+    "native_independent_auto": {
+      "status": "OWNER_OBSERVED_SERVICE_ENABLED_RUNNING",
+      "owner_scope": "Independent native Local Backup, existing readable USB folder and unchanged refresh,60second delay/native tracking; actual-USB synthetic complete-file/change/unchanged/mount-loss verification then conditional service enable; no website integration/custom engine/eject or repeat nine-line test",
+      "host_ready": "Owner confirms connected laptop; unprivileged laptop block/mount metadata identifies one mounted writable FAT USB device; existing contents not accessed",
+      "actual_pi_test_started": true,
+      "service_enabled": true,
+      "local_preparation_attempts_used": 2,
+      "local_preparation_limit": 2,
+      "fixed_review_limit": 2,
+      "old_counters_preserved": true,
+      "limits": "Whole USB completion and deliberately induced whole-mount outage/recovery untested. Service enabled/running is a dated owner observation, not continuous telemetry. Prior reviews and counters retained; no new independent approval or source publication claimed.",
+      "fixed_reviews_used": 2,
+      "local_distinct_python_checks": 11,
+      "affected_rechecks_overlap": 2,
+      "bats_passed": 3,
+      "shellcheck_findings": 0,
+      "ruff_findings": 27,
+      "bandit_low_findings": 3,
+      "host_device_identity_bound": true,
+      "phase_a": "Generated-only actual USB commissioning, no privileged install",
+      "phase_b": "Native service install and enable only after actual accepted evidence and exact production approval",
+      "review1_phase_a": "BLOCKED: summary failure can be masked by AND-list exit behavior",
+      "review1_phase_b": "BLOCKED: early existing service path can be missed by install guard",
+      "review_correction_cycles_used": 1,
+      "corrected_bats_contracts_passed": 9,
+      "corrected_expected_red_contracts": 2,
+      "unit_native_python_fixture_unchanged": true,
+      "review2": "Reviewer role confusion prevented assessment; both scopes remain unreviewed with no new code defect/approval",
+      "actual_usb_fixture_created": true,
+      "initial_uploaded_files": 1,
+      "initial_uploaded_bytes": 38,
+      "later_unchanged_uploaded_files": 0,
+      "later_unchanged_uploaded_bytes": 0,
+      "complete_cloud_content_verified": false,
+      "refresh_and_missing_mount_qualification": "Not established by these two pass summaries alone",
+      "host_modified_expected_bytes": 63,
+      "modified_upload_observed": false,
+      "later_unchanged_uploaded_passes_observed": 2,
+      "update_pass_time_order_known": false,
+      "pi_visible_modified_bytes": 63,
+      "watcher_stopped_confirmed": true,
+      "restart_reuses_database": true,
+      "native_invocations_observed": 2,
+      "native_invocations_released": 2,
+      "restart_clean_zero_passes_observed": 3,
+      "complete_cloud_visible_content_verified": true,
+      "remote_exact_hash_verified": false,
+      "modified_cloud_text_confirmed": true,
+      "mount_loss_live_fault_test": false,
+      "minimal_check_result": "Checker BLOCKED claiming missing sudo; exact source already had sudo and coordinator factually rejected sole finding without edits or retry. Reviewer ACCEPTED not claimed.",
+      "actual_new_modified_usb_file_test_confirmed": true,
+      "destination": "/CloudStick-USB-Backup",
+      "destination_owner_confirmed": true,
+      "private_state_owner_prepared": true,
+      "unit_scp_bytes_reported": 1344,
+      "unit_install_observed": true,
+      "expected_unit_sha256": "8b3c8b993563a3ce5c8b8d2b5304b817ba573573b2f9cf37fc2df317fd9f18a2",
+      "enable_command_released": true,
+      "activation_attempt_observed": true,
+      "service_running": true,
+      "receipt_recorded_utc": "2026-12-08T19:55:52.747487Z",
+      "service_observation_time": null,
+      "state_evidence_class": "owner_provided_terminal_snapshot",
+      "permanent_destination_screenshot_limit": "Generated-file screenshot supplied after requested navigation; parent breadcrumb not displayed; exact remote bytes/hash not verified.",
+      "reboot_tested": false,
+      "public_guide": "docs/FILEN-AUTOMATIC-BACKUP.md",
+      "reference_unit": "docs/reference/cloudstick-filen-usb.service",
+      "publication_scope": "Owner-requested reporting and byte-identical installed service reference only; no application payload/installer change or Pi operation."
     }
   },
   "operational_health": {
@@ -3539,6 +3799,20 @@
           "protected_files": 6
         },
         "limit": "Dated resource/unit snapshot only; not current health, full inventory or hardware acceptance. No automatic refresh."
+      },
+      {
+        "name": "filen_native_backup_service",
+        "evidence_class": "owner_provided_terminal_snapshot",
+        "value": {
+          "UnitFileState": "enabled",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "observed_at": null,
+        "receipt_recorded_utc": "2026-12-08T19:55:52.747487Z",
+        "current": false,
+        "status": "snapshot_only",
+        "limit": "Owner supplied successful enable/status output; command time not independently timestamped. Not whole-backup completion, reboot or mount-outage qualification."
       }
     ],
     "historical_observations": [
@@ -3563,7 +3837,16 @@
         "reported_in": "prior handoff; not refreshed by reporting",
         "current": false
       }
-    ]
+    ],
+    "filen_service_installation_receipt": {
+      "evidence_class": "owner terminal install/link receipt",
+      "received_at": "2026-12-08T19:29:54.640132Z",
+      "measurement_at": null,
+      "observation": "New service symlink created to expected protected unit path; preceding install/hash guards were in owner block; postguard exit code not separately printed",
+      "unit": "cloudstick-filen-usb.service",
+      "expected_sha256": "8b3c8b993563a3ce5c8b8d2b5304b817ba573573b2f9cf37fc2df317fd9f18a2",
+      "limits": "Not yet enabled/running observation or whole-device health; agent performed no target operation"
+    }
   },
   "reporting_contract": {
     "public_source_of_truth": "GitHub documentation on currently authorized branch; until merge read PR branch, not stale main-only files.",
