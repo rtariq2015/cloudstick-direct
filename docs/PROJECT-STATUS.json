@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T01:06:34.447160Z",
+  "updated_at": "2026-12-08T01:28:28.185746Z",
   "development": {
-    "milestone": "CD-FILEN-ADAPTER-RUNTIME-20261207-R1 source accepted; target readiness gated",
-    "overall_status": "Adapter/runtime source independently ACCEPTED at tree 2451c6bbc3c57cee331350a0fc2f0b026bd75331. 77 focused test items and 12 property subtests retained; six combined synthetic desktop/mobile cases passed using a native filesystem stub. Earlier five real native calls verified only a generated 628-byte laptop transfer. Private delta evidence corrected without source changes. Runtime defaults disabled until administrator policy and target qualification; Pi/ARM/combined 64MiB service/larger transfers and deployment remain unqualified. Ruff26/Bandit13 contextual findings retained, not clean scans. No current-head CI or bot approval; no Pi changes. Old counters preserved.",
+    "milestone": "Manual Filen source accepted; basic Pi platform match confirmed by owner",
+    "overall_status": "Accepted source published in draft PR8 at39a960a. Owner terminal confirms aarch64,64-bit user space and Python3.13.5: basic match for retained static ARM64 native asset. Displayed available RAM191MiB and root free31GiB are dated owner readings, not service qualification or current health. Existing maintenance limit64MiB and sandbox retained; StateDirectory is absent and needs the two accepted settings. No ARM native execution, credential provisioning, installation or live Backup button acceptance. Automated helper failed locally and ordinary SSH returned255; no automated retry/helper repair. Existing tests/reviews/counters preserved.",
     "source_version": {
-      "git_sha": "1bd31f6a879efe524ebdb15438c8e350f287ed94",
-      "sha_semantics": "Last verified HEAD at report preparation; accepted source tree and subsequent publication receipt recorded separately.",
+      "git_sha": "39a960afa003217c92f02268a0bb48366cae9b0e",
+      "sha_semantics": "Last verified source HEAD at preparation of this factual owner-compatibility report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/direct-rclone-local-20261207",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
@@ -99,7 +99,7 @@
       }
     ],
     "active_tasks": [
-      "Publish accepted source and factual receipts to existing draft PR8; prepare bounded read-only target readiness package for separate approval."
+      "Finalize one owner-run installation/qualification package using the existing working terminal; no further compatibility metadata investigation."
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -223,9 +223,9 @@
       }
     ],
     "remaining_work": [
-      "Prepare one bounded read-only target readiness package; independent review then exact owner authorization before SSH.",
-      "Qualify ARM/userspace, target permissions/service/resource constraints and native transfer limits before separately approved provisioning/deployment.",
-      "Actual Pi Backup button, larger-file buffering and crash/restart uncertainty remain unqualified; scheduling and folder mirroring deferred."
+      "Prepare/review exact owner-run manual installation package, preserving existing files/settings and providing rollback.",
+      "Obtain separate exact approval for installation, private authentication handoff, named service changes and generated-only native qualification.",
+      "Qualify ARM/native/combined64MiB and an explicitly bounded generated-file button test before enabling real backups; scheduling and full mirroring deferred."
     ],
     "new_audit_findings": [
       {
@@ -1359,8 +1359,8 @@
     "required_owner_approvals": [
       "Exact reviewed read-only target readiness collection before any SSH; separate exact authorization for credential/configuration provisioning, deployment and service changes."
     ],
-    "next_action": "Prepare and review a bounded read-only Pi runtime readiness package, then request exact owner approval. No connection, provisioning, service change or deployment is authorized by source acceptance.",
-    "suggested_owner_prompt": "Review the exact read-only target readiness package when prepared; keep real uploads disabled until target qualification and separately approved deployment.",
+    "next_action": "Prepare exact manual installation, private credential handoff, generated-file qualification and rollback commands for independent review and separate owner approval before changes.",
+    "suggested_owner_prompt": "Complete the one manual installation package and request approval once its changes, test and rollback are reviewable. Do not reopen SSH helper work.",
     "pi_modified": false,
     "pi_activity": "No Pi/SSH/network/config/credential/cloud operation in manual Filen implementation; prior dated evidence remains historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -2979,6 +2979,21 @@
         "property_subtests": 12,
         "target_qualified": false,
         "owner_button_test_ready": false
+      },
+      "target_compatibility": {
+        "evidence_class": "owner_provided_read_only_terminal_output",
+        "measured_at": null,
+        "reported_at": "2026-12-08T01:28:28.185746Z",
+        "architecture": "aarch64",
+        "userspace_bits": 64,
+        "python": "3.13.5",
+        "basic_platform_match": true,
+        "native_ARM_executed": false,
+        "combined_64MiB_service_qualified": false,
+        "state_directory_configured": false,
+        "pi_button_ready": false,
+        "pi_modified": false,
+        "limit": "Owner-provided terminal output only. Timestamp of measurement unavailable; no new device-health or runtime proof."
       }
     }
   },

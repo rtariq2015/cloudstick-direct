@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-08T01:28:28.185746Z — Owner confirms basic Pi platform compatibility
+
+Owner terminal output confirms the basic ARM64/64-bit/Python3.13 platform match. The maintenance service still lacks StateDirectory and0700 mode; retain its64MiB cap and existing sandbox. Prepare one owner-run installation package with file backups/rollback, two connector payloads, pinned ARM64 binary, the two directory directives, private auth handoff and generated-only qualification. No further metadata/SSH-helper investigation. Native ARM execution and actual button use remain unqualified; no Pi changes occurred. Measurement time is unavailable; do not infer current health from the displayed RAM/disk readings. Earlier failed automated attempts and all old counters remain retained.
+
 ## 2026-12-08T01:06:34.447160Z — Adapter/runtime source accepted
 
 Adapter/runtime source independently ACCEPTED at tree 2451c6bbc3c57cee331350a0fc2f0b026bd75331. 77 focused test items and 12 property subtests retained; six combined synthetic desktop/mobile cases passed using a native filesystem stub. Earlier five real native calls verified only a generated 628-byte laptop transfer. Private delta evidence corrected without source changes. Runtime defaults disabled until administrator policy and target qualification; Pi/ARM/combined 64MiB service/larger transfers and deployment remain unqualified. Ruff26/Bandit13 contextual findings retained, not clean scans. No current-head CI or bot approval; no Pi changes. Old counters preserved.

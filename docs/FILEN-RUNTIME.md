@@ -55,3 +55,43 @@ list/upload/readback/preflight failures, persistence/unknown-outcome/cancel, and
 max_job_bytes only to demonstrated limits. Laptop628-byte native success and20024KiB
 native-only RSS do not establish Pi/ARM,128MiB or64M service acceptance. No Pi install,
 service restart, credentials, cloud operation or policy file was authorized here.
+
+## Owner-provided Pi compatibility and installation sequence
+
+Owner terminal output received after the source review reports aarch64,64-bit
+user space and Python3.13.5. This matches the retained statically linked AArch64
+Filen asset at the architecture level. The client has not yet run on the Pi.
+Displayed available RAM191MiB and root free31GiB are point-in-time owner readings;
+measurement time was not supplied. They are not current health or combined-service
+memory qualification. The service reports MemoryMax67108864, unchanged sandbox
+settings and an existing service account. StateDirectory is unset; the reported
+0755 StateDirectoryMode is a systemd setting, not an observed directory permission.
+
+The focused installation plan is:
+
+1. Freeze accepted application commit39a960a and the already retained ARM64 client.
+   Prepare an owner-run command package in the working SSH terminal; no further
+   custom SSH resolver development or metadata inventory. Preserve current source,
+   modes, private settings and service configuration with verified restore copies.
+   Refuse unexpected files/links or unpreserved dependencies before replacement.
+2. Install the two reviewed connector payloads with their required integrity records
+   and fixed root-owned native binary. Add only StateDirectory=cloudstick-maintenance
+   and StateDirectoryMode=0700 to the existing unit configuration. Preserve other
+   sandbox directives and the64MiB limit; exact file paths and service actions must
+   be listed in the separately approved execution package.
+3. Provision the private service-owned HOME/config directories and existing account
+   authentication through an owner-controlled secret-safe handoff. Never put auth
+   contents in chat, logs, source or GitHub. Preserve existing maintenance auth and
+   settings; absent/unexpected state is a stop, not permission to overwrite it.
+4. Qualify the ARM client and the combined service with generated data and a private
+   test destination, including exact checksum readback, memory and failure handling.
+   Keep production uploads disabled and do not claim a target-qualified policy until
+   the required target evidence exists. No real reports or USB image writes.
+5. After successful target qualification, install only the demonstrated bounded
+   runtime policy and test the actual button. A failure keeps uploads disabled and
+   uses the approved restore procedure. No silent limit increases, repair loops,
+   broad cloud operations, scheduling or folder mirroring.
+
+This is the installation sequence, not execution authorization or an executable
+deployment package. Exact installation/test/rollback commands require independent
+review and separate owner approval. No Pi file or service has changed in this phase.
