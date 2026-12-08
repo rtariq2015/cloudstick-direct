@@ -97,3 +97,8 @@ The in-memory latch is lost at process restart, and receipts cannot prove earlie
 directory-fsync success after restart/crash/power loss. No durable uncertainty
 marker or hardware qualification is added; previous verified receipt facts remain
 unchanged. One independent confirmation is pending; production remains disabled.
+
+
+## Isolated Filen state correction (local candidate)
+
+Owner-approved CD-FILEN-STATE-ISOLATION-20261208-R1 isolates all new Filen/manual preferences, jobs, policy, config and HOME under /var/lib/cloudstick-filen. Existing root-owned maintenance state is outside this installation: no read, migration or permission change. Only the four path constants and StateDirectory name change; schema, ownership checks, sandbox and64MiB limit remain. A new manual package corrects the exact historical maintenance baseline to PR4 and reuses the staged native asset. Independent confirmation is pending; no source/service install, credentials or target qualification occurred. Uploads remain disabled.

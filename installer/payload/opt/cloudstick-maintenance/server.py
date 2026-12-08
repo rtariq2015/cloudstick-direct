@@ -42,11 +42,11 @@ active_job = None
 
 # Experimental manual Filen adapter. Qualification is a source-controlled gate,
 # never a browser preference or a private configuration assertion.
-MANUAL_CONFIG = Path('/var/lib/cloudstick-maintenance/manual-filen.json')
+MANUAL_CONFIG = Path('/var/lib/cloudstick-filen/manual-filen.json')
 MANUAL_BINARY = Path('/opt/cloudstick-filen/filen')
-MANUAL_NATIVE_CONFIG = Path('/var/lib/cloudstick-maintenance/filen/config')
+MANUAL_NATIVE_CONFIG = Path('/var/lib/cloudstick-filen/filen/config')
 MANUAL_AUTH = MANUAL_NATIVE_CONFIG / 'filen-cli-auth-config.txt'
-MANUAL_CWD = Path('/var/lib/cloudstick-maintenance/filen/home')
+MANUAL_CWD = Path('/var/lib/cloudstick-filen/filen/home')
 MANUAL_POLICY = MANUAL_CONFIG.parent / 'manual-filen-runtime.json'
 manual_last_preflight = None
 MANUAL_RECORD = 'manual-filen-jobs.json'
@@ -516,7 +516,7 @@ def manual_request(data):
             return 503, {'category': 'backup-unavailable'}, None
 
 # Preferences only: no provider, timer, source path or upload dispatch.
-CLOUD_BACKUP = Path("/var/lib/cloudstick-maintenance/cloud-backup.json")
+CLOUD_BACKUP = Path("/var/lib/cloudstick-filen/cloud-backup.json")
 CLOUD_BACKUP_LIMIT = 2048
 
 

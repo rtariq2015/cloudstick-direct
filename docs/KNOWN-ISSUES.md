@@ -1,5 +1,15 @@
 # Known issues and evidence gaps
 
+## 2026-12-08T11:15:54.797368Z — Exact owner installation commands accepted
+
+The isolated Filen source and exact owner-run staging/install commands are independently accepted. Existing root-private maintenance state stays untouched; new Filen state uses /var/lib/cloudstick-filen. The corrected package pins the owner-confirmed PR4 maintenance source and stages code in checked root ownership before helper execution. Source5/package2/custody10/Bats2 checks passed by group; ShellCheck0findings, scoped21Ruff/9LOWBandit retained, not clean scans. Structural Trail checks passed with missing prose disclosed. Final independent checker passed once with errors=[] and verified exact source/package/command identities. No application/service changes occurred on the Pi: old R2 stopped at preflight; owner staging/transfer directories exist. Uploads disabled; actual ARM/native/combined64MiB/cloud/button acceptance and private setup remain unqualified. All old counters preserved.
+
+Final independent receipt: 20261208T110933Z-consultation-ce417cd3, accepted source tree0d2f007. Earlier dated blocked/pending entries remain history. No merge, release or deployment by coordinator.
+
+## 2026-12-08T03:00:26.856291Z — Isolated-state candidate validation blocker
+
+Local happy-path admission fixture inherited a group-writable ancestor and failed closed; five other package cases passed. Focused source tests/Ruff/Bandit did not start because selected worktree entry points were absent. No application defect or target success is inferred. One implementation pass consumed; independent confirmation pending, no automatic repair/retest. Existing state is outside migration scope; uploads remain disabled. Last verified HEAD44cd3ca, application base39a960a; draftPR8 current candidate not published/reviewed. Existing CodeRabbit/Pullfrog and prior reviews remain historical, not current-candidate approval.
+
 ## 2026-12-08T02:32:04.059480Z — Owner-run installation commands accepted
 
 Final independent confirmation ACCEPTED owner-run connector/client installation commands only. Original failed byte assertion was three quote-only reserializations; reviewer verified full AST/string semantics with seven mapper fixtures/23 refusals, seven pins/14manifest/15checksum/eight provenance entries. Coordinator separately verified six exact Git-linked inputs. Preparation2/2 and one confirmation consumed; original failed check retained, no corrections/reset. Target preflight may refuse unknown installed variants. No Pi installation or native ARM execution; uploads remain disabled pending private setup and genuine target qualification. Basic ARM64 platform match is owner-provided; no new health claim.

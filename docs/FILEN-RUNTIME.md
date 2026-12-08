@@ -4,7 +4,7 @@ This source contract does not provision a runtime. Default absence disables back
 The administrator must separately provision the existing fixed binary, native auth
 and directories; no browser field admits a provider or qualifies the machine.
 
-`/var/lib/cloudstick-maintenance/manual-filen.json` remains service-owned0600,
+`/var/lib/cloudstick-filen/manual-filen.json` remains service-owned0600,
 schema1 with exactly enabled(bool), binary_sha256(lowercase SHA256), destination
 (relative known preexisting backup root), schema_version(1). Runtime policy is
 `manual-filen-runtime.json` in the same private0700 StateDirectory: root-owned0444,
@@ -17,7 +17,7 @@ environment evidence, never evidence inferred from file presence. A permissive b
 cap is not a RAM qualification. Use a tiny qualified cap for local fixture trials.
 A target policy must only be provisioned after separately approved target tests.
 
-The fixed native config `/var/lib/cloudstick-maintenance/filen/config`, its parent,
+The fixed native config `/var/lib/cloudstick-filen/filen/config`, its parent,
 StateDirectory, and exclusive cwd/HOME `filen/home` must be service-owned0700.
 HOME/config, HOME/cache and HOME/data must also preexist service-owned0700.
 Explicit native auth is only config/filen-cli-auth-config.txt, service-owned0600;
@@ -75,7 +75,7 @@ The focused installation plan is:
    modes, private settings and service configuration with verified restore copies.
    Refuse unexpected files/links or unpreserved dependencies before replacement.
 2. Install the two reviewed connector payloads with their required integrity records
-   and fixed root-owned native binary. Add only StateDirectory=cloudstick-maintenance
+   and fixed root-owned native binary. Add only StateDirectory=cloudstick-filen
    and StateDirectoryMode=0700 to the existing unit configuration. Preserve other
    sandbox directives and the64MiB limit; exact file paths and service actions must
    be listed in the separately approved execution package.
@@ -95,3 +95,8 @@ The focused installation plan is:
 This is the installation sequence, not execution authorization or an executable
 deployment package. Exact installation/test/rollback commands require independent
 review and separate owner approval. No Pi file or service has changed in this phase.
+
+
+## Isolated Filen state correction (local candidate)
+
+Owner-approved CD-FILEN-STATE-ISOLATION-20261208-R1 isolates all new Filen/manual preferences, jobs, policy, config and HOME under /var/lib/cloudstick-filen. Existing root-owned maintenance state is outside this installation: no read, migration or permission change. Only the four path constants and StateDirectory name change; schema, ownership checks, sandbox and64MiB limit remain. A new manual package corrects the exact historical maintenance baseline to PR4 and reuses the staged native asset. Independent confirmation is pending; no source/service install, credentials or target qualification occurred. Uploads remain disabled.

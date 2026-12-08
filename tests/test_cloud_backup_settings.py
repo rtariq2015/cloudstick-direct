@@ -298,7 +298,7 @@ def test_atomic_errors_and_reconciliation(server, monkeypatch, failure):
 
 def test_exact_unit_contract_and_no_tmpfiles_conflict():
     unit = (ROOT / "installer/payload/etc/systemd/system/cloudstick-maintenance.service").read_text()
-    for line in ("StateDirectory=cloudstick-maintenance", "StateDirectoryMode=0700", "User=cloudstick-maint",
+    for line in ("StateDirectory=cloudstick-filen", "StateDirectoryMode=0700", "User=cloudstick-maint",
                  "Group=cloudstick-maint", "ProtectSystem=strict", "ProtectHome=true", "NoNewPrivileges=true",
                  "PrivateTmp=true", "RuntimeDirectory=cloudstick-maintenance-state", "RuntimeDirectoryMode=0700",
                  "RuntimeDirectoryPreserve=yes", "UMask=0077", "MemoryMax=64M",
