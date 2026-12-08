@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-07T13:09:52.307786Z",
+  "updated_at": "2026-12-08T21:32:03.689891Z",
   "development": {
-    "milestone": "Combined PR6/PR7 candidate independently accepted; owner merge decision next",
-    "overall_status": "Independent Codex Sol high accepted exact combined tree f24a9db463598ec386cce9d3435a9b2c6847b354 with no scoped blockers. Dependent PR7 corrects all11source-checked CodeRabbit findings from parent PR6; parent alone remains incomplete. Worker27distinct Python methods/Bats9/native persistence passed; independent53memory scenarios and two actual inventory validations with process mocked passed. Original11hardening hashes preserved. Source correction passes2/2 exhausted. Publish accepted candidate and factual receipt, then exact-head owner approval for PR6\u2192PR7. No merge or Pi changes.",
+    "milestone": "CloudStick Direct consolidation",
+    "overall_status": "Manual device cleanup completed. Independent native Filen automatic backup is installed and passed generated-file testing. Rclone removed. Website source unchanged. PR6 and PR7 merged. Documentation consolidation underway.",
     "source_version": {
-      "git_sha": "cb20071b4691c67e263e8089366bea7e860688f0",
-      "sha_semantics": "Last verified published integration-documentation commit; final source/tooling corrections are staged separately pending primary review and publication. Current final publication SHA belongs in PR metadata/file history.",
+      "git_sha": "9759634eadc938b9724c53764a8c80e910624f81",
+      "sha_semantics": "Verified merged development baseline before documentation-only consolidation. This is not deployed-source equivalence.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/executable-path-hardening",
+      "branch": "rtariq2015/cloudstick-consolidated",
       "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
@@ -17,26 +17,30 @@
       {
         "number": 7,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/7",
-        "state": "OPEN",
-        "draft": true,
-        "base_branch": "rtariq2015/verified-readiness",
+        "state": "CLOSED",
+        "draft": false,
+        "base_branch": "main",
         "head_branch": "rtariq2015/executable-path-hardening",
-        "verified_head_sha": "ba2286607e779b6ea4706a8c18d7fef51bc075f5",
-        "verified_at": "2026-12-07T12:22:26.860745+00:00",
-        "merged": false,
-        "checks_at_verified_head": "At cb20071 Pullfrog runSUCCESS and approvalFAILURE, review6221519734 COMMENTED/no confirmed hardening defects, DeepSeek-v4-pro; CodeRabbit rate-limited/NEUTRAL. New local tooling corrections not reviewed by that prior-head bot result."
+        "verified_head_sha": "eab7897c1e1847df5efd4a67d7d16e3e244e26ad",
+        "verified_at": "2026-12-08T21:32:03.689891Z",
+        "merged": true,
+        "checks_at_verified_head": "Historical supplementary review evidence retained in SUPPLEMENTARY-REVIEW.md. Combined candidate accepted by independent Codex review. Merge verified on GitHub.",
+        "merge_commit_sha": "9759634eadc938b9724c53764a8c80e910624f81",
+        "merged_at": "2026-12-07T13:19:06Z"
       },
       {
         "number": 6,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/6",
-        "state": "OPEN",
-        "draft": true,
+        "state": "CLOSED",
+        "draft": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/verified-readiness",
         "verified_head_sha": "b180ee71396d0e8d317c7d0e17466b183fec411e",
-        "verified_at": "2026-12-07T12:22:26.860745+00:00",
-        "checks_at_verified_head": "At b180ee7 CodeRabbit runSUCCESS, actual review6221494973 COMMENTED with11findings. Parent-only findings remain; dependent final candidate carries corrections. No application CI Actions.",
-        "merged": false
+        "verified_at": "2026-12-08T21:32:03.689891Z",
+        "checks_at_verified_head": "Historical supplementary review evidence retained in SUPPLEMENTARY-REVIEW.md. Combined candidate accepted by independent Codex review. Merge verified on GitHub.",
+        "merged": true,
+        "merge_commit_sha": "b2425d87096ebab868f9b15010f44ff317ceeb46",
+        "merged_at": "2026-12-07T13:18:52Z"
       },
       {
         "number": 5,
@@ -88,7 +92,8 @@
       }
     ],
     "active_tasks": [
-      "Publish accepted combined correction and verify exact remote heads, then request ordered owner merge approval."
+      "Consolidate current architecture documentation",
+      "Preserve historical experimental branches"
     ],
     "completed_work": [
       "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
@@ -127,7 +132,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -171,13 +176,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -196,9 +201,12 @@
       }
     ],
     "remaining_work": [
-      "Exact-head owner merge approval for both PRs together; parent-only tooling remains incomplete.",
-      "Under approval only: mark ready/merge PR6, verify ancestry, retarget/check/merge PR7; stop on changed heads/conflicts/unapproved findings.",
-      "Resume existing bounded offline installer milestone after consolidation; nine future features deferred; production work separately gated."
+      "Complete website download verification",
+      "Qualify larger Filen transfers and resource consumption",
+      "Verify reboot and mount-loss recovery",
+      "Verify actual scanner transfers",
+      "Refresh Trail-Code against consolidated source",
+      "Complete the existing spare-SD installer"
     ],
     "new_audit_findings": [
       {
@@ -607,7 +615,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -1235,12 +1243,13 @@
       "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
     ],
     "required_owner_approvals": [
-      "Exact-head ordered merge package remains unapproved. Production Pi changes, commissioning and deployment require separate approval."
+      "Consolidation PR merge requires owner approval.",
+      "Production changes, commissioning and deployment require separate approval."
     ],
-    "next_action": "Publish accepted combined candidate, collect actual remote heads/checks, then request exact-head owner approval for the ordered merge package. No further implementation loop or production deployment.",
-    "suggested_owner_prompt": "Approve the exact final PR6 and PR7 heads as one ordered integration package: PR6 first, then retarget/check/merge PR7; no Pi deployment.",
-    "pi_modified": false,
-    "pi_activity": "One owner-approved unprivileged metadata-only SSH collection succeeded; no file contents, protected reads, source export or production changes.",
+    "next_action": "Publish documentation-only consolidation for owner review. Preserve experimental PR8 separately.",
+    "suggested_owner_prompt": "Review the consolidated baseline before approving its merge.",
+    "pi_modified": true,
+    "pi_activity": "Owner installed independent native Filen backup, archived historical development files and removed Rclone. Active website source checksum unchanged. Generated-file automatic backup passed. Documentation consolidation itself makes no Pi changes.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
     "reporting_copy_correction": {

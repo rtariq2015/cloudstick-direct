@@ -1,0 +1,28 @@
+[Unit]
+Description=Independent native Filen USB Local Backup
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/cloudstick-filen/usb-auto-20261208-r1/home
+ExecStartPre=/usr/bin/mountpoint -q /mnt/cloudstick_ro
+ExecStartPre=/usr/bin/findmnt -rn -M /mnt/cloudstick_ro -t vfat -O ro
+ExecStart=/usr/bin/env -i HOME=/home/pi/cloudstick-filen/usb-auto-20261208-r1/home XDG_CONFIG_HOME=/home/pi/cloudstick-filen/usb-auto-20261208-r1/home/config XDG_CACHE_HOME=/home/pi/cloudstick-filen/usb-auto-20261208-r1/home/cache XDG_DATA_HOME=/home/pi/cloudstick-filen/usb-auto-20261208-r1/home/data /opt/cloudstick-filen/filen --skip-update --no-log-file --no-input --config-dir /home/pi/cloudstick-filen/usb-auto-20261208-r1/config --auth-config-path /home/pi/cloudstick-filen/config/filen-cli-auth-config.txt --concurrency 1 --memory-budget-bytes 4194304 --connect-timeout-secs 15 --requests-per-sec 1 --quiet sync --continuous --debounce-ms 60000 --safety-net-secs 300 /mnt/cloudstick_ro:localBackup:/CloudStick-USB-Backup
+Restart=always
+RestartSec=15s
+KillSignal=SIGINT
+KillMode=control-group
+TimeoutStopSec=20s
+SendSIGKILL=yes
+NoNewPrivileges=true
+UMask=0077
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

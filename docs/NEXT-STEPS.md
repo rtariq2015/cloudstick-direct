@@ -1,5 +1,21 @@
 # Next steps and priorities
 
+## Current priority — December 8, 2026
+
+- Manual Raspberry Pi cleanup completed.
+- Native Filen automatic backup tested successfully.
+- Rclone removed from the reference Pi.
+- Website and Filen operate independently.
+- Historical experiments preserved separately.
+- Complete remaining functional qualification.
+- Consolidate GitHub and refresh Trail-Code.
+- Complete the existing unified installer.
+
+See [Consolidated baseline](CONSOLIDATED-BASELINE.md).
+
+Earlier entries below are historical.
+
+
 ## Current — combined candidate accepted; exact-head owner merge decision
 
 The fixed Codex reviewer accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354`; source, pinned fixture metadata and all11hardening hashes verified. Publish the accepted candidate and factual receipt, then request the two final remote heads as one ordered merge package: PR6 first, ancestry check, retarget/check/merge PR7. Parent alone remains incomplete. No third correction loop, no Pi deployment. Then resume the existing bounded offline installer milestone. Earlier pending/current sections below are historical.
