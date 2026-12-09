@@ -1,0 +1,631 @@
+#!/usr/bin/env python3
+
+import tkinter as tk
+from tkinter import ttk, messagebox
+from dataclasses import dataclass
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1])
+)
+
+from provision import shared_folder_value
+from engine import inspect_host
+from dependencies import inspect_dependencies
+from workflow import simulate_workflow, synthetic_host
+
+
+@dataclass
+class Configuration:
+    device: str = "CloudStick-02"
+    capacity: str = "16"
+    folder: str = "QA"
+    remote: bool = True
+    filen: bool = True
+    destination: str = "/CloudStick-02-Backup"
+
+
+PAGES = (
+    "Welcome",
+    "Compatibility",
+    "Device identity",
+    "USB storage",
+    "Website setup",
+    "Tailscale",
+    "Filen backup",
+    "Background services",
+    "Review",
+    "Finish",
+)
+
+
+def validate(config):
+    if not re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9-]{0,62}",
+        config.device
+    ) or config.device.endswith("-"):
+        raise ValueError("Invalid device name.")
+
+    if config.capacity != "16":
+        raise ValueError("Preview supports 16 GiB only.")
+
+    try:
+        shared_folder_value(config.folder)
+    except RuntimeError as error:
+        raise ValueError(str(error)) from error
+
+    if config.filen:
+        parts = config.destination.split("/")[1:]
+        if (
+            not config.destination.startswith("/")
+            or not parts
+            or any(
+                not p.strip() or p in (".", "..")
+                or any(c in p for c in "\\:\n\r")
+                for p in parts
+            )
+        ):
+            raise ValueError("Invalid Filen destination.")
+
+
+class Wizard:
+
+    def __init__(self, root):
+        self.root = root
+        self.index = 0
+        self.simulation_result = None
+
+        root.title("CloudStick Direct Setup")
+        root.geometry("940x650")
+        root.minsize(800, 580)
+        root.configure(bg="#f4f6fa")
+
+        self.device = tk.StringVar(
+            value="CloudStick-02"
+        )
+        self.capacity = tk.StringVar(value="16")
+        self.folder = tk.StringVar(value="QA")
+        self.remote = tk.BooleanVar(value=True)
+        self.filen = tk.BooleanVar(value=True)
+        self.destination = tk.StringVar(
+            value="/CloudStick-02-Backup"
+        )
+
+        style = ttk.Style()
+        style.theme_use("clam")
+        style.configure(
+            "TButton", padding=10,
+            font=("Sans", 11)
+        )
+        style.configure(
+            "TEntry", padding=7
+        )
+        style.configure(
+            "TCheckbutton",
+            background="white",
+            font=("Sans", 11)
+        )
+
+        header = tk.Frame(root, bg="#172b4d")
+        header.pack(fill="x")
+
+        tk.Label(
+            header,
+            text="CloudStick Direct",
+            bg="#172b4d",
+            fg="white",
+            font=("Sans", 23, "bold")
+        ).pack(anchor="w", padx=24, pady=(16, 2))
+
+        tk.Label(
+            header,
+            text="Setup Wizard  |  Development Preview",
+            bg="#172b4d",
+            fg="#b9d1ef",
+            font=("Sans", 11)
+        ).pack(anchor="w", padx=24, pady=(0, 16))
+
+        body = tk.Frame(root, bg="white")
+        body.pack(fill="both", expand=True)
+
+        self.sidebar = tk.Frame(
+            body, bg="#eaf0f8", width=215
+        )
+        self.sidebar.pack(side="left", fill="y")
+        self.sidebar.pack_propagate(False)
+
+        self.content = tk.Frame(body, bg="white")
+        self.content.pack(
+            side="left", fill="both",
+            expand=True, padx=28, pady=24
+        )
+
+        footer = tk.Frame(root, bg="#f4f6fa")
+        footer.pack(fill="x", padx=20, pady=12)
+
+        ttk.Button(
+            footer, text="Cancel",
+            command=self.cancel
+        ).pack(side="left")
+
+        self.next_button = ttk.Button(
+            footer, text="Next",
+            command=self.next
+        )
+        self.next_button.pack(side="right", padx=5)
+
+        self.back_button = ttk.Button(
+            footer, text="Back",
+            command=self.back
+        )
+        self.back_button.pack(side="right", padx=5)
+
+        self.progress = ttk.Progressbar(
+            root, maximum=len(PAGES)
+        )
+        self.progress.pack(fill="x")
+
+        root.protocol("WM_DELETE_WINDOW", self.cancel)
+        self.render()
+
+    def config(self):
+        return Configuration(
+            device=self.device.get(),
+            capacity=self.capacity.get(),
+            folder=self.folder.get(),
+            remote=self.remote.get(),
+            filen=self.filen.get(),
+            destination=self.destination.get()
+        )
+
+    def heading(self, title):
+        tk.Label(
+            self.content,
+            text=title,
+            bg="white",
+            fg="#172b4d",
+            font=("Sans", 20, "bold")
+        ).pack(anchor="w", pady=(0, 15))
+
+    def paragraph(self, text):
+        tk.Label(
+            self.content,
+            text=text,
+            bg="white",
+            fg="#40516b",
+            justify="left",
+            wraplength=480,
+            font=("Sans", 12)
+        ).pack(anchor="w", pady=7)
+
+    def entry(self, label, variable):
+        self.paragraph(label)
+        ttk.Entry(
+            self.content,
+            textvariable=variable,
+            font=("Sans", 12)
+        ).pack(fill="x", pady=(0, 10))
+
+    def render(self):
+        for widget in self.content.winfo_children():
+            widget.destroy()
+
+        for widget in self.sidebar.winfo_children():
+            widget.destroy()
+
+        for i, page in enumerate(PAGES):
+            selected = i == self.index
+
+            tk.Label(
+                self.sidebar,
+                text=f"{i + 1:02d}  {page}",
+                anchor="w",
+                padx=13,
+                pady=10,
+                bg="#2458d6" if selected else "#eaf0f8",
+                fg="white" if selected else "#40516b",
+                font=("Sans", 11)
+            ).pack(fill="x", padx=8, pady=1)
+
+        self.progress["value"] = self.index + 1
+
+        self.back_button.configure(
+            state="normal" if self.index else "disabled"
+        )
+
+        self.next_button.configure(
+            text="Close" if self.index == 9 else "Next"
+        )
+
+        self.heading(PAGES[self.index])
+
+        if self.index == 0:
+            self.paragraph(
+                "Welcome to the CloudStick Direct "
+                "installation wizard."
+            )
+            self.paragraph(
+                "Configure USB storage, protected website "
+                "access and automatic cloud backup."
+            )
+            self.paragraph(
+                "PREVIEW MODE: No software installation, "
+                "network connection or system modification "
+                "will be performed."
+            )
+
+        elif self.index == 1:
+            self.paragraph(
+                "Actual system compatibility checks"
+            )
+
+            try:
+                result = inspect_host()
+
+                for name, passed in result["checks"].items():
+                    tk.Label(
+                        self.content,
+                        text=("PASS: " if passed else "NOT READY: ") + name,
+                        bg="white",
+                        fg="#087c52" if passed else "#a45b08",
+                        font=("Sans", 10),
+                        anchor="w"
+                    ).pack(fill="x", pady=2)
+
+                self.paragraph(
+                    f"Available: {result['available_gib']} GiB | "
+                    f"Required: {result['required_gib']} GiB"
+                )
+
+                missing = result["missing_commands"]
+                if missing:
+                    self.paragraph(
+                        "Missing commands: " + ", ".join(missing)
+                    )
+
+                if result["eligible_for_prepare"]:
+                    self.paragraph(
+                        "Preflight passed. Installation remains "
+                        "disabled in this preview."
+                    )
+                else:
+                    self.paragraph(
+                        "Device not eligible. You may continue "
+                        "exploring the preview safely."
+                    )
+
+            except Exception:
+                self.paragraph(
+                    "Compatibility check unavailable. "
+                    "Installation remains disabled."
+                )
+
+        elif self.index == 2:
+            self.entry("Device name", self.device)
+            self.paragraph(
+                "Give each CloudStick its own unique name."
+            )
+
+        elif self.index == 3:
+            self.paragraph("Virtual USB capacity")
+            ttk.Combobox(
+                self.content,
+                textvariable=self.capacity,
+                values=("16",),
+                state="readonly"
+            ).pack(fill="x", pady=10)
+
+            self.paragraph(
+                "The initial target is 16 GiB. "
+                "Additional sizes require qualification."
+            )
+            self.paragraph(
+                "Backing image: /piusb.img"
+            )
+
+        elif self.index == 4:
+            self.entry(
+                "Website shared folder", self.folder
+            )
+            self.paragraph(
+                "The website will display files from "
+                "this folder on the USB drive."
+            )
+            self.paragraph(
+                "Website credentials will be configured "
+                "privately in the real installer."
+            )
+
+        elif self.index == 5:
+            ttk.Checkbutton(
+                self.content,
+                text="Enable Tailscale remote access",
+                variable=self.remote
+            ).pack(anchor="w", pady=10)
+
+            self.paragraph(
+                "The real installer will guide you "
+                "through Tailscale account authorization."
+            )
+            self.paragraph(
+                "Account status: Not connected (preview)."
+            )
+
+        elif self.index == 6:
+            ttk.Checkbutton(
+                self.content,
+                text="Enable automatic Filen backup",
+                variable=self.filen
+            ).pack(anchor="w", pady=10)
+
+            self.paragraph(
+                "Backup source: /mnt/cloudstick_ro"
+            )
+            self.entry(
+                "Filen cloud destination",
+                self.destination
+            )
+            self.paragraph(
+                "Mode: One-way Local Backup"
+            )
+            self.paragraph(
+                "Account status: Not connected (preview)."
+            )
+
+        elif self.index == 7:
+            self.paragraph(
+                "Required software and background services"
+            )
+
+            try:
+                plan = inspect_dependencies()
+
+                installed = (
+                    len(plan["required_packages"])
+                    - len(plan["missing_packages"])
+                )
+
+                self.paragraph(
+                    f"Software packages installed: "
+                    f"{installed}/{len(plan['required_packages'])}"
+                )
+
+                for package in plan["missing_packages"]:
+                    tk.Label(
+                        self.content,
+                        text="Installation required: " + package,
+                        bg="white",
+                        fg="#a45b08",
+                        font=("Sans", 11)
+                    ).pack(anchor="w", pady=3)
+
+                if not plan["missing_packages"]:
+                    self.paragraph(
+                        "All detected dependencies are installed."
+                    )
+
+            except Exception:
+                self.paragraph(
+                    "Dependency status unavailable."
+                )
+
+            self.paragraph(
+                "Planned background services:"
+            )
+
+            for service in (
+                "USB gadget and refresh",
+                "CloudStick website",
+                "Guardian and clock recovery",
+                "Storage and maintenance"
+            ):
+                tk.Label(
+                    self.content,
+                    text=service,
+                    bg="white",
+                    fg="#40516b",
+                    font=("Sans", 11)
+                ).pack(anchor="w", pady=3)
+
+            self.paragraph(
+                "Preview mode: automatic package "
+                "installation remains disabled."
+            )
+
+        elif self.index == 8:
+            c = self.config()
+
+            for line in (
+                f"Device: {c.device}",
+                f"USB capacity: {c.capacity} GiB",
+                f"Website folder: {c.folder}",
+                f"Tailscale: {'Enabled' if c.remote else 'Off'}",
+                f"Filen: {'Enabled' if c.filen else 'Off'}",
+                f"Destination: {c.destination if c.filen else 'None'}",
+                "Automatic startup: Planned",
+                "Installation: Preview only"
+            ):
+                self.paragraph(line)
+
+        elif self.index == 9:
+            self.paragraph(
+                "Installation simulation"
+            )
+
+            self.paragraph(
+                "This demonstration does not install "
+                "software or modify your computer."
+            )
+
+            ttk.Button(
+                self.content,
+                text="Run installation preview",
+                command=self.run_simulation
+            ).pack(anchor="w", pady=10)
+
+            self.install_progress = ttk.Progressbar(
+                self.content,
+                maximum=100
+            )
+            self.install_progress.pack(
+                fill="x", pady=8
+            )
+
+            self.install_log = tk.Text(
+                self.content,
+                height=12,
+                font=("Monospace", 9),
+                wrap="word",
+                bg="#f4f6fa",
+                fg="#172b4d",
+                relief="flat"
+            )
+            self.install_log.pack(
+                fill="both", expand=True
+            )
+            self.install_log.configure(
+                state="disabled"
+            )
+
+            self.simulation_status = tk.Label(
+                self.content,
+                text="Ready for simulation",
+                bg="white",
+                fg="#40516b",
+                font=("Sans", 11)
+            )
+            self.simulation_status.pack(
+                anchor="w", pady=5
+            )
+
+    def run_simulation(self):
+        c = self.config()
+
+        try:
+            validate(c)
+            result = simulate_workflow(
+                synthetic_host(),
+                True,
+                remote=c.remote,
+                filen=c.filen
+            )
+        except (ValueError, RuntimeError) as error:
+            messagebox.showerror(
+                "Preview failed", str(error)
+            )
+            return
+
+        self.simulation_result = result
+        self.install_log.configure(state="normal")
+        self.install_log.delete("1.0", "end")
+        self.install_progress["value"] = 0
+
+        rows = result["results"]
+
+        for i, row in enumerate(rows, 1):
+            self.install_log.insert(
+                "end",
+                row["status"] + ": " +
+                row["description"] + "\\n"
+            )
+
+            self.install_progress["value"] = (
+                i * 100 / len(rows)
+            )
+
+        self.install_log.see("end")
+        self.install_log.configure(state="disabled")
+
+        self.simulation_status.configure(
+            text="Simulation complete - no system changes",
+            fg="#087c52"
+        )
+
+    def next(self):
+        if self.index == 9:
+            self.root.destroy()
+            return
+
+        if self.index in (2, 3, 4, 6, 8):
+            try:
+                validate(self.config())
+            except ValueError as error:
+                messagebox.showerror(
+                    "Check configuration", str(error)
+                )
+                return
+
+        self.index += 1
+        self.render()
+
+    def back(self):
+        if self.index:
+            self.index -= 1
+            self.render()
+
+    def cancel(self):
+        if messagebox.askyesno(
+            "Close setup",
+            "Close the CloudStick Setup preview?"
+        ):
+            self.root.destroy()
+
+
+def self_test():
+    validate(Configuration())
+
+    invalid = (
+        Configuration(device="bad/name"),
+        Configuration(capacity="100"),
+        Configuration(folder="../private"),
+        Configuration(destination="/"),
+        Configuration(destination="/../backup"),
+        Configuration(destination="relative"),
+    )
+
+    for config in invalid:
+        try:
+            validate(config)
+        except ValueError:
+            continue
+        raise RuntimeError(
+            "Invalid configuration was accepted."
+        )
+
+    validate(Configuration(filen=False, destination=""))
+    print("PASS: Configuration validation")
+    print("PASS: 6 invalid configurations rejected")
+    print("PASS: Disabled Filen configuration")
+    print("PASS: Preview model self-test")
+    print("GUI rendering has not been tested.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--self-test", action="store_true"
+    )
+    args = parser.parse_args()
+
+    if args.self_test:
+        self_test()
+        return
+
+    try:
+        root = tk.Tk()
+    except tk.TclError:
+        raise SystemExit(
+            "No graphical display available. "
+            "Launch from the laptop desktop terminal, "
+            "or use --self-test."
+        )
+
+    Wizard(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()

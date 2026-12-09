@@ -87,8 +87,36 @@ def origin_value(value):
          'Use an exact HTTPS Tailscale DNS name, or the default .invalid name')
     return value
 
-def payload_bytes(name, origin):
+def shared_folder_value(value):
+    need(
+        isinstance(value, str)
+        and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', value),
+        'Invalid shared folder name'
+    )
+    reserved = {
+        'CON', 'PRN', 'AUX', 'NUL',
+        *(f'COM{i}' for i in range(1, 10)),
+        *(f'LPT{i}' for i in range(1, 10)),
+    }
+    need(value.upper() not in reserved,
+         'Reserved FAT folder name')
+    return value
+
+
+def payload_bytes(name, origin, shared_folder='qualification'):
+    shared_folder = shared_folder_value(shared_folder)
     data=(PAYLOAD/name).read_bytes()
+
+    if name == 'etc/systemd/system/cloudstick-direct-ui.service':
+        old = b'CLOUDSTICK_SHARED_FOLDER=qualification'
+        need(data.count(old) == 1,
+             'Unexpected shared folder template')
+        data = data.replace(
+            old,
+            b'CLOUDSTICK_SHARED_FOLDER='
+            + shared_folder.encode('ascii'),
+            1
+        )
     if name in ('home/pi/cloudstick-direct-v2/server.py','opt/cloudstick-guardian/guardian.py'):
         data=data.replace(ORIGIN_PLACEHOLDER.encode(),origin.encode())
         compile(data,name,'exec')
@@ -218,21 +246,22 @@ def detached(allow_no_udc=False):
     for f in Path('/sys/kernel/config/usb_gadget').glob('*/UDC'):
         need(not f.read_text().strip(),'Another gadget is bound')
 
-def prepare_tree(root,manifest,origin,web,maint,maint_gid):
+def prepare_tree(root,manifest,origin,web,maint,maint_gid,shared_folder='qualification'):
     # Called after the real fresh-device gate and a durable PREPARING record.
     for name,mode in NEW_DIRS.items(): mkdir(root,name,mode)
     probe=root/"var/lib/cloudstick-public-probe"
     os.chown(probe,1000,1000); os.chmod(probe,0o700)
     authdir=root/'etc/cloudstick-auth'; os.chown(authdir,-1,1000); os.chmod(authdir,0o750)
     for name,rec in manifest.items():
-        write_new(root,name,payload_bytes(name,origin),rec['mode'])
+        write_new(root,name,payload_bytes(name,origin,shared_folder),rec['mode'])
     write_new(root,'etc/cloudstick-auth/credentials.json',encode_json(web),0o640,1000)
     write_new(root,'opt/cloudstick-maintenance/auth.json',encode_json(maint),0o640,maint_gid)
     write_new(root,'opt/cloudstick-storage/backup_registry.json',b'{}\n',0o600)
     write_new(root,'var/cloudstick/software-install.lock',b'',0o600)
     p=root/LEGACY_MASK; safe_parent(root,p); p.symlink_to('/dev/null'); syncdir(p.parent)
 
-def make_image():
+def make_image(shared_folder='qualification'):
+    shared_folder = shared_folder_value(shared_folder)
     core=runpy.run_path(str(PAYLOAD/'opt/cloudstick-storage/storage_core.py'))
     work=ROOT/MARKER
     partial=work/'new-usb.partial.img'
@@ -242,8 +271,8 @@ def make_image():
     print('Creating a new 16 GiB FAT32 image; no existing image will be overwritten.',flush=True)
     core['format_matching'](partial,CAPACITY,ident)
     # mtools writes to the detached regular image, no loop mount needed.
-    command('mmd','-i',str(partial),'::qualification')
-    command('mdir','-i',str(partial),'::qualification')
+    command('mmd','-i',str(partial),'::'+shared_folder)
+    command('mdir','-i',str(partial),'::'+shared_folder)
     command('fsck.fat','-n',str(partial),timeout=300)
     core['flush_image'](partial)
     need(core['fat_identity'](partial)==ident,'FAT identity mismatch')
@@ -258,7 +287,8 @@ def prompt_password(label):
     a=getpass.getpass(label+': '); b=getpass.getpass('Confirm '+label+': ')
     need(a==b,'Passwords did not match'); return a
 
-def prepare(manifest,origin):
+def prepare(manifest,origin,shared_folder='qualification'):
+    shared_folder = shared_folder_value(shared_folder)
     need(os.geteuid()==0,'Root required for fresh provisioning')
     status=check_host(manifest)
     need(ready_for_prepare(status),'Fresh-device preflight failed; use plan to see blockers. Never run prepare on the working Pi.')
@@ -276,10 +306,10 @@ def prepare(manifest,origin):
     try:
         command('useradd','--system','--user-group','--no-create-home','--home-dir','/nonexistent','--shell','/usr/sbin/nologin','cloudstick-maint')
         gid=grp.getgrnam('cloudstick-maint').gr_gid
-        prepare_tree(ROOT,manifest,origin,web,maint,gid)
-        identity=make_image()
-        hashes={name:hashlib.sha256(payload_bytes(name,origin)).hexdigest() for name in manifest}
-        journal(ROOT,'PREPARED',origin=origin,volume_identity=identity,installed_hashes=hashes,activation_enabled=False)
+        prepare_tree(ROOT,manifest,origin,web,maint,gid,shared_folder)
+        identity=make_image(shared_folder)
+        hashes={name:hashlib.sha256(payload_bytes(name,origin,shared_folder)).hexdigest() for name in manifest}
+        journal(ROOT,'PREPARED',origin=origin,shared_folder=shared_folder,volume_identity=identity,installed_hashes=hashes,activation_enabled=False)
     except BaseException:
         print('Preparation incomplete; no services were started. Preserve the fresh-device marker for local review; do not rerun blindly.',file=sys.stderr)
         raise
@@ -363,12 +393,23 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['plan','prepare','commission'])
     parser.add_argument('--origin',default=DEFAULT_ORIGIN)
+    parser.add_argument('--shared-folder',default=None,
+                        help='USB and website shared folder for fresh preparation')
     parser.add_argument('--network-maintenance',action='store_true')
-    a=parser.parse_args(); origin=origin_value(a.origin); manifest=verify_payload()
+    a=parser.parse_args()
+    if a.action == 'commission' and a.shared_folder is not None:
+        parser.error('Shared folder cannot change during commissioning')
+    shared_folder = shared_folder_value(
+        a.shared_folder if a.shared_folder is not None
+        else 'qualification'
+    )
+    origin=origin_value(a.origin)
+    manifest=verify_payload()
     if a.action=='plan':
         status=check_host(manifest); status['fresh_prepare_eligible']=bool(ready_for_prepare(status)); status['installer_enables_public_exposure']=False
+        status['planned_shared_folder']=shared_folder
         print(json.dumps(status,indent=2)); print('Read-only plan; no files or services changed.'); return
-    if a.action=='prepare': prepare(manifest,origin)
+    if a.action=='prepare': prepare(manifest,origin,shared_folder)
     else: commission(manifest,a.network_maintenance)
 
 if __name__=='__main__':
