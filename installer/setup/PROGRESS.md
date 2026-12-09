@@ -765,3 +765,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fifteen focused tests including real local Linux probe.
 - No production SSH connections during tests.
 - No operational Raspberry Pi changes.
+
+## Step 120 - Private connection routes
+
+- Persistent local and Tailscale endpoint selection.
+- Automatic read-only route fallback.
+- Same pinned SSH identity across both routes.
+- Authentication and identity failure safeguards.
+- Fifteen focused regression tests.
+- No live network connections during tests.
+- No operational Raspberry Pi changes.

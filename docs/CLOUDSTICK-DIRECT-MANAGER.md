@@ -490,3 +490,34 @@ SSH output limits currently apply after capture.
 Production streaming output bounds remain pending.
 
 No privileged operations or operational Pi changes.
+
+## Local and private Tailscale connection routes
+
+Step 120 introduces persistent alternate addresses
+for registered devices.
+
+- Local-only connection mode.
+- Private Tailscale-only connection mode.
+- Automatic local-first connection selection.
+- Bounded alternate-route fallback.
+- Same pinned SSH identity across routes.
+- No fallback after authentication or identity failure.
+- Persistent alternate endpoint registration.
+- No public Funnel administration endpoints.
+- No additional VPN implementation.
+
+Automatic fallback is restricted to read-only probes.
+Mutating operations must use operation identities
+and reconciliation rather than blind retransmission.
+
+Tailscale IPv4 range and MagicDNS name validation
+do not prove actual tailnet membership or routing.
+
+Actual Tailscale peer discovery, route verification,
+GUI integration, private network policy verification,
+and physical connectivity testing remain pending.
+
+Tailscale must be connected and authorized on both
+ends for the intended private management workflow.
+
+No operational Raspberry Pi changes.

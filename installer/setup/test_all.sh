@@ -249,6 +249,9 @@ python3 -B installer/agent/test_operating_mode.py
 echo "===== REMOTE SYSTEM MONITORING ====="
 python3 -B installer/manager/test_system_monitor.py
 
+echo "===== PRIVATE CONNECTION ROUTES ====="
+python3 -B installer/manager/test_connection_routes.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

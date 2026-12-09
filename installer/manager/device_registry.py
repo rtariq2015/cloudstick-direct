@@ -284,7 +284,9 @@ class Registry:
             name, inspect_remote
         )
 
-    def _inspect_registered(self, name, probe):
+    def _inspect_registered(
+        self, name, probe, endpoint=None
+    ):
         record = self.get(name)
 
         device = Device(
@@ -292,6 +294,18 @@ class Registry:
             record["username"],
             record["port"],
         )
+
+        if endpoint is not None:
+            if (
+                not isinstance(endpoint, Device)
+                or endpoint.username != device.username
+                or endpoint.port != device.port
+            ):
+                raise EnrollmentBlocked(
+                    "Invalid alternate endpoint"
+                )
+
+            device = endpoint
 
         with tempfile.TemporaryDirectory(
             prefix="cloudstick-trust-",
