@@ -1161,3 +1161,18 @@ No package installed or authorized.
 - Launch: `python3 -B installer/manager/dashboard.py` from the repository root.
 - Published UI commit `334b202` in draft PR12; current-head Actions/CodeRabbit results absent at collection, Pullfrog not invoked.
 - No main merge, hardware qualification or Step 148 work.
+
+## Step147B - Premium appearance and usability refinement
+
+- Existing Tk/ttk retained with centralized Light/Dark tokens and local Follow system preference.
+- Persisted appearance switches without losing selected device, route or validated snapshot.
+- Collapsible vector navigation, keyboard/focus tooltips and corrected footer wrapping.
+- Accurate dashboard panels, system-root storage distinction, semantic service labels and honest history/activity empty states.
+- Native dropdown/state-color defects reproduced and corrected; secondary actions, text size and layout refined after independent review.
+- Twenty-five new tests; canonical620 cases:619 passed, one expected root-only skip. Final55 affected GUI cases also passed after header-only correction.
+- Additional legacy192 passed; retained identical-source tooling16, Bats9, ShellCheck0. Scanner/context findings disclosed in evidence.
+- Actual Light/Dark screenshots cover all six sizes, Settings, native popup, collapsed navigation and visibly synthetic populated panels.
+- Independent code PASS and intrinsic rendered-quality PASS; exact reference comparison remains unavailable.
+- Independent review findings and exact screenshot/source hashes: [MANAGER-UI-REFINEMENT.json](../../docs/MANAGER-UI-REFINEMENT.json).
+- Exact concept comparison and owner design acceptance remain pending: concept attachments were unavailable.
+- No Pi/backend/payload/website/USB/Filen/Tailscale changes, dependency installation, main merge or Step148.

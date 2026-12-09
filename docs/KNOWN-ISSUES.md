@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-09T20:34:46.266705Z — Step147B evidence limits
+
+Exact concept comparison remains pending because the referenced attachments were not delivered. Follow system reads GNOME preferences at startup/selection/focus regain with Light fallback. Small windows require scrolling; Android RDP, HiDPI and screen-reader certification are unverified. Historical charts/activity and future management sections stay unavailable. One nonblocking C408 and contextual/inherited scanner findings are retained. Review [actual candidate evidence](MANAGER-UI-REFINEMENT.json); no live-device acceptance follows.
+
 ## 2026-12-09T19:36:05.396540Z — Step147 UI limits
 
 No blocking Step147 issue found in independent code/visual review. Minor sidebar footer text clips at reduced widths; core navigation remains readable and independently scrollable. Small windows require vertical content scrolling. Non-Overview pages clearly remain placeholders. Live-device, Android RDP and HiDPI qualification were not performed; unavailable readings are intentional. Three inherited Ruff findings remain in the existing dashboard controller. Earlier hardware/source issues below retain their historical scope. See [evidence](MANAGER-UI-REDESIGN.json).

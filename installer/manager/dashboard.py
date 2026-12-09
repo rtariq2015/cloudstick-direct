@@ -7,9 +7,11 @@ import os
 import queue
 import sys
 import threading
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from appearance import Appearance, service_presentation, system_theme
 from connection_routes import ConnectionRoutes
 from dashboard_ui import DashboardUI
 from device_registry import Registry
@@ -45,9 +47,13 @@ def measurements(report):
 
 
 class Dashboard(DashboardUI):
-    def __init__(self, root, registry):
+    def __init__(self, root, registry, *, appearance_path=None, system_theme_resolver=system_theme):
         self.root=root
         self.registry=registry
+        self.appearance=Appearance(
+            appearance_path if appearance_path is not None else registry.directory / "appearance.json",
+            system_theme_resolver,
+        )
         self.routes=ConnectionRoutes(registry)
         self.results=queue.Queue()
         self.busy=False
@@ -63,6 +69,7 @@ class Dashboard(DashboardUI):
     def reload(self):
         names=self.registry.names()
         self.devices.configure(values=names)
+        self.update_managed_devices(names)
         if self.device.get() not in names:
             self.device.set(names[0] if names else "")
         if not names:
@@ -75,12 +82,13 @@ class Dashboard(DashboardUI):
         if not hasattr(self,"services"):
             return
         self.update_metric_bars()
+        self.clear_snapshot_details()
         for value in self.values:
             value.set("Unavailable")
         for item in self.services.get_children():
             self.services.delete(item)
         for unit,label in SERVICE_LABELS.items():
-            self.services.insert("","end",values=(label,"Unknown"),tags=("unknown",))
+            self.services.insert("","end",values=(label,"Unknown","Unknown"),tags=("unknown",))
         self.detail.set("Boot target and uptime unavailable.")
 
     def selection_changed(self,*unused):
@@ -116,9 +124,10 @@ class Dashboard(DashboardUI):
             self.services.delete(item)
         for unit,label in SERVICE_LABELS.items():
             state=report["services"][unit]
-            self.services.insert("","end",values=(label,state),tags=(self.service_tag(state),))
-        self.detail.set("Boot target: "+report["boot_target"]+
-                        " | Uptime seconds: "+str(report["uptime_seconds"]))
+            health,tag=service_presentation(state)
+            self.services.insert("","end",values=(label,state,health),tags=(tag,))
+        self.show_snapshot_details(report, datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"))
+        self.detail.set("Last-read system fields. System disk is the root filesystem, not virtual USB capacity.")
         self.status.set("Last-read result received via "+report.get("connection_route","unknown")+
                         ". Refresh for a new reading.")
 

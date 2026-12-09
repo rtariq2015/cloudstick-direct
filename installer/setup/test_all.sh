@@ -378,6 +378,9 @@ run_gui_test python3 -B installer/manager/test_dashboard.py
 echo "===== MODERN MANAGER LAYOUT AND RENDERING ====="
 run_gui_test python3 -B installer/manager/test_dashboard_layout.py
 
+echo "===== MANAGER APPEARANCE AND RESPONSIVE REFINEMENT ====="
+run_gui_test python3 -B installer/manager/test_dashboard_refinement.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-09T19:39:31.465633Z",
+  "updated_at": "2026-12-09T20:34:46.266705Z",
   "development": {
-    "milestone": "Step 147 - Modern Manager UI completed",
-    "overall_status": "UI-only redesign implemented, independently accepted and pushed to the existing manager branch. Four actual screenshots and full local validation are published in draft PR12. No merge or Step148; waiting for owner instruction.",
+    "milestone": "Step147B - Reviewed UI refinement candidate",
+    "overall_status": "Light/Dark/Follow system, responsive panels and native-control fixes implemented and locally tested. Independent findings are recorded in the refinement report. Actual screenshot candidate is ready for owner design comparison; missing concept attachments prevent a reference-match claim. No Step148 or main merge.",
     "source_version": {
-      "git_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
-      "sha_semantics": "Verified published Step147 UI commit at final report preparation; this follow-up changes reporting only. Resolve the containing report commit from Git history.",
+      "git_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+      "sha_semantics": "Last verified commit at report preparation; Step147B reviewed bytes are pinned in MANAGER-UI-REFINEMENT.json. Resolve containing publication SHA from Git history/PR metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "UI-only development checkout. No Pi access or new deployed-source equivalence established.",
-      "latest_application_commit": "334b202f688fd78e8a2e1b01afa4124cd26cc431"
+      "latest_application_commit": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2"
     },
     "pull_requests": [
       {
@@ -105,13 +105,12 @@
       }
     ],
     "active_tasks": [
-      "None. Step147 complete; waiting for owner instruction."
+      "Implementation and independent review complete. Actual branch publication receipts are recorded in PR metadata; owner screenshot comparison is next."
     ],
     "completed_work": [
-      "Modern Tk/ttk interface, responsive layout, accurate unavailable/service states and clear future-section placeholders.",
-      "20 new GUI tests, complete canonical regression run, additional legacy/tooling checks and four actual screenshots.",
-      "Independent code PASS and visual PASS; original monitoring lifecycle and payload preserved.",
-      "Published UI commit 334b202 and draft PR12; remote branch identity verified. Current-head CI/bot observations are explicit, not approvals."
+      "Tokenized persistent appearance and collapsible accessible navigation with no new backend operation.",
+      "25 new tests; complete canonical620-case run,55 final GUI cases and actual22-image capture.",
+      "Native popup/control-state defects reproduced/corrected; readable actions/type and panel layouts refined."
     ],
     "component_status": [
       {
@@ -191,9 +190,9 @@
       }
     ],
     "remaining_work": [
-      "Owner review of the published UI; no Step148 development authorized.",
-      "Future navigation sections remain explicitly unimplemented.",
-      "Live-device and Android/HiDPI qualification remain outside this UI-only milestone."
+      "Compare actual screenshots with owner concepts once available; owner design acceptance remains pending.",
+      "No Step148 or functional-management expansion authorized.",
+      "History/activity/future sections remain unavailable; live Android/HiDPI/accessibility qualification remains outside this local test evidence."
     ],
     "new_audit_findings": [
       {
@@ -231,25 +230,28 @@
     },
     "automated_tests": [
       {
-        "scope": "Step147 canonical regression suite including 20 new GUI tests",
-        "passed": 594,
+        "scope": "Step147B canonical suite including25new tests",
+        "passed": 619,
         "skipped": 1,
-        "cases": 595,
+        "cases": 620,
         "exit_code": 0,
-        "evidence_class": "laptop_local_synthetic_and_actual_Tk",
-        "details": "63 unittest groups; all optional groups executed; root-only fixture skipped. Child umask077. See MANAGER-UI-REDESIGN.json."
+        "details": "All optional groups executed. Subsequent header-only change verified by55GUI cases."
+      },
+      {
+        "scope": "Final affected realTk GUI tests",
+        "passed": 55,
+        "skipped": 0
       },
       {
         "scope": "Additional legacy modules",
         "passed": 192,
-        "skipped": 0,
-        "details": "22 modules outside the canonical runner; all exit zero."
+        "skipped": 0
       },
       {
-        "scope": "Developer tooling",
+        "scope": "Retained identical-source developer tooling",
         "passed": 16,
         "skipped": 0,
-        "details": "15 pytest cases plus native positive control enabled separately; 17 property subtests separate."
+        "details": "17property subtests separate; successful Step147 evidence reused."
       },
       {
         "scope": "Bats contracts",
@@ -860,38 +862,38 @@
     },
     "reviews": [
       {
-        "reviewer": "Step147 fixed independent code and visual review",
-        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
-        "sha_semantics": "Reviewed exact UI/test/capture/PNG bytes before commit; hashes match published334b202. Reporting files added afterwards are coordinator-verified.",
-        "model_effort": "gpt-6.1-sol high/read-only/approval never; launch and exit verified",
-        "finished_at": "2026-12-09T19:30:09.601809Z",
-        "result": "Code PASS; visual PASS after inspecting all four actual screenshots. Minor footer clipping nonblocking; no hardware/release acceptance."
+        "reviewer": "Step147B independent code and actual visual review",
+        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+        "sha_semantics": "Base plus exact8source and22PNG hashes in refinement report; reporting-only additions follow source review.",
+        "model_effort": "gpt-6.1-sol high/read-only/approvalnever, actual header/argv and exit verified",
+        "result": "Code PASS; intrinsic rendered visual quality PASS; cached-popup/light-state defects fixed, Reloading mapped. Reference comparison remains unavailable.",
+        "finished_at": "2026-12-09T20:34:04.738589+00:00"
       },
       {
         "reviewer": "CodeRabbit / GitHub Actions",
-        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
-        "result": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked."
+        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+        "result": "Current-head publication results recorded in PR metadata after push; no bot approval inferred."
       },
       {
         "reviewer": "Pullfrog",
-        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
-        "result": "Not invoked for Step147; optional integration preserved."
+        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+        "result": "Manual-only optional workflow preserved; not invoked."
       }
     ],
     "defects_and_blockers": [
-      "No Step147 blocking defect found. Minor sidebar footer clipping at reduced widths is deferred after two visual passes.",
-      "Historical writable-FAT/coherent snapshot and production qualification limitations remain unchanged; see earlier records.",
-      "Ruff retains three inherited dashboard findings; changed/new helper/test/capture files introduce no findings."
+      "Reference images not delivered, so exact comparison/owner design acceptance remains pending.",
+      "One nonblocking C408 style finding plus three inherited Ruff and two contextual LOW Bandit findings disclosed.",
+      "Historical device/production limitations unchanged; no new hardware acceptance."
     ],
     "required_owner_approvals": [
-      "No further approval required for the authorized Step147 branch publication. Future milestones, dependencies, merge and Pi operations require separate authorization."
+      "Existing Step147B scope authorizes this candidate publication. Owner visual acceptance/future milestones, dependency migration, merge and Pi actions remain separate."
     ],
-    "next_action": "Review the actual Step147 screenshots and draft PR12. Wait for owner feedback; do not start Step148 or merge.",
-    "suggested_owner_prompt": "I have reviewed Step147. Here is my feedback on the interface.",
+    "next_action": "Review actual Light and Dark screenshots in Step147B gallery. Stop; await owner feedback and reference comparison before further development.",
+    "suggested_owner_prompt": "Here is my feedback comparing the actual Step147B screenshots with my reference designs.",
     "pi_modified": false,
-    "pi_activity": "Step147 performed zero Pi connections or changes; all GUI/testing work stayed local.",
+    "pi_activity": "Step147B made zero Pi connections or changes; all validation used local disposable fixtures.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Step147 visual refinement2/2 used; keyboard/tool-binding/umask fixture corrections1 each; independent code+visual review1/2 PASS. Historical exhausted budgets preserved; no reset.",
+    "attempt_budget_state": "Per-issue limits preserved: native popup/state/action/type/panel corrections1/2, compact header2/2, prior lint2/2 closed. Initial review changes requested and final confirmation recorded; no old retry reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1775,6 +1777,61 @@
           "suggested_owner_prompt": "Review the consolidated baseline before approving its merge.",
           "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset."
         }
+      },
+      "before_step147b": {
+        "at": "2026-12-09T20:34:46.266705Z",
+        "previous_updated_at": "2026-12-09T19:39:31.465633Z",
+        "milestone": "Step 147 - Modern Manager UI completed",
+        "overall_status": "UI-only redesign implemented, independently accepted and pushed to the existing manager branch. Four actual screenshots and full local validation are published in draft PR12. No merge or Step148; waiting for owner instruction.",
+        "automated_tests": [
+          {
+            "scope": "Step147 canonical regression suite including 20 new GUI tests",
+            "passed": 594,
+            "skipped": 1,
+            "cases": 595,
+            "exit_code": 0,
+            "evidence_class": "laptop_local_synthetic_and_actual_Tk",
+            "details": "63 unittest groups; all optional groups executed; root-only fixture skipped. Child umask077. See MANAGER-UI-REDESIGN.json."
+          },
+          {
+            "scope": "Additional legacy modules",
+            "passed": 192,
+            "skipped": 0,
+            "details": "22 modules outside the canonical runner; all exit zero."
+          },
+          {
+            "scope": "Developer tooling",
+            "passed": 16,
+            "skipped": 0,
+            "details": "15 pytest cases plus native positive control enabled separately; 17 property subtests separate."
+          },
+          {
+            "scope": "Bats contracts",
+            "passed": 9,
+            "skipped": 0
+          }
+        ],
+        "reviews": [
+          {
+            "reviewer": "Step147 fixed independent code and visual review",
+            "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+            "sha_semantics": "Reviewed exact UI/test/capture/PNG bytes before commit; hashes match published334b202. Reporting files added afterwards are coordinator-verified.",
+            "model_effort": "gpt-6.1-sol high/read-only/approval never; launch and exit verified",
+            "finished_at": "2026-12-09T19:30:09.601809Z",
+            "result": "Code PASS; visual PASS after inspecting all four actual screenshots. Minor footer clipping nonblocking; no hardware/release acceptance."
+          },
+          {
+            "reviewer": "CodeRabbit / GitHub Actions",
+            "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+            "result": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked."
+          },
+          {
+            "reviewer": "Pullfrog",
+            "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+            "result": "Not invoked for Step147; optional integration preserved."
+          }
+        ],
+        "attempt_budget_state": "Step147 visual refinement2/2 used; keyboard/tool-binding/umask fixture corrections1 each; independent code+visual review1/2 PASS. Historical exhausted budgets preserved; no reset."
       }
     },
     "live_website_deployment": {
@@ -2783,6 +2840,21 @@
         "checks": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked.",
         "scope_note": "The existing branch contains earlier development milestones. Independent Step147 acceptance is restricted to the diff from 17060c6 and the pinned UI/test/capture/screenshot bytes.",
         "reporting_followup": "This report-only follow-up records actual publication and final status; it does not alter reviewed application bytes. Resolve its own commit from file history."
+      }
+    },
+    "step147b": {
+      "report": "MANAGER-UI-REFINEMENT.json",
+      "gallery": "screenshots/step-147b/README.md",
+      "reference_comparison": "pending unavailable concept files",
+      "source_sha256": {
+        "installer/manager/dashboard.py": "bba298c02965cec480f7c98bd64bf28724899e249c517742afcb66687e455283",
+        "installer/manager/dashboard_ui.py": "06a742773174a8f5ef14af9c71947b7c103e8fd21a4f015c3684f097f823f8f9",
+        "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+        "installer/manager/icons.py": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab",
+        "installer/manager/test_dashboard_refinement.py": "f6de6ae75b6a08fea0a8ad8dc778bd2a21f18b19bc3a4fb886eb526000c85378",
+        "installer/manager/test_dashboard_layout.py": "4f20dc21010349525e784407d74bf8e6f00306c6b5f42837c174208c38ae9f18",
+        "tests/capture_manager_refinement.py": "9a5b9c3c00c8185c124e4f106a5d99ab95b5f04d2d4795814043bfc98056993d",
+        "installer/setup/test_all.sh": "d6cac46213093df84dbf229103d8984ae0eb31a2672435671ae0d94e9a644da5"
       }
     }
   },

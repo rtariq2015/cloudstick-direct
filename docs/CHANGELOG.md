@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-09T20:34:46.266705Z — Step147B appearance refinement
+
+Added persisted Light/Dark/Follow system appearance, collapsible vector navigation, responsive information panels and accurate service health. Independent review found native cached-dropdown and Dark-control-state defects; actual reproductions, focused corrections and real GUI tests confirm fixes. Improved button affordances, supporting type and compact layouts. Twenty-five new tests and22 actual screenshots are documented in [refinement evidence](MANAGER-UI-REFINEMENT.json). Backend/payload and working Pi remain untouched.
+
 ## 2026-12-09T19:36:05.396540Z — Step147 modern desktop interface
 
 Redesigned the existing Tk/ttk Manager with navy navigation, white rounded cards, responsive metrics, semantic service states and clear unavailable/future-function labels. Backend request/security logic and original payload remain unchanged. Twenty new real GUI tests, four actual screenshots, full local regressions and independent code/visual acceptance are recorded in [the evidence report](MANAGER-UI-REDESIGN.json). Published UI commit `334b202` in [draft PR12](https://github.com/rtariq2015/cloudstick-direct/pull/12). No dependencies installed, Pi connection, merge or Step148 work.

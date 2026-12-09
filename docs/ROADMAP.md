@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T20:34:46.266705Z — Step147B boundary
+
+The appearance candidate is implemented and locally reviewed; [actual screenshots](screenshots/step-147b/README.md) await owner design comparison. Publish only the authorized existing manager branch, then stop. No Step148, new backend capability, dependency migration, merge or Pi operation is authorized. Earlier proposals below grant no implementation authority.
+
 ## 2026-12-09T19:36:05.396540Z — Owner-authorized Step147 boundary
 
 Modern Manager appearance/layout completed and published on the authorized branch with independent code and visual acceptance. See [evidence](MANAGER-UI-REDESIGN.json). Draft PR12 is published; stop and wait for owner feedback. Step148 and further capabilities remain unapproved; earlier proposals below do not authorize implementation or Pi changes.
