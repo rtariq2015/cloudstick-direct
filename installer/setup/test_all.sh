@@ -348,6 +348,9 @@ python3 -B installer/setup/test_local_postconditions.py
 echo "===== INDEPENDENT DEVICE TRUST ====="
 python3 -B installer/agent/test_device_trust.py
 
+echo "===== INDEPENDENTLY SIGNED INSTALLATION REQUEST ====="
+python3 -B installer/agent/test_trusted_request.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

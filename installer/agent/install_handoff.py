@@ -70,6 +70,29 @@ class InstallHandoff:
             raise ApprovalRejected("Handoff already claimed; review required")
         return plan
 
+    def claim_trusted(self, operation_id, approval_raw, approval_signature,
+                      received, release_raw, release_signature):
+        from device_trust import load_device_policy
+        from trusted_request import verify_documents
+        policy = load_device_policy()
+        plan = PlanStore(self.store).load(operation_id)
+        verify_documents(
+            policy, plan.serialize(), approval_raw, approval_signature,
+            release_raw, release_signature, operation_id,
+        )
+        ApprovalLedger(self.store).accept(
+            operation_id, approval_raw, approval_signature,
+            policy["owner_key"], policy["publisher_key"],
+            policy["device_fingerprint"],
+        )
+        return self.claim(
+            operation_id, approval_raw, approval_signature,
+            policy["owner_key"], policy["publisher_key"],
+            policy["device_fingerprint"], received,
+            release_raw, release_signature,
+            policy["expected_version"], policy["expected_commit"],
+        )
+
     def claim(self, operation_id, approval_raw, approval_signature,
               owner_key, publisher_key, device_fingerprint, received,
               release_raw, release_signature, expected_version, expected_commit):

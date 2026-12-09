@@ -1045,3 +1045,14 @@ No package installed or authorized.
   worker remains separate and accepts test trust. Owner approval integration
   into a root-controlled execution boundary remains pending.
 - Original installer guards and working Raspberry Pi unchanged.
+
+## Step 138 - Independently signed installation request
+
+- Verify owner approval and release signature against independently pinned keys.
+- Bind exact saved plan, release, device identity, operation and expiration.
+- Existing unprivileged handoff now offers a fixed-policy entry point.
+- Ten tests use real disposable OpenSSH signatures and synthetic handoff.
+- Duplicate receipt fails closed; failed handoff requires review, not replay.
+- Root-owned nonce consumption, permanent trust provisioning and privileged
+  execution remain pending. User-owned SQLite is not root authorization.
+- No physical Pi changes or remote connection.
