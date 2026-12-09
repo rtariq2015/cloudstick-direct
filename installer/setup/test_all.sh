@@ -136,6 +136,9 @@ python3 -B installer/setup/boot_writer.py
 echo "===== FAT32 INTEGRATION ====="
 bash installer/setup/test_fat32.sh
 
+echo "===== TAILSCALE REPOSITORY ====="
+python3 -B installer/setup/tailscale_repository.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

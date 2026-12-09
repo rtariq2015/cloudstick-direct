@@ -285,3 +285,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Regression tests passed.
 - Actual privileged package installation remains
   pending physical qualification.
+
+## Tailscale repository integration
+
+- Official Debian 13 repository files downloaded.
+- Expected repository file checksums pinned.
+- Signing-key fingerprint checked.
+- Unexpected repository configurations rejected.
+- Real repository download integration passed.
+- Existing network configuration unchanged.
+- Protected repository installation and signed
+  APT package installation remain pending.
+- Guided Tailscale authentication remains pending.
