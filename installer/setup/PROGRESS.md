@@ -142,3 +142,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Real account authentication remains pending.
 - Cloud access verification remains pending.
 - No real credentials collected or stored.
+
+## Integrated Filen installation staging
+
+- Official executable download and deployment connected.
+- Persistent profile creation connected.
+- Native backup service generation connected.
+- Combined disposable installation tested.
+- Existing staging contents protected.
+- Redundant download removed.
+- Native authentication commands prepared.
+- Production installation and activation remain disabled.
+- Mount-loss, real authentication and backup qualification pending.
