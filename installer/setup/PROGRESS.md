@@ -275,3 +275,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Development test prerequisites now include mtools.
 - Mounted boot partition writing remains unqualified.
 - Physical Raspberry Pi boot verification remains pending.
+
+## Independent dependency installation
+
+- Debian dependency installation no longer blocked
+  by missing Tailscale.
+- Tailscale repository setup remains separate.
+- Missing Debian dependencies still block completion.
+- Regression tests passed.
+- Actual privileged package installation remains
+  pending physical qualification.

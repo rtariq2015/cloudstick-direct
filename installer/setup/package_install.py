@@ -22,11 +22,6 @@ BASE = Path(__file__).resolve().parents[1]
 def authorized_commands(host, plan, approved):
     check_authorization(host, approved)
 
-    if plan["tailscale_setup_required"]:
-        raise InstallationBlocked(
-            "Tailscale requires separate repository setup"
-        )
-
     return dependency_commands(
         plan["debian_packages"]
     )
@@ -107,9 +102,14 @@ def install_packages():
 
     result = inspect_dependencies()
 
-    if result["missing_packages"]:
+    if result["debian_packages"]:
         raise InstallationBlocked(
-            "Some dependencies remain unavailable"
+            "Some Debian dependencies remain unavailable"
+        )
+
+    if result["tailscale_setup_required"]:
+        print(
+            "Tailscale remains pending separate setup"
         )
 
     print("PASS: Dependencies installed and verified")
@@ -141,15 +141,24 @@ def self_test():
     else:
         raise RuntimeError("Authorization bypass")
 
-    bad = dict(plan)
-    bad["tailscale_setup_required"] = True
+    pending = dict(plan)
+    pending["tailscale_setup_required"] = True
 
-    try:
-        authorized_commands(host, bad, True)
-    except InstallationBlocked:
-        print("PASS: Tailscale isolated")
-    else:
-        raise RuntimeError("Unexpected Tailscale installation")
+    commands = authorized_commands(
+        host, pending, True
+    )
+
+    if commands[-1][-1] != "mtools":
+        raise RuntimeError(
+            "Ordinary dependency installation blocked"
+        )
+
+    if any("tailscale" in c for c in commands):
+        raise RuntimeError(
+            "Unexpected Tailscale installation"
+        )
+
+    print("PASS: Debian dependencies independent of Tailscale")
 
     actual_host = inspect_host()
 
