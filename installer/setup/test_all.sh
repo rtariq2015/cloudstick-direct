@@ -3,6 +3,59 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
+# Optional integration capabilities.
+# Full qualification requires all capabilities.
+
+GUI_AVAILABLE=0
+FAT_AVAILABLE=1
+OPTIONAL_SKIPS=0
+
+if command -v xvfb-run >/dev/null 2>&1 &&
+   command -v Xvfb >/dev/null 2>&1 &&
+   command -v xauth >/dev/null 2>&1 &&
+   python3 -B -c 'import tkinter' >/dev/null 2>&1
+then
+    GUI_AVAILABLE=1
+fi
+
+for tool in mkfs.fat fsck.fat mcopy
+do
+    if ! command -v "$tool" >/dev/null 2>&1
+    then
+        FAT_AVAILABLE=0
+    fi
+done
+
+# Explicit development option to exercise
+# the headless test-runner path.
+
+if [ "${CLOUDSTICK_HEADLESS_TEST:-0}" = "1" ]
+then
+    GUI_AVAILABLE=0
+fi
+
+if [ "${CLOUDSTICK_NO_FAT_TEST:-0}" = "1" ]
+then
+    FAT_AVAILABLE=0
+fi
+
+run_gui_test() {
+    if [ "$GUI_AVAILABLE" = "1" ]
+    then
+        xvfb-run -a "$@"
+    else
+        echo "SKIP: GUI dependencies unavailable or disabled"
+        OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+    fi
+}
+
+echo "===== SOURCE PROVENANCE ====="
+python3 -B tests/test_provenance.py
+
+echo "===== BACKUP CATALOG ====="
+python3 -B tests/test_backup_catalog.py
+
+
 echo "===== PAYLOAD INTEGRITY ====="
 python3 -B installer/install.py verify
 
@@ -32,6 +85,7 @@ python3 -B installer/setup/admin.py self-test
 
 echo "===== GRAPHICAL INTEGRATION ====="
 
+if [ "$GUI_AVAILABLE" = "1" ]; then
 xvfb-run -a python3 -B - <<'PY'
 import sys
 sys.path.insert(0, "installer/setup")
@@ -89,6 +143,10 @@ try:
 finally:
     root.destroy()
 PY
+else
+    echo "SKIP: graphical integration unavailable"
+    OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+fi
 
 echo "===== USB BOOT CONFIGURATION ====="
 python3 -B installer/setup/boot_config.py self-test
@@ -136,7 +194,12 @@ echo "===== USB BOOT FILE WRITING ====="
 python3 -B installer/setup/boot_writer.py
 
 echo "===== FAT32 INTEGRATION ====="
-bash installer/setup/test_fat32.sh
+if [ "$FAT_AVAILABLE" = "1" ]; then
+    bash installer/setup/test_fat32.sh
+else
+    echo "SKIP: FAT32 integration dependencies unavailable"
+    OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+fi
 
 echo "===== TAILSCALE REPOSITORY ====="
 python3 -B installer/setup/tailscale_repository.py self-test
@@ -172,7 +235,7 @@ echo "===== PROTECTED BOOT INSTALLATION ====="
 python3 -B installer/setup/test_boot_install.py
 
 echo "===== ACTUAL INSTALLATION GUI ====="
-xvfb-run -a python3 -B installer/setup/test_install_gui.py
+run_gui_test python3 -B installer/setup/test_install_gui.py
 
 echo "===== POST-INSTALL QUALIFICATION ====="
 python3 -B installer/setup/test_post_install.py
@@ -193,13 +256,13 @@ echo "===== PROTECTED FUNNEL ACTIVATION ====="
 python3 -B installer/setup/test_funnel_activate.py
 
 echo "===== OPTIONAL CLOUD GUI ====="
-xvfb-run -a python3 -B installer/setup/test_cloud_gui.py
+run_gui_test python3 -B installer/setup/test_cloud_gui.py
 
 echo "===== WEBSITE ORIGIN INTEGRATION ====="
 python3 -B installer/setup/test_origin_integration.py
 
 echo "===== CONFIGURATION PERSISTENCE ====="
-xvfb-run -a python3 -B installer/setup/test_configuration_persistence.py
+run_gui_test python3 -B installer/setup/test_configuration_persistence.py
 
 echo "===== RESTRICTED CONSOLE LAUNCHER ====="
 python3 -B installer/setup/test_console_launcher.py
@@ -256,6 +319,19 @@ echo "===== GIT VALIDATION ====="
 git diff --check
 
 echo "========================================"
-echo "SUCCESS: Consolidated installer checks passed"
+if [ "$OPTIONAL_SKIPS" -gt 0 ]; then
+    echo "SUCCESS: Available installer checks passed"
+    echo "INCOMPLETE: Optional integration skips: $OPTIONAL_SKIPS"
+
+    if [ "${CLOUDSTICK_REQUIRE_FULL:-0}" = "1" ]; then
+        echo "FAIL: Full test coverage required"
+        exit 1
+    fi
+else
+    echo "SUCCESS: Consolidated installer checks passed"
+    echo "All optional integration groups executed"
+fi
+
+echo "Review individual unittest skips separately"
 echo "No installation operations performed"
 echo "========================================"

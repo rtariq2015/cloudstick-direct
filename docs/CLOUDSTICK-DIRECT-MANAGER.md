@@ -521,3 +521,41 @@ Tailscale must be connected and authorized on both
 ends for the intended private management workflow.
 
 No operational Raspberry Pi changes.
+
+## Step 121 independent audit corrections
+
+Pullfrog run: 48228300963
+Reviewed commit:
+8b8b8beffa295ddc0cdc98048a2b6dc7ebb8ff46
+
+Pullfrog reported:
+- No confirmed critical defects.
+- No confirmed high-severity defects.
+- Three medium findings.
+- Five low findings.
+- Two major implementation blockers.
+- 200 manager and agent tests passed.
+
+Corrections in Step 121:
+- M6.1: Reconcile the exact audited provisioner hash.
+- Preserve original export provenance.
+- M6.2: Lazy graphical imports and explicit
+  integration capability reporting.
+- M6.3: Portable synthetic stat_result fixtures.
+- Add provenance and backup catalog regressions
+  to consolidated installer checks.
+- Preserve strict full-suite execution option.
+
+Python 3.14 independent requalification remains
+required if the development laptop uses an older
+Python version.
+
+The headless test path is not physical headless
+Raspberry Pi installation qualification.
+
+Production integration, safe recovery continuation,
+low-severity findings, authenticated releases,
+and physical qualification remain pending.
+
+No production application payloads changed.
+No operational Raspberry Pi changes.

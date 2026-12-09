@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 
-import tkinter as tk
-from tkinter import ttk, messagebox
 from dataclasses import dataclass, asdict
-from tkinter import filedialog
 import json
 import os
 import stat
@@ -124,9 +121,25 @@ def parse_configuration(document):
     return config
 
 
+def load_graphical_dependencies():
+    global tk, ttk, messagebox, filedialog
+
+    try:
+        import tkinter as tk
+        from tkinter import ttk, messagebox
+        from tkinter import filedialog
+
+    except ImportError as error:
+        raise RuntimeError(
+            "Graphical setup requires python3-tk. "
+            "Headless self-tests remain available."
+        ) from error
+
+
 class Wizard:
 
     def __init__(self, root):
+        load_graphical_dependencies()
         self.root = root
         self.index = 0
         self.simulation_result = None
@@ -1279,6 +1292,11 @@ def main():
     if args.self_test:
         self_test()
         return
+
+    try:
+        load_graphical_dependencies()
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from None
 
     try:
         root = tk.Tk()

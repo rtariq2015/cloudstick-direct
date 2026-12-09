@@ -775,3 +775,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fifteen focused regression tests.
 - No live network connections during tests.
 - No operational Raspberry Pi changes.
+
+## Step 121 - Pullfrog audit corrections
+
+- Exact Step 120 audit findings reviewed.
+- Three medium findings addressed in source.
+- Original source provenance retained.
+- Provenance regression added to test runner.
+- Backup catalog regression added to test runner.
+- Headless configuration self-test supported.
+- Optional integration skips reported explicitly.
+- Full test-suite mode retained.
+- No production payload changes.
+- No operational Raspberry Pi changes.
