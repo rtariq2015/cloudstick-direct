@@ -253,6 +253,24 @@ def execute(operation, folder=None):
             "install_tailscale()",
         ]]
 
+    elif operation == "activate-funnel":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Funnel activation takes no destination"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from tailscale_activate import activate_funnel; "
+            "activate_funnel()",
+        ]]
+
     elif operation == "activate-filen":
         if folder is not None:
             raise InstallationBlocked(
@@ -386,6 +404,7 @@ def execute(operation, folder=None):
             "configure-filen",
             "authenticate-filen",
             "activate-filen",
+            "activate-funnel",
         ):
             if os.path.lexists(RECOVERY_PATHS[1]):
                 raise InstallationBlocked(
@@ -477,6 +496,7 @@ def main():
             "configure-filen",
             "authenticate-filen",
             "activate-filen",
+            "activate-funnel",
         ),
     )
 

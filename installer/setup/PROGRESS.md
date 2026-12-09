@@ -534,3 +534,17 @@ Previous verified GitHub checkpoint: 8951d20.
 - Public Funnel activation remains disabled.
 - Physical account login and remote website qualification
   remain pending.
+
+## Protected Tailscale Funnel activation candidate
+
+- Explicit public synthetic-test authorization required.
+- Fixed HTTPS forwarding to protected website port 8091.
+- Maintenance port 8092 excluded.
+- Existing Tailscale routes protected.
+- Expected route configuration checked.
+- Unauthenticated HTTP 401 challenge required.
+- Persistent activation-attempt marker prevents blind retries.
+- Failed activation attempts targeted Funnel removal.
+- External authenticated downloads, full route schema,
+  website-origin consistency and reboot remain unqualified.
+- Production public exposure not approved.

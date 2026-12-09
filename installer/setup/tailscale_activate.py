@@ -151,3 +151,277 @@ def select_website_origin():
     print("Public Funnel remains disabled")
 
     return origin
+
+
+FUNNEL_TARGET = "http://127.0.0.1:8091"
+
+
+def funnel_command():
+    return [
+        BINARY,
+        "funnel",
+        "--bg",
+        "--https=443",
+        FUNNEL_TARGET,
+    ]
+
+
+def funnel_stop_command():
+    return funnel_command() + ["off"]
+
+
+def verify_protected_website(origin):
+    import urllib.request
+    import urllib.error
+
+    class NoRedirect(
+        urllib.request.HTTPRedirectHandler
+    ):
+        def redirect_request(
+            self, req, fp, code, msg, headers, newurl
+        ):
+            return None
+
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        NoRedirect(),
+    )
+
+    request = urllib.request.Request(
+        origin + "/",
+        method="GET",
+    )
+
+    try:
+        with opener.open(request, timeout=15):
+            raise TailscaleActivationBlocked(
+                "Website accepted unauthenticated access"
+            )
+
+    except urllib.error.HTTPError as error:
+        with error:
+            if error.code != 401:
+                raise TailscaleActivationBlocked(
+                    "Expected HTTP 401 authentication challenge"
+                )
+
+
+def verify_funnel_route(origin, data):
+    from urllib.parse import urlsplit
+
+    hostname = urlsplit(origin).hostname
+    endpoint = hostname + ":443"
+
+    if not isinstance(data, dict):
+        raise TailscaleActivationBlocked(
+            "Invalid Funnel configuration"
+        )
+
+    tcp = data.get("TCP")
+    web = data.get("Web")
+    allowed = data.get("AllowFunnel")
+
+    if tcp != {"443": {"HTTPS": True}}:
+        raise TailscaleActivationBlocked(
+            "Unexpected Funnel listener"
+        )
+
+    expected_web = {
+        endpoint: {
+            "Handlers": {
+                "/": {
+                    "Proxy": FUNNEL_TARGET
+                }
+            }
+        }
+    }
+
+    if web != expected_web:
+        raise TailscaleActivationBlocked(
+            "Unexpected Funnel proxy destination"
+        )
+
+    if allowed != {endpoint: True}:
+        raise TailscaleActivationBlocked(
+            "Unexpected public exposure configuration"
+        )
+
+
+def activate_funnel():
+    import os
+    import sys
+    import time
+    import json
+    from pathlib import Path
+
+    from privileged_helper import verify_trusted_tree
+
+    from filen_activate import (
+        verify_local_installation,
+        check_root_directory,
+    )
+
+    if os.geteuid() != 0:
+        raise TailscaleActivationBlocked(
+            "Administrator privileges required"
+        )
+
+    if not sys.flags.isolated:
+        raise TailscaleActivationBlocked(
+            "Isolated Python execution required"
+        )
+
+    if Path(__file__).resolve().parent != Path(
+        "/usr/lib/cloudstick-installer/setup"
+    ):
+        raise TailscaleActivationBlocked(
+            "Trusted installer required"
+        )
+
+    verify_trusted_tree()
+    verify_local_installation()
+    require_empty_routes()
+
+    origin = verified_origin(read_status())
+
+    verify_protected_website(
+        "http://127.0.0.1:8091"
+    )
+
+    print("Public HTTPS test access")
+    print("Website:", origin)
+    print("Forwarding:", FUNNEL_TARGET)
+    print("Maintenance port 8092 is not forwarded.")
+    print("Anyone on the internet can reach this URL.")
+    print("Website authentication remains required.")
+    print("Use synthetic test files only.")
+    print("Funnel can persist after reboot.")
+
+    if input(
+        "Type ENABLE-PUBLIC-TEST-WEBSITE: "
+    ).strip() != "ENABLE-PUBLIC-TEST-WEBSITE":
+        raise TailscaleActivationBlocked(
+            "Public exposure not authorized"
+        )
+
+    verify_local_installation()
+    require_empty_routes()
+
+    if verified_origin(read_status()) != origin:
+        raise TailscaleActivationBlocked(
+            "Tailscale hostname changed"
+        )
+
+    verify_protected_website(
+        "http://127.0.0.1:8091"
+    )
+
+    # This checkpoint is separate from local installation.
+    # A failed activation must not permit blind retries.
+    directory = Path(
+        "/var/lib/cs-direct-installer-state"
+    )
+
+    check_root_directory(directory)
+
+    marker = directory / "funnel-attempt"
+
+    fd = os.open(
+        marker,
+        os.O_WRONLY
+        | os.O_CREAT
+        | os.O_EXCL
+        | os.O_NOFOLLOW,
+        0o600,
+    )
+
+    with os.fdopen(fd, "w") as handle:
+        handle.write("PUBLIC_TEST_AUTHORIZED\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+    directory_fd = os.open(
+        directory,
+        os.O_RDONLY
+        | os.O_DIRECTORY
+        | os.O_NOFOLLOW,
+    )
+
+    try:
+        os.fsync(directory_fd)
+    finally:
+        os.close(directory_fd)
+
+    try:
+        subprocess.run(
+            funnel_command(),
+            cwd="/",
+            env=ENVIRONMENT,
+            check=True,
+            timeout=300,
+        )
+
+        result = subprocess.run(
+            [
+                BINARY,
+                "funnel",
+                "status",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=15,
+            env=ENVIRONMENT,
+        )
+
+        verify_funnel_route(
+            origin,
+            json.loads(result.stdout),
+        )
+
+        verified = False
+
+        for attempt in range(3):
+            try:
+                verify_protected_website(origin)
+                verified = True
+                break
+
+            except Exception:
+                if attempt < 2:
+                    time.sleep(5)
+
+        if not verified:
+            raise TailscaleActivationBlocked(
+                "Public authentication challenge not verified"
+            )
+
+    except BaseException:
+        try:
+            subprocess.run(
+                funnel_stop_command(),
+                cwd="/",
+                env=ENVIRONMENT,
+                check=True,
+                timeout=30,
+            )
+
+            require_empty_routes()
+
+            print("Funnel removal verified")
+
+        except Exception:
+            print(
+                "WARNING: Public exposure state unknown. "
+                "Manual local review required.",
+                file=sys.stderr,
+            )
+
+        raise
+
+    print("PASS: Expected HTTPS proxy configured")
+    print("PASS: HTTP authentication challenge verified")
+    print("Public test URL:", origin)
+    print("External authenticated download testing remains required")
+    print("Production exposure is not approved")

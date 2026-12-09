@@ -189,6 +189,9 @@ python3 -B installer/setup/test_filen_enable.py
 echo "===== NATIVE TAILSCALE ACTIVATION ====="
 python3 -B installer/setup/test_tailscale_activate.py
 
+echo "===== PROTECTED FUNNEL ACTIVATION ====="
+python3 -B installer/setup/test_funnel_activate.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
