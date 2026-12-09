@@ -193,3 +193,11 @@ Previous verified GitHub checkpoint: 8951d20.
 - Packaged graphical application tested after extraction.
 - No privileged installation enabled.
 - Actual Raspberry Pi package installation remains pending.
+
+## Restricted installation helper
+
+- Actual read-only provisioning execution connected.
+- Shared folder configuration passed to original engine.
+- Invalid configuration rejected.
+- Root execution deliberately disabled.
+- Privileged installation and OS authorization pending.
