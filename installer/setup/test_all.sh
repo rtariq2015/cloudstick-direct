@@ -106,6 +106,9 @@ python3 -B installer/setup/filen_service.py self-test
 echo "===== FILEN DEPLOYMENT ====="
 python3 -B installer/setup/filen_deploy.py self-test
 
+echo "===== FILEN PROFILE ====="
+python3 -B installer/setup/filen_profile.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

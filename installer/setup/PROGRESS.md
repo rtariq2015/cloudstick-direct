@@ -120,3 +120,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Modified executable rejected.
 - Protected system installation and authentication pending.
 - No production device modified.
+
+## Persistent Filen profile
+
+- Private profile directories implemented.
+- Directory ownership and permissions validated.
+- Existing profile protected against replacement.
+- Synthetic synchronization history preserved.
+- No account credentials created or stored.
+- Real profile creation as the Pi user remains pending.
+- Authentication and backup activation remain pending.
