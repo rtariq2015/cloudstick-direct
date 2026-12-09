@@ -55,6 +55,10 @@ EVENT_CODES = {
     "OPERATION_VERIFIED",
     "OPERATION_COMPLETED",
     "OPERATION_FAILED",
+    "REPAIR_BLOCKED",
+    "REPAIR_STARTED",
+    "REPAIR_VERIFIED",
+    "REPAIR_FAILED",
 } | DIAGNOSTIC_EVENTS
 
 TRANSITIONS = {
@@ -445,6 +449,42 @@ class OperationStore:
             )
 
         return self.get(operation_id)
+
+    def record_recovery(
+        self,
+        operation_id,
+        component,
+        code,
+    ):
+        if code not in {
+            "REPAIR_BLOCKED",
+            "REPAIR_STARTED",
+            "REPAIR_VERIFIED",
+            "REPAIR_FAILED",
+        }:
+            raise OperationBlocked(
+                "Invalid recovery event"
+            )
+
+        with self.transaction() as db:
+            record = self.read(
+                db, operation_id
+            )
+
+            if (
+                record["state"]
+                != "RECOVERY_REQUIRED"
+            ):
+                raise OperationBlocked(
+                    "Recovery state required"
+                )
+
+            self.event(
+                db,
+                operation_id,
+                component,
+                code,
+            )
 
     def reserve_retry(self, operation_id):
         with self.transaction() as db:

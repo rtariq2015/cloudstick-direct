@@ -694,3 +694,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Thirteen focused diagnostic regression tests.
 - No automatic repairs executed.
 - No operational Raspberry Pi changes.
+
+## Step 114 - Controlled component recovery
+
+- Independent recovery engine.
+- Diagnostic-based repair eligibility.
+- Mandatory preflight before repair.
+- Persistent bounded retry accounting.
+- Explicit repair verification.
+- Recovery history integration.
+- Fourteen focused synthetic regression tests.
+- No production repair handlers enabled.
+- No operational Raspberry Pi changes.

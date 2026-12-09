@@ -231,6 +231,9 @@ python3 -B installer/agent/test_coordinator.py
 echo "===== STRUCTURED ERROR DIAGNOSTICS ====="
 python3 -B installer/agent/test_diagnostics.py
 
+echo "===== CONTROLLED RECOVERY ENGINE ====="
+python3 -B installer/agent/test_recovery_engine.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

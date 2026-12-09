@@ -286,3 +286,26 @@ Production handlers must provide verified failure codes.
 Automatic repairs, interrupted-worker diagnostics,
 resource measurements, command exit-code collection,
 log retention and detailed report export remain pending.
+
+## Controlled component recovery
+
+Step 114 introduces separate recovery handlers.
+
+- Recovery requires a recognized diagnostic reason.
+- Only registered eligible repair handlers are used.
+- Fresh preflight is required before every attempt.
+- Retry reservations persist across restarts.
+- Maximum two attempts per operation.
+- Failed repairs stop and require fresh review.
+- Successful repair must be explicitly verified.
+- Verified repairs are not repeated automatically.
+- Raw exception text is excluded from records.
+- Concurrent execution is blocked.
+
+Repair verification does not establish installation
+completion or authorize continuation.
+
+Production repair handlers, durable recovery-attempt
+reconciliation after worker interruption, explicit
+retry approval, interrupted-stage verification,
+and safe continuation remain pending.
