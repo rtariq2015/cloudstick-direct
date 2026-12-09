@@ -60,13 +60,14 @@ def validate_metadata(mode, uid, directory=False):
 
 
 def verify_trusted_helper():
-    helper = TRUSTED_ROOT / "admin-helper.py"
+    helper = TRUSTED_ROOT / "setup" / "admin_helper.py"
 
     paths = (
         Path("/"),
         Path("/usr"),
         Path("/usr/lib"),
         TRUSTED_ROOT,
+        TRUSTED_ROOT / "setup",
         helper,
     )
 
