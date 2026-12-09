@@ -160,6 +160,12 @@ python3 -B installer/setup/test_recovery_collision.py
 echo "===== RECOVERY GUARD ====="
 python3 -B installer/setup/test_recovery_guard.py
 
+echo "===== USB BOOT READINESS ====="
+python3 -B installer/setup/boot_readiness.py
+
+echo "===== USB BOOT INTEGRATION ====="
+python3 -B installer/setup/test_boot_integration.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

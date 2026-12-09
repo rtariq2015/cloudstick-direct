@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from engine import inspect_host
+from boot_readiness import inspect_boot_readiness
 from recovery import (
     save_checkpoint,
     load_checkpoint,
@@ -87,7 +88,18 @@ def run_checkpointed_sequence(
         )
 
 
+def require_boot_readiness():
+    result = inspect_boot_readiness()
+
+    if result.get("ready") is not True:
+        raise LocalInstallBlocked(
+            "USB boot readiness failed: "
+            + result.get("state", "UNKNOWN")
+        )
+
+
 def verify_core_readiness():
+    require_boot_readiness()
     report = inspect_host()
 
     if not report["eligible_for_prepare"]:
@@ -163,6 +175,8 @@ def install_local(folder):
         raise LocalInstallBlocked(
             "USB boot configuration must be completed first"
         )
+
+    require_boot_readiness()
 
     provision["physical_console"]()
     provision["detached"](allow_no_udc=True)

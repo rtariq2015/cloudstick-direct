@@ -412,3 +412,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Production deployment remains unapproved.
 - Automatic boot writing, graphical authorization,
   account activation and physical qualification remain pending.
+
+## Integrated USB boot readiness
+
+- Seven boot readiness tests passed.
+- Stronger readiness checks connected to local installation.
+- Missing or ambiguous boot configurations block installation.
+- USB controller readiness checked before preparation.
+- Boot integration regression tests passed.
+- Actual boot configuration writing and reboot handling pending.
+- Production deployment not approved.
