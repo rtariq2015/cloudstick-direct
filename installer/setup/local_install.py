@@ -73,6 +73,7 @@ def run_checkpointed_sequence(
     tailscale_step,
     prepare_step,
     commission_step,
+    *, postconditions=None,
 ):
     if load_checkpoint(directory) is not None:
         raise LocalInstallBlocked(
@@ -85,6 +86,12 @@ def run_checkpointed_sequence(
         prepare_step, commission_step,
     )
 
+    if postconditions is not None and (
+        set(postconditions) != {name for name, _ in stages}
+        or not all(callable(check) for check in postconditions.values())
+    ):
+        raise LocalInstallBlocked("Complete postcondition map required")
+
     for stage, operation in stages:
         save_checkpoint(
             directory, stage, "IN_PROGRESS"
@@ -92,6 +99,8 @@ def run_checkpointed_sequence(
 
         try:
             operation()
+            if postconditions is not None:
+                postconditions[stage]()
         except BaseException:
             save_checkpoint(
                 directory, stage, "FAILED"
@@ -279,6 +288,10 @@ def install_local(folder, tailscale_mode=None):
     finally:
         os.close(fd)
 
+    from local_postconditions import (
+        verify_dependencies, verify_tailscale_client, verify_provisioned,
+    )
+
     run_checkpointed_sequence(
         checkpoint,
         folder,
@@ -288,6 +301,14 @@ def install_local(folder, tailscale_mode=None):
             selected_folder, tailscale_mode
         ),
         commission_local,
+        postconditions={
+            "dependencies": verify_dependencies,
+            "tailscale": verify_tailscale_client,
+            "prepare": lambda: verify_provisioned("PREPARED", folder, tailscale_mode),
+            "commission": lambda: verify_provisioned(
+                "LOCAL_COMMISSIONED", folder, tailscale_mode
+            ),
+        },
     )
 
     print("Local installation sequence completed")

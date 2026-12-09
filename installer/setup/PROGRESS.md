@@ -1020,3 +1020,15 @@ No package installed or authorized.
 - H5.2 addressed at development coordinator level; actual local checkpoint
   recovery and privileged integration remain open.
 - Working Pi untouched.
+
+## Step 136 - Original local execution postconditions
+
+- Wire real read-only postconditions into the existing protected local installer.
+- Dependency and Tailscale executable checks; preparation/commissioning record,
+  trusted payload hashes, USB image metadata, HTTP and mount checks.
+- Checkpoint advances only after the stage postcondition returns successfully.
+- Eleven tests using disposable files and synthetic execution callbacks.
+- Full regressions and actual package preflight rerun.
+- No new remote privileges or bypass of existing local console safeguards.
+- Live postcondition behavior and hardware remain unqualified.
+- No operational Raspberry Pi changes.
