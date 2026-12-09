@@ -253,3 +253,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Actual package installation remains unqualified.
 - Missing Tailscale requires separate repository setup.
 - Production deployment not approved.
+
+## USB boot file-writing qualification
+
+- Boot configuration writing tested in disposable storage.
+- Original configuration backup preserved.
+- Updated configuration verified.
+- Existing backup replacement blocked.
+- Symbolic links rejected.
+- Production boot path explicitly blocked.
+- Real Raspberry Pi FAT boot partition qualification pending.
+- Production boot writing and reboot integration pending.

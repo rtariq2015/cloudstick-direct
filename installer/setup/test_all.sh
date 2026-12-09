@@ -130,6 +130,9 @@ python3 -B installer/setup/test_core_install.py
 echo "===== DEPENDENCY DISPATCH ====="
 python3 -B installer/setup/test_dependency_dispatch.py
 
+echo "===== USB BOOT FILE WRITING ====="
+python3 -B installer/setup/boot_writer.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
