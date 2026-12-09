@@ -195,6 +195,9 @@ python3 -B installer/setup/test_funnel_activate.py
 echo "===== OPTIONAL CLOUD GUI ====="
 xvfb-run -a python3 -B installer/setup/test_cloud_gui.py
 
+echo "===== WEBSITE ORIGIN INTEGRATION ====="
+python3 -B installer/setup/test_origin_integration.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

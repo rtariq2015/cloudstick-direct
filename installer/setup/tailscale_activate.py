@@ -247,6 +247,72 @@ def verify_funnel_route(origin, data):
         )
 
 
+def require_matching_installed_origin(origin, record):
+    if not isinstance(record, dict):
+        raise TailscaleActivationBlocked(
+            "Invalid installation record"
+        )
+
+    if record.get("state") != "LOCAL_COMMISSIONED":
+        raise TailscaleActivationBlocked(
+            "Local installation not completed"
+        )
+
+    if record.get("origin") != origin:
+        raise TailscaleActivationBlocked(
+            "Installed website origin does not match "
+            "the connected Tailscale hostname"
+        )
+
+
+def verify_installed_origin(origin):
+    import os
+    import stat
+    from pathlib import Path
+
+    directory = Path("/var/lib/cloudstick-provision")
+
+    for path in (
+        Path("/"),
+        Path("/var"),
+        Path("/var/lib"),
+        directory,
+    ):
+        info = path.lstat()
+
+        if (
+            not stat.S_ISDIR(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & 0o022
+        ):
+            raise TailscaleActivationBlocked(
+                "Unsafe installation record directory"
+            )
+
+    fd = os.open(
+        directory / "state.json",
+        os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+    )
+
+    with os.fdopen(fd, "r") as handle:
+        info = os.fstat(handle.fileno())
+
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & 0o077
+            or info.st_nlink != 1
+            or info.st_size > 1048576
+        ):
+            raise TailscaleActivationBlocked(
+                "Unsafe installation record"
+            )
+
+        record = json.load(handle)
+
+    require_matching_installed_origin(origin, record)
+
+
 def activate_funnel():
     import os
     import sys
@@ -283,6 +349,7 @@ def activate_funnel():
     require_empty_routes()
 
     origin = verified_origin(read_status())
+    verify_installed_origin(origin)
 
     verify_protected_website(
         "http://127.0.0.1:8091"
@@ -315,6 +382,8 @@ def activate_funnel():
     verify_protected_website(
         "http://127.0.0.1:8091"
     )
+
+    verify_installed_origin(origin)
 
     # This checkpoint is separate from local installation.
     # A failed activation must not permit blind retries.

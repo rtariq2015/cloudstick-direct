@@ -562,3 +562,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Physical-console authorization retained.
 - Automatic privileged GUI execution remains pending.
 - Production deployment remains unapproved.
+
+## Consolidated installer correction: website origin
+
+- Existing provisioning journal reused.
+- Recorded website origin must match connected Tailscale hostname.
+- Placeholder and mismatched hostnames rejected.
+- Origin checked before and after public exposure authorization.
+- Incomplete commissioning records rejected.
+- Existing website configuration not modified.
+- Installed source consistency and physical qualification pending.
