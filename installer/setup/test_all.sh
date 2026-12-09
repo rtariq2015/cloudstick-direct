@@ -118,6 +118,9 @@ python3 -B installer/setup/tailscale_setup.py self-test
 echo "===== INSTALLATION HELPER ====="
 python3 -B installer/setup/admin_helper.py self-test
 
+echo "===== INSTALLATION HELPER ====="
+python3 -B installer/setup/admin_helper.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

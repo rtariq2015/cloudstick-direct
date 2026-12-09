@@ -201,3 +201,11 @@ Previous verified GitHub checkpoint: 8951d20.
 - Invalid configuration rejected.
 - Root execution deliberately disabled.
 - Privileged installation and OS authorization pending.
+
+## Restricted installation helper
+
+- Actual read-only provisioning execution connected.
+- Shared folder configuration passed to original engine.
+- Invalid configuration rejected.
+- Root execution deliberately disabled.
+- Privileged installation and OS authorization pending.
