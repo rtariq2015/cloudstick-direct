@@ -391,3 +391,12 @@ Previous verified GitHub checkpoint: 8951d20.
 - No automatic deletion of recovery information.
 - Automatic resume and recovery operations remain pending.
 - Production execution remains unqualified.
+
+## Graphical real installation planning
+
+- Review screen connected to actual provisioning engine.
+- Selected USB folder passed to the real provisioner.
+- Unsupported laptop correctly rejected.
+- Actual read-only installation plan displayed.
+- Privileged graphical execution remains pending.
+- Production deployment not approved.

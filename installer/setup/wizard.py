@@ -14,6 +14,7 @@ sys.path.insert(
 
 from provision import shared_folder_value
 from engine import inspect_host
+from admin_helper import execute_read_only_plan
 from dependencies import inspect_dependencies
 from filen_service import validate_destination
 from tailscale_setup import inspect_tailscale
@@ -506,6 +507,12 @@ class Wizard:
             ):
                 self.paragraph(line)
 
+            ttk.Button(
+                self.content,
+                text="Verify actual installation plan",
+                command=self.verify_installation_plan
+            ).pack(anchor="w", pady=10)
+
         elif self.index == 9:
             self.paragraph(
                 "Installation simulation"
@@ -556,6 +563,48 @@ class Wizard:
             self.simulation_status.pack(
                 anchor="w", pady=5
             )
+
+    def verify_installation_plan(self):
+        try:
+            c = self.config()
+            validate(c)
+
+            result = execute_read_only_plan(c.folder)
+
+            self.plan_output = result
+
+            window = tk.Toplevel(self.root)
+            window.title("Actual installation plan")
+            window.geometry("700x500")
+
+            output = tk.Text(
+                window,
+                wrap="word",
+                font=("Monospace", 10)
+            )
+
+            output.pack(
+                fill="both",
+                expand=True,
+                padx=15,
+                pady=15
+            )
+
+            output.insert("1.0", result)
+            output.configure(state="disabled")
+
+            ttk.Button(
+                window,
+                text="Close",
+                command=window.destroy
+            ).pack(pady=10)
+
+        except Exception as error:
+            messagebox.showerror(
+                "Installation plan unavailable",
+                str(error)
+            )
+
 
     def run_simulation(self):
         c = self.config()
