@@ -942,3 +942,16 @@ No package installed or authorized.
 - Production trust, device identity source, root-owned custody, runtime
   reconciliation, real installation handlers and background worker still pending.
 - No operational Raspberry Pi changes.
+
+## Step 130 - Independent background preflight
+
+- Detached unprivileged worker executes actual authenticated package preflight.
+- Durable job state independent of installation state.
+- Real subprocess launcher-exit integration with actual package and signature.
+- Eight state tests and one package integration test.
+- Interrupted running jobs require review; no automatic repetition.
+- No systemd hosting, actual privileged installation, reboot continuation,
+  production trust or remote-device qualification yet.
+- Caller-supplied trust and same-user database remain development only.
+- Original console guards and application payload preserved.
+- Working Pi untouched.

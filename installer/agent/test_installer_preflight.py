@@ -132,5 +132,35 @@ class Integration(unittest.TestCase):
         self.assertEqual(self.store.get(self.op)["state"], "QUEUED")
 
 
+    def test_detached_real_preflight_after_launcher_exit(self):
+        import time
+        from background_worker import BackgroundPreflight
+        worker = BackgroundPreflight(self.store)
+        worker.submit(self.op, self.received, self.raw, self.sig,
+                      self.key, "0.5.0~dev1", COMMIT)
+        # A separate launcher exits immediately after spawning the worker.
+        code = (
+            "import sys;sys.path.insert(0,sys.argv[1]);"
+            "from operation_store import OperationStore;"
+            "from background_worker import BackgroundPreflight;"
+            "BackgroundPreflight(OperationStore(sys.argv[2])).launch(sys.argv[3])"
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-B", "-c", code,
+             str(ROOT / "agent"), str(self.store.directory), self.op],
+            check=True, timeout=15,
+        )
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            status = worker.status(self.op)
+            if status["state"] not in {"QUEUED", "RUNNING"}:
+                break
+            time.sleep(0.1)
+        self.assertEqual(status["state"], "PREFLIGHT_COMPLETE")
+        self.assertFalse(status["host_ready"])
+        self.assertFalse(status["installation_performed"])
+        self.assertEqual(self.store.get(self.op)["state"], "QUEUED")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
