@@ -351,6 +351,9 @@ python3 -B installer/agent/test_device_trust.py
 echo "===== INDEPENDENTLY SIGNED INSTALLATION REQUEST ====="
 python3 -B installer/agent/test_trusted_request.py
 
+echo "===== DURABLE SIGNED JOB ADMISSION ====="
+python3 -B installer/agent/test_job_admission.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

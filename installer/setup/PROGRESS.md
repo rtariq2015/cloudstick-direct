@@ -1056,3 +1056,15 @@ No package installed or authorized.
 - Root-owned nonce consumption, permanent trust provisioning and privileged
   execution remain pending. User-owned SQLite is not root authorization.
 - No physical Pi changes or remote connection.
+
+## Step 139 - Durable signed background job admission
+
+- Independently validate signed request before admitting a job.
+- Stage checksum-verified package in private custody.
+- Atomically persist unique operation and nonce; reject concurrent jobs.
+- Preserve consumed nonce and require review after interruption.
+- Fixed protected root entry point; never create host trust directories.
+- Nine local fixture tests, full regressions and package preflight.
+- Admission only: privileged installation worker execution, root deployment,
+  durable execution parameters and safe console/authentication integration
+  remain pending. No Pi changes.
