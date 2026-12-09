@@ -11,6 +11,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from operation_store import OperationBlocked
+from operating_mode import validate_mode
 
 
 @dataclass(frozen=True)
@@ -20,8 +21,11 @@ class InstallationPlan:
     enable_filen: bool = False
     enable_tailscale: bool = False
     filen_destination: str = ""
+    operating_mode: str = "preserve"
 
     def __post_init__(self):
+        validate_mode(self.operating_mode)
+
         if (
             not isinstance(
                 self.release_sha256, str
@@ -110,7 +114,7 @@ class InstallationPlan:
     def serialize(self):
         return json.dumps(
             {
-                "schema_version": 1,
+                "schema_version": 2,
                 "configuration": asdict(self),
             },
             sort_keys=True,
@@ -143,7 +147,7 @@ class InstallationPlan:
                 }
                 or type(data["schema_version"])
                 is not int
-                or data["schema_version"] != 1
+                or data["schema_version"] != 2
             ):
                 raise ValueError(
                     "Unknown plan schema"
@@ -163,6 +167,7 @@ class InstallationPlan:
                     "enable_filen",
                     "enable_tailscale",
                     "filen_destination",
+                    "operating_mode",
                 }
             ):
                 raise ValueError(

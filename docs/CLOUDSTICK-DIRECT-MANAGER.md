@@ -400,3 +400,39 @@ production administrator authorization and binding
 staged artifacts to execution remain pending.
 
 No operational Raspberry Pi changes.
+
+## Desktop and headless operating environments
+
+Owner requirement introduced after Step 117.
+
+One unified CloudStick installer shall support:
+
+- Preserve existing environment (default).
+- Desktop mode.
+- Headless mode.
+- Remote SSH management in either environment.
+- Independent USB, website, Filen and Tailscale services.
+- Detection of installed graphical environments.
+- Separate boot-target and runtime-state reporting.
+- Resource assessment in both environments.
+- Safe mode switching through maintenance management.
+- Explicit authorization for environment changes.
+- Preservation of files and configuration.
+- Verified rollback of supported mode changes.
+- No automatic removal of desktop packages.
+- No automatic reboot without an approved safe boundary.
+
+Step 118 implements persistent operating-mode
+selection and read-only environment policy.
+
+Installation plan schema is now version 2.
+Version 1 plans require review instead of silent
+migration or execution.
+
+Desktop installation, actual environment detection,
+graphical mode switching, runtime verification,
+service independence qualification, GUI selection,
+resource thresholds and rollback integration remain
+pending.
+
+No operating system configuration changes performed.

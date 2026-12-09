@@ -243,6 +243,9 @@ python3 -B installer/agent/test_package_integrity.py
 echo "===== PROTECTED PACKAGE STAGING ====="
 python3 -B installer/agent/test_package_staging.py
 
+echo "===== DESKTOP AND HEADLESS POLICY ====="
+python3 -B installer/agent/test_operating_mode.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

@@ -741,3 +741,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fourteen focused regression tests.
 - No packages executed.
 - No operational Raspberry Pi changes.
+
+## Step 118 - Desktop and headless support
+
+- Owner-requested dual-environment support.
+- Preserve existing environment by default.
+- Separate operating-mode policy module.
+- Persistent installation mode selection.
+- Installation plan schema version 2.
+- Explicit approval required for mode changes.
+- Identical core feature selection in both modes.
+- Seventeen focused regression tests.
+- No operating system modifications.
+- No operational Raspberry Pi changes.
