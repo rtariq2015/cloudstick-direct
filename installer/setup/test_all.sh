@@ -174,6 +174,9 @@ python3 -B installer/setup/test_boot_install.py
 echo "===== ACTUAL INSTALLATION GUI ====="
 xvfb-run -a python3 -B installer/setup/test_install_gui.py
 
+echo "===== POST-INSTALL QUALIFICATION ====="
+python3 -B installer/setup/test_post_install.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

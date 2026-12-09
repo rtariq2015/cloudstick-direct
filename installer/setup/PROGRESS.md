@@ -469,3 +469,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - No automatic privileged execution from GUI.
 - Cloud account activation remains pending.
 - Physical installation qualification remains pending.
+
+## Post-installation qualification
+
+- Completed local commissioning can be distinguished
+  from interrupted installation.
+- Incomplete and failed installation records rejected.
+- Original installation recovery guard retained.
+- Optional cloud activation not yet enabled.
+- Live installation verification still required before
+  authorizing cloud services.

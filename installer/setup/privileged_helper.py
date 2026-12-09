@@ -158,6 +158,29 @@ def check_recovery_state():
             )
 
 
+def require_completed_local_installation(
+    directory,
+    load_record,
+):
+    record = load_record(directory)
+
+    if not isinstance(record, dict):
+        raise InstallationBlocked(
+            "Completed local installation required"
+        )
+
+    if (
+        record.get("stage") != "commission"
+        or record.get("state") != "COMPLETED"
+    ):
+        raise InstallationBlocked(
+            "Local installation is incomplete. "
+            "Recovery review required."
+        )
+
+    return record
+
+
 def execute(operation, folder=None):
     if os.geteuid() != 0:
         raise InstallationBlocked(
