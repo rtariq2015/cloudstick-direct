@@ -1099,3 +1099,13 @@ No package installed or authorized.
 - Ten focused tests, full regressions and package preflight.
 - Physical boot-mode switching and remote execution remain unqualified.
 - Working Pi untouched.
+
+## Step 143 - Verified interactive SSH and SFTP sessions
+
+- Reuse the enrolled host identity and explicit local/private Tailscale route.
+- Interactive terminal and native SFTP client; no automatic sudo or forwarding.
+- Trust file remains available for the duration of the child process.
+- SFTP permissions follow the SSH account, not an application sandbox.
+- Nine focused mock-transport tests, full regression and package preflight.
+- CLI entry point only; graphical file manager, live transport and actual
+  remote installation remain unqualified. No working Pi changes.

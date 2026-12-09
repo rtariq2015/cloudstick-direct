@@ -363,6 +363,9 @@ run_gui_test python3 -B installer/setup/test_cloud_configuration.py
 echo "===== DESKTOP AND HEADLESS SELECTION ====="
 run_gui_test python3 -B installer/setup/test_boot_mode_selection.py
 
+echo "===== VERIFIED INTERACTIVE SESSIONS ====="
+python3 -B installer/manager/test_remote_session.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
