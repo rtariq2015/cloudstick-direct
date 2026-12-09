@@ -340,3 +340,32 @@ reboot boundary before USB provisioning.
 Real production handlers, package transfer,
 authenticated authorization, persistent systemd
 execution and stage continuation remain pending.
+
+## Installation package integrity
+
+Step 116 introduces streaming package verification.
+
+- Expected package size checked.
+- SHA-256 checksum verified.
+- Incomplete and corrupted packages rejected.
+- Symbolic links and hardlinks rejected.
+- Unsafe file permissions rejected.
+- File modification during verification detected.
+- File replacement during verification detected.
+- Bounded 256 KiB streaming read buffer.
+- Maximum package size of 512 MiB.
+- Structured diagnostic failures.
+- No package execution.
+
+Verification requires an independently trusted
+expected checksum and size.
+
+Checksum verification alone does not authenticate
+a software publisher.
+
+Production package transfer, authenticated release
+manifests, protected staging custody, and binding
+the verified artifact to actual execution remain
+pending.
+
+No operational Raspberry Pi changes.

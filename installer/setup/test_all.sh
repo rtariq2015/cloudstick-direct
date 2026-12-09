@@ -237,6 +237,9 @@ python3 -B installer/agent/test_recovery_engine.py
 echo "===== PERSISTENT INSTALLATION PLANS ====="
 python3 -B installer/agent/test_installation_plan.py
 
+echo "===== INSTALLATION PACKAGE INTEGRITY ====="
+python3 -B installer/agent/test_package_integrity.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

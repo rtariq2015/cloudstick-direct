@@ -718,3 +718,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fifteen focused regression tests.
 - Synthetic planned execution only.
 - No operational Raspberry Pi changes.
+
+## Step 116 - Installation package integrity
+
+- Independent streaming verification module.
+- Package size and SHA-256 validation.
+- Interrupted transfer detection.
+- Unsafe file type and permission rejection.
+- File modification detection.
+- Fourteen focused regression tests.
+- No packages executed.
+- No operational Raspberry Pi changes.
