@@ -98,3 +98,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Temporary download cleanup passed.
 - No executable installed or launched.
 - Account authentication and service setup remain pending.
+
+## Native Filen backup service
+
+- Continuous one-way backup service generated.
+- Read-only FAT32 mount checks configured.
+- 60-second debounce and 300-second safety net configured.
+- Persistent profile paths configured.
+- Automatic service restart configured.
+- Low-resource settings retained.
+- GUI and service destination validation unified.
+- Actual service activation and authentication remain pending.
+- Mount-loss and physical backup qualification remain pending.

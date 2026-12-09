@@ -100,6 +100,9 @@ python3 -B installer/setup/provision_bridge.py self-test
 echo "===== FILEN VERIFICATION ====="
 python3 -B installer/setup/filen_install.py self-test
 
+echo "===== FILEN BACKUP SERVICE ====="
+python3 -B installer/setup/filen_service.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

@@ -15,6 +15,7 @@ sys.path.insert(
 from provision import shared_folder_value
 from engine import inspect_host
 from dependencies import inspect_dependencies
+from filen_service import validate_destination
 from workflow import simulate_workflow, synthetic_host
 
 
@@ -58,17 +59,7 @@ def validate(config):
         raise ValueError(str(error)) from error
 
     if config.filen:
-        parts = config.destination.split("/")[1:]
-        if (
-            not config.destination.startswith("/")
-            or not parts
-            or any(
-                not p.strip() or p in (".", "..")
-                or any(c in p for c in "\\:\n\r")
-                for p in parts
-            )
-        ):
-            raise ValueError("Invalid Filen destination.")
+        validate_destination(config.destination)
 
 
 class Wizard:
