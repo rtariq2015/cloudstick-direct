@@ -35,7 +35,8 @@ class TestCoreInstall(unittest.TestCase):
 
             self.assertEqual(run.call_count, 1)
             self.assertIn(
-                "prepare", run.call_args.args[0]
+                "from local_install import install_local",
+                run.call_args.args[0][-2],
             )
 
     def test_installation_order(self):
@@ -58,14 +59,15 @@ class TestCoreInstall(unittest.TestCase):
 
             helper.execute("install-core", "QA")
 
-            self.assertEqual(run.call_count, 2)
+            self.assertEqual(run.call_count, 1)
 
-            first = run.call_args_list[0].args[0]
-            second = run.call_args_list[1].args[0]
+            command = run.call_args.args[0]
 
-            self.assertIn("prepare", first)
-            self.assertIn("QA", first)
-            self.assertIn("commission", second)
+            self.assertIn(
+                "from local_install import install_local",
+                command[-2],
+            )
+            self.assertEqual(command[-1], "QA")
 
     def test_unprivileged_installation_blocked(self):
         with (

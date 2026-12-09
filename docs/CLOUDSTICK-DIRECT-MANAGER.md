@@ -1,0 +1,117 @@
+# CloudStick Direct Manager
+
+## Owner-approved direction
+
+The graphical management application runs on a
+separate Linux computer.
+
+Raspberry Pi OS is prepared using Raspberry Pi
+Imager with Wi-Fi and SSH configured.
+
+The Raspberry Pi owns installation execution.
+The Linux application controls and monitors it.
+
+## Architecture requirements
+
+1. Secure Wi-Fi and SSH connectivity.
+2. Automatic discovery with explicit device selection.
+3. SSH host identity verification.
+4. Read-only remote compatibility assessment.
+5. Verified package transfer before installation.
+6. Explicit administrator authorization.
+7. Independent systemd-managed installation.
+8. Durable operation identity and checkpoints.
+9. Automatic reconnection after Wi-Fi interruptions.
+10. Verified recovery after power loss or reboot.
+11. Detailed persistent diagnostic logs.
+12. Sanitized diagnostic report export.
+13. Maximum two corrective attempts per incident.
+14. One active mutating operation per device.
+15. Authenticated software release manifests.
+16. Component-based software updates.
+17. Verified rollback where supported.
+18. Read-only health and resource monitoring.
+19. Configuration backup and restoration.
+20. Multiple-device management.
+21. Independent native Filen backup.
+22. Optional Tailscale remote website access.
+23. No software installation on CT scanners.
+24. No AI model required on Raspberry Pi.
+25. No changes to the operational Pi during development.
+
+## Safety rules
+
+- Do not disable existing physical-console safeguards
+  before a replacement authorization boundary exists.
+- Never silently trust an unknown SSH device.
+- Never store credentials in diagnostic logs.
+- Never automatically format existing USB storage.
+- Never delete user files as an automatic repair.
+- Never update software while storage is unsafe.
+- Require approval for disruptive maintenance.
+- Verify an operation before marking it successful.
+- Use synthetic, non-patient data during testing.
+
+## Independent review
+
+Pullfrog run: 48221951574
+Reviewed commit: 9a4e954
+Preserved development checkpoint: 1336408
+
+Reported findings:
+Critical: 0
+High: 3
+Medium: 4
+Low: 3
+
+These findings do not establish production readiness.
+
+## Correction tracking
+
+H1: Duplicate installation path.
+Candidate correction: shared checkpointed engine.
+
+H2: Stale administrator operations.
+Candidate correction: operation list reconciled.
+Shared metadata validation remains pending.
+
+H3: Inconsistent USB boot validation.
+Open: consolidate low-level and integrated checks.
+
+M1: Unbounded Filen restart loop.
+Candidate correction: rapid-restart rate limit.
+Durable incident retry accounting remains pending.
+
+M2: Incorrect Tailscale login status.
+Candidate correction: restricted exit-one handling.
+
+M3: Insufficient integration testing.
+Candidate correction: deterministic workspace test.
+Actual privileged success paths remain unqualified.
+
+M4: Funnel schema compatibility.
+Open: retain fail-closed verification pending review.
+
+L1: Debian 13 compatibility restriction.
+Retained as intentional initial supported platform.
+
+L2: Repeated payload checksum verification.
+Retained for integrity until proven redundant.
+
+L3: Duplicated metadata validation.
+Open: consolidate without weakening protections.
+
+## Development phases
+
+Phase 1: Foundation corrections.
+Phase 2: Remote SSH connection and discovery.
+Phase 3: Independent installation and recovery.
+Phase 4: Persistent logging and diagnostics.
+Phase 5: Updates, maintenance and rollback.
+Phase 6: Independent and physical qualification.
+
+## Deployment status
+
+Development candidate only.
+Remote installer not yet implemented.
+No operational device changes authorized.

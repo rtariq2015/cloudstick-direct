@@ -335,7 +335,7 @@ def execute(operation, folder=None):
             folder,
         ]]
 
-    elif operation == "install-local":
+    elif operation in ("install-local", "install-core"):
         # Validate the folder using the existing
         # restricted preparation command.
         build_command("prepare-device", folder)
@@ -353,11 +353,6 @@ def execute(operation, folder=None):
             folder,
         ]]
 
-    elif operation == "install-core":
-        commands = [
-            build_command("prepare-device", folder),
-            build_command("commission-device"),
-        ]
     else:
         commands = [build_command(operation, folder)]
 

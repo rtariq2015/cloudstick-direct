@@ -55,8 +55,34 @@ def run_json(*arguments):
         capture_output=True,
         text=True,
         timeout=15,
-        check=True,
+        check=False,
     )
+
+    if result.returncode != 0:
+        status_query = bool(
+            arguments and arguments[0] == "status"
+        )
+
+        if not (
+            status_query and result.returncode == 1
+        ):
+            raise subprocess.CalledProcessError(
+                result.returncode,
+                result.args,
+            )
+
+        data = json.loads(result.stdout)
+
+        if (
+            not isinstance(data, dict)
+            or data.get("BackendState")
+            not in ("NeedsLogin", "Stopped")
+        ):
+            raise ValueError(
+                "Unexpected Tailscale failure status"
+            )
+
+        return data
 
     if not result.stdout.strip():
         return None

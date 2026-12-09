@@ -34,7 +34,8 @@ def render_service(destination):
 Description=CloudStick native Filen USB backup
 After=network-online.target cloudstick-direct-refresh.service
 Wants=network-online.target
-StartLimitIntervalSec=0
+StartLimitIntervalSec=300
+StartLimitBurst=3
 
 [Service]
 Type=simple
@@ -94,6 +95,9 @@ def self_test():
 
     assert "Restart=always" in service
     assert "RestartSec=15" in service
+    assert "StartLimitIntervalSec=300" in service
+    assert "StartLimitBurst=3" in service
+    assert "StartLimitIntervalSec=0" not in service
 
     print("PASS: Automatic service restart")
 

@@ -594,3 +594,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Independent Pullfrog review covers earlier commit 9a4e954.
 - Graphical terminal compatibility remains unqualified.
 - Production deployment not approved.
+
+## Step 105 - CloudStick Direct Manager
+
+- Original installer branch preserved.
+- Dedicated remote-manager development branch.
+- Duplicate core installation path consolidated.
+- Administrator preview operations reconciled.
+- Filen rapid restart rate limit configured.
+- Tailscale login-required status corrected.
+- Additional focused regression tests added.
+- Remote manager architecture documented.
+- Remaining Pullfrog findings tracked explicitly.
+- No production deployment authorized.

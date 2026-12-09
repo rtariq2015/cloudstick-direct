@@ -204,6 +204,9 @@ xvfb-run -a python3 -B installer/setup/test_configuration_persistence.py
 echo "===== RESTRICTED CONSOLE LAUNCHER ====="
 python3 -B installer/setup/test_console_launcher.py
 
+echo "===== FOUNDATION CORRECTIONS ====="
+python3 -B installer/setup/test_foundation_corrections.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

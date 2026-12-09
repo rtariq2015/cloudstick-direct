@@ -16,7 +16,12 @@ ALLOWED_OPERATIONS = frozenset({
     "configure-usb-boot",
     "prepare-device",
     "commission-device",
-    "configure-tailscale",
+    "install-tailscale",
+    "activate-funnel",
+    "authenticate-filen",
+    "activate-filen",
+    "install-local",
+    "install-core",
     "configure-filen",
 })
 
@@ -148,7 +153,7 @@ def self_test():
     if result["execution_enabled"]:
         raise RuntimeError("Unexpected privileged execution")
 
-    print("PASS: Privileged execution remains disabled")
+    print("PASS: Preview does not execute privileged operations")
     print("SUCCESS: Administrator boundary tests passed")
 
 

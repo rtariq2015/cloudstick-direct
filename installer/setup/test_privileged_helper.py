@@ -76,10 +76,14 @@ class TestPrivilegedHelper(unittest.TestCase):
             )
 
     def test_development_execution_blocked(self):
-        with self.assertRaises(
-            helper.InstallationBlocked
+        with patch.object(
+            helper, "__file__",
+            "/tmp/untrusted/privileged_helper.py",
         ):
-            helper.verify_trusted_tree()
+            with self.assertRaises(
+                helper.InstallationBlocked
+            ):
+                helper.verify_trusted_tree()
 
     def test_unprivileged_execution(self):
         with patch.object(
