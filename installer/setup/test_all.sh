@@ -216,6 +216,9 @@ python3 -B installer/manager/test_ssh_connection.py
 echo "===== REMOTE DEVICE DISCOVERY ====="
 python3 -B installer/manager/test_discovery.py
 
+echo "===== VERIFIED DEVICE REGISTRATION ====="
+python3 -B installer/manager/test_device_registry.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

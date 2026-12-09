@@ -74,11 +74,35 @@ def validate_device(device):
         raise ConnectionBlocked("Invalid SSH port")
 
 
-def ssh_arguments(device):
+def ssh_arguments(device, known_hosts=None):
     validate_device(device)
+
+    trust_options = []
+
+    if known_hosts is not None:
+        path = str(known_hosts)
+
+        if not re.fullmatch(
+            r"/tmp/cloudstick-trust-[A-Za-z0-9_-]+/known_hosts",
+            path,
+        ):
+            raise ConnectionBlocked(
+                "Invalid dedicated trust file"
+            )
+
+        trust_options = [
+            "-o", "UserKnownHostsFile=" + path,
+            "-o", "GlobalKnownHostsFile=/dev/null",
+            "-o", "HostKeyAlias=cloudstick-enrolled",
+            "-o", "HostKeyAlgorithms=ssh-ed25519",
+            "-o", "CheckHostIP=no",
+            "-o", "VerifyHostKeyDNS=no",
+            "-o", "KnownHostsCommand=none",
+        ]
 
     return [
         "/usr/bin/ssh",
+        *trust_options,
         "-F", "/dev/null",
         "-T",
         "-o", "BatchMode=yes",
@@ -185,8 +209,10 @@ def validate_identity(data):
     }
 
 
-def inspect_device(device):
-    arguments = ssh_arguments(device)
+def inspect_device(device, known_hosts=None):
+    arguments = ssh_arguments(
+        device, known_hosts=known_hosts
+    )
 
     try:
         result = subprocess.run(

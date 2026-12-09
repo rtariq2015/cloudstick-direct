@@ -639,3 +639,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fourteen synthetic discovery regression tests.
 - No actual network discovery during tests.
 - No operational Raspberry Pi changes.
+
+## Step 109 - Verified device registration
+
+- Private persistent SQLite device registry.
+- SSH Ed25519 host-key fingerprint validation.
+- Dedicated trust file for registered connections.
+- Duplicate device identity protection.
+- Eleven focused synthetic regression tests.
+- No actual device enrollment during testing.
+- No operational Raspberry Pi changes.

@@ -149,3 +149,20 @@ Step 108 introduces Avahi/mDNS SSH service discovery.
 
 Real network discovery, host-key enrollment,
 device registration and GUI integration remain pending.
+
+## Persistent device enrollment
+
+Step 109 introduces a private SQLite device registry.
+
+- Persistent device names and connection settings.
+- Ed25519 public host keys and SHA-256 fingerprints.
+- Independently confirmed fingerprints required.
+- Duplicate device identities rejected.
+- Dedicated SSH trust file for registered connections.
+- No fallback to global host trust for registered devices.
+- No stored SSH passwords or private keys.
+- Registration alone does not authorize installation.
+
+Host-key acquisition and confirmation UI, endpoint
+migration, remote authorization, actual network
+qualification, and recovery workflows remain pending.
