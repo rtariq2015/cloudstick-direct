@@ -1068,3 +1068,13 @@ No package installed or authorized.
 - Admission only: privileged installation worker execution, root deployment,
   durable execution parameters and safe console/authentication integration
   remain pending. No Pi changes.
+
+## Step 140 - Durable background execution lifecycle
+
+- Persist exact signed request documents atomically with admitted job.
+- Reverify signatures, policy, expiration and staged package before starting.
+- Persistent RUNNING state; exclusive worker lock; interrupted jobs require review.
+- Ten local lifecycle tests with real signatures and disposable package fixtures.
+- Development callback only, explicitly unprivileged; no production executor.
+- Actual systemd install service, remote privileged execution and reboot recovery
+  remain unqualified. No Pi changes.

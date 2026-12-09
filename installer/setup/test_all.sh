@@ -354,6 +354,9 @@ python3 -B installer/agent/test_trusted_request.py
 echo "===== DURABLE SIGNED JOB ADMISSION ====="
 python3 -B installer/agent/test_job_admission.py
 
+echo "===== DURABLE BACKGROUND LIFECYCLE ====="
+python3 -B installer/agent/test_admitted_worker.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

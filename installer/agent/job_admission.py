@@ -32,9 +32,25 @@ class JobAdmission:
                 )
             """)
             db.execute("""
+                CREATE TABLE IF NOT EXISTS admitted_requests (
+                    operation_id TEXT PRIMARY KEY REFERENCES admitted_jobs(operation_id),
+                    plan_text TEXT NOT NULL,
+                    approval_raw BLOB NOT NULL,
+                    approval_signature BLOB NOT NULL,
+                    release_raw BLOB NOT NULL,
+                    release_signature BLOB NOT NULL
+                )
+            """)
+            db.execute("""
                 CREATE UNIQUE INDEX IF NOT EXISTS one_pending_admitted_job
                 ON admitted_jobs ((1))
                 WHERE state IN ('ADMITTED','REVIEW_REQUIRED')
+            """)
+
+            db.execute("""
+                CREATE UNIQUE INDEX IF NOT EXISTS one_live_execution_job
+                ON admitted_jobs ((1))
+                WHERE state IN ('ADMITTED','RUNNING','REVIEW_REQUIRED')
             """)
 
     def admit(self, policy, operation_id, plan_text, approval_raw,
@@ -52,7 +68,7 @@ class JobAdmission:
                 raise OperationBlocked("Signed request already consumed")
             if db.execute(
                 "SELECT 1 FROM admitted_jobs WHERE state IN "
-                "('ADMITTED','REVIEW_REQUIRED')"
+                "('ADMITTED','RUNNING','REVIEW_REQUIRED')"
             ).fetchone():
                 raise OperationBlocked("Existing admitted job requires review")
             if int(time.time()) >= result["expires"]:
@@ -65,6 +81,11 @@ class JobAdmission:
                 "INSERT INTO admitted_jobs VALUES (?, ?, ?, ?, ?, ?, 'ADMITTED')",
                 (operation_id, result["nonce"], result["plan_digest"],
                  result["release_sha256"], result["release_size"], result["expires"]),
+            )
+            db.execute(
+                "INSERT INTO admitted_requests VALUES (?, ?, ?, ?, ?, ?)",
+                (operation_id, plan_text, approval_raw, approval_signature,
+                 release_raw, release_signature),
             )
         return self.status(operation_id)
 
@@ -83,11 +104,14 @@ class JobAdmission:
     def reconcile(self, operation_id):
         # No automatic execution after interruption. Preserve nonce forever.
         OperationStore.validate_id(operation_id)
-        with self.store.transaction() as db:
-            db.execute(
-                "UPDATE admitted_jobs SET state='REVIEW_REQUIRED' "
-                "WHERE operation_id=? AND state='ADMITTED'", (operation_id,)
-            )
+        from coordinator import Coordinator
+        with Coordinator(self.store, []).execution_lock():
+            with self.store.transaction() as db:
+                db.execute(
+                    "UPDATE admitted_jobs SET state='REVIEW_REQUIRED' "
+                    "WHERE operation_id=? AND state IN ('ADMITTED','RUNNING')",
+                    (operation_id,),
+                )
         return self.status(operation_id)
 
 
