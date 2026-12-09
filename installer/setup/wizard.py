@@ -33,6 +33,7 @@ class Configuration:
     remote: bool = False
     filen: bool = False
     destination: str = "/CloudStick-02-Backup"
+    operating_mode: str = "preserve"
 
 
 PAGES = (
@@ -50,6 +51,8 @@ PAGES = (
 
 
 def validate(config):
+    if config.operating_mode not in ("preserve", "desktop", "headless"):
+        raise ValueError("Invalid operating mode")
     if not re.fullmatch(
         r"[A-Za-z0-9][A-Za-z0-9-]{0,62}",
         config.device
@@ -71,7 +74,7 @@ def validate(config):
 def configuration_document(config):
     validate(config)
     return {
-        "version": 1,
+        "version": 2,
         "configuration": asdict(config),
     }
 
@@ -87,7 +90,7 @@ def parse_configuration(document):
 
     if (
         type(document["version"]) is not int
-        or document["version"] != 1
+        or document["version"] not in (1, 2)
     ):
         raise ValueError("Unsupported configuration version")
 
@@ -101,11 +104,16 @@ def parse_configuration(document):
         "remote", "filen", "destination",
     }
 
+    if document["version"] == 2:
+        expected.add("operating_mode")
     if set(values) != expected:
         raise ValueError("Unexpected configuration fields")
+    values = dict(values)
+    if document["version"] == 1:
+        values["operating_mode"] = "preserve"
 
     for name in (
-        "device", "capacity", "folder", "destination"
+        "device", "capacity", "folder", "destination", "operating_mode"
     ):
         if type(values[name]) is not str:
             raise ValueError("Invalid configuration value")
@@ -154,6 +162,7 @@ class Wizard:
         )
         self.capacity = tk.StringVar(value="16")
         self.folder = tk.StringVar(value="QA")
+        self.operating_mode = tk.StringVar(value="preserve")
         self.remote = tk.BooleanVar(value=False)
         self.filen = tk.BooleanVar(value=False)
         self.destination = tk.StringVar(
@@ -343,6 +352,7 @@ class Wizard:
             self.remote.set(config.remote)
             self.filen.set(config.filen)
             self.destination.set(config.destination)
+            self.operating_mode.set(config.operating_mode)
 
             self.simulation_result = None
             self.render()
@@ -368,7 +378,8 @@ class Wizard:
             folder=self.folder.get(),
             remote=self.remote.get(),
             filen=self.filen.get(),
-            destination=self.destination.get()
+            destination=self.destination.get(),
+            operating_mode=self.operating_mode.get()
         )
 
     def heading(self, title):
@@ -526,6 +537,16 @@ class Wizard:
             self.entry("Device name", self.device)
             self.paragraph(
                 "Give each CloudStick its own unique name."
+            )
+            self.paragraph("Operating environment (next boot)")
+            ttk.Combobox(
+                self.content, textvariable=self.operating_mode,
+                values=("preserve", "desktop", "headless"), state="readonly",
+            ).pack(fill="x", pady=10)
+            self.paragraph(
+                "Preserve is the default. Desktop requires an existing graphical "
+                "environment. Headless does not uninstall desktop software. "
+                "Any boot change requires separate local approval after setup."
             )
 
         elif self.index == 3:
@@ -723,6 +744,7 @@ class Wizard:
 
             for line in (
                 f"Device: {c.device}",
+                f"Operating environment: {c.operating_mode}",
                 f"USB capacity: {c.capacity} GiB",
                 f"Website folder: {c.folder}",
                 f"Tailscale: {'Enabled' if c.remote else 'Off'}",
@@ -750,6 +772,10 @@ class Wizard:
                 text="Optional cloud setup",
                 command=self.show_cloud_setup,
             ).pack(anchor="w", pady=10)
+            ttk.Button(
+                self.content, text="Review boot mode command",
+                command=self.show_boot_mode_command,
+            ).pack(anchor="w", pady=5)
 
         elif self.index == 9:
             self.paragraph(
@@ -801,6 +827,38 @@ class Wizard:
             self.simulation_status.pack(
                 anchor="w", pady=5
             )
+
+    def boot_mode_command(self):
+        from privileged_helper import HELPER
+        config = self.config()
+        validate(config)
+        if config.operating_mode == "preserve":
+            return None
+        return shlex.join([
+            "sudo", "/usr/bin/python3", "-I", "-B", str(HELPER),
+            "boot-" + config.operating_mode,
+        ])
+
+    def show_boot_mode_command(self):
+        try:
+            command = self.boot_mode_command()
+            if command is None:
+                messagebox.showinfo("Boot mode", "Existing environment preserved.")
+                return
+            window = tk.Toplevel(self.root)
+            window.title("Separate boot mode approval")
+            ttk.Label(window, text=(
+                "After successful local commissioning, use the physical Pi "
+                "console with the USB disconnected. No automatic reboot. "
+                "Desktop requires an already installed graphical environment."
+            ), wraplength=520).pack(padx=20,pady=15)
+            output = tk.Text(window,height=4,width=70,wrap="word")
+            output.pack(padx=20,pady=10)
+            output.insert("1.0",command)
+            output.configure(state="disabled")
+            ttk.Button(window,text="Close",command=window.destroy).pack(pady=10)
+        except Exception as error:
+            messagebox.showerror("Boot mode blocked",str(error))
 
     def cloud_setup_commands(self, *, public_website=False):
         from privileged_helper import HELPER

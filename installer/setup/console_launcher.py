@@ -52,6 +52,8 @@ def validate_command(command):
         "authenticate-filen",
         "activate-filen",
         "activate-funnel",
+        "boot-desktop",
+        "boot-headless",
     ):
         if len(remaining) != 1:
             raise ConsoleLaunchBlocked(

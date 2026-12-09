@@ -1087,3 +1087,15 @@ No package installed or authorized.
 - Native Filen commands remain independent and preserve the selected destination.
 - Eight graphical tests, full regression suite and package preflight.
 - No live account login, public exposure, privileged execution or Pi changes.
+
+## Step 142 - Desktop and headless selection
+
+- Preserve existing mode by default; schema 1 migrates safely to preserve.
+- GUI stores requested mode and presents separate local boot target command.
+- Protected local command requires commissioned device, physical console,
+  detached USB, typed approval and fresh environment checks.
+- Only systemd default boot target changes; no reboot, target isolation,
+  service stop, software removal or desktop package installation.
+- Ten focused tests, full regressions and package preflight.
+- Physical boot-mode switching and remote execution remain unqualified.
+- Working Pi untouched.

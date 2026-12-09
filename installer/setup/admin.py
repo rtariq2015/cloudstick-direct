@@ -23,6 +23,8 @@ ALLOWED_OPERATIONS = frozenset({
     "install-local",
     "install-core",
     "configure-filen",
+    "boot-desktop",
+    "boot-headless",
 })
 
 

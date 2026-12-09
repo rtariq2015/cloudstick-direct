@@ -259,6 +259,17 @@ def execute(operation, folder=None, tailscale_mode=None):
             "install_tailscale()",
         ]]
 
+    elif operation in ("boot-desktop", "boot-headless"):
+        if folder is not None:
+            raise InstallationBlocked("Boot mode takes no folder")
+        commands = [[
+            "/usr/bin/python3", "-I", "-B", "-c",
+            "import sys; sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from boot_mode import configure; configure(sys.argv[1])",
+            operation.removeprefix("boot-"),
+        ]]
+
     elif operation == "activate-funnel":
         if folder is not None:
             raise InstallationBlocked(
@@ -409,6 +420,8 @@ def execute(operation, folder=None, tailscale_mode=None):
             "authenticate-filen",
             "activate-filen",
             "activate-funnel",
+            "boot-desktop",
+            "boot-headless",
         ):
             if os.path.lexists(RECOVERY_PATHS[1]):
                 raise InstallationBlocked(
@@ -501,6 +514,8 @@ def main():
             "authenticate-filen",
             "activate-filen",
             "activate-funnel",
+            "boot-desktop",
+            "boot-headless",
         ),
     )
 

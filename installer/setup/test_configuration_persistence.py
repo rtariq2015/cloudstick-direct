@@ -55,7 +55,7 @@ class TestConfigurationPersistence(unittest.TestCase):
             wizard.Configuration()
         )
 
-        document["version"] = 2
+        document["version"] = 99
 
         with self.assertRaises(ValueError):
             wizard.parse_configuration(document)
