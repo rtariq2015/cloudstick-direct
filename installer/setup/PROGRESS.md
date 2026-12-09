@@ -754,3 +754,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Seventeen focused regression tests.
 - No operating system modifications.
 - No operational Raspberry Pi changes.
+
+## Step 119 - Remote Raspberry Pi monitoring
+
+- Owner-requested ongoing remote device management.
+- Separate read-only monitoring module.
+- CPU, temperature, RAM, storage and uptime.
+- Boot target and selected service states.
+- Registered SSH identity integration.
+- Fifteen focused tests including real local Linux probe.
+- No production SSH connections during tests.
+- No operational Raspberry Pi changes.

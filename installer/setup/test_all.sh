@@ -246,6 +246,9 @@ python3 -B installer/agent/test_package_staging.py
 echo "===== DESKTOP AND HEADLESS POLICY ====="
 python3 -B installer/agent/test_operating_mode.py
 
+echo "===== REMOTE SYSTEM MONITORING ====="
+python3 -B installer/manager/test_system_monitor.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

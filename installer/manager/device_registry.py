@@ -277,6 +277,13 @@ class Registry:
             name, inspect_remote
         )
 
+    def monitor(self, name):
+        from system_monitor import inspect_remote
+
+        return self._inspect_registered(
+            name, inspect_remote
+        )
+
     def _inspect_registered(self, name, probe):
         record = self.get(name)
 

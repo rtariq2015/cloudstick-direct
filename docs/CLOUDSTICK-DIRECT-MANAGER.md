@@ -436,3 +436,57 @@ resource thresholds and rollback integration remain
 pending.
 
 No operating system configuration changes performed.
+
+## Remote Raspberry Pi management
+
+Owner requirement introduced after Step 118.
+
+CloudStick Direct Manager shall support ongoing
+management of registered Raspberry Pi devices.
+
+### Read-only management
+- CPU, temperature, memory and storage monitoring.
+- System uptime and operating environment.
+- CloudStick component status.
+- Service and installation diagnostics.
+- Sanitized diagnostic report export.
+- Software version and update availability.
+
+### Authorized management
+- Private SSH terminal.
+- Protected remote file management.
+- Component-specific service controls.
+- Desktop and headless mode switching.
+- Private remote desktop access where supported.
+- CloudStick and operating system updates.
+- Controlled reboot and shutdown.
+- Configuration and system backup.
+- Verified restore and rollback.
+- Safe network management.
+
+### Safety requirements
+- Private registered-device access.
+- No public administrative endpoints.
+- No arbitrary privileged command API.
+- Explicit authorization for disruptive operations.
+- USB safety verification before disruptive actions.
+- Network lockout prevention.
+- No patient information in diagnostic reports.
+- No automatic deletion of USB files.
+
+Step 119 implements the read-only system monitoring
+probe and registered SSH integration.
+
+Actual local Linux measurements are tested.
+Remote transport tests use synthetic responses.
+
+The default boot target does not prove that a desktop
+session is currently running. Service state does not
+prove application health. Additional CloudStick
+service inventory and Filen-specific verification
+remain required.
+
+SSH output limits currently apply after capture.
+Production streaming output bounds remain pending.
+
+No privileged operations or operational Pi changes.
