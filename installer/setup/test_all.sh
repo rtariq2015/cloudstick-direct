@@ -88,6 +88,12 @@ finally:
     root.destroy()
 PY
 
+echo "===== USB BOOT CONFIGURATION ====="
+python3 -B installer/setup/boot_config.py self-test
+
+echo "===== RECOVERY CHECKPOINTS ====="
+python3 -B installer/setup/recovery.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
