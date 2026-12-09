@@ -220,3 +220,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Real privileged execution remains unqualified.
 - GUI authorization integration remains pending.
 - Production deployment not approved.
+
+## Privileged helper security regression milestone
+
+- Additional ownership and permission tests added.
+- Symbolic links and special files rejected.
+- Development-workspace execution blocked.
+- Unprivileged execution rejected.
+- Fixed interpreter and restricted environment tested.
+- Package version advanced to 0.2.0~dev1.
+- Independent security review and physical testing pending.
+- Production installation not approved.
