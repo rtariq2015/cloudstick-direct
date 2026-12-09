@@ -306,3 +306,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Real download integration tested.
 - System repository installation remains pending.
 - No existing network configuration modified.
+
+## Signed Tailscale package retrieval
+
+- Actual ARM64 Tailscale package retrieved through APT.
+- Signed repository authentication passed.
+- Tailscale 1.106.4 observed during initial qualification.
+- Package identity and architecture verified.
+- Isolated APT retrieval module implemented.
+- Existing staging protected.
+- No system packages installed.
+- Protected package installation and account login pending.
