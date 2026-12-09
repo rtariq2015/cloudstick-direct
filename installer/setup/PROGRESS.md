@@ -607,3 +607,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Remote manager architecture documented.
 - Remaining Pullfrog findings tracked explicitly.
 - No production deployment authorized.
+
+## Step 106 - Unified USB boot safety
+
+- Lower-level provisioner shares strict boot validation.
+- Host-only USB controller configuration rejected.
+- Duplicate and ambiguous overlays rejected.
+- Included and malformed configurations rejected.
+- Ten focused synthetic regression tests added.
+- Physical USB qualification remains pending.
+- No operational Raspberry Pi changes.

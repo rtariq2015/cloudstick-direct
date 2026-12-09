@@ -205,10 +205,45 @@ def read_os():
     except OSError: return {}
 
 def boot_status():
-    p=Path('/boot/firmware/config.txt')
-    try: lines=p.read_text().splitlines()
-    except OSError: return {'readable':False,'dwc2_lines':[]}
-    return {'readable':True,'dwc2_lines':[x.strip() for x in lines if re.match(r'^\s*dtoverlay\s*=\s*dwc2(?:,|\s*$)',x)]}
+    p = Path('/boot/firmware/config.txt')
+
+    try:
+        original = p.read_text()
+    except (OSError, UnicodeError):
+        return {
+            'readable': False,
+            'dwc2_lines': [],
+        }
+
+    # Load the same conservative boot assessment
+    # used by the integrated installer.
+    setup = str(BASE / 'setup')
+    sys.path.insert(0, setup)
+
+    try:
+        assess = runpy.run_path(
+            str(BASE / 'setup/boot_readiness.py')
+        )['assess_boot_configuration']
+
+        result = assess(original, True)
+    finally:
+        sys.path.remove(setup)
+
+    lines = [
+        x.strip()
+        for x in original.splitlines()
+        if re.match(
+            r'^\s*dtoverlay\s*=\s*dwc2(?:,|\s*$)',
+            x,
+        )
+    ]
+
+    return {
+        'readable': True,
+        'dwc2_lines': lines if result['ready'] else [],
+        'configuration_state': result['state'],
+    }
+
 
 def check_host(manifest):
     try: model=Path('/proc/device-tree/model').read_bytes().rstrip(b'\0').decode()

@@ -76,7 +76,8 @@ Candidate correction: operation list reconciled.
 Shared metadata validation remains pending.
 
 H3: Inconsistent USB boot validation.
-Open: consolidate low-level and integrated checks.
+Candidate correction: shared strict configuration assessment.
+Physical USB controller qualification remains pending.
 
 M1: Unbounded Filen restart loop.
 Candidate correction: rapid-restart rate limit.

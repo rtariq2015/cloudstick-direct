@@ -207,6 +207,9 @@ python3 -B installer/setup/test_console_launcher.py
 echo "===== FOUNDATION CORRECTIONS ====="
 python3 -B installer/setup/test_foundation_corrections.py
 
+echo "===== PROVISIONER USB BOOT SAFETY ====="
+python3 -B installer/setup/test_provision_boot.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
