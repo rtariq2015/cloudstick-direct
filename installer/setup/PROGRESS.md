@@ -338,3 +338,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Dispatch tested with mocked execution.
 - Actual package installation and account login remain unqualified.
 - Production deployment not approved.
+
+## Integrated local installation sequence
+
+- Dependency, Tailscale, preparation and commissioning
+  operations organized into one sequence.
+- Failure propagation tested at all four stages.
+- Existing Tailscale installation preservation planned.
+- Boot configuration must already be correct.
+- Protected execution and recovery integration pending.
+- Actual installation remains unqualified.

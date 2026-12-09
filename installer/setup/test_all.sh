@@ -145,6 +145,9 @@ python3 -B installer/setup/tailscale_install.py self-test
 echo "===== TAILSCALE DISPATCH ====="
 python3 -B installer/setup/test_tailscale_dispatch.py
 
+echo "===== LOCAL INSTALLATION SEQUENCE ====="
+python3 -B installer/setup/local_install.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Integrated local installation candidate."""
+
+import os
+import sys
+import stat
+import subprocess
+from pathlib import Path
+
+from engine import inspect_host
+from dependencies import inspect_dependencies
+from executor import check_authorization
+from privileged_helper import verify_trusted_tree
+from provision_bridge import build_command
+from package_install import install_packages
+from tailscale_install import (
+    install_tailscale,
+    existing_installation,
+)
+
+TRUSTED_ROOT = Path("/usr/lib/cloudstick-installer")
+
+ENVIRONMENT = {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "HOME": "/root",
+    "LANG": "C.UTF-8",
+}
+
+
+class LocalInstallBlocked(RuntimeError):
+    pass
+
+
+def run_sequence(
+    folder,
+    dependency_step,
+    tailscale_step,
+    prepare_step,
+    commission_step,
+):
+    dependency_step()
+    tailscale_step()
+    prepare_step(folder)
+    commission_step()
+
+
+def verify_core_readiness():
+    report = inspect_host()
+
+    if not report["eligible_for_prepare"]:
+        raise LocalInstallBlocked(
+            "Core installation preflight not satisfied"
+        )
+
+
+def install_missing_tailscale():
+    if existing_installation():
+        if not Path("/usr/bin/tailscale").is_file():
+            raise LocalInstallBlocked(
+                "Incomplete Tailscale installation"
+            )
+
+        print("Existing Tailscale installation preserved")
+        return
+
+    install_tailscale()
+
+
+def prepare_local(folder):
+    verify_core_readiness()
+
+    subprocess.run(
+        build_command("prepare", folder=folder),
+        cwd="/",
+        env=ENVIRONMENT,
+        check=True,
+    )
+
+
+def commission_local():
+    subprocess.run(
+        build_command("commission"),
+        cwd="/",
+        env=ENVIRONMENT,
+        check=True,
+    )
+
+
+def self_test():
+    calls = []
+
+    run_sequence(
+        "QA",
+        lambda: calls.append("dependencies"),
+        lambda: calls.append("tailscale"),
+        lambda folder: calls.append(("prepare", folder)),
+        lambda: calls.append("commission"),
+    )
+
+    expected = [
+        "dependencies",
+        "tailscale",
+        ("prepare", "QA"),
+        "commission",
+    ]
+
+    if calls != expected:
+        raise RuntimeError("Incorrect installation sequence")
+
+    print("PASS: Integrated installation order")
+
+    for failure in range(4):
+        calls = []
+
+        def step(index):
+            calls.append(index)
+
+            if index == failure:
+                raise LocalInstallBlocked(
+                    "Synthetic installation failure"
+                )
+
+        try:
+            run_sequence(
+                "QA",
+                lambda: step(0),
+                lambda: step(1),
+                lambda folder: step(2),
+                lambda: step(3),
+            )
+        except LocalInstallBlocked:
+            pass
+        else:
+            raise RuntimeError("Failure was not propagated")
+
+        if calls != list(range(failure + 1)):
+            raise RuntimeError(
+                "Installation continued after failure"
+            )
+
+    print("PASS: Safe stopping at every installation stage")
+    print("SUCCESS: Integrated local installation tests")
+    print("No actual installation performed")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["self-test"]:
+        raise SystemExit(
+            "Only development self-testing is enabled"
+        )
+
+    self_test()
