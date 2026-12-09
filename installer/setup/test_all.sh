@@ -133,6 +133,9 @@ python3 -B installer/setup/test_dependency_dispatch.py
 echo "===== USB BOOT FILE WRITING ====="
 python3 -B installer/setup/boot_writer.py
 
+echo "===== FAT32 INTEGRATION ====="
+bash installer/setup/test_fat32.sh
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

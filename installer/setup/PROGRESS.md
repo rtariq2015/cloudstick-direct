@@ -264,3 +264,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Production boot path explicitly blocked.
 - Real Raspberry Pi FAT boot partition qualification pending.
 - Production boot writing and reboot integration pending.
+
+## FAT32 integration qualification
+
+- Actual disposable 64 MiB FAT32 image tested.
+- Updated configuration readback verified.
+- Original configuration backup verified.
+- Filesystem integrity check passed.
+- FAT32 test added to consolidated regression suite.
+- Development test prerequisites now include mtools.
+- Mounted boot partition writing remains unqualified.
+- Physical Raspberry Pi boot verification remains pending.
