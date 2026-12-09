@@ -56,6 +56,7 @@ def dependency_commands(packages):
             "/usr/bin/apt-get",
             "install",
             "--no-install-recommends",
+            "--no-remove",
             "--yes",
             *packages,
         ],

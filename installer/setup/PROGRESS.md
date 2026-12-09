@@ -431,3 +431,12 @@ Previous verified GitHub checkpoint: 8951d20.
 - Cloud features require explicit selection.
 - Actual account authorization remains separate.
 - Automatic boot writing and physical testing pending.
+
+## Dependency prerequisite correction
+
+- GPG added as an explicit dependency for Tailscale
+  repository signing-key verification.
+- Automatic package removal prohibited.
+- Missing GPG detection tested.
+- Consolidated regression suite passed.
+- Real privileged installation remains unqualified.

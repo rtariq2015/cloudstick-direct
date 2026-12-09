@@ -38,6 +38,7 @@ REQUIRED_PACKAGES = tuple(sorted(
         "python3-requests",
         "rsync",
         "ca-certificates",
+        "gpg",
     }
 ))
 
