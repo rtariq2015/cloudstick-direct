@@ -134,10 +134,17 @@ class RecoveryEngine:
                 operation_id
             )
 
+            failure_index = max(
+                (index for index, event in enumerate(events)
+                 if event["code"].startswith("DIAGNOSTIC_")),
+                default=-1,
+            )
+            current_events = events[failure_index + 1:]
+
             if any(
                 event["code"]
                 == "REPAIR_VERIFIED"
-                for event in events
+                for event in current_events
             ):
                 return self.report(
                     operation_id,
@@ -146,7 +153,7 @@ class RecoveryEngine:
 
             attempt_events = [
                 event["code"]
-                for event in events
+                for event in current_events
                 if event["code"] in {
                     "RETRY_RESERVED",
                     "REPAIR_STARTED",

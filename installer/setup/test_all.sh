@@ -339,6 +339,9 @@ python3 -B installer/setup/test_configured_local_install.py
 echo "===== HEADLESS DEPENDENCIES AND MEMORY ====="
 python3 -B installer/agent/test_mode_dependencies.py
 
+echo "===== REVIEWED RECOVERY CONTINUATION ====="
+python3 -B installer/agent/test_continuation.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

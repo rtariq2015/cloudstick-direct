@@ -1005,3 +1005,18 @@ No package installed or authorized.
 - L7.5 addressed in policy code; physical resource qualification remains open.
 - No boot target changes, package installation or privileged execution.
 - Working Pi untouched.
+
+## Step 135 - Explicitly reviewed recovery continuation
+
+- Reuse the coordinator execution loop for remaining stages.
+- Verify ordered stage history and current repaired failure.
+- Reverify all completed stages and the repaired stage before continuing.
+- Atomic guarded transition, unchanged two-attempt operation budget.
+- Ordinary recovery-to-running transition remains prohibited.
+- Latest-failure recovery scope prevents stale repair success from blocking
+  later incidents.
+- Ten synthetic-handler tests, full regression and actual package preflight.
+- No production handlers, automatic authorization or real power-loss testing.
+- H5.2 addressed at development coordinator level; actual local checkpoint
+  recovery and privileged integration remain open.
+- Working Pi untouched.

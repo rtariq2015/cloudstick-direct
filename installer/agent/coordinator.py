@@ -178,46 +178,50 @@ class Coordinator:
                 "RUNNING",
             )
 
-            for component in plan:
-                handler = self.handlers[
-                    component
-                ]
+            return self._run_remaining(operation_id, plan)
 
-                self.store.record_stage(
-                    operation_id,
-                    component,
-                    "STAGE_STARTED",
-                )
+    def _run_remaining(self, operation_id, plan):
+        """Internal execution loop; caller must hold execution_lock."""
+        for component in plan:
+            handler = self.handlers[
+                component
+            ]
 
-                try:
-                    handler.execute()
+            self.store.record_stage(
+                operation_id,
+                component,
+                "STAGE_STARTED",
+            )
 
-                    if handler.verify() is not True:
-                        raise ComponentFailure(
-                            "VERIFICATION_FAILED"
-                        )
+            try:
+                handler.execute()
 
-                except Exception as error:
-                    diagnosis = classify(error)
-
-                    return self.store.fail_stage(
-                        operation_id,
-                        component,
-                        diagnosis.code,
+                if handler.verify() is not True:
+                    raise ComponentFailure(
+                        "VERIFICATION_FAILED"
                     )
 
-                self.store.record_stage(
+            except Exception as error:
+                diagnosis = classify(error)
+
+                return self.store.fail_stage(
                     operation_id,
                     component,
-                    "STAGE_VERIFIED",
+                    diagnosis.code,
                 )
 
-            self.store.transition(
+            self.store.record_stage(
                 operation_id,
-                "VERIFIED",
+                component,
+                "STAGE_VERIFIED",
             )
 
-            return self.store.transition(
-                operation_id,
-                "COMPLETED",
-            )
+        self.store.transition(
+            operation_id,
+            "VERIFIED",
+        )
+
+        return self.store.transition(
+            operation_id,
+            "COMPLETED",
+        )
