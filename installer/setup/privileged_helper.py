@@ -161,7 +161,25 @@ def execute(operation, folder=None):
             "Interactive local console required"
         )
 
-    if operation == "install-core":
+    if operation == "install-dependencies":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Dependency installation takes no folder"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from package_install import install_packages; "
+            "install_packages()",
+        ]]
+
+    elif operation == "install-core":
         commands = [
             build_command("prepare-device", folder),
             build_command("commission-device"),
@@ -284,6 +302,7 @@ def main():
             "prepare-device",
             "commission-device",
             "install-core",
+            "install-dependencies",
         ),
     )
 

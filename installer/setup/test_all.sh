@@ -127,6 +127,9 @@ python3 -B installer/setup/test_privileged_helper.py
 echo "===== CORE INSTALLATION ====="
 python3 -B installer/setup/test_core_install.py
 
+echo "===== DEPENDENCY DISPATCH ====="
+python3 -B installer/setup/test_dependency_dispatch.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

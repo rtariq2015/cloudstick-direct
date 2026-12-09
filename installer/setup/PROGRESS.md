@@ -243,3 +243,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Actual dependency and USB boot automation pending.
 - Real privileged and physical qualification pending.
 - Production deployment not approved.
+
+## Protected dependency integration
+
+- Existing dependency installer connected to trusted helper.
+- Fixed interpreter and protected application path retained.
+- Administrator and physical-console requirements retained.
+- Dependency dispatch tested using mocked execution.
+- Actual package installation remains unqualified.
+- Missing Tailscale requires separate repository setup.
+- Production deployment not approved.
