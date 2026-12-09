@@ -1133,3 +1133,14 @@ No package installed or authorized.
   backup, SD image backup, or live rollback. Privileged deployment and
   per-component recovery remain pending.
 - No scanner files, credentials, services or working Pi touched.
+
+## Step 146 - Graphical manager dashboard
+
+- Actual Tk laptop dashboard uses enrolled device registry and pinned SSH monitor.
+- Explicit refresh, one background read-only request, no fabricated readings.
+- CPU, memory, system disk, temperature, boot target, uptime and service states.
+- Stale other-device results discarded; failures clear previous readings.
+- Ten graphical/fixture tests and package preflight; no live Pi connections.
+- Launch from source with python3 -B installer/manager/dashboard.py.
+- Enrollment UI, session controls and installation workflow remain pending.
+- No production changes.

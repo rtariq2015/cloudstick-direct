@@ -372,6 +372,9 @@ python3 -B installer/manager/test_service_control.py
 echo "===== AUTHENTICATED RELEASE HISTORY ====="
 python3 -B installer/agent/test_release_history.py
 
+echo "===== GRAPHICAL MANAGER DASHBOARD ====="
+run_gui_test python3 -B installer/manager/test_dashboard.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
