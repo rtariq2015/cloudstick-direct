@@ -166,3 +166,25 @@ Step 109 introduces a private SQLite device registry.
 Host-key acquisition and confirmation UI, endpoint
 migration, remote authorization, actual network
 qualification, and recovery workflows remain pending.
+
+## Remote compatibility assessment
+
+Step 110 introduces a preliminary read-only remote
+hardware and operating system assessment.
+
+- Registered SSH host identity required.
+- Raspberry Pi Zero 2 W and ARM64 detection.
+- Debian 13-based operating system assessment.
+- Available storage and memory reporting.
+- Required Pi account and systemd checks.
+- Existing installation marker detection.
+- Unknown inventory results require review.
+- USB controller availability reported separately.
+- No installation authorization granted.
+- No automatic repair or modification.
+
+Privileged authoritative preflight remains required.
+This preliminary inventory cannot prove that a device
+has never contained a previous installation.
+
+Physical compatibility qualification remains pending.

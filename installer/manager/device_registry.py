@@ -266,6 +266,18 @@ class Registry:
             ]
 
     def inspect(self, name):
+        return self._inspect_registered(
+            name, inspect_device
+        )
+
+    def compatibility(self, name):
+        from compatibility import inspect_remote
+
+        return self._inspect_registered(
+            name, inspect_remote
+        )
+
+    def _inspect_registered(self, name, probe):
         record = self.get(name)
 
         device = Device(
@@ -297,7 +309,7 @@ class Registry:
                     + "\n"
                 )
 
-            return inspect_device(
+            return probe(
                 device,
                 known_hosts=path,
             )

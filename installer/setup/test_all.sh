@@ -219,6 +219,9 @@ python3 -B installer/manager/test_discovery.py
 echo "===== VERIFIED DEVICE REGISTRATION ====="
 python3 -B installer/manager/test_device_registry.py
 
+echo "===== REMOTE COMPATIBILITY ====="
+python3 -B installer/manager/test_compatibility.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
