@@ -1176,3 +1176,17 @@ No package installed or authorized.
 - Independent review findings and exact screenshot/source hashes: [MANAGER-UI-REFINEMENT.json](../../docs/MANAGER-UI-REFINEMENT.json).
 - Exact concept comparison and owner design acceptance remain pending: concept attachments were unavailable.
 - No Pi/backend/payload/website/USB/Filen/Tailscale changes, dependency installation, main merge or Step148.
+
+## Step 148A - Functional Devices integration
+
+- Owner accepted Step147B appearance; approved theme/icon bytes preserved.
+- Functional Devices page and guided connection, independent identity verification and registration.
+- Existing mDNS discovery/manual entry, strict pinned SSH, persistent Registry and private route APIs reused.
+- Explicit connection, preliminary compatibility and monitoring actions; multiple selection with one-device checks.
+- Clear auth/identity/network errors, partial-save feedback and stale-result/close protections.
+- Thirty-eight new tests; full 658 cases: 657 passed/one expected root-only skip; all optional groups executed.
+- Additional legacy 192 passed, ShellCheck 0 / Bats 9; contextual/inherited scanner findings disclosed.
+- Independent code PASS and actual visual PASS after viewing 28 real Light/Dark screenshots.
+- Complete evidence and limits: [MANAGER-DEVICE-INTEGRATION.json](../../docs/MANAGER-DEVICE-INTEGRATION.json).
+- No actual discovery/SSH/Pi access, password storage, automatic trust, dependency install, payload change or privileged remote installation.
+- Stop after Step 148A; no main merge or next milestone.

@@ -6,7 +6,7 @@ Only one read-only monitoring request can be active at a time.
 import os
 import queue
 import sys
-import threading
+import threading  # noqa: F401 - retained controller patch point; shared threading module
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from appearance import Appearance, service_presentation, system_theme
 from connection_routes import ConnectionRoutes
 from dashboard_ui import DashboardUI
+from device_integration import LOCAL_ERRORS, Completion, UIJobs, identity_context
 from device_registry import Registry
 from system_monitor import inspect_remote
 
@@ -60,6 +61,8 @@ class Dashboard(DashboardUI):
         self.closed=False
         self.request=None
         self.poll_id=None
+        self.selection_epoch=0
+        self.jobs=UIJobs(self)
         self.build_ui()
         self.reload()
         self.clear_report()
@@ -70,12 +73,13 @@ class Dashboard(DashboardUI):
         names=self.registry.names()
         self.devices.configure(values=names)
         self.update_managed_devices(names)
-        if self.device.get() not in names:
+        multiple = len(self.devices_page.selection) > 1
+        if self.device.get() not in names and not multiple:
             self.device.set(names[0] if names else "")
         if not names:
-            self.status.set("No enrolled devices. Enrollment integration is pending.")
-        if not self.busy:
-            self.refresh_button.configure(state="normal" if names else "disabled")
+            self.status.set("No registered devices. Open Devices to add one.")
+        self.devices_page.reload()
+        self.update_job_controls()
 
     def clear_report(self):
         # Can be called during initial widget construction.
@@ -92,30 +96,49 @@ class Dashboard(DashboardUI):
         self.detail.set("Boot target and uptime unavailable.")
 
     def selection_changed(self,*unused):
+        self.selection_epoch += 1
         self.clear_report()
         self.status.set("Selection changed. Refresh to retrieve current readings.")
+        if hasattr(self, "devices_page"):
+            self.devices_page.overview_changed()
+        self.update_job_controls()
+
+    def update_job_controls(self):
+        if not hasattr(self, "refresh_button"):
+            return
+        self.refresh_button.configure(state="normal" if self.device.get() and not self.busy else "disabled")
+        if hasattr(self, "devices_page"):
+            self.devices_page.controls()
 
     def refresh(self):
         if self.busy or not self.device.get():
             return
         name,mode=self.device.get(),self.mode.get()
         self.request=(name,mode)
-        self.busy=True
+        epoch=self.selection_epoch
+        try:
+            context=identity_context(self.registry,self.routes,name,mode)
+        except LOCAL_ERRORS:
+            self.status.set("Registered device details are unavailable. No connection was made.")
+            return
         self.clear_report()
-        self.refresh_button.configure(state="disabled")
         self.status.set("Retrieving read-only status for "+name+" ...")
-        def task():
-            try:
-                report=read_device(self.routes,name,mode)
-            except Exception:
-                report={"status":"MONITORING_UNAVAILABLE"}
-            self.results.put(((name,mode),report))
-        threading.Thread(target=task,daemon=True).start()
+        self.jobs.start(lambda: read_device(self.routes,name,mode), self.apply_report,
+                        lambda: epoch == self.selection_epoch and
+                        (name,mode) == (self.device.get(),self.mode.get()) and
+                        self.context_matches(context))
+
+    def context_matches(self,context):
+        try:
+            return context == identity_context(self.registry,self.routes,context[0],context[1])
+        except LOCAL_ERRORS:
+            return False
 
     def apply_report(self,report):
         self.clear_report()
         if report.get("status")!="MONITORING_COMPLETE":
             self.status.set("Status unavailable: "+str(report.get("status","UNKNOWN")))
+            self.devices_page.monitoring_result(report)
             return
         self.update_metric_bars(report)
         for var,value in zip(self.values,measurements(report)):
@@ -130,26 +153,35 @@ class Dashboard(DashboardUI):
         self.detail.set("Last-read system fields. System disk is the root filesystem, not virtual USB capacity.")
         self.status.set("Last-read result received via "+report.get("connection_route","unknown")+
                         ". Refresh for a new reading.")
+        self.devices_page.monitoring_result(report)
 
     def poll(self):
         if self.closed:
             return
         try:
-            request,report=self.results.get_nowait()
+            result=self.results.get_nowait()
         except queue.Empty:
             pass
         else:
-            self.busy=False
-            self.refresh_button.configure(state="normal" if self.device.get() else "disabled")
-            if request==(self.device.get(),self.mode.get()):
-                self.apply_report(report)
+            if isinstance(result, Completion):
+                self.jobs.complete(result)
             else:
-                self.clear_report()
-                self.status.set("Selection changed. Refresh the selected device.")
+                # Legacy queued monitoring results remain understood by callers.
+                request,report=result
+                self.busy=False
+                self.update_job_controls()
+                if request==(self.device.get(),self.mode.get()):
+                    self.apply_report(report)
+                else:
+                    self.clear_report()
+                    self.status.set("Selection changed. Refresh the selected device.")
         self.poll_id=self.root.after(100,self.poll)
 
     def close(self):
+        if self.closed:
+            return
         self.closed=True
+        self.devices_page.close()
         if self.poll_id is not None:
             self.root.after_cancel(self.poll_id)
         self.root.destroy()

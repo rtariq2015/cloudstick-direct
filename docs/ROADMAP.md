@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T21:12:20.584364Z — Step 148A completed locally
+
+Functional Devices GUI reuses tested registration, discovery, pinned SSH, routing and monitoring backends; independent code/visual review passed. Preserve owner-approved Step 147B appearance. Publish the existing manager branch and stop for owner instruction. Live device qualification, privileged installation and further milestones are not authorized by this record. See [implementation evidence](MANAGER-DEVICE-INTEGRATION.json). Earlier proposals below grant no follow-on authority.
+
 ## 2026-12-09T20:34:46.266705Z — Step147B boundary
 
 The appearance candidate is implemented and locally reviewed; [actual screenshots](screenshots/step-147b/README.md) await owner design comparison. Publish only the authorized existing manager branch, then stop. No Step148, new backend capability, dependency migration, merge or Pi operation is authorized. Earlier proposals below grant no implementation authority.

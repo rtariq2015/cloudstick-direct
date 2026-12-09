@@ -153,6 +153,8 @@ class DashboardUI:
         self.placeholder_detail = self.label(self.placeholder, role="muted", wraplength=400)
         self.placeholder_detail.pack(fill="x", pady=(12, 0))
         self.build_settings()
+        from devices_ui import DevicesPage
+        self.devices_page = DevicesPage(self)
         self.current_page = "Overview"
         self._compact = None
         self.show_page("Overview")
@@ -397,7 +399,7 @@ class DashboardUI:
         self.secondary = ttk.Frame(self.overview)
         self.secondary.pack(fill="x", pady=(16, 0))
         self.managed_card = self.card(self.secondary, "Managed devices")
-        self.managed_names = tk.StringVar(value="No enrolled devices. Enrollment integration is pending.")
+        self.managed_names = tk.StringVar(value="No registered devices. Open Devices to add one.")
         self.managed_label = self.label(self.managed_card.body, textvariable=self.managed_names, role="muted", wraplength=300)
         self.managed_label.pack(fill="x")
         self.wrapping.append(self.managed_label)
@@ -458,6 +460,7 @@ class DashboardUI:
             card._resize()
         for icon, name in self.metric_icons:
             draw_nav_icon(icon, name, self.tokens["accent"])
+        self.devices_page.restyle()
         self.style_navigation()
 
     def style_navigation(self):
@@ -473,11 +476,14 @@ class DashboardUI:
         self.current_page = page
         self.page_title.set(page)
         self.style_navigation()
-        for panel in (self.overview, self.placeholder, self.settings):
+        for panel in (self.overview, self.placeholder, self.settings, self.devices_page.frame):
             panel.pack_forget()
         if page == "Overview":
             self.subtitle.configure(text="Your devices, at a glance. Every reading starts with an explicit refresh.")
             self.overview.pack(fill="x")
+        elif page == "Devices":
+            self.subtitle.configure(text="Registered identities and explicit read-only checks. No automatic connections.")
+            self.devices_page.frame.pack(fill="x")
         elif page == "Settings":
             self.subtitle.configure(text="Manager preferences · Appearance is saved locally.")
             self.settings.pack(fill="x")
@@ -518,7 +524,7 @@ class DashboardUI:
 
     def ensure_visible(self, event):
         widget = event.widget
-        if not isinstance(widget, (tk.Button, ttk.Button, ttk.Combobox, ttk.Treeview)):
+        if not isinstance(widget, (tk.Button, ttk.Button, ttk.Combobox, ttk.Treeview, ttk.Entry, ttk.Radiobutton)):
             return
         ancestor = widget
         while ancestor is not None and ancestor != self.content:
@@ -585,7 +591,7 @@ class DashboardUI:
 
     def scroll_wheel(self, event):
         widget = event.widget
-        if widget == self.services or isinstance(widget, ttk.Combobox):
+        if isinstance(widget, (ttk.Treeview, ttk.Combobox)):
             return
         canvas = self.content_canvas
         while widget is not None:
@@ -628,4 +634,4 @@ class DashboardUI:
             variable.set(text)
 
     def update_managed_devices(self, names):
-        self.managed_names.set("\n".join(names) if names else "No enrolled devices. Enrollment integration is pending.")
+        self.managed_names.set("\n".join(names) if names else "No registered devices. Open Devices to add one.")

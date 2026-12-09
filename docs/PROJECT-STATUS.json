@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-09T20:34:46.266705Z",
+  "updated_at": "2026-12-09T21:12:20.584364Z",
   "development": {
-    "milestone": "Step147B - Reviewed UI refinement candidate",
-    "overall_status": "Light/Dark/Follow system, responsive panels and native-control fixes implemented and locally tested. Independent findings are recorded in the refinement report. Actual screenshot candidate is ready for owner design comparison; missing concept attachments prevent a reference-match claim. No Step148 or main merge.",
+    "milestone": "Step 148A - Functional Device Management locally accepted",
+    "overall_status": "Functional Devices enrollment, discovery/manual entry, pinned identity, routing and explicit read-only checks implemented and independently accepted with actual Light/Dark screenshots. Full local suite passed. Owner accepted Step 147B appearance. No live device qualification, privileged installation, merge or next milestone.",
     "source_version": {
-      "git_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
-      "sha_semantics": "Last verified commit at report preparation; Step147B reviewed bytes are pinned in MANAGER-UI-REFINEMENT.json. Resolve containing publication SHA from Git history/PR metadata.",
+      "git_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+      "sha_semantics": "Last verified commit at report preparation. Reviewed Step 148A bytes are pinned in MANAGER-DEVICE-INTEGRATION.json; containing publication SHA and check receipts resolve from Git history and PR metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "UI-only development checkout. No Pi access or new deployed-source equivalence established.",
-      "latest_application_commit": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2"
+      "deployed_equivalence": "Development Devices integration only. No Pi/deployed-source observation or equivalence claim.",
+      "latest_application_commit": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198"
     },
     "pull_requests": [
       {
@@ -22,10 +22,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
-        "verified_at": "2026-12-09T19:39:31.465633Z",
-        "checks_at_verified_head": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked.",
-        "scope": "Cumulative development branch; Step147-only review is identified separately."
+        "verified_head_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+        "verified_at": "2026-12-09T21:17:03.269830+00:00",
+        "checks_at_verified_head": "Prior published baseline verified before Step 148A push. Exact new publication-head checks are recorded in PR metadata after push; no CI or bot approval inferred.",
+        "scope": "Cumulative development branch; Step 148A pinned source/screenshot review is identified separately."
       },
       {
         "number": 7,
@@ -105,12 +105,13 @@
       }
     ],
     "active_tasks": [
-      "Implementation and independent review complete. Actual branch publication receipts are recorded in PR metadata; owner screenshot comparison is next."
+      "Implementation and independent review complete; actual publication receipts go to PR metadata, then wait for owner instruction."
     ],
     "completed_work": [
-      "Tokenized persistent appearance and collapsible accessible navigation with no new backend operation.",
-      "25 new tests; complete canonical620-case run,55 final GUI cases and actual22-image capture.",
-      "Native popup/control-state defects reproduced/corrected; readable actions/type and panel layouts refined."
+      "Owner accepted Step 147B appearance; approved themes and icons preserved exactly.",
+      "Guided registration, discovery/manual fallback, independently verified host identity, persistent routes and explicit connection, compatibility and monitoring checks reuse existing backends.",
+      "38 new integration tests; canonical suite: 657 passed and one expected root-only skip across 658 cases; 192 additional legacy passes; 28 actual synthetic Light/Dark captures.",
+      "Independent code PASS and actual visual PASS; no blocking findings or required corrections."
     ],
     "component_status": [
       {
@@ -190,9 +191,9 @@
       }
     ],
     "remaining_work": [
-      "Compare actual screenshots with owner concepts once available; owner design acceptance remains pending.",
-      "No Step148 or functional-management expansion authorized.",
-      "History/activity/future sections remain unavailable; live Android/HiDPI/accessibility qualification remains outside this local test evidence."
+      "No further milestone authorized. Owner reviews the published Step 148A changes and screenshots.",
+      "Real device discovery/connectivity/authentication and hardware qualification remain unperformed by design.",
+      "Existing installation/compatibility gates remain; no privileged remote installer added."
     ],
     "new_audit_findings": [
       {
@@ -230,17 +231,12 @@
     },
     "automated_tests": [
       {
-        "scope": "Step147B canonical suite including25new tests",
-        "passed": 619,
+        "scope": "Step 148A canonical suite including 38 new integration tests",
+        "passed": 657,
         "skipped": 1,
-        "cases": 620,
+        "cases": 658,
         "exit_code": 0,
-        "details": "All optional groups executed. Subsequent header-only change verified by55GUI cases."
-      },
-      {
-        "scope": "Final affected realTk GUI tests",
-        "passed": 55,
-        "skipped": 0
+        "details": "All optional groups executed; no sudo. New cases: 22 local adapter/backend and 16 actual Tk functional tests."
       },
       {
         "scope": "Additional legacy modules",
@@ -248,10 +244,10 @@
         "skipped": 0
       },
       {
-        "scope": "Retained identical-source developer tooling",
+        "scope": "Retained identical-source tooling",
         "passed": 16,
         "skipped": 0,
-        "details": "17property subtests separate; successful Step147 evidence reused."
+        "details": "17 property subtests separate; identical-source evidence retained without setup or rerun."
       },
       {
         "scope": "Bats contracts",
@@ -862,38 +858,38 @@
     },
     "reviews": [
       {
-        "reviewer": "Step147B independent code and actual visual review",
-        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
-        "sha_semantics": "Base plus exact8source and22PNG hashes in refinement report; reporting-only additions follow source review.",
-        "model_effort": "gpt-6.1-sol high/read-only/approvalnever, actual header/argv and exit verified",
-        "result": "Code PASS; intrinsic rendered visual quality PASS; cached-popup/light-state defects fixed, Reloading mapped. Reference comparison remains unavailable.",
-        "finished_at": "2026-12-09T20:34:04.738589+00:00"
+        "reviewer": "Step 148A fixed independent code and actual visual review",
+        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+        "sha_semantics": "Baseline plus exact nine source hashes and 28 PNG hashes in the integration report; reporting-only additions follow source review.",
+        "model_effort": "gpt-6.1-sol high/read-only/approval never; actual header/argv and exit verified",
+        "finished_at": "2026-12-09T21:08:58.231362+00:00",
+        "result": "CODE PASS; ACTUAL VISUAL PASS after inspecting 28 PNGs. No source-proven blocker or required correction. Synthetic/local acceptance only."
       },
       {
         "reviewer": "CodeRabbit / GitHub Actions",
-        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
-        "result": "Current-head publication results recorded in PR metadata after push; no bot approval inferred."
+        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+        "result": "Current publication-head results recorded in PR metadata after push; no bot/CI approval inferred."
       },
       {
         "reviewer": "Pullfrog",
-        "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
-        "result": "Manual-only optional workflow preserved; not invoked."
+        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+        "result": "Manual-only workflow retained; not invoked."
       }
     ],
     "defects_and_blockers": [
-      "Reference images not delivered, so exact comparison/owner design acceptance remains pending.",
-      "One nonblocking C408 style finding plus three inherited Ruff and two contextual LOW Bandit findings disclosed.",
-      "Historical device/production limitations unchanged; no new hardware acceptance."
+      "No source-proven blocking Step 148A defect in independent review.",
+      "Real network/device qualification absent; compact wizard/result visual coverage not directly established.",
+      "Three inherited Ruff findings and contextual LOW Bandit findings retained: two application findings plus two test-helper findings; no scan errors."
     ],
     "required_owner_approvals": [
-      "Existing Step147B scope authorizes this candidate publication. Owner visual acceptance/future milestones, dependency migration, merge and Pi actions remain separate."
+      "Existing Step 148A development/publication authority covers this branch update. Future milestones, protected device operations, dependency installation or merge require separate approval."
     ],
-    "next_action": "Review actual Light and Dark screenshots in Step147B gallery. Stop; await owner feedback and reference comparison before further development.",
-    "suggested_owner_prompt": "Here is my feedback comparing the actual Step147B screenshots with my reference designs.",
+    "next_action": "Review the Step 148A screenshots/report and provide the next instruction. Stop here; no automatic follow-on milestone or merge.",
+    "suggested_owner_prompt": "I have reviewed Step 148A. Here is my feedback on device enrollment and management.",
     "pi_modified": false,
-    "pi_activity": "Step147B made zero Pi connections or changes; all validation used local disposable fixtures.",
+    "pi_activity": "Zero actual discovery, SSH or Pi connections or modifications in Step 148A. Tests and screenshots used disposable synthetic fixtures.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Per-issue limits preserved: native popup/state/action/type/panel corrections1/2, compact header2/2, prior lint2/2 closed. Initial review changes requested and final confirmation recorded; no old retry reset.",
+    "attempt_budget_state": "Step148A issue counters preserved; empty-copy assertion correction1/2, capture environment selection1/2, initial source-proven corrections1/2 each. Independent review1 PASS; no old budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1832,6 +1828,64 @@
           }
         ],
         "attempt_budget_state": "Step147 visual refinement2/2 used; keyboard/tool-binding/umask fixture corrections1 each; independent code+visual review1/2 PASS. Historical exhausted budgets preserved; no reset."
+      },
+      "before_step148a": {
+        "recorded_at": "2026-12-09T21:12:20.584364Z",
+        "previous_updated_at": "2026-12-09T20:34:46.266705Z",
+        "milestone": "Step147B - Reviewed UI refinement candidate",
+        "overall_status": "Light/Dark/Follow system, responsive panels and native-control fixes implemented and locally tested. Independent findings are recorded in the refinement report. Actual screenshot candidate is ready for owner design comparison; missing concept attachments prevent a reference-match claim. No Step148 or main merge.",
+        "automated_tests": [
+          {
+            "scope": "Step147B canonical suite including25new tests",
+            "passed": 619,
+            "skipped": 1,
+            "cases": 620,
+            "exit_code": 0,
+            "details": "All optional groups executed. Subsequent header-only change verified by55GUI cases."
+          },
+          {
+            "scope": "Final affected realTk GUI tests",
+            "passed": 55,
+            "skipped": 0
+          },
+          {
+            "scope": "Additional legacy modules",
+            "passed": 192,
+            "skipped": 0
+          },
+          {
+            "scope": "Retained identical-source developer tooling",
+            "passed": 16,
+            "skipped": 0,
+            "details": "17property subtests separate; successful Step147 evidence reused."
+          },
+          {
+            "scope": "Bats contracts",
+            "passed": 9,
+            "skipped": 0
+          }
+        ],
+        "reviews": [
+          {
+            "reviewer": "Step147B independent code and actual visual review",
+            "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+            "sha_semantics": "Base plus exact8source and22PNG hashes in refinement report; reporting-only additions follow source review.",
+            "model_effort": "gpt-6.1-sol high/read-only/approvalnever, actual header/argv and exit verified",
+            "result": "Code PASS; intrinsic rendered visual quality PASS; cached-popup/light-state defects fixed, Reloading mapped. Reference comparison remains unavailable.",
+            "finished_at": "2026-12-09T20:34:04.738589+00:00"
+          },
+          {
+            "reviewer": "CodeRabbit / GitHub Actions",
+            "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+            "result": "Current-head publication results recorded in PR metadata after push; no bot approval inferred."
+          },
+          {
+            "reviewer": "Pullfrog",
+            "reviewed_sha": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+            "result": "Manual-only optional workflow preserved; not invoked."
+          }
+        ],
+        "attempt_budget_state": "Per-issue limits preserved: native popup/state/action/type/panel corrections1/2, compact header2/2, prior lint2/2 closed. Initial review changes requested and final confirmation recorded; no old retry reset."
       }
     },
     "live_website_deployment": {
@@ -2856,6 +2910,29 @@
         "tests/capture_manager_refinement.py": "9a5b9c3c00c8185c124e4f106a5d99ab95b5f04d2d4795814043bfc98056993d",
         "installer/setup/test_all.sh": "d6cac46213093df84dbf229103d8984ae0eb31a2672435671ae0d94e9a644da5"
       }
+    },
+    "step147b_owner_acceptance": {
+      "source": "Owner Step148A request",
+      "appearance_accepted": true,
+      "recorded_at": "2026-12-09T21:12:20.584364Z",
+      "prior_missing-concept status": "Historical; owner appearance acceptance closes the pending design decision without inventing an exact reference comparison."
+    },
+    "step148a": {
+      "report": "MANAGER-DEVICE-INTEGRATION.json",
+      "gallery": "screenshots/step-148a/README.md",
+      "source_sha256": {
+        "installer/manager/dashboard.py": "e43d4f292afaceb87630a371dab2287a0ca1db34b72e25321074f6055834674a",
+        "installer/manager/dashboard_ui.py": "3e37cbb5211186e04663dae18f1accbd115596826c90ec5102f6fe1e12b24345",
+        "installer/manager/device_integration.py": "ee17947b664d3d14a9be2b86c470c99c89e8b7b083d5e0b0da3ce579f54d0839",
+        "installer/manager/devices_ui.py": "410b5000c1156ed9fb4e73c74996a95cee0e3790cdb814439f76340ff532468a",
+        "installer/manager/test_device_integration.py": "14e4c30cf825efa09dcef4309f845358e74c6b7fcb0261ae713884be5a1ab5fc",
+        "installer/manager/test_dashboard_layout.py": "b2bd853061c273e36fcc6e21e33714932fb4315b48f09dd3977c75f4cbc68299",
+        "tests/capture_manager_devices.py": "7dfe2bc2c7f0ad360ecbef018d721df7c9063af38546ccc5d4a8a088f4de07c4",
+        "installer/manager/test_dashboard_refinement.py": "3def889f946581ec648d49bf1a743d768760e66762c48b6c7fa877bb0bbe9d3d",
+        "installer/setup/test_all.sh": "d980537f196f6f6e216092a26de008a183c26d418dd52d72a0fdc21e3c00f3eb"
+      },
+      "status": "IMPLEMENTED_TESTED_INDEPENDENTLY_ACCEPTED",
+      "no_live_device_claim": true
     }
   },
   "operational_health": {

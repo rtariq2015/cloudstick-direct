@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-09T21:12:20.584364Z — Step 148A limits
+
+No blocking integration defect found in independent review. SSH key access must already exist; independently trusted host key/fingerprint are supplied by the user. Real discovery/authentication/device and hardware qualification remain unperformed. Multiple rows may be selected, but checks target exactly one. Session test receipts are not live status. Wizard PNGs at 660 × 900 and compact Devices PNGs do not establish compact wizard/result visual qualification. Contextual/inherited scanner findings remain disclosed. Owner accepted Step 147B appearance; older pending design-comparison entries below are historical. See [report](MANAGER-DEVICE-INTEGRATION.json).
+
 ## 2026-12-09T20:34:46.266705Z — Step147B evidence limits
 
 Exact concept comparison remains pending because the referenced attachments were not delivered. Follow system reads GNOME preferences at startup/selection/focus regain with Light fallback. Small windows require scrolling; Android RDP, HiDPI and screen-reader certification are unverified. Historical charts/activity and future management sections stay unavailable. One nonblocking C408 and contextual/inherited scanner findings are retained. Review [actual candidate evidence](MANAGER-UI-REFINEMENT.json); no live-device acceptance follows.

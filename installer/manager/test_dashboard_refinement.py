@@ -425,7 +425,7 @@ class RefinementTkTests(unittest.TestCase):
         self.assertEqual(float(self.app.metric_bars[0]["value"]), 0)
 
     def test_registry_names_only_and_no_fake_activity(self):
-        self.assertIn("No enrolled", self.app.managed_names.get())
+        self.assertIn("No registered devices. Open Devices to add one.", self.app.managed_names.get())
         self.enroll("RealRegistryName", 1)
         self.enroll("Second", 2)
         self.assertEqual(self.app.managed_names.get().splitlines(), self.registry.names())

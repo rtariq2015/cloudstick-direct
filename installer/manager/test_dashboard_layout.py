@@ -106,7 +106,7 @@ class DashboardLayoutTests(unittest.TestCase):
         self.assertEqual(len(PAGES), 10)
 
     def test_future_sections_are_honest_and_never_connect(self):
-        for page in (name for name in PAGES[1:] if name != "Settings"):
+        for page in (name for name in PAGES[1:] if name not in ("Settings", "Devices")):
             with self.subTest(page=page):
                 self.app.nav_buttons[page].invoke()
                 self.root.update()

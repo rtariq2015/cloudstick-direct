@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-09T21:12:20.584364Z — Step 148A implementation accepted
+
+Owner accepted Step 147B appearance. Functional Devices integration passed independent code and 28-image actual visual review. Full 658-case suite: 657 passed/one root-only skip; 38 new tests and 192 additional legacy passes. See [screenshots](screenshots/step-148a/README.md) and [evidence](MANAGER-DEVICE-INTEGRATION.json). Publish only the authorized existing branch, then stop for owner feedback. No real discovery/SSH/Pi access, remote installation, main merge or next milestone. Earlier dated priorities below are historical.
+
 ## 2026-12-09T20:34:46.266705Z — Step147B candidate for visual comparison
 
 The appearance refinement and known theme/control defects are implemented and tested. Canonical620 cases:619 passed/one root-only skip; final55 GUI cases passed. See [actual Light/Dark screenshots](screenshots/step-147b/README.md) and [independent evidence](MANAGER-UI-REFINEMENT.json). Publish the authorized existing branch, then stop for owner comparison. Reference concept files remain unavailable; no exact-match claim or Step148 work. Earlier dated priorities below are historical.
