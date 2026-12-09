@@ -309,3 +309,34 @@ Production repair handlers, durable recovery-attempt
 reconciliation after worker interruption, explicit
 retry approval, interrupted-stage verification,
 and safe continuation remain pending.
+
+## Persistent installation plans
+
+Step 115 introduces validated installation plans
+and an internal planned-installation entry point.
+
+- Fixed component ordering.
+- Explicit optional Filen and Tailscale selection.
+- Validated USB folder and backup destination.
+- Installation package checksum recorded.
+- Plan bound to a queued core installation.
+- Existing plans cannot be overwritten via the API.
+- Plan survives application restart.
+- Stored plan consistency checked before execution.
+- Missing component handlers block execution.
+- No credentials stored in installation plans.
+
+The package checksum is an identity reference,
+not yet authenticated release verification.
+
+The existing coordinator remains internal and
+must not be exposed as a remote privileged API.
+
+Component sequencing is provisional. Tailscale
+authentication and Funnel exposure require separate
+authorization. Boot changes require a verified
+reboot boundary before USB provisioning.
+
+Real production handlers, package transfer,
+authenticated authorization, persistent systemd
+execution and stage continuation remain pending.

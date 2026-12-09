@@ -706,3 +706,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fourteen focused synthetic regression tests.
 - No production repair handlers enabled.
 - No operational Raspberry Pi changes.
+
+## Step 115 - Persistent installation plans
+
+- Validated installation configuration.
+- Persistent plan and package identity.
+- Fixed component ordering.
+- Explicit optional cloud components.
+- Plan replacement blocked.
+- Stored plan consistency verification.
+- Fifteen focused regression tests.
+- Synthetic planned execution only.
+- No operational Raspberry Pi changes.

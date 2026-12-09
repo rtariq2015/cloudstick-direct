@@ -234,6 +234,9 @@ python3 -B installer/agent/test_diagnostics.py
 echo "===== CONTROLLED RECOVERY ENGINE ====="
 python3 -B installer/agent/test_recovery_engine.py
 
+echo "===== PERSISTENT INSTALLATION PLANS ====="
+python3 -B installer/agent/test_installation_plan.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
