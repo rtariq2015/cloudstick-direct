@@ -9,6 +9,11 @@ import fcntl
 import os
 import stat
 
+from diagnostics import (
+    ComponentFailure,
+    classify,
+)
+
 from dataclasses import dataclass
 from contextlib import contextmanager
 
@@ -188,23 +193,17 @@ class Coordinator:
                     handler.execute()
 
                     if handler.verify() is not True:
-                        raise OperationBlocked(
-                            "Component verification failed"
+                        raise ComponentFailure(
+                            "VERIFICATION_FAILED"
                         )
 
-                except Exception:
-                    # Raw exceptions may contain
-                    # credentials or private paths.
-                    # Record only controlled events.
-                    self.store.record_stage(
+                except Exception as error:
+                    diagnosis = classify(error)
+
+                    return self.store.fail_stage(
                         operation_id,
                         component,
-                        "STAGE_FAILED",
-                    )
-
-                    return self.store.transition(
-                        operation_id,
-                        "RECOVERY_REQUIRED",
+                        diagnosis.code,
                     )
 
                 self.store.record_stage(

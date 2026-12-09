@@ -683,3 +683,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Thirteen focused synthetic regression tests.
 - No actual installation operations executed.
 - No operational Raspberry Pi changes.
+
+## Step 113 - Structured error diagnostics
+
+- Separate diagnostic classification module.
+- Fourteen controlled diagnostic categories.
+- Atomic failure and recovery state recording.
+- Component-specific diagnostic history.
+- Sensitive exception text excluded.
+- Thirteen focused diagnostic regression tests.
+- No automatic repairs executed.
+- No operational Raspberry Pi changes.

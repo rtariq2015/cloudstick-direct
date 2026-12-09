@@ -15,6 +15,11 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from diagnostics import (
+    DIAGNOSTIC_EVENTS,
+    diagnostic_event,
+)
+
 
 class OperationBlocked(RuntimeError):
     pass
@@ -50,7 +55,7 @@ EVENT_CODES = {
     "OPERATION_VERIFIED",
     "OPERATION_COMPLETED",
     "OPERATION_FAILED",
-}
+} | DIAGNOSTIC_EVENTS
 
 TRANSITIONS = {
     "QUEUED": {"RUNNING", "FAILED"},
@@ -386,6 +391,60 @@ class OperationStore:
                 component,
                 code,
             )
+
+    def fail_stage(
+        self,
+        operation_id,
+        component,
+        reason,
+    ):
+        code = diagnostic_event(reason)
+
+        with self.transaction() as db:
+            record = self.read(
+                db, operation_id
+            )
+
+            if record["state"] != "RUNNING":
+                raise OperationBlocked(
+                    "Operation is not running"
+                )
+
+            self.event(
+                db,
+                operation_id,
+                component,
+                "STAGE_FAILED",
+            )
+
+            self.event(
+                db,
+                operation_id,
+                component,
+                code,
+            )
+
+            db.execute(
+                """
+                UPDATE operations
+                SET state=?, updated=?
+                WHERE id=?
+                """,
+                (
+                    "RECOVERY_REQUIRED",
+                    timestamp(),
+                    operation_id,
+                ),
+            )
+
+            self.event(
+                db,
+                operation_id,
+                record["component"],
+                "RECOVERY_REQUIRED",
+            )
+
+        return self.get(operation_id)
 
     def reserve_retry(self, operation_id):
         with self.transaction() as db:

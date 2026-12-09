@@ -266,3 +266,23 @@ handlers remain pending.
 This module is not a privileged remote API.
 No caller-supplied execution plans may be exposed
 to remote clients without authorization and validation.
+
+## Structured error diagnostics
+
+Step 113 introduces a separate diagnostic module.
+
+- Controlled diagnostic codes.
+- Component-specific failure records.
+- Human-readable problem descriptions.
+- Suggested corrective actions.
+- Recovery candidate classification.
+- Unknown failures require manual review.
+- No arbitrary exception text stored.
+- Atomic failure, diagnosis and recovery state.
+- Diagnostic history survives application restart.
+
+A recovery candidate is not authorization to repair.
+Production handlers must provide verified failure codes.
+Automatic repairs, interrupted-worker diagnostics,
+resource measurements, command exit-code collection,
+log retention and detailed report export remain pending.

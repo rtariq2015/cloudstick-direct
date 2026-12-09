@@ -228,6 +228,9 @@ python3 -B installer/agent/test_operation_store.py
 echo "===== MODULAR EXECUTION COORDINATOR ====="
 python3 -B installer/agent/test_coordinator.py
 
+echo "===== STRUCTURED ERROR DIAGNOSTICS ====="
+python3 -B installer/agent/test_diagnostics.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
