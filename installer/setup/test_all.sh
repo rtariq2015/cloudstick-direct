@@ -154,6 +154,9 @@ python3 -B installer/setup/test_local_dispatch.py
 echo "===== INTEGRATED INSTALLATION RECOVERY ====="
 python3 -B installer/setup/test_install_recovery.py
 
+echo "===== RECOVERY COLLISION TESTS ====="
+python3 -B installer/setup/test_recovery_collision.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

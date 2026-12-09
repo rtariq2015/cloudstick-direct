@@ -371,3 +371,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Repeated installation blocked.
 - Automatic resume and rollback remain disabled.
 - Production execution and power-loss qualification pending.
+
+## Recovery integration correction
+
+- Recovery directory separated from the CloudStick
+  installation collision inventory.
+- Original directory conflict reproduced.
+- Corrected directory compatibility tested.
+- Existing installation protection retained.
+- Existing USB image protection retained.
+- Production installation remains unqualified.

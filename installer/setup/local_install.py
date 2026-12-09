@@ -197,7 +197,7 @@ def install_local(folder):
     provision["detached"](allow_no_udc=True)
 
     checkpoint = Path(
-        "/var/lib/cloudstick-installer-state"
+        "/var/lib/cs-direct-installer-state"
     )
 
     parent = checkpoint.parent
