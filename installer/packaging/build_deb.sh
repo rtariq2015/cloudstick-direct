@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-VERSION="0.3.0~dev1"
+VERSION="0.4.0~dev1"
 OUTPUT="${HOME}/CloudStick-Builds"
 
 WORK="$(mktemp -d)"
@@ -46,7 +46,7 @@ Depends: python3, python3-tk
 Maintainer: CloudStick Direct Project
 Description: CloudStick Direct graphical setup development preview
  Graphical configuration and compatibility inspection.
- Privileged installation is not enabled in this version.
+ Local-console installation candidate; production use unqualified.
 EOF
 
 cat > "$PKG/usr/bin/cloudstick-setup" <<'EOF'

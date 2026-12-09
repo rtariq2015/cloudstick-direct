@@ -548,3 +548,17 @@ Previous verified GitHub checkpoint: 8951d20.
 - External authenticated downloads, full route schema,
   website-origin consistency and reboot remain unqualified.
 - Production public exposure not approved.
+
+## Integrated development package 0.4.0~dev1
+
+- Optional cloud setup connected to graphical interface.
+- Cloud command indexing test corrected.
+- Tailscale and Filen selections tested.
+- Selected Filen destination preserved.
+- Native Filen installation and activation included.
+- Tailscale authentication and Funnel candidate included.
+- Protected boot configuration included.
+- Updated Debian package built and verified.
+- Physical-console authorization retained.
+- Automatic privileged GUI execution remains pending.
+- Production deployment remains unapproved.

@@ -550,6 +550,12 @@ class Wizard:
                 command=self.start_actual_installation
             ).pack(anchor="w", pady=10)
 
+            ttk.Button(
+                self.content,
+                text="Optional cloud setup",
+                command=self.show_cloud_setup,
+            ).pack(anchor="w", pady=10)
+
         elif self.index == 9:
             self.paragraph(
                 "Installation simulation"
@@ -600,6 +606,132 @@ class Wizard:
             self.simulation_status.pack(
                 anchor="w", pady=5
             )
+
+    def cloud_setup_commands(self):
+        from privileged_helper import HELPER
+        from filen_service import validate_destination
+
+        config = self.config()
+        validate(config)
+
+        prefix = [
+            "sudo",
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            str(HELPER),
+        ]
+
+        commands = []
+
+        if config.remote:
+            commands.append((
+                "Enable Tailscale public test access",
+                shlex.join(
+                    prefix + ["activate-funnel"]
+                ),
+            ))
+
+        if config.filen:
+            destination = validate_destination(
+                config.destination
+            )
+
+            commands.extend([
+                (
+                    "Install native Filen",
+                    shlex.join(prefix + [
+                        "configure-filen",
+                        "--shared-folder",
+                        destination,
+                    ]),
+                ),
+                (
+                    "Authenticate Filen if deferred",
+                    shlex.join(
+                        prefix + ["authenticate-filen"]
+                    ),
+                ),
+                (
+                    "Enable native Filen test backup",
+                    shlex.join(
+                        prefix + ["activate-filen"]
+                    ),
+                ),
+            ])
+
+        return commands
+
+    def show_cloud_setup(self):
+        try:
+            commands = self.cloud_setup_commands()
+
+            if not commands:
+                messagebox.showinfo(
+                    "Cloud setup",
+                    "No optional cloud features selected."
+                )
+                return
+
+            window = tk.Toplevel(self.root)
+            window.title("Optional cloud setup")
+            window.geometry("800x620")
+
+            ttk.Label(
+                window,
+                text="CloudStick cloud services",
+                font=("TkDefaultFont", 16, "bold"),
+            ).pack(anchor="w", padx=20, pady=15)
+
+            ttk.Label(
+                window,
+                text=(
+                    "Complete local installation first. "
+                    "Run these commands individually from "
+                    "the physical Raspberry Pi console. "
+                    "Tailscale login must be completed "
+                    "during local installation if remote "
+                    "access is selected. "
+                    "Use synthetic test files only. "
+                    "Production deployment is not approved."
+                ),
+                wraplength=740,
+                justify="left",
+            ).pack(anchor="w", padx=20, pady=10)
+
+            output = tk.Text(
+                window,
+                wrap="word",
+                font=("Monospace", 10),
+            )
+
+            output.pack(
+                fill="both",
+                expand=True,
+                padx=20,
+                pady=10,
+            )
+
+            for title, command in commands:
+                output.insert(
+                    "end",
+                    title + "\\n" + command + "\\n\\n"
+                )
+
+            output.configure(state="disabled")
+
+            ttk.Button(
+                window,
+                text="Close",
+                command=window.destroy,
+            ).pack(pady=10)
+
+        except Exception as error:
+            messagebox.showerror(
+                "Cloud setup blocked",
+                str(error),
+            )
+
 
     def start_actual_installation(self):
         try:

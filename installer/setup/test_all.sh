@@ -192,6 +192,9 @@ python3 -B installer/setup/test_tailscale_activate.py
 echo "===== PROTECTED FUNNEL ACTIVATION ====="
 python3 -B installer/setup/test_funnel_activate.py
 
+echo "===== OPTIONAL CLOUD GUI ====="
+xvfb-run -a python3 -B installer/setup/test_cloud_gui.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
