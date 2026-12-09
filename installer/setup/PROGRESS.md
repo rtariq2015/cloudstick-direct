@@ -629,3 +629,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Fifteen synthetic connection tests.
 - No actual remote connections during tests.
 - No operational Raspberry Pi changes.
+
+## Step 108 - Automatic device discovery
+
+- Local mDNS SSH service discovery module.
+- Candidate validation and duplicate detection.
+- Explicit unverified candidate state.
+- Discovery timeout and missing-tool handling.
+- Fourteen synthetic discovery regression tests.
+- No actual network discovery during tests.
+- No operational Raspberry Pi changes.

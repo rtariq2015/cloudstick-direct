@@ -134,3 +134,18 @@ Step 107 introduces a read-only OpenSSH transport.
 Host-key enrollment, network discovery, persistent
 device identity, remote authorization, job execution,
 and physical connectivity qualification remain pending.
+
+## Local network discovery
+
+Step 108 introduces Avahi/mDNS SSH service discovery.
+
+- Local IPv4 SSH advertisements are enumerated.
+- Results remain untrusted until independently verified.
+- Duplicate and malformed candidates are rejected.
+- Discovery duration and candidate counts are bounded.
+- No automatic SSH authentication or installation.
+- Manual device entry remains a required fallback.
+- Avahi availability is reported explicitly.
+
+Real network discovery, host-key enrollment,
+device registration and GUI integration remain pending.

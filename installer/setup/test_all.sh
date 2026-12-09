@@ -213,6 +213,9 @@ python3 -B installer/setup/test_provision_boot.py
 echo "===== REMOTE MANAGER SSH ====="
 python3 -B installer/manager/test_ssh_connection.py
 
+echo "===== REMOTE DEVICE DISCOVERY ====="
+python3 -B installer/manager/test_discovery.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
