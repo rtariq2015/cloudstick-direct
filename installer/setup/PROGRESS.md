@@ -164,3 +164,12 @@ Previous verified GitHub checkpoint: 8951d20.
 - Private network identifiers excluded from status reports.
 - No existing tunnel configuration modified.
 - Guided authorization and remote website activation pending.
+
+## Graphical Tailscale integration
+
+- Live Tailscale connection status displayed.
+- Existing tunnel warning implemented.
+- Missing installation state handled.
+- Graphical status integration tested.
+- No network settings modified.
+- Guided login and protected remote access activation pending.

@@ -16,6 +16,7 @@ from provision import shared_folder_value
 from engine import inspect_host
 from dependencies import inspect_dependencies
 from filen_service import validate_destination
+from tailscale_setup import inspect_tailscale
 from workflow import simulate_workflow, synthetic_host
 
 
@@ -338,11 +339,75 @@ class Wizard:
             ).pack(anchor="w", pady=10)
 
             self.paragraph(
-                "The real installer will guide you "
-                "through Tailscale account authorization."
+                "Current computer connection status"
             )
+
+            try:
+                report = inspect_tailscale()
+
+                checks = (
+                    (
+                        "Tailscale installed",
+                        report.get("installed")
+                    ),
+                    (
+                        "Account connected",
+                        report.get("connected")
+                    ),
+                    (
+                        "Valid DNS hostname",
+                        report.get("valid_dns_name")
+                    ),
+                )
+
+                for label, passed in checks:
+                    tk.Label(
+                        self.content,
+                        text=(
+                            "PASS: " if passed
+                            else "NOT READY: "
+                        ) + label,
+                        bg="white",
+                        fg=(
+                            "#087c52" if passed
+                            else "#a45b08"
+                        ),
+                        font=("Sans", 11)
+                    ).pack(anchor="w", pady=3)
+
+                routes = (
+                    report.get("existing_serve_config"),
+                    report.get("existing_funnel_config"),
+                )
+
+                if any(value is True for value in routes):
+                    self.paragraph(
+                        "Existing tunnel detected. "
+                        "Existing network settings will "
+                        "not be modified."
+                    )
+                elif any(value is None for value in routes):
+                    self.paragraph(
+                        "Tunnel status could not be verified."
+                    )
+                else:
+                    self.paragraph(
+                        "No existing tunnel configuration "
+                        "detected."
+                    )
+
+            except Exception:
+                self.paragraph(
+                    "Tailscale status unavailable."
+                )
+
             self.paragraph(
-                "Account status: Not connected (preview)."
+                "Public website access requires separate "
+                "authorization and security verification."
+            )
+
+            self.paragraph(
+                "Preview mode: no network changes."
             )
 
         elif self.index == 6:
