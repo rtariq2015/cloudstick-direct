@@ -861,3 +861,42 @@ rollback protection, package rebuild with
 authentication module, secure remote transfer,
 privileged execution custody and authorization,
 and physical Raspberry Pi qualification.
+
+## Step 126 - Protected package transfer
+
+- Reuse registered OpenSSH host identity.
+- Fixed unprivileged receiver command.
+- Explicit local or Tailscale transfer route.
+- Streaming SHA256 verification.
+- Private incoming package directory.
+- Exclusive transfer lock.
+- Atomic no-overwrite package publication.
+- Read-only received package.
+- Duplicate package storage prevention.
+- Interrupted transfer cleanup.
+- Eighteen focused transfer tests.
+- Real receiver subprocess test.
+- Actual Debian package receiver test.
+- Full laptop regression suite executed.
+- No operational Raspberry Pi changes.
+
+Limitations:
+
+SSH transport remains synthetically tested.
+No physical remote transfer has been performed.
+Duplicate packages are received again but not
+stored again. Interrupted transfers restart
+from zero rather than resume at a byte offset.
+
+The receiver verifies integrity, not publisher
+identity. Permanent trust and signed manifest
+verification must precede privileged staging.
+
+Abrupt process termination may leave private
+temporary files requiring safe reconciliation.
+
+Captured SSH response limits are checked after
+subprocess completion. Production resource
+bounding remains pending.
+
+No package installed or authorized.

@@ -1,0 +1,14 @@
+{
+  "step": 126,
+  "package_sha256": "5f93039991d458261f12472287c7cb35cd9bc635af8dd23c05f11b59cc7816e0",
+  "package_size": 134792,
+  "local_receiver_test": true,
+  "actual_package_test": true,
+  "duplicate_copy_prevention_test": true,
+  "real_receiver_subprocess_test": true,
+  "ssh_transport_mocked": true,
+  "physical_remote_transfer_verified": false,
+  "publisher_authenticated_by_receiver": false,
+  "installation_authorized": false,
+  "production_qualified": false
+}

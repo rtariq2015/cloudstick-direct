@@ -318,6 +318,9 @@ python3 -B installer/manager/test_connection_routes.py
 echo "===== AUTHENTICATED RELEASES ====="
 python3 -B installer/agent/test_release_auth.py
 
+echo "===== PROTECTED PACKAGE TRANSFER ====="
+python3 -B installer/manager/test_package_transfer.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
