@@ -180,6 +180,9 @@ python3 -B installer/setup/test_post_install.py
 echo "===== NATIVE FILEN INSTALLATION ====="
 python3 -B installer/setup/test_filen_activate.py
 
+echo "===== FILEN AUTHENTICATION CONTINUATION ====="
+python3 -B installer/setup/test_filen_resume.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

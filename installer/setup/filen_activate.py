@@ -371,3 +371,109 @@ def install_filen(destination):
     print("PASS: Native identity check completed")
     print("Backup service remains disabled")
     print("No automatic upload authorized")
+
+
+def resume_filen_authentication():
+    from filen_service import AUTH, BINARY
+
+    if os.geteuid() != 0:
+        raise FilenActivationBlocked(
+            "Administrator privileges required"
+        )
+
+    if not sys.flags.isolated:
+        raise FilenActivationBlocked(
+            "Isolated Python execution required"
+        )
+
+    if Path(__file__).resolve().parent != (
+        TRUSTED_ROOT / "setup"
+    ):
+        raise FilenActivationBlocked(
+            "Trusted installer required"
+        )
+
+    verify_trusted_tree()
+    verify_local_installation()
+
+    for directory in (
+        Path("/opt"),
+        INSTALL_DIR,
+    ):
+        check_root_directory(directory)
+
+    binary = Path(BINARY)
+    info = binary.lstat()
+
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_uid != 0
+        or info.st_mode & 0o022
+        or info.st_nlink != 1
+    ):
+        raise FilenActivationBlocked(
+            "Unsafe installed executable"
+        )
+
+    verify_binary(binary)
+
+    staged = (
+        INSTALL_DIR / "cloudstick-filen-usb.service"
+    )
+
+    info = staged.lstat()
+
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_uid != 0
+        or stat.S_IMODE(info.st_mode) != 0o600
+        or info.st_nlink != 1
+    ):
+        raise FilenActivationBlocked(
+            "Unsafe staged service"
+        )
+
+    if os.path.lexists(
+        "/etc/systemd/system/cloudstick-filen-usb.service"
+    ):
+        raise FilenActivationBlocked(
+            "Installed service requires separate review"
+        )
+
+    if os.path.lexists(AUTH):
+        raise FilenActivationBlocked(
+            "Existing credentials protected. "
+            "Do not overwrite authentication."
+        )
+
+    print("Continue native Filen authentication")
+    print("Existing synchronization history preserved")
+    print("Backup remains disabled")
+
+    if input(
+        "Type AUTHENTICATE-FILEN: "
+    ).strip() != "AUTHENTICATE-FILEN":
+        raise FilenActivationBlocked(
+            "Authentication not authorized"
+        )
+
+    verify_local_installation()
+    verify_binary(binary)
+
+    # Inspect user-owned profile directories only
+    # while running under the unprivileged Pi account.
+    run_as_pi(
+        "from pathlib import Path; "
+        "from filen_profile import "
+        "check_private_directory, DIRECTORIES; "
+        "root = Path('/home/pi/cloudstick-filen'); "
+        "check_private_directory(root); "
+        "[check_private_directory(root / name) "
+        "for name in DIRECTORIES]"
+    )
+
+    authenticate_native_profile()
+
+    print("PASS: Native authentication completed")
+    print("Backup service remains disabled")
+    print("No file upload authorized")

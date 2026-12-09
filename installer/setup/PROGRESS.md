@@ -495,3 +495,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Runtime mount safety, authentication recovery,
   real account testing and activation remain pending.
 - Production deployment not approved.
+
+## Filen authentication continuation
+
+- Deferred native authentication can be resumed.
+- Existing executable and staged service checked.
+- Existing credential files protected.
+- Synchronization history retained.
+- Destination changes prohibited during authentication.
+- Protected helper dispatch tested.
+- Actual account authentication remains unqualified.
+- Automatic backup service remains disabled.

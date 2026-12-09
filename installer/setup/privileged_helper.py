@@ -253,6 +253,25 @@ def execute(operation, folder=None):
             "install_tailscale()",
         ]]
 
+    elif operation == "authenticate-filen":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Authentication takes no destination"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from filen_activate import "
+            "resume_filen_authentication; "
+            "resume_filen_authentication()",
+        ]]
+
     elif operation == "configure-filen":
         if (
             not isinstance(folder, str)
@@ -344,7 +363,10 @@ def execute(operation, folder=None):
 
         # Preserve the original provisioner's interactive
         # authorization and physical-console checks.
-        if operation == "configure-filen":
+        if operation in (
+            "configure-filen",
+            "authenticate-filen",
+        ):
             if os.path.lexists(RECOVERY_PATHS[1]):
                 raise InstallationBlocked(
                     "Historical recovery state requires review"
@@ -433,6 +455,7 @@ def main():
             "configure-usb-boot",
             "install-local",
             "configure-filen",
+            "authenticate-filen",
         ),
     )
 
