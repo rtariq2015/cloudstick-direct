@@ -1190,3 +1190,12 @@ No package installed or authorized.
 - Complete evidence and limits: [MANAGER-DEVICE-INTEGRATION.json](../../docs/MANAGER-DEVICE-INTEGRATION.json).
 - No actual discovery/SSH/Pi access, password storage, automatic trust, dependency install, payload change or privileged remote installation.
 - Stop after Step 148A; no main merge or next milestone.
+
+## Step148A-Live — blocked before Pi connection
+
+- Owner authorized actual read-only enrollment and monitoring qualification.
+- Required existing-agent readiness returned unavailable; registered local socket refused connections.
+- No Pi connections, registry changes, source corrections, actual readings or populated live screenshots.
+- Application regression results from Step148A remain historical synthetic evidence; no rerun for reporting-only changes.
+- Restore existing laptop agent before resuming; no automatic agent/key/authentication changes.
+- [Sanitized qualification report](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.

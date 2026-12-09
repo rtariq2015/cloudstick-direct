@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-09T22:36:49.682523Z — LIVE-AUTH-01 — existing laptop agent unavailable
+
+Existing user-manager registration points to an owned socket with a private parent, but it refuses local connections. The user bus is reachable. Historical SSH success does not prove current authentication readiness. No Pi or manager defect established. Actual enrollment, route tests, measurement accuracy and live screenshots remain blocked. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T21:12:20.584364Z — Step 148A limits
 
 No blocking integration defect found in independent review. SSH key access must already exist; independently trusted host key/fingerprint are supplied by the user. Real discovery/authentication/device and hardware qualification remain unperformed. Multiple rows may be selected, but checks target exactly one. Session test receipts are not live status. Wizard PNGs at 660 × 900 and compact Devices PNGs do not establish compact wizard/result visual qualification. Contextual/inherited scanner findings remain disclosed. Owner accepted Step 147B appearance; older pending design-comparison entries below are historical. See [report](MANAGER-DEVICE-INTEGRATION.json).

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-09T21:12:20.584364Z",
+  "updated_at": "2026-12-09T22:36:49.682523Z",
   "development": {
-    "milestone": "Step 148A - Functional Device Management locally accepted",
-    "overall_status": "Functional Devices enrollment, discovery/manual entry, pinned identity, routing and explicit read-only checks implemented and independently accepted with actual Light/Dark screenshots. Full local suite passed. Owner accepted Step 147B appearance. No live device qualification, privileged installation, merge or next milestone.",
+    "milestone": "Step 148A-Live - blocked before Pi connection",
+    "overall_status": "Owner authorized live read-only qualification. Existing laptop SSH agent endpoint refused local connections; approved readiness check returned unavailable. Live work stopped before target contact. Step148A implementation remains published; no live qualification or manager defect established.",
     "source_version": {
-      "git_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
-      "sha_semantics": "Last verified commit at report preparation. Reviewed Step 148A bytes are pinned in MANAGER-DEVICE-INTEGRATION.json; containing publication SHA and check receipts resolve from Git history and PR metadata.",
+      "git_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+      "sha_semantics": "Last verified application/branch commit before reporting-only update; containing report publication SHA resolves from Git history and PR metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Development Devices integration only. No Pi/deployed-source observation or equivalence claim.",
-      "latest_application_commit": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198"
+      "deployed_equivalence": "No current Pi measurements or deployed equivalence claim; no target contact in Step148A-Live.",
+      "latest_application_commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd"
     },
     "pull_requests": [
       {
@@ -22,10 +22,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
-        "verified_at": "2026-12-09T21:17:03.269830+00:00",
-        "checks_at_verified_head": "Prior published baseline verified before Step 148A push. Exact new publication-head checks are recorded in PR metadata after push; no CI or bot approval inferred.",
-        "scope": "Cumulative development branch; Step 148A pinned source/screenshot review is identified separately."
+        "verified_head_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+        "verified_at": "2026-12-09T22:36:49.682523Z",
+        "checks_at_verified_head": "Application baseline b8f478b published in PR12. At its prior exact-head collection, Actions/checks/status contexts absent and CodeRabbit draft review skipped. Reporting-publication receipts are recorded in PR metadata after push; no CI or bot approval inferred.",
+        "scope": "Cumulative development branch. Latest live milestone is blocked before target contact; reporting-only update follows."
       },
       {
         "number": 7,
@@ -105,7 +105,7 @@
       }
     ],
     "active_tasks": [
-      "Implementation and independent review complete; actual publication receipts go to PR metadata, then wait for owner instruction."
+      "Publish sanitized blocked qualification report, then stop live work until existing SSH context is restored."
     ],
     "completed_work": [
       "Owner accepted Step 147B appearance; approved themes and icons preserved exactly.",
@@ -191,9 +191,7 @@
       }
     ],
     "remaining_work": [
-      "No further milestone authorized. Owner reviews the published Step 148A changes and screenshots.",
-      "Real device discovery/connectivity/authentication and hardware qualification remain unperformed by design.",
-      "Existing installation/compatibility gates remain; no privileged remote installer added."
+      "Existing-agent readiness must report ready before identity verification, enrollment, route tests, actual monitoring comparisons or populated live screenshots."
     ],
     "new_audit_findings": [
       {
@@ -231,7 +229,7 @@
     },
     "automated_tests": [
       {
-        "scope": "Step 148A canonical suite including 38 new integration tests",
+        "scope": "Historical pre-live: Step 148A canonical suite including 38 new integration tests",
         "passed": 657,
         "skipped": 1,
         "cases": 658,
@@ -239,18 +237,18 @@
         "details": "All optional groups executed; no sudo. New cases: 22 local adapter/backend and 16 actual Tk functional tests."
       },
       {
-        "scope": "Additional legacy modules",
+        "scope": "Historical pre-live: Additional legacy modules",
         "passed": 192,
         "skipped": 0
       },
       {
-        "scope": "Retained identical-source tooling",
+        "scope": "Historical pre-live: Retained identical-source tooling",
         "passed": 16,
         "skipped": 0,
         "details": "17 property subtests separate; identical-source evidence retained without setup or rerun."
       },
       {
-        "scope": "Bats contracts",
+        "scope": "Historical pre-live: Bats contracts",
         "passed": 9,
         "skipped": 0
       }
@@ -858,38 +856,27 @@
     },
     "reviews": [
       {
-        "reviewer": "Step 148A fixed independent code and actual visual review",
-        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
-        "sha_semantics": "Baseline plus exact nine source hashes and 28 PNG hashes in the integration report; reporting-only additions follow source review.",
-        "model_effort": "gpt-6.1-sol high/read-only/approval never; actual header/argv and exit verified",
-        "finished_at": "2026-12-09T21:08:58.231362+00:00",
-        "result": "CODE PASS; ACTUAL VISUAL PASS after inspecting 28 PNGs. No source-proven blocker or required correction. Synthetic/local acceptance only."
-      },
-      {
-        "reviewer": "CodeRabbit / GitHub Actions",
-        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
-        "result": "Current publication-head results recorded in PR metadata after push; no bot/CI approval inferred."
-      },
-      {
-        "reviewer": "Pullfrog",
-        "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
-        "result": "Manual-only workflow retained; not invoked."
+        "reviewer": "Step148A-Live routine report check",
+        "reviewed_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+        "sha_semantics": "Baseline plus exact report/status file hashes; reporting accuracy/privacy only.",
+        "result": "PASS: eight reporting path/hash identities, blocked-before-contact status, historical synthetic evidence labels and privacy verified. No live, code, visual or hardware qualification.",
+        "model_effort": "gpt-6-luna low/read-only/approval never; actual header and launch verified",
+        "finished_at": "2026-12-09T22:38:27.470400+00:00"
       }
     ],
     "defects_and_blockers": [
-      "No source-proven blocking Step 148A defect in independent review.",
-      "Real network/device qualification absent; compact wizard/result visual coverage not directly established.",
-      "Three inherited Ruff findings and contextual LOW Bandit findings retained: two application findings plus two test-helper findings; no scan errors."
+      "LIVE-AUTH-01: existing registered laptop SSH agent socket refuses local connections (ECONNREFUSED); no alternative agent or authentication bypass attempted.",
+      "All actual Pi enrollment/connectivity/measurement/accuracy/screenshot tasks remain unperformed; no Pi failure or manager defect inferred."
     ],
     "required_owner_approvals": [
-      "Existing Step 148A development/publication authority covers this branch update. Future milestones, protected device operations, dependency installation or merge require separate approval."
+      "No repeat approval requested for the already authorized qualification scope. Existing laptop SSH context must be restored before live work can resume; no automatic authentication changes."
     ],
-    "next_action": "Review the Step 148A screenshots/report and provide the next instruction. Stop here; no automatic follow-on milestone or merge.",
-    "suggested_owner_prompt": "I have reviewed Step 148A. Here is my feedback on device enrollment and management.",
+    "next_action": "Restore the existing laptop SSH agent through its normal session workflow, verify the unchanged readiness check reports ready, and resume the authorized bounded qualification. Stop here; no Step148B.",
+    "suggested_owner_prompt": "The existing laptop SSH agent is restored and the readiness check reports ready. Resume Step148A-Live within the original read-only restrictions.",
     "pi_modified": false,
-    "pi_activity": "Zero actual discovery, SSH or Pi connections or modifications in Step 148A. Tests and screenshots used disposable synthetic fixtures.",
+    "pi_activity": "Zero Pi connection attempts or remote commands in Step148A-Live; no sudo, settings, user files or patient/QA/credential access.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Step148A issue counters preserved; empty-copy assertion correction1/2, capture environment selection1/2, initial source-proven corrections1/2 each. Independent review1 PASS; no old budget reset.",
+    "attempt_budget_state": "Prior Step148A counters preserved. Live qualification: zero remote attempts, zero manager corrections. Report timestamp format correction 1/2; one reporting/privacy check PASS. No automatic authentication repair or Step148B.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1886,6 +1873,56 @@
           }
         ],
         "attempt_budget_state": "Per-issue limits preserved: native popup/state/action/type/panel corrections1/2, compact header2/2, prior lint2/2 closed. Initial review changes requested and final confirmation recorded; no old retry reset."
+      },
+      "before_step148a_live": {
+        "milestone": "Step 148A - Functional Device Management locally accepted",
+        "overall_status": "Functional Devices enrollment, discovery/manual entry, pinned identity, routing and explicit read-only checks implemented and independently accepted with actual Light/Dark screenshots. Full local suite passed. Owner accepted Step 147B appearance. No live device qualification, privileged installation, merge or next milestone.",
+        "source_version": {
+          "git_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+          "sha_semantics": "Last verified commit at report preparation. Reviewed Step 148A bytes are pinned in MANAGER-DEVICE-INTEGRATION.json; containing publication SHA and check receipts resolve from Git history and PR metadata.",
+          "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+          "branch": "rtariq2015/cloudstick-direct-manager",
+          "deployed_equivalence": "Development Devices integration only. No Pi/deployed-source observation or equivalence claim.",
+          "latest_application_commit": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198"
+        },
+        "active_tasks": [
+          "Implementation and independent review complete; actual publication receipts go to PR metadata, then wait for owner instruction."
+        ],
+        "remaining_work": [
+          "No further milestone authorized. Owner reviews the published Step 148A changes and screenshots.",
+          "Real device discovery/connectivity/authentication and hardware qualification remain unperformed by design.",
+          "Existing installation/compatibility gates remain; no privileged remote installer added."
+        ],
+        "reviews": [
+          {
+            "reviewer": "Step 148A fixed independent code and actual visual review",
+            "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+            "sha_semantics": "Baseline plus exact nine source hashes and 28 PNG hashes in the integration report; reporting-only additions follow source review.",
+            "model_effort": "gpt-6.1-sol high/read-only/approval never; actual header/argv and exit verified",
+            "finished_at": "2026-12-09T21:08:58.231362+00:00",
+            "result": "CODE PASS; ACTUAL VISUAL PASS after inspecting 28 PNGs. No source-proven blocker or required correction. Synthetic/local acceptance only."
+          },
+          {
+            "reviewer": "CodeRabbit / GitHub Actions",
+            "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+            "result": "Current publication-head results recorded in PR metadata after push; no bot/CI approval inferred."
+          },
+          {
+            "reviewer": "Pullfrog",
+            "reviewed_sha": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+            "result": "Manual-only workflow retained; not invoked."
+          }
+        ],
+        "defects_and_blockers": [
+          "No source-proven blocking Step 148A defect in independent review.",
+          "Real network/device qualification absent; compact wizard/result visual coverage not directly established.",
+          "Three inherited Ruff findings and contextual LOW Bandit findings retained: two application findings plus two test-helper findings; no scan errors."
+        ],
+        "required_owner_approvals": [
+          "Existing Step 148A development/publication authority covers this branch update. Future milestones, protected device operations, dependency installation or merge require separate approval."
+        ],
+        "next_action": "Review the Step 148A screenshots/report and provide the next instruction. Stop here; no automatic follow-on milestone or merge.",
+        "pi_activity": "Zero actual discovery, SSH or Pi connections or modifications in Step 148A. Tests and screenshots used disposable synthetic fixtures."
       }
     },
     "live_website_deployment": {
@@ -2933,6 +2970,13 @@
       },
       "status": "IMPLEMENTED_TESTED_INDEPENDENTLY_ACCEPTED",
       "no_live_device_claim": true
+    },
+    "step148a_live": {
+      "report": "MANAGER-LIVE-QUALIFICATION.json",
+      "status": "BLOCKED_BEFORE_PI_CONNECTION",
+      "live_qualification_passed": false,
+      "readiness_error": "ECONNREFUSED from existing registered local agent endpoint",
+      "no_new_measurements": true
     }
   },
   "operational_health": {

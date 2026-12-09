@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T22:36:49.682523Z — Step148A-Live boundary
+
+The owner authorized actual enrollment and bounded read-only qualification, plus demonstrated manager-only corrections and sanitized publication. Execution stopped at unavailable existing-agent context before Pi contact. Resume the same scope only after readiness is restored; preserve read-only/no-sudo/no-auth-change restrictions. No Step148B, merge or deployment. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T21:12:20.584364Z — Step 148A completed locally
 
 Functional Devices GUI reuses tested registration, discovery, pinned SSH, routing and monitoring backends; independent code/visual review passed. Preserve owner-approved Step 147B appearance. Publish the existing manager branch and stop for owner instruction. Live device qualification, privileged installation and further milestones are not authorized by this record. See [implementation evidence](MANAGER-DEVICE-INTEGRATION.json). Earlier proposals below grant no follow-on authority.

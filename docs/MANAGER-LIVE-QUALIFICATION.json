@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "milestone": "148A-Live",
+  "updated_at": "2026-12-09T22:36:49.682523Z",
+  "status": "BLOCKED_BEFORE_PI_CONNECTION",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "verified_baseline": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+  "scope": "Owner-authorized real-device enrollment and bounded read-only qualification; stopped at existing-agent readiness as required.",
+  "local_readiness": {
+    "command": "python3 -B tools/ssh_context.py --check",
+    "command_exit": 1,
+    "allowlisted_result": {
+      "status": "unavailable"
+    },
+    "resolver_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+    "inherited_agent_variable_present": false,
+    "existing_user_manager_registration_present": true,
+    "registered_socket_metadata": "Owned socket with private owned parent and directory ancestors; no symlink ancestor observed.",
+    "user_bus_local_connect": "succeeded",
+    "registered_agent_local_connect": {
+      "result": "ConnectionRefusedError",
+      "errno": 111,
+      "symbol": "ECONNREFUSED",
+      "protocol_data_sent": false
+    },
+    "interpretation": "The registered agent endpoint is not accepting connections. A socket file and historical successful SSH receipt do not establish current usable authentication.",
+    "loaded_identities": "not queried after context rejection",
+    "private_paths_or_identifiers_published": false,
+    "observation_time": "Collected during this run before report preparation; individual diagnostic UTC times were not instrumented. updated_at is report time, not a Pi measurement time."
+  },
+  "requested_qualification": {
+    "pi_identity_and_independent_trust_verification": "NOT_PERFORMED",
+    "hostname_local_ip_private_ip_public_host_key_fingerprint": "NOT_COLLECTED",
+    "manager_enrollment_and_route_registration": "NOT_PERFORMED",
+    "ssh_key_authentication": "NOT_ATTEMPTED",
+    "local_wifi_route": "NOT_TESTED",
+    "private_tailscale_route": "NOT_TESTED",
+    "actual_devices_and_overview": "NOT_QUALIFIED",
+    "cpu_ram_storage_temperature_uptime_environment": "NOT_MEASURED",
+    "website_usb_filen_refresh_guardian_maintenance_ssh_tailscale_status": "NOT_COLLECTED",
+    "manager_vs_direct_measurement_accuracy": "NOT_ASSESSED",
+    "light_and_dark_populated_live_screenshots": "NOT_CAPTURED"
+  },
+  "issues": [
+    {
+      "id": "LIVE-AUTH-01",
+      "category": "existing laptop authentication context unavailable",
+      "manager_defect_established": false,
+      "pi_failure_established": false,
+      "remote_attempts": 0
+    }
+  ],
+  "corrections": [],
+  "validation": {
+    "current_application_tests_rerun": false,
+    "reason": "Reporting-only changes; application, resolver, tests and backend unchanged. No source defect established, no live measurement or new regression pass claimed.",
+    "historical_step148a": {
+      "commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+      "canonical_passed": 657,
+      "canonical_skipped": 1,
+      "new_tests": 38,
+      "additional_legacy_passed": 192,
+      "evidence": "MANAGER-DEVICE-INTEGRATION.json",
+      "scope": "Synthetic/local Step148A evidence only; not live qualification."
+    },
+    "report_checks": "Public-status renderer, whitespace and manual/allowlisted privacy checks before publication."
+  },
+  "independent_review": {
+    "status": "PASS",
+    "scope": "Sanitized blocked-report accuracy and privacy only; no live, code, visual or hardware acceptance",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "sandbox": "read-only",
+    "approval_policy": "never",
+    "integrations_web_search_and_nested_agents": "disabled",
+    "actual_exit_code": 0,
+    "started_at": "2026-12-09T22:37:54.016774+00:00",
+    "finished_at": "2026-12-09T22:38:27.470400+00:00",
+    "reviewed_report_manifest_sha256": "3fc8ea5a7db1b234afb0899760369993068342960cf244173fd1e6cbf8c5e541",
+    "blocking_findings": [],
+    "required_corrections": [],
+    "post_review_reporting_changes": "Only this review receipt and an explicit non-instrumented observation-time qualifier were added; qualification facts unchanged."
+  },
+  "screenshots": {
+    "actual_live_captures": 0,
+    "reason": "Stopped before contact or enrollment; no substitute fixtures or AI-generated images published as live evidence."
+  },
+  "scope_guards": {
+    "pi_connections_attempted": 0,
+    "pi_commands_executed": 0,
+    "pi_configuration_or_user_files_modified": false,
+    "sudo_used": false,
+    "software_installed": false,
+    "services_restarted": false,
+    "keys_authentication_or_network_settings_changed": false,
+    "patient_qa_or_credential_contents_accessed": false,
+    "application_registry_changed": false,
+    "manager_source_changed": false,
+    "main_merged": false,
+    "step148b_started": false
+  },
+  "next_action": "Restore the existing laptop SSH agent through its normal desktop/session workflow; no automatic agent start, switching, key unlocking/import or authentication changes were attempted. Resume only after the unchanged readiness check reports ready. Preserve the existing independent host-trust records and all prior counters.",
+  "publication": {
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+    "identity_semantics": "Containing publication commit and exact-head check receipts are recorded in Git history and PR metadata after push; no self-referential commit required."
+  }
+}

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-09T22:36:49.682523Z — Step148A-Live stopped at SSH readiness
+
+The owner authorized bounded read-only qualification. The existing registered laptop SSH agent endpoint refuses local connections; the approved resolver reports unavailable. No Pi connection, enrollment, route test, measurement or live screenshot occurred. Restore the existing agent through the normal laptop session, verify `python3 -B tools/ssh_context.py --check` reports ready, then resume the existing scope. No new agent/key/authentication changes or bypass. See [qualification report](MANAGER-LIVE-QUALIFICATION.json). Earlier no-live-authority entries are historical; all original read-only restrictions remain.
+
 ## 2026-12-09T21:12:20.584364Z — Step 148A implementation accepted
 
 Owner accepted Step 147B appearance. Functional Devices integration passed independent code and 28-image actual visual review. Full 658-case suite: 657 passed/one root-only skip; 38 new tests and 192 additional legacy passes. See [screenshots](screenshots/step-148a/README.md) and [evidence](MANAGER-DEVICE-INTEGRATION.json). Publish only the authorized existing branch, then stop for owner feedback. No real discovery/SSH/Pi access, remote installation, main merge or next milestone. Earlier dated priorities below are historical.

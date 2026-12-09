@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-09T22:36:49.682523Z — Step148A-Live readiness blocker recorded
+
+Recorded owner-authorized live qualification and the local existing-agent ECONNREFUSED blocker. Stopped before contacting the Pi or changing the manager registry. Published no private endpoints, identity material, credentials or live screenshots; no source defect or qualification pass claimed. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T21:12:20.584364Z — Step 148A functional Devices page
 
 Connected guided registration, untrusted mDNS discovery/manual entry, independent fingerprint verification, private Registry/routes and explicit pinned connection/compatibility/monitoring APIs. Multiple selection, safe one-device checks, plain failures and stale-result guards added without changing existing backends or approved theme/icon bytes. 38 new tests, full regressions, 28 actual Light/Dark captures and independent code/visual PASS are recorded in [evidence](MANAGER-DEVICE-INTEGRATION.json). No actual device or privileged operation.
