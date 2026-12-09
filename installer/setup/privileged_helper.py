@@ -194,6 +194,24 @@ def execute(operation, folder=None):
             "install_packages()",
         ]]
 
+    elif operation == "configure-usb-boot":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Boot configuration takes no folder"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from boot_install import configure_boot; "
+            "configure_boot()",
+        ]]
+
     elif operation == "install-tailscale":
         if folder is not None:
             raise InstallationBlocked(
@@ -357,6 +375,7 @@ def main():
             "install-core",
             "install-dependencies",
             "install-tailscale",
+            "configure-usb-boot",
             "install-local",
         ),
     )

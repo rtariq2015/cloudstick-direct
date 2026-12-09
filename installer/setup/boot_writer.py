@@ -76,10 +76,25 @@ def update_fixture(directory):
     ):
         raise BootWriteBlocked("Unsafe test directory")
 
+    return write_configuration(directory)
+
+
+def write_configuration(directory, expected_original=None):
+    directory = Path(directory)
+
     target = directory / "config.txt"
     backup = directory / "config.txt.cloudstick-original"
 
     original, metadata = read_regular(target)
+
+    if (
+        expected_original is not None
+        and original != expected_original
+    ):
+        raise BootWriteBlocked(
+            "Configuration changed after authorization"
+        )
+
 
     proposed = configure_text(
         original.decode("utf-8")

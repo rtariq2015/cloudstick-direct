@@ -440,3 +440,19 @@ Previous verified GitHub checkpoint: 8951d20.
 - Missing GPG detection tested.
 - Consolidated regression suite passed.
 - Real privileged installation remains unqualified.
+
+## Protected boot configuration candidate
+
+- Existing boot writer reused.
+- Protected boot configuration operation implemented.
+- Raspberry Pi hardware and fresh installation checks retained.
+- Physical-console and USB detachment requirements retained.
+- Boot mount and filesystem checks implemented.
+- Existing backup protected.
+- Configuration changes displayed before approval.
+- Configuration rechecked after authorization.
+- Original backup and SHA256 verification retained.
+- Automatic reboot prohibited.
+- Actual mounted FAT32 writing and power-loss behavior
+  remain physically unqualified.
+- Production deployment not approved.

@@ -168,6 +168,9 @@ python3 -B installer/setup/boot_readiness.py
 echo "===== USB BOOT INTEGRATION ====="
 python3 -B installer/setup/test_boot_integration.py
 
+echo "===== PROTECTED BOOT INSTALLATION ====="
+python3 -B installer/setup/test_boot_install.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
