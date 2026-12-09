@@ -34,10 +34,26 @@ def check_private_directory(path):
         raise ProfileBlocked("Unsafe directory permissions")
 
 
-def create_profile(root):
+def create_profile(root, allow_pi_home=False):
     root = Path(root)
 
-    check_private_directory(root.parent)
+    if allow_pi_home:
+        if root != Path("/home/pi/cloudstick-filen"):
+            raise ProfileBlocked(
+                "Unexpected production profile"
+            )
+
+        info = root.parent.lstat()
+
+        if (
+            not stat.S_ISDIR(info.st_mode)
+            or info.st_uid != os.geteuid()
+            or os.geteuid() != 1000
+            or info.st_mode & 0o022
+        ):
+            raise ProfileBlocked("Unsafe Pi home directory")
+    else:
+        check_private_directory(root.parent)
 
     # Refuse an existing profile rather than replacing
     # authentication data or synchronization history.

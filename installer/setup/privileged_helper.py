@@ -253,6 +253,32 @@ def execute(operation, folder=None):
             "install_tailscale()",
         ]]
 
+    elif operation == "configure-filen":
+        if (
+            not isinstance(folder, str)
+            or not re.fullmatch(
+                r"/[A-Za-z0-9_-]{1,64}"
+                r"(?:/[A-Za-z0-9_-]{1,64}){0,7}",
+                folder,
+            )
+        ):
+            raise InstallationBlocked(
+                "Invalid Filen destination"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from filen_activate import install_filen; "
+            "install_filen(sys.argv[1])",
+            folder,
+        ]]
+
     elif operation == "install-local":
         # Validate the folder using the existing
         # restricted preparation command.
@@ -318,7 +344,13 @@ def execute(operation, folder=None):
 
         # Preserve the original provisioner's interactive
         # authorization and physical-console checks.
-        check_recovery_state()
+        if operation == "configure-filen":
+            if os.path.lexists(RECOVERY_PATHS[1]):
+                raise InstallationBlocked(
+                    "Historical recovery state requires review"
+                )
+        else:
+            check_recovery_state()
 
         for command in commands:
             subprocess.run(
@@ -400,6 +432,7 @@ def main():
             "install-tailscale",
             "configure-usb-boot",
             "install-local",
+            "configure-filen",
         ),
     )
 

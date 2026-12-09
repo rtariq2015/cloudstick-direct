@@ -479,3 +479,19 @@ Previous verified GitHub checkpoint: 8951d20.
 - Optional cloud activation not yet enabled.
 - Live installation verification still required before
   authorizing cloud services.
+
+## Native Filen installation candidate
+
+- Protected native software installation connected.
+- Completed local commissioning required.
+- Actual read-only USB backing image checked.
+- Private persistent profile created as Pi user.
+- Native interactive authentication connected.
+- Credential ownership and permissions checked.
+- Native identity verification connected.
+- Existing Filen installations protected.
+- Separate explicit installation and login consent.
+- Backup service staged but not enabled.
+- Runtime mount safety, authentication recovery,
+  real account testing and activation remain pending.
+- Production deployment not approved.

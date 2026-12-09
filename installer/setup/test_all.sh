@@ -177,6 +177,9 @@ xvfb-run -a python3 -B installer/setup/test_install_gui.py
 echo "===== POST-INSTALL QUALIFICATION ====="
 python3 -B installer/setup/test_post_install.py
 
+echo "===== NATIVE FILEN INSTALLATION ====="
+python3 -B installer/setup/test_filen_activate.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
