@@ -582,3 +582,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - No credentials stored.
 - Consolidated regression suite passed.
 - Production deployment remains unapproved.
+
+## Restricted graphical installation launcher
+
+- Graphical terminal launch connected.
+- Installation commands restricted to approved operations.
+- Arbitrary shell commands rejected.
+- Administrator authorization retained.
+- Existing physical-console restrictions retained.
+- Terminal launcher tested with mocked subprocess execution.
+- Independent Pullfrog review covers earlier commit 9a4e954.
+- Graphical terminal compatibility remains unqualified.
+- Production deployment not approved.

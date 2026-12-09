@@ -915,6 +915,32 @@ class Wizard:
             )
 
 
+    def open_installation_terminal(self, command):
+        from console_launcher import launch_console
+
+        approved = messagebox.askyesno(
+            "Administrator installation",
+            "Open the protected installation command? "
+            "Administrator approval is required. "
+            "The existing physical-console security "
+            "checks may reject graphical terminals. "
+            "Use only a fresh test Raspberry Pi."
+        )
+
+        if not approved:
+            return
+
+        try:
+            self.installation_process = (
+                launch_console(command)
+            )
+        except Exception as error:
+            messagebox.showerror(
+                "Installation terminal unavailable",
+                str(error),
+            )
+
+
     def start_actual_installation(self):
         try:
             config = self.config()
@@ -1071,6 +1097,14 @@ class Wizard:
                 window.clipboard_append(
                     self.installation_command
                 )
+
+            ttk.Button(
+                window,
+                text="Open installation terminal",
+                command=lambda: self.open_installation_terminal(
+                    self.installation_command
+                ),
+            ).pack(pady=5)
 
             ttk.Button(
                 window,
