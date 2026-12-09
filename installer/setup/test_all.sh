@@ -321,6 +321,9 @@ python3 -B installer/agent/test_release_auth.py
 echo "===== PROTECTED PACKAGE TRANSFER ====="
 python3 -B installer/manager/test_package_transfer.py
 
+echo "===== SIGNED INSTALLATION APPROVAL ====="
+python3 -B installer/agent/test_install_approval.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

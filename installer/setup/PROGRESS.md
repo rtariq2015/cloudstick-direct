@@ -915,3 +915,16 @@ No package installed or authorized.
 - Temporary test trust only; no permanent production trust or remote execution.
 - Preflight module will be included in a subsequent rebuilt package.
 - Working Pi untouched.
+
+## Step 128 - Signed owner approval receipts (development)
+
+- Separate owner and publisher signing roles, with independent signature namespace.
+- Bind approval to operation, target fingerprint, exact plan and package digest.
+- Fifteen focused tests with real disposable Ed25519 signatures.
+- Expiry and durable atomic replay prevention, including concurrent submissions.
+- Full regression and actual packaged preflight re-run.
+- Receipt recording does not change operation state or grant installation privilege.
+- Production owner trust, trusted clock, root-owned custody, authenticated target
+  binding, fresh preflight reconciliation and consumption at the privileged
+  execution boundary remain required. Existing console guards unchanged.
+- No installation or operational Pi changes.
