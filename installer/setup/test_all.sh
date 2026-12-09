@@ -97,6 +97,9 @@ python3 -B installer/setup/recovery.py self-test
 echo "===== PROVISIONING BRIDGE ====="
 python3 -B installer/setup/provision_bridge.py self-test
 
+echo "===== FILEN VERIFICATION ====="
+python3 -B installer/setup/filen_install.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

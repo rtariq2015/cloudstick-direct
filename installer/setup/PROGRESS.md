@@ -80,3 +80,10 @@ Physical Raspberry Pi qualification remains pending.
 - Automatic recovery and physical qualification remain pending.
 
 Previous verified GitHub checkpoint: 8951d20.
+
+## Native Filen development
+
+- Official ARM64 release pinned to 0.3.1.
+- Executable size and SHA256 verification implemented.
+- Download, installation and authentication pending.
+- Continuous backup service qualification pending.
