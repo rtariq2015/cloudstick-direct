@@ -506,3 +506,18 @@ Previous verified GitHub checkpoint: 8951d20.
 - Protected helper dispatch tested.
 - Actual account authentication remains unqualified.
 - Automatic backup service remains disabled.
+
+## Native Filen service activation candidate
+
+- Actual native service activation connected.
+- Existing executable and staged service verified.
+- Native account identity check required.
+- Explicit synthetic-test backup authorization required.
+- Existing systemd services protected.
+- Automatic startup verification implemented.
+- Failure handling attempts service stop and disable.
+- Original USB refresh mechanism preserved.
+- Website-independent native backup retained.
+- Live mount-loss, upload integrity, resource usage,
+  reboot and hardware qualification remain pending.
+- Production deployment not approved.

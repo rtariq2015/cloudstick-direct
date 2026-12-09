@@ -253,6 +253,25 @@ def execute(operation, folder=None):
             "install_tailscale()",
         ]]
 
+    elif operation == "activate-filen":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Activation takes no destination"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from filen_activate import "
+            "activate_filen_backup; "
+            "activate_filen_backup()",
+        ]]
+
     elif operation == "authenticate-filen":
         if folder is not None:
             raise InstallationBlocked(
@@ -366,6 +385,7 @@ def execute(operation, folder=None):
         if operation in (
             "configure-filen",
             "authenticate-filen",
+            "activate-filen",
         ):
             if os.path.lexists(RECOVERY_PATHS[1]):
                 raise InstallationBlocked(
@@ -456,6 +476,7 @@ def main():
             "install-local",
             "configure-filen",
             "authenticate-filen",
+            "activate-filen",
         ),
     )
 

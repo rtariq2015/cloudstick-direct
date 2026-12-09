@@ -183,6 +183,9 @@ python3 -B installer/setup/test_filen_activate.py
 echo "===== FILEN AUTHENTICATION CONTINUATION ====="
 python3 -B installer/setup/test_filen_resume.py
 
+echo "===== NATIVE FILEN SERVICE ACTIVATION ====="
+python3 -B installer/setup/test_filen_enable.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

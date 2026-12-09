@@ -477,3 +477,275 @@ def resume_filen_authentication():
     print("PASS: Native authentication completed")
     print("Backup service remains disabled")
     print("No file upload authorized")
+
+
+UNIT = "cloudstick-filen-usb.service"
+UNIT_PATH = Path("/etc/systemd/system") / UNIT
+
+
+def system_command(*arguments, timeout=90):
+    return subprocess.run(
+        list(arguments),
+        cwd="/",
+        env=ENVIRONMENT,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=timeout,
+    ).stdout.strip()
+
+
+def verified_service_configuration():
+    import re
+
+    check_root_directory(Path("/opt"))
+    check_root_directory(INSTALL_DIR)
+
+    binary = INSTALL_DIR / "filen"
+    info = binary.lstat()
+
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_uid != 0
+        or info.st_mode & 0o022
+        or info.st_nlink != 1
+        or not info.st_mode & 0o111
+    ):
+        raise FilenActivationBlocked(
+            "Unsafe Filen executable"
+        )
+
+    verify_binary(binary)
+
+    staged = INSTALL_DIR / UNIT
+    info = staged.lstat()
+
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_uid != 0
+        or stat.S_IMODE(info.st_mode) != 0o600
+        or info.st_nlink != 1
+        or info.st_size > 16384
+    ):
+        raise FilenActivationBlocked(
+            "Unsafe staged service"
+        )
+
+    content = staged.read_text()
+
+    matches = re.findall(
+        r"/mnt/cloudstick_ro:localBackup:"
+        r"(/[A-Za-z0-9_/-]+)",
+        content,
+    )
+
+    if len(matches) != 1:
+        raise FilenActivationBlocked(
+            "Unexpected backup configuration"
+        )
+
+    destination = validate_destination(matches[0])
+
+    if content != render_service(destination):
+        raise FilenActivationBlocked(
+            "Service configuration was modified"
+        )
+
+    return destination, content
+
+
+def verify_native_authentication():
+    run_as_pi(
+        "import subprocess; "
+        "from pathlib import Path; "
+        "from filen_auth import "
+        "verify_auth_file, "
+        "verification_command, "
+        "authentication_environment; "
+        "from filen_service import AUTH; "
+        "verify_auth_file(Path(AUTH), 1000); "
+        "subprocess.run("
+        "verification_command(), "
+        "env=authentication_environment(), "
+        "stdout=subprocess.DEVNULL, "
+        "check=True, timeout=60)"
+    )
+
+
+def require_service_absent():
+    if os.path.lexists(UNIT_PATH):
+        raise FilenActivationBlocked(
+            "Existing backup service protected"
+        )
+
+    state = system_command(
+        "/usr/bin/systemctl",
+        "show",
+        UNIT,
+        "--property=LoadState",
+        "--value",
+    )
+
+    if state != "not-found":
+        raise FilenActivationBlocked(
+            "Existing systemd service detected"
+        )
+
+
+def activate_filen_backup():
+    if os.geteuid() != 0:
+        raise FilenActivationBlocked(
+            "Administrator privileges required"
+        )
+
+    if not sys.flags.isolated:
+        raise FilenActivationBlocked(
+            "Isolated Python execution required"
+        )
+
+    if Path(__file__).resolve().parent != (
+        TRUSTED_ROOT / "setup"
+    ):
+        raise FilenActivationBlocked(
+            "Trusted installer required"
+        )
+
+    verify_trusted_tree()
+    verify_local_installation()
+
+    for directory in (
+        Path("/"),
+        Path("/etc"),
+        Path("/etc/systemd"),
+        Path("/etc/systemd/system"),
+    ):
+        check_root_directory(directory)
+
+    require_service_absent()
+
+    destination, content = (
+        verified_service_configuration()
+    )
+
+    verify_native_authentication()
+
+    print("Native Filen automatic backup")
+    print("Source: /mnt/cloudstick_ro")
+    print("Destination:", destination)
+    print("Mode: Local Backup")
+    print("Continuous backup: enabled")
+    print("Native debounce: 60 seconds")
+    print("Periodic scan: 300 seconds")
+    print("Existing USB files may upload immediately.")
+    print("Development qualification only.")
+    print("Use synthetic test files only.")
+    print("Live mount-loss recovery is not qualified.")
+
+    consent = input(
+        "Type ENABLE-FILEN-TEST-BACKUP: "
+    ).strip()
+
+    if consent != "ENABLE-FILEN-TEST-BACKUP":
+        raise FilenActivationBlocked(
+            "Backup activation not authorized"
+        )
+
+    verify_local_installation()
+    require_service_absent()
+
+    if verified_service_configuration() != (
+        destination, content
+    ):
+        raise FilenActivationBlocked(
+            "Backup configuration changed"
+        )
+
+    system_command(
+        "/usr/bin/systemd-analyze",
+        "verify",
+        str(INSTALL_DIR / UNIT),
+    )
+
+    fd = os.open(
+        UNIT_PATH,
+        os.O_WRONLY
+        | os.O_CREAT
+        | os.O_EXCL
+        | os.O_NOFOLLOW,
+        0o644,
+    )
+
+    with os.fdopen(fd, "w") as handle:
+        handle.write(content)
+        handle.flush()
+        os.fsync(handle.fileno())
+
+    directory_fd = os.open(
+        UNIT_PATH.parent,
+        os.O_RDONLY
+        | os.O_DIRECTORY
+        | os.O_NOFOLLOW,
+    )
+
+    try:
+        os.fsync(directory_fd)
+    finally:
+        os.close(directory_fd)
+
+    try:
+        system_command(
+            "/usr/bin/systemctl",
+            "daemon-reload",
+        )
+
+        verify_usb_source()
+
+        system_command(
+            "/usr/bin/systemctl",
+            "enable",
+            "--now",
+            UNIT,
+        )
+
+        state = system_command(
+            "/usr/bin/systemctl",
+            "is-active",
+            UNIT,
+        )
+
+        if state != "active":
+            raise FilenActivationBlocked(
+                "Backup service not active"
+            )
+
+        enabled = system_command(
+            "/usr/bin/systemctl",
+            "is-enabled",
+            UNIT,
+        )
+
+        if enabled != "enabled":
+            raise FilenActivationBlocked(
+                "Automatic startup not verified"
+            )
+
+    except BaseException:
+        for operation in ("stop", "disable"):
+            try:
+                system_command(
+                    "/usr/bin/systemctl",
+                    operation,
+                    UNIT,
+                )
+            except Exception:
+                print(
+                    "WARNING: Manual service review required",
+                    file=sys.stderr,
+                )
+
+        raise
+
+    print("PASS: Native Filen service active")
+    print("PASS: Automatic startup enabled")
+    print("Cloud file transfer verification still required")
+    print("Website integration is not required")
