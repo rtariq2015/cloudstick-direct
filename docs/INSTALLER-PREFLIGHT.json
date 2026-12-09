@@ -1,0 +1,15 @@
+{
+  "step": 127,
+  "candidate_includes_uncommitted_preflight_fix": true,
+  "package_base_commit": "7efe6bc1d834b7b113e8525fa308a156b9594c92",
+  "package_sha256": "66c65aa258ff1bf9b866883bcf51242196d2851e26da99add4482e1d893451a8",
+  "package_size": 139350,
+  "integration_tests": 6,
+  "real_debian_package": true,
+  "original_read_only_planner_executed": true,
+  "disposable_signing_key": true,
+  "local_only": true,
+  "installation_authorized": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

@@ -900,3 +900,18 @@ subprocess completion. Production resource
 bounding remains pending.
 
 No package installed or authorized.
+
+## Step 127 - Authenticated original installer preflight integration
+
+- Build and inspect the Step 126 baseline plus Step 127 preflight candidate.
+- R1: Correct strict framing of payload verification message and JSON report.
+- Connect incoming receiver, signed manifest, protected staging, persisted
+  installation plan and original read-only provisioning engine.
+- Six actual package integration tests, including rejection cases.
+- Run integration explicitly with a real package; not part of test_all.sh yet.
+- No privileged actions, remote access, or production installation.
+- Existing local-console guards preserved.
+- Optional component settings and operating mode not applied.
+- Temporary test trust only; no permanent production trust or remote execution.
+- Preflight module will be included in a subsequent rebuilt package.
+- Working Pi untouched.
