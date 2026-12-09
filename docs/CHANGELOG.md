@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-09T22:58:51.613561Z — Step148A-Live local recovery and two route results
+
+Completed the approved saved-agent registration update using an already-running desktop agent and existing loaded identities; no key addition/unlock or service restart. Two distinct bounded SSH routes failed before authentication. No Pi commands ran. Manager source and registry remain unchanged. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T22:36:49.682523Z — Step148A-Live readiness blocker recorded
 
 Recorded owner-authorized live qualification and the local existing-agent ECONNREFUSED blocker. Stopped before contacting the Pi or changing the manager registry. Published no private endpoints, identity material, credentials or live screenshots; no source defect or qualification pass claimed. See [report](MANAGER-LIVE-QUALIFICATION.json).

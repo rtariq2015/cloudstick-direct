@@ -1199,3 +1199,11 @@ No package installed or authorized.
 - Application regression results from Step148A remain historical synthetic evidence; no rerun for reporting-only changes.
 - Restore existing laptop agent before resuming; no automatic agent/key/authentication changes.
 - [Sanitized qualification report](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.
+
+## Step148A-Live — laptop recovery complete, target network blocked
+
+- Owner-approved one-setting laptop agent recovery verified ready with existing identities.
+- One private-route timeout and one trusted local-route no-route failure; zero SSH sessions or Pi commands.
+- Two target failures retained; no automatic repeats, configuration changes, enrollment, real readings or live screenshots.
+- Manager source/tests unchanged; existing regressions remain historical, not new live acceptance.
+- [Updated sanitized qualification report](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.

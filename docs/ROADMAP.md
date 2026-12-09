@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T22:58:51.613561Z — Step148A-Live stops after two transport failures
+
+Laptop-only approved context recovery completed. Live enrollment and monitoring qualification remain blocked by device reachability, with two failed distinct routes retained. Obtain a confirmed availability change and newly bounded target attempts before continuing the original read-only scope. No Step148B, merge, Pi service/network repair or deployment. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T22:36:49.682523Z — Step148A-Live boundary
 
 The owner authorized actual enrollment and bounded read-only qualification, plus demonstrated manager-only corrections and sanitized publication. Execution stopped at unavailable existing-agent context before Pi contact. Resume the same scope only after readiness is restored; preserve read-only/no-sudo/no-auth-change restrictions. No Step148B, merge or deployment. See [report](MANAGER-LIVE-QUALIFICATION.json).

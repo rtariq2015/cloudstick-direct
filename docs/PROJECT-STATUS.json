@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-09T22:36:49.682523Z",
+  "updated_at": "2026-12-09T22:58:51.613561Z",
   "development": {
-    "milestone": "Step 148A-Live - blocked before Pi connection",
-    "overall_status": "Owner authorized live read-only qualification. Existing laptop SSH agent endpoint refused local connections; approved readiness check returned unavailable. Live work stopped before target contact. Step148A implementation remains published; no live qualification or manager defect established.",
+    "milestone": "Step 148A-Live - laptop SSH context recovered; device network unreachable",
+    "overall_status": "Owner-approved laptop-only agent registration recovery succeeded: readiness ready with existing identities. Two bounded distinct Pi route attempts failed before SSH authentication (private timeout; local no route). No remote commands, enrollment, readings or live screenshots. Target calls stopped; no manager defect established.",
     "source_version": {
-      "git_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
-      "sha_semantics": "Last verified application/branch commit before reporting-only update; containing report publication SHA resolves from Git history and PR metadata.",
+      "git_sha": "7a546e8286901409ef7923d6d34802ca0c25dcc4",
+      "sha_semantics": "Last verified report baseline before this reporting-only update; application source remains b8f478b. Containing publication SHA resolves from Git history/PR metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "No current Pi measurements or deployed equivalence claim; no target contact in Step148A-Live.",
+      "deployed_equivalence": "Two failed transport attempts, zero established SSH sessions or remote commands. No current Pi identity, measurements or deployed-source equivalence verified.",
       "latest_application_commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd"
     },
     "pull_requests": [
@@ -22,8 +22,8 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
-        "verified_at": "2026-12-09T22:36:49.682523Z",
+        "verified_head_sha": "7a546e8286901409ef7923d6d34802ca0c25dcc4",
+        "verified_at": "2026-12-09T22:58:51.613561Z",
         "checks_at_verified_head": "Application baseline b8f478b published in PR12. At its prior exact-head collection, Actions/checks/status contexts absent and CodeRabbit draft review skipped. Reporting-publication receipts are recorded in PR metadata after push; no CI or bot approval inferred.",
         "scope": "Cumulative development branch. Latest live milestone is blocked before target contact; reporting-only update follows."
       },
@@ -105,7 +105,7 @@
       }
     ],
     "active_tasks": [
-      "Publish sanitized blocked qualification report, then stop live work until existing SSH context is restored."
+      "Finish sanitized report publication, then stop target work at exhausted two-route failure budget."
     ],
     "completed_work": [
       "Owner accepted Step 147B appearance; approved themes and icons preserved exactly.",
@@ -191,7 +191,7 @@
       }
     ],
     "remaining_work": [
-      "Existing-agent readiness must report ready before identity verification, enrollment, route tests, actual monitoring comparisons or populated live screenshots."
+      "Pi power/network availability and a newly bounded attempt allowance are required before resuming live qualification."
     ],
     "new_audit_findings": [
       {
@@ -856,27 +856,26 @@
     },
     "reviews": [
       {
-        "reviewer": "Step148A-Live routine report check",
-        "reviewed_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
-        "sha_semantics": "Baseline plus exact report/status file hashes; reporting accuracy/privacy only.",
-        "result": "PASS: eight reporting path/hash identities, blocked-before-contact status, historical synthetic evidence labels and privacy verified. No live, code, visual or hardware qualification.",
-        "model_effort": "gpt-6-luna low/read-only/approval never; actual header and launch verified",
-        "finished_at": "2026-12-09T22:38:27.470400+00:00"
+        "reviewer": "Updated Step148A-Live routine report/privacy check",
+        "reviewed_sha": "7a546e8286901409ef7923d6d34802ca0c25dcc4",
+        "result": "BLOCKED on three stale current statements. Coordinator corrected exactly those nonfunctional strings and verified reporting consistency/privacy; formal verdict retained, no independent reacceptance or live/code/visual/hardware acceptance claimed.",
+        "model_effort": "gpt-6-luna low/read-only/approval never; header/launch and actual exit verified",
+        "finished_at": "2026-12-09T23:00:07.469977+00:00"
       }
     ],
     "defects_and_blockers": [
-      "LIVE-AUTH-01: existing registered laptop SSH agent socket refuses local connections (ECONNREFUSED); no alternative agent or authentication bypass attempted.",
-      "All actual Pi enrollment/connectivity/measurement/accuracy/screenshot tasks remain unperformed; no Pi failure or manager defect inferred."
+      "LIVE-AUTH-01 resolved for local context; Pi key authentication remains untested.",
+      "LIVE-NET-01: private route connect timeout and previously configured local route no-route failure. Two failed operations retained; no further automatic target calls."
     ],
     "required_owner_approvals": [
-      "No repeat approval requested for the already authorized qualification scope. Existing laptop SSH context must be restored before live work can resume; no automatic authentication changes."
+      "One-setting laptop recovery approved and completed. Original read-only qualification scope retained, but the two-failure target budget is exhausted; no network/service/key repair is authorized."
     ],
-    "next_action": "Restore the existing laptop SSH agent through its normal session workflow, verify the unchanged readiness check reports ready, and resume the authorized bounded qualification. Stop here; no Step148B.",
-    "suggested_owner_prompt": "The existing laptop SSH agent is restored and the readiness check reports ready. Resume Step148A-Live within the original read-only restrictions.",
+    "next_action": "Owner checks that the Pi is powered and connected to its expected network. Stop target calls after the two distinct failed routes; do not restart services, change networking, unlock/add keys or repeat requests automatically. Resume requires a confirmed state change and a newly bounded attempt allowance; prior failures remain recorded.",
+    "suggested_owner_prompt": "The Pi is powered and connected again. I authorize a fresh bounded connectivity check within the original read-only restrictions; preserve both previous failures.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi connection attempts or remote commands in Step148A-Live; no sudo, settings, user files or patient/QA/credential access.",
+    "pi_activity": "Two connection attempts, zero SSH sessions and zero remote commands in Step148A-Live. No Pi files, services, networking or patient/QA/credential content accessed or modified.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Prior Step148A counters preserved. Live qualification: zero remote attempts, zero manager corrections. Report timestamp format correction 1/2; one reporting/privacy check PASS. No automatic authentication repair or Step148B.",
+    "attempt_budget_state": "Recovery package one attempt completed. Target route failures 2/2 retained; stop. No manager corrections. Initial timestamp correction 1/2. Updated report review2 BLOCKED on three stale sentences; exact copy correction1/2, no third review or budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1923,6 +1922,26 @@
         ],
         "next_action": "Review the Step 148A screenshots/report and provide the next instruction. Stop here; no automatic follow-on milestone or merge.",
         "pi_activity": "Zero actual discovery, SSH or Pi connections or modifications in Step 148A. Tests and screenshots used disposable synthetic fixtures."
+      },
+      "before_step148a_live_recovery": {
+        "milestone": "Step 148A-Live - blocked before Pi connection",
+        "overall_status": "Owner authorized live read-only qualification. Existing laptop SSH agent endpoint refused local connections; approved readiness check returned unavailable. Live work stopped before target contact. Step148A implementation remains published; no live qualification or manager defect established.",
+        "reviews": [
+          {
+            "reviewer": "Step148A-Live routine report check",
+            "reviewed_sha": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+            "sha_semantics": "Baseline plus exact report/status file hashes; reporting accuracy/privacy only.",
+            "result": "PASS: eight reporting path/hash identities, blocked-before-contact status, historical synthetic evidence labels and privacy verified. No live, code, visual or hardware qualification.",
+            "model_effort": "gpt-6-luna low/read-only/approval never; actual header and launch verified",
+            "finished_at": "2026-12-09T22:38:27.470400+00:00"
+          }
+        ],
+        "defects_and_blockers": [
+          "LIVE-AUTH-01: existing registered laptop SSH agent socket refuses local connections (ECONNREFUSED); no alternative agent or authentication bypass attempted.",
+          "All actual Pi enrollment/connectivity/measurement/accuracy/screenshot tasks remain unperformed; no Pi failure or manager defect inferred."
+        ],
+        "next_action": "Restore the existing laptop SSH agent through its normal session workflow, verify the unchanged readiness check reports ready, and resume the authorized bounded qualification. Stop here; no Step148B.",
+        "pi_activity": "Zero Pi connection attempts or remote commands in Step148A-Live; no sudo, settings, user files or patient/QA/credential access."
       }
     },
     "live_website_deployment": {
@@ -2973,10 +2992,13 @@
     },
     "step148a_live": {
       "report": "MANAGER-LIVE-QUALIFICATION.json",
-      "status": "BLOCKED_BEFORE_PI_CONNECTION",
+      "status": "BLOCKED_NETWORK_UNREACHABLE",
       "live_qualification_passed": false,
-      "readiness_error": "ECONNREFUSED from existing registered local agent endpoint",
-      "no_new_measurements": true
+      "readiness_error": null,
+      "no_new_measurements": true,
+      "readiness": "ready",
+      "connection_attempts": 2,
+      "remote_commands": 0
     }
   },
   "operational_health": {
