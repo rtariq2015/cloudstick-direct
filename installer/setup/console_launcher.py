@@ -63,7 +63,7 @@ def validate_command(command):
         "configure-filen",
     ):
         if (
-            len(remaining) != 3
+            len(remaining) not in ((3, 5) if operation == "install-local" else (3,))
             or remaining[1] != "--shared-folder"
         ):
             raise ConsoleLaunchBlocked(
@@ -74,6 +74,11 @@ def validate_command(command):
 
         if operation == "install-local":
             build_command("prepare-device", value)
+            if len(remaining) == 5 and (
+                remaining[3] != "--tailscale-mode"
+                or remaining[4] not in ("local", "connect")
+            ):
+                raise ConsoleLaunchBlocked("Invalid Tailscale mode")
         else:
             validate_destination(value)
 

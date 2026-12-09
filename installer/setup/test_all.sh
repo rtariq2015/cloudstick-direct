@@ -357,6 +357,9 @@ python3 -B installer/agent/test_job_admission.py
 echo "===== DURABLE BACKGROUND LIFECYCLE ====="
 python3 -B installer/agent/test_admitted_worker.py
 
+echo "===== GRAPHICAL CLOUD CONFIGURATION ====="
+run_gui_test python3 -B installer/setup/test_cloud_configuration.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

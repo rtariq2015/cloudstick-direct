@@ -86,7 +86,7 @@ class TestInstallGUI(unittest.TestCase):
 
             self.assertTrue(
                 self.app.installation_command.endswith(
-                    "install-local --shared-folder QA"
+                    "install-local --shared-folder QA --tailscale-mode local"
                 )
             )
 

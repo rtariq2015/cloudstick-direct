@@ -561,7 +561,7 @@ class Wizard:
         elif self.index == 5:
             ttk.Checkbutton(
                 self.content,
-                text="Enable Tailscale remote access",
+                text="Connect Tailscale account (private access)",
                 variable=self.remote
             ).pack(anchor="w", pady=10)
 
@@ -802,7 +802,7 @@ class Wizard:
                 anchor="w", pady=5
             )
 
-    def cloud_setup_commands(self):
+    def cloud_setup_commands(self, *, public_website=False):
         from privileged_helper import HELPER
         from filen_service import validate_destination
 
@@ -819,9 +819,13 @@ class Wizard:
 
         commands = []
 
-        if config.remote:
+        if type(public_website) is not bool:
+            raise ValueError("Invalid public website selection")
+        if public_website and not config.remote:
+            raise ValueError("Tailscale connection required for public website")
+        if public_website:
             commands.append((
-                "Enable Tailscale public test access",
+                "Enable Tailscale public test access (separate authorization)",
                 shlex.join(
                     prefix + ["activate-funnel"]
                 ),
@@ -859,12 +863,23 @@ class Wizard:
 
     def show_cloud_setup(self):
         try:
-            commands = self.cloud_setup_commands()
+            config = self.config()
+            public_website = False
+            if config.remote:
+                public_website = messagebox.askyesno(
+                    "Optional public website",
+                    "Include a separate public Funnel activation command? "
+                    "Private Tailscale access does not require Funnel. "
+                    "The public website must contain synthetic test files only. "
+                    "This does not activate Funnel."
+                )
+            commands = self.cloud_setup_commands(public_website=public_website)
 
             if not commands:
                 messagebox.showinfo(
                     "Cloud setup",
-                    "No optional cloud features selected."
+                    "No additional cloud commands selected. "
+                    "Private Tailscale login is part of the selected local setup."
                 )
                 return
 
@@ -1041,13 +1056,17 @@ class Wizard:
                     "install-local",
                     "--shared-folder",
                     config.folder,
+                    "--tailscale-mode",
+                    "connect" if config.remote else "local",
                 ])
 
                 explanation = (
                     "USB boot configuration is ready.\n"
                     "This command installs the local CloudStick "
                     "system, including USB storage and website.\n"
-                    "Cloud account activation is not included."
+                    "Tailscale login follows the selected setting. "
+                    "Filen authentication and public Funnel activation "
+                    "require separate approval."
                 )
 
             else:

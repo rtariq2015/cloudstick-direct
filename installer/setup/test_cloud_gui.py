@@ -1,6 +1,7 @@
 import shlex
 import tkinter as tk
 import unittest
+from unittest.mock import patch
 
 from wizard import Wizard
 
@@ -35,7 +36,7 @@ class TestCloudGUI(unittest.TestCase):
 
         self.assertEqual(
             self.operations(),
-            ["activate-funnel"],
+            [],
         )
 
     def test_filen_only(self):
@@ -58,7 +59,6 @@ class TestCloudGUI(unittest.TestCase):
         self.assertEqual(
             self.operations(),
             [
-                "activate-funnel",
                 "configure-filen",
                 "authenticate-filen",
                 "activate-filen",
@@ -84,7 +84,8 @@ class TestCloudGUI(unittest.TestCase):
         self.app.remote.set(True)
         self.app.filen.set(True)
 
-        self.app.show_cloud_setup()
+        with patch("wizard.messagebox.askyesno", return_value=True):
+            self.app.show_cloud_setup()
         self.root.update()
 
         windows = [

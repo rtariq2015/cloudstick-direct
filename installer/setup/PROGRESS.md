@@ -1078,3 +1078,12 @@ No package installed or authorized.
 - Development callback only, explicitly unprivileged; no production executor.
 - Actual systemd install service, remote privileged execution and reboot recovery
   remain unqualified. No Pi changes.
+
+## Step 141 - Graphical cloud configuration integration
+
+- Existing setup wizard passes explicit local/connect choice to original helper.
+- Restricted console launcher validates the new argument without shell execution.
+- Public Funnel command requires separate opt-in; private access does not imply public exposure.
+- Native Filen commands remain independent and preserve the selected destination.
+- Eight graphical tests, full regression suite and package preflight.
+- No live account login, public exposure, privileged execution or Pi changes.
