@@ -54,96 +54,145 @@ def verify_source(data):
         raise RuntimeError("Unexpected repository configuration")
 
 
+def stage_repository(root):
+    import os
+    import stat
+
+    root = Path(root)
+    info = root.lstat()
+
+    if (
+        not stat.S_ISDIR(info.st_mode)
+        or info.st_uid != os.geteuid()
+        or stat.S_IMODE(info.st_mode) != 0o700
+    ):
+        raise RuntimeError(
+            "Private staging directory required"
+        )
+
+    if any(root.iterdir()):
+        raise RuntimeError(
+            "Existing staging contents protected"
+        )
+
+    for name, (size, digest) in FILES.items():
+
+        target = root / name
+
+        subprocess.run(
+            [
+                "/usr/bin/curl",
+                "--disable",
+                "--fail",
+                "--location",
+                "--silent",
+                "--show-error",
+                "--proto", "=https",
+                "--proto-redir", "=https",
+                "--max-time", "60",
+                "--max-filesize", str(size),
+                "--output", str(target),
+                BASE_URL + name,
+            ],
+            check=True,
+            timeout=70,
+        )
+
+        verify_content(
+            target.read_bytes(),
+            size,
+            digest,
+        )
+
+        print("PASS: Verified " + name)
+
+    verify_source(
+        (
+            root / "trixie.tailscale-keyring.list"
+        ).read_bytes()
+    )
+
+    print("PASS: Exact signed repository configuration")
+
+    gnupg = root / "gnupg"
+    gnupg.mkdir(mode=0o700)
+
+    result = subprocess.run(
+        [
+            "/usr/bin/gpg",
+            "--no-options",
+            "--homedir", str(gnupg),
+            "--batch",
+            "--with-colons",
+            "--show-keys",
+            "--fingerprint",
+            str(root / "trixie.noarmor.gpg"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=20,
+    )
+
+    fingerprints = [
+        line.split(":")[9]
+        for line in result.stdout.splitlines()
+        if line.startswith("fpr:")
+    ]
+
+    primary_keys = [
+        line for line in result.stdout.splitlines()
+        if line.startswith("pub:")
+    ]
+
+    if (
+        len(primary_keys) != 1
+        or not fingerprints
+        or fingerprints[0] != FINGERPRINT
+    ):
+        raise RuntimeError(
+            "Unexpected signing-key fingerprint"
+        )
+
+    print("PASS: Expected signing-key fingerprint")
+
+    return {
+        "keyring": root / "trixie.noarmor.gpg",
+        "source": root / "trixie.tailscale-keyring.list",
+    }
+
+
 def integration_test():
     with tempfile.TemporaryDirectory(
         prefix="cloudstick-tailscale-"
     ) as td:
-
         root = Path(td)
+        result = stage_repository(root)
 
-        for name, (size, digest) in FILES.items():
+        for path in result.values():
+            if not path.is_file():
+                raise RuntimeError(
+                    "Staged repository file missing"
+                )
 
-            target = root / name
+        try:
+            stage_repository(root)
+        except RuntimeError as error:
+            if str(error) != (
+                "Existing staging contents protected"
+            ):
+                raise
 
-            subprocess.run(
-                [
-                    "/usr/bin/curl",
-                    "--disable",
-                    "--fail",
-                    "--location",
-                    "--silent",
-                    "--show-error",
-                    "--proto", "=https",
-                    "--proto-redir", "=https",
-                    "--max-time", "60",
-                    "--max-filesize", str(size),
-                    "--output", str(target),
-                    BASE_URL + name,
-                ],
-                check=True,
-                timeout=70,
-            )
-
-            verify_content(
-                target.read_bytes(),
-                size,
-                digest,
-            )
-
-            print("PASS: Verified " + name)
-
-        verify_source(
-            (
-                root / "trixie.tailscale-keyring.list"
-            ).read_bytes()
-        )
-
-        print("PASS: Exact signed repository configuration")
-
-        gnupg = root / "gnupg"
-        gnupg.mkdir(mode=0o700)
-
-        result = subprocess.run(
-            [
-                "/usr/bin/gpg",
-                "--no-options",
-                "--homedir", str(gnupg),
-                "--batch",
-                "--with-colons",
-                "--show-keys",
-                "--fingerprint",
-                str(root / "trixie.noarmor.gpg"),
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-            timeout=20,
-        )
-
-        fingerprints = [
-            line.split(":")[9]
-            for line in result.stdout.splitlines()
-            if line.startswith("fpr:")
-        ]
-
-        primary_keys = [
-            line for line in result.stdout.splitlines()
-            if line.startswith("pub:")
-        ]
-
-        if (
-            len(primary_keys) != 1
-            or not fingerprints
-            or fingerprints[0] != FINGERPRINT
-        ):
+            print("PASS: Existing staging files protected")
+        else:
             raise RuntimeError(
-                "Unexpected signing-key fingerprint"
+                "Existing staging contents accepted"
             )
 
-        print("PASS: Expected signing-key fingerprint")
+        print("PASS: Reusable repository staging verified")
 
-    print("PASS: Temporary repository files cleaned up")
-    print("SUCCESS: Tailscale repository integration")
+    print("PASS: Temporary files cleaned up")
+    print("SUCCESS: Tailscale staging integration")
     print("No system repository or network changes")
 
 

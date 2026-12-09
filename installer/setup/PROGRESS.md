@@ -297,3 +297,12 @@ Previous verified GitHub checkpoint: 8951d20.
 - Protected repository installation and signed
   APT package installation remain pending.
 - Guided Tailscale authentication remains pending.
+
+## Reusable Tailscale repository staging
+
+- Verified repository download exposed as reusable function.
+- Private staging directory required.
+- Existing staging contents protected.
+- Real download integration tested.
+- System repository installation remains pending.
+- No existing network configuration modified.
