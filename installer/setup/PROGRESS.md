@@ -87,3 +87,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Executable size and SHA256 verification implemented.
 - Download, installation and authentication pending.
 - Continuous backup service qualification pending.
+
+## Filen download qualification
+
+- Official Filen CLI 0.3.1 ARM64 download verified.
+- Exact size: 34816080 bytes.
+- Expected SHA256 matched.
+- Automatic download integration passed.
+- Existing download protected against replacement.
+- Temporary download cleanup passed.
+- No executable installed or launched.
+- Account authentication and service setup remain pending.
