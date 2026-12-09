@@ -143,6 +143,21 @@ def build_command(operation, folder=None):
     return command
 
 
+RECOVERY_PATHS = (
+    Path("/var/lib/cs-direct-installer-state"),
+    Path("/var/lib/cloudstick-installer-state"),
+)
+
+
+def check_recovery_state():
+    for path in RECOVERY_PATHS:
+        if os.path.lexists(path):
+            raise InstallationBlocked(
+                "Previous installation state detected. "
+                "Local recovery review required."
+            )
+
+
 def execute(operation, folder=None):
     if os.geteuid() != 0:
         raise InstallationBlocked(
@@ -262,6 +277,8 @@ def execute(operation, folder=None):
 
         # Preserve the original provisioner's interactive
         # authorization and physical-console checks.
+        check_recovery_state()
+
         for command in commands:
             subprocess.run(
                 command,

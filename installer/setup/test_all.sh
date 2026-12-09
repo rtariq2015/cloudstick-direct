@@ -157,6 +157,9 @@ python3 -B installer/setup/test_install_recovery.py
 echo "===== RECOVERY COLLISION TESTS ====="
 python3 -B installer/setup/test_recovery_collision.py
 
+echo "===== RECOVERY GUARD ====="
+python3 -B installer/setup/test_recovery_guard.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

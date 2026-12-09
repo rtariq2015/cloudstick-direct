@@ -381,3 +381,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Existing installation protection retained.
 - Existing USB image protection retained.
 - Production installation remains unqualified.
+
+## Shared recovery protection
+
+- Privileged helper checks persistent recovery state
+  before dispatching installation commands.
+- Current and historical recovery paths protected.
+- Existing and broken symbolic-link state blocked.
+- No automatic deletion of recovery information.
+- Automatic resume and recovery operations remain pending.
+- Production execution remains unqualified.
