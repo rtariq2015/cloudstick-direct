@@ -171,6 +171,9 @@ python3 -B installer/setup/test_boot_integration.py
 echo "===== PROTECTED BOOT INSTALLATION ====="
 python3 -B installer/setup/test_boot_install.py
 
+echo "===== ACTUAL INSTALLATION GUI ====="
+xvfb-run -a python3 -B installer/setup/test_install_gui.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

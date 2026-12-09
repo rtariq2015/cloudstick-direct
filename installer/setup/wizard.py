@@ -14,6 +14,7 @@ sys.path.insert(
 
 from provision import shared_folder_value
 from engine import inspect_host
+import shlex
 from boot_readiness import inspect_boot_readiness
 from admin_helper import execute_read_only_plan
 from dependencies import inspect_dependencies
@@ -543,6 +544,12 @@ class Wizard:
                 command=self.verify_installation_plan
             ).pack(anchor="w", pady=10)
 
+            ttk.Button(
+                self.content,
+                text="Start actual installation",
+                command=self.start_actual_installation
+            ).pack(anchor="w", pady=10)
+
         elif self.index == 9:
             self.paragraph(
                 "Installation simulation"
@@ -593,6 +600,182 @@ class Wizard:
             self.simulation_status.pack(
                 anchor="w", pady=5
             )
+
+    def start_actual_installation(self):
+        try:
+            config = self.config()
+            validate(config)
+
+            host = inspect_host()
+
+            required = (
+                "Supported Raspberry Pi",
+                "Supported operating system",
+                "Required Pi account",
+                "Maintenance account available",
+                "Fresh installation",
+                "Sufficient storage",
+                "Systemd available",
+            )
+
+            failed = [
+                name for name in required
+                if host["checks"].get(name) is not True
+            ]
+
+            if failed:
+                messagebox.showerror(
+                    "Installation blocked",
+                    "Requirements not satisfied:\n\n"
+                    + "\n".join(failed)
+                )
+                return
+
+            from pathlib import Path
+            from privileged_helper import (
+                HELPER,
+                build_command,
+                RECOVERY_PATHS,
+            )
+
+            import os
+
+            if not HELPER.is_file():
+                messagebox.showerror(
+                    "Installer package required",
+                    "Install the approved Debian package "
+                    "before starting actual installation."
+                )
+                return
+
+            if any(
+                os.path.lexists(path)
+                for path in RECOVERY_PATHS
+            ):
+                messagebox.showerror(
+                    "Recovery review required",
+                    "Previous installation state detected. "
+                    "Automatic installation is blocked."
+                )
+                return
+
+            build_command(
+                "prepare-device", config.folder
+            )
+
+            boot = inspect_boot_readiness()
+
+            command = [
+                "sudo",
+                "/usr/bin/python3",
+                "-I",
+                "-B",
+                str(HELPER),
+            ]
+
+            if boot["state"] == "CONFIGURATION_REQUIRED":
+                command.append("configure-usb-boot")
+
+                explanation = (
+                    "USB boot configuration is required.\n"
+                    "Run this command from the local console.\n"
+                    "Review and approve the changes, then reboot "
+                    "manually and reopen this installer."
+                )
+
+            elif boot["state"] == "READY":
+                command.extend([
+                    "install-local",
+                    "--shared-folder",
+                    config.folder,
+                ])
+
+                explanation = (
+                    "USB boot configuration is ready.\n"
+                    "This command installs the local CloudStick "
+                    "system, including USB storage and website.\n"
+                    "Cloud account activation is not included."
+                )
+
+            else:
+                messagebox.showerror(
+                    "USB installation blocked",
+                    "USB boot state: " + boot["state"]
+                    + "\nLocal review or reboot required."
+                )
+                return
+
+            self.installation_command = shlex.join(command)
+
+            window = tk.Toplevel(self.root)
+            window.title("Authorized local installation")
+            window.geometry("760x460")
+
+            ttk.Label(
+                window,
+                text="CloudStick Direct installation",
+                font=("TkDefaultFont", 16, "bold"),
+            ).pack(anchor="w", padx=20, pady=15)
+
+            ttk.Label(
+                window,
+                text=explanation,
+                wraplength=700,
+                justify="left",
+            ).pack(anchor="w", padx=20, pady=10)
+
+            ttk.Label(
+                window,
+                text=(
+                    "Use the physical Raspberry Pi console "
+                    "(Ctrl+Alt+F2 on supported desktop systems). "
+                    "Do not use SSH or a remote terminal."
+                ),
+                wraplength=700,
+                justify="left",
+            ).pack(anchor="w", padx=20, pady=10)
+
+            output = tk.Text(
+                window,
+                height=5,
+                wrap="word",
+                font=("Monospace", 10),
+            )
+
+            output.pack(
+                fill="x", padx=20, pady=10
+            )
+
+            output.insert(
+                "1.0", self.installation_command
+            )
+
+            output.configure(state="disabled")
+
+            def copy_command():
+                window.clipboard_clear()
+                window.clipboard_append(
+                    self.installation_command
+                )
+
+            ttk.Button(
+                window,
+                text="Copy installation command",
+                command=copy_command,
+            ).pack(pady=5)
+
+            ttk.Button(
+                window,
+                text="Close",
+                command=window.destroy,
+            ).pack(pady=5)
+
+        except Exception as error:
+            messagebox.showerror(
+                "Installation blocked",
+                str(error)
+            )
+
 
     def verify_installation_plan(self):
         try:

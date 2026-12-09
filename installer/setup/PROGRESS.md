@@ -456,3 +456,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Actual mounted FAT32 writing and power-loss behavior
   remain physically unqualified.
 - Production deployment not approved.
+
+## Graphical local installation guidance
+
+- Actual installation button added to Review screen.
+- Hardware eligibility checked before generating commands.
+- Existing recovery state blocks installation.
+- Boot configuration operation selected when required.
+- Local installation operation selected when USB is ready.
+- Selected shared folder passed to protected helper.
+- Physical-console authorization retained.
+- No automatic privileged execution from GUI.
+- Cloud account activation remains pending.
+- Physical installation qualification remains pending.
