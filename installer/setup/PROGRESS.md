@@ -617,3 +617,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Ten focused synthetic regression tests added.
 - Physical USB qualification remains pending.
 - No operational Raspberry Pi changes.
+
+## Step 107 - Remote SSH connection foundation
+
+- Linux-side manager directory created.
+- Restricted read-only SSH identity probe.
+- Hostname and IPv4 validation.
+- Strict SSH host-key verification.
+- SSH authentication error classification.
+- Bounded reconnection attempts.
+- Fifteen synthetic connection tests.
+- No actual remote connections during tests.
+- No operational Raspberry Pi changes.

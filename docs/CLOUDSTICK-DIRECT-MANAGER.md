@@ -116,3 +116,21 @@ Phase 6: Independent and physical qualification.
 Development candidate only.
 Remote installer not yet implemented.
 No operational device changes authorized.
+
+## Remote connection foundation
+
+Step 107 introduces a read-only OpenSSH transport.
+
+- Existing SSH keys used for authentication.
+- Unknown or changed host identities rejected.
+- No automatic host-key acceptance.
+- No stored SSH passwords.
+- No arbitrary remote command interface.
+- Fixed read-only hardware identity probe.
+- Bounded transient connection retries.
+- Permanent authentication and trust errors stop retries.
+- No connection to the operational Pi during testing.
+
+Host-key enrollment, network discovery, persistent
+device identity, remote authorization, job execution,
+and physical connectivity qualification remain pending.

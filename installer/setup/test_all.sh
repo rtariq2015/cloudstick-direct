@@ -210,6 +210,9 @@ python3 -B installer/setup/test_foundation_corrections.py
 echo "===== PROVISIONER USB BOOT SAFETY ====="
 python3 -B installer/setup/test_provision_boot.py
 
+echo "===== REMOTE MANAGER SSH ====="
+python3 -B installer/manager/test_ssh_connection.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
