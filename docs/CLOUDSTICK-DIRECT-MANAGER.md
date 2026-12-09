@@ -225,3 +225,44 @@ Retry reservation is not permission to execute.
 Systemd integration, interrupted-worker detection,
 stage-specific recovery, log retention, authenticated
 remote access and physical qualification remain pending.
+
+## Modular execution coordination
+
+Step 112 introduces an internal execution coordinator.
+
+Each component must provide separate execution and
+verification handlers.
+
+Requirements for future production components:
+
+- Install independently where dependencies permit.
+- Diagnose without modifying unrelated components.
+- Verify actual results.
+- Repair only approved known problems.
+- Update using authenticated release information.
+- Roll back where a verified rollback is supported.
+- Report structured diagnostic events.
+- Maintain component version and compatibility data.
+
+Coordinator protections:
+
+- Exclusive execution worker lock.
+- Duplicate stage rejection.
+- Explicit component verification.
+- Stop on execution or verification failure.
+- Persistent recovery-required state.
+- Interrupted-worker detection under lock.
+- No blind repetition of interrupted operations.
+- No raw exception text stored in event history.
+
+Current handlers are synthetic test fixtures only.
+
+Production authorization, durable execution plans,
+stage-specific recovery, component dependencies,
+systemd service integration, subprocess supervision,
+detailed sanitized diagnostics and actual operation
+handlers remain pending.
+
+This module is not a privileged remote API.
+No caller-supplied execution plans may be exposed
+to remote clients without authorization and validation.

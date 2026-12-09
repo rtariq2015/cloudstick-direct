@@ -225,6 +225,9 @@ python3 -B installer/manager/test_compatibility.py
 echo "===== PERSISTENT OPERATION STORE ====="
 python3 -B installer/agent/test_operation_store.py
 
+echo "===== MODULAR EXECUTION COORDINATOR ====="
+python3 -B installer/agent/test_coordinator.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
