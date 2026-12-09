@@ -1109,3 +1109,16 @@ No package installed or authorized.
 - Nine focused mock-transport tests, full regression and package preflight.
 - CLI entry point only; graphical file manager, live transport and actual
   remote installation remain unqualified. No working Pi changes.
+
+## Step 144 - Restricted remote service management
+
+- Monitor the actual website service, native Filen, refresh and guardian timers,
+  maintenance socket, USB, SSH and Tailscale.
+- Distinguish missing and masked services from inactive services.
+- Explicitly approved website restart only, using pinned SSH and existing
+  systemd permissions; no sudo, credential collection or policy changes.
+- Verify service and protected HTTP response after restart.
+- Ambiguous outcome never automatically retried.
+- Storage, backup, SSH and networking remain monitor-only.
+- Ten focused tests and full regressions; live restart and permission setup
+  remain unqualified. No working Pi changes.

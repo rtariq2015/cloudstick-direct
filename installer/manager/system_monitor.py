@@ -136,6 +136,15 @@ def uptime():
 
 
 def service_status(unit):
+    load = command([
+        "/usr/bin/systemctl", "show", "--property=LoadState", "--value", unit,
+    ])
+    if load == "not-found":
+        return "not-installed"
+    if load == "masked":
+        return "masked"
+    if load != "loaded":
+        return "unknown"
     value = command([
         "/usr/bin/systemctl",
         "show",
@@ -162,7 +171,11 @@ total_ram, available_ram = memory()
 disk = shutil.disk_usage("/")
 
 units = (
-    "cloudstick.service",
+    "cloudstick-direct-ui.service",
+    "cloudstick-filen-usb.service",
+    "cloudstick-direct-refresh.timer",
+    "cloudstick-guardian.timer",
+    "cloudstick-maintenance.socket",
     "cloudstick-gadget.service",
     "tailscaled.service",
     "ssh.service",
@@ -200,7 +213,11 @@ print(json.dumps(result))
 
 
 UNITS = frozenset({
-    "cloudstick.service",
+    "cloudstick-direct-ui.service",
+    "cloudstick-filen-usb.service",
+    "cloudstick-direct-refresh.timer",
+    "cloudstick-guardian.timer",
+    "cloudstick-maintenance.socket",
     "cloudstick-gadget.service",
     "tailscaled.service",
     "ssh.service",
@@ -214,6 +231,8 @@ SERVICE_STATES = frozenset({
     "deactivating",
     "reloading",
     "maintenance",
+    "not-installed",
+    "masked",
     "unknown",
 })
 
@@ -358,7 +377,7 @@ def inspect_remote(device, known_hosts):
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=35,
+            timeout=90,
             check=False,
             shell=False,
         )

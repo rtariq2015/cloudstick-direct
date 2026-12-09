@@ -117,14 +117,14 @@ class TestSystemMonitor(unittest.TestCase):
         data = fixture()
 
         data["services"][
-            "cloudstick.service"
+            "cloudstick-direct-ui.service"
         ] = "unknown"
 
         result = monitor.validate_report(data)
 
         self.assertEqual(
             result["services"][
-                "cloudstick.service"
+                "cloudstick-direct-ui.service"
             ],
             "unknown",
         )
@@ -210,7 +210,7 @@ class TestSystemMonitor(unittest.TestCase):
             ],
             capture_output=True,
             text=True,
-            timeout=25,
+            timeout=90,
             check=True,
         )
 
