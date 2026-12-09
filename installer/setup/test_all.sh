@@ -94,6 +94,9 @@ python3 -B installer/setup/boot_config.py self-test
 echo "===== RECOVERY CHECKPOINTS ====="
 python3 -B installer/setup/recovery.py self-test
 
+echo "===== PROVISIONING BRIDGE ====="
+python3 -B installer/setup/provision_bridge.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

@@ -69,3 +69,14 @@ Provisioning tests: 7 passed, 1 root-only test skipped.
 
 Actual privileged installation remains disabled.
 Physical Raspberry Pi qualification remains pending.
+
+## Development update
+
+- USB boot configuration planner tested.
+- Durable recovery checkpoint storage tested.
+- Consolidated regression suite operational.
+- Provisioning bridge command validation tested.
+- Real privileged execution remains disabled.
+- Automatic recovery and physical qualification remain pending.
+
+Previous verified GitHub checkpoint: 8951d20.
