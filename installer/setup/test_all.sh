@@ -139,6 +139,9 @@ bash installer/setup/test_fat32.sh
 echo "===== TAILSCALE REPOSITORY ====="
 python3 -B installer/setup/tailscale_repository.py self-test
 
+echo "===== TAILSCALE INSTALLATION ====="
+python3 -B installer/setup/tailscale_install.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

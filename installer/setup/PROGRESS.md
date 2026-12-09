@@ -317,3 +317,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Existing staging protected.
 - No system packages installed.
 - Protected package installation and account login pending.
+
+## Native Tailscale installation candidate
+
+- Signed ARM64 package retrieval connected to installation candidate.
+- Package integrity rechecked before installation.
+- Unsupported architecture rejected.
+- Existing Tailscale installation protected.
+- Administrator and physical-console requirements retained.
+- Real installation remains unqualified.
+- Account authentication and Funnel activation pending.
+- Production deployment not approved.
