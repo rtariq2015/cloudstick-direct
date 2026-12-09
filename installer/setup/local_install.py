@@ -86,6 +86,85 @@ def commission_local():
     )
 
 
+def install_local(folder):
+    import runpy
+
+    if os.geteuid() != 0:
+        raise LocalInstallBlocked(
+            "Administrator authorization required"
+        )
+
+    if not sys.flags.isolated:
+        raise LocalInstallBlocked(
+            "Isolated Python execution required"
+        )
+
+    if Path(__file__).resolve().parent != (
+        TRUSTED_ROOT / "setup"
+    ):
+        raise LocalInstallBlocked(
+            "Trusted package location required"
+        )
+
+    # Validate before making any system changes.
+    build_command("prepare", folder=folder)
+
+    provision = runpy.run_path(
+        str(TRUSTED_ROOT / "provision.py")
+    )
+
+    report = inspect_host()
+    check_authorization(report, True)
+
+    if not report["checks"]["USB boot configuration"]:
+        raise LocalInstallBlocked(
+            "USB boot configuration must be completed first"
+        )
+
+    provision["physical_console"]()
+    provision["detached"](allow_no_udc=True)
+
+    if Path("/sys/module/g_mass_storage").exists():
+        raise LocalInstallBlocked(
+            "Existing USB gadget detected"
+        )
+
+    print("Local installation candidate")
+    print("USB capacity: 16 GiB")
+    print("Shared folder:", folder)
+    print("Cloud account activation is not included")
+
+    consent = input(
+        "Type INSTALL-LOCAL-CLOUDSTICK: "
+    ).strip()
+
+    if consent != "INSTALL-LOCAL-CLOUDSTICK":
+        raise LocalInstallBlocked(
+            "Installation not authorized"
+        )
+
+    report = inspect_host()
+    check_authorization(report, True)
+
+    if not report["checks"]["USB boot configuration"]:
+        raise LocalInstallBlocked(
+            "USB boot configuration changed"
+        )
+
+    provision["detached"](allow_no_udc=True)
+
+    run_sequence(
+        folder,
+        install_packages,
+        install_missing_tailscale,
+        prepare_local,
+        commission_local,
+    )
+
+    print("Local installation sequence completed")
+    print("Physical qualification remains required")
+
+
 def self_test():
     calls = []
 

@@ -148,6 +148,9 @@ python3 -B installer/setup/test_tailscale_dispatch.py
 echo "===== LOCAL INSTALLATION SEQUENCE ====="
 python3 -B installer/setup/local_install.py self-test
 
+echo "===== LOCAL INSTALLATION DISPATCH ====="
+python3 -B installer/setup/test_local_dispatch.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

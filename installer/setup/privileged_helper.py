@@ -197,6 +197,24 @@ def execute(operation, folder=None):
             "install_tailscale()",
         ]]
 
+    elif operation == "install-local":
+        # Validate the folder using the existing
+        # restricted preparation command.
+        build_command("prepare-device", folder)
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from local_install import install_local; "
+            "install_local(sys.argv[1])",
+            folder,
+        ]]
+
     elif operation == "install-core":
         commands = [
             build_command("prepare-device", folder),
@@ -322,6 +340,7 @@ def main():
             "install-core",
             "install-dependencies",
             "install-tailscale",
+            "install-local",
         ),
     )
 

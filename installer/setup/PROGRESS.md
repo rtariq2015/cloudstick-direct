@@ -348,3 +348,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Boot configuration must already be correct.
 - Protected execution and recovery integration pending.
 - Actual installation remains unqualified.
+
+## Integrated local execution candidate
+
+- Local installation entry point connected to privileged helper.
+- Dependency and Tailscale installation sequence connected.
+- USB preparation and local commissioning connected.
+- Existing physical-console requirements retained.
+- Unsupported hardware and invalid folder requests blocked.
+- Dispatch tested with mocked execution.
+- USB boot configuration remains a prerequisite.
+- Privileged execution and recovery integration unqualified.
+- Account activation and graphical authorization pending.
+- Production deployment not approved.
