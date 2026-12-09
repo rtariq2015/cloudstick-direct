@@ -1122,3 +1122,14 @@ No package installed or authorized.
 - Storage, backup, SSH and networking remain monitor-only.
 - Ten focused tests and full regressions; live restart and permission setup
   remain unqualified. No working Pi changes.
+
+## Step 145 - Authenticated release retention and rollback selection
+
+- Preserve signed installer packages in verified private content-addressed custody.
+- Verify both current and candidate artifact before atomic selection.
+- Preserve the previous verified selection and reject stale or failed changes.
+- Ten tests with real disposable Debian packages and OpenSSH signatures.
+- Development artifact selection only. Not a live component update, system
+  backup, SD image backup, or live rollback. Privileged deployment and
+  per-component recovery remain pending.
+- No scanner files, credentials, services or working Pi touched.

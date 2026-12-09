@@ -369,6 +369,9 @@ python3 -B installer/manager/test_remote_session.py
 echo "===== RESTRICTED SERVICE MANAGEMENT ====="
 python3 -B installer/manager/test_service_control.py
 
+echo "===== AUTHENTICATED RELEASE HISTORY ====="
+python3 -B installer/agent/test_release_history.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
