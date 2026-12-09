@@ -73,7 +73,7 @@ class BackgroundPreflight:
                         host_ready=None if row["ready"] is None else bool(row["ready"]),
                         installation_authorized=False, installation_performed=False)
 
-    def run(self, operation_id):
+    def run(self, operation_id, *, trust_policy=None):
         if os.geteuid() == 0:
             raise OperationBlocked("Unprivileged worker only")
         with Coordinator(self.store, []).execution_lock():
@@ -94,6 +94,12 @@ class BackgroundPreflight:
                 args = json.loads(raw)
                 if set(args) != FIELDS or args["operation_id"] != operation_id:
                     raise ValueError("Invalid request")
+                if trust_policy is not None:
+                    from device_trust import verify_request_policy
+                    verify_request_policy(
+                        trust_policy, args["publisher_key"],
+                        args["expected_version"], args["expected_commit"],
+                    )
                 result = preflight(
                     self.store, operation_id, args["received"],
                     base64.b64decode(args["release_raw"], validate=True),

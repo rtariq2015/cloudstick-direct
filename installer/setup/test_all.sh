@@ -345,6 +345,9 @@ python3 -B installer/agent/test_continuation.py
 echo "===== LOCAL INSTALLATION POSTCONDITIONS ====="
 python3 -B installer/setup/test_local_postconditions.py
 
+echo "===== INDEPENDENT DEVICE TRUST ====="
+python3 -B installer/agent/test_device_trust.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

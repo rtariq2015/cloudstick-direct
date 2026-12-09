@@ -1032,3 +1032,16 @@ No package installed or authorized.
 - No new remote privileges or bypass of existing local console safeguards.
 - Live postcondition behavior and hardware remain unqualified.
 - No operational Raspberry Pi changes.
+
+## Step 137 - Independent device trust policy
+
+- Fixed root-controlled public trust policy and local SSH host key paths.
+- Protected descriptor-based reads; separate owner/publisher keys.
+- Pin exact approved release version and commit, plus target host fingerprint.
+- Systemd preflight reference rejects requests differing from local policy.
+- Nine tests, full regressions and actual package preflight rerun.
+- No trust files provisioned on any host, no permanent keys generated.
+- No systemd activation or privileged execution. The development detached
+  worker remains separate and accepts test trust. Owner approval integration
+  into a root-controlled execution boundary remains pending.
+- Original installer guards and working Raspberry Pi unchanged.

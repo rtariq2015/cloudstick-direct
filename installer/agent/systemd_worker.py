@@ -16,7 +16,7 @@ STATE = Path("/var/lib/cs-direct-agent/operations")
 APP = Path("/usr/lib/cloudstick-installer/agent/systemd_worker.py")
 
 
-def dispatch(worker, operation_id):
+def dispatch(worker, operation_id, *, trust_policy=None):
     """Reconcile interrupted jobs, never repeat completed or failed jobs."""
     worker.store.validate_id(operation_id)
     result = worker.status(operation_id)
@@ -24,7 +24,7 @@ def dispatch(worker, operation_id):
         # The existing lock prevents reconciling a live worker.
         return worker.reconcile(operation_id)
     if result["state"] == "QUEUED":
-        return worker.run(operation_id)
+        return worker.run(operation_id, trust_policy=trust_policy)
     return result
 
 
@@ -36,7 +36,8 @@ def main():
         if Path(__file__).resolve() != APP or not STATE.is_dir():
             return 2
         worker = BackgroundPreflight(OperationStore(STATE))
-        result = dispatch(worker, sys.argv[1])
+        from device_trust import load_device_policy
+        result = dispatch(worker, sys.argv[1], trust_policy=load_device_policy())
         return 0 if result["state"] == "PREFLIGHT_COMPLETE" else 1
     except Exception:
         return 1
