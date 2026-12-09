@@ -572,3 +572,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Incomplete commissioning records rejected.
 - Existing website configuration not modified.
 - Installed source consistency and physical qualification pending.
+
+## Configuration persistence
+
+- Graphical configuration save and load connected.
+- JSON serialization error corrected.
+- Existing configuration files protected.
+- Private file permissions retained.
+- No credentials stored.
+- Consolidated regression suite passed.
+- Production deployment remains unapproved.

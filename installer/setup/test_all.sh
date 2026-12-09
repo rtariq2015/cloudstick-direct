@@ -198,6 +198,9 @@ xvfb-run -a python3 -B installer/setup/test_cloud_gui.py
 echo "===== WEBSITE ORIGIN INTEGRATION ====="
 python3 -B installer/setup/test_origin_integration.py
 
+echo "===== CONFIGURATION PERSISTENCE ====="
+xvfb-run -a python3 -B installer/setup/test_configuration_persistence.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

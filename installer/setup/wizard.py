@@ -2,7 +2,12 @@
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
+from tkinter import filedialog
+import json
+import os
+import stat
+
 import argparse
 import re
 import sys
@@ -64,6 +69,59 @@ def validate(config):
 
     if config.filen:
         validate_destination(config.destination)
+
+
+def configuration_document(config):
+    validate(config)
+    return {
+        "version": 1,
+        "configuration": asdict(config),
+    }
+
+
+def parse_configuration(document):
+    if not isinstance(document, dict):
+        raise ValueError("Invalid configuration document")
+
+    if set(document) != {
+        "version", "configuration"
+    }:
+        raise ValueError("Unexpected document fields")
+
+    if (
+        type(document["version"]) is not int
+        or document["version"] != 1
+    ):
+        raise ValueError("Unsupported configuration version")
+
+    values = document["configuration"]
+
+    if not isinstance(values, dict):
+        raise ValueError("Invalid configuration")
+
+    expected = {
+        "device", "capacity", "folder",
+        "remote", "filen", "destination",
+    }
+
+    if set(values) != expected:
+        raise ValueError("Unexpected configuration fields")
+
+    for name in (
+        "device", "capacity", "folder", "destination"
+    ):
+        if type(values[name]) is not str:
+            raise ValueError("Invalid configuration value")
+
+    for name in ("remote", "filen"):
+        if type(values[name]) is not bool:
+            raise ValueError("Invalid cloud selection")
+
+    config = Configuration(**values)
+
+    validate(config)
+
+    return config
 
 
 class Wizard:
@@ -146,6 +204,18 @@ class Wizard:
             command=self.cancel
         ).pack(side="left")
 
+        ttk.Button(
+            footer,
+            text="Save configuration",
+            command=self.save_configuration,
+        ).pack(side="left", padx=5)
+
+        ttk.Button(
+            footer,
+            text="Load configuration",
+            command=self.load_configuration,
+        ).pack(side="left", padx=5)
+
         self.next_button = ttk.Button(
             footer, text="Next",
             command=self.next
@@ -165,6 +235,118 @@ class Wizard:
 
         root.protocol("WM_DELETE_WINDOW", self.cancel)
         self.render()
+
+    def save_configuration(self):
+        try:
+            document = configuration_document(
+                self.config()
+            )
+
+            selected = filedialog.asksaveasfilename(
+                parent=self.root,
+                title="Save CloudStick configuration",
+                initialfile="cloudstick-setup.json",
+                defaultextension=".json",
+                filetypes=[
+                    ("JSON configuration", "*.json")
+                ],
+            )
+
+            if not selected:
+                return
+
+            fd = os.open(
+                selected,
+                os.O_WRONLY
+                | os.O_CREAT
+                | os.O_EXCL
+                | os.O_NOFOLLOW,
+                0o600,
+            )
+
+            with os.fdopen(fd, "w") as handle:
+                json.dump(document, handle, indent=2)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+
+            messagebox.showinfo(
+                "Configuration saved",
+                "Setup preferences saved. "
+                "No credentials were stored."
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Configuration not saved",
+                str(error),
+            )
+
+    def load_configuration(self):
+        try:
+            selected = filedialog.askopenfilename(
+                parent=self.root,
+                title="Load CloudStick configuration",
+                filetypes=[
+                    ("JSON configuration", "*.json")
+                ],
+            )
+
+            if not selected:
+                return
+
+            fd = os.open(
+                selected,
+                os.O_RDONLY
+                | os.O_NOFOLLOW
+                | os.O_NONBLOCK,
+            )
+
+            with os.fdopen(fd, "r") as handle:
+                info = os.fstat(handle.fileno())
+
+                if (
+                    not stat.S_ISREG(info.st_mode)
+                    or info.st_size > 16384
+                ):
+                    raise ValueError(
+                        "Invalid configuration file"
+                    )
+
+                data = handle.read(16385)
+
+            if len(data) > 16384:
+                raise ValueError(
+                    "Configuration too large"
+                )
+
+            config = parse_configuration(
+                json.loads(data)
+            )
+
+            self.device.set(config.device)
+            self.capacity.set(config.capacity)
+            self.folder.set(config.folder)
+            self.remote.set(config.remote)
+            self.filen.set(config.filen)
+            self.destination.set(config.destination)
+
+            self.simulation_result = None
+            self.render()
+
+            messagebox.showinfo(
+                "Configuration loaded",
+                "Preferences restored. "
+                "Installation and cloud activation "
+                "still require separate authorization."
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "Configuration not loaded",
+                str(error),
+            )
+
 
     def config(self):
         return Configuration(
