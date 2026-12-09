@@ -369,3 +369,34 @@ the verified artifact to actual execution remain
 pending.
 
 No operational Raspberry Pi changes.
+
+## Protected installation package staging
+
+Step 117 introduces private package custody.
+
+- Private owner-only staging directory.
+- Exclusive staging lock.
+- Streaming package copies.
+- Size and checksum verification before publication.
+- Atomic publication of verified packages.
+- Read-only permissions on staged artifacts.
+- Existing verified artifacts can be reused.
+- Corrupted staged artifacts are not overwritten.
+- Incoming file changes cannot alter staged copies.
+- Persistent staged-package verification.
+- No package execution.
+
+The production staging directory must be root-owned
+with trusted parent directories.
+
+Read-only permissions do not prevent modification
+by root or the owning administrator.
+
+Abrupt process termination may leave temporary
+incoming artifacts requiring controlled cleanup.
+
+Authenticated release manifests, SSH file transfer,
+production administrator authorization and binding
+staged artifacts to execution remain pending.
+
+No operational Raspberry Pi changes.

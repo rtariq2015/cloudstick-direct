@@ -240,6 +240,9 @@ python3 -B installer/agent/test_installation_plan.py
 echo "===== INSTALLATION PACKAGE INTEGRITY ====="
 python3 -B installer/agent/test_package_integrity.py
 
+echo "===== PROTECTED PACKAGE STAGING ====="
+python3 -B installer/agent/test_package_staging.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
