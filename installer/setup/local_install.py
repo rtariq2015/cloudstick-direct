@@ -50,6 +50,22 @@ def run_sequence(
     commission_step()
 
 
+def installation_stages(
+    folder, dependency_step, tailscale_step,
+    prepare_step, commission_step,
+):
+    # Tailscale client availability is currently a core prerequisite
+    # of the recovered provisioner, even when public access is disabled.
+    # Do not confuse client installation with account login or Funnel.
+    build_command("prepare", folder=folder)
+    return (
+        ("dependencies", dependency_step),
+        ("tailscale", tailscale_step),
+        ("prepare", lambda: prepare_step(folder)),
+        ("commission", commission_step),
+    )
+
+
 def run_checkpointed_sequence(
     directory,
     folder,
@@ -64,11 +80,9 @@ def run_checkpointed_sequence(
             "Review required before continuing."
         )
 
-    stages = (
-        ("dependencies", dependency_step),
-        ("tailscale", tailscale_step),
-        ("prepare", lambda: prepare_step(folder)),
-        ("commission", commission_step),
+    stages = installation_stages(
+        folder, dependency_step, tailscale_step,
+        prepare_step, commission_step,
     )
 
     for stage, operation in stages:

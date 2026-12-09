@@ -330,6 +330,9 @@ python3 -B installer/agent/test_background_worker.py
 echo "===== SYSTEMD PREFLIGHT DISPATCH ====="
 python3 -B installer/agent/test_systemd_worker.py
 
+echo "===== ORIGINAL INSTALLATION SEQUENCE ====="
+python3 -B installer/agent/test_original_sequence.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

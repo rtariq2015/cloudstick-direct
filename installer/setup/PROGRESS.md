@@ -967,3 +967,16 @@ No package installed or authorized.
   runtime qualification, remote start/status transport, privileged installation
   and reboot continuation remain pending.
 - Original payload and working Raspberry Pi unchanged.
+
+## Step 132 - Original installation stage reconciliation
+
+- Reuse the original local installer's stage builder in its checkpointed
+  execution path and in the manager/agent saved-plan preview.
+- Real isolated subprocess constructs the original stage sequence.
+- Five new tests, original checkpoint tests, package and preflight regressions.
+- Explicitly distinguish required Tailscale client from optional account/Funnel.
+- Filen and operating-mode selections are not silently applied.
+- No privileged execution, actual remote installation, or automatic continuation.
+- Next integration must resolve real configuration application, bootstrap trust,
+  root authorization and hardware qualification, not add another planning layer.
+- Working Pi untouched.
