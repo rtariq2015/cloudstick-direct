@@ -955,3 +955,15 @@ No package installed or authorized.
 - Caller-supplied trust and same-user database remain development only.
 - Original console guards and application payload preserved.
 - Working Pi untouched.
+
+## Step 131 - Systemd preflight worker reference
+
+- Fixed unprivileged service entry point and hardened oneshot template.
+- Persistent dispatch reconciles interrupted work without automatic reexecution.
+- Seven tests, including real systemd-analyze syntax validation.
+- Unit packaged only as an inert reference, not in a systemd search path.
+- No services registered, enabled, started, or installed.
+- Root-controlled state bootstrap, production trust, actual service sandbox
+  runtime qualification, remote start/status transport, privileged installation
+  and reboot continuation remain pending.
+- Original payload and working Raspberry Pi unchanged.

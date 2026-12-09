@@ -1,0 +1,25 @@
+[Unit]
+Description=CloudStick authenticated preflight development job %i
+ConditionPathIsDirectory=/var/lib/cs-direct-agent/operations
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+UMask=0077
+ExecStart=/usr/bin/python3 -I -B /usr/lib/cloudstick-installer/agent/systemd_worker.py %i
+TimeoutStartSec=600
+TimeoutStopSec=20
+KillMode=control-group
+Restart=no
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/cs-direct-agent/operations
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+StandardInput=null
+StandardOutput=null
+StandardError=null

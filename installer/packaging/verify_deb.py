@@ -254,6 +254,17 @@ def verify(package):
                 f"{component} modules verified"
             )
 
+        unit = "cloudstick-preflight@.service"
+        require(
+            digest(app / "systemd-reference" / unit)
+            == digest(ROOT / "installer/packaging/systemd" / unit),
+            "Systemd reference mismatch",
+        )
+        for directory in ("etc/systemd/system", "lib/systemd/system",
+                          "usr/lib/systemd/system"):
+            require(not (extracted / directory).exists(),
+                    "Unexpected active systemd installation path")
+
         launcher = (
             extracted / "usr/bin/cloudstick-setup"
         )

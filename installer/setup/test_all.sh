@@ -327,6 +327,9 @@ python3 -B installer/agent/test_install_approval.py
 echo "===== BACKGROUND PREFLIGHT ====="
 python3 -B installer/agent/test_background_worker.py
 
+echo "===== SYSTEMD PREFLIGHT DISPATCH ====="
+python3 -B installer/agent/test_systemd_worker.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

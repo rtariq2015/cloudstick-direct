@@ -51,6 +51,10 @@ do
     done
 done
 
+# Inert service reference: do not install into systemd's search path.
+mkdir -p "$APP/systemd-reference"
+cp installer/packaging/systemd/cloudstick-preflight@.service "$APP/systemd-reference/"
+
 echo "===== PACKAGE METADATA ====="
 
 cat > "$PKG/DEBIAN/control" <<EOF
