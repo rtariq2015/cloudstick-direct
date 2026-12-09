@@ -1,0 +1,71 @@
+# CloudStick Direct Unified Installer
+
+## Project objective
+
+Create a lightweight graphical installer for deploying
+CloudStick Direct on a fresh Raspberry Pi Zero 2 W.
+
+## Current status
+
+Development candidate only.
+Not approved for production installation.
+
+## Completed and tested
+
+- [x] Dedicated Git development workspace
+- [x] Python Tkinter graphical interface
+- [x] Ten graphical installer screens
+- [x] Forward and backward navigation
+- [x] Configuration validation
+- [x] Real hardware compatibility detection
+- [x] Software dependency detection
+- [x] Graphical dependency reporting
+- [x] Installation workflow simulation
+- [x] Simulated failure handling at all 19 stages
+- [x] Configurable USB and website folder functions
+- [x] Shared GUI and CLI folder validation
+- [x] Package installation planning
+- [x] Administrator operation validation
+- [x] Payload integrity verification
+- [x] Initial GitHub development checkpoint
+
+## Remaining work
+
+- [ ] Trusted privileged installation helper
+- [ ] Operating system administrator authorization
+- [ ] Actual dependency installation qualification
+- [ ] Automatic USB boot configuration
+- [ ] Real USB image preparation qualification
+- [ ] Website authentication setup
+- [ ] Local service commissioning
+- [ ] Tailscale installation and guided authorization
+- [ ] Native Filen installation and authentication
+- [ ] Independent automatic Filen backup
+- [ ] Guardian and clock configuration
+- [ ] Interrupted installation recovery
+- [ ] Consolidated automated test suite
+- [ ] Independent source code review
+- [ ] Installable Debian package
+- [ ] Fresh Raspberry Pi physical qualification
+
+## Safety requirements
+
+- Never overwrite an existing CloudStick installation.
+- Never deploy unqualified development code.
+- Never store credentials in GitHub.
+- Keep Filen backup independent of the website.
+- Preserve existing physical-console safeguards.
+- Use synthetic files for qualification.
+- Do not modify the currently operational Raspberry Pi.
+
+## Latest verified milestone
+
+Commit: 206225c
+
+Graphical preview, compatibility detection, dependency
+planning and configuration tests passed.
+
+Provisioning tests: 7 passed, 1 root-only test skipped.
+
+Actual privileged installation remains disabled.
+Physical Raspberry Pi qualification remains pending.
