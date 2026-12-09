@@ -173,3 +173,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Graphical status integration tested.
 - No network settings modified.
 - Guided login and protected remote access activation pending.
+
+## Debian development package
+
+- Debian package build script implemented.
+- Protected application installation path established in package.
+- Desktop application launcher included.
+- Packaged payload verification passed.
+- Packaged graphical application tested after extraction.
+- No privileged installation enabled.
+- Actual Raspberry Pi package installation remains pending.
