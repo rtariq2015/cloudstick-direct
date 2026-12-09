@@ -1,0 +1,297 @@
+#!/usr/bin/python3
+"""Restricted local-console provisioning entry point.
+
+Development candidate. Requires installation into
+the protected system application directory.
+"""
+
+import argparse
+import fcntl
+import os
+import re
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+TRUSTED_ROOT = Path("/usr/lib/cloudstick-installer")
+HELPER = TRUSTED_ROOT / "setup/privileged_helper.py"
+
+ENVIRONMENT = {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "HOME": "/root",
+    "LANG": "C.UTF-8",
+}
+
+
+class InstallationBlocked(RuntimeError):
+    pass
+
+
+def check_metadata(info, directory=False):
+    expected = (
+        stat.S_ISDIR if directory else stat.S_ISREG
+    )
+
+    if not expected(info.st_mode):
+        raise InstallationBlocked(
+            "Unexpected trusted file type"
+        )
+
+    if info.st_uid != 0:
+        raise InstallationBlocked(
+            "Trusted component is not root-owned"
+        )
+
+    if info.st_mode & 0o022:
+        raise InstallationBlocked(
+            "Trusted component is writable by others"
+        )
+
+
+def verify_trusted_tree():
+    if Path(__file__).absolute() != HELPER:
+        raise InstallationBlocked(
+            "Execution from development workspace blocked"
+        )
+
+    for path in (
+        Path("/"),
+        Path("/usr"),
+        Path("/usr/lib"),
+        TRUSTED_ROOT,
+    ):
+        check_metadata(
+            path.lstat(), directory=True
+        )
+
+    for directory, dirs, files in os.walk(
+        TRUSTED_ROOT,
+        followlinks=False,
+    ):
+        parent = Path(directory)
+
+        for name in dirs:
+            check_metadata(
+                (parent / name).lstat(),
+                directory=True,
+            )
+
+        for name in files:
+            check_metadata(
+                (parent / name).lstat()
+            )
+
+
+def build_command(operation, folder=None):
+    command = [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        str(TRUSTED_ROOT / "provision.py"),
+    ]
+
+    if operation == "prepare-device":
+        if not isinstance(folder, str):
+            raise InstallationBlocked(
+                "Shared folder required"
+            )
+
+        if not re.fullmatch(
+            r"[A-Za-z0-9_-]{1,64}", folder
+        ):
+            raise InstallationBlocked(
+                "Invalid shared folder"
+            )
+
+        reserved = {
+            "CON", "PRN", "AUX", "NUL",
+            *(f"COM{i}" for i in range(1, 10)),
+            *(f"LPT{i}" for i in range(1, 10)),
+        }
+
+        if folder.upper() in reserved:
+            raise InstallationBlocked(
+                "Reserved shared folder name"
+            )
+
+        command.extend([
+            "prepare",
+            "--shared-folder",
+            folder,
+        ])
+
+    elif operation == "commission-device":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Prepared configuration cannot change"
+            )
+
+        command.append("commission")
+
+    else:
+        raise InstallationBlocked(
+            "Unsupported privileged operation"
+        )
+
+    return command
+
+
+def execute(operation, folder=None):
+    if os.geteuid() != 0:
+        raise InstallationBlocked(
+            "Administrator authorization required"
+        )
+
+    if not sys.flags.isolated:
+        raise InstallationBlocked(
+            "Isolated Python execution required"
+        )
+
+    verify_trusted_tree()
+
+    if not sys.stdin.isatty():
+        raise InstallationBlocked(
+            "Interactive local console required"
+        )
+
+    command = build_command(operation, folder)
+
+    check_metadata(
+        Path("/run").lstat(),
+        directory=True,
+    )
+
+    fd = os.open(
+        "/run/cloudstick-installer.lock",
+        os.O_RDWR
+        | os.O_CREAT
+        | os.O_NOFOLLOW
+        | os.O_NONBLOCK,
+        0o600,
+    )
+
+    try:
+        info = os.fstat(fd)
+
+        check_metadata(info)
+
+        if (
+            stat.S_IMODE(info.st_mode) != 0o600
+            or info.st_nlink != 1
+        ):
+            raise InstallationBlocked(
+                "Unsafe installation lock"
+            )
+
+        try:
+            fcntl.flock(
+                fd,
+                fcntl.LOCK_EX | fcntl.LOCK_NB,
+            )
+        except BlockingIOError as error:
+            raise InstallationBlocked(
+                "Another installation is running"
+            ) from error
+
+        # Preserve the original provisioner's interactive
+        # authorization and physical-console checks.
+        subprocess.run(
+            command,
+            cwd="/",
+            env=ENVIRONMENT,
+            check=True,
+            pass_fds=(fd,),
+        )
+
+    finally:
+        os.close(fd)
+
+
+def self_test():
+    command = build_command(
+        "prepare-device", "QA"
+    )
+
+    assert command[-3:] == [
+        "prepare", "--shared-folder", "QA"
+    ]
+
+    print("PASS: Restricted preparation command")
+
+    command = build_command("commission-device")
+
+    assert command[-1] == "commission"
+
+    print("PASS: Restricted commissioning command")
+
+    invalid = (
+        ("bash", None),
+        ("prepare-device", "../QA"),
+        ("prepare-device", "CON"),
+        ("prepare-device", None),
+        ("commission-device", "QA"),
+        ("configure-filen", None),
+        ("configure-tailscale", None),
+    )
+
+    for operation, folder in invalid:
+        try:
+            build_command(operation, folder)
+        except InstallationBlocked:
+            continue
+
+        raise RuntimeError(
+            "Unsafe operation accepted"
+        )
+
+    print("PASS: Unapproved operations rejected")
+
+    if os.geteuid() != 0:
+        try:
+            execute("prepare-device", "QA")
+        except InstallationBlocked:
+            print("PASS: Unprivileged execution blocked")
+        else:
+            raise RuntimeError(
+                "Unauthorized execution accepted"
+            )
+
+    print("SUCCESS: Privileged helper unit tests")
+    print("No installation operations performed")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "operation",
+        choices=(
+            "self-test",
+            "prepare-device",
+            "commission-device",
+        ),
+    )
+
+    parser.add_argument(
+        "--shared-folder",
+        default=None,
+    )
+
+    args = parser.parse_args()
+
+    if args.operation == "self-test":
+        self_test()
+    else:
+        execute(
+            args.operation,
+            args.shared_folder,
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Exception, KeyboardInterrupt) as error:
+        print("STOP:", error, file=sys.stderr)
+        sys.exit(1)

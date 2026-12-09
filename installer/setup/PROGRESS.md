@@ -209,3 +209,14 @@ Previous verified GitHub checkpoint: 8951d20.
 - Invalid configuration rejected.
 - Root execution deliberately disabled.
 - Privileged installation and OS authorization pending.
+
+## Restricted privileged execution candidate
+
+- Actual preparation and commissioning dispatch implemented.
+- Protected application tree ownership checks implemented.
+- Concurrent installation lock implemented.
+- Original physical-console restrictions retained.
+- Unprivileged execution rejection tested.
+- Real privileged execution remains unqualified.
+- GUI authorization integration remains pending.
+- Production deployment not approved.
