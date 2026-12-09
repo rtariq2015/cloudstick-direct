@@ -2,7 +2,7 @@
 
 ## 2026-12-09T19:36:05.396540Z — Owner-authorized Step147 boundary
 
-Modern Manager appearance/layout completed locally with independent code and visual acceptance. See [evidence](MANAGER-UI-REDESIGN.json). Publish the existing manager branch and stop. Step148 and further capabilities remain unapproved; earlier proposals below do not authorize implementation or Pi changes.
+Modern Manager appearance/layout completed and published on the authorized branch with independent code and visual acceptance. See [evidence](MANAGER-UI-REDESIGN.json). Draft PR12 is published; stop and wait for owner feedback. Step148 and further capabilities remain unapproved; earlier proposals below do not authorize implementation or Pi changes.
 
 ## Current priority — December 8, 2026
 

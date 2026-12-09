@@ -2,7 +2,7 @@
 
 ## 2026-12-09T19:36:05.396540Z — Step147 modern desktop interface
 
-Redesigned the existing Tk/ttk Manager with navy navigation, white rounded cards, responsive metrics, semantic service states and clear unavailable/future-function labels. Backend request/security logic and original payload remain unchanged. Twenty new real GUI tests, four actual screenshots, full local regressions and independent code/visual acceptance are recorded in [the evidence report](MANAGER-UI-REDESIGN.json). No dependencies installed, Pi connection, merge or Step148 work.
+Redesigned the existing Tk/ttk Manager with navy navigation, white rounded cards, responsive metrics, semantic service states and clear unavailable/future-function labels. Backend request/security logic and original payload remain unchanged. Twenty new real GUI tests, four actual screenshots, full local regressions and independent code/visual acceptance are recorded in [the evidence report](MANAGER-UI-REDESIGN.json). Published UI commit `334b202` in [draft PR12](https://github.com/rtariq2015/cloudstick-direct/pull/12). No dependencies installed, Pi connection, merge or Step148 work.
 
 ## 2026-12-07 — final combined integration accepted
 

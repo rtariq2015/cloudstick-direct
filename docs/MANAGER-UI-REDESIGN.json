@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "milestone": 147,
-  "updated_at": "2026-12-09T19:36:05.396540Z",
-  "status": "IMPLEMENTED_AND_LOCALLY_ACCEPTED",
+  "updated_at": "2026-12-09T19:39:31.465633Z",
+  "status": "COMPLETE_PUBLISHED_ON_AUTHORIZED_BRANCH",
   "repository": "rtariq2015/cloudstick-direct",
   "branch": "rtariq2015/cloudstick-direct-manager",
   "last_verified_commit_at_preparation": "17060c6deab21584e38d04f1a664d57c96b78eda",
@@ -257,5 +257,14 @@
     "main_merge": false,
     "step148_started": false
   },
-  "launch": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py"
+  "launch": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py",
+  "publication": {
+    "verified_ui_commit": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+    "remote_branch_matches": true,
+    "draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+    "checks_observed_at": "2026-12-09T19:39:31.465633Z",
+    "checks": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked.",
+    "scope_note": "The existing branch contains earlier development milestones. Independent Step147 acceptance is restricted to the diff from 17060c6 and the pinned UI/test/capture/screenshot bytes.",
+    "reporting_followup": "This report-only follow-up records actual publication and final status; it does not alter reviewed application bytes. Resolve its own commit from file history."
+  }
 }

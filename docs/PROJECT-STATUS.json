@@ -1,19 +1,32 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-09T19:36:05.396540Z",
+  "updated_at": "2026-12-09T19:39:31.465633Z",
   "development": {
-    "milestone": "Step 147 - Modern Manager UI locally accepted",
-    "overall_status": "UI-only redesign implemented and accepted by independent code and actual-screenshot visual review. Canonical regression suite passed with one expected root-only skip. Publication is authorized on the existing manager branch; resolve its actual publication SHA/checks from GitHub and PR metadata. No main merge or Step148.",
+    "milestone": "Step 147 - Modern Manager UI completed",
+    "overall_status": "UI-only redesign implemented, independently accepted and pushed to the existing manager branch. Four actual screenshots and full local validation are published in draft PR12. No merge or Step148; waiting for owner instruction.",
     "source_version": {
-      "git_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
-      "sha_semantics": "Last verified commit at report preparation; Step147 source identities are pinned in MANAGER-UI-REDESIGN.json. Resolve the containing publication commit from Git history.",
+      "git_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+      "sha_semantics": "Verified published Step147 UI commit at final report preparation; this follow-up changes reporting only. Resolve the containing report commit from Git history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "UI-only development checkout. No Pi access or new deployed-source equivalence established.",
-      "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
+      "latest_application_commit": "334b202f688fd78e8a2e1b01afa4124cd26cc431"
     },
     "pull_requests": [
+      {
+        "number": 12,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-direct-manager",
+        "verified_head_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+        "verified_at": "2026-12-09T19:39:31.465633Z",
+        "checks_at_verified_head": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked.",
+        "scope": "Cumulative development branch; Step147-only review is identified separately."
+      },
       {
         "number": 7,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/7",
@@ -92,12 +105,13 @@
       }
     ],
     "active_tasks": [
-      "Finish the authorized Step147 branch publication, then stop for owner instruction."
+      "None. Step147 complete; waiting for owner instruction."
     ],
     "completed_work": [
       "Modern Tk/ttk interface, responsive layout, accurate unavailable/service states and clear future-section placeholders.",
       "20 new GUI tests, complete canonical regression run, additional legacy/tooling checks and four actual screenshots.",
-      "Independent code PASS and visual PASS; original monitoring lifecycle and payload preserved."
+      "Independent code PASS and visual PASS; original monitoring lifecycle and payload preserved.",
+      "Published UI commit 334b202 and draft PR12; remote branch identity verified. Current-head CI/bot observations are explicit, not approvals."
     ],
     "component_status": [
       {
@@ -847,20 +861,20 @@
     "reviews": [
       {
         "reviewer": "Step147 fixed independent code and visual review",
-        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
-        "sha_semantics": "Base plus five exact changed source/test/capture hashes and four PNG hashes in MANAGER-UI-REDESIGN.json",
+        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+        "sha_semantics": "Reviewed exact UI/test/capture/PNG bytes before commit; hashes match published334b202. Reporting files added afterwards are coordinator-verified.",
         "model_effort": "gpt-6.1-sol high/read-only/approval never; launch and exit verified",
         "finished_at": "2026-12-09T19:30:09.601809Z",
         "result": "Code PASS; visual PASS after inspecting all four actual screenshots. Minor footer clipping nonblocking; no hardware/release acceptance."
       },
       {
         "reviewer": "CodeRabbit / GitHub Actions",
-        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
-        "result": "Step147 current-head results must be read from publication PR/check metadata; no bot approval claimed in this pre-publication report."
+        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+        "result": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked."
       },
       {
         "reviewer": "Pullfrog",
-        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+        "reviewed_sha": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
         "result": "Not invoked for Step147; optional integration preserved."
       }
     ],
@@ -872,7 +886,7 @@
     "required_owner_approvals": [
       "No further approval required for the authorized Step147 branch publication. Future milestones, dependencies, merge and Pi operations require separate authorization."
     ],
-    "next_action": "Review the Step147 screenshots and published branch. Stop here; wait for the owner before another development step.",
+    "next_action": "Review the actual Step147 screenshots and draft PR12. Wait for owner feedback; do not start Step148 or merge.",
     "suggested_owner_prompt": "I have reviewed Step147. Here is my feedback on the interface.",
     "pi_modified": false,
     "pi_activity": "Step147 performed zero Pi connections or changes; all GUI/testing work stayed local.",
@@ -2760,8 +2774,16 @@
     "step147": {
       "report": "MANAGER-UI-REDESIGN.json",
       "screenshots": "screenshots/step-147/README.md",
-      "status": "IMPLEMENTED_AND_LOCALLY_ACCEPTED",
-      "publication": "Authorized existing branch; exact containing commit and PR/check receipts are recorded after publication outside this self-referential report."
+      "status": "COMPLETE_PUBLISHED_ON_AUTHORIZED_BRANCH",
+      "publication": {
+        "verified_ui_commit": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+        "remote_branch_matches": true,
+        "draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+        "checks_observed_at": "2026-12-09T19:39:31.465633Z",
+        "checks": "At collection on the exact published UI commit: zero Actions push/PR runs, zero check-runs/status contexts, zero comments or review threads. No CodeRabbit result or bot approval. Pullfrog is manual-only and was not invoked.",
+        "scope_note": "The existing branch contains earlier development milestones. Independent Step147 acceptance is restricted to the diff from 17060c6 and the pinned UI/test/capture/screenshot bytes.",
+        "reporting_followup": "This report-only follow-up records actual publication and final status; it does not alter reviewed application bytes. Resolve its own commit from file history."
+      }
     }
   },
   "operational_health": {

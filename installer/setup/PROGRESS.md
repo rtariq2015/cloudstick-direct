@@ -1159,4 +1159,5 @@ No package installed or authorized.
 - Minor sidebar footer clipping at reduced widths remains nonblocking.
 - Actual screenshots and complete scoped evidence: [MANAGER-UI-REDESIGN.json](../../docs/MANAGER-UI-REDESIGN.json).
 - Launch: `python3 -B installer/manager/dashboard.py` from the repository root.
+- Published UI commit `334b202` in draft PR12; current-head Actions/CodeRabbit results absent at collection, Pullfrog not invoked.
 - No main merge, hardware qualification or Step 148 work.
