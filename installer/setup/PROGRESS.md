@@ -400,3 +400,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Actual read-only installation plan displayed.
 - Privileged graphical execution remains pending.
 - Production deployment not approved.
+
+## Integrated development package 0.3.0~dev1
+
+- Integrated local installation candidate packaged.
+- Privileged helper included.
+- Persistent recovery components included.
+- Native Tailscale installation candidate included.
+- Native Filen staging and authentication components included.
+- Packaged graphical provisioning communication verified.
+- Production deployment remains unapproved.
+- Automatic boot writing, graphical authorization,
+  account activation and physical qualification remain pending.
