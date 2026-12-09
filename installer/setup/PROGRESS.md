@@ -659,3 +659,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Sixteen focused synthetic regression tests.
 - Preliminary assessment cannot authorize installation.
 - No operational Raspberry Pi changes.
+
+## Step 111 - Persistent operation tracking
+
+- Separate Pi-side agent module directory.
+- Durable SQLite operation history.
+- Transactional diagnostic event recording.
+- Concurrent operation exclusion.
+- Verification-required completion state.
+- Persistent two-retry reservation limit.
+- Fourteen focused storage regression tests.
+- No installation or maintenance operations executed.
+- No operational Raspberry Pi changes.

@@ -188,3 +188,40 @@ This preliminary inventory cannot prove that a device
 has never contained a previous installation.
 
 Physical compatibility qualification remains pending.
+
+## Persistent operation and diagnostic history
+
+Step 111 introduces the independent Pi-side
+operation storage module.
+
+Supported operation categories:
+- Installation
+- Software updates
+- Maintenance
+- Repair
+- Rollback
+
+Design protections:
+- Private SQLite database.
+- Transactional state and event updates.
+- One active operation per device database.
+- Persistent operation identity.
+- Ordered diagnostic events.
+- Explicit verification state before completion.
+- Durable retry reservations.
+- Maximum two retry reservations per operation.
+- No arbitrary diagnostic message storage.
+- No credentials accepted in event fields.
+- No automatic continuation from uncertain state.
+
+This module records state only. It does not perform
+installation, verify real system conditions, execute
+repairs, or authorize privileged operations.
+
+The execution coordinator must provide actual
+verification before marking operations verified.
+Retry reservation is not permission to execute.
+
+Systemd integration, interrupted-worker detection,
+stage-specific recovery, log retention, authenticated
+remote access and physical qualification remain pending.

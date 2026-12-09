@@ -222,6 +222,9 @@ python3 -B installer/manager/test_device_registry.py
 echo "===== REMOTE COMPATIBILITY ====="
 python3 -B installer/manager/test_compatibility.py
 
+echo "===== PERSISTENT OPERATION STORE ====="
+python3 -B installer/agent/test_operation_store.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
