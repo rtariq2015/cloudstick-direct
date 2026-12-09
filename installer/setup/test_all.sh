@@ -336,6 +336,9 @@ python3 -B installer/agent/test_original_sequence.py
 echo "===== CONFIGURED LOCAL INSTALLATION ====="
 python3 -B installer/setup/test_configured_local_install.py
 
+echo "===== HEADLESS DEPENDENCIES AND MEMORY ====="
+python3 -B installer/agent/test_mode_dependencies.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

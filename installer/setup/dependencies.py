@@ -34,7 +34,7 @@ COMMAND_PACKAGES = {
 REQUIRED_PACKAGES = tuple(sorted(
     set(COMMAND_PACKAGES.values()) |
     {
-        "python3-tk",
+        "openssh-client",
         "python3-requests",
         "rsync",
         "ca-certificates",

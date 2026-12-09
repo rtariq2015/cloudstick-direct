@@ -63,7 +63,8 @@ Version: $VERSION
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3, python3-tk
+Depends: python3, openssh-client
+Recommends: python3-tk
 Maintainer: CloudStick Direct Project
 Description: CloudStick Direct integrated installer development preview
  Original CloudStick payload, graphical setup, remote manager

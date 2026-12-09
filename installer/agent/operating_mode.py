@@ -36,6 +36,7 @@ def assess_environment(
     current_target,
     desktop_available,
     available_memory,
+    *, qualified_minimum_bytes=None,
 ):
     validate_mode(requested_mode)
 
@@ -43,13 +44,31 @@ def assess_environment(
         not isinstance(current_target, str)
         or type(desktop_available) is not bool
         or type(available_memory) is not int
-        or available_memory < 0
+        or not 0 <= available_memory < 2**63
     ):
         raise OperationBlocked(
             "Invalid environment information"
         )
 
+    if qualified_minimum_bytes is not None and (
+        type(qualified_minimum_bytes) is not int
+        or not 0 < qualified_minimum_bytes < 2**63
+    ):
+        raise OperationBlocked("Invalid qualified memory threshold")
+
+    if available_memory == 0:
+        memory_status = "MEMORY_UNAVAILABLE"
+    elif qualified_minimum_bytes is None:
+        memory_status = "MEMORY_QUALIFICATION_REQUIRED"
+    elif available_memory < qualified_minimum_bytes:
+        memory_status = "BELOW_QUALIFIED_MINIMUM"
+    else:
+        memory_status = "MEETS_SUPPLIED_MINIMUM"
+
     result = {
+        "memory_status": memory_status,
+        "qualified_minimum_bytes": qualified_minimum_bytes,
+        "memory_admission_passed": memory_status == "MEETS_SUPPLIED_MINIMUM",
         "requested_mode": requested_mode,
         "current_target": current_target,
         "desktop_available": desktop_available,

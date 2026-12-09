@@ -992,3 +992,16 @@ No package installed or authorized.
 - Ten new tests (eight setup and two agent), full regressions and package checks.
 - Existing console, administrator, host, USB and checkpoint guards retained.
 - No live installation, remote privilege, or operational Raspberry Pi changes.
+
+## Step 134 - Headless dependencies and memory assessment
+
+- Tkinter is a graphical recommendation rather than a mandatory core dependency.
+- Explicit no-recommends installation is needed for a minimal headless package.
+- OpenSSH client is declared for signature verification and transport.
+- Existing desktop packages are never removed by this change.
+- Seven focused tests, extracted package headless self-test, full regressions.
+- Memory assessment compares measured available memory against a supplied
+  qualification threshold; no invented production threshold.
+- L7.5 addressed in policy code; physical resource qualification remains open.
+- No boot target changes, package installation or privileged execution.
+- Working Pi untouched.

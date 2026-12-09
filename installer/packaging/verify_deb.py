@@ -72,6 +72,17 @@ def verify(package):
         "Unexpected architecture",
     )
 
+    require(
+        command("dpkg-deb", "-f", str(package), "Depends")
+        == "python3, openssh-client",
+        "Unexpected core package dependencies",
+    )
+    require(
+        command("dpkg-deb", "-f", str(package), "Recommends")
+        == "python3-tk",
+        "Unexpected graphical package recommendation",
+    )
+
     with tempfile.TemporaryDirectory(
         prefix="cloudstick-package-check-"
     ) as directory:
