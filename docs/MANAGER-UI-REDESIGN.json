@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "milestone": 147,
+  "updated_at": "2026-12-09T19:36:05.396540Z",
+  "status": "IMPLEMENTED_AND_LOCALLY_ACCEPTED",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "last_verified_commit_at_preparation": "17060c6deab21584e38d04f1a664d57c96b78eda",
+  "publication_identity": "Resolve the containing commit from Git history and the associated PR head; no self-referential follow-up commit is required.",
+  "initial_workspace": {
+    "head": "17060c6deab21584e38d04f1a664d57c96b78eda",
+    "tracked_and_untracked_state": "clean",
+    "reset_performed": false
+  },
+  "scope": "Graphical appearance and layout only; stop after Step147.",
+  "framework_decision": {
+    "selected": "Existing Tkinter/ttk",
+    "reason": "Preserves the existing controller and installed runtime without a framework migration. Rounded Canvas surfaces, vector icons and ttk styling provide the requested hierarchy and layout.",
+    "pyside6": "Not installed; no new dependency approved or installed.",
+    "font": "Existing Inter when available; Noto Sans fallback.",
+    "installed_dependencies": []
+  },
+  "implementation": [
+    "Navy navigation with ten sections, vector icons, light app bar and white rounded surfaces.",
+    "Responsive four-column desktop and two-column compact metric cards; independent content/navigation scrolling.",
+    "CPU, RAM and system-storage bars plus temperature card, using only validated existing reports.",
+    "Unavailable display uses an em dash paired with explicit Unavailable wording; internal Unavailable values remain compatible.",
+    "Exact service-state text has differentiated semantic colors; missing readings never imply a healthy connection.",
+    "Existing device/route controls and explicit refresh remain; other sections clearly say Not implemented yet."
+  ],
+  "official_design_references": [
+    "https://fluent2.microsoft.design/components/web/react/core/nav/usage",
+    "https://fluent2.microsoft.design/components/web/react/core/card/usage",
+    "https://fluent2.microsoft.design/typography",
+    "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/guidelines"
+  ],
+  "source_integrity": {
+    "reviewed_files_sha256": {
+      "installer/manager/dashboard.py": "27df6ed018c29148a97575ebe8a63cfedcdd60ac35fc76e793f9a24e84c61b43",
+      "installer/manager/dashboard_ui.py": "b120539742d8a288592bd738fe0248d9e0ed071a2a295f9b4c3d3ea4af77d1e2",
+      "installer/manager/test_dashboard_layout.py": "e9b1ac56845f9272468cee2f8a2cf7bb1ca8b8af1f0685d503385819d37e5bc5",
+      "tests/capture_manager_ui.py": "6c71d678aff67de2b6c8aec905dad7ff249c96707d4733271095077f49818746",
+      "installer/setup/test_all.sh": "9b85dd5600e05c9ced068b3db0d09a9fa2a14678204d51d768bd63cb697358ac"
+    },
+    "unchanged_ast_functions": [
+      "read_device",
+      "measurements",
+      "main",
+      "refresh",
+      "poll",
+      "close",
+      "reload",
+      "selection_changed"
+    ],
+    "backend_and_original_payload_diff": "empty",
+    "constructor_controller_initialization_and_lifecycle": "AST-identical outside widget construction"
+  },
+  "validation": {
+    "owner_reported_preexisting_test_count": 427,
+    "count_semantics": "Actual runtime cases reported below. New GUI tests are included in the canonical count; property subtests and Bats contracts are separate. No sum with historical test counts is asserted.",
+    "results": {
+      "canonical": {
+        "unittest_cases": 595,
+        "passed": 594,
+        "skipped": 1,
+        "suite_groups": 63,
+        "optional_groups_skipped": 0,
+        "exit_code": 0
+      },
+      "additional_legacy": {
+        "modules": 22,
+        "cases": 192,
+        "all_exit_zero": true
+      },
+      "tooling": {
+        "pytest_passed": 15,
+        "native_control_passed_separately": 1,
+        "distinct_cases_passed": 16,
+        "property_subtests": 17
+      },
+      "bats": {
+        "passed": 9
+      },
+      "new_ui_tests": 20
+    },
+    "canonical_command": "CLOUDSTICK_REQUIRE_FULL=1 bash installer/setup/test_all.sh (child process umask 077)",
+    "canonical_expected_skip": "One root-only disposable provisioning fixture; no sudo used.",
+    "legacy_command": "python3 -B for each additional tests/test_*.py module, excluding modules already covered by the canonical runner",
+    "tooling": "Existing retained developer environment and browser cache reused. 15 pytest passes plus one separately enabled native positive control; 17 property subtests.",
+    "layout_sizes_px": [
+      [
+        1280,
+        860
+      ],
+      [
+        900,
+        700
+      ],
+      [
+        720,
+        900
+      ],
+      [
+        720,
+        600
+      ]
+    ],
+    "graphical_checks": "20 new real Tk tests cover layout, bounds, scrolling, controls, keyboard input, placeholders, valid/unavailable values, bars, service tags and stale/failure clearing. Existing ten dashboard tests also pass.",
+    "scanners": {
+      "ruff": "Three inherited findings in dashboard.py (PERF102, BLE001 twice); new UI/test/capture files clean. No suppressions added.",
+      "bandit": "Zero findings or scan errors across changed Python files.",
+      "shellcheck": "Zero findings in the modified runner.",
+      "bats": "Nine existing synthetic contracts passed."
+    },
+    "early_failures_and_corrections": [
+      "Read-only coding sandbox could not bind X sockets; stopped after two failed checks. Coordinator used ordinary authorized isolated Xvfb successfully, without weakening the worker sandbox.",
+      "New keyboard fixture initially asserted before Tk press animation completed; one timing-only correction now processes the scheduled callback before assertion.",
+      "Initial tooling checks lacked local environment/cache bindings; reused existing installed tools, with no download.",
+      "Initial full suite rejected unsafe group-writable fixture ancestors under inherited umask 002. Unchanged fixture/backend passed under invocation-local umask 077; final full suite exited zero."
+    ],
+    "trail": {
+      "structural_files": 199,
+      "nodes": 2242,
+      "edges": 6000,
+      "graph_fresh": true,
+      "targeted_retrieval": "passed; exact dashboard clear_report source retrieved",
+      "consistency": "zero findings/overlaps; 2 tracked changed files examined before staging",
+      "prose_context": "missing; all2242 summaries pending by design; no network/deep summary requested"
+    },
+    "hardware_acceptance": false,
+    "offline_browser_smoke": {
+      "result": "PASS",
+      "viewports_px": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "horizontal_overflow": false,
+      "unexpected_requests": [],
+      "page_errors": [],
+      "limits": "Unchanged public website literals with intercepted synthetic API responses; separate from actual Tk GUI tests. No live host contacted."
+    }
+  },
+  "independent_review": {
+    "reviewer": "Fixed raspi-agent independent code and visual consultation",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "sandbox": "read-only",
+    "approval_policy": "never",
+    "integrations_and_nested_agents": "disabled",
+    "finished_at": "2026-12-09T19:30:09.601809Z",
+    "actual_exit_code": 0,
+    "code_verdict": "PASS for Step147; no substantive defects",
+    "visual_verdict": "PASS after inspecting all four actual PNGs",
+    "reviewed_base_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+    "reviewed_source_sha256": {
+      "installer/manager/dashboard.py": "27df6ed018c29148a97575ebe8a63cfedcdd60ac35fc76e793f9a24e84c61b43",
+      "installer/manager/dashboard_ui.py": "b120539742d8a288592bd738fe0248d9e0ed071a2a295f9b4c3d3ea4af77d1e2",
+      "installer/manager/test_dashboard_layout.py": "e9b1ac56845f9272468cee2f8a2cf7bb1ca8b8af1f0685d503385819d37e5bc5",
+      "tests/capture_manager_ui.py": "6c71d678aff67de2b6c8aec905dad7ff249c96707d4733271095077f49818746",
+      "installer/setup/test_all.sh": "9b85dd5600e05c9ced068b3db0d09a9fa2a14678204d51d768bd63cb697358ac"
+    },
+    "reviewed_screenshots": [
+      {
+        "path": "docs/screenshots/step-147/overview-desktop.png",
+        "size_px": [
+          1280,
+          860
+        ],
+        "sha256": "899b564b5928a54902dbff58785de460d0b9a4ffdeec7586edc1f7b0318ca2e7"
+      },
+      {
+        "path": "docs/screenshots/step-147/overview-compact.png",
+        "size_px": [
+          900,
+          700
+        ],
+        "sha256": "f050262ddf85ebc7f6f52eee14f972219e3fd992cc7d7d4304a956878551a18b"
+      },
+      {
+        "path": "docs/screenshots/step-147/overview-portrait.png",
+        "size_px": [
+          720,
+          900
+        ],
+        "sha256": "02c03d34c767f3527873f4bb7fc43c283b03f972333f3ba14bbacd49088723b2"
+      },
+      {
+        "path": "docs/screenshots/step-147/settings-preview.png",
+        "size_px": [
+          900,
+          700
+        ],
+        "sha256": "06c3dc8c00d21bc937a1a0ecf71f5bb4243f6622549920a0542327b83f36623e"
+      }
+    ],
+    "nonblocking_observation": "Sidebar footer text clips slightly at reduced widths. Deferred after two visual refinement passes; navigation remains readable and independently scrollable.",
+    "limits": "Source and captured-image review, not independent GUI execution or hardware qualification. Populated readings, service tags and interaction were assessed using source and supplied local test evidence."
+  },
+  "screenshots": {
+    "type": "Actual running Tk application under authenticated isolated Xvfb",
+    "state": "Temporary empty device registry, no network request; unavailable readings are real.",
+    "images": [
+      {
+        "path": "docs/screenshots/step-147/overview-desktop.png",
+        "size_px": [
+          1280,
+          860
+        ],
+        "sha256": "899b564b5928a54902dbff58785de460d0b9a4ffdeec7586edc1f7b0318ca2e7"
+      },
+      {
+        "path": "docs/screenshots/step-147/overview-compact.png",
+        "size_px": [
+          900,
+          700
+        ],
+        "sha256": "f050262ddf85ebc7f6f52eee14f972219e3fd992cc7d7d4304a956878551a18b"
+      },
+      {
+        "path": "docs/screenshots/step-147/overview-portrait.png",
+        "size_px": [
+          720,
+          900
+        ],
+        "sha256": "02c03d34c767f3527873f4bb7fc43c283b03f972333f3ba14bbacd49088723b2"
+      },
+      {
+        "path": "docs/screenshots/step-147/settings-preview.png",
+        "size_px": [
+          900,
+          700
+        ],
+        "sha256": "06c3dc8c00d21bc937a1a0ecf71f5bb4243f6622549920a0542327b83f36623e"
+      }
+    ],
+    "generator": "tests/capture_manager_ui.py",
+    "ai_generated": false
+  },
+  "limits": [
+    "Nine non-Overview sections are honest presentation placeholders; no new backend capability.",
+    "Reduced-height windows require vertical scrolling; minor sidebar footer clipping is retained as a nonblocking review observation.",
+    "No physical-device, Android RDP, HiDPI or live monitoring qualification was performed.",
+    "An already-open old process does not reload source changes automatically."
+  ],
+  "preservation": {
+    "pi_connections": 0,
+    "pi_modifications": 0,
+    "website_filen_tailscale_usb_changes": false,
+    "dependency_installation": false,
+    "global_configuration_changes": false,
+    "main_merge": false,
+    "step148_started": false
+  },
+  "launch": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py"
+}

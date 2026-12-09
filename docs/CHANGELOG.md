@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-09T19:36:05.396540Z — Step147 modern desktop interface
+
+Redesigned the existing Tk/ttk Manager with navy navigation, white rounded cards, responsive metrics, semantic service states and clear unavailable/future-function labels. Backend request/security logic and original payload remain unchanged. Twenty new real GUI tests, four actual screenshots, full local regressions and independent code/visual acceptance are recorded in [the evidence report](MANAGER-UI-REDESIGN.json). No dependencies installed, Pi connection, merge or Step148 work.
+
 ## 2026-12-07 — final combined integration accepted
 
 Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.

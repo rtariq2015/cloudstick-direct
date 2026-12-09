@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-09T19:36:05.396540Z — Step147 UI limits
+
+No blocking Step147 issue found in independent code/visual review. Minor sidebar footer text clips at reduced widths; core navigation remains readable and independently scrollable. Small windows require vertical content scrolling. Non-Overview pages clearly remain placeholders. Live-device, Android RDP and HiDPI qualification were not performed; unavailable readings are intentional. Three inherited Ruff findings remain in the existing dashboard controller. Earlier hardware/source issues below retain their historical scope. See [evidence](MANAGER-UI-REDESIGN.json).
+
 ## Current — combined integration accepted; owner merge gate remains
 
 All11CodeRabbit findings are source-checked and addressed in the accepted dependent candidate. Parent PR6 alone remains uncorrected; do not use it as the completed tooling integration. Primary final acceptance is for the combined stack. Prior-SHA bot comments and run checks are not current-head approval; production/device/security-completeness limits persist. Correction passes2/2 exhausted; exact ordered merge approval outstanding.

@@ -1144,3 +1144,19 @@ No package installed or authorized.
 - Launch from source with python3 -B installer/manager/dashboard.py.
 - Enrollment UI, session controls and installation workflow remain pending.
 - No production changes.
+
+## Step 147 - Modern graphical manager interface
+
+- Existing Tk/ttk retained; no dependency installation or framework migration.
+- Navy icon navigation, light surfaces, rounded cards and responsive layouts.
+- CPU/RAM/storage bars, temperature and differentiated exact service states.
+- Explicit unavailable readings and clear placeholders for future sections.
+- Existing monitoring, route selection, request lifecycle and original payload preserved.
+- Twenty new real graphical tests; canonical suite: 594 passed, one root-only skip.
+- Additional legacy tests: 192 passed; tooling: 16 passed; Bats: nine passed.
+- All optional canonical integration groups executed; no privileged tests or Pi access.
+- Independent fixed read-only code and four-screenshot visual review: PASS.
+- Minor sidebar footer clipping at reduced widths remains nonblocking.
+- Actual screenshots and complete scoped evidence: [MANAGER-UI-REDESIGN.json](../../docs/MANAGER-UI-REDESIGN.json).
+- Launch: `python3 -B installer/manager/dashboard.py` from the repository root.
+- No main merge, hardware qualification or Step 148 work.

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-08T22:32:22.322695Z",
+  "updated_at": "2026-12-09T19:36:05.396540Z",
   "development": {
-    "milestone": "Architecture and source cleanup completed",
-    "overall_status": "Manual Pi cleanup, repository consolidation and bounded obsolete source removal completed. PR9 and PR10 merged. Experimental PR8 closed. Installer integrity and 197 local regression tests passed. Trail-Code synchronized with cleaned development source.",
+    "milestone": "Step 147 - Modern Manager UI locally accepted",
+    "overall_status": "UI-only redesign implemented and accepted by independent code and actual-screenshot visual review. Canonical regression suite passed with one expected root-only skip. Publication is authorized on the existing manager branch; resolve its actual publication SHA/checks from GitHub and PR metadata. No main merge or Step148.",
     "source_version": {
-      "git_sha": "1a339c4ef97e3e869b15273bb0af8dccd7cd58dc",
-      "sha_semantics": "Merged source-cleanup baseline, not proof of deployed-source equivalence.",
+      "git_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+      "sha_semantics": "Last verified commit at report preparation; Step147 source identities are pinned in MANAGER-UI-REDESIGN.json. Resolve the containing publication commit from Git history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "main",
-      "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
+      "branch": "rtariq2015/cloudstick-direct-manager",
+      "deployed_equivalence": "UI-only development checkout. No Pi access or new deployed-source equivalence established.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -92,35 +92,12 @@
       }
     ],
     "active_tasks": [
-      "Prepare verified recovery backup of the working Raspberry Pi"
+      "Finish the authorized Step147 branch publication, then stop for owner instruction."
     ],
     "completed_work": [
-      "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
-      "Completed 13 Pi-source corrections and one local installer correction on the original issue board",
-      "Installed partial input-phase and observed-change download safeguards",
-      "Passed dated authenticated navigation, individual PDF and one-file ZIP checks",
-      "Preserved historical physical backup, restoration, reconstruction, rollback, service/timer, rehearsal and one-time expansion results by version",
-      "Refreshed existing local tests: 135 passed, one root-only skip, zero failures/errors; two additional checks passed",
-      "Completed fixed-route source assessment of all 49 payload files and specified nonpayload code and tests",
-      "Reconciled fresh Pi metadata and organized completed work, current focus and evidence limits",
-      "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed",
-      "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3",
-      "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
-      "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z",
-      "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed.",
-      "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending.",
-      "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed.",
-      "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
-      "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes.",
-      "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun.",
-      "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added.",
-      "CD-PDI local preparation: retained ShellCheck/Bats bindings, synthetic tests, development-only Trail freshness/retrieval/consistency, private bounded collector and offline comparator; no production action.",
-      "CD-PDI bounded baseline at2026-12-07T02:24:21Z:43hashes collected,38GitHub matches and5known variants;6protected paths,0missing. Twelve selected units nonfailed. ShellCheck/Bats scoped configuration independently accepted. No production mutations or repeated collection.",
-      "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged.",
-      "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps.",
-      "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
-      "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
-      "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action."
+      "Modern Tk/ttk interface, responsive layout, accurate unavailable/service states and clear future-section placeholders.",
+      "20 new GUI tests, complete canonical regression run, additional legacy/tooling checks and four actual screenshots.",
+      "Independent code PASS and visual PASS; original monitoring lifecycle and payload preserved."
     ],
     "component_status": [
       {
@@ -131,7 +108,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -175,13 +152,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -200,12 +177,9 @@
       }
     ],
     "remaining_work": [
-      "Complete working Pi recovery backup",
-      "Reconcile remaining deployed source",
-      "Integrate native Filen into the installer",
-      "Qualify fresh installation on a spare SD card",
-      "Verify scanner transfers, larger uploads and reboot recovery",
-      "Verify historical recovery compatibility"
+      "Owner review of the published UI; no Step148 development authorized.",
+      "Future navigation sections remain explicitly unimplemented.",
+      "Live-device and Android/HiDPI qualification remain outside this UI-only milestone."
     ],
     "new_audit_findings": [
       {
@@ -243,131 +217,30 @@
     },
     "automated_tests": [
       {
-        "scope": "Complete authorized local refresh",
-        "passed": 135,
+        "scope": "Step147 canonical regression suite including 20 new GUI tests",
+        "passed": 594,
         "skipped": 1,
-        "tested_sha": "2cd6373cc38b9a646e3320d9e12f5a4b331a0911",
-        "completed_at": "2026-12-06T16:45:43.873735Z",
-        "evidence_class": "local_synthetic_disposable",
-        "details": "136 methods in 21 test processes; zero failures/errors. Two additional checks made 23 commands in total. Laptop Python 3.12.3; not Pi qualification."
+        "cases": 595,
+        "exit_code": 0,
+        "evidence_class": "laptop_local_synthetic_and_actual_Tk",
+        "details": "63 unittest groups; all optional groups executed; root-only fixture skipped. Child umask077. See MANAGER-UI-REDESIGN.json."
       },
       {
-        "scope": "Reporting consolidation",
-        "evidence_class": "local_static_reporting",
-        "details": "Targeted renderer/schema/link/diff/privacy and unchanged49 payload checks; no app-suite rerun after copy-only reporting edits."
-      },
-      {
-        "scope": "A-02 local candidate focused refresh",
-        "passed": 41,
+        "scope": "Additional legacy modules",
+        "passed": 192,
         "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "completed_at": "2026-12-06T17:18:48.411860Z",
-        "evidence_class": "local_synthetic",
-        "details": "5 bulk response + 8 baseline + 10 download changes + 14 HTTP input + 3 diagnostics + 1 provenance methods; payload verify PASS. Historical 135 pass/1 skip belongs to earlier source. See TESTING.md."
+        "details": "22 modules outside the canonical runner; all exit zero."
       },
       {
-        "scope": "A-01 focused local candidate",
-        "passed": 38,
-        "skipped": 1,
-        "failures": 0,
-        "errors": 0,
-        "completed_at": "2026-12-06T18:04:34.699107Z",
-        "evidence_class": "local_synthetic_disposable",
-        "details": "4 verification HTTP + 4 legacy HTTP + 8 baseline + 1 provenance + 7 provisioner + 8 backup + 6 restore passed; root-only provisioner fixture skipped. Installer verify PASS. Original focused run: 4 methods, 26 subtest failures (20 redirect acceptance, six cleanup). Initial backup run under inherited umask0002: 3 passed/3 failures/2 errors from unsafe fixture permissions; documented invocation-local umask077 rerun 8 passed. Initial provenance failed stale candidate hash; authorized candidate-only refresh then 1 passed. Not hardware acceptance."
-      },
-      {
-        "scope": "Cooperative HTTP local candidate",
-        "passed": 87,
-        "skipped": 1,
-        "failures": 0,
-        "errors": 0,
-        "completed_at": "2026-12-06T20:10:07Z",
-        "evidence_class": "local_synthetic_disposable",
-        "details": "39 new cooperative + 14 input + 8 baseline + 10 download + 5 ZIP response + 3 diagnostics + 1 provenance + 7 provisioner passed. Root fixture skipped; no sudo. Original cumulative test: one expected failure, 61 chunks over610s versus candidate59 before600s. Initial new fixture run had1 failure/9 errors; fixtures corrected. Initial payload inventory error from generated py_compile files corrected by removing only those two files; verifier passes. Separate from historical135/A-0241/A-0138. See TESTING.md."
-      },
-      {
-        "scope": "Protected HTTP installation package R3",
-        "passed": 61,
+        "scope": "Developer tooling",
+        "passed": 16,
         "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
-        "details": "26 retained runner/cleanup +9 real local kernel lease/FD/inode +13 guards/transforms/preservation +5 publication/rollback +8 historical vulnerability reproductions. Old reproductions are not fixed candidate acceptance. Root ownership/service effects simulated. Modeled forced expiry, no global sysctl changes. Not Pi capability/installation evidence; independent package review pending."
+        "details": "15 pytest cases plus native positive control enabled separately; 17 property subtests separate."
       },
       {
-        "scope": "R4 maintenance helper correction",
-        "passed": 75,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
-        "details": "Retained61 plus14 focused new methods: final commit abort/deadline/journal crossing, owned lease cleanup/recovery ordering, real kernel pending-break writer release and FD reuse. Retained61 includes8 historical vulnerability reproductions. Root/service effects remain simulated; no Pi readiness or installation claim. Independent review pending."
-      },
-      {
-        "scope": "R5 persistent maintenance cleanup latch",
-        "passed": 81,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
-        "details": "Retained75 plus six actual Lease/Transaction/main repeated-cleanup regressions: fatal latch before FD invalidation, empty/cleared cleanup, journal failure, close uncertainty and normal/EAGAIN handling. Eight retained historical vulnerability reproductions not corrected candidate successes. Root/service effects simulated; independent review and Pi execution pending."
-      },
-      {
-        "scope": "R8 private file transfer/loader",
-        "passed": 27,
-        "evidence_class": "local_synthetic_disposable",
-        "details": "Uploader/loader metadata, checksum/size/identity, safe staging, distinct stdin, trusted-prefix/runner equivalence, one-shot sequencing/deadlines and harmless small-argv execution. Actual accepted163141-byte maintenance payload hash73af94 unchanged; no maintenance re-execution/upload/Pi. Independent review pending.",
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0
-      },
-      {
-        "scope": "R9 private-home maintenance compatibility",
-        "passed": 35,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "evidence_class": "local_synthetic_and_owned_acl_fixtures",
-        "details": "13newhome checks+22retained helper/lease/recovery tests; real owned-directory kernel ACL set/get/remove/mode bytes. Separate11selected transportchecks pass. Root ownership/service effects mocked; no real distinct-user pi access test or new Pi capability claim. Application transformations unchanged; targeted independent review pending."
-      },
-      {
-        "scope": "R10 private-home cleanup correction",
-        "passed": 47,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "evidence_class": "local_synthetic_and_owned_acl_fixtures",
-        "details": "12newactual-methodmemory regressions+35retained selected helper/kernel cases. Separate11transportchecks pass. R9twooriginalfailures reproduced. Root/service/handoff effects mocked; localACLroundtripnotPicapability or separate-user access proof. No fullapplication suite rerun or Pi action."
-      },
-      {
-        "group": "R13 read-only diagnostic warning containment",
-        "passed": 31,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "command": "python3 -I -S -B test_quiet.py (private sidecar; mocked reads only)",
-        "limits": "Worker and independent reviewer each ran 31 grouped checks; separate runs, not 62 distinct tests. No actual deployed-source transformation or hardware acceptance.",
-        "scope": "R13 read-only diagnostic warning containment"
-      },
-      {
-        "scope": "CD-DEVTOOLS corrected local configuration and persistence",
-        "passed": 10,
-        "skipped": 0,
-        "failures": 0,
-        "errors": 0,
-        "command": "sh tools/dev/check.sh properties; python3 -B tools/dev/verify_persistence.py",
-        "evidence_class": "local_synthetic_and_fresh_process",
-        "details": "Ten distinct tests including actual guard/pytest injection/hash mismatch regressions. The same ten rerun in fresh minimal-environment process are not twenty distinct tests. Sixteen locked versions, desktop1440/mobile390 offline browser pass, checked global config hashes unchanged. Existing87pass/1root skip retained separately. Not an actual Orca restart or hardware test."
-      },
-      {
-        "scope": "PDI local bounded collector/tooling/transport preparation",
-        "passed": 11,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "command": "Retained targeted tooling tests plus separately recorded package/transport/guard commands",
-        "details": "11tooling checks final pass; initial binding fixture failure corrected without download. Separately6collector,10transport,6SSHcontext,4guard checks and Bats9/freshprocess evidence. Not a summed unique suite or new broad rerun. Nine Ruff/nine Bandit findings recorded, not clean scans or confirmed defects."
+        "scope": "Bats contracts",
+        "passed": 9,
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -614,7 +487,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -973,283 +846,38 @@
     },
     "reviews": [
       {
-        "reviewer": "CodeRabbit",
-        "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-        "submitted_at": "2026-12-05T21:09:14Z",
-        "result": "Historical COMMENTED review: 8 Major, 21 Minor, one nit. Successful run is not approval; original review findings must be mapped to later fixes before treating them as resolved.",
-        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6205952295"
+        "reviewer": "Step147 fixed independent code and visual review",
+        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+        "sha_semantics": "Base plus five exact changed source/test/capture hashes and four PNG hashes in MANAGER-UI-REDESIGN.json",
+        "model_effort": "gpt-6.1-sol high/read-only/approval never; launch and exit verified",
+        "finished_at": "2026-12-09T19:30:09.601809Z",
+        "result": "Code PASS; visual PASS after inspecting all four actual screenshots. Minor footer clipping nonblocking; no hardware/release acceptance."
+      },
+      {
+        "reviewer": "CodeRabbit / GitHub Actions",
+        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+        "result": "Step147 current-head results must be read from publication PR/check metadata; no bot approval claimed in this pre-publication report."
       },
       {
         "reviewer": "Pullfrog",
-        "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-        "submitted_at": "2026-12-05T21:41:35Z",
-        "result": "Historical COMMENTED review: run succeeded, approval check failed; reported 35 passes/one skip. No automatic fixes. Not a review of the current audit commit.",
-        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6206198038"
-      },
-      {
-        "reviewer": "Fixed independent observed-change download safeguards review",
-        "model_effort": "gpt-6.1-sol high; read-only; approval never; launch verified",
-        "reviewed_sha": "dd17fb4f75d7b44621b2d2bd227def937d2ade6b",
-        "reviewed_tree": "1b008c63d671dffcd9fd62780595e1c1b5cbe0fd",
-        "finished_at": "2026-12-06T14:49:15.709898Z",
-        "result": "Accepted the scoped download safeguards. Independent focused/memory checks passed; some filesystem fixtures were blocked by temporary-directory restrictions. Worker test evidence is separate; no hardware or full-consistency acceptance."
-      },
-      {
-        "reviewer": "Fixed comprehensive source/evidence assessment",
-        "reviewed_sha": "2cd6373cc38b9a646e3320d9e12f5a4b331a0911",
-        "model_effort": "gpt-6-astra high;read-only;approval never;launch verified",
-        "finished_at": "2026-12-06T16:52:56.629701Z",
-        "result": "Read all 49 payload files and specified nonpayload code/tests. Identified two static application findings and one reporting wording issue. Assessor ran no tests, made no edits and performed no Pi actions; not security or hardware certification."
-      },
-      {
-        "reviewer": "Fixed independent A-02 review",
-        "reviewed_sha": "3a75fe9810623345ad12d325fe9576d9bec89307",
-        "reviewed_tree": "1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b",
-        "result": "ACCEPTED scoped candidate; no scoped findings across 11 paths. Actual gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T17:23:20.608532Z. Independently 15 existing methods and nine memory scenarios passed; three original failures reproduced. Five ZIP fixture methods blocked before assertions/six temporary-directory environment errors. Worker 41 passes remain separate. No hardware/deployment/merge acceptance."
-      },
-      {
-        "reviewer": "Fixed independent A-01 review",
-        "reviewed_sha": "131a652c430294f4368443f55a10b83e918ec857",
-        "reviewed_tree": "2bf9a73d9ba2bb36e5325da618a66f67d415a81a",
-        "result": "ACCEPTED scoped candidate; no blockers across 16 staged paths. Actual gpt-6.1-sol high/read-only/approval never; exit 0 at 2026-12-06T18:10:26.904802Z. Verification HTTP 4, legacy HTTP 4 and provenance 1 passed, plus 16 full-coordinator memory scenarios. Payload/status/diff checks passed. Review-tool sandbox write-tree refusal and two corrected audit-script errors disclosed; no source changes. Worker 38 passes/one skip are separate. No deployment/hardware/full-baseline/merge approval."
-      },
-      {
-        "reviewer": "Final installation launcher review",
-        "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
-        "result": "BLOCKED, High at local runner.py:90: cleanup skips the owned local group if its leader already exited, leaving transport descendants with terminal stdin. Reproduced with a fake child; reviewer cleaned that synthetic group. Actual fixed gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T18:34:20.166447Z. 28 suite methods passed, six read-only fixture errors before assertions, five supplemental scenarios passed. All artifact pins/R1 preservation passed. No live invocation. Exit 0 is not acceptance."
-      },
-      {
-        "reviewer": "Owner-approved R3 cleanup exception review",
-        "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
-        "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, actual fixed gpt-6.1-sol high/read-only/approval never, exit0 at 2026-12-06T18:46:45.226286Z. Manifest87598676 and runner0cedebb8; remote apply unchanged. Independent28 passes/eight EROFS fixture errors before assertions, including both descendant fixtures; worker36 passes and original R2 reproduction remain separate. All pins/preservation checks passed. No reviewer live/hardware test."
-      },
-      {
-        "reviewer": "Focused HTTP/USB architecture assessment",
-        "reviewed_sha": "7b3079d74ece7e81deea36a1a7428d1888718f42",
-        "result": "Actual fixed gpt-6-astra high/read-only/approval never, exit0 at 2026-12-06T19:50:26.235396Z. Cooperative application deadline judged implementable with bounded changes in server/authentication and explicit caps; no exact wall-clock guarantee. USB has no small consistency fix under retained requirement. Source inspection only, no tests, edits, source execution, Pi or network action. This is feasibility advice, not candidate acceptance."
-      },
-      {
-        "reviewer": "Fixed independent cooperative HTTP review",
-        "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "reviewed_tree": "86d2a4977201c8f2d725ac91f0a11d79f84d61f8",
-        "finished_at": "2026-12-06T20:25:16.116013Z",
-        "model_effort": "gpt-6.1-sol high; read-only; approval never; actual launch and completion verified",
-        "result": "ACCEPTED scoped candidate; no blocking findings across 16 paths. Independently46 passed/41 blocked methods/57 temporary-directory error records/one root-only skip; all39 new methods invoked,20 passed/19 blocked. Separately29 supplemental in-memory scenarios passed. Original61chunks/610s versus candidate59/600 reproduced. Payload/status/diff/provenance checks passed. Worker87passes/one skip remain separate. All112 tracked files/index/base/tree unchanged. No Pi/deployment/hardware/merge acceptance."
-      },
-      {
-        "reviewer": "CodeRabbit draft PR #4",
-        "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "observed_head_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "result": "Draft PR not reviewed: explicit skip comment. No candidate code approval.",
-        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/4#issuecomment-7464334143",
-        "sha_semantics": "Observed PR head only; NO code review of this SHA occurred"
-      },
-      {
-        "reviewer": "Pullfrog PR #4",
-        "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "observed_head_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
-        "result": "Not invoked; on-demand integration, no new review authorization or candidate approval.",
-        "sha_semantics": "Observed PR head only; NO code review of this SHA occurred"
-      },
-      {
-        "reviewer": "Fixed HTTP installation package review1",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Merged application baseline; review concerns private installation package R1, not a source-code rejection.",
-        "finished_at": "2026-12-06T20:42:40.072408Z",
-        "result": "BLOCKED High: pathname-based publication can redirect writes and overwrite unknown bytes; validated file identity discarded on open. Two synthetic finding probes;35 independent passes/eight EROFS fixture errors. Worker43passes separate. No Pi/transport action. Application source remains independently accepted."
-      },
-      {
-        "reviewer": "Targeted installation architecture reassessment",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "finished_at": "2026-12-06T21:03:30.623042Z",
-        "model_effort": "gpt-6-astra high/read-only/approval never; actual launch verified",
-        "result": "Bounded lease/descriptor/temporary-ownership route judged implementable; real-kernel fixture validation and independent implementation review still required. Static reads only: no tests/edits/Pi/transport. Not execution or hardware acceptance."
-      },
-      {
-        "reviewer": "Protected maintenance package R3 fixed review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Merged application baseline; findings concern private installation transaction only.",
-        "finished_at": "2026-12-06T21:22:58.736559Z",
-        "result": "BLOCKED High: final abort/deadline check before commit; pending lease-break release handling; recovery subprocess ordering before lease cleanup. Independent36passed/25EROFS fixture errors/seven memory scenarios; worker61passes separate. No Pi/transport or source edits."
-      },
-      {
-        "reviewer": "R4 targeted fixed package review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Application baseline; findings concern private maintenance helper only.",
-        "finished_at": "2026-12-06T21:35:15.765204Z",
-        "result": "BLOCKED High: repeated cleanup loses earlier descriptor-invalidating failure; actual main/Lease.close reproduction.11focused pass/three EROFS, five selected guards/four supplemental memory scenarios. Prior final abort/pending-break/ordinary recovery ordering corrected. Worker75 separate; no Pi/transport."
-      },
-      {
-        "reviewer": "R5 targeted fixed maintenance package review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Merged application baseline; exact private package pins verified separately.",
-        "finished_at": "2026-12-06T21:46:01.609054Z",
-        "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, no blocking R5 finding.22 selected+five actual-main/publish memory tests=27passes, zero fail/error/skip.34manifest/36checksums/74priorartifacts and227beforeafterfilesstable. Worker81passes separate; root/service effects mocked, kernelfixturesnotrerun inreadonlyreview. Conditionalruntimeguards/ownerTTY, noPi/hardware/productionacceptance."
-      },
-      {
-        "reviewer": "R8 private file-transfer/loader fixed review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Merged application baseline; accepted exact private transfer package separately pinned.",
-        "finished_at": "2026-12-06T22:09:38.411484Z",
-        "result": "ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION.53 independent in-memory passes/no failures/errors;27 existing fixture setup EROFS/no assertions.19manifest/155preservedentries/112sourceindexstable. Worker27separate; R5apply73af94byteidentical. Conditionalruntimeauthentication/preconditions, noPi/transport/hardwareacceptance."
-      },
-      {
-        "reviewer": "R9 private-home ACL/binding fixed review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Application baseline; findings concern private updater ACL cleanup.",
-        "finished_at": "2026-12-06T22:34:32.881737Z",
-        "result": "BLOCKED two Medium: cleanup identity/attribute reads outside latch; missing original GID validation.26independentpasses/25EROFSfixture errors; worker35helper+11transport separate. LinuxACLbounds/newpayloadbindings and original application transforms verified. No Pi/newupload/edits."
-      },
-      {
-        "reviewer": "R10 cleanup/binding fixed review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Application baseline; review concerns private updater bundle.",
-        "finished_at": "2026-12-06T22:44:49.185227Z",
-        "result": "Both ACL cleanup corrections passed26targetedchecks. BLOCKED Medium only because package-local R1-manifest.json missing: actual synthetic validreceipt clean raisedFileNotFoundError. R11 restores unchanged accepted metadata; no runtime code/command changes. NoPi/transport."
-      },
-      {
-        "reviewer": "R11 receipt metadata fixed review",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Application baseline; findings concerned private bundle documentation pins.",
-        "finished_at": "2026-12-06T22:52:32.529979Z",
-        "result": "BLOCKED two stale REVIEWinstructionfilepins introducedafterpackaging; actual receiptclean/capture and12supplementalchecks passed. RestoringexactimmutableR10copies fixespinswithout runtime/manifestchange. CoordinatorreranallchecksPASS; independentrepairconfirmationpending. NoPi/newupload."
-      },
-      {
-        "reviewer": "R11 exact repaired-pin fixed confirmation",
-        "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
-        "sha_semantics": "Application baseline; private updater exactmanifestcc74aa68 verified.",
-        "finished_at": "2026-12-06T22:57:20.769619Z",
-        "result": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION.36manifest/37checksums/247priorfiles exact; actualrun--checkPASS and shipped12/12receiptchecksPASS. Restoredreviewdocs exact, R1metadata present, R10runtime/commands unchanged. Guardsabsent; conditionalruntimeauth/ACL/preimages, noPi/newupload or hardwareacceptance."
-      },
-      {
-        "reviewer": "R12 patch correction and R13 diagnostic fixed review",
-        "reviewed_sha": "3b3b5bd6db34a790b4ef04fe5285221c50e14a11fa90b1bf21881978b01fc103",
-        "sha_semantics": "Private updater payload hash, not application Git SHA. R13 diagnostic hash1a12aa78; application source b529660 unchanged.",
-        "finished_at": "2026-12-06T23:36:34.847013Z",
-        "result": "R12 transformation accepted; diagnostic SyntaxWarning disclosure blocked full R12. R13 diagnostic-only correction accepted for checksum transfer and owner READ-ONLY deployed transformation validation: independent31passes/no errors; runtime unchanged,353priorartifacts preserved. Not live installation/hardware acceptance."
-      },
-      {
-        "reviewer": "Tooling independent review1/2",
-        "reviewed_sha": "132a429d2ef6643a46da52bdb12552e67ae601d0",
-        "sha_semantics": "Pre-correction tooling tree, not current approval",
-        "finished_at": "2026-12-07T00:09:34.652101Z",
-        "result": "BLOCKED three Medium: browser overflow did not fail, pytest inherited options/plugins, wheel hash assert optimized away. Six fresh-session tool selections recovered. Corrections reproduced original3failures and fixed within implementation2."
-      },
-      {
-        "reviewer": "Tooling final fixed consultation review2/2",
-        "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
-        "reviewed_tree": "e4f16da905e2fd69f7a9fbe558cf8f1ebc978071",
-        "finished_at": "2026-12-07T00:21:20.994422Z",
-        "model_effort": "gpt-6.1-sol high, read-only, approval never; actual argv/header verified",
-        "result": "ACCEPTED scoped developer-tool configuration/persistence for draft publication, no blockers. Independent14browser-memory and6wheel-memory cases, hostile pytest isolation,16versions/wheel records, shell/AST/status/payload/diff and six fresh-session scenarios pass. Worker10tests/freshprocess/browser results retained separately. EROFS and two corrected reviewer harness errors disclosed; no actual Orca restart/Pi/bot/hardware acceptance. Review2/2 consumed."
-      },
-      {
-        "reviewer": "CodeRabbit draft PR5",
-        "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
-        "result": "SKIPPED: bot explicitly posted Draft PR not reviewed. No manual review or auto-fix triggered; not code approval."
-      },
-      {
-        "reviewer": "Focused integration audit fixed review1/2",
-        "reviewed_sha": "d530b1809a51c415126c9b8fc87a10d9c6ce68fa",
-        "sha_semantics": "Staged audit/config tree based on db7d032; not an application source commit",
-        "finished_at": "2026-12-07T00:44:43.194741Z",
-        "model_effort": "gpt-6.1-sol high/read-only/approval never, actual launch verified",
-        "result": "Trail configuration ACCEPTED:59fingerprints,816nodes/2102edges/freshness/status/skeleton/callers/sourceAST/rootbinding/ignored65generatedfiles unchanged; no structural drift. Matrix publication BLOCKED only on historical Pullfrog approval failure omission and canonical recording assertion. Both reporting corrections prepared for confirmation; no code/config fix or app test rerun."
-      },
-      {
-        "reviewer": "Focused integration audit final reporting confirmation2/2",
-        "reviewed_sha": "ff30563815dd91718c2d6ab86a78c1941d3aae42",
-        "sha_semantics": "Pre-publication staged audit/report tree, not application source SHA",
-        "finished_at": "2026-12-07T00:48:47.257476Z",
-        "model_effort": "gpt-6.1-sol high/read-only/approval never; actual launch verified",
-        "result": "Both requested Pullfrog-verdict and canonical-record corrections PASS. BLOCKED only because source_version called reporting commitdb7d032 a merge commit. Coordinator verified Git parents and changed that field to Verified main commit at report preparation. No third review claimed. Eight-file scope/renderer/whitespace/privacy/app-tool-test immutability pass; Trail configuration acceptance unchanged."
-      },
-      {
-        "reviewer": "PDI scoped fixed review1 plus guard-only confirmation",
-        "reviewed_sha": "957d837ee8f6416d9d7b7b57420d46bcf9b46ffc",
-        "sha_semantics": "Tooling staged tree; final collection private package pinned separately",
-        "finished_at": "2026-12-07T02:18:20.564049Z",
-        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; actual launches verified",
-        "result": "ShellCheck/Bats and bounded collector ACCEPTED. PDIreview2 blocked missing predecessor guard; one owner-approved guard correction/confirmation accepted with4in-memory checks. Live report schema-validated and coordinator-reconciled, no extra independent live-results review or hardware/publication/merge acceptance."
-      },
-      {
-        "reviewer": "Existing-agent SSH source review1",
-        "reviewed_sha": "091257fe919c8893b7ea050ca01523941167e98b",
-        "sha_semantics": "Reviewed component tree; reporting later corrected by coordinator",
-        "finished_at": "2026-12-07T02:52:09Z",
-        "model_effort": "gpt-6.1-sol high/read-only, actual launch verified",
-        "result": "No confirmed resolver security defect; sixteen supplemental in-memory scenarios passed. CHANGES REQUESTED on two stale authoritative reporting fields, corrected under factual-report rule without source changes or a new source-review claim."
-      },
-      {
-        "reviewer": "Read-only publication provenance/privacy check",
-        "reviewed_sha": "7c43c63e4d7e01de9155d95c84e1c61cf26baed1",
-        "sha_semantics": "Exact 26file source/report candidate tree, later published as95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
-        "model_effort": "gpt-6-luna low/read-only/approvalnever, actual launch verified",
-        "result": "ACCEPTED draft provenance/privacy:26staged paths/blobs,12reviewed component hashes, renderer/diff, bounded evidence/limits. No newsource semantics/hardware/merge acceptance. Factual PR metadata updated by coordinator afterward."
-      },
-      {
-        "reviewer": "CodeRabbit",
-        "reviewed_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
-        "result": "NOT REVIEWED: draft PR skipped explicitly in bot comment; no approval. Pullfrog not invoked, no hosted Actions/check runs observed."
-      },
-      {
-        "reviewer": "DSI final fixed independent consultation2/2",
-        "reviewed_sha": "5ba586d3148b7caff4235646b4f45bd4713f6339",
-        "sha_semantics": "Exact reviewed local candidate tree; later coordinator factual reporting only",
-        "model_effort": "gpt-6.1-sol high/read-only/approvalnever; launch verified",
-        "finished_at": "2026-12-07T04:15:48.772370Z",
-        "result": "ACCEPTED sanitized draft candidate and package for REQUESTING one owner-approved metadata collection; three collector methods/ten deadline phases, guarded check, pins/index/renderer/diffs passed. Four adapter regressions retained. No live operation or milestone completion."
-      },
-      {
-        "reviewer": "Final local coverage provenance check2/2",
-        "reviewed_sha": "05d7c0276c8e5a72ae7c7611cf7134790837770c",
-        "sha_semantics": "Exact10path documentation/AGENTS tree, coordinator factual acceptance metadata updated afterwards",
-        "finished_at": "2026-12-07T05:11:25.084619Z",
-        "model_effort": "gpt-6-luna low/read-only/approvalnever, launch verified",
-        "result": "ACCEPTED bounded sanitized publication: sidecar hashes,43basepreservation/44manifest, historical publicblob/date,10path/index hashes, renderer/diff; retrieval accepted as recorded, notrerun. First check blocked ambiguous sidecar reference; corrected absolutepaths, no source/index changes. Notfullcurrentdevicecoverage."
-      },
-      {
-        "reviewer": "Statictriage independent confirmation1/2",
-        "reviewed_sha": "8921dacdd00533df075945583e1d441dd9a733ca",
-        "sha_semantics": "Rejected reporting candidate; sourceclassifications passed, stale summaryblockedpublication",
-        "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchverified",
-        "finished_at": "2026-12-07T05:26:58.455118Z",
-        "result": "BLOCKED publication solelystalesourceversion/remainingtasks/blockers. All233IDs/48groups/27hashes andtargetedhighriskcontext passed, noclassification/privacyblocker. Correctedstatusfactsawaitconfirmation2; norescans/tests/fixes."
-      },
-      {
-        "reviewer": "Statictriage reportingconfirmation2/2",
-        "reviewed_sha": "107a32785f497bda0bf1fc4394a1b2289a928364",
-        "sha_semantics": "Finalcheckedreporttree; coordinatorcompletionreceiptupdatedafterward",
-        "finished_at": "2026-12-07T05:29:56.452007Z",
-        "model_effort": "gpt-6-luna low/read-onlyapprovalnever, launchverified",
-        "result": "BLOCKED publicationpending-wording only. Allhashes/counts/limits/renderer/diffpass. No thirdreview; coordinatorrecordedcompletedverdictandholdsreportpublicationforownerdisposition."
-      },
-      {
-        "reviewer": "Ten-call executable-path source consultation1/2",
-        "reviewed_sha": "a93c987162be42135c8c62aab0becaf9b1cdef62",
-        "sha_semantics": "Exact17path localcandidate tree; later coordinator factual reviewreceipt only",
-        "finished_at": "2026-12-07T12:03:39.898388Z",
-        "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchheader/argv verified bycourier/coordinator",
-        "result": "ACCEPTED localcandidateforrequestingseparatecode-publicationapproval. Tenliteralchanges/7candidatepinchanges,17paths/49payloadhashes/8inventoryhashes/originalfieldspreservation pass. Independent6tests passed/1fixtureblocked, worker54retained. No runtime/Pi/hardware/fullcommandsecurityacceptance."
+        "reviewed_sha": "17060c6deab21584e38d04f1a664d57c96b78eda",
+        "result": "Not invoked for Step147; optional integration preserved."
       }
     ],
     "defects_and_blockers": [
-      "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
-      "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
-      "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
-      "Statictriagecompleted; tenPATHtrust contextgaps beforeprivilegedqualification. FormalreviewreportingBLOCKEDverdicts retained; ownerapproved reporting-onlypublication withoutthirdreview. No sourcefixes or bugfreeclaim.",
-      "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
-      "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
+      "No Step147 blocking defect found. Minor sidebar footer clipping at reduced widths is deferred after two visual passes.",
+      "Historical writable-FAT/coherent snapshot and production qualification limitations remain unchanged; see earlier records.",
+      "Ruff retains three inherited dashboard findings; changed/new helper/test/capture files introduce no findings."
     ],
     "required_owner_approvals": [
-      "Production deployment and physical installer qualification require separate owner approval."
+      "No further approval required for the authorized Step147 branch publication. Future milestones, dependencies, merge and Pi operations require separate authorization."
     ],
-    "next_action": "Preserve the working system and prepare recovery backup before unified installer development.",
-    "suggested_owner_prompt": "Review the consolidated baseline before approving its merge.",
-    "pi_modified": true,
-    "pi_activity": "Owner installed independent native Filen backup, archived historical development files and removed Rclone. Active website source checksum unchanged. Generated-file automatic backup passed. Documentation consolidation itself makes no Pi changes.",
+    "next_action": "Review the Step147 screenshots and published branch. Stop here; wait for the owner before another development step.",
+    "suggested_owner_prompt": "I have reviewed Step147. Here is my feedback on the interface.",
+    "pi_modified": false,
+    "pi_activity": "Step147 performed zero Pi connections or changes; all GUI/testing work stayed local.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset.",
+    "attempt_budget_state": "Step147 visual refinement2/2 used; keyboard/tool-binding/umask fixture corrections1 each; independent code+visual review1/2 PASS. Historical exhausted budgets preserved; no reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1675,6 +1303,464 @@
         ],
         "attempt_budget_state": "Ordinary collection remains 2/2. Approved R1 completed once and is consumed. Targeted evidence integration used 2/2; focused evidence review accepted on attempt 1; publication uses its recorded bounded task. No prior attempts reset. Individual-download defect uses attempt 1 of maximum 2; prior counters unchanged. Recovery HTTP defect attempt 1/2; prior counters unchanged. Website deployment preparation2/2 and independent review2/2; R2 live preflight0/1 and approval absent. Previous source-export exception remains consumed. R2 preflight invocation1/1 consumed with failure; no retry or automatic new helper correction. Separately owner-authorized handoff reassessment completed implementation2/2 and review2/2; corrected replacement0invocations. No oldattempts reset. Corrected handoffR2 replacement1/1 consumed with malformed-result failure; no retry or reset. Separately approved format repair implementation2/2, review2/2 complete; fresh formatR2 invocation0, exact approval pending. Fresh formatR2 invocation1/1 consumed by precondition refusal; authentication succeeded; no retry/reset. Direct check/fix task2/2: one metadata read, one permission correction plus same-command stat. All earlier counts/consumed approvals retained. Website deployment2/2 completed (precheck then backup/patch/restart/verify), no rollback or prior reset. Catalog atime logical issue attempt1/2; no prior counters reset. Catalog implementation1/2, independentreview1/2, publication/install2/2 (precheck/install), no prior reset. Diagnostics implementation1/2 and review1/2; apppublication/deployment1/2 success. Related testfixture cleanup uses remainingimplementationattempt, no livecodechange. Ownership implementation1/2, review1/2, publication/install2/2 complete. Diagnostics fixture implementation/review2/2 closed; no website runtime change. Stage07 mode admission implementation attempt1/2; fixture corrections within same attempt, no prior counters reset. Mode implementation1/2, independentreview1/2, coherent source installation2/2 (precheck/install). Earlier HTTP implementation/review counters retained; no reset. Wi-Fi selection implementation attempt1/2; no prior counters reset. Wi-Fi implementation1/2, review1/2, source publication/install2/2 complete; earlier counters unchanged. Rollback durability implementation1/2, review1/2, source publication/install2/2 complete; earlier counters retained. Installer stagedlinks implementation1/2 and review1/2 completed; no prior resets. No Pi deployment for laptop installer tool. Maintenance accepted-job implementation attempt1/2; all earlier counters retained. Maintenance acceptedjob implementation1/2, review1/2, publication/install2/2 complete; failed nonprivileged precheck did not return metadata, final guarded source update succeeded; no old resets. Backup receipt ordering implementation attempt1/2; prior counters unchanged. Backup receipt ordering final implementation attempt2/2 consumed; no automatic third. Backup receipt order implementation2/2 complete, independentreview1/2 accepted, source publication/install2/2 complete; no automatic third implementation attempt or previous reset. Maintenance responsiveness implementation1/2, review1/2, publication/sourceinstall1/2 completed; rootguard validatedexactoldhash/permissions beforewrites, no oldcounterreset. Legacysharedlock implementation1/2, independentreview1/2, publication/install1/2 completed; guardedhash/owner/pinchecks beforewrites, no prior reset. Guardian budget implementation attempt1/2; previous counters retained. Guardian budget final implementation2/2 completed; independent review2/2 exhausted including interrupted1, completed2 blocked first candidate. No automatic third implementation or new review task; all prior counters preserved. Guardian sourceimplementation2/2; review1interrupted and review2BLOCKED preserved; ownerexplicitONE review3exception completedACCEPTED, no counterreset/globalpolicychange. Sourcepublication/install1/2 completed, no new retryrights. HTTPsourceattempt1safestop/noappedit; fixedarchitectureassessment1/2 completed; sourceattempt2 unconsumed pendingduration/scopechoice. No sourcefixedcandidate/independentreviewclaim orcounterreset. HTTP source attempt2/2 stopped with no application edits and no complete safe candidate; zero automatic source attempts remain. ApprovedHTTPR1 finalsourceattempt2/2 consumed with no appedits/safecandidate; no automaticthird, nativegate5e435cbb pendingdisposition. Priorattempt1/report retained. Existing12testpasses andvirtualboundarydemonstrations notimplementationacceptance. Separately owner-approved CD-HTTP-INPUT-DEADLINES-20261206-R1 uses its sole implementation attempt1/1; original whole-request attempts2/2 remain exhausted. Narrow input-only implementation1/1, independentreview1/1 accepted; minimalwebsiteinstallation1 completed and separately verified without mutationreplay. Originalwhole-request2/2 remainexhausted; boardcountsunchanged. USB consistency: one new owner-requested bounded read-only architecture assessment attempt1 completed; no implementation attempt or live authorization. Prior budgets unchanged. Observed-change safeguards implementation attempt1/2 consumed; no reset of earlier counters. Observed-change mitigation implementation1/2, fixedreview1/2 accepted; minimal website installation1 completed/verified; oldwholeHTTP2/2/input1/1 unchanged.",
         "deployed_equivalence": "49 selected original source hashes remain dated historical evidence. Live website now contains reviewed download083be6d and diagnostics1eebc00 deltas with private settings preserved, SHA256 398d9ec64c490822873a48c5694cf66ac835c9f1b5cf9b3b9f5179a85a635db7; catalog65b21f8 is installed as6ad95d95. Recovery47dc20f is now installed in Stage09 as268c7d77 with Stage07=1248e6f0/coordinator=6945bb27, backup pins=caaca89f and actual restore pins=9a90e745 (dated receipt 2026-12-06T11:08:05.412910Z). Executor remains6d56d94e. Wi-Fi selector is installed as c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923; no unified installed Git SHA. Rollback durability code installed: storage_core24573e7c, coordinatorfcd2fed7, backup pins468562f2; actual restore pinsce9cadd1 retains original formatting and equals accepted JSON. Dated receipt 2026-12-06T11:40:19.261257Z. Maintenance accepted-job source installed as9b4b6416; no restart/livejob and currentprocessversion notverified. Backupexecutor now5ab79e99, actualrestorepin4cda7c1c with matchingreviewedJSON and retainedformat; receipt 2026-12-06T12:12:54.805211Z. Maintenance nowc2998824, replacing9b4 while retaining accepted-jobfix; no restart/livejob, existingprocessversion unknown. LegacysharedlockcodeinstalledStage091f1f7b79/coordinatorf9fa8654/backuppin1dfa27e9/actualrestorepinf0b0c1c0, allcodepinsPASS 2026-12-06T12:36:05.920557Z. Guardiancontroller68a9f2ca installed 2026-12-06T13:11:10.515922Z; privateconfig/networkprofiles/services unchanged, no triggeredfailover. Latest input-only website source verified 2026-12-06T14:18:41.002361Z asb8c3d5fe49d4f2c31edb4f9bfbb561c527380007d9c19016d01e8595a1676100; private settings and prior download/diagnostics deltas preserved by exact minimal hunk patch. Observed-change guardsdd17fb4 installed; separate read-only verification at 2026-12-06T14:53:13.373751+00:00 confirms website82a10da761ae485d529cc70141f1b3223bced223f878c099fbf8d33e1ca88a6f."
+      },
+      "before_step147": {
+        "archived_at": "2026-12-09T19:36:05.396540Z",
+        "reason": "Preserve previous dated summary when reporting owner-authorized Step147 UI milestone.",
+        "previous_updated_at": "2026-12-08T22:32:22.322695Z",
+        "summary": {
+          "milestone": "Architecture and source cleanup completed",
+          "overall_status": "Manual Pi cleanup, repository consolidation and bounded obsolete source removal completed. PR9 and PR10 merged. Experimental PR8 closed. Installer integrity and 197 local regression tests passed. Trail-Code synchronized with cleaned development source.",
+          "source_version": {
+            "git_sha": "1a339c4ef97e3e869b15273bb0af8dccd7cd58dc",
+            "sha_semantics": "Merged source-cleanup baseline, not proof of deployed-source equivalence.",
+            "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+            "branch": "main",
+            "deployed_equivalence": "Cooperative HTTP selected-file install verified at2026-12-06T23:43:17Z: private-config server variant and exact auth helper hashes match success receipt; earlier A-01/A-02 installation remains. No whole-device release equivalence claim.",
+            "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
+          },
+          "active_tasks": [
+            "Prepare verified recovery backup of the working Raspberry Pi"
+          ],
+          "completed_work": [
+            "Recovered and reconciled 49 selected source files; provisional baseline accepted and PR #2 merged",
+            "Completed 13 Pi-source corrections and one local installer correction on the original issue board",
+            "Installed partial input-phase and observed-change download safeguards",
+            "Passed dated authenticated navigation, individual PDF and one-file ZIP checks",
+            "Preserved historical physical backup, restoration, reconstruction, rollback, service/timer, rehearsal and one-time expansion results by version",
+            "Refreshed existing local tests: 135 passed, one root-only skip, zero failures/errors; two additional checks passed",
+            "Completed fixed-route source assessment of all 49 payload files and specified nonpayload code and tests",
+            "Reconciled fresh Pi metadata and organized completed work, current focus and evidence limits",
+            "A-02 source fix and five synthetic ZIP response regressions accepted in independent review; published in draft PR #3, not merged or deployed",
+            "A-01 rejects redirects and closes HTTP error responses in coordinator/provisioner; independently accepted source and required integrity pins included in draft PR #3",
+            "Owner-approved PR #3 merged normally into main as 76e7e77; both audit source corrections and their tests/integrity records are retained",
+            "Installed merged A-01/A-02 corrections on the Pi and independently read back four hashes, syntax, pin consistency and website active/running/HEAD401 challenge at 2026-12-06T19:14:28.276619Z",
+            "Cooperative HTTP source candidate independently accepted and published in draft PR #4; cumulative budget and explicit public processing caps, 87 implementation passes/one skip. Not merged or deployed.",
+            "Owner-approved PR #4 merged normally into main as4de75fc; cooperative HTTP source accepted, installation pending.",
+            "Diagnosed updater-only patch context mismatch against owner-provided deployed hash/count checks; narrowed replacement preserves private UI/config, accepted in fixed review. Diagnostic warning containment independently passed 31 mocked checks; checksum transfer completed. No successful HTTP installation claimed.",
+            "Installed merged cooperative HTTP corrections via owner manual checksum-verified updater; separate23:43:17Z read-back matched two hashes/syntax/restored permissions/website HEAD401. Earlier updater rollback and patch-context correction retained as history.",
+            "CD-DEVTOOLS: installed/configured five tools with sixteen hash-locked packages; persistent stage/task rules and six fresh-session scenarios; ten tooling tests, two-viewports and sixteen-version fresh-process checks; independent review2/2 accepted exacttreee4f16da9. Draft PR5 published, no production changes.",
+            "Owner-approved PR #5 merged into main asb068d5f; main fast-forwarded and exact tooling/config/test content identity verified. Retained local environment reused, no duplicate setup or unchanged suite rerun.",
+            "Focused integration audit verified distinct state categories; main Trail configured and independently accepted with59files/816nodes/2102edges and targeted retrieval. Connector/tool versions and optional UI-load smokes verified; no redundant server or competing orchestration added.",
+            "CD-PDI local preparation: retained ShellCheck/Bats bindings, synthetic tests, development-only Trail freshness/retrieval/consistency, private bounded collector and offline comparator; no production action.",
+            "CD-PDI bounded baseline at2026-12-07T02:24:21Z:43hashes collected,38GitHub matches and5known variants;6protected paths,0missing. Twelve selected units nonfailed. ShellCheck/Bats scoped configuration independently accepted. No production mutations or repeated collection.",
+            "Existing-agent SSH recovery verified by nine offline checks, fresh native/minimal-process recovery, one approved passwordless true probe and actual Orca-restart local recovery; credentials/config/Pi unchanged.",
+            "DSI: separate43file historical public reconstruction and Python structural index; final collector review accepted; owner-approved metadata-only one-shot succeeded,2cache-pattern directories/32unknown entries retained as gaps.",
+            "DSI local final view44public counterparts (38dated+6historical), with per-file commit override for old maintenance and preserved43base;25parsed Python/19nonparsed,312nodes/967edges, freshness and maintenance/backup retrieval verified; no current-device refresh.",
+            "Read-only statictriage completed for all233diagnostics on27unchangedpublicsource files,48groups; independentreview1 confirmedledger/sourcechecks but blockedstalesummaryfacts, correctedwithoutsource/diagnosticchanges.",
+            "Local CD-EXEC-PATH-HARDENING-20261207-R1: ten fixed executable call sites, candidate pin cascade and54distinct synthetic/relevant test passes; independent review pending, no Pi action."
+          ],
+          "remaining_work": [
+            "Complete working Pi recovery backup",
+            "Reconcile remaining deployed source",
+            "Integrate native Filen into the installer",
+            "Qualify fresh installation on a spare SD card",
+            "Verify scanner transfers, larger uploads and reboot recovery",
+            "Verify historical recovery compatibility"
+          ],
+          "automated_tests": [
+            {
+              "scope": "Complete authorized local refresh",
+              "passed": 135,
+              "skipped": 1,
+              "tested_sha": "2cd6373cc38b9a646e3320d9e12f5a4b331a0911",
+              "completed_at": "2026-12-06T16:45:43.873735Z",
+              "evidence_class": "local_synthetic_disposable",
+              "details": "136 methods in 21 test processes; zero failures/errors. Two additional checks made 23 commands in total. Laptop Python 3.12.3; not Pi qualification."
+            },
+            {
+              "scope": "Reporting consolidation",
+              "evidence_class": "local_static_reporting",
+              "details": "Targeted renderer/schema/link/diff/privacy and unchanged49 payload checks; no app-suite rerun after copy-only reporting edits."
+            },
+            {
+              "scope": "A-02 local candidate focused refresh",
+              "passed": 41,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "completed_at": "2026-12-06T17:18:48.411860Z",
+              "evidence_class": "local_synthetic",
+              "details": "5 bulk response + 8 baseline + 10 download changes + 14 HTTP input + 3 diagnostics + 1 provenance methods; payload verify PASS. Historical 135 pass/1 skip belongs to earlier source. See TESTING.md."
+            },
+            {
+              "scope": "A-01 focused local candidate",
+              "passed": 38,
+              "skipped": 1,
+              "failures": 0,
+              "errors": 0,
+              "completed_at": "2026-12-06T18:04:34.699107Z",
+              "evidence_class": "local_synthetic_disposable",
+              "details": "4 verification HTTP + 4 legacy HTTP + 8 baseline + 1 provenance + 7 provisioner + 8 backup + 6 restore passed; root-only provisioner fixture skipped. Installer verify PASS. Original focused run: 4 methods, 26 subtest failures (20 redirect acceptance, six cleanup). Initial backup run under inherited umask0002: 3 passed/3 failures/2 errors from unsafe fixture permissions; documented invocation-local umask077 rerun 8 passed. Initial provenance failed stale candidate hash; authorized candidate-only refresh then 1 passed. Not hardware acceptance."
+            },
+            {
+              "scope": "Cooperative HTTP local candidate",
+              "passed": 87,
+              "skipped": 1,
+              "failures": 0,
+              "errors": 0,
+              "completed_at": "2026-12-06T20:10:07Z",
+              "evidence_class": "local_synthetic_disposable",
+              "details": "39 new cooperative + 14 input + 8 baseline + 10 download + 5 ZIP response + 3 diagnostics + 1 provenance + 7 provisioner passed. Root fixture skipped; no sudo. Original cumulative test: one expected failure, 61 chunks over610s versus candidate59 before600s. Initial new fixture run had1 failure/9 errors; fixtures corrected. Initial payload inventory error from generated py_compile files corrected by removing only those two files; verifier passes. Separate from historical135/A-0241/A-0138. See TESTING.md."
+            },
+            {
+              "scope": "Protected HTTP installation package R3",
+              "passed": 61,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+              "details": "26 retained runner/cleanup +9 real local kernel lease/FD/inode +13 guards/transforms/preservation +5 publication/rollback +8 historical vulnerability reproductions. Old reproductions are not fixed candidate acceptance. Root ownership/service effects simulated. Modeled forced expiry, no global sysctl changes. Not Pi capability/installation evidence; independent package review pending."
+            },
+            {
+              "scope": "R4 maintenance helper correction",
+              "passed": 75,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+              "details": "Retained61 plus14 focused new methods: final commit abort/deadline/journal crossing, owned lease cleanup/recovery ordering, real kernel pending-break writer release and FD reuse. Retained61 includes8 historical vulnerability reproductions. Root/service effects remain simulated; no Pi readiness or installation claim. Independent review pending."
+            },
+            {
+              "scope": "R5 persistent maintenance cleanup latch",
+              "passed": 81,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "evidence_class": "local_synthetic_and_disposable_kernel_fixtures",
+              "details": "Retained75 plus six actual Lease/Transaction/main repeated-cleanup regressions: fatal latch before FD invalidation, empty/cleared cleanup, journal failure, close uncertainty and normal/EAGAIN handling. Eight retained historical vulnerability reproductions not corrected candidate successes. Root/service effects simulated; independent review and Pi execution pending."
+            },
+            {
+              "scope": "R8 private file transfer/loader",
+              "passed": 27,
+              "evidence_class": "local_synthetic_disposable",
+              "details": "Uploader/loader metadata, checksum/size/identity, safe staging, distinct stdin, trusted-prefix/runner equivalence, one-shot sequencing/deadlines and harmless small-argv execution. Actual accepted163141-byte maintenance payload hash73af94 unchanged; no maintenance re-execution/upload/Pi. Independent review pending.",
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0
+            },
+            {
+              "scope": "R9 private-home maintenance compatibility",
+              "passed": 35,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "evidence_class": "local_synthetic_and_owned_acl_fixtures",
+              "details": "13newhome checks+22retained helper/lease/recovery tests; real owned-directory kernel ACL set/get/remove/mode bytes. Separate11selected transportchecks pass. Root ownership/service effects mocked; no real distinct-user pi access test or new Pi capability claim. Application transformations unchanged; targeted independent review pending."
+            },
+            {
+              "scope": "R10 private-home cleanup correction",
+              "passed": 47,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "evidence_class": "local_synthetic_and_owned_acl_fixtures",
+              "details": "12newactual-methodmemory regressions+35retained selected helper/kernel cases. Separate11transportchecks pass. R9twooriginalfailures reproduced. Root/service/handoff effects mocked; localACLroundtripnotPicapability or separate-user access proof. No fullapplication suite rerun or Pi action."
+            },
+            {
+              "group": "R13 read-only diagnostic warning containment",
+              "passed": 31,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "command": "python3 -I -S -B test_quiet.py (private sidecar; mocked reads only)",
+              "limits": "Worker and independent reviewer each ran 31 grouped checks; separate runs, not 62 distinct tests. No actual deployed-source transformation or hardware acceptance.",
+              "scope": "R13 read-only diagnostic warning containment"
+            },
+            {
+              "scope": "CD-DEVTOOLS corrected local configuration and persistence",
+              "passed": 10,
+              "skipped": 0,
+              "failures": 0,
+              "errors": 0,
+              "command": "sh tools/dev/check.sh properties; python3 -B tools/dev/verify_persistence.py",
+              "evidence_class": "local_synthetic_and_fresh_process",
+              "details": "Ten distinct tests including actual guard/pytest injection/hash mismatch regressions. The same ten rerun in fresh minimal-environment process are not twenty distinct tests. Sixteen locked versions, desktop1440/mobile390 offline browser pass, checked global config hashes unchanged. Existing87pass/1root skip retained separately. Not an actual Orca restart or hardware test."
+            },
+            {
+              "scope": "PDI local bounded collector/tooling/transport preparation",
+              "passed": 11,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "command": "Retained targeted tooling tests plus separately recorded package/transport/guard commands",
+              "details": "11tooling checks final pass; initial binding fixture failure corrected without download. Separately6collector,10transport,6SSHcontext,4guard checks and Bats9/freshprocess evidence. Not a summed unique suite or new broad rerun. Nine Ruff/nine Bandit findings recorded, not clean scans or confirmed defects."
+            }
+          ],
+          "reviews": [
+            {
+              "reviewer": "CodeRabbit",
+              "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+              "submitted_at": "2026-12-05T21:09:14Z",
+              "result": "Historical COMMENTED review: 8 Major, 21 Minor, one nit. Successful run is not approval; original review findings must be mapped to later fixes before treating them as resolved.",
+              "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6205952295"
+            },
+            {
+              "reviewer": "Pullfrog",
+              "reviewed_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
+              "submitted_at": "2026-12-05T21:41:35Z",
+              "result": "Historical COMMENTED review: run succeeded, approval check failed; reported 35 passes/one skip. No automatic fixes. Not a review of the current audit commit.",
+              "url": "https://github.com/rtariq2015/cloudstick-direct/pull/2#pullrequestreview-6206198038"
+            },
+            {
+              "reviewer": "Fixed independent observed-change download safeguards review",
+              "model_effort": "gpt-6.1-sol high; read-only; approval never; launch verified",
+              "reviewed_sha": "dd17fb4f75d7b44621b2d2bd227def937d2ade6b",
+              "reviewed_tree": "1b008c63d671dffcd9fd62780595e1c1b5cbe0fd",
+              "finished_at": "2026-12-06T14:49:15.709898Z",
+              "result": "Accepted the scoped download safeguards. Independent focused/memory checks passed; some filesystem fixtures were blocked by temporary-directory restrictions. Worker test evidence is separate; no hardware or full-consistency acceptance."
+            },
+            {
+              "reviewer": "Fixed comprehensive source/evidence assessment",
+              "reviewed_sha": "2cd6373cc38b9a646e3320d9e12f5a4b331a0911",
+              "model_effort": "gpt-6-astra high;read-only;approval never;launch verified",
+              "finished_at": "2026-12-06T16:52:56.629701Z",
+              "result": "Read all 49 payload files and specified nonpayload code/tests. Identified two static application findings and one reporting wording issue. Assessor ran no tests, made no edits and performed no Pi actions; not security or hardware certification."
+            },
+            {
+              "reviewer": "Fixed independent A-02 review",
+              "reviewed_sha": "3a75fe9810623345ad12d325fe9576d9bec89307",
+              "reviewed_tree": "1b2efa6d7b0d55d6b4730cfa0e4c1b5cf855211b",
+              "result": "ACCEPTED scoped candidate; no scoped findings across 11 paths. Actual gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T17:23:20.608532Z. Independently 15 existing methods and nine memory scenarios passed; three original failures reproduced. Five ZIP fixture methods blocked before assertions/six temporary-directory environment errors. Worker 41 passes remain separate. No hardware/deployment/merge acceptance."
+            },
+            {
+              "reviewer": "Fixed independent A-01 review",
+              "reviewed_sha": "131a652c430294f4368443f55a10b83e918ec857",
+              "reviewed_tree": "2bf9a73d9ba2bb36e5325da618a66f67d415a81a",
+              "result": "ACCEPTED scoped candidate; no blockers across 16 staged paths. Actual gpt-6.1-sol high/read-only/approval never; exit 0 at 2026-12-06T18:10:26.904802Z. Verification HTTP 4, legacy HTTP 4 and provenance 1 passed, plus 16 full-coordinator memory scenarios. Payload/status/diff checks passed. Review-tool sandbox write-tree refusal and two corrected audit-script errors disclosed; no source changes. Worker 38 passes/one skip are separate. No deployment/hardware/full-baseline/merge approval."
+            },
+            {
+              "reviewer": "Final installation launcher review",
+              "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
+              "result": "BLOCKED, High at local runner.py:90: cleanup skips the owned local group if its leader already exited, leaving transport descendants with terminal stdin. Reproduced with a fake child; reviewer cleaned that synthetic group. Actual fixed gpt-6.1-sol high/read-only/approval never, exit 0 at 2026-12-06T18:34:20.166447Z. 28 suite methods passed, six read-only fixture errors before assertions, five supplemental scenarios passed. All artifact pins/R1 preservation passed. No live invocation. Exit 0 is not acceptance."
+            },
+            {
+              "reviewer": "Owner-approved R3 cleanup exception review",
+              "reviewed_sha": "76e7e77bd4502b253eaae29f827b739ec8ae663c",
+              "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, actual fixed gpt-6.1-sol high/read-only/approval never, exit0 at 2026-12-06T18:46:45.226286Z. Manifest87598676 and runner0cedebb8; remote apply unchanged. Independent28 passes/eight EROFS fixture errors before assertions, including both descendant fixtures; worker36 passes and original R2 reproduction remain separate. All pins/preservation checks passed. No reviewer live/hardware test."
+            },
+            {
+              "reviewer": "Focused HTTP/USB architecture assessment",
+              "reviewed_sha": "7b3079d74ece7e81deea36a1a7428d1888718f42",
+              "result": "Actual fixed gpt-6-astra high/read-only/approval never, exit0 at 2026-12-06T19:50:26.235396Z. Cooperative application deadline judged implementable with bounded changes in server/authentication and explicit caps; no exact wall-clock guarantee. USB has no small consistency fix under retained requirement. Source inspection only, no tests, edits, source execution, Pi or network action. This is feasibility advice, not candidate acceptance."
+            },
+            {
+              "reviewer": "Fixed independent cooperative HTTP review",
+              "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
+              "reviewed_tree": "86d2a4977201c8f2d725ac91f0a11d79f84d61f8",
+              "finished_at": "2026-12-06T20:25:16.116013Z",
+              "model_effort": "gpt-6.1-sol high; read-only; approval never; actual launch and completion verified",
+              "result": "ACCEPTED scoped candidate; no blocking findings across 16 paths. Independently46 passed/41 blocked methods/57 temporary-directory error records/one root-only skip; all39 new methods invoked,20 passed/19 blocked. Separately29 supplemental in-memory scenarios passed. Original61chunks/610s versus candidate59/600 reproduced. Payload/status/diff/provenance checks passed. Worker87passes/one skip remain separate. All112 tracked files/index/base/tree unchanged. No Pi/deployment/hardware/merge acceptance."
+            },
+            {
+              "reviewer": "CodeRabbit draft PR #4",
+              "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
+              "observed_head_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
+              "result": "Draft PR not reviewed: explicit skip comment. No candidate code approval.",
+              "url": "https://github.com/rtariq2015/cloudstick-direct/pull/4#issuecomment-7464334143",
+              "sha_semantics": "Observed PR head only; NO code review of this SHA occurred"
+            },
+            {
+              "reviewer": "Pullfrog PR #4",
+              "reviewed_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
+              "observed_head_sha": "b5296601053fa7821b2b6d3b12e80a12e493f4bd",
+              "result": "Not invoked; on-demand integration, no new review authorization or candidate approval.",
+              "sha_semantics": "Observed PR head only; NO code review of this SHA occurred"
+            },
+            {
+              "reviewer": "Fixed HTTP installation package review1",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Merged application baseline; review concerns private installation package R1, not a source-code rejection.",
+              "finished_at": "2026-12-06T20:42:40.072408Z",
+              "result": "BLOCKED High: pathname-based publication can redirect writes and overwrite unknown bytes; validated file identity discarded on open. Two synthetic finding probes;35 independent passes/eight EROFS fixture errors. Worker43passes separate. No Pi/transport action. Application source remains independently accepted."
+            },
+            {
+              "reviewer": "Targeted installation architecture reassessment",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "finished_at": "2026-12-06T21:03:30.623042Z",
+              "model_effort": "gpt-6-astra high/read-only/approval never; actual launch verified",
+              "result": "Bounded lease/descriptor/temporary-ownership route judged implementable; real-kernel fixture validation and independent implementation review still required. Static reads only: no tests/edits/Pi/transport. Not execution or hardware acceptance."
+            },
+            {
+              "reviewer": "Protected maintenance package R3 fixed review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Merged application baseline; findings concern private installation transaction only.",
+              "finished_at": "2026-12-06T21:22:58.736559Z",
+              "result": "BLOCKED High: final abort/deadline check before commit; pending lease-break release handling; recovery subprocess ordering before lease cleanup. Independent36passed/25EROFS fixture errors/seven memory scenarios; worker61passes separate. No Pi/transport or source edits."
+            },
+            {
+              "reviewer": "R4 targeted fixed package review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Application baseline; findings concern private maintenance helper only.",
+              "finished_at": "2026-12-06T21:35:15.765204Z",
+              "result": "BLOCKED High: repeated cleanup loses earlier descriptor-invalidating failure; actual main/Lease.close reproduction.11focused pass/three EROFS, five selected guards/four supplemental memory scenarios. Prior final abort/pending-break/ordinary recovery ordering corrected. Worker75 separate; no Pi/transport."
+            },
+            {
+              "reviewer": "R5 targeted fixed maintenance package review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Merged application baseline; exact private package pins verified separately.",
+              "finished_at": "2026-12-06T21:46:01.609054Z",
+              "result": "ACCEPTED FOR ONE BOUNDED INSTALLATION, no blocking R5 finding.22 selected+five actual-main/publish memory tests=27passes, zero fail/error/skip.34manifest/36checksums/74priorartifacts and227beforeafterfilesstable. Worker81passes separate; root/service effects mocked, kernelfixturesnotrerun inreadonlyreview. Conditionalruntimeguards/ownerTTY, noPi/hardware/productionacceptance."
+            },
+            {
+              "reviewer": "R8 private file-transfer/loader fixed review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Merged application baseline; accepted exact private transfer package separately pinned.",
+              "finished_at": "2026-12-06T22:09:38.411484Z",
+              "result": "ACCEPTED FOR ONE BOUNDED FILE-BASED INSTALLATION.53 independent in-memory passes/no failures/errors;27 existing fixture setup EROFS/no assertions.19manifest/155preservedentries/112sourceindexstable. Worker27separate; R5apply73af94byteidentical. Conditionalruntimeauthentication/preconditions, noPi/transport/hardwareacceptance."
+            },
+            {
+              "reviewer": "R9 private-home ACL/binding fixed review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Application baseline; findings concern private updater ACL cleanup.",
+              "finished_at": "2026-12-06T22:34:32.881737Z",
+              "result": "BLOCKED two Medium: cleanup identity/attribute reads outside latch; missing original GID validation.26independentpasses/25EROFSfixture errors; worker35helper+11transport separate. LinuxACLbounds/newpayloadbindings and original application transforms verified. No Pi/newupload/edits."
+            },
+            {
+              "reviewer": "R10 cleanup/binding fixed review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Application baseline; review concerns private updater bundle.",
+              "finished_at": "2026-12-06T22:44:49.185227Z",
+              "result": "Both ACL cleanup corrections passed26targetedchecks. BLOCKED Medium only because package-local R1-manifest.json missing: actual synthetic validreceipt clean raisedFileNotFoundError. R11 restores unchanged accepted metadata; no runtime code/command changes. NoPi/transport."
+            },
+            {
+              "reviewer": "R11 receipt metadata fixed review",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Application baseline; findings concerned private bundle documentation pins.",
+              "finished_at": "2026-12-06T22:52:32.529979Z",
+              "result": "BLOCKED two stale REVIEWinstructionfilepins introducedafterpackaging; actual receiptclean/capture and12supplementalchecks passed. RestoringexactimmutableR10copies fixespinswithout runtime/manifestchange. CoordinatorreranallchecksPASS; independentrepairconfirmationpending. NoPi/newupload."
+            },
+            {
+              "reviewer": "R11 exact repaired-pin fixed confirmation",
+              "reviewed_sha": "4de75fc3fae1d213ab7f8f92969afa8834358267",
+              "sha_semantics": "Application baseline; private updater exactmanifestcc74aa68 verified.",
+              "finished_at": "2026-12-06T22:57:20.769619Z",
+              "result": "ACCEPTED FOR ONE BOUNDED PRIVATE-HOME FILE INSTALLATION.36manifest/37checksums/247priorfiles exact; actualrun--checkPASS and shipped12/12receiptchecksPASS. Restoredreviewdocs exact, R1metadata present, R10runtime/commands unchanged. Guardsabsent; conditionalruntimeauth/ACL/preimages, noPi/newupload or hardwareacceptance."
+            },
+            {
+              "reviewer": "R12 patch correction and R13 diagnostic fixed review",
+              "reviewed_sha": "3b3b5bd6db34a790b4ef04fe5285221c50e14a11fa90b1bf21881978b01fc103",
+              "sha_semantics": "Private updater payload hash, not application Git SHA. R13 diagnostic hash1a12aa78; application source b529660 unchanged.",
+              "finished_at": "2026-12-06T23:36:34.847013Z",
+              "result": "R12 transformation accepted; diagnostic SyntaxWarning disclosure blocked full R12. R13 diagnostic-only correction accepted for checksum transfer and owner READ-ONLY deployed transformation validation: independent31passes/no errors; runtime unchanged,353priorartifacts preserved. Not live installation/hardware acceptance."
+            },
+            {
+              "reviewer": "Tooling independent review1/2",
+              "reviewed_sha": "132a429d2ef6643a46da52bdb12552e67ae601d0",
+              "sha_semantics": "Pre-correction tooling tree, not current approval",
+              "finished_at": "2026-12-07T00:09:34.652101Z",
+              "result": "BLOCKED three Medium: browser overflow did not fail, pytest inherited options/plugins, wheel hash assert optimized away. Six fresh-session tool selections recovered. Corrections reproduced original3failures and fixed within implementation2."
+            },
+            {
+              "reviewer": "Tooling final fixed consultation review2/2",
+              "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+              "reviewed_tree": "e4f16da905e2fd69f7a9fbe558cf8f1ebc978071",
+              "finished_at": "2026-12-07T00:21:20.994422Z",
+              "model_effort": "gpt-6.1-sol high, read-only, approval never; actual argv/header verified",
+              "result": "ACCEPTED scoped developer-tool configuration/persistence for draft publication, no blockers. Independent14browser-memory and6wheel-memory cases, hostile pytest isolation,16versions/wheel records, shell/AST/status/payload/diff and six fresh-session scenarios pass. Worker10tests/freshprocess/browser results retained separately. EROFS and two corrected reviewer harness errors disclosed; no actual Orca restart/Pi/bot/hardware acceptance. Review2/2 consumed."
+            },
+            {
+              "reviewer": "CodeRabbit draft PR5",
+              "reviewed_sha": "9898ce14d97e6814069edfb844be12da0884203b",
+              "result": "SKIPPED: bot explicitly posted Draft PR not reviewed. No manual review or auto-fix triggered; not code approval."
+            },
+            {
+              "reviewer": "Focused integration audit fixed review1/2",
+              "reviewed_sha": "d530b1809a51c415126c9b8fc87a10d9c6ce68fa",
+              "sha_semantics": "Staged audit/config tree based on db7d032; not an application source commit",
+              "finished_at": "2026-12-07T00:44:43.194741Z",
+              "model_effort": "gpt-6.1-sol high/read-only/approval never, actual launch verified",
+              "result": "Trail configuration ACCEPTED:59fingerprints,816nodes/2102edges/freshness/status/skeleton/callers/sourceAST/rootbinding/ignored65generatedfiles unchanged; no structural drift. Matrix publication BLOCKED only on historical Pullfrog approval failure omission and canonical recording assertion. Both reporting corrections prepared for confirmation; no code/config fix or app test rerun."
+            },
+            {
+              "reviewer": "Focused integration audit final reporting confirmation2/2",
+              "reviewed_sha": "ff30563815dd91718c2d6ab86a78c1941d3aae42",
+              "sha_semantics": "Pre-publication staged audit/report tree, not application source SHA",
+              "finished_at": "2026-12-07T00:48:47.257476Z",
+              "model_effort": "gpt-6.1-sol high/read-only/approval never; actual launch verified",
+              "result": "Both requested Pullfrog-verdict and canonical-record corrections PASS. BLOCKED only because source_version called reporting commitdb7d032 a merge commit. Coordinator verified Git parents and changed that field to Verified main commit at report preparation. No third review claimed. Eight-file scope/renderer/whitespace/privacy/app-tool-test immutability pass; Trail configuration acceptance unchanged."
+            },
+            {
+              "reviewer": "PDI scoped fixed review1 plus guard-only confirmation",
+              "reviewed_sha": "957d837ee8f6416d9d7b7b57420d46bcf9b46ffc",
+              "sha_semantics": "Tooling staged tree; final collection private package pinned separately",
+              "finished_at": "2026-12-07T02:18:20.564049Z",
+              "model_effort": "gpt-6.1-sol high/read-only/approvalnever; actual launches verified",
+              "result": "ShellCheck/Bats and bounded collector ACCEPTED. PDIreview2 blocked missing predecessor guard; one owner-approved guard correction/confirmation accepted with4in-memory checks. Live report schema-validated and coordinator-reconciled, no extra independent live-results review or hardware/publication/merge acceptance."
+            },
+            {
+              "reviewer": "Existing-agent SSH source review1",
+              "reviewed_sha": "091257fe919c8893b7ea050ca01523941167e98b",
+              "sha_semantics": "Reviewed component tree; reporting later corrected by coordinator",
+              "finished_at": "2026-12-07T02:52:09Z",
+              "model_effort": "gpt-6.1-sol high/read-only, actual launch verified",
+              "result": "No confirmed resolver security defect; sixteen supplemental in-memory scenarios passed. CHANGES REQUESTED on two stale authoritative reporting fields, corrected under factual-report rule without source changes or a new source-review claim."
+            },
+            {
+              "reviewer": "Read-only publication provenance/privacy check",
+              "reviewed_sha": "7c43c63e4d7e01de9155d95c84e1c61cf26baed1",
+              "sha_semantics": "Exact 26file source/report candidate tree, later published as95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+              "model_effort": "gpt-6-luna low/read-only/approvalnever, actual launch verified",
+              "result": "ACCEPTED draft provenance/privacy:26staged paths/blobs,12reviewed component hashes, renderer/diff, bounded evidence/limits. No newsource semantics/hardware/merge acceptance. Factual PR metadata updated by coordinator afterward."
+            },
+            {
+              "reviewer": "CodeRabbit",
+              "reviewed_sha": "95d6a6754e66be13c351f9802c49c6fd9ec10c4a",
+              "result": "NOT REVIEWED: draft PR skipped explicitly in bot comment; no approval. Pullfrog not invoked, no hosted Actions/check runs observed."
+            },
+            {
+              "reviewer": "DSI final fixed independent consultation2/2",
+              "reviewed_sha": "5ba586d3148b7caff4235646b4f45bd4713f6339",
+              "sha_semantics": "Exact reviewed local candidate tree; later coordinator factual reporting only",
+              "model_effort": "gpt-6.1-sol high/read-only/approvalnever; launch verified",
+              "finished_at": "2026-12-07T04:15:48.772370Z",
+              "result": "ACCEPTED sanitized draft candidate and package for REQUESTING one owner-approved metadata collection; three collector methods/ten deadline phases, guarded check, pins/index/renderer/diffs passed. Four adapter regressions retained. No live operation or milestone completion."
+            },
+            {
+              "reviewer": "Final local coverage provenance check2/2",
+              "reviewed_sha": "05d7c0276c8e5a72ae7c7611cf7134790837770c",
+              "sha_semantics": "Exact10path documentation/AGENTS tree, coordinator factual acceptance metadata updated afterwards",
+              "finished_at": "2026-12-07T05:11:25.084619Z",
+              "model_effort": "gpt-6-luna low/read-only/approvalnever, launch verified",
+              "result": "ACCEPTED bounded sanitized publication: sidecar hashes,43basepreservation/44manifest, historical publicblob/date,10path/index hashes, renderer/diff; retrieval accepted as recorded, notrerun. First check blocked ambiguous sidecar reference; corrected absolutepaths, no source/index changes. Notfullcurrentdevicecoverage."
+            },
+            {
+              "reviewer": "Statictriage independent confirmation1/2",
+              "reviewed_sha": "8921dacdd00533df075945583e1d441dd9a733ca",
+              "sha_semantics": "Rejected reporting candidate; sourceclassifications passed, stale summaryblockedpublication",
+              "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchverified",
+              "finished_at": "2026-12-07T05:26:58.455118Z",
+              "result": "BLOCKED publication solelystalesourceversion/remainingtasks/blockers. All233IDs/48groups/27hashes andtargetedhighriskcontext passed, noclassification/privacyblocker. Correctedstatusfactsawaitconfirmation2; norescans/tests/fixes."
+            },
+            {
+              "reviewer": "Statictriage reportingconfirmation2/2",
+              "reviewed_sha": "107a32785f497bda0bf1fc4394a1b2289a928364",
+              "sha_semantics": "Finalcheckedreporttree; coordinatorcompletionreceiptupdatedafterward",
+              "finished_at": "2026-12-07T05:29:56.452007Z",
+              "model_effort": "gpt-6-luna low/read-onlyapprovalnever, launchverified",
+              "result": "BLOCKED publicationpending-wording only. Allhashes/counts/limits/renderer/diffpass. No thirdreview; coordinatorrecordedcompletedverdictandholdsreportpublicationforownerdisposition."
+            },
+            {
+              "reviewer": "Ten-call executable-path source consultation1/2",
+              "reviewed_sha": "a93c987162be42135c8c62aab0becaf9b1cdef62",
+              "sha_semantics": "Exact17path localcandidate tree; later coordinator factual reviewreceipt only",
+              "finished_at": "2026-12-07T12:03:39.898388Z",
+              "model_effort": "gpt-6.1-sol high/read-onlyapprovalnever, launchheader/argv verified bycourier/coordinator",
+              "result": "ACCEPTED localcandidateforrequestingseparatecode-publicationapproval. Tenliteralchanges/7candidatepinchanges,17paths/49payloadhashes/8inventoryhashes/originalfieldspreservation pass. Independent6tests passed/1fixtureblocked, worker54retained. No runtime/Pi/hardware/fullcommandsecurityacceptance."
+            }
+          ],
+          "defects_and_blockers": [
+            "K-02 mitigation merged and installed: cooperative600s budget and bounded processing. Blocking I/O/scheduling can overrun; no hard wall-clock closure or temporary-output disk quota guarantee.",
+            "K-01 accepted operating limitation: writable-FAT reads lack a consistent snapshot during host writes; connected/writable requirement, existing guards and previously accepted residual risk retained.",
+            "Capabilities separate from bugs: mtools not reported installed/expected mcopy+mdir absent; fresh-device/desktop/current-recovery acceptance gaps.",
+            "Statictriagecompleted; tenPATHtrust contextgaps beforeprivilegedqualification. FormalreviewreportingBLOCKEDverdicts retained; ownerapproved reporting-onlypublication withoutthirdreview. No sourcefixes or bugfreeclaim.",
+            "Focused integration audit: no remaining configuration blocker. Final report label correction was coordinator-verified, not re-reviewed. Plugin running/policy selection are not full-workflow or universal automatic-use guarantees.",
+            "Fleet1.5.1 safe Pi integration unsupported; use reviewed manual SSH/JSON fallback. Preparation scanners:9Ruff/9Bandit findings retained for scoped review, not9confirmedbugs each."
+          ],
+          "next_action": "Preserve the working system and prepare recovery backup before unified installer development.",
+          "suggested_owner_prompt": "Review the consolidated baseline before approving its merge.",
+          "attempt_budget_state": "Old full-HTTP2/2 exhausted; input-only1/1 complete; separately approved cooperative implementation1/1 and review1/1 consumed/accepted. No automatic further cycle or reset."
+        }
       }
     },
     "live_website_deployment": {
@@ -2670,6 +2756,12 @@
       "owner_approval": "Explicit owner chat I approve for codepublicationonly",
       "merge_authorized": false,
       "deploy_authorized": false
+    },
+    "step147": {
+      "report": "MANAGER-UI-REDESIGN.json",
+      "screenshots": "screenshots/step-147/README.md",
+      "status": "IMPLEMENTED_AND_LOCALLY_ACCEPTED",
+      "publication": "Authorized existing branch; exact containing commit and PR/check receipts are recorded after publication outside this self-referential report."
     }
   },
   "operational_health": {

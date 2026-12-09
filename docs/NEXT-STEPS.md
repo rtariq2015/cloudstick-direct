@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-09T19:36:05.396540Z — Step147 UI complete locally
+
+The modern Manager UI passed independent code and actual-screenshot visual review. The canonical suite ran 595 cases (594 pass, one expected root-only skip), including 20 new graphical tests; additional legacy192, tooling16 and Bats9 passed. Publish only the authorized existing manager branch, then stop. No Step148, merge or Pi operation is authorized. Review [actual screenshots](screenshots/step-147/README.md) and [evidence](MANAGER-UI-REDESIGN.json). Earlier dated next actions below are historical. Suggested owner prompt: “I have reviewed Step147. Here is my feedback on the interface.”
+
 ## Current priority — December 8, 2026
 
 - Manual Raspberry Pi cleanup completed.

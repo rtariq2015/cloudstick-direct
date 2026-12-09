@@ -375,6 +375,9 @@ python3 -B installer/agent/test_release_history.py
 echo "===== GRAPHICAL MANAGER DASHBOARD ====="
 run_gui_test python3 -B installer/manager/test_dashboard.py
 
+echo "===== MODERN MANAGER LAYOUT AND RENDERING ====="
+run_gui_test python3 -B installer/manager/test_dashboard_layout.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

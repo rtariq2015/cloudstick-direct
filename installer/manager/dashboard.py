@@ -10,8 +10,9 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from device_registry import Registry
 from connection_routes import ConnectionRoutes
+from dashboard_ui import DashboardUI
+from device_registry import Registry
 from system_monitor import inspect_remote
 
 SERVICE_LABELS = {
@@ -43,10 +44,8 @@ def measurements(report):
     )
 
 
-class Dashboard:
+class Dashboard(DashboardUI):
     def __init__(self, root, registry):
-        import tkinter as tk
-        from tkinter import ttk
         self.root=root
         self.registry=registry
         self.routes=ConnectionRoutes(registry)
@@ -55,61 +54,7 @@ class Dashboard:
         self.closed=False
         self.request=None
         self.poll_id=None
-        root.title("CloudStick Direct Manager")
-        root.geometry("960x680")
-        root.minsize(760,580)
-        root.configure(bg="#f1f5f9")
-        style=ttk.Style(root)
-        style.theme_use("clam")
-        style.configure("TButton",padding=8)
-        style.configure("Treeview",rowheight=28)
-        header=tk.Frame(root,bg="#172b4d")
-        header.pack(fill="x")
-        tk.Label(header,text="CloudStick Direct Manager",font=("Sans",23,"bold"),
-                 fg="white",bg="#172b4d").pack(anchor="w",padx=24,pady=(18,4))
-        tk.Label(header,text="Device overview | Development candidate",
-                 fg="#cbd5e1",bg="#172b4d").pack(anchor="w",padx=24,pady=(0,18))
-        body=ttk.Frame(root,padding=20)
-        body.pack(fill="both",expand=True)
-        controls=ttk.Frame(body)
-        controls.pack(fill="x")
-        self.device=tk.StringVar()
-        self.mode=tk.StringVar(value="automatic")
-        self.status=tk.StringVar(value="Select an enrolled device and refresh.")
-        ttk.Label(controls,text="Device").pack(side="left")
-        self.devices=ttk.Combobox(controls,textvariable=self.device,state="readonly",width=24)
-        self.devices.pack(side="left",padx=8)
-        ttk.Label(controls,text="Route").pack(side="left")
-        self.route=ttk.Combobox(controls,textvariable=self.mode,state="readonly",
-                               values=("automatic","local","tailscale"),width=12)
-        self.route.pack(side="left",padx=8)
-        self.refresh_button=ttk.Button(controls,text="Refresh status",command=self.refresh)
-        self.refresh_button.pack(side="left",padx=5)
-        ttk.Button(controls,text="Reload devices",command=self.reload).pack(side="left")
-        self.device.trace_add("write",self.selection_changed)
-        self.mode.trace_add("write",self.selection_changed)
-        ttk.Label(body,textvariable=self.status,wraplength=830).pack(anchor="w",pady=12)
-        cards=ttk.Frame(body)
-        cards.pack(fill="x")
-        self.values=[]
-        for i,label in enumerate(("CPU","Memory used","System disk used","Temperature")):
-            frame=ttk.LabelFrame(cards,text=label,padding=12)
-            frame.grid(row=0,column=i,sticky="nsew",padx=4)
-            cards.columnconfigure(i,weight=1)
-            value=tk.StringVar(value="Unavailable")
-            self.values.append(value)
-            ttk.Label(frame,textvariable=value,font=("Sans",16,"bold")).pack()
-        ttk.Label(body,text="Service status",font=("Sans",14,"bold")).pack(anchor="w",pady=(16,5))
-        self.services=ttk.Treeview(body,columns=("service","state"),show="headings",height=8)
-        self.services.heading("service",text="Service")
-        self.services.heading("state",text="State")
-        self.services.column("service",width=430)
-        self.services.column("state",width=180)
-        self.services.pack(fill="both",expand=True)
-        self.detail=tk.StringVar(value="Boot target and uptime unavailable.")
-        ttk.Label(body,textvariable=self.detail).pack(anchor="w",pady=8)
-        ttk.Label(body,text="Read-only status. No automatic connections or installation.",
-                  wraplength=830).pack(anchor="w")
+        self.build_ui()
         self.reload()
         self.clear_report()
         root.protocol("WM_DELETE_WINDOW",self.close)
@@ -129,12 +74,13 @@ class Dashboard:
         # Can be called during initial widget construction.
         if not hasattr(self,"services"):
             return
+        self.update_metric_bars()
         for value in self.values:
             value.set("Unavailable")
         for item in self.services.get_children():
             self.services.delete(item)
         for unit,label in SERVICE_LABELS.items():
-            self.services.insert("","end",values=(label,"Unknown"))
+            self.services.insert("","end",values=(label,"Unknown"),tags=("unknown",))
         self.detail.set("Boot target and uptime unavailable.")
 
     def selection_changed(self,*unused):
@@ -163,15 +109,17 @@ class Dashboard:
         if report.get("status")!="MONITORING_COMPLETE":
             self.status.set("Status unavailable: "+str(report.get("status","UNKNOWN")))
             return
+        self.update_metric_bars(report)
         for var,value in zip(self.values,measurements(report)):
             var.set(value)
         for item in self.services.get_children():
             self.services.delete(item)
         for unit,label in SERVICE_LABELS.items():
-            self.services.insert("","end",values=(label,report["services"][unit]))
+            state=report["services"][unit]
+            self.services.insert("","end",values=(label,state),tags=(self.service_tag(state),))
         self.detail.set("Boot target: "+report["boot_target"]+
                         " | Uptime seconds: "+str(report["uptime_seconds"]))
-        self.status.set("Status received via "+report.get("connection_route","unknown")+
+        self.status.set("Last-read result received via "+report.get("connection_route","unknown")+
                         ". Refresh for a new reading.")
 
     def poll(self):

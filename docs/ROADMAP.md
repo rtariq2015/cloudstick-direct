@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T19:36:05.396540Z — Owner-authorized Step147 boundary
+
+Modern Manager appearance/layout completed locally with independent code and visual acceptance. See [evidence](MANAGER-UI-REDESIGN.json). Publish the existing manager branch and stop. Step148 and further capabilities remain unapproved; earlier proposals below do not authorize implementation or Pi changes.
+
 ## Current priority — December 8, 2026
 
 - PR #6 and PR #7 are merged.
