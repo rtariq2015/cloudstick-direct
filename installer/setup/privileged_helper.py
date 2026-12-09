@@ -161,7 +161,13 @@ def execute(operation, folder=None):
             "Interactive local console required"
         )
 
-    command = build_command(operation, folder)
+    if operation == "install-core":
+        commands = [
+            build_command("prepare-device", folder),
+            build_command("commission-device"),
+        ]
+    else:
+        commands = [build_command(operation, folder)]
 
     check_metadata(
         Path("/run").lstat(),
@@ -202,13 +208,14 @@ def execute(operation, folder=None):
 
         # Preserve the original provisioner's interactive
         # authorization and physical-console checks.
-        subprocess.run(
-            command,
-            cwd="/",
-            env=ENVIRONMENT,
-            check=True,
-            pass_fds=(fd,),
-        )
+        for command in commands:
+            subprocess.run(
+                command,
+                cwd="/",
+                env=ENVIRONMENT,
+                check=True,
+                pass_fds=(fd,),
+            )
 
     finally:
         os.close(fd)
@@ -276,6 +283,7 @@ def main():
             "self-test",
             "prepare-device",
             "commission-device",
+            "install-core",
         ),
     )
 

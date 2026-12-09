@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-VERSION="0.2.0~dev1"
+VERSION="0.2.0~dev2"
 OUTPUT="${HOME}/CloudStick-Builds"
 
 WORK="$(mktemp -d)"

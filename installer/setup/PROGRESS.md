@@ -231,3 +231,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - Package version advanced to 0.2.0~dev1.
 - Independent security review and physical testing pending.
 - Production installation not approved.
+
+## Integrated core installation candidate
+
+- Preparation and commissioning connected.
+- Installation ordering tested with mocked execution.
+- Preparation failure blocks commissioning.
+- Existing physical-console restrictions preserved.
+- Unprivileged execution rejected.
+- Package version advanced to 0.2.0~dev2.
+- Actual dependency and USB boot automation pending.
+- Real privileged and physical qualification pending.
+- Production deployment not approved.

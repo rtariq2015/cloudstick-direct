@@ -124,6 +124,9 @@ python3 -I -B installer/setup/privileged_helper.py self-test
 echo "===== PRIVILEGED SECURITY TESTS ====="
 python3 -B installer/setup/test_privileged_helper.py
 
+echo "===== CORE INSTALLATION ====="
+python3 -B installer/setup/test_core_install.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
