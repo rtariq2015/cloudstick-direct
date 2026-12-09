@@ -60,6 +60,8 @@ try:
 
     print("PASS: Forward navigation")
 
+    app.remote.set(True)
+    app.filen.set(True)
     app.run_simulation()
 
     assert app.simulation_result["simulation_completed"]

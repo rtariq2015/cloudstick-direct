@@ -422,3 +422,12 @@ Previous verified GitHub checkpoint: 8951d20.
 - Boot integration regression tests passed.
 - Actual boot configuration writing and reboot handling pending.
 - Production deployment not approved.
+
+## Graphical USB readiness and cloud consent
+
+- USB boot readiness connected to compatibility screen.
+- Tailscale remote access disabled by default.
+- Filen backup disabled by default.
+- Cloud features require explicit selection.
+- Actual account authorization remains separate.
+- Automatic boot writing and physical testing pending.

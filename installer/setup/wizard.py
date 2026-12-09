@@ -14,6 +14,7 @@ sys.path.insert(
 
 from provision import shared_folder_value
 from engine import inspect_host
+from boot_readiness import inspect_boot_readiness
 from admin_helper import execute_read_only_plan
 from dependencies import inspect_dependencies
 from filen_service import validate_destination
@@ -26,8 +27,8 @@ class Configuration:
     device: str = "CloudStick-02"
     capacity: str = "16"
     folder: str = "QA"
-    remote: bool = True
-    filen: bool = True
+    remote: bool = False
+    filen: bool = False
     destination: str = "/CloudStick-02-Backup"
 
 
@@ -81,8 +82,8 @@ class Wizard:
         )
         self.capacity = tk.StringVar(value="16")
         self.folder = tk.StringVar(value="QA")
-        self.remote = tk.BooleanVar(value=True)
-        self.filen = tk.BooleanVar(value=True)
+        self.remote = tk.BooleanVar(value=False)
+        self.filen = tk.BooleanVar(value=False)
         self.destination = tk.StringVar(
             value="/CloudStick-02-Backup"
         )
@@ -294,6 +295,35 @@ class Wizard:
                 self.paragraph(
                     "Compatibility check unavailable. "
                     "Installation remains disabled."
+                )
+
+            try:
+                boot = inspect_boot_readiness()
+
+                messages = {
+                    "READY":
+                        "USB controller detected",
+                    "CONFIGURATION_REQUIRED":
+                        "USB boot configuration required",
+                    "CONTROLLER_NOT_READY":
+                        "USB controller unavailable; "
+                        "configuration or reboot review required",
+                    "REVIEW_REQUIRED":
+                        "Boot configuration requires review",
+                    "CONFIGURATION_UNAVAILABLE":
+                        "Raspberry Pi boot configuration unavailable",
+                }
+
+                self.paragraph(
+                    messages.get(
+                        boot["state"],
+                        "USB readiness unknown"
+                    )
+                )
+
+            except Exception:
+                self.paragraph(
+                    "USB boot readiness unavailable"
                 )
 
         elif self.index == 2:
@@ -686,9 +716,9 @@ def self_test():
         Configuration(device="bad/name"),
         Configuration(capacity="100"),
         Configuration(folder="../private"),
-        Configuration(destination="/"),
-        Configuration(destination="/../backup"),
-        Configuration(destination="relative"),
+        Configuration(filen=True, destination="/"),
+        Configuration(filen=True, destination="/../backup"),
+        Configuration(filen=True, destination="relative"),
     )
 
     for config in invalid:
