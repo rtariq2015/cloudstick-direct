@@ -18,6 +18,12 @@ class Diagnosis:
 
 
 DIAGNOSES = MappingProxyType({
+    "STAGING_BUSY": Diagnosis(
+        "STAGING_BUSY",
+        "Package staging is busy",
+        "Wait for the existing staging operation.",
+        False,
+    ),
     "NETWORK_UNAVAILABLE": Diagnosis(
         "NETWORK_UNAVAILABLE",
         "Network connection unavailable",

@@ -216,5 +216,40 @@ class TestDeviceRegistry(unittest.TestCase):
             )
 
 
+    def test_registry_permissions_rechecked(self):
+        self.enroll()
+
+        self.registry.path.chmod(0o644)
+
+        with self.assertRaises(
+            registry.EnrollmentBlocked
+        ):
+            self.registry.names()
+
+    def test_registry_replacement_symlink_rejected(self):
+        self.enroll()
+
+        original = self.registry.path
+        saved = original.with_name("saved.sqlite3")
+
+        original.rename(saved)
+        original.symlink_to(saved)
+
+        with self.assertRaises(
+            registry.EnrollmentBlocked
+        ):
+            self.registry.names()
+
+    def test_registry_directory_permissions_rechecked(self):
+        self.enroll()
+
+        self.directory.chmod(0o755)
+
+        with self.assertRaises(
+            registry.EnrollmentBlocked
+        ):
+            self.registry.names()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

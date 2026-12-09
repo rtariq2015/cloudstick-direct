@@ -221,7 +221,7 @@ class ConnectionRoutes:
 
             result = (
                 self.registry
-                ._inspect_registered(
+                .inspect_with_endpoint(
                     name,
                     probe,
                     endpoint=device,

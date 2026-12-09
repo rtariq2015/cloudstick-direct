@@ -116,6 +116,25 @@ def temperature():
         return None
 
 
+def uptime():
+    try:
+        value = float(
+            read("/proc/uptime").split()[0]
+        )
+
+        if not 0 <= value < 2**63:
+            return None
+
+        return int(value)
+
+    except (
+        ValueError,
+        IndexError,
+        OverflowError,
+    ):
+        return None
+
+
 def service_status(unit):
     value = command([
         "/usr/bin/systemctl",
@@ -168,9 +187,7 @@ result = {
     "memory_available": available_ram,
     "storage_total": disk.total,
     "storage_available": disk.free,
-    "uptime_seconds": int(float(
-        read("/proc/uptime").split()[0]
-    )),
+    "uptime_seconds": uptime(),
     "boot_target": boot_target,
     "services": {
         unit: service_status(unit)
@@ -248,6 +265,12 @@ def validate_report(data):
         "uptime_seconds",
     ):
         value = data[name]
+
+        if (
+            name == "uptime_seconds"
+            and value is None
+        ):
+            continue
 
         if (
             type(value) is not int

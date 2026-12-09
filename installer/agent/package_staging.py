@@ -88,11 +88,16 @@ class PackageStaging:
                     "INTEGRITY_FAILURE"
                 )
 
-            fcntl.flock(
-                fd,
-                fcntl.LOCK_EX
-                | fcntl.LOCK_NB,
-            )
+            try:
+                fcntl.flock(
+                    fd,
+                    fcntl.LOCK_EX
+                    | fcntl.LOCK_NB,
+                )
+            except BlockingIOError:
+                raise ComponentFailure(
+                    "STAGING_BUSY"
+                ) from None
 
             yield
 

@@ -788,3 +788,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Full test-suite mode retained.
 - No production payload changes.
 - No operational Raspberry Pi changes.
+
+## Step 122 - Audit and interrupted recovery safeguards
+
+- Correct staging lock diagnostic.
+- Handle unavailable uptime safely.
+- Public registered-device inspection interface.
+- Registry metadata rechecks.
+- Remove redundant recovery loop.
+- Block interrupted repair reexecution.
+- Nine additional focused regression tests.
+- Remaining limitations documented.
+- No production payload changes.
+- No operational Raspberry Pi changes.

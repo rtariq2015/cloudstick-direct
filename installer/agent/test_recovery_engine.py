@@ -319,5 +319,78 @@ class TestRecoveryEngine(unittest.TestCase):
         )
 
 
+    def test_interrupted_reservation_blocks_repair(self):
+        operation = self.failed_operation()
+
+        self.store.reserve_retry(operation)
+
+        result = self.engine().recover(
+            operation
+        )
+
+        self.assertEqual(
+            result["status"],
+            "INTERRUPTED_REPAIR_REVIEW_REQUIRED",
+        )
+
+        self.repair.assert_not_called()
+
+        self.assertEqual(
+            result["retries"], 1
+        )
+
+    def test_interrupted_repair_blocks_reexecution(self):
+        operation = self.failed_operation()
+
+        self.store.reserve_retry(operation)
+
+        self.store.record_recovery(
+            operation,
+            "FILEN",
+            "REPAIR_STARTED",
+        )
+
+        self.store = OperationStore(
+            self.store.directory
+        )
+
+        self.coordinator = Coordinator(
+            self.store, []
+        )
+
+        result = self.engine().recover(
+            operation
+        )
+
+        self.assertEqual(
+            result["status"],
+            "INTERRUPTED_REPAIR_REVIEW_REQUIRED",
+        )
+
+        self.repair.assert_not_called()
+
+    def test_abrupt_repair_interruption(self):
+        operation = self.failed_operation()
+
+        self.repair.side_effect = KeyboardInterrupt()
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.engine().recover(operation)
+
+        self.repair.reset_mock()
+        self.repair.side_effect = None
+
+        result = self.engine().recover(
+            operation
+        )
+
+        self.assertEqual(
+            result["status"],
+            "INTERRUPTED_REPAIR_REVIEW_REQUIRED",
+        )
+
+        self.repair.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

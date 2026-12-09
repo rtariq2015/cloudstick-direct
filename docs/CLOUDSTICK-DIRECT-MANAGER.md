@@ -559,3 +559,37 @@ and physical qualification remain pending.
 
 No production application payloads changed.
 No operational Raspberry Pi changes.
+
+## Step 122 audit and recovery safeguards
+
+- L7.1: Normalize package staging lock contention
+  using a dedicated STAGING_BUSY diagnostic.
+- L7.2: Represent unavailable uptime as null
+  rather than an incorrect zero measurement.
+- L7.3: Use a public registered-device inspection
+  interface across local and alternate routes.
+- L7.4: Recheck registry directory and database
+  metadata before each SQLite connection.
+- Remove the misleading recovery iteration loop.
+- Block automatic repair repetition after an
+  interrupted reservation or repair execution.
+- Nine additional focused regression tests.
+
+Remaining limitations:
+
+Metadata rechecks reduce risk but do not fully
+eliminate same-user filesystem TOCTOU races.
+
+Completed failed repair attempts still require
+a future production authorization boundary
+before another corrective attempt.
+
+Recovery continuation is not yet implemented.
+
+Desktop/headless memory admission thresholds
+(L7.5) require actual resource measurements.
+
+Production installation and authenticated release
+integration remain pending.
+
+No operational Raspberry Pi changes.

@@ -187,9 +187,14 @@ class TestPackageStaging(unittest.TestCase):
     def test_concurrent_staging_blocked(self):
         with self.staging.lock():
             with self.assertRaises(
-                BlockingIOError
-            ):
+                ComponentFailure
+            ) as error:
                 self.stage()
+
+            self.assertEqual(
+                error.exception.code,
+                "STAGING_BUSY",
+            )
 
     def test_reopen_and_verify(self):
         self.stage()

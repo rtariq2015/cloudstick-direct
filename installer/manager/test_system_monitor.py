@@ -228,5 +228,65 @@ class TestSystemMonitor(unittest.TestCase):
         )
 
 
+    def test_unavailable_uptime(self):
+        data = fixture()
+        data["uptime_seconds"] = None
+
+        result = monitor.validate_report(data)
+
+        self.assertIsNone(
+            result["uptime_seconds"]
+        )
+
+    def test_invalid_uptime_rejected(self):
+        for value in (
+            -1, True, "unknown", 2**63
+        ):
+            with self.subTest(value=value):
+                data = fixture()
+                data["uptime_seconds"] = value
+
+                with self.assertRaises(ValueError):
+                    monitor.validate_report(data)
+
+    def test_probe_unavailable_uptime(self):
+        from unittest.mock import patch
+
+        # Run the probe with only the uptime file
+        # made unavailable. Other measurements
+        # remain read-only local Linux readings.
+
+        from pathlib import Path
+        original = Path.read_text
+        namespace = {}
+
+        def read_text(path, *args, **kwargs):
+            if str(path) == "/proc/uptime":
+                raise OSError(
+                    "Synthetic unavailable uptime"
+                )
+
+            return original(
+                path, *args, **kwargs
+            )
+
+        with patch.object(
+            Path, "read_text", read_text
+        ):
+            with patch("builtins.print"):
+                exec(
+                    compile(
+                        monitor.PROBE,
+                        "monitor-probe",
+                        "exec",
+                    ),
+                    namespace,
+                )
+
+        self.assertIsNone(
+            namespace["result"]["uptime_seconds"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

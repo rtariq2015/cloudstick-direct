@@ -152,6 +152,24 @@ class Registry:
             db.commit()
 
     def connect(self):
+        import stat
+
+        directory = self.directory.lstat()
+        info = self.path.lstat()
+
+        if (
+            not stat.S_ISDIR(directory.st_mode)
+            or directory.st_uid != os.getuid()
+            or directory.st_mode & 0o077
+            or not stat.S_ISREG(info.st_mode)
+            or info.st_uid != os.getuid()
+            or stat.S_IMODE(info.st_mode) != 0o600
+            or info.st_nlink != 1
+        ):
+            raise EnrollmentBlocked(
+                "Unsafe registry storage"
+            )
+
         return sqlite3.connect(
             self.path, timeout=5
         )
@@ -266,25 +284,25 @@ class Registry:
             ]
 
     def inspect(self, name):
-        return self._inspect_registered(
+        return self.inspect_with_endpoint(
             name, inspect_device
         )
 
     def compatibility(self, name):
         from compatibility import inspect_remote
 
-        return self._inspect_registered(
+        return self.inspect_with_endpoint(
             name, inspect_remote
         )
 
     def monitor(self, name):
         from system_monitor import inspect_remote
 
-        return self._inspect_registered(
+        return self.inspect_with_endpoint(
             name, inspect_remote
         )
 
-    def _inspect_registered(
+    def inspect_with_endpoint(
         self, name, probe, endpoint=None
     ):
         record = self.get(name)

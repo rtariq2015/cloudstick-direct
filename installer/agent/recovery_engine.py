@@ -144,6 +144,29 @@ class RecoveryEngine:
                     "REPAIR_ALREADY_VERIFIED",
                 )
 
+            attempt_events = [
+                event["code"]
+                for event in events
+                if event["code"] in {
+                    "RETRY_RESERVED",
+                    "REPAIR_STARTED",
+                    "REPAIR_FAILED",
+                    "REPAIR_VERIFIED",
+                }
+            ]
+
+            if (
+                attempt_events
+                and attempt_events[-1] in {
+                    "RETRY_RESERVED",
+                    "REPAIR_STARTED",
+                }
+            ):
+                return self.report(
+                    operation_id,
+                    "INTERRUPTED_REPAIR_REVIEW_REQUIRED",
+                )
+
             failure = self.latest_failure(
                 operation_id
             )
@@ -180,77 +203,76 @@ class RecoveryEngine:
                     reason,
                 )
 
-            for _ in range(remaining):
 
-                try:
-                    ready = (
-                        handler.preflight()
-                        is True
-                    )
-                except Exception:
-                    ready = False
-
-                if not ready:
-                    self.store.record_recovery(
-                        operation_id,
-                        component,
-                        "REPAIR_BLOCKED",
-                    )
-
-                    return self.report(
-                        operation_id,
-                        "REPAIR_BLOCKED",
-                        component,
-                        reason,
-                    )
-
-                self.store.reserve_retry(
-                    operation_id
+            try:
+                ready = (
+                    handler.preflight()
+                    is True
                 )
+            except Exception:
+                ready = False
 
+            if not ready:
                 self.store.record_recovery(
                     operation_id,
                     component,
-                    "REPAIR_STARTED",
+                    "REPAIR_BLOCKED",
                 )
 
-                try:
-                    handler.repair()
-
-                    verified = (
-                        handler.verify()
-                        is True
-                    )
-
-                except Exception:
-                    # Never record raw exception text.
-                    verified = False
-
-                if verified:
-                    self.store.record_recovery(
-                        operation_id,
-                        component,
-                        "REPAIR_VERIFIED",
-                    )
-
-                    return self.report(
-                        operation_id,
-                        "REPAIR_VERIFIED",
-                        component,
-                        reason,
-                    )
-
-                self.store.record_recovery(
-                    operation_id,
-                    component,
-                    "REPAIR_FAILED",
-                )
-
-                # Do not repeat a potentially partially
-                # applied repair without fresh review.
                 return self.report(
                     operation_id,
-                    "REPAIR_FAILED_REVIEW_REQUIRED",
+                    "REPAIR_BLOCKED",
                     component,
                     reason,
                 )
+
+            self.store.reserve_retry(
+                operation_id
+            )
+
+            self.store.record_recovery(
+                operation_id,
+                component,
+                "REPAIR_STARTED",
+            )
+
+            try:
+                handler.repair()
+
+                verified = (
+                    handler.verify()
+                    is True
+                )
+
+            except Exception:
+                # Never record raw exception text.
+                verified = False
+
+            if verified:
+                self.store.record_recovery(
+                    operation_id,
+                    component,
+                    "REPAIR_VERIFIED",
+                )
+
+                return self.report(
+                    operation_id,
+                    "REPAIR_VERIFIED",
+                    component,
+                    reason,
+                )
+
+            self.store.record_recovery(
+                operation_id,
+                component,
+                "REPAIR_FAILED",
+            )
+
+            # Do not repeat a potentially partially
+            # applied repair without fresh review.
+            return self.report(
+                operation_id,
+                "REPAIR_FAILED_REVIEW_REQUIRED",
+                component,
+                reason,
+            )
