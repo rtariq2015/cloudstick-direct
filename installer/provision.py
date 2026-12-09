@@ -301,6 +301,8 @@ def prepare(manifest,origin,shared_folder='qualification'):
     # Check again immediately before persistent changes; a second attempt
     # refuses the exclusive marker directory even if the first is interrupted.
     need(ready_for_prepare(check_host(manifest)),'Fresh-device state changed')
+    detached(allow_no_udc=True)
+    need(not Path('/sys/module/g_mass_storage').exists(),'Mass-storage gadget became active')
     (ROOT/MARKER).mkdir(mode=0o700); syncdir((ROOT/MARKER).parent)
     journal(ROOT,'PREPARING',activation_enabled=False)
     try:

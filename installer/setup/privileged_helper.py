@@ -65,9 +65,15 @@ def verify_trusted_tree():
             path.lstat(), directory=True
         )
 
+    def traversal_error(error):
+        raise InstallationBlocked(
+            "Trusted directory inspection failed"
+        ) from error
+
     for directory, dirs, files in os.walk(
         TRUSTED_ROOT,
         followlinks=False,
+        onerror=traversal_error,
     ):
         parent = Path(directory)
 
