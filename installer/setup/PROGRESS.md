@@ -361,3 +361,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Privileged execution and recovery integration unqualified.
 - Account activation and graphical authorization pending.
 - Production deployment not approved.
+
+## Integrated local installation recovery
+
+- Persistent checkpoints connected to installation sequence.
+- Installation stage recorded before execution.
+- Successful and failed operations recorded.
+- Failure handling tested at all four local stages.
+- Repeated installation blocked.
+- Automatic resume and rollback remain disabled.
+- Production execution and power-loss qualification pending.

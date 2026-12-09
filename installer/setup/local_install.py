@@ -8,6 +8,10 @@ import subprocess
 from pathlib import Path
 
 from engine import inspect_host
+from recovery import (
+    save_checkpoint,
+    load_checkpoint,
+)
 from dependencies import inspect_dependencies
 from executor import check_authorization
 from privileged_helper import verify_trusted_tree
@@ -42,6 +46,45 @@ def run_sequence(
     tailscale_step()
     prepare_step(folder)
     commission_step()
+
+
+def run_checkpointed_sequence(
+    directory,
+    folder,
+    dependency_step,
+    tailscale_step,
+    prepare_step,
+    commission_step,
+):
+    if load_checkpoint(directory) is not None:
+        raise LocalInstallBlocked(
+            "Previous installation checkpoint exists. "
+            "Review required before continuing."
+        )
+
+    stages = (
+        ("dependencies", dependency_step),
+        ("tailscale", tailscale_step),
+        ("prepare", lambda: prepare_step(folder)),
+        ("commission", commission_step),
+    )
+
+    for stage, operation in stages:
+        save_checkpoint(
+            directory, stage, "IN_PROGRESS"
+        )
+
+        try:
+            operation()
+        except BaseException:
+            save_checkpoint(
+                directory, stage, "FAILED"
+            )
+            raise
+
+        save_checkpoint(
+            directory, stage, "COMPLETED"
+        )
 
 
 def verify_core_readiness():
@@ -153,7 +196,48 @@ def install_local(folder):
 
     provision["detached"](allow_no_udc=True)
 
-    run_sequence(
+    checkpoint = Path(
+        "/var/lib/cloudstick-installer-state"
+    )
+
+    parent = checkpoint.parent
+
+    for path in (
+        Path("/"),
+        Path("/var"),
+        parent,
+    ):
+        info = path.lstat()
+
+        if (
+            not stat.S_ISDIR(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & 0o022
+        ):
+            raise LocalInstallBlocked(
+                "Unsafe recovery directory parent"
+            )
+
+    if os.path.lexists(checkpoint):
+        raise LocalInstallBlocked(
+            "Previous installation state exists. "
+            "Local review required."
+        )
+
+    checkpoint.mkdir(mode=0o700)
+
+    fd = os.open(
+        parent,
+        os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+    )
+
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+    run_checkpointed_sequence(
+        checkpoint,
         folder,
         install_packages,
         install_missing_tailscale,

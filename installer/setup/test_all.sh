@@ -151,6 +151,9 @@ python3 -B installer/setup/local_install.py self-test
 echo "===== LOCAL INSTALLATION DISPATCH ====="
 python3 -B installer/setup/test_local_dispatch.py
 
+echo "===== INTEGRATED INSTALLATION RECOVERY ====="
+python3 -B installer/setup/test_install_recovery.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
