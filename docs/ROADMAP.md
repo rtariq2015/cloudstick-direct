@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-09T23:12:25.221023Z — Step148A-Live additional investigation boundary
+
+New owner-authorized read-only connectivity investigation completed with bounded local/target-network diagnostics and zero additional SSH attempts. Target remains unreachable at recorded routes; original enrollment/dashboard qualification stays blocked. Current endpoint or router/Pi-local evidence is next; no automatic unchanged retries, repair, merge, deployment or Step148B. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T22:58:51.613561Z — Step148A-Live stops after two transport failures
 
 Laptop-only approved context recovery completed. Live enrollment and monitoring qualification remain blocked by device reachability, with two failed distinct routes retained. Obtain a confirmed availability change and newly bounded target attempts before continuing the original read-only scope. No Step148B, merge, Pi service/network repair or deployment. See [report](MANAGER-LIVE-QUALIFICATION.json).

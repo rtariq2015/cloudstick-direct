@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-09T23:12:25.221023Z — LIVE-NET-01 — failure layer verified, Pi-side cause unproven
+
+The laptop agent and local routing are available. The recorded Pi LAN address has FAILED neighbor resolution, and the private route has an offline matching peer plus TSMP timeout. Dedicated local hostname lookup also timed out. No new address is established; DHCP change, isolation and Pi link/client conditions remain alternatives requiring router/Pi-local evidence. No SSH-authentication defect or powered-off conclusion follows. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T22:58:51.613561Z — LIVE-AUTH-01 local resolution; LIVE-NET-01 remains
 
 The stale laptop agent registration is resolved and readiness reports ready. Pi authentication is still untested because the private route timed out and the previously configured local route returned no route to host. No current Pi health, readings or configuration conclusions follow. Two failed target operations are exhausted; no automatic retry or repair. See [report](MANAGER-LIVE-QUALIFICATION.json).

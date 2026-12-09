@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "milestone": "148A-Live",
-  "updated_at": "2026-12-09T22:58:51.613561Z",
-  "status": "BLOCKED_NETWORK_UNREACHABLE",
+  "updated_at": "2026-12-09T23:12:25.221023Z",
+  "status": "BLOCKED_TARGET_UNREACHABLE_DIAGNOSED",
   "repository": "rtariq2015/cloudstick-direct",
   "branch": "rtariq2015/cloudstick-direct-manager",
-  "verified_baseline": "7a546e8286901409ef7923d6d34802ca0c25dcc4",
-  "scope": "Owner-authorized real-device enrollment and bounded read-only qualification. Laptop agent context recovered with explicit approval; two distinct transport failures prevented SSH sessions, enrollment and measurement. Further target calls stopped.",
+  "verified_baseline": "8454e7bd2476fa9015e31ddef70a612770dc3dfa",
+  "scope": "One explicitly owner-authorized additional bounded connectivity investigation, performed before any repeated SSH command. Local readiness/trust/routes were checked and network path probes failed. No new viable endpoint or SSH session was obtained; original read-only enrollment and monitoring remain unperformed.",
   "local_readiness": {
     "command": "python3 -B tools/ssh_context.py --check",
     "command_exit": 0,
@@ -20,15 +20,23 @@
     "recovery": "Owner explicitly approved switching the saved laptop context to its already-running standard desktop agent. Backed-up single user-manager SSH_AUTH_SOCK value updated and verified. No agent/service start or restart, key addition/unlock, SSH configuration change, password handling or Pi operation.",
     "registration_backup_preserved_privately": true,
     "private_paths_or_identifiers_published": false,
-    "qualification_limit": "Loaded local identities and ready context do not establish successful Pi authentication."
+    "qualification_limit": "Loaded local identities and ready context do not establish successful Pi authentication.",
+    "latest_observation": {
+      "result": {
+        "status": "ready",
+        "source": "user_manager",
+        "identity_count": 5
+      },
+      "time_semantics": "Observed in this collection before network commands; individual readiness UTC not instrumented. Collection recorded at 2026-12-09T23:07:24.579241+00:00"
+    }
   },
   "requested_qualification": {
-    "pi_identity_and_independent_trust_verification": "EXISTING_TRUST_RECORDS_LOCATED; CURRENT_REMOTE_IDENTITY_NOT_VERIFIED",
+    "pi_identity_and_independent_trust_verification": "Existing trust anchors verified locally; current remote identity not verified.",
     "hostname_local_ip_private_ip_public_host_key_fingerprint": "NOT_COLLECTED",
     "manager_enrollment_and_route_registration": "NOT_PERFORMED",
-    "ssh_key_authentication": "NOT_REACHED: both transports failed before authentication",
-    "local_wifi_route": "FAILED_NO_ROUTE_TO_HOST on previously configured local address; current interface not verified",
-    "private_tailscale_route": "FAILED_CONNECT_TIMEOUT",
+    "ssh_key_authentication": "NOT_REACHED: agent ready, target network paths unavailable.",
+    "local_wifi_route": "Recorded address has valid laptop on-link route but FAILED neighbor resolution and no ICMP response; current Pi interface/address not verified.",
+    "private_tailscale_route": "Local client Running/online; recorded Pi peer offline with unchanged address; one Tailscale-level probe timed out.",
     "actual_devices_and_overview": "NOT_QUALIFIED",
     "cpu_ram_storage_temperature_uptime_environment": "NOT_MEASURED",
     "website_usb_filen_refresh_guardian_maintenance_ssh_tailscale_status": "NOT_COLLECTED",
@@ -39,18 +47,16 @@
     {
       "id": "LIVE-AUTH-01",
       "status": "RESOLVED_LOCAL_CONTEXT_ONLY",
-      "category": "Stale laptop agent registration",
-      "owner_approved_recovery": true,
       "manager_defect_established": false
     },
     {
       "id": "LIVE-NET-01",
-      "status": "BLOCKED",
-      "category": "Both authorized device routes unreachable before SSH authentication",
+      "status": "NETWORK_REACHABILITY_BLOCKER_CONFIRMED",
       "manager_defect_established": false,
-      "remote_authentication_failure_established": false,
-      "connection_attempts": 2,
-      "attempt_budget_exhausted": true
+      "pi_authentication_failure_established": false,
+      "previous_failed_ssh_attempts": 2,
+      "additional_ssh_attempts": 0,
+      "pi_side_root_cause": "UNPROVEN"
     }
   ],
   "corrections": [
@@ -74,39 +80,59 @@
       "evidence": "MANAGER-DEVICE-INTEGRATION.json",
       "scope": "Synthetic/local Step148A evidence only; not live qualification."
     },
-    "report_checks": "Public-status renderer, whitespace and coordinator exact-field/privacy checks passed. Independent report check found three stale current sentences, corrected in one copy-only pass; its formal BLOCKED verdict remains and no reacceptance is claimed."
+    "report_checks": "Renderer, exact current/historical observation consistency, eight-path manifest, whitespace and coordinator privacy checks passed. Initial diagnostic-causality/privacy review PASS; historical-copy finding corrected1/2. Confirmation incomplete due reviewer path transcription error; no independent reacceptance or additional loop claimed. No new application tests for unchanged source."
   },
   "independent_review": {
-    "status": "BLOCKED_BEFORE_COORDINATOR_COPY_CORRECTION",
-    "scope": "Updated report accuracy/privacy only; no code, live, actual visual or hardware acceptance.",
-    "model": "gpt-6-luna",
-    "effort": "low",
+    "diagnostic_evidence_causality": "PASS",
+    "privacy": "PASS",
+    "report_accuracy_before_correction": "BLOCKED",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
     "sandbox": "read-only",
     "approval_policy": "never",
     "integrations_and_nested_agents": "disabled",
-    "started_at": "2026-12-09T22:59:39.528348+00:00",
-    "finished_at": "2026-12-09T23:00:07.469977+00:00",
+    "started_at": "2026-12-09T23:13:43.203972+00:00",
+    "finished_at": "2026-12-09T23:15:20.763861+00:00",
     "actual_exit_code": 0,
-    "reviewed_manifest_sha256": "ede999259245560967c2d7757a1a63e7b66589b6a5ffecfdb8ff3e0ac6a86b16",
-    "findings": [
-      "Current scope still said stopped at agent readiness.",
-      "Current screenshot reason still said before contact.",
-      "Current status deployed-equivalence sentence still said no target contact."
-    ],
-    "privacy_result": "No new-public private endpoint, identity, key/fingerprint, credential or socket path found; eight path/hash identities matched.",
-    "coordinator_resolution": {
-      "status": "THREE_EXACT_STALE_STATEMENTS_CORRECTED",
-      "corrective_attempt": 1,
-      "maximum_per_issue": 2,
-      "method": "Only the three identified current strings corrected to two failed transports, zero sessions/remote commands, and no deployed equivalence; dated original phase preserved. Review receipt recorded.",
-      "independent_reacceptance_claimed": false,
-      "further_review_launched": false
+    "reviewed_manifest_sha256": "ab3e5d90dd89d1899202320616fbbbce9fb02d417d926830f1931c07236554f0",
+    "finding": "Historical22:58 phase acquired current23:07 latest_observation through shared draft data; remove only that historical field.",
+    "coordinator_correction": {
+      "attempt": 1,
+      "limit": 2,
+      "historical_field_removed": true,
+      "current_observation_retained": true,
+      "formal_original_verdict_retained": true
     },
-    "publication_disposition": "Owner-authorized factual reporting update after exact nonfunctional copy corrections; formal BLOCKED verdict retained. Existing reporting-only rule does not require a repetitive review cycle. No final independent acceptance or live qualification claimed."
+    "confirmation": {
+      "status": "INCOMPLETE_REVIEWER_WRONG_EVIDENCE_PATH",
+      "formal_report_accuracy_verdict": "BLOCKED",
+      "formal_privacy_verdict": "BLOCKED_NOT_ASSESSABLE",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "sandbox": "read-only",
+      "approval_policy": "never",
+      "started_at": "2026-12-09T23:17:25.255496+00:00",
+      "finished_at": "2026-12-09T23:17:43.065261+00:00",
+      "actual_exit_code": 0,
+      "cause": "Reviewer omitted the date suffix from the supplied evidence-directory path and stopped on missing-directory error without inspecting the exact supplied manifests/report.",
+      "source_reporting_or_privacy_defect_established": false,
+      "independent_reacceptance_claimed": false,
+      "third_review_launched": false
+    },
+    "scope": "New authorized diagnostic evidence and sanitized report only; no code, hardware, actual visual or live dashboard acceptance.",
+    "coordinator_final_verification": {
+      "correct_supplied_evidence_directory_exists": true,
+      "eight_corrected_manifest_hashes_verified": true,
+      "historical_current_time_field_absent": true,
+      "current_observation_retained_and_matches_sanitized_evidence": true,
+      "source_tests_registry_unchanged": true,
+      "privacy_checked_against_private_endpoint_key_and_fingerprint_values": true,
+      "limits": "Initial causal/privacy PASS retains its reviewed scope. Initial report accuracy BLOCKED and incomplete confirmation remain disclosed; no final independent report acceptance or live qualification claimed."
+    }
   },
   "screenshots": {
     "actual_live_captures": 0,
-    "reason": "Both connection attempts failed before an SSH session or enrollment, leaving no populated live dashboard to capture. No substitute fixtures or AI-generated images published as live evidence."
+    "reason": "No successful SSH session or populated live dashboard. No synthetic or AI-generated image substituted for actual device evidence."
   },
   "scope_guards": {
     "pi_connection_attempts": 2,
@@ -123,9 +149,12 @@
     "application_registry_changed": false,
     "manager_source_changed": false,
     "main_merged": false,
-    "step148b_started": false
+    "step148b_started": false,
+    "additional_investigation_ssh_attempts": 0,
+    "current_target_network_probes": 2,
+    "current_auth_agent_or_configuration_changes": false
   },
-  "next_action": "Owner checks that the Pi is powered and connected to its expected network. Stop target calls after the two distinct failed routes; do not restart services, change networking, unlock/add keys or repeat requests automatically. Resume requires a confirmed state change and a newly bounded attempt allowance; prior failures remain recorded.",
+  "next_action": "Obtain a current endpoint or Pi-local/router observation as described in recommended_correction. No further automatic probes against the unchanged unreachable routes. The one newly authorized initial SSH attempt was not consumed; existing identity verification remains mandatory. No Step148B.",
   "publication": {
     "authorized_branch": "rtariq2015/cloudstick-direct-manager",
     "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
@@ -173,6 +202,100 @@
         "required_corrections": [],
         "post_review_reporting_changes": "Only this review receipt and an explicit non-instrumented observation-time qualifier were added; qualification facts unchanged."
       }
+    },
+    {
+      "updated_at": "2026-12-09T22:58:51.613561Z",
+      "status": "BLOCKED_NETWORK_UNREACHABLE",
+      "scope": "Owner-authorized real-device enrollment and bounded read-only qualification. Laptop agent context recovered with explicit approval; two distinct transport failures prevented SSH sessions, enrollment and measurement. Further target calls stopped.",
+      "local_readiness": {
+        "command": "python3 -B tools/ssh_context.py --check",
+        "command_exit": 0,
+        "allowlisted_result": {
+          "identity_count": 5,
+          "source": "user_manager",
+          "status": "ready"
+        },
+        "verified_at": "2026-12-09T22:51:15.684619+00:00",
+        "resolver_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+        "recovery": "Owner explicitly approved switching the saved laptop context to its already-running standard desktop agent. Backed-up single user-manager SSH_AUTH_SOCK value updated and verified. No agent/service start or restart, key addition/unlock, SSH configuration change, password handling or Pi operation.",
+        "registration_backup_preserved_privately": true,
+        "private_paths_or_identifiers_published": false,
+        "qualification_limit": "Loaded local identities and ready context do not establish successful Pi authentication."
+      },
+      "connection_tests": [
+        {
+          "route": "private_tailscale",
+          "started_at": "2026-12-09T22:54:08.122950+00:00",
+          "finished_at": "2026-12-09T22:54:18.140327+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "connect_timeout",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false
+        },
+        {
+          "route": "previously_configured_local_address",
+          "started_at": "2026-12-09T22:56:27.945514+00:00",
+          "finished_at": "2026-12-09T22:56:31.016249+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "no_route_to_host",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false,
+          "interface_type_limit": "Current Pi Wi-Fi/Ethernet interface could not be verified."
+        }
+      ],
+      "independent_review": {
+        "status": "BLOCKED_BEFORE_COORDINATOR_COPY_CORRECTION",
+        "scope": "Updated report accuracy/privacy only; no code, live, actual visual or hardware acceptance.",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "sandbox": "read-only",
+        "approval_policy": "never",
+        "integrations_and_nested_agents": "disabled",
+        "started_at": "2026-12-09T22:59:39.528348+00:00",
+        "finished_at": "2026-12-09T23:00:07.469977+00:00",
+        "actual_exit_code": 0,
+        "reviewed_manifest_sha256": "ede999259245560967c2d7757a1a63e7b66589b6a5ffecfdb8ff3e0ac6a86b16",
+        "findings": [
+          "Current scope still said stopped at agent readiness.",
+          "Current screenshot reason still said before contact.",
+          "Current status deployed-equivalence sentence still said no target contact."
+        ],
+        "privacy_result": "No new-public private endpoint, identity, key/fingerprint, credential or socket path found; eight path/hash identities matched.",
+        "coordinator_resolution": {
+          "status": "THREE_EXACT_STALE_STATEMENTS_CORRECTED",
+          "corrective_attempt": 1,
+          "maximum_per_issue": 2,
+          "method": "Only the three identified current strings corrected to two failed transports, zero sessions/remote commands, and no deployed equivalence; dated original phase preserved. Review receipt recorded.",
+          "independent_reacceptance_claimed": false,
+          "further_review_launched": false
+        },
+        "publication_disposition": "Owner-authorized factual reporting update after exact nonfunctional copy corrections; formal BLOCKED verdict retained. Existing reporting-only rule does not require a repetitive review cycle. No final independent acceptance or live qualification claimed."
+      },
+      "issues": [
+        {
+          "id": "LIVE-AUTH-01",
+          "status": "RESOLVED_LOCAL_CONTEXT_ONLY",
+          "category": "Stale laptop agent registration",
+          "owner_approved_recovery": true,
+          "manager_defect_established": false
+        },
+        {
+          "id": "LIVE-NET-01",
+          "status": "BLOCKED",
+          "category": "Both authorized device routes unreachable before SSH authentication",
+          "manager_defect_established": false,
+          "remote_authentication_failure_established": false,
+          "connection_attempts": 2,
+          "attempt_budget_exhausted": true
+        }
+      ],
+      "next_action": "Owner checks that the Pi is powered and connected to its expected network. Stop target calls after the two distinct failed routes; do not restart services, change networking, unlock/add keys or repeat requests automatically. Resume requires a confirmed state change and a newly bounded attempt allowance; prior failures remain recorded."
     }
   ],
   "connection_tests": [
@@ -212,6 +335,110 @@
     "method": "Existing local Tailscale daemon status only; no configuration change",
     "matching_peer_records": 1,
     "peer_reported_online": false,
-    "time_semantics": "Read during this run before the private-route attempt; individual daemon-query UTC time was not instrumented. This is not a current authenticated Pi measurement."
-  }
+    "time_semantics": "Read during this run before the private-route attempt; individual daemon-query UTC time was not instrumented. This is not a current authenticated Pi measurement.",
+    "record_semantics": "Historical local daemon lookup before the prior private-route SSH attempt; fresh observations are in additional_connectivity_investigation.observations.tailscale_status."
+  },
+  "additional_connectivity_investigation": {
+    "owner_authorization": "Owner confirmed Pi power/normal network and explicitly authorized one additional read-only investigation after commit8454e7bd2476fa9015e31ddef70a612770dc3dfa.",
+    "authorization_time_semantics": "Owner chat authorization; recorded privately before diagnostic effects.",
+    "prior_failed_ssh_operations_preserved": 2,
+    "new_ssh_attempt_allowance": 1,
+    "new_ssh_attempts_used": 0,
+    "why_ssh_was_not_repeated": "Fresh specific-target network checks still failed and no replacement address was discovered. Repeating the same SSH commands would not test a newly viable route.",
+    "observations": {
+      "laptop_ssh_agent": {
+        "result": {
+          "status": "ready",
+          "source": "user_manager",
+          "identity_count": 5
+        },
+        "time_semantics": "Observed in this collection before network commands; individual readiness UTC not instrumented. Collection recorded at 2026-12-09T23:07:24.579241+00:00"
+      },
+      "trusted_ssh_configuration": {
+        "old_standard_client_reference_retained": true,
+        "private_and_local_records_match_existing_ed25519_anchor": true,
+        "unknown_host_auto_trust": false,
+        "identity_agent_override_in_user_config": false,
+        "current_server_key_verified": false,
+        "observation_window": {
+          "started_at": "2026-12-09T23:07:19.572431+00:00",
+          "finished_at": "2026-12-09T23:07:19.578498+00:00"
+        }
+      },
+      "tailscale_status": {
+        "observed_at": "2026-12-09T23:07:19.574217+00:00",
+        "backend_state": "Running",
+        "laptop_reported_online": true,
+        "matching_record_count": 1,
+        "recorded_pi_peer_reported_online": false,
+        "recorded_private_address_changed": false,
+        "peer_key_expiry_in_future": true,
+        "last_seen_age_greater_than_six_hours_at_query": true,
+        "limits": "Existing local daemon/network-map observation, not authenticated current Pi state. The peer address in this record is unchanged; another unknown device identity is not substituted."
+      },
+      "hostname_resolution": {
+        "bare_name_observed_at": "2026-12-09T23:07:19.575069+00:00",
+        "bare_name_resolves_to_same_private_record": true,
+        "specific_local_hostname_lookup": "No result within five-second bound via NSS; dedicated Avahi resolver also timed out.",
+        "local_avahi_daemon_active": true,
+        "dedicated_lookup_started_at": "2026-12-09T23:08:35.655726+00:00",
+        "dedicated_lookup_finished_at": "2026-12-09T23:08:40.661495+00:00",
+        "current_local_address_discovered": false,
+        "local_address_change_confirmed": false,
+        "limits": "Timeout does not prove absence of a hostname advertisement or establish a new address."
+      },
+      "local_route": {
+        "observed_at": "2026-12-09T23:07:19.570517+00:00",
+        "route_exists": true,
+        "route_is_on_link_without_gateway": true,
+        "recorded_lan_address_on_laptop_active_wireless_subnet": true,
+        "neighbor_state": "FAILED",
+        "neighbor_observed_at": "2026-12-09T23:07:19.572228+00:00",
+        "interpretation": "The laptop has an on-link route, but neighbor resolution for the recorded Pi address failed. This explains the earlier no-route-to-host transport error without establishing the Pi-side cause."
+      },
+      "private_route": {
+        "observed_at": "2026-12-09T23:07:19.572410+00:00",
+        "route_exists_via_tailscale_interface": true
+      },
+      "bounded_network_probes": {
+        "tailscale_tsmp": {
+          "started_at": "2026-12-09T23:08:35.655049+00:00",
+          "finished_at": "2026-12-09T23:08:38.669213+00:00",
+          "exit": 1,
+          "response_received": false,
+          "timeout": true,
+          "peer_offline_reported": false
+        },
+        "local_icmp": {
+          "started_at": "2026-12-09T23:08:35.655275+00:00",
+          "finished_at": "2026-12-09T23:08:37.659299+00:00",
+          "exit": 1,
+          "response_received": false,
+          "host_unreachable": false,
+          "packet_loss_reported": true
+        },
+        "limits": "One Tailscale-level probe and one ICMP probe; no SSH session, remote command, configuration change or continuous polling."
+      }
+    },
+    "proven_failure_layer": "Target reachability before SSH authentication: local neighbor resolution fails; private peer is reported offline and bounded Tailscale-level probe times out.",
+    "underlying_cause_limit": "Cannot distinguish a changed LAN address, network isolation, Pi wireless/link state, or Pi Tailscale client condition without a current router/Pi-local observation. Owner power/network confirmation is retained as owner-reported evidence; the diagnostics do not prove the Pi is powered off.",
+    "address_change_assessment": {
+      "existing_private_record_address_unchanged": true,
+      "hostname_still_resolves_same_private_record": true,
+      "new_local_address_found": false,
+      "lan_dhcp_address_change": "UNCONFIRMED"
+    },
+    "recommended_correction": "Obtain the current Pi LAN address from the existing router connected-device/DHCP list or a currently working phone SSH connection. Retain the existing host-key anchor when checking a new endpoint. If the recorded address is still current, obtain read-only Pi-local/router evidence about link availability and Tailscale state before proposing any network or service repair. No SSH key change, restart or installation is indicated by the current evidence.",
+    "network_changes": false,
+    "sudo": false,
+    "new_software": false,
+    "pi_remote_commands": 0,
+    "procedure_deviation": {
+      "planned_hostname_query_invocations": 2,
+      "actual_hostname_query_invocations": 3,
+      "details": "Bare-name NSS, local-name NSS and local-name dedicated Avahi queries were made for two target names. Each invocation was bounded to five seconds. The coordinator internal plan allowed two invocations; this count was exceeded by one. No further query, SSH request or configuration change followed. The owner authorized the bounded read-only investigation without a command-count specification.",
+      "further_probe_actions_stopped": true
+    }
+  },
+  "connection_tests_semantics": "The two SSH entries are retained prior failures from commit8454e7bd2476fa9015e31ddef70a612770dc3dfa. This additional investigation added network diagnostics only and used zero new SSH attempts."
 }

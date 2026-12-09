@@ -1207,3 +1207,13 @@ No package installed or authorized.
 - Two target failures retained; no automatic repeats, configuration changes, enrollment, real readings or live screenshots.
 - Manager source/tests unchanged; existing regressions remain historical, not new live acceptance.
 - [Updated sanitized qualification report](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.
+
+## Step148A-Live — additional bounded investigation
+
+- Owner confirmed usual power/network and authorized diagnosis before another SSH command.
+- Agent/trust records valid; local on-link route exists but recorded Pi neighbor resolution FAILED.
+- Matching private peer remains offline with unchanged recorded address; one TSMP and one ICMP probe failed.
+- Specific local hostname lookup timed out; current LAN address or Pi-side root cause remains unknown.
+- Zero new SSH attempts, sessions, remote commands, enrollment, measurements or live screenshots.
+- Prior two failed SSH attempts and all correction/review counters retained. No source or Pi changes.
+- [Sanitized qualification evidence](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.

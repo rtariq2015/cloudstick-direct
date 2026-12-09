@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-09T23:12:25.221023Z — Bounded target reachability cause assessment
+
+Checked existing agent/config/trust, current local routes/neighbors, specific hostname resolution and Tailscale peer/address availability before repeating SSH. Local route exists but neighbor resolution fails; private peer offline with unchanged recorded address. Two bounded path probes failed; no current replacement address found. No source, keys, services, network settings or Pi files changed. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-09T22:58:51.613561Z — Step148A-Live local recovery and two route results
 
 Completed the approved saved-agent registration update using an already-running desktop agent and existing loaded identities; no key addition/unlock or service restart. Two distinct bounded SSH routes failed before authentication. No Pi commands ran. Manager source and registry remain unchanged. See [report](MANAGER-LIVE-QUALIFICATION.json).

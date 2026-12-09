@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-09T23:12:25.221023Z — Additional connectivity investigation completed
+
+Owner confirmed power/network and authorized one additional bounded investigation. Agent and trust records are valid; the recorded local address fails neighbor resolution, the private record remains offline, and TSMP/ICMP received no response. Specific local hostname lookup did not reveal a new address. Obtain a current endpoint from router DHCP/connected devices or a working phone SSH connection; use the existing key anchor. No new SSH attempt was used or unchanged command repeated. See [evidence](MANAGER-LIVE-QUALIFICATION.json). Earlier exhausted-attempt descriptions remain historical.
+
 ## 2026-12-09T22:58:51.613561Z — Laptop recovery complete; target connectivity blocked
 
 Local agent readiness is ready after the owner-approved one-setting recovery. The private route timed out and the existing trusted local route had no route to host. Two target failures are retained; no automatic repeats. Check Pi power/network availability, then use a newly bounded approved attempt allowance. No enrollment, readings or live screenshots yet. See [qualification report](MANAGER-LIVE-QUALIFICATION.json).
