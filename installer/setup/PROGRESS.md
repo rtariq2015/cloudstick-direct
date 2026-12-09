@@ -328,3 +328,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Real installation remains unqualified.
 - Account authentication and Funnel activation pending.
 - Production deployment not approved.
+
+## Protected Tailscale dispatch
+
+- Native Tailscale installation connected to privileged helper.
+- Fixed interpreter and trusted application paths retained.
+- Unauthorized execution rejected.
+- Unexpected arguments rejected.
+- Dispatch tested with mocked execution.
+- Actual package installation and account login remain unqualified.
+- Production deployment not approved.

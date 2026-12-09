@@ -179,6 +179,24 @@ def execute(operation, folder=None):
             "install_packages()",
         ]]
 
+    elif operation == "install-tailscale":
+        if folder is not None:
+            raise InstallationBlocked(
+                "Tailscale installation takes no folder"
+            )
+
+        commands = [[
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import sys; "
+            "sys.path.insert(0, "
+            "'/usr/lib/cloudstick-installer/setup'); "
+            "from tailscale_install import install_tailscale; "
+            "install_tailscale()",
+        ]]
+
     elif operation == "install-core":
         commands = [
             build_command("prepare-device", folder),
@@ -303,6 +321,7 @@ def main():
             "commission-device",
             "install-core",
             "install-dependencies",
+            "install-tailscale",
         ),
     )
 

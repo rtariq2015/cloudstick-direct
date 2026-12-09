@@ -142,6 +142,9 @@ python3 -B installer/setup/tailscale_repository.py self-test
 echo "===== TAILSCALE INSTALLATION ====="
 python3 -B installer/setup/tailscale_install.py self-test
 
+echo "===== TAILSCALE DISPATCH ====="
+python3 -B installer/setup/test_tailscale_dispatch.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 
