@@ -57,5 +57,27 @@ class SequenceTests(unittest.TestCase):
             preview_original_sequence(self.store, self.op)
 
 
+    def test_saved_config_maps_to_fixed_local_commands(self):
+        result = self.preview(shared_folder="QA-Test", enable_tailscale=True,
+                              enable_filen=True, filen_destination="/QA-Backup",
+                              operating_mode="headless")
+        self.assertEqual(result["local_console_core_command"][-5:],
+                         ["install-local", "--shared-folder", "QA-Test",
+                          "--tailscale-mode", "connect"])
+        commands = result["local_console_filen_commands"]
+        self.assertEqual(commands[0][-3:],
+                         ["configure-filen", "--shared-folder", "/QA-Backup"])
+        self.assertEqual([x[-1] for x in commands[1:]],
+                         ["authenticate-filen", "activate-filen"])
+        self.assertTrue(result["mode_change_requires_separate_review"])
+        self.assertFalse(result["public_exposure_authorized"])
+
+    def test_disabled_cloud_options(self):
+        result = self.preview()
+        self.assertEqual(result["local_console_core_command"][-1], "local")
+        self.assertEqual(result["local_console_filen_commands"], [])
+        self.assertFalse(result["mode_change_requires_separate_review"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

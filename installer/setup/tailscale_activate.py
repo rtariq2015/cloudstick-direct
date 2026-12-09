@@ -92,7 +92,14 @@ def login_command():
     ]
 
 
-def select_website_origin():
+def select_website_origin(mode=None):
+    if mode not in (None, "local", "connect"):
+        raise TailscaleActivationBlocked("Invalid Tailscale selection")
+    if mode == "local":
+        # Explicit local-only preference must not invoke account login.
+        print("Local-only website selected")
+        return None
+
     print()
     print("Optional Tailscale remote access preparation")
     print("No public website exposure will be enabled.")
@@ -103,6 +110,10 @@ def select_website_origin():
     ).strip()
 
     if not answer:
+        if mode == "connect":
+            raise TailscaleActivationBlocked(
+                "Requested Tailscale connection was not authorized"
+            )
         print("Local-only website selected")
         return None
 

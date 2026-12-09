@@ -43,7 +43,25 @@ print(json.dumps([name for name, callback in stages]))
     if stages != ["dependencies", "tailscale", "prepare", "commission"]:
         raise ValueError("Unexpected original installer sequence")
 
+    # Fixed local-console commands only. The helper retains all root,
+    # physical console, fresh-host and USB safety checks.
+    prefix = ["/usr/bin/sudo", "/usr/bin/python3", "-I", "-B",
+              "/usr/lib/cloudstick-installer/setup/privileged_helper.py"]
+    mode = "connect" if plan.enable_tailscale else "local"
+    core = prefix + ["install-local", "--shared-folder", plan.shared_folder,
+                     "--tailscale-mode", mode]
+    filen = []
+    if plan.enable_filen:
+        filen = [
+            prefix + ["configure-filen", "--shared-folder", plan.filen_destination],
+            prefix + ["authenticate-filen"],
+            prefix + ["activate-filen"],
+        ]
     return {
+        "local_console_core_command": core,
+        "local_console_filen_commands": filen,
+        "tailscale_mode": mode,
+        "mode_change_requires_separate_review": plan.operating_mode != "preserve",
         "status": "ORIGINAL_SEQUENCE_PREVIEW",
         "operation_id": operation_id,
         "plan_digest": plan.digest(),

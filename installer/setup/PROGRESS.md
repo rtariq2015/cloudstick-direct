@@ -980,3 +980,15 @@ No package installed or authorized.
 - Next integration must resolve real configuration application, bootstrap trust,
   root authorization and hardware qualification, not add another planning layer.
 - Working Pi untouched.
+
+## Step 133 - Explicit local installation configuration
+
+- Existing privileged helper supports an explicit local/connect Tailscale mode.
+- Local-only skips account login; connect still requires native confirmation.
+- Saved plan maps shared folder and cloud choices to fixed local-console commands.
+- Filen remains a separate configure/authenticate/activate sequence; no automatic
+  account access or public Funnel exposure.
+- Desktop/headless change is explicitly flagged for separate review.
+- Ten new tests (eight setup and two agent), full regressions and package checks.
+- Existing console, administrator, host, USB and checkpoint guards retained.
+- No live installation, remote privilege, or operational Raspberry Pi changes.

@@ -136,10 +136,13 @@ def install_missing_tailscale():
     install_tailscale()
 
 
-def prepare_local(folder):
+def prepare_local(folder, tailscale_mode=None):
     verify_core_readiness()
 
-    origin = select_website_origin()
+    origin = (
+        select_website_origin() if tailscale_mode is None
+        else select_website_origin(tailscale_mode)
+    )
 
     verify_core_readiness()
 
@@ -164,7 +167,7 @@ def commission_local():
     )
 
 
-def install_local(folder):
+def install_local(folder, tailscale_mode=None):
     import runpy
 
     if os.geteuid() != 0:
@@ -183,6 +186,9 @@ def install_local(folder):
         raise LocalInstallBlocked(
             "Trusted package location required"
         )
+
+    if tailscale_mode not in (None, "local", "connect"):
+        raise LocalInstallBlocked("Invalid Tailscale selection")
 
     # Validate before making any system changes.
     build_command("prepare", folder=folder)
@@ -278,7 +284,9 @@ def install_local(folder):
         folder,
         install_packages,
         install_missing_tailscale,
-        prepare_local,
+        lambda selected_folder: prepare_local(
+            selected_folder, tailscale_mode
+        ),
         commission_local,
     )
 

@@ -181,7 +181,7 @@ def require_completed_local_installation(
     return record
 
 
-def execute(operation, folder=None):
+def execute(operation, folder=None, tailscale_mode=None):
     if os.geteuid() != 0:
         raise InstallationBlocked(
             "Administrator authorization required"
@@ -193,6 +193,12 @@ def execute(operation, folder=None):
         )
 
     verify_trusted_tree()
+
+    if tailscale_mode is not None and (
+        operation not in ("install-local", "install-core")
+        or tailscale_mode not in ("local", "connect")
+    ):
+        raise InstallationBlocked("Invalid Tailscale selection")
 
     if not sys.stdin.isatty():
         raise InstallationBlocked(
@@ -349,9 +355,12 @@ def execute(operation, folder=None):
             "sys.path.insert(0, "
             "'/usr/lib/cloudstick-installer/setup'); "
             "from local_install import install_local; "
-            "install_local(sys.argv[1])",
+            "install_local(sys.argv[1])" if tailscale_mode is None
+            else "install_local(sys.argv[1], sys.argv[2])",
             folder,
         ]]
+        if tailscale_mode is not None:
+            commands[0].append(tailscale_mode)
 
     else:
         commands = [build_command(operation, folder)]
@@ -500,6 +509,8 @@ def main():
         default=None,
     )
 
+    parser.add_argument("--tailscale-mode", choices=("local", "connect"))
+
     args = parser.parse_args()
 
     if args.operation == "self-test":
@@ -508,6 +519,7 @@ def main():
         execute(
             args.operation,
             args.shared_folder,
+            args.tailscale_mode,
         )
 
 

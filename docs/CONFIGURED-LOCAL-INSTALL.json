@@ -1,0 +1,12 @@
+{
+  "step": 133,
+  "baseline_commit": "f5cd47309b715cf227eca9699c35d171bd9af63a",
+  "new_tests": 10,
+  "explicit_tailscale_mode_local_dispatch": true,
+  "saved_plan_fixed_console_commands": true,
+  "filen_separate_consent_commands": true,
+  "desktop_mode_applied": false,
+  "remote_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}
