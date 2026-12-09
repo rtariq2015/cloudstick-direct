@@ -139,5 +139,102 @@ class ApprovalTests(unittest.TestCase):
             self.assertEqual(sorted(pool.map(attempt, range(2))), [False, True])
 
 
+    def handoff_args(self):
+        raw = canonical(self.data)
+        return dict(
+            operation_id=self.op, approval_raw=raw,
+            approval_signature=self.sign(raw), owner_key=self.owner,
+            publisher_key=self.publisher,
+            device_fingerprint=self.data["device_fingerprint"],
+            received="unused.deb", release_raw=b"fixture",
+            release_signature=b"fixture", expected_version="0.5.0~dev1",
+            expected_commit="a" * 40,
+        )
+
+    def preflight_fixture(self, ready=True):
+        return dict(status="AUTHENTICATED_PREFLIGHT_COMPLETE",
+                    plan_digest=self.plan.digest(),
+                    release_sha256=self.plan.release_sha256,
+                    installation_authorized=False, installation_performed=False,
+                    host={"fresh_prepare_eligible": ready})
+
+    def test_handoff_requires_receipt(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        with patch("install_handoff.preflight") as probe:
+            with self.assertRaises(ApprovalRejected):
+                InstallHandoff(self.store).claim(**self.handoff_args())
+            probe.assert_not_called()
+
+    def test_handoff_revalidates_signature(self):
+        from install_handoff import InstallHandoff
+        self.accept()
+        args = self.handoff_args()
+        args["approval_signature"] = b"invalid"
+        with self.assertRaises(ApprovalRejected):
+            InstallHandoff(self.store).claim(**args)
+
+    def test_handoff_blocks_unready_host(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        self.accept()
+        handoff = InstallHandoff(self.store)
+        with patch("install_handoff.preflight", return_value=self.preflight_fixture(False)):
+            result = handoff.claim(**self.handoff_args())
+        self.assertEqual(result["status"], "HOST_NOT_READY")
+        self.assertFalse(result["handoff_claimed"])
+        with self.store.transaction() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM install_handoffs").fetchone()[0], 0)
+
+    def test_handoff_replay_after_restart(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        self.accept()
+        args = self.handoff_args()
+        with patch("install_handoff.preflight", return_value=self.preflight_fixture()):
+            result = InstallHandoff(self.store).claim(**args)
+            self.assertTrue(result["handoff_claimed"])
+            self.assertFalse(result["installation_authorized"])
+            self.assertEqual(self.store.get(self.op)["state"], "QUEUED")
+            with self.assertRaises(ApprovalRejected):
+                InstallHandoff(OperationStore(self.store.directory)).claim(**args)
+
+    def test_handoff_mismatched_preflight(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        self.accept()
+        report = self.preflight_fixture()
+        report["plan_digest"] = "b" * 64
+        with patch("install_handoff.preflight", return_value=report):
+            with self.assertRaises(ApprovalRejected):
+                InstallHandoff(self.store).claim(**self.handoff_args())
+
+    def test_handoff_expiry_during_preflight(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        self.accept()
+        args = self.handoff_args()
+        now = int(time.time())
+        with patch("install_handoff.time.time", side_effect=[now, self.data["expires"]]):
+            with patch("install_handoff.preflight", return_value=self.preflight_fixture()):
+                with self.assertRaises(ApprovalRejected):
+                    InstallHandoff(self.store).claim(**args)
+
+    def test_handoff_concurrent_claim(self):
+        from install_handoff import InstallHandoff
+        from unittest.mock import patch
+        self.accept()
+        handoff = InstallHandoff(self.store)
+        args = self.handoff_args()
+        def attempt(_):
+            try:
+                return handoff.claim(**args)["handoff_claimed"]
+            except ApprovalRejected:
+                return False
+        with patch("install_handoff.preflight", return_value=self.preflight_fixture()):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                self.assertEqual(sorted(pool.map(attempt, range(2))), [False, True])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

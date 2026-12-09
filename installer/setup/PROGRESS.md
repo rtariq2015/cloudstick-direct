@@ -928,3 +928,17 @@ No package installed or authorized.
   binding, fresh preflight reconciliation and consumption at the privileged
   execution boundary remain required. Existing console guards unchanged.
 - No installation or operational Pi changes.
+
+## Step 129 - Durable signed installation handoff
+
+- Revalidate signed approval and saved receipt before actual package preflight.
+- Recheck plan, expiry, operation and target identity before atomic claim.
+- Reject unready laptop with actual Debian package and two real signatures.
+- Seven additional approval/handoff tests and one real integration test.
+- Successful claim path tested only with synthetic readiness.
+- Claim is durable but does not change the operation state or grant privilege.
+- Existing physical-console safeguards unchanged.
+- No automatic execution after claim or interruption.
+- Production trust, device identity source, root-owned custody, runtime
+  reconciliation, real installation handlers and background worker still pending.
+- No operational Raspberry Pi changes.

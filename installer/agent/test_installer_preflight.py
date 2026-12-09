@@ -98,5 +98,39 @@ class Integration(unittest.TestCase):
                 self.call()
 
 
+    def test_real_approved_handoff_blocks_laptop(self):
+        import secrets
+        import time
+        from install_approval import ApprovalLedger, NAMESPACE as OWNER_NAMESPACE
+        from install_handoff import InstallHandoff
+
+        key = self.root / "owner-key"
+        subprocess.run(["/usr/bin/ssh-keygen", "-q", "-t", "ed25519",
+                        "-N", "", "-f", str(key)], check=True, timeout=15)
+        owner = " ".join(key.with_suffix(".pub").read_text().split()[:2])
+        now = int(time.time())
+        fingerprint = "SHA256:" + "B" * 43
+        approval = canonical(dict(
+            schema=1, action="INSTALL", operation_id=self.op,
+            device_fingerprint=fingerprint, plan_digest=self.plan.digest(),
+            release_sha256=self.plan.release_sha256, nonce=secrets.token_hex(16),
+            issued=now - 1, expires=now + 300,
+        ))
+        signature = subprocess.run(
+            ["/usr/bin/ssh-keygen", "-Y", "sign", "-f", str(key),
+             "-n", OWNER_NAMESPACE], input=approval, capture_output=True,
+            check=True, timeout=15,
+        ).stdout
+        ApprovalLedger(self.store).accept(
+            self.op, approval, signature, owner, self.key, fingerprint)
+        result = InstallHandoff(self.store).claim(
+            self.op, approval, signature, owner, self.key, fingerprint,
+            self.received, self.raw, self.sig, "0.5.0~dev1", COMMIT)
+        self.assertEqual(result["status"], "HOST_NOT_READY")
+        self.assertFalse(result["handoff_claimed"])
+        self.assertFalse(result["installation_authorized"])
+        self.assertEqual(self.store.get(self.op)["state"], "QUEUED")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
