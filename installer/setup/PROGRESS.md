@@ -836,3 +836,28 @@ Authenticated release verification, secure transfer,
 remote execution integration, recovery continuation,
 complete deployed application reconciliation,
 dependency mode separation and physical qualification.
+
+## Step 125 - Authenticated release verification
+
+- OpenSSH Ed25519 signature verification.
+- Canonical release manifests.
+- Independently supplied trusted public key.
+- Strict release identity verification.
+- Streaming package integrity verification reused.
+- Authenticated package staging integrated.
+- Seventeen focused authentication tests.
+- Actual Step 124 Debian package exercised.
+- Disposable signing keys only.
+- Full laptop regression suite executed.
+- No permanent trust key provisioned.
+- No production release published.
+- No package installation performed.
+- No operational Raspberry Pi changes.
+
+Remaining:
+Permanent publisher trust provisioning,
+signed release construction and publication,
+rollback protection, package rebuild with
+authentication module, secure remote transfer,
+privileged execution custody and authorization,
+and physical Raspberry Pi qualification.
