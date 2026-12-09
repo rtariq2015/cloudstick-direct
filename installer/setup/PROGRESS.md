@@ -130,3 +130,15 @@ Previous verified GitHub checkpoint: 8951d20.
 - No account credentials created or stored.
 - Real profile creation as the Pi user remains pending.
 - Authentication and backup activation remain pending.
+
+## Native Filen authentication
+
+- Native interactive authentication command constructed.
+- No passwords passed through command arguments.
+- Credential environment inheritance prevented.
+- Authentication file ownership and permissions checked.
+- Unsafe symbolic links and empty files rejected.
+- Noninteractive identity verification command prepared.
+- Real account authentication remains pending.
+- Cloud access verification remains pending.
+- No real credentials collected or stored.
