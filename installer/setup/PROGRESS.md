@@ -801,3 +801,17 @@ Previous verified GitHub checkpoint: 8951d20.
 - Remaining limitations documented.
 - No production payload changes.
 - No operational Raspberry Pi changes.
+
+## Step 123 - Application reconciliation
+
+- Original selected source inventory compared.
+- Installer payload checksums verified.
+- Retired source entries accounted for.
+- Component source evidence documented.
+- Systemd service inventory generated.
+- Declared package dependencies inventoried.
+- Static Python imports inventoried.
+- Full regression suite executed.
+- Live deployed environment parity remains pending.
+- No production application payload changes.
+- No operational Raspberry Pi changes.
