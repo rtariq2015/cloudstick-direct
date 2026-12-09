@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+
+echo "===== PAYLOAD INTEGRITY ====="
+python3 -B installer/install.py verify
+
+echo "===== PROVISIONING ====="
+python3 -B installer/test_provision.py
+
+echo "===== CONFIGURATION ====="
+python3 -B installer/setup/wizard.py --self-test
+
+echo "===== COMPATIBILITY ====="
+python3 -B installer/setup/engine.py self-test
+
+echo "===== DEPENDENCIES ====="
+python3 -B installer/setup/dependencies.py self-test
+
+echo "===== EXECUTOR ====="
+python3 -B installer/setup/executor.py self-test
+
+echo "===== WORKFLOW ====="
+python3 -B installer/setup/workflow.py self-test
+
+echo "===== PACKAGE INSTALLATION ====="
+python3 -B installer/setup/package_install.py self-test
+
+echo "===== ADMINISTRATOR BOUNDARY ====="
+python3 -B installer/setup/admin.py self-test
+
+echo "===== GRAPHICAL INTEGRATION ====="
+
+xvfb-run -a python3 -B - <<'PY'
+import sys
+sys.path.insert(0, "installer/setup")
+
+import tkinter as tk
+from wizard import Wizard, PAGES
+
+root = tk.Tk()
+
+try:
+    app = Wizard(root)
+
+    for i, page in enumerate(PAGES):
+        app.index = i
+        app.render()
+        root.update()
+        print("PASS: " + page)
+
+    app.index = 0
+    app.render()
+
+    for i in range(1, len(PAGES)):
+        app.next()
+        root.update()
+        assert app.index == i
+
+    print("PASS: Forward navigation")
+
+    app.run_simulation()
+
+    assert app.simulation_result["simulation_completed"]
+    assert not app.simulation_result["installation_performed"]
+    assert len(app.simulation_result["results"]) == 19
+    assert float(app.install_progress["value"]) == 100
+
+    print("PASS: Complete graphical simulation")
+
+    app.remote.set(False)
+    app.filen.set(False)
+    app.run_simulation()
+
+    assert len(app.simulation_result["results"]) == 11
+
+    print("PASS: Optional components")
+
+    for i in range(len(PAGES)-2, -1, -1):
+        app.back()
+        root.update()
+        assert app.index == i
+
+    print("PASS: Backward navigation")
+
+finally:
+    root.destroy()
+PY
+
+echo "===== GIT VALIDATION ====="
+git diff --check
+
+echo "========================================"
+echo "SUCCESS: Consolidated installer checks passed"
+echo "No installation operations performed"
+echo "========================================"
