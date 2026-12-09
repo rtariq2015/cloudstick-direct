@@ -103,6 +103,9 @@ python3 -B installer/setup/filen_install.py self-test
 echo "===== FILEN BACKUP SERVICE ====="
 python3 -B installer/setup/filen_service.py self-test
 
+echo "===== FILEN DEPLOYMENT ====="
+python3 -B installer/setup/filen_deploy.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

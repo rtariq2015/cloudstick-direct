@@ -110,3 +110,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - GUI and service destination validation unified.
 - Actual service activation and authentication remain pending.
 - Mount-loss and physical backup qualification remain pending.
+
+## Verified Filen executable deployment
+
+- Actual executable deployment tested in disposable storage.
+- Installed executable integrity verified.
+- Executable permissions verified.
+- Existing installation protected.
+- Modified executable rejected.
+- Protected system installation and authentication pending.
+- No production device modified.
