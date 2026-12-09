@@ -112,6 +112,9 @@ python3 -B installer/setup/filen_profile.py self-test
 echo "===== FILEN AUTHENTICATION ====="
 python3 -B installer/setup/filen_auth.py self-test
 
+echo "===== TAILSCALE INTEGRATION ====="
+python3 -B installer/setup/tailscale_setup.py self-test
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

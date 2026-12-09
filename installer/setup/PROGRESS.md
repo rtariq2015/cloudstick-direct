@@ -154,3 +154,13 @@ Previous verified GitHub checkpoint: 8951d20.
 - Native authentication commands prepared.
 - Production installation and activation remain disabled.
 - Mount-loss, real authentication and backup qualification pending.
+
+## Tailscale integration
+
+- Native Tailscale status inspection implemented.
+- Connection and login state detection implemented.
+- DNS hostname validation implemented.
+- Existing Serve and Funnel configuration inspection implemented.
+- Private network identifiers excluded from status reports.
+- No existing tunnel configuration modified.
+- Guided authorization and remote website activation pending.
