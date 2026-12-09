@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-VERSION="0.4.0~dev1"
+VERSION="0.5.0~dev1"
 OUTPUT="${HOME}/CloudStick-Builds"
 
 WORK="$(mktemp -d)"
@@ -29,10 +29,27 @@ cp installer/provision.py "$APP/"
 cp installer/manifest.json "$APP/"
 cp -a installer/payload "$APP/"
 
-mkdir -p "$APP/setup"
+mkdir -p "$APP/setup" \
+    "$APP/manager" \
+    "$APP/agent"
 
 cp installer/setup/*.py "$APP/setup/"
 cp installer/setup/PROGRESS.md "$APP/setup/"
+
+# Include the development manager and agent.
+# Their presence does not enable remote installation.
+
+for component in manager agent
+do
+    for source in installer/"$component"/*.py
+    do
+        case "$(basename "$source")" in
+            test_*) continue ;;
+        esac
+
+        cp "$source" "$APP/$component/"
+    done
+done
 
 echo "===== PACKAGE METADATA ====="
 
@@ -44,9 +61,10 @@ Priority: optional
 Architecture: all
 Depends: python3, python3-tk
 Maintainer: CloudStick Direct Project
-Description: CloudStick Direct graphical setup development preview
- Graphical configuration and compatibility inspection.
- Local-console installation candidate; production use unqualified.
+Description: CloudStick Direct integrated installer development preview
+ Original CloudStick payload, graphical setup, remote manager
+ and persistent operation agent development modules.
+ Remote installation and production use remain unqualified.
 EOF
 
 cat > "$PKG/usr/bin/cloudstick-setup" <<'EOF'
@@ -83,6 +101,37 @@ EOF
 
 chmod 0755 "$PKG/usr/bin/cloudstick-setup"
 chmod 0644 "$PKG/DEBIAN/control"
+
+# Normalize package permissions so a private
+# development umask does not create inaccessible
+# installed application directories.
+
+find "$PKG" -type d -exec chmod 0755 {} +
+
+find "$PKG" -type f -exec chmod 0644 {} +
+
+chmod 0755 "$PKG/usr/bin/cloudstick-setup"
+
+# Preserve executable modes declared by the
+# original application payload manifest.
+
+python3 -B - "$APP" <<'PYMODE'
+import json
+import sys
+
+from pathlib import Path
+
+app = Path(sys.argv[1])
+
+manifest = json.loads(
+    (app / "manifest.json").read_text()
+)
+
+for name, record in manifest.items():
+    (app / "payload" / name).chmod(
+        record["mode"]
+    )
+PYMODE
 
 chmod -R go-w "$PKG"
 
