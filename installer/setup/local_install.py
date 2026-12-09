@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from engine import inspect_host
+from tailscale_activate import select_website_origin
 from boot_readiness import inspect_boot_readiness
 from recovery import (
     save_checkpoint,
@@ -124,8 +125,16 @@ def install_missing_tailscale():
 def prepare_local(folder):
     verify_core_readiness()
 
+    origin = select_website_origin()
+
+    verify_core_readiness()
+
     subprocess.run(
-        build_command("prepare", folder=folder),
+        build_command(
+            "prepare",
+            folder=folder,
+            origin=origin,
+        ),
         cwd="/",
         env=ENVIRONMENT,
         check=True,

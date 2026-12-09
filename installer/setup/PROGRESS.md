@@ -521,3 +521,16 @@ Previous verified GitHub checkpoint: 8951d20.
 - Live mount-loss, upload integrity, resource usage,
   reboot and hardware qualification remain pending.
 - Production deployment not approved.
+
+## Native Tailscale authentication candidate
+
+- Optional native Tailscale authentication connected.
+- Existing authenticated connection preserved.
+- Existing Serve and Funnel routes protected.
+- Authentication requires explicit local consent.
+- No authentication keys passed to the CLI.
+- Verified Tailscale origin passed to website preparation.
+- Local-only installation remains available.
+- Public Funnel activation remains disabled.
+- Physical account login and remote website qualification
+  remain pending.
