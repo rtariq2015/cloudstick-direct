@@ -136,3 +136,22 @@ review tools and ChatGPT receive sanitized status, never Pi credentials/control.
 
 
 CD-PDI tooling selection: shell language/shebang changes, including extensionless installer, recovery and service setup, select pinned ShellCheck and relevant synthetic Bats via tools/dev/check.sh; Python installer scripts retain Python checks. Native bindings and fresh-process verification are in tools/dev/native-tools.lock.json and native_persistence.py. Owner removed unaccepted Gitleaks from active roadmap; no Gitleaks precommit/publication gate. Manual privacy and fixed review boundaries remain, with no hooks or daemon.
+
+## Development priority — owner authorized December 10, 2026
+
+The objective is a functional unified CloudStick Direct installer and management
+application. The unified installer is the highest remaining development priority.
+Prioritize essential functionality; reuse accepted working code and maintained
+software. Avoid optional enhancements, unnecessary redesigns, duplicate testing,
+excessive documentation and intermediate milestones that do not serve that goal.
+
+Allow at most two corrective attempts per issue, preserving counters. Do not
+reopen accepted milestones without a concrete relevant defect. Noncritical
+limitations must not block subsequent approved milestones. After bounded attempts,
+document and defer optional partially qualified features; move forward unless a
+critical application, security or data-integrity defect is established.
+
+Continue only within approved roadmap scope. Existing host verification,
+authentication, protected-storage/data-integrity, dependency, live-action and merge
+approval boundaries remain in force. This priority does not authorize unrelated
+hardware/configuration changes or a new development milestone by itself.

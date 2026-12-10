@@ -1,5 +1,19 @@
 # CloudStick Direct Unified Installer
 
+## 2026-12-10T22:36:21.512441Z — Bounded SFTP passed; unified installer is next priority
+
+The one additional approved read-only Qt SFTP attempt passed in6.36seconds.
+Individual and bulk downloads, all expected hashes and owned cleanup passed;
+four actual Light/Dark captures saved. Product source/registry unchanged; no Pi
+mutation requested. Earlier partial attempt retained. Independent evidence, actual
+visual/privacy and owner-priority review passed; no material corrections.
+No further file-manager loop. Noncritical limits are deferred.
+Owner priority is persistent in AGENTS and coordination context: essential working
+unified installer/Manager, reuse existing code, at most two corrections per issue,
+no repeated accepted milestones/optional redesign/duplicate tests. Unified installer
+is the highest remaining development priority within approved roadmap scope.
+[Evidence](../../docs/MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
 ## 2026-12-10T22:08:45.883826Z — Partial live evidence reviewed; reporting corrections applied
 
 Independent evidence, execution-boundary, causality and public-privacy checks passed

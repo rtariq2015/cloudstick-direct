@@ -70,5 +70,5 @@
     "limits": "Approved synthetic creation only. No SFTP qualification, current-health, whole-system unchanged, source, hardware, merge or publication acceptance."
   },
   "publication": "Included with the separately owner-approved actual SFTP outcome reporting. Creation receipt remains distinct from partial SFTP qualification.",
-  "next_action": "Creation complete; the separately approved R3 SFTP attempt is partial and consumed, see MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json. No automatic retry."
+  "next_action": "Creation complete. Bounded read-only SFTP qualification subsequently passed in the owner-approved additional attempt; see live qualification report."
 }
