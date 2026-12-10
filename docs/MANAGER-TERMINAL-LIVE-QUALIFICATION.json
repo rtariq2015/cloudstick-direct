@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "milestone": "Step 148B-1-Live \u2014 Approved Raspberry Pi Terminal Qualification",
+  "updated_utc": "2026-12-10T16:25:03.408090Z",
+  "baseline": "a2a549f26ada6d548ff0a1823181d45e1b020085",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "status": "BLOCKED_BEFORE_PI_CONNECTION",
+  "owner_approval": {
+    "received": true,
+    "scope": "One existing registered device, pinned identity, loaded key, private Tailscale, at most two minutes, seven exact read-only commands and one resize; no retry/fallback/change"
+  },
+  "actual_results": {
+    "source_and_remote_pr_head": "Both verified at approved baseline before preparation; worktree initially clean",
+    "laptop_agent_readiness": {
+      "command": "python3 -B tools/ssh_context.py --check",
+      "exit_code": 1,
+      "result": {
+        "status": "unavailable"
+      }
+    },
+    "trusted_registry_and_identity": "NOT_RUN: preparation stopped at readiness before reading the registry or prior trust record",
+    "qt_manager_launch": "NOT_RUN",
+    "terminal_connection": "NOT_RUN",
+    "connections_attempted": 0,
+    "sessions_opened": 0,
+    "commands_sent": 0,
+    "interactive_io": "NOT_RUN",
+    "terminal_resize": "NOT_RUN",
+    "stty_size": "NOT_RUN",
+    "normal_exit": "NOT_RUN",
+    "owned_ssh_cleanup": "NOT_APPLICABLE: no SSH session/process/helper was created",
+    "automatic_reconnect_or_route_fallback": false
+  },
+  "allowed_commands_not_executed": [
+    "hostname",
+    "uptime",
+    "free -b",
+    "df -B1 /",
+    "cat /sys/class/thermal/thermal_zone0/temp",
+    "stty size",
+    "exit"
+  ],
+  "limits_and_stop": {
+    "maximum_connections": 1,
+    "connections_used": 0,
+    "maximum_session_seconds": 120,
+    "session_started": false,
+    "stop_condition_obeyed": "Unavailable existing-agent context; no alternate agent, key lookup/unlock/addition, password fallback, network probe or connection retry",
+    "current_scope_stopped": true,
+    "underlying_readiness_cause": "Not established by the allowlisted result; may not be described as a proven dead agent, missing key or Pi-side failure",
+    "pi_reachability_and_authentication": "Not assessed during this qualification"
+  },
+  "screenshots": {
+    "directory": "screenshots/step-148b-1-live/",
+    "captured": 0,
+    "published": 0,
+    "reason": "No Qt terminal was launched because mandatory readiness failed. No synthetic or historical screenshot substituted for live evidence."
+  },
+  "manager_defects": {
+    "confirmed": [],
+    "corrections_applied": false,
+    "note": "A fail-closed readiness blocker does not establish a Manager defect. Any demonstrated Manager correction must be proposed separately."
+  },
+  "tests": {
+    "current_qualification": "One local readiness check failed; no terminal or Pi qualification cases ran",
+    "reporting_checks": "Status renderer and scoped diff/privacy validation passed; no application suite rerun for reporting-only changes",
+    "historical_regression": {
+      "commit": "a2a549f26ada6d548ff0a1823181d45e1b020085",
+      "canonical_total": 771,
+      "passed": 770,
+      "skipped": 1,
+      "failed": 0,
+      "additional_legacy_passed": 192,
+      "bats_passed": 15,
+      "evidence": "MANAGER-REMOTE-TERMINAL.json",
+      "semantics": "Historical synthetic implementation evidence; not rerun here and not proof of live Pi qualification"
+    }
+  },
+  "independent_review": {
+    "status": "PASS scoped \u2014 blocked-result evidence/report accuracy and public privacy",
+    "finished_utc": "2026-12-10T16:23:57.279175+00:00",
+    "actual_model": "gpt-6.1-sol",
+    "actual_effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "isolated": true,
+    "reviewed_manifest_sha256": "5f81a03f06523419ddde81ee534f247acb321cc89aef0251641f7514ac43bc90",
+    "public_paths_verified": 9,
+    "private_proofs_verified": 3,
+    "blocking_findings": 0,
+    "required_corrections": 0,
+    "evidence_report_accuracy": "PASS scoped",
+    "public_privacy": "PASS scoped",
+    "scope": "Supplied blocked-run evidence and reporting only. No live, code, visual or hardware acceptance; remote publication metadata checked separately by coordinator.",
+    "history": "First launcher refused missing authorization metadata before model start. First actual review child was role-confused and did not assess evidence. Final second substantive review passed; earlier outcomes/counters retained, no further review attempt.",
+    "limits": "Underlying readiness cause unknown; no Manager defect established. No Pi connection, terminal test or live screenshot."
+  },
+  "readiness_evidence": {
+    "recorded_utc": "2026-12-10T16:19:20.848982Z",
+    "baseline": "a2a549f26ada6d548ff0a1823181d45e1b020085",
+    "preparation_exit_code": 1,
+    "readiness_command": "python3 -B tools/ssh_context.py --check",
+    "readiness_exit_code": 1,
+    "readiness_output": {
+      "status": "unavailable"
+    },
+    "stop_location": "Readiness assertion before registry/trust reads, GUI launch or any SSH transport",
+    "remote_connections_attempted": 0,
+    "remote_sessions_opened": 0,
+    "remote_commands_sent": 0,
+    "screenshots_captured": 0,
+    "connection_attempt_claim_created": false,
+    "agent_or_auth_configuration_changed": false,
+    "preparation_source_sha256": "a3c009bdd92753b1a111f1e193dc4069548b3a758a66b70ee859771228bf5622",
+    "ssh_context_source_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+    "readiness_output_sha256": "aaf822b2bf8ef36e05b7259905def2b452561e2752d506369138718bf4c510f3",
+    "limits": "Readiness output intentionally does not disclose an underlying socket/identity cause. No inference about Pi availability or SSH authentication."
+  },
+  "pi_preservation": {
+    "connection_attempts": 0,
+    "remote_commands": 0,
+    "configuration_or_application_data_change_requested_or_performed": false,
+    "basis": "The execution stopped locally before any target transport. No fresh Pi filesystem/configuration inspection was performed or claimed."
+  },
+  "boundaries": {
+    "source_modified": false,
+    "real_device_registry_modified": false,
+    "credentials_or_keys_changed": false,
+    "installation": false,
+    "services_or_network_changed": false,
+    "file_transfers": false,
+    "patient_or_qa_content_accessed": false,
+    "merge_or_release": false,
+    "step148b2_started": false
+  },
+  "recommended_correction": "Restore access to the existing loaded SSH agent in the normal laptop session without adding/replacing keys or changing the Pi. The same readiness command must report ready before any newly resumed bounded live qualification. This stopped run does not automatically retry.",
+  "next_action": "Publish this independently reviewed sanitized blocked result, then stop. Await owner direction before local existing-agent recovery or resumed bounded live testing.",
+  "publication": {
+    "pr": 12,
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "containing_commit": "Resolve from GitHub file history and PR12 publication metadata; no self-referential reporting commit"
+  }
+}

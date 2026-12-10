@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T16:05:10.627811Z",
+  "updated_at": "2026-12-10T16:25:03.408090Z",
   "development": {
-    "milestone": "Step148B-1 \u2014 Functional Qt Remote Terminal",
-    "overall_status": "Step148B-1 implemented and locally qualified: 770 passed, one expected root-only skip of771; all74groups and optional integrations executed. Added58Python+2Bats methods;192additional legacy and15Bats passed. Twelve actual synthetic Light/Dark screenshots. Independent code/security, actual visual, supplied evidence/reporting and privacy reviews PASS with one factual status correction applied. Authorized branch publication tracked in PR12; no Pi contact or merge.",
+    "milestone": "Step148B-1-Live \u2014 bounded terminal qualification",
+    "overall_status": "BLOCKED before Pi connection: mandatory local SSH readiness returned unavailable (exit1). Zero connection attempts, sessions, remote commands or screenshots. No registry or Pi changes. Step148B-1 implementation remains independently accepted at a2a549f; historical synthetic tests do not qualify this live task. Independent blocked-report accuracy/privacy review PASS; authorized reporting publication follows; stop without recovery, retry or Step148B-2.",
     "source_version": {
-      "git_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
-      "sha_semantics": "Last verified published baseline before Step148B-1. This containing change includes terminal implementation, tests, screenshots and reporting; resolve its publication SHA from GitHub history/PR12 metadata.",
+      "git_sha": "a2a549f26ada6d548ff0a1823181d45e1b020085",
+      "sha_semantics": "Last verified published Manager implementation baseline; this containing change is reporting-only for a stopped live qualification.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Laptop-only functional terminal implementation and synthetic qualification; no new Pi contact or deployed-source comparison.",
+      "deployed_equivalence": "No target contact or deployed-source comparison in Step148B-1-Live; current Pi health and equivalence were not assessed.",
       "previous_published_application_commit": "a661461c40a8918b552a14ab67984ff5288337c9"
     },
     "pull_requests": [
@@ -105,7 +105,7 @@
       }
     ],
     "active_tasks": [
-      "Ordinary authorized branch publication and fresh-head GitHub receipts; stop after Step148B-1."
+      "Authorized ordinary publication of independently reviewed blocked result, then stop. No live or agent-recovery operation."
     ],
     "completed_work": [
       "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
@@ -192,7 +192,7 @@
       }
     ],
     "remaining_work": [
-      "Publish the accepted scoped package and record current-head GitHub receipts, then stop. Execute no live Pi terminal test without separate explicit approval."
+      "Actual terminal connection, commands, resize, cleanup qualification and live screenshots remain unperformed. Await owner direction following restoration of existing-agent readiness."
     ],
     "new_audit_findings": [
       {
@@ -230,19 +230,26 @@
     },
     "automated_tests": [
       {
-        "scope": "Current canonical771-case command; all optional groups executed",
+        "scope": "Current Step148B-1-Live local readiness check failed with exit1 before target contact",
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      {
+        "scope": "Historical Step148B-1 synthetic canonical suite at a2a549f; not rerun or live acceptance",
         "passed": 770,
         "failed": 0,
         "skipped": 1,
         "total": 771
       },
       {
-        "scope": "Additional legacy modules outside canonical",
+        "scope": "Historical additional legacy tests at a2a549f; not rerun",
         "passed": 192,
         "skipped": 0
       },
       {
-        "scope": "Synthetic shell-runner contracts",
+        "scope": "Historical Bats at a2a549f; not rerun",
         "passed": 15,
         "skipped": 0
       }
@@ -872,18 +879,27 @@
         "result": "Four scoped PASS verdicts; all50public/35protected/12proof pins matched and all12actual PNGs personally viewed. One low factual status correction applied without source/image changes. No blocking findings; scans and qualification limitations retained.",
         "reviewed_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
         "scope": "Pinned working Step148B-1 candidate over baseline; manifest binds exact reviewed source/images, not approval of the baseline SHA or whole cumulative branch."
+      },
+      {
+        "reviewer": "Fixed isolated blocked Step148B-1-Live evidence/report accuracy and public privacy review",
+        "reviewed_sha": "a2a549f26ada6d548ff0a1823181d45e1b020085",
+        "reviewed_candidate_manifest_sha256": "5f81a03f06523419ddde81ee534f247acb321cc89aef0251641f7514ac43bc90",
+        "result": "Two scoped PASS verdicts;9public/3proof pins verified, no required correction. Exact reporting candidate over baseline, not source/live/visual/hardware acceptance. Prior incomplete review and launcher refusal retained.",
+        "scope": "Supplied blocked readiness run and reporting only",
+        "finished_utc": "2026-12-10T16:23:57.279175+00:00",
+        "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json"
       }
     ],
     "defects_and_blockers": [
-      "No failing final tests or blocking independent findings. Declared limits: authentication unconfirmed, one password session, X11/Xwayland prerequisite, profile deprecation and nonclean contextual scan findings. No real Pi/overlay/physical-Android terminal qualification."
+      "Current approved live qualification stopped before target contact because the existing-agent resolver returned unavailable. Underlying cause and Pi connectivity/authentication remain unassessed. No Manager defect established."
     ],
     "required_owner_approvals": [
-      "No additional approval needed for this local milestone. The owner-authorized dialog exception passed; any live Pi terminal test remains separately gated."
+      "Live qualification was explicitly approved. No agent recovery, new keys, alternate authentication, retry or follow-on milestone was performed or authorized by the stopped run."
     ],
-    "next_action": "Publish the accepted scoped package and record current-head GitHub receipts, then stop. Execute no live Pi terminal test without separate explicit approval.",
-    "suggested_owner_prompt": "Review the published Step148B-1 completion report and separate unexecuted live proposal; no next milestone is automatic.",
+    "next_action": "Publish this independently reviewed sanitized blocked result, then stop. Await owner direction before local existing-agent recovery or resumed bounded live testing.",
+    "suggested_owner_prompt": "Help me restore access to the existing loaded SSH agent on the laptop without changing keys or the Pi; verify local readiness before resuming any live test.",
     "pi_modified": false,
-    "pi_activity": "No Pi contact or modification in Step148B-1.",
+    "pi_activity": "Step148B-1-Live: zero Pi connections or remote commands; no configuration/application data modification.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
     "reporting_copy_correction": {
@@ -3425,6 +3441,15 @@
       "pi_contact": false,
       "live_proposal": "MANAGER-TERMINAL-LIVE-PROPOSAL.md",
       "independent_review": "Four scoped PASS verdicts; one factual reporting correction applied."
+    },
+    "step148b1_live": {
+      "status": "BLOCKED_BEFORE_PI_CONNECTION",
+      "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json",
+      "connections": 0,
+      "commands": 0,
+      "screenshots": 0,
+      "readiness": "unavailable",
+      "independent_review": "Evidence/report accuracy PASS scoped; public privacy PASS; zero live or visual qualification"
     }
   },
   "operational_health": {
