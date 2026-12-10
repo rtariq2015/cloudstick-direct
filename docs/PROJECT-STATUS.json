@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T22:39:54.669499Z",
+  "updated_at": "2026-12-10T23:54:57.385656Z",
   "development": {
-    "milestone": "Step148B-2-Live — bounded qualification complete; unified installer priority",
-    "overall_status": "Owner-approved additional actual Qt SFTP attempt passed in6.36seconds: directory metadata/navigation, individual and bulk downloads, all expected hashes, explicit disconnect and owned cleanup. Four actual Light/Dark captures. No remote mutation requested; application and registry unchanged. Prior partial attempt retained. Owner priority persisted: essential unified installer/Manager functionality, at most two corrections per issue, defer noncritical optional limitations and avoid repeated accepted-milestone loops. Unified installer highest remaining priority. Independent evidence/execution-boundary, actual visual/image privacy and public privacy/owner-priority reviews passed within supplied-evidence limits. No material corrections required.",
+    "milestone": "Unified CloudStick Direct installer \u2014 implemented candidate; signing/fresh hardware gated",
+    "overall_status": "Qt signed-release staging/planning and protected console handoff integrated with existing Direct installer. Actual155-file inert package built/verified;47payload files preserved.48new tests passed. Complete case coverage across canonical/continuation:978pass,1existing Files GUI failure,1expected root skip of980; no green full-suite claim. Independent pinned code/security and two-image visual/privacy review passed; final supplemental evidence/report accuracy and public privacy check passed scoped. No Pi contact/installation. Production signer and fresh physical qualification remain required.",
     "source_version": {
-      "git_sha": "d09c06aad2f0cc609c6a517835ae6a06b92771d9",
-      "sha_semantics": "Latest verified local/GitHub reporting baseline; accepted application source remains unchanged from7128da05bef4b59c6682cc3d9c4e864d5a397615. This update records the successful additional live attempt and owner priority.",
+      "git_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
+      "sha_semantics": "Latest verified local/GitHub baseline at candidate preparation; publication commit is resolved from file history/PR head.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "No application deployment or full deployed-source inventory. Narrow dated actual SFTP observation only; no all-device equivalence or current health guarantee.",
+      "deployed_equivalence": "No Pi contact or installation in this task; no current deployed-source or device-health equivalence claimed.",
       "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7"
     },
     "pull_requests": [
@@ -22,9 +22,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
-        "verified_at": "2026-12-10T21:24:21.258670Z",
-        "checks_at_verified_head": "Head verified at task start. No new hosted CI or bot acceptance claimed for Step148B-2.",
+        "verified_head_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
+        "verified_at": "2026-12-10T23:52:17.507025Z",
+        "checks_at_verified_head": "No current candidate hosted CI/bot acceptance claimed; PR remains open draft, unmerged.",
         "scope": "Cumulative Manager branch with approved Qt interface, verified device management and independently accepted interactive terminal. No merge."
       },
       {
@@ -105,22 +105,12 @@
       }
     ],
     "active_tasks": [
-      "Bounded file-manager qualification complete; no further live activity. Unified installer next within approved roadmap scope."
+      "Authorized development-branch publication; then stop at production signing/fresh-hardware boundary."
     ],
     "completed_work": [
-      "Additional bounded SFTP qualification passed:1connection6.36seconds, individual+bulk262248downloadedbytes with all expected SHA256, explicit disconnect/cleanup,4actualcaptures. Essential-functionality/unified-installer priority persisted.",
-      "Actual R3 SFTP session used one strict key/Tailscale connection, verified approved metadata and individual52byte SHA256; partial bulk stopped by private harness20second wait, owned cleanup and partial removal verified. Not a complete live qualification.",
-      "Approved synthetic-file creation and independent receipt/privacy review completed. The subsequent R3 SFTP approval was consumed by a partial actual qualification: individual download passed, bulk incomplete, zero captures. Any further connection requires new approval.",
-      "Approved initial-directory UI/controller correction and10newmethods locally qualified, with8actualLight/Dark captures. Existing backend/trust/routes/storage/launcher unchanged.",
-      "Step148B-2-Live laptop preparation: clean matching baseline, stable registered-agent readiness, bounded historical synthetic evidence audit and separate correction/creation/live proposals prepared. No live test or file creation.",
-      "Step148B-2 native Qt dual-pane Files and controlled SFTP locally qualified and independently accepted, with factual reporting qualifications applied.123new Python methods,923canonical cases922pass1expectedskip,192legacy,18Bats;33actual screenshots.",
-      "Approved Manager-only saved-agent launcher and29new tests implemented; canonical799pass/1expected root skip; original SSH resolver and Manager source retained.",
-      "Step148B-1-Live: existing desktop agent independently verified and backed-up reference corrected; actual one-session Qt terminal commands/resize/exit/cleanup PASS; two actual masked captures.",
-      "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
-      "Qt Overview, Devices, guided enrollment/results and Settings preserve original backend/security.",
-      "Historical Qt migration validation:20new actual Qt tests and4new Bats contracts; canonical712passed/1root skip;192legacy and13Bats passed. Current terminal counts are reported separately.",
-      "Historical Qt migration:30actual synthetic screenshots across both themes/six sizes; no real device access.",
-      "Distinct semantic service text/dot colors; legacy masked password helper preserved."
+      "Existing Direct payload and protected installation engine reused.",
+      "Qt/headless/package essential integration completed; actual candidate and48new passing methods.",
+      "Independent pinned code/security and visible lower-plan visual/privacy review passed."
     ],
     "component_status": [
       {
@@ -131,7 +121,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -175,13 +165,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -200,8 +190,9 @@
       }
     ],
     "remaining_work": [
-      "Unified installer is the highest remaining development priority within existing approved roadmap scope.",
-      "Document/defer noncritical file-manager limits; no optional redesign or repeated qualification."
+      "Genuine production release signing/trust bootstrap.",
+      "Separately approved installation/postcondition qualification on a fresh test Pi.",
+      "Deferred existing Files dialog GUI assertion; no installer defect established."
     ],
     "new_audit_findings": [
       {
@@ -239,25 +230,18 @@
     },
     "automated_tests": [
       {
-        "scope": "Historical before refreshed preparation: Canonical before exact one-literal footer copy fix; all83groups/optional integrations executed",
-        "passed": 932,
-        "failed": 0,
-        "skipped": 1,
-        "total": 933
+        "scope": "Current canonical plus distinct continuation/opt-in completion; not one green suite",
+        "total": 980,
+        "passed": 978,
+        "failed": 1,
+        "skipped": 1
       },
       {
-        "scope": "Historical before refreshed preparation: Current actual Qt QML after footer-copy fix; overlaps canonical",
-        "passed": 33,
+        "scope": "New installer methods included above",
+        "total": 48,
+        "passed": 48,
         "failed": 0,
-        "skipped": 0,
-        "total": 33
-      },
-      {
-        "scope": "Historical before refreshed preparation: Actual Qt/OpenSSH/SFTP; Python/backend/tests unchanged after canonical; overlaps canonical",
-        "passed": 10,
-        "failed": 0,
-        "skipped": 0,
-        "total": 10
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -506,7 +490,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -950,22 +934,30 @@
         "reviewed_sha_semantics": "Parent baseline; reviewed exact candidate pinned by tree/hashes, followed only by factual review bookkeeping.",
         "result": "PASS scoped for evidence/execution boundary, actual four-image visual/privacy and public privacy/owner priority; no material corrections. Reviewer index-lock limit disclosed; coordinator tree match verified.",
         "evidence": "MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json"
+      },
+      {
+        "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+        "baseline_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
+        "manifest_sha256": "eee6369b6865b3df177a4e2a6c76d313c43aec40b4e47262d2540430d5ecdeb2",
+        "evidence": "UNIFIED-INSTALLER.json",
+        "result": "Pinned code/security PASS; two visible actual synthetic plan states visual/privacy PASS. Separate final supplemental evidence/report accuracy and public privacy PASS. Unresolved Files assertion retained; no green full-suite or hardware claim.",
+        "reviewed_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
+        "sha_semantics": "Parent baseline; exact candidate is bound by manifest, not baseline-SHA approval."
       }
     ],
     "defects_and_blockers": [
-      "No critical application defect established by the successful bounded SFTP test.",
-      "Noncritical local-pane refresh, aggregate verification wording and untested scenarios are disclosed/deferred; they do not block installer planning or approved work."
+      "Production signing identity/envelope and fresh hardware remain genuine gates.",
+      "Existing Files dialog visibility assertion unresolved after two checks; accepted source unchanged, cause unknown, deferred noncritical limitation."
     ],
     "required_owner_approvals": [
-      "Additional SFTP approval consumed; no third attempt authorized.",
-      "Existing security, data-integrity, exact live-action, dependency and merge approvals remain required; no automatic expansion to unapproved roadmap scope."
+      "Production trust/signing arrangement and exact fresh-Pi live/root qualification; no working-Pi installation authorized."
     ],
-    "next_action": "Prioritize the next already-approved unified installer task. Defer noncritical optional file-manager refinements; no repeat accepted-milestone loop or new unapproved development.",
-    "suggested_owner_prompt": "Continue the next already-approved unified installer task; if no implementation scope is approved, present the smallest concrete installer scope using existing code.",
-    "pi_modified": true,
-    "pi_activity": "This additional session was read-only SFTP with no requested file/configuration/application-data mutations. Earlier separately approved creation remains a distinct synthetic-data change. Ordinary accounting/access-time caveat applies.",
+    "next_action": "Complete authorized candidate publication, then obtain genuine signing trust and fresh test hardware before separately approved physical qualification.",
+    "suggested_owner_prompt": "Provide a fresh test Raspberry Pi Zero2W and approve the exact authenticated-package physical-console qualification described in docs/INSTALLATION.md; keep the working Pi untouched.",
+    "pi_modified": false,
+    "pi_activity": "Zero Pi contact, remote commands, installs, root actions or configuration/data changes during unified-installer development.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
+    "attempt_budget_state": "All historical budgets retained. Unified installer helper/fixture/capture and harness corrections at1/2 each; existing Files assertion investigated twice then deferred without source changes. One product review and one final reporting check; no further optional loop.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -4011,7 +4003,7 @@
             "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
           },
           {
-            "file": "nested/02 space ☃.bin",
+            "file": "nested/02 space \u2603.bin",
             "bytes": 262144,
             "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
           },
@@ -4322,7 +4314,7 @@
     },
     "fixture_creation": {
       "schema_version": 1,
-      "milestone": "Step148B-2-Live — approved synthetic fixture creation only",
+      "milestone": "Step148B-2-Live \u2014 approved synthetic fixture creation only",
       "updated_utc": "2026-12-10T21:44:38.516606Z",
       "status": "CREATED_AND_READBACK_MATCHED",
       "source_commit": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
@@ -4344,7 +4336,7 @@
             "mode": "0600"
           },
           {
-            "file": "nested/02 space ☃.bin",
+            "file": "nested/02 space \u2603.bin",
             "bytes": 262144,
             "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
             "mode": "0600"
@@ -4467,7 +4459,7 @@
           ],
           [
             {
-              "file": "nested/02 space ☃.bin",
+              "file": "nested/02 space \u2603.bin",
               "type": "file",
               "bytes": 262144,
               "permissions": "-rw-------",
@@ -4545,7 +4537,7 @@
               "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
             },
             {
-              "file": "nested/02 space ☃.bin",
+              "file": "nested/02 space \u2603.bin",
               "bytes": 262144,
               "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
             },
@@ -4686,6 +4678,172 @@
       "bounded_optional_failure": "Document, defer and recommend moving forward absent critical application defect",
       "security_data_integrity_and_scope_gates_unchanged": true,
       "current_authorization": "Timeout/yield correction and exactly one additional R3-equivalent read-only SFTP attempt; no automatic third attempt"
+    },
+    "unified_installer": {
+      "schema_version": 1,
+      "updated_utc": "2026-12-10T23:54:57.385656Z",
+      "milestone": "Unified CloudStick Direct installer",
+      "status": "IMPLEMENTED_CANDIDATE_WITH_REGRESSION_QUALIFICATION_LIMITATION",
+      "baseline": "312df7991e48bc313cfffa323b8f562efe486ba1",
+      "branch": "rtariq2015/cloudstick-direct-manager",
+      "objective": "Consolidate the accepted Direct payload, protected local installer and Qt Manager without rebuilding working components.",
+      "reused": [
+        "47 manifest-selected original payload files with exact bytes/modes",
+        "USB gadget and read-only storage architecture",
+        "Website authentication, search and downloads",
+        "Native Filen backup independent of website",
+        "Existing Tailscale, Wi-Fi/Imager and desktop/headless policy",
+        "Existing compatibility, dependency, service, postcondition, checkpoint and recovery components",
+        "Existing Ed25519 release authentication and protected staging",
+        "Existing registry, host trust, routing and registered-agent launcher"
+      ],
+      "integration": [
+        "Qt Installation page: preferences, explicit compatibility action, independent publisher trust, real signature verification/staging, canonical plan and copyable protected console commands",
+        "Standard-library JSON CLI for validated plan, authenticated release verification/staging and truthful local checkpoint status",
+        "Fixed explicit-mode core helper dispatch losing its Python import/bootstrap prefix",
+        "Complete inert package with Qt/QML, terminal assets/licenses, existing tools and headless setup/Manager entry points",
+        "Installed Manager opens Installation and lazily validates/pins the saved SSH agent on explicit key checks"
+      ],
+      "execution_boundary": "Qt prepares and authenticates locally; privileged installation stays at the existing fresh-Pi physical console. No new remote privileged dispatcher or automatic install. Account authentication, USB detachment, root approval and manual reboot remain human steps.",
+      "package": {
+        "filename": "cloudstick-installer_0.6.0~candidate1_all.deb",
+        "size_bytes": 338534,
+        "sha256": "25ea818dcc7de4aaa68148690809fcbbdccf9dc7c2044199cc2310c9e3dbf8c1",
+        "version": "0.6.0~candidate1",
+        "architecture": "all",
+        "inventory_files": 155,
+        "original_payload_files": 47,
+        "built": true,
+        "verified": true,
+        "installed": false,
+        "production_signed": false,
+        "production_signer_configured": false,
+        "contents": "Root-owned files, safe modes, inert controls; no maintainer scripts/service activation. Excludes private state, credentials, test fixtures and caches.",
+        "build_command": "bash installer/packaging/build_deb.sh --output /new/output/cloudstick-installer_0.6.0~candidate1_all.deb",
+        "verification_command": "python3 -I -B installer/packaging/verify_deb.py PACKAGE"
+      },
+      "tests": {
+        "new_methods": 48,
+        "new_methods_passed": 48,
+        "new_methods_breakdown": {
+          "backend": 15,
+          "helper_dispatch": 1,
+          "qt": 11,
+          "package": 21
+        },
+        "canonical_and_completion": {
+          "distinct_unittest_cases": 980,
+          "passed": 978,
+          "failed": 1,
+          "skipped": 1,
+          "green_full_run": false,
+          "explanation": "Canonical command stopped at the Files placeholder dialog assertion after943 cases/four skips. Remaining10 actual Qt/SFTP,20 terminal and7 GUI-SSH cases passed separately. Three opt-in package cases initially skipped passed in a separate real candidate-build run; counts replace those skips, not add duplicate cases. One expected root-only test remains skipped.",
+          "command": "CLOUDSTICK_QT_PYTHON=<approved existing runtime> CLOUDSTICK_REQUIRE_FULL=1 bash installer/setup/test_all.sh"
+        },
+        "existing_regression_failure": {
+          "test": "FilesQML.test_placeholder_colors_follow_shared_theme_token_without_losing_active_data",
+          "location": "installer/manager/test_qt_files.py:634",
+          "observation": "Dialog visible assertion false in canonical and one targeted native-display33-case check;32 other cases passed in each group. Cause not established. Accepted Files source/test unchanged; no source-proven installer integration defect found by independent review.",
+          "disposition": "Deferred noncritical GUI qualification limitation under owner essentials-first directive; do not claim full regression success.",
+          "automatic_investigations": 2,
+          "further_retry": false
+        },
+        "qt_signed_integration": "Actual disposable Ed25519 signer \u2192 CLI authenticated staging \u2192 Qt verified artifact \u2192 canonical plan passed. No production key used.",
+        "actual_package_build_cases": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "scope": "Real package verification, no-clobber/bad flags and explicit-version build roundtrip"
+        },
+        "safety": "Disposable registries/directories and synthetic loopback servers only; inherited real agent cleared. No root escalation or target installation.",
+        "targeted_results_overlap": true,
+        "historical_payload_suite": {
+          "passed": 192,
+          "rerun": false,
+          "reason": "Payload unchanged; canonical payload integrity check and package verification passed."
+        },
+        "shellcheck_findings": 0,
+        "bats": {
+          "passed": 18,
+          "source": "Packaging worker supplied evidence; relevant shell fixtures unchanged afterward."
+        },
+        "scan_limits": {
+          "qt_ruff_findings": 19,
+          "qt_ruff_codes": {
+            "C408": 14,
+            "I001": 3,
+            "TRY004": 1,
+            "BLE001": 1
+          },
+          "qt_bandit_low": 2,
+          "qt_bandit_errors": 0,
+          "backend_ruff_inherited": 11,
+          "backend_bandit_low": 14,
+          "packaging_bandit_low": 6,
+          "clean_scans": false,
+          "note": "Scopes overlap; counts are not additive whole-repository totals. Contextual subprocess/style findings retained; independent code/security review found no blocker."
+        }
+      },
+      "review": {
+        "code_security": "PASS scoped; no source-proven blocker or required product correction",
+        "supplied_evidence": "QUALIFIED: first regression failed, final supplemental evidence not covered by initial reviewer",
+        "actual_visual_privacy": "PASS for the two visible lower-plan Light/Dark states",
+        "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+        "manifest_sha256": "eee6369b6865b3df177a4e2a6c76d313c43aec40b4e47262d2540430d5ecdeb2",
+        "scope": "16 pinned source/guide files,10 evidence files,two PNGs and package identity. Supplied evidence only; no whole-branch, hardware, live, production or publication certification.",
+        "final_report_privacy": "EVIDENCE/REPORT ACCURACY PASS and PUBLIC PRIVACY PASS scoped; no material correction. Final supplemental receipts and honest non-green980-case result supported; no new product/hardware/publication certification.",
+        "final_report_reviewer": "Fixed isolated gpt-6-luna low, read-only, approval never",
+        "final_report_manifest_sha256": "078c074028b2c5fc5628287d806d6577cccd0ba30c4b5bf5e52dc3dee11269b7"
+      },
+      "screenshots": [
+        {
+          "path": "docs/screenshots/unified-installer/dark-installation-plan.png",
+          "sha256": "1decd821c3d472edfe59916883508a7ff4f4b7fe4815ead5ebbce34be91fd6f2",
+          "width": 1280,
+          "height": 900,
+          "kind": "actual Qt render, synthetic local fixture, no installation"
+        },
+        {
+          "path": "docs/screenshots/unified-installer/light-installation-plan.png",
+          "sha256": "caeb340296fd69fd62888fba7c5977436a5c13ca9696de5acfbc90f3849076f4",
+          "width": 1280,
+          "height": 900,
+          "kind": "actual Qt render, synthetic local fixture, no installation"
+        }
+      ],
+      "tooling": {
+        "trail_graph_fresh": true,
+        "structural_nodes": 3527,
+        "context_missing": true,
+        "summaries_pending": 3527,
+        "query": "Bounded read-only source retrieval succeeded; no paid summaries/network/global changes or learning writes.",
+        "consistency_findings": 0,
+        "caches_published": false
+      },
+      "limitations": [
+        "Full regression is not green: one existing Files dialog assertion unresolved; no installer blocker established.",
+        "Production publisher identity, signed envelope and independently distributed trust anchor required before bootstrap.",
+        "Fresh physical Pi installation has not been performed; local tests are not hardware acceptance.",
+        "Only16GiB virtual USB capacity supported; label is descriptive; Wi-Fi/hostname/user set in Imager.",
+        "No remote privileged installation or automatic recovery/reboot. Desktop mode requires an installed desktop.",
+        "Filen/Tailscale account auth and public Funnel exposure require human approvals; core does not silently enable optional maintenance timers.",
+        "Existing approved Qt runtime must be supplied; package installs no new GUI runtime."
+      ],
+      "manual_actions": [
+        "Supply a fresh Zero2W with OS13aarch64, pi UID/GID1000 and26GiB+256MiB root free space.",
+        "Establish genuine signed package/publisher trust and approve fresh-hardware procedure.",
+        "Configure Imager Wi-Fi/hostname/SSH, independently enroll/check fresh host; transfer authenticated package.",
+        "Use physical tty with USB data detached for root approval, existing prompts and any manual reboot; verify actual postconditions."
+      ],
+      "guide": "docs/INSTALLATION.md",
+      "working_pi": {
+        "contacts": 0,
+        "modifications": 0,
+        "patient_or_qa_access": 0
+      },
+      "dependencies_installed": 0,
+      "merged": false,
+      "production_deployment": false
     }
   },
   "operational_health": {

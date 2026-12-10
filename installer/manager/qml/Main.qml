@@ -259,6 +259,12 @@ ApplicationWindow {
             visible: win.selectedPage === "Files"
             Component.onCompleted: setSource("Files.qml", {shell: win, controller: filesController, names: Qt.binding(() => manager.state.names)})
         }
+        Loader {
+            anchors.top: header.bottom; anchors.bottom: parent.bottom
+            anchors.left: parent.left; anchors.right: parent.right
+            visible: win.selectedPage === "Installation"
+            Component.onCompleted: setSource("Installation.qml", {shell: win, controller: installationController, managerBridge: manager})
+        }
         Copy {
             anchors.top: header.bottom; anchors.left: parent.left; anchors.right: parent.right
             anchors.margins: 26
@@ -267,7 +273,7 @@ ApplicationWindow {
         }
         Flickable {
             id: scroll
-            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files"
+            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
             objectName: "overviewScroll"
             anchors.top: header.bottom; anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right
             contentWidth: width; contentHeight: page.implicitHeight + 48

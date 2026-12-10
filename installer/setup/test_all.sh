@@ -65,6 +65,9 @@ python3 -B installer/test_provision.py
 echo "===== CONFIGURATION ====="
 python3 -B installer/setup/wizard.py --self-test
 
+echo "===== UNIFIED INSTALLATION PLAN AND AUTHENTICATED STAGING ====="
+python3 -B installer/setup/test_unified_install.py
+
 echo "===== COMPATIBILITY ====="
 python3 -B installer/setup/engine.py self-test
 
@@ -404,7 +407,7 @@ echo "===== QT MANAGER FUNCTIONAL AND GRAPHICAL INTEGRATION ====="
 # Reuse an explicitly selected Qt environment; never install a dependency here.
 QT_TEST_PYTHON="${CLOUDSTICK_QT_PYTHON:-python3}"
 if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' >/dev/null 2>&1; then
-    for qt_test in installer/manager/test_qt_manager*.py; do
+    for qt_test in installer/manager/test_qt_manager*.py installer/manager/test_qt_installation.py; do
         if [ ! -f "$qt_test" ]; then
             echo "FAIL: Qt Manager tests are missing"
             exit 1
@@ -412,6 +415,9 @@ if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' 
         QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QSG_RHI_BACKEND=software \
             "$QT_TEST_PYTHON" -B "$qt_test"
     done
+    echo "===== UNIFIED PRODUCT PACKAGE INTEGRATION ====="
+    CLOUDSTICK_TEST_QT_PYTHON="$QT_TEST_PYTHON" \
+        python3 -B tests/test_unified_package.py
     echo "===== GRAPHICAL SFTP POLICY, TRANSFERS AND QT INTEGRATION ====="
     if "$QT_TEST_PYTHON" -B -c 'import paramiko; from paramiko import SFTPClient' >/dev/null 2>&1; then
         # Explicit approved runtime only; no install or system-package fallback.

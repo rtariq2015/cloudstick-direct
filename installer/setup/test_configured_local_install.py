@@ -1,4 +1,7 @@
 """Test explicit local options without network or privileged operations."""
+import json
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 import local_install
@@ -70,6 +73,35 @@ class ConfiguredInstallTests(unittest.TestCase):
             command = run.call_args.args[0]
             self.assertIn("install_local(sys.argv[1], sys.argv[2])", command[4])
             self.assertEqual(command[5:], ["QA", "local"])
+
+        # Execute the actual generated body in a fresh isolated process. Only a
+        # synthetic importer is available, and it requires the fixed path setup.
+        # No installed helper, root operation or installation engine is executed.
+        harness = '''
+import importlib.abc
+import importlib.util
+import json
+import sys
+body, *args = sys.argv[1:]
+class Stub(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == "local_install":
+            if sys.path[0] != "/usr/lib/cloudstick-installer/setup":
+                raise RuntimeError("Missing fixed bootstrap")
+            return importlib.util.spec_from_loader(fullname, self)
+    def create_module(self, spec):
+        return None
+    def exec_module(self, module):
+        module.install_local = lambda *values: print(json.dumps(list(values)))
+sys.meta_path.insert(0, Stub())
+sys.argv = ["-c", *args]
+exec(compile(body, "<generated-helper-body>", "exec"), {})
+'''
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", harness, command[4], *command[5:]],
+            check=True, capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(json.loads(result.stdout), ["QA", "local"])
 
     def test_mode_rejected_for_unrelated_operation(self):
         with patch.object(helper.os, "geteuid", return_value=0), \

@@ -463,13 +463,21 @@ class ManagerBridge(QObject):
             self.terminal_controller.close()
         if hasattr(self, "files_controller"):
             self.files_controller.close()
+        if hasattr(self, "installation_controller"):
+            self.installation_controller.close()
         self.cancel_password()
         self.wizard = False
         self.wizard_epoch += 1
         self.timer.stop()
 
 
-def load_window(engine, bridge, *, terminal_controller=None, files_controller=None, agent_resolver=None):
+def load_window(engine, bridge, *, terminal_controller=None, files_controller=None, agent_resolver=None,
+                installation_controller=None):
+    if installation_controller is None:
+        from qt_installation import InstallationController
+        installation_controller = InstallationController(bridge, parent=bridge)
+    bridge.installation_controller = installation_controller
+    engine.rootContext().setContextProperty("installationController", installation_controller)
     available = qt_terminal is not None and qt_terminal._PREPARED
     if terminal_controller is None and qt_terminal is not None:
         terminal_controller = qt_terminal.TerminalController(

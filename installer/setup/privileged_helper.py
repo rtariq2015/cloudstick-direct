@@ -366,8 +366,8 @@ def execute(operation, folder=None, tailscale_mode=None):
             "sys.path.insert(0, "
             "'/usr/lib/cloudstick-installer/setup'); "
             "from local_install import install_local; "
-            "install_local(sys.argv[1])" if tailscale_mode is None
-            else "install_local(sys.argv[1], sys.argv[2])",
+            + ("install_local(sys.argv[1])" if tailscale_mode is None
+               else "install_local(sys.argv[1], sys.argv[2])"),
             folder,
         ]]
         if tailscale_mode is not None:

@@ -1,20 +1,20 @@
-#!/usr/bin/env python3
-"""Verify a development Debian package without installing it."""
-
+"""Assemble/verify inert candidate files; never install or activate a package."""
 import argparse
 import hashlib
-import importlib
+import io
 import json
-import os
+import re
+import shutil
 import stat
 import subprocess
-import sys
+import tarfile
 import tempfile
-
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = '0.6.0~candidate1'
+APP = Path('usr/lib/cloudstick-installer')
+COMPONENTS = ('setup', 'manager', 'agent')
 
 
 def require(condition, message):
@@ -23,320 +23,230 @@ def require(condition, message):
 
 
 def command(*arguments):
-    return subprocess.run(
-        arguments,
-        stdin=subprocess.DEVNULL,
-        capture_output=True,
-        text=True,
-        timeout=120,
-        check=True,
-    ).stdout.strip()
+    return subprocess.run(arguments, stdin=subprocess.DEVNULL, capture_output=True,
+                          text=True, timeout=120, check=True).stdout.strip()
 
 
 def digest(path):
-    with path.open("rb") as handle:
-        return hashlib.file_digest(
-            handle, "sha256"
-        ).hexdigest()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify(package):
+def source_inventory(root=ROOT):
+    """Collect current product sources/resources, never arbitrary component state.
+
+    New Python modules and QML/terminal assets are included dynamically. Symlinks
+    are rejected; private/unknown files outside these classes stay excluded.
+    """
+    paths = {Path('installer') / name for name in ('install.py', 'provision.py', 'manifest.json')}
+    manifest = json.loads((root / 'installer/manifest.json').read_text())
+    paths.update(Path('installer/payload') / name for name in manifest)
+    paths.update(Path('tools') / name for name in ('ssh_context.py', 'launch_manager.py'))
+    for component in COMPONENTS:
+        base = root / 'installer' / component
+        for source in base.rglob('*'):
+            relative = source.relative_to(base)
+            if any(part.startswith(('.', 'test_')) or part == '__pycache__' or part in
+                   {'tests', 'fixtures', 'build', 'dist', 'node_modules', 'history',
+                    'private', 'state', 'cache', 'keys', 'credentials',
+                    'Lite', 'BackupHub', 'obsolete'} for part in relative.parts):
+                continue
+            if source.is_dir():
+                continue
+            name = source.name
+            if ('fixture' in name.lower() or name.lower() in
+                    {'credentials.py', 'private_state.py', 'history.py', 'lite.py', 'backuphub.py'}):
+                continue
+            python = source.suffix == '.py'
+            requirements = (len(relative.parts) == 1 and name.startswith('requirements')
+                            and source.suffix in {'.txt', '.lock'})
+            resource = (component == 'manager' and (
+                (relative.parts[0] == 'qml' and source.suffix in {'.qml', '.js', '.svg', '.png'})
+                or (relative.parts[0] == 'terminal_assets' and
+                    (source.suffix in {'.html', '.css', '.js'} or
+                     name in {'LICENSE', 'ASSET-MANIFEST.json'}))))
+            if python or requirements or resource or (component == 'setup' and name == 'PROGRESS.md'):
+                paths.add(source.relative_to(root))
+    for path in paths:
+        require(not path.is_absolute() and '..' not in path.parts, 'Unsafe source name')
+        require(all(not parent.is_symlink() for parent in (root / path, *(root / path).parents)),
+                'Symlink in selected source')
+        require((root / path).is_file(), 'Missing selected source: ' + str(path))
+    return sorted(paths)
+
+
+def installed_path(relative):
+    return APP / (relative.relative_to('installer')
+                  if relative.is_relative_to('installer') else relative)
+
+
+def generated_files(version):
+    return {
+        Path('DEBIAN/control'): f'''Package: cloudstick-installer
+Version: {version}
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3, openssh-client
+Maintainer: CloudStick Direct Project
+Description: CloudStick Direct unified installer candidate
+ Inert original payload, setup and Manager sources. Manager requires an
+ existing PySide6 Qt Quick Python runtime; core installation does not.
+ No automatic activation. Production use and hardware remain unqualified.
+''',
+        Path('usr/bin/cloudstick-setup'): '''#!/bin/sh
+exec /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup_entry.py "$@"
+''',
+        Path('usr/bin/cloudstick-manager'): '''#!/bin/sh
+exec /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/manager_launcher.py "$@"
+''',
+        **{Path(f'usr/share/applications/cloudstick-{name}.desktop'): f'''[Desktop Entry]
+Name=CloudStick Direct {title}
+Comment=CloudStick Direct candidate
+Exec=/usr/bin/cloudstick-{'manager --installation' if name == 'setup' else 'manager'}
+Icon=drive-removable-media
+Terminal=false
+Type=Application
+Categories=System;Settings;
+StartupNotify=true
+''' for name, title in (('setup', 'Setup'), ('manager', 'Manager'))},
+    }
+
+
+def extra_sources():
+    return {
+        APP / 'setup_entry.py': ROOT / 'installer/packaging/setup_entry.py',
+        APP / 'manager_launcher.py': ROOT / 'installer/packaging/manager_launcher.py',
+        APP / 'systemd-reference/cloudstick-preflight@.service':
+            ROOT / 'installer/packaging/systemd/cloudstick-preflight@.service',
+    }
+
+
+def validate_version(version):
+    require(re.fullmatch(r'[0-9][0-9A-Za-z.+~:-]{0,79}', version), 'Invalid bounded version')
+    command('dpkg', '--validate-version', version)
+
+
+def stage(destination, version=VERSION):
+    validate_version(version)
+    destination = Path(destination)
+    require(not destination.exists(), 'Stage must be a new directory')
+    destination.mkdir(parents=True)
+    for relative in source_inventory():
+        target = destination / installed_path(relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, target)
+    for relative, source in extra_sources().items():
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    for relative, content in generated_files(version).items():
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        require(not target.exists(), 'Generated file collides with source: ' + str(relative))
+        target.write_text(content)
+    manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+    for path in destination.rglob('*'):
+        path.chmod(0o755 if path.is_dir() else 0o644)
+    destination.chmod(0o755)
+    for name, record in manifest.items():
+        (destination / APP / 'payload' / name).chmod(record['mode'])
+    for name in ('setup', 'manager'):
+        (destination / f'usr/bin/cloudstick-{name}').chmod(0o755)
+
+
+def verify(package, version=VERSION, qt_python=None):
+    validate_version(version)
     package = Path(package).resolve()
-
-    require(
-        package.is_file(),
-        "Package unavailable",
-    )
-
-    require(
-        command(
-            "dpkg-deb", "-f",
-            str(package), "Package"
-        ) == "cloudstick-installer",
-        "Unexpected package identity",
-    )
-
-    require(
-        command(
-            "dpkg-deb", "-f",
-            str(package), "Version"
-        ) == "0.5.0~dev1",
-        "Unexpected package version",
-    )
-
-    require(
-        command(
-            "dpkg-deb", "-f",
-            str(package), "Architecture"
-        ) == "all",
-        "Unexpected architecture",
-    )
-
-    require(
-        command("dpkg-deb", "-f", str(package), "Depends")
-        == "python3, openssh-client",
-        "Unexpected core package dependencies",
-    )
-    require(
-        command("dpkg-deb", "-f", str(package), "Recommends")
-        == "python3-tk",
-        "Unexpected graphical package recommendation",
-    )
-
-    with tempfile.TemporaryDirectory(
-        prefix="cloudstick-package-check-"
-    ) as directory:
-
-        extracted = Path(directory) / "extracted"
-        control = Path(directory) / "control"
-
-        command(
-            "dpkg-deb", "-x",
-            str(package), str(extracted)
-        )
-
-        command(
-            "dpkg-deb", "-e",
-            str(package), str(control)
-        )
-
-        app = (
-            extracted
-            / "usr/lib/cloudstick-installer"
-        )
-
-        for name in (
-            "preinst",
-            "postinst",
-            "prerm",
-            "postrm",
-            "triggers",
-        ):
-            require(
-                not (control / name).exists(),
-                "Unexpected automatic execution: "
-                + name,
-            )
-
-        for path in extracted.rglob("*"):
-            info = path.lstat()
-
-            require(
-                stat.S_ISREG(info.st_mode)
-                or stat.S_ISDIR(info.st_mode),
-                "Unexpected packaged file type",
-            )
-
-            require(
-                not info.st_mode & 0o022,
-                "Unsafe package permissions",
-            )
-
-            if path.is_dir():
-                require(
-                    stat.S_IMODE(info.st_mode)
-                    == 0o755,
-                    "Unexpected directory permissions",
-                )
-
-        manifest_path = app / "manifest.json"
-
-        require(
-            digest(manifest_path)
-            == digest(
-                ROOT / "installer/manifest.json"
-            ),
-            "Packaged manifest differs from source",
-        )
-
-        manifest = json.loads(
-            manifest_path.read_text()
-        )
-
-        for name, record in manifest.items():
-            target = app / "payload" / name
-
-            require(
-                digest(target) == record["sha256"],
-                "Payload checksum mismatch: " + name,
-            )
-
-            require(
-                stat.S_IMODE(target.stat().st_mode)
-                == record["mode"],
-                "Payload permission mismatch: " + name,
-            )
-
-        for name in (
-            "install.py",
-            "provision.py",
-        ):
-            require(
-                digest(app / name)
-                == digest(ROOT / "installer" / name),
-                "Installer engine mismatch",
-            )
-
-        print(
-            f"PASS: {len(manifest)} original payload "
-            "files verified"
-        )
-
-        setup_files = sorted(
-            (ROOT / "installer/setup").glob("*.py")
-        )
-
-        for source in setup_files:
-            require(
-                digest(app / "setup" / source.name)
-                == digest(source),
-                "Setup module mismatch",
-            )
-
-        print(
-            f"PASS: {len(setup_files)} setup modules verified"
-        )
-
-        for component in ("manager", "agent"):
-
-            source_files = sorted(
-                source
-                for source in (
-                    ROOT / "installer" / component
-                ).glob("*.py")
-                if not source.name.startswith("test_")
-            )
-
-            expected = {
-                source.name for source in source_files
-            }
-
-            actual = {
-                source.name for source in (
-                    app / component
-                ).iterdir()
-            }
-
-            require(
-                actual == expected,
-                "Component inventory mismatch: "
-                + component,
-            )
-
-            for source in source_files:
-                target = app / component / source.name
-
-                require(
-                    digest(target) == digest(source),
-                    "Component checksum mismatch",
-                )
-
-                compile(
-                    target.read_bytes(),
-                    str(target),
-                    "exec",
-                )
-
-            # Import packaged modules in a separate,
-            # isolated Python process. No operations
-            # or service handlers are invoked.
-
-            module_names = [
-                source.stem
-                for source in source_files
-            ]
-
-            code = (
-                "import importlib,sys;"
-                "sys.path.insert(0,sys.argv[1]);"
-                "[importlib.import_module(name)"
-                " for name in sys.argv[2:]]"
-            )
-
-            command(
-                sys.executable,
-                "-I", "-B", "-c", code,
-                str(app / component),
-                *module_names,
-            )
-
-            print(
-                f"PASS: {len(source_files)} "
-                f"{component} modules verified"
-            )
-
-        unit = "cloudstick-preflight@.service"
-        require(
-            digest(app / "systemd-reference" / unit)
-            == digest(ROOT / "installer/packaging/systemd" / unit),
-            "Systemd reference mismatch",
-        )
-        for directory in ("etc/systemd/system", "lib/systemd/system",
-                          "usr/lib/systemd/system"):
-            require(not (extracted / directory).exists(),
-                    "Unexpected active systemd installation path")
-
-        launcher = (
-            extracted / "usr/bin/cloudstick-setup"
-        )
-
-        require(
-            stat.S_IMODE(launcher.stat().st_mode)
-            == 0o755,
-            "Launcher is not executable",
-        )
-
-        # Execute the packaged read-only verifier.
-
-        result = command(
-            sys.executable,
-            "-I", "-B",
-            str(app / "install.py"),
-            "verify",
-        )
-
-        require(
-            result.startswith("PASS:"),
-            "Packaged payload verification failed",
-        )
-
-        # Run the configuration self-test directly
-        # from the extracted package.
-
-        result = command(
-            sys.executable,
-            "-I", "-B",
-            str(app / "setup/launcher.py"),
-            "--self-test",
-        )
-
-        require(
-            "PASS: Preview model self-test"
-            in result,
-            "Packaged configuration test failed",
-        )
-
-        print(
-            "PASS: Extracted package self-tests"
-        )
-
-        print(
-            "PASS: No automatic installation hooks"
-        )
-
-    print("Package size:", package.stat().st_size)
-    print("Package SHA256:", digest(package))
-    print("SUCCESS: Integrated package verified")
-    print("No package installed")
+    require(package.is_file(), 'Package unavailable')
+    for field, expected in {'Package': 'cloudstick-installer', 'Version': version,
+                            'Architecture': 'all', 'Depends': 'python3, openssh-client'}.items():
+        require(command('dpkg-deb', '-f', str(package), field) == expected,
+                'Unexpected package metadata: ' + field)
+    # Inspect archive ownership before extraction (extraction uses the caller UID).
+    archive = subprocess.run(['/usr/bin/dpkg-deb', '--fsys-tarfile', str(package)],
+                             capture_output=True, timeout=120, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
+        for member in stream:
+            require(member.uid == member.gid == 0, 'Non-root archive ownership')
+            require(member.isfile() or member.isdir(), 'Unsafe archive type')
+            require(not member.mode & 0o7022, 'Unsafe archive mode')
+            require(not Path(member.name).is_absolute() and '..' not in Path(member.name).parts,
+                    'Unsafe archive path')
+    with tempfile.TemporaryDirectory(prefix='cloudstick-package-check-') as directory:
+        extracted = Path(directory) / 'extracted'
+        control = Path(directory) / 'control'
+        command('dpkg-deb', '-x', str(package), str(extracted))
+        command('dpkg-deb', '-e', str(package), str(control))
+        require({path.name for path in control.iterdir()} == {'control'},
+                'Unexpected control hook or metadata')
+        for active in ('etc/systemd/system', 'lib/systemd/system', 'usr/lib/systemd/system'):
+            require(not (extracted / active).exists(), 'Unexpected active systemd path')
+        inventory = source_inventory()
+        expected = {installed_path(relative): ROOT / relative for relative in inventory}
+        expected.update(extra_sources())
+        generated = generated_files(version)
+        expected_paths = set(expected) | (set(generated) - {Path('DEBIAN/control')})
+        actual = {path.relative_to(extracted) for path in extracted.rglob('*') if path.is_file()}
+        require(actual == expected_paths, 'Exact package inventory mismatch')
+        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        for relative, source in expected.items():
+            target = extracted / relative
+            require(digest(target) == digest(source), 'Source checksum mismatch: ' + str(relative))
+            if target.suffix == '.py':
+                compile(target.read_bytes(), str(target), 'exec')
+        for relative, content in generated.items():
+            target = control / 'control' if relative == Path('DEBIAN/control') else extracted / relative
+            require(target.read_text() == content, 'Generated entry mismatch: ' + str(relative))
+        for path in extracted.rglob('*'):
+            mode = stat.S_IMODE(path.stat().st_mode)
+            relative = path.relative_to(extracted)
+            wanted = 0o755 if path.is_dir() or str(relative).startswith('usr/bin/') else 0o644
+            payload = APP / 'payload'
+            if path.is_file() and relative.is_relative_to(payload):
+                record = manifest[relative.relative_to(payload).as_posix()]
+                wanted = record['mode']
+                require(digest(path) == record['sha256'], 'Payload manifest checksum mismatch')
+            require(mode == wanted, 'Unexpected mode: ' + str(relative))
+        app = extracted / APP
+        require(command('/usr/bin/python3', '-I', '-B', str(app / 'install.py'),
+                        'verify').startswith('PASS:'), 'Packaged payload verification failed')
+        for subcommand in (None, 'plan', 'verify-release', 'stage-release', 'status'):
+            arguments = [] if subcommand is None else [subcommand]
+            help_text = command('/usr/bin/python3', '-I', '-B',
+                                str(app / 'setup_entry.py'), *arguments, '--help')
+            require('usage:' in help_text, 'Packaged setup CLI help unavailable')
+        # Headless source imports, no Qt, GUI construction, registry or network operations.
+        code = ("import sys; from pathlib import Path; p=Path(sys.argv[1]);"
+                "sys.path[:0]=[str(p/'setup'),str(p/'agent'),str(p/'tools')];"
+                "import wizard,unified_install,release_auth,ssh_context,launch_manager;"
+                "assert launch_manager.READINESS.is_file()")
+        command('/usr/bin/python3', '-I', '-B', '-c', code, str(app))
+        if qt_python:
+            require('PASS:' in command(qt_python, '-I', '-B', str(app / 'manager_launcher.py'),
+                                       '--check-runtime'), 'Installed Manager import failed')
+    print(f'PASS: Exact inventory ({len(expected_paths)} files), root ownership, safe modes, inert controls')
+    print(f'PASS: {len(manifest)} original payload files and headless installed imports')
+    print('Package SHA256:', digest(package))
+    print('SUCCESS: Candidate verified; no package installed or connection made')
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("package")
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('package', nargs='?')
+    parser.add_argument('--version', default=VERSION)
+    parser.add_argument('--print-version', action='store_true')
+    parser.add_argument('--stage')
+    parser.add_argument('--qt-python', help='Existing Qt Python for import-only verification')
     args = parser.parse_args()
+    if args.print_version:
+        print(VERSION)
+    elif args.stage:
+        stage(args.stage, args.version)
+    elif args.package:
+        verify(args.package, args.version, args.qt_python)
+    else:
+        parser.error('package or --stage required')
 
-    verify(args.package)
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

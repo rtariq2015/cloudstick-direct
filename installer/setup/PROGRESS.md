@@ -1478,3 +1478,18 @@ No package installed or authorized.
 -8actual synthetic Light/Dark desktop/compact/prompt renders; no real device or new dependencies.
 - Independent code/security, supplied-test evidence, actual visual and privacy review PASS;34path hashes/14source/53protected verified,8images personally viewed; no required correction. No merge or unrelated feature.
 - [Evidence](../../docs/MANAGER-SSH-PASSWORD-LOGIN.json) / [guide](../../docs/MANAGER-PASSWORD-LOGIN.md).
+
+## 2026-12-10T23:52:17.507025Z — Unified installer candidate
+
+Existing Direct payload, protected local installation stages, signatures/staging,
+checkpoints and recovery reused. Qt Installation now authenticates/stages a release
+and generates the real reviewed physical-console plan; headless and Manager entries
+are packaged. Actual155-file unsigned candidate built/verified;47original payload
+files preserved.48new methods passed. Complete canonical/continuation case coverage
+is978pass,1existing Files dialog assertion failure and1root-only skip of980; the
+full suite is not green. That noncritical GUI limitation is deferred; no source-proven
+installer blocker found. Independent pinned code/security and two actual lower-plan
+Light/Dark visual/privacy checks passed. Final report/evidence accuracy and public privacy check passed scoped.
+No Pi contact or installation. Production signing/trust and fresh physical Zero2W
+qualification remain required. No further optional Manager milestone.
+[Candidate evidence](../../docs/UNIFIED-INSTALLER.json) · [Fresh-install guide](../../docs/INSTALLATION.md).
