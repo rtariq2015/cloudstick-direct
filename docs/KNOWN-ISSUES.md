@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-10T01:59:22.535529Z — Current live qualification limitations
+
+The broad private-route connectivity blocker is resolved: actual enrollment and Tailscale monitoring succeeded. **LIVE-LAN-01** remains: explicit direct LAN transport unavailable; no Pi-side cause or repair established. The UI correctly reports raw active states but uses the generic label Running for active timers, a listening socket and an exited oneshot. These unit observations do not prove backup, scanner or website functionality. Existing installation compatibility requires review and grants no installation authority. Current health is unknown after the dated snapshots. [Evidence](MANAGER-LIVE-QUALIFICATION.json). Earlier blocker entries are dated history.
+
 ## 2026-12-09T23:12:25.221023Z — LIVE-NET-01 — failure layer verified, Pi-side cause unproven
 
 The laptop agent and local routing are available. The recorded Pi LAN address has FAILED neighbor resolution, and the private route has an offline matching peer plus TSMP timeout. Dedicated local hostname lookup also timed out. No new address is established; DHCP change, isolation and Pi link/client conditions remain alternatives requiring router/Pi-local evidence. No SSH-authentication defect or powered-off conclusion follows. See [report](MANAGER-LIVE-QUALIFICATION.json).

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-10T01:59:22.535529Z — Step148A-Live complete; stop
+
+The actual Pi is registered as **CloudStick-Pi**. Use the already-open **CloudStick Direct Manager — refreshed session** window, select **tailscale**, and click **Refresh status** for an explicit new snapshot. Key authentication and independently pinned identity passed; direct LAN transport remains unavailable. No Pi changes or further automatic requests. [Qualification report](MANAGER-LIVE-QUALIFICATION.json) · [actual screenshots](screenshots/step-148a-live/README.md). Do not proceed to Step148B. Earlier blocked entries below are historical.
+
 ## 2026-12-09T23:12:25.221023Z — Additional connectivity investigation completed
 
 Owner confirmed power/network and authorized one additional bounded investigation. Agent and trust records are valid; the recorded local address fails neighbor resolution, the private record remains offline, and TSMP/ICMP received no response. Specific local hostname lookup did not reveal a new address. Obtain a current endpoint from router DHCP/connected devices or a working phone SSH connection; use the existing key anchor. No new SSH attempt was used or unchanged command repeated. See [evidence](MANAGER-LIVE-QUALIFICATION.json). Earlier exhausted-attempt descriptions remain historical.

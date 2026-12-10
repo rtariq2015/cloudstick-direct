@@ -1217,3 +1217,15 @@ No package installed or authorized.
 - Zero new SSH attempts, sessions, remote commands, enrollment, measurements or live screenshots.
 - Prior two failed SSH attempts and all correction/review counters retained. No source or Pi changes.
 - [Sanitized qualification evidence](../../docs/MANAGER-LIVE-QUALIFICATION.json). Stop before Step148B.
+
+## Step148A-Live — actual private-route qualification
+
+- Updated 2026-12-10T01:59:22.535529Z; actual Pi enrolled through the existing wizard and private registry after backup.
+- Existing host-key/fingerprint trust and key authentication verified; local/private routes saved.
+- Tailscale connection, compatibility and monitoring completed; direct LAN transport unavailable.
+- UI values/progress bars match validated reports; direct totals and all eight ActiveStates agree. Dynamic-window deltas disclosed.
+- Six actual Light/Dark screenshots, identifier redaction only; no synthetic data.
+- Manager source unchanged from b8f478b; historical regressions657 passed/1 root-only skip, legacy192 retained without rerun.
+- No sudo, installs, requested Pi writes, restarts or network/auth/USB/Filen/website changes. Stop after148A-Live.
+- [Report](../../docs/MANAGER-LIVE-QUALIFICATION.json) / [screenshots](../../docs/screenshots/step-148a-live/README.md).
+- Independent actual-live evidence/source-boundary, six-image visual and public privacy/report accuracy review PASS; no blockers or required corrections. Scoped supplied-evidence review, not new target observation or release acceptance.

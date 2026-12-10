@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-10T01:59:22.535529Z — Step148A-Live actual Pi enrolled and measured
+
+Completed explicitly approved task-local existing-agent refresh and actual GUI enrollment; saved verified routes in the private laptop registry after backup. Private Tailscale key authentication and monitoring passed; direct LAN transport unavailable. Compared metrics and all eight unit ActiveStates against independent direct read-only observations; captured six actual Light/Dark screenshots with identifiers redacted. No manager source, dependencies or Pi configuration/files changed by requested operations. [Report](MANAGER-LIVE-QUALIFICATION.json) · [screenshots](screenshots/step-148a-live/README.md).
+
 ## 2026-12-09T23:12:25.221023Z — Bounded target reachability cause assessment
 
 Checked existing agent/config/trust, current local routes/neighbors, specific hostname resolution and Tailscale peer/address availability before repeating SSH. Local route exists but neighbor resolution fails; private peer offline with unchanged recorded address. Two bounded path probes failed; no current replacement address found. No source, keys, services, network settings or Pi files changed. See [report](MANAGER-LIVE-QUALIFICATION.json).
