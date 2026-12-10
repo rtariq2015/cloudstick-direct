@@ -23,6 +23,7 @@ from device_integration import (
     identity_context, message, prepare_enrollment, receipt, save_enrollment,
 )
 from device_registry import Registry, fingerprint
+from qt_files import FilesController
 from ssh_auth import CHOICES, KEY, PasswordSession
 from ssh_connection import inspect_device
 
@@ -258,9 +259,10 @@ class ManagerBridge(QObject):
             self.status = "Registered device details are unavailable. No connection was made."
             self.changed.emit()
             return
-        if (auth != KEY and hasattr(self, "terminal_controller")
-                and self.terminal_controller.password_busy()):
-            self.status = "Finish the existing terminal password session before another password prompt."
+        if (auth != KEY and ((hasattr(self, "terminal_controller")
+                and self.terminal_controller.password_busy()) or
+                (hasattr(self, "files_controller") and self.files_controller.password_busy()))):
+            self.status = "Finish the existing Terminal or Files password session before another password prompt."
             self.changed.emit()
             return
         self.cancel_password()
@@ -459,18 +461,34 @@ class ManagerBridge(QObject):
         self.closed = True
         if hasattr(self, "terminal_controller"):
             self.terminal_controller.close()
+        if hasattr(self, "files_controller"):
+            self.files_controller.close()
         self.cancel_password()
         self.wizard = False
         self.wizard_epoch += 1
         self.timer.stop()
 
 
-def load_window(engine, bridge, *, terminal_controller=None, agent_resolver=None):
+def load_window(engine, bridge, *, terminal_controller=None, files_controller=None, agent_resolver=None):
     available = qt_terminal is not None and qt_terminal._PREPARED
     if terminal_controller is None and qt_terminal is not None:
         terminal_controller = qt_terminal.TerminalController(
             bridge.routes, available=available, agent_resolver=agent_resolver,
             password_guard=lambda: bridge.busy or bridge.password_session is not None, parent=bridge)
+    if files_controller is None:
+        files_controller = FilesController(bridge.routes, agent_resolver=agent_resolver, parent=bridge)
+    bridge.files_controller = files_controller
+    original_files_guard = files_controller.password_guard
+    files_controller.password_guard = lambda: (original_files_guard() or bridge.busy or
+        bridge.password_session is not None or
+        (terminal_controller is not None and terminal_controller.password_busy()))
+    if terminal_controller is not None:
+        original_guard = terminal_controller.password_guard
+        terminal_controller.password_guard = lambda: (original_guard() or bridge.busy or
+            bridge.password_session is not None or files_controller.password_busy())
+    files_controller.theme = bridge.theme
+    bridge.changed.connect(lambda: setattr(files_controller, "theme", bridge.theme))
+    engine.rootContext().setContextProperty("filesController", files_controller)
     if terminal_controller is not None:
         bridge.terminal_controller = terminal_controller
         terminal_controller.set_theme(bridge.theme)

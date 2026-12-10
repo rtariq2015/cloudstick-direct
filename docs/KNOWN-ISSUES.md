@@ -1,5 +1,73 @@
 # Known issues and evidence gaps
 
+## 2026-12-10T19:35:00.481968Z — Step148B-2 independently accepted; publication
+
+Functional Qt dual-pane SFTP is locally qualified: **922 passed, one expected root-only
+skip of 923 canonical cases across 83 groups**; all 123 new Python methods ran.
+Supplemental 192 legacy cases and 18 Bats contracts passed. Actual local key/password
+SFTP, interruption/cleanup, protected-path regressions and a 32 MiB + empty-file
+roundtrip passed. Independent code/security and privacy PASS; actual visual PASS
+for visible states after all 33 images were opened. Three images do not show their
+active/cancelled row; appearance of those rows remains unverified. The listing
+ceiling description now distinguishes 2,050 accumulated non-dot entries from the
+2,048-entry transfer manifest. Only factual reporting changed after review;
+source, tests and pixels remain the reviewed bytes. Ruff 36/Bandit 10 contextual
+findings remain, no clean-scan claim. Ordinary authorized branch publication follows;
+no merge, deployment, Pi contact/change or subsequent milestone.
+[Report](MANAGER-FILE-MANAGER.json) · [guide](MANAGER-FILE-MANAGER.md) ·
+[actual screenshots](screenshots/step-148b-2/README.md) ·
+[separately gated live proposal](MANAGER-FILE-MANAGER-LIVE-PROPOSAL.md).
+
+Earlier dated pending/rejected/failure records remain historical.
+
+## 2026-12-10T19:24:50.362982Z — Step148B-2 local qualification complete; final review pending
+
+Native Qt dual-pane Files and strict OpenSSH/SFTP transfers are implemented. **123 new
+Python methods; canonical922 passed/1 expected root-only skip of 923 across 83 groups**,
+all optional integrations executed;192supplemental legacy and18 Bats pass. Actual
+local key/password SSH/SFTP and Qt tests passed;32 MiB+empty upload/download hashes
+match.33 actual Light/Dark screenshots cover desktop/compact/portrait, confirmations,
+errors and queue states. Three intermediate security findings were corrected at1/2
+each and15 security regressions pass. Final independent exact-candidate code/security,
+visual and privacy confirmation/publication remain pending. Ruff 36/Bandit 10 retained
+contextually, scans not clean. No Pi contact/modification, merge or next milestone.
+[Evidence](MANAGER-FILE-MANAGER.json) · [guide](MANAGER-FILE-MANAGER.md) ·
+[screenshots](screenshots/step-148b-2/README.md) ·
+[unexecuted read-only live proposal](MANAGER-FILE-MANAGER-LIVE-PROPOSAL.md).
+
+Earlier dated records preserve their original evidence and approval state.
+
+## 2026-12-10T19:02:52.867004Z — Step148B-2 implementation and security correction
+
+The owner-approved isolated SFTP dependencies are installed and backed up. The Qt
+Files page and backend are implemented. Initial actual local backend54cases,
+including7OpenSSH/SFTP methods, passed. Later source/test revisions retain their
+own failures and fixture corrections; no latest-source full pass is claimed.
+Independent intermediate code/security review requires three fixes: protected
+local application destinations, other-user temporary-file substitution, and write
+grant publication after revocation. Each is at correction1/2; no new component or
+privilege change. Final actual qualification, screenshots, review and publication
+remain pending. Existing192legacy and18shell contracts passed. No Pi contact,
+configuration/application-data change, merge or subsequent milestone.
+[Current evidence and limits](MANAGER-FILE-MANAGER.json).
+
+Earlier dated records retain their original approval and evidence state.
+
+## 2026-12-10T17:42:23.685281Z — Step148B-2 isolated dependency approval pending
+
+Owner approved the graphical SFTP milestone. Local/GitHub baseline `cb1a6eee357eb56bbeaafa1530e7926d8f1190db`
+matches and the initial workspace was clean. Fixed read-only architecture review
+recommends a maintained SFTP protocol client over existing strict OpenSSH. Paramiko
+5.1.0 and six pinned dependencies (7,247,885 bytes) require explicit approval before
+installation into the backed-up isolated Manager runtime. No wheel download,
+application edit, new test/capture, actual agent/registry/key access or Pi connection
+has occurred. Earlier 799pass/1root skip is historical baseline evidence. Resume
+approved implementation/local qualification/review/publication after dependency
+approval; do not execute a live test or subsequent milestone.
+[Preparation evidence](MANAGER-FILE-MANAGER.json).
+
+Earlier dated records retain their original observations and approvals.
+
 ## 2026-12-10T17:21:33.987917Z — Approved Manager launch-context correction
 
 The owner-approved `tools/launch_manager.py` explicitly selects the validated saved user-manager agent, checks readiness in the identical child environment and rechecks the registered socket before fixed Manager exec. Original `tools/ssh_context.py`, SSH identity/authentication and Manager GUI/backends are unchanged. **29new launcher tests,11existing resolver tests, canonical799passed/1expected root-only skip of800, ShellCheck0 and15Bats passed.** Fresh-process tests are explicitly mocked control-flow proofs, not actual current-agent/desktop coverage. No new dependency, agent/global configuration, shortcut installation or Pi connection. Independent review/publication follows; use the new wrapper for subsequent saved-agent launches and stop after this correction. [Evidence](MANAGER-AGENT-LAUNCH.json) · [launch guide](MANAGER-QT.md).

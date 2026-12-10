@@ -412,6 +412,23 @@ if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' 
         QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QSG_RHI_BACKEND=software \
             "$QT_TEST_PYTHON" -B "$qt_test"
     done
+    echo "===== GRAPHICAL SFTP POLICY, TRANSFERS AND QT INTEGRATION ====="
+    if "$QT_TEST_PYTHON" -B -c 'import paramiko; from paramiko import SFTPClient' >/dev/null 2>&1; then
+        # Explicit approved runtime only; no install or system-package fallback.
+        for sftp_test in installer/manager/test_sftp_policy.py installer/manager/test_sftp_session.py \
+                         installer/manager/test_sftp_transfer.py installer/manager/test_sftp_e2e.py \
+                         installer/manager/test_sftp_errors.py installer/manager/test_sftp_security.py; do
+            "$QT_TEST_PYTHON" -B -m unittest discover -s installer/manager -p "${sftp_test##*/}"
+        done
+        for files_test in installer/manager/test_qt_files.py installer/manager/test_qt_files_e2e.py; do
+            run_gui_test env QT_QUICK_BACKEND=software \
+                CLOUDSTICK_REAL_FILES_QT=1 \
+                "$QT_TEST_PYTHON" -B -m unittest discover -s installer/manager -p "${files_test##*/}"
+        done
+    else
+        echo "SKIP: Approved SFTP runtime unavailable; no packages installed"
+        OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+    fi
     echo "===== EMBEDDED TERMINAL RENDERER AND QT INTEGRATION ====="
     if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtWebEngineQuick, QtWebChannel' >/dev/null 2>&1; then
         # Authenticated Xvfb; Chromium sandbox remains enabled. No public server.

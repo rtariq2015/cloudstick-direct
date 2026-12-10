@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T17:26:52.481462Z",
+  "updated_at": "2026-12-10T19:35:00.481968Z",
   "development": {
-    "milestone": "Approved Manager registered-agent launch correction",
-    "overall_status": "Manager-only launch wrapper implemented/tested: explicitly validated saved agent, readiness in identical child environment and immediate registration/socket recheck before fixed GUI exec.29new launcher tests and11existing resolver tests passed; canonical799passed/oneexpected root skip of800across75groups, all optional groups executed; ShellCheck0/Bats15. Original resolver/Manager GUI/backends remain unchanged. Independent code/security, supplied evidence/reporting and public privacy reviews PASS; authorized publication tracked in PR12; no new Pi access.",
+    "milestone": "Step 148B-2 \u2014 Functional Qt Graphical File Manager",
+    "overall_status": "Step148B-2 local implementation and qualification accepted:123new Python methods; canonical923cases/922pass/1expected root skip across83groups,192legacy and18Bats pass. Actual local key/password SFTP and32MiB+empty roundtrip passed. Independent code/security/privacy PASS and33image visual PASS for visible states; three queue-row coverage limitations and listing-ceiling wording corrected. Authorized branch publication follows. No Pi contact/change.",
     "source_version": {
-      "git_sha": "27ca3d9fc0ae6178b5ac16b67bbf115642fa6399",
-      "sha_semantics": "Last verified published baseline at approval. This containing change adds a scoped Manager launcher/test/runner hook and reporting; exact publication SHA is in GitHub history/PR12 metadata.",
+      "git_sha": "cb1a6eee357eb56bbeaafa1530e7926d8f1190db",
+      "sha_semantics": "Last verified local/GitHub baseline before Step148B-2. Current uncommitted changes are authorized implementation and reporting; no new publication claimed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Laptop-only launch correction with synthetic qualification; prior actual Pi terminal snapshot remains dated, no new deployed-source or current-health comparison.",
+      "deployed_equivalence": "Laptop Manager development only; no Pi contact during Step148B-2, no new device observation or deployed-source equivalence.",
       "previous_published_application_commit": "a2a549f26ada6d548ff0a1823181d45e1b020085"
     },
     "pull_requests": [
@@ -22,9 +22,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
-        "verified_at": "2026-12-10T13:49:26.438177Z",
-        "checks_at_verified_head": "Published Qt migration baseline verified at task start. No new hosted CI or bot approval claimed for Step 148B-1.",
+        "verified_head_sha": "cb1a6eee357eb56bbeaafa1530e7926d8f1190db",
+        "verified_at": "2026-12-10T17:42:23.685281Z",
+        "checks_at_verified_head": "Head verified at task start. No new hosted CI or bot acceptance claimed for Step148B-2.",
         "scope": "Cumulative Manager branch with approved Qt interface, verified device management and independently accepted interactive terminal. No merge."
       },
       {
@@ -105,9 +105,10 @@
       }
     ],
     "active_tasks": [
-      "Ordinary authorized branch publication/fresh-head receipts, then stop after the approved launch correction."
+      "Publish independently accepted Step148B-2 to existing authorized Manager branch, then stop."
     ],
     "completed_work": [
+      "Step148B-2 native Qt dual-pane Files and controlled SFTP locally qualified and independently accepted, with factual reporting qualifications applied.123new Python methods,923canonical cases922pass1expectedskip,192legacy,18Bats;33actual screenshots.",
       "Approved Manager-only saved-agent launcher and29new tests implemented; canonical799pass/1expected root skip; original SSH resolver and Manager source retained.",
       "Step148B-1-Live: existing desktop agent independently verified and backed-up reference corrected; actual one-session Qt terminal commands/resize/exit/cleanup PASS; two actual masked captures.",
       "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
@@ -194,7 +195,8 @@
       }
     ],
     "remaining_work": [
-      "Publication/consolidation only. Invoke the new wrapper for saved-agent launches; no new Pi test, global desktop installation or148B-2."
+      "Ordinary authorized branch push and current-head hosted-feedback collection.",
+      "Future exact owner-approved bounded read-only Pi SFTP qualification remains unexecuted; no subsequent milestone."
     ],
     "new_audit_findings": [
       {
@@ -232,25 +234,25 @@
     },
     "automated_tests": [
       {
-        "scope": "Current canonical800case command, all75groups/optional integrations executed",
-        "passed": 799,
+        "scope": "Current Step148B-2 full canonical; all83 groups/optional integrations executed",
+        "total": 923,
+        "passed": 922,
         "failed": 0,
-        "skipped": 1,
-        "total": 800
+        "skipped": 1
       },
       {
-        "scope": "Current existing resolver targeted suite outside canonical",
-        "passed": 11,
+        "scope": "Current Step148B-2 supplemental unchanged legacy payload/readiness suites, outside canonical",
+        "total": 192,
+        "passed": 192,
         "failed": 0,
-        "skipped": 0,
-        "total": 11
+        "skipped": 0
       },
       {
-        "scope": "Current Bats shell-runner contracts",
-        "passed": 15,
+        "scope": "Current Step148B-2 native Bats contracts;3 new",
+        "total": 18,
+        "passed": 18,
         "failed": 0,
-        "skipped": 0,
-        "total": 15
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -451,7 +453,8 @@
       "finished_at": "2026-12-06T16:45:43.873735Z",
       "only_skip": "TestProvision.test_prepare_tree_in_disposable_root",
       "application_payload_changed": false,
-      "evidence_class": "Historical December6source-consolidation run; not current Step148B-1 results."
+      "evidence_class": "Historical December6source-consolidation run; not current Step148B-1 results.",
+      "step148b2_current": "No final current-source canonical pass yet; actual intermediate test observations and failures are separate in MANAGER-FILE-MANAGER.json."
     },
     "historical_physical_progress": [
       {
@@ -905,18 +908,32 @@
         "scope": "Exact14path source/report candidate over baseline; no real-agent/GUI/reboot/live acceptance",
         "result": "Three scoped PASS verdicts;14public/59protected/17proof pins match, canonical799pass1root skip/800 and29new11resolver15Bats reconcile. No blocker/source correction. Minor archived-log mapping annotated preserving original receipts; disclosed5LOW Bandit accepted contextually.",
         "evidence": "MANAGER-AGENT-LAUNCH.json"
+      },
+      {
+        "reviewer": "Fixed isolated Step148B-2 code/security, actual visual, supplied evidence/report accuracy and public privacy review",
+        "reviewed_sha": "cb1a6eee357eb56bbeaafa1530e7926d8f1190db",
+        "reviewed_sha_semantics": "Parent baseline only; exact reviewed candidate identified by staged tree/manifest. Subsequent edits are factual report qualifications, not source/image changes.",
+        "reviewed_candidate_tree": "10ff13449e854ec0eb5853d4fa24e4607be91d9b",
+        "reviewed_candidate_manifest_sha256": "ef7cdc99b1810b11f9682f3728119d0f99175d8e1e5bf5d1f6ca810cc831398b",
+        "finished_utc": "2026-12-10T19:32:45Z",
+        "scope": "Exact candidate and supplied local synthetic evidence only. No reviewer rerun, independent target observation, whole-branch/live/hardware/deployment/merge acceptance.",
+        "result": "CODE/SECURITY PASS; ACTUAL VISUAL PASS visible states after all33PNGs viewed; supplied923case evidence supported; PUBLIC PRIVACY PASS. P2queue-image coverage and P3listing ceiling descriptions corrected by coordinator without code/image edits. Ruff36/Bandit10 contextual, not clean.",
+        "evidence": "MANAGER-FILE-MANAGER.json"
       }
     ],
     "defects_and_blockers": [
-      "No failing final tests or blocking independent findings. Bandit5LOW fixed process-launch findings independently triaged as nonblocking; not a clean scan. Wrapper-only/new-process and same-userTOCTOU limits remain. Historical failed harness startup extent remains unverified and disclosed."
+      "No blocking scoped code/security/privacy defect after independent confirmation. Active/cancelled-row visual appearance unverified in three captures; compact scrolling/touch limitations remain.",
+      "No resume, automatic retry/reconnect or route fallback; lost commit acknowledgement remains unknown.",
+      "SFTPv3 checks are cooperative with the same account, not server-enforced confinement, remote snapshot, authoritative server checksum or atomic compare-and-swap.",
+      "Owned partial cleanup is best-effort on poisoned transports; remote PART may remain. Files0600/directories 0700, no original mode/time preservation."
     ],
     "required_owner_approvals": [
-      "This narrow launcher development/publication was explicitly approved. No new dependency, desktop installation, global config or Pi activity is authorized or needed."
+      "Future actual Pi read-only file-manager qualification requires separately bound owner approval. Current local development, exact isolated dependencies and branch publication already approved."
     ],
-    "next_action": "Publish the independently accepted scoped change and current-head receipts, then stop. Use the documented new launch command; no new Pi test, desktop installation or148B-2.",
-    "suggested_owner_prompt": "Use the new Manager launch command and review its completed evidence; no next milestone is automatic.",
+    "next_action": "Publish this accepted local milestone on the authorized branch and stop. Future bounded read-only Pi SFTP proposal requires separate exact owner approval; no subsequent development milestone.",
+    "suggested_owner_prompt": "After publication, separately approve the exact bound read-only live proposal if desired. No live access or next milestone is authorized automatically.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi connections/commands or changes in this launch-correction task. Prior148B-1-Live qualification remains separate dated evidence.",
+    "pi_activity": "None during Step148B-2: synthetic loopback only.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
     "reporting_copy_correction": {
@@ -3478,6 +3495,438 @@
       "protected_originals": 59,
       "pi_connections": 0,
       "independent_review": "Three scoped PASS verdicts; no source correction; archived log mapping annotated."
+    },
+    "step148b2": {
+      "schema_version": 1,
+      "milestone": "Step 148B-2",
+      "updated_utc": "2026-12-10T19:35:00.481968Z",
+      "status": "LOCAL_QUALIFICATION_ACCEPTED",
+      "verified_baseline": "cb1a6eee357eb56bbeaafa1530e7926d8f1190db",
+      "branch": "rtariq2015/cloudstick-direct-manager",
+      "scope": "Graphical Qt dual-pane SFTP file manager; local synthetic qualification and reviewed branch publication. No real Pi connection.",
+      "inspection": {
+        "local_and_github_baseline_matched": true,
+        "initial_workspace_clean": true,
+        "existing_files_backend": "Interactive OpenSSH sftp launcher only; fixed package uploader is not a general file browser.",
+        "architecture": "Use maintained Paramiko SFTPClient over existing strict OpenSSH subsystem stream; retain original identity, routing, agent and external ASKPASS.",
+        "system_binding": "System Python has Paramiko 2.12.0; approved Qt runtime does not. No system-path graft or silent installation."
+      },
+      "dependency_package": {
+        "id": "CD-MANAGER-148B-2-DEPS-R1-20261210",
+        "status": "owner_approved_installed_backed_up_and_locally_qualified",
+        "target": "Existing isolated Manager Qt runtime only, backed up before installation",
+        "download_bytes": 7247885,
+        "packages": [
+          {
+            "name": "paramiko",
+            "version": "5.1.0",
+            "filename": "paramiko-5.1.0-py3-none-any.whl",
+            "size": 211623,
+            "sha256": "d9fe6d67a9d0bbf3eb85b051d26ab850b678c02d060f32915b944e5ca6d0d9e1"
+          },
+          {
+            "name": "bcrypt",
+            "version": "5.1.0",
+            "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+            "size": 265347,
+            "sha256": "af2ca94022c194383f2ce348b865b263d9da264e410333126cb3967698f2b638"
+          },
+          {
+            "name": "cryptography",
+            "version": "51.0.1",
+            "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+            "size": 4922676,
+            "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+          },
+          {
+            "name": "invoke",
+            "version": "3.0.3",
+            "filename": "invoke-3.0.3-py3-none-any.whl",
+            "size": 160958,
+            "sha256": "f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053"
+          },
+          {
+            "name": "PyNaCl",
+            "version": "1.6.2",
+            "filename": "pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+            "size": 1402859,
+            "sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6"
+          },
+          {
+            "name": "cffi",
+            "version": "2.1.1",
+            "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "size": 221822,
+            "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+          },
+          {
+            "name": "pycparser",
+            "version": "3.12",
+            "filename": "pycparser-3.12-py3-none-any.whl",
+            "size": 62600,
+            "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+          }
+        ],
+        "wheel_contents_downloaded": true,
+        "installed": true,
+        "osv": "Official exact-name/version querybatch returned no listed findings for seven packages at preparation time; not security certification.",
+        "acceptance": "Pinned imports, actual local SFTP/Qt, unchanged existing Qt distributions and backup verified; no supply-chain certification.",
+        "owner_decision": "Explicit owner approval: Approve isolated SFTP dependencies",
+        "backup_verified": true,
+        "existing_qt_distributions_and_noncache_files_unchanged": true,
+        "fresh_import_exit": 0,
+        "license_and_provenance": "MANAGER-FILE-MANAGER-DEPENDENCIES.json"
+      },
+      "implementation": {
+        "complete": true,
+        "architecture": "Paramiko structured SFTPClient over owned OpenSSH non-PTY subsystem stream. Existing registry/routes/strict independent identity/agent/external ASKPASS retained. No product Paramiko SSHClient/Transport authentication.",
+        "features": [
+          "Dual-pane local/remote browse; address/history/parent/refresh; metadata/sort/filter/multiple selection",
+          "Key and password authentication; explicit LAN or Tailscale route, no fallback/reconnect",
+          "Single/bulk recursive transfers including empty folders; bounded queue/progress/speed and active/queued cancellation",
+          "Duplicate detection; Keep Both/Skip or explicit replacement with remote atomic-rename extension",
+          "Upload staged SHA256 remote readback; download local SHA256 reread and remote metadata observations",
+          "Read-only default; separately confirmed private server-home CloudStick-Transfers workspace and one-use exact operation plans",
+          "Confirmed mkdir/rename/delete file or empty directory; no privileged operations",
+          "Both approved themes, collapsed sidebar and vertically stacked narrow panes/scrolling queue"
+        ],
+        "security_corrections": [
+          "Destination-only dynamically bound Manager/installer/tools and active registry/config/trust denies at planning and effects",
+          "Trusted owned local write ancestry, held parent and final nofollow PART/fd identity/owner/mode/type checks; preserve foreign replacement",
+          "Final captured grant/stop/cancel check under write-grant publication lock"
+        ],
+        "protected_baseline_paths_unchanged": 58,
+        "not_implemented": [
+          "Resume or automatic retry/reconnect",
+          "Recursive deletion, directory merge, permission editor or timestamp/mode preservation",
+          "Remote server sandbox/snapshot/crash durability/atomic compare-and-swap",
+          "Actual Pi SFTP or physical Android qualification"
+        ]
+      },
+      "tests": {
+        "new_test_methods": 123,
+        "new_methods_by_file": {
+          "installer/manager/test_sftp_e2e.py": 10,
+          "installer/manager/test_sftp_errors.py": 6,
+          "installer/manager/test_sftp_policy.py": 9,
+          "installer/manager/test_sftp_security.py": 15,
+          "installer/manager/test_sftp_session.py": 35,
+          "installer/manager/test_sftp_transfer.py": 15,
+          "installer/manager/test_qt_files.py": 28,
+          "installer/manager/test_qt_files_e2e.py": 5
+        },
+        "canonical": {
+          "command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved isolated runtime> bash installer/setup/test_all.sh",
+          "started_utc": "2026-12-10T19:19:48.208143+00:00",
+          "finished_utc": "2026-12-10T19:22:03.933515+00:00",
+          "seconds": 135.725,
+          "exit_code": 0,
+          "groups": 83,
+          "cases": 923,
+          "passed": 922,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "all_optional_groups": true,
+          "source_stable": true,
+          "log_sha256": "124777f1157b1ff2b8ad6d11f6524c7d332b802aedcd8a08774ea273b25adeab"
+        },
+        "canonical_command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved isolated runtime> bash installer/setup/test_all.sh",
+        "skip_reason": "One existing root-only disposable-permission fixture skipped; no sudo used. All optional groups executed.",
+        "new_cases": 123,
+        "new_cases_passed": 123,
+        "new_cases_skipped": 0,
+        "backend_targeted": {
+          "command": "Approved isolated runtime python -B -m unittest -v test_sftp_policy test_sftp_transfer test_sftp_session test_sftp_e2e test_sftp_errors test_sftp_security",
+          "started_utc": "2026-12-10T19:18:57.153990+00:00",
+          "finished_utc": "2026-12-10T19:19:10.217132+00:00",
+          "seconds": 13.063,
+          "exit_code": 0,
+          "cases": 90,
+          "skipped": 0,
+          "source_stable": true,
+          "log_sha256": "3012494f99d2db630dc2906785e7d27401e53b08cdcf5fc574b2c926df66a6d4",
+          "actual_ssh_sftp_methods": 10
+        },
+        "qt_sftp_targeted": {
+          "command": "Authenticated xvfb-run with approved runtime unittest discovery of test_qt_files_e2e.py",
+          "started_utc": "2026-12-10T19:12:29.846677+00:00",
+          "finished_utc": "2026-12-10T19:12:37.836432+00:00",
+          "seconds": 7.99,
+          "exit_code": 0,
+          "cases": 5,
+          "skipped": 0,
+          "source_stable": true,
+          "log_sha256": "7a9ad23db839076aeb84aa301aa80e2f99659a8d63356e7fee20e5ceb4193c14",
+          "actual_ssh_sftp_methods": 5,
+          "scope_note": "This separate5case receipt predates the placeholder styling change; the final current-source canonical run re-executed all five successfully."
+        },
+        "count_semantics": "The90 backend/28 QML/5 Qt-SFTP methods are the123 new cases included in923 canonical, not additive. Targeted executions overlap canonical. Three new Bats contracts are additional shell tests.",
+        "legacy_supplemental": {
+          "modules": 22,
+          "cases": 192,
+          "passed": 192,
+          "failures": 0,
+          "skipped": 0,
+          "scope": "Original payload/readiness tests outside canonical, unchanged relevant source."
+        },
+        "native": {
+          "shellcheck_runner_findings": 0,
+          "bats_cases": 18,
+          "bats_passed": 18,
+          "bats_skipped": 0,
+          "new_bats_contracts": 3,
+          "commands": [
+            "sh tools/dev/check.sh shellcheck installer/setup/test_all.sh",
+            "sh tools/dev/check.sh bats"
+          ],
+          "limits": "Four inherited Bats-source SC2016 INFO findings intentionally retain literal fixture script quoting; runner scan itself clean."
+        },
+        "large_and_empty_roundtrip": {
+          "started_utc": "2026-12-10T19:16:03.738732+00:00",
+          "passed": true,
+          "large_bytes": 33554432,
+          "empty_bytes": 0,
+          "files": 2,
+          "upload_bytes": 33554432,
+          "download_bytes": 33554432,
+          "upload_seconds": 50.603,
+          "download_seconds": 37.144,
+          "source_remote_download_sha256_match": true,
+          "synthetic_sha256": "e09320c5b00b34bb704802136c599a95b3996332ba84d7c7f21112b6231b6bd0",
+          "no_shell_exec_pty": true,
+          "cleanup_complete": true,
+          "finished_utc": "2026-12-10T19:17:32.076851+00:00",
+          "seconds": 88.338,
+          "source_stable": true,
+          "limits": "Local synthetic roundtrip, not overlay/Pi/large multi-gigabyte/throughput certification; no remote snapshot, resume or crash durability claim."
+        },
+        "scans": {
+          "ruff": {
+            "exit_code": 1,
+            "findings": 36,
+            "codes": {
+              "I001": 5,
+              "C408": 29,
+              "BLE001": 2
+            },
+            "errors": [],
+            "by_file": {
+              "installer/manager/qt_dashboard.py": 6,
+              "installer/manager/qt_files.py": 7,
+              "installer/manager/sftp_session.py": 8,
+              "installer/manager/test_qt_files.py": 5,
+              "installer/manager/test_qt_files_e2e.py": 1,
+              "installer/manager/test_sftp_errors.py": 4,
+              "installer/manager/test_sftp_session.py": 1,
+              "tests/capture_manager_files.py": 4
+            }
+          },
+          "bandit": {
+            "exit_code": 1,
+            "findings": 10,
+            "codes": {
+              "B404:LOW": 2,
+              "B603:LOW": 3,
+              "B108:MEDIUM": 5
+            },
+            "errors": [],
+            "by_file": {
+              "./installer/manager/sftp_session.py": 2,
+              "./installer/manager/test_sftp_errors.py": 1,
+              "./installer/manager/test_sftp_security.py": 2,
+              "./installer/manager/test_sftp_session.py": 5
+            }
+          },
+          "source_stable": true,
+          "observed_utc": "2026-12-10T19:20:14.681839+00:00",
+          "interpretation": "Read-only scans. Findings are retained for scoped independent triage; no clean-scan claim or suppression/autofix.",
+          "triage": "Ruff36:5I001/29C408/2BLE001 including6inherited qt_dashboard findings. Bandit10:5LOW controlled subprocess/import patterns,5MEDIUM synthetic negative-test path strings;0HIGH/errors. Independent contextual triage reasonable; scans not clean."
+        },
+        "observations": [
+          {
+            "scope": "Initial frozen backend candidate, actual local OpenSSH/SFTP",
+            "cases": 54,
+            "passed": 54,
+            "failures": 0,
+            "skipped": 0,
+            "actual_ssh_methods": 7
+          },
+          {
+            "scope": "Rev2 backend candidate before fixture-payload correction",
+            "cases": 68,
+            "passed": 66,
+            "failures": 2,
+            "skipped": 0,
+            "reason": "Two actual-SFTP fixture recording/hook parses retained consumed request number; source-proven test fixture correction now frozen, latest-source rerun pending."
+          },
+          {
+            "scope": "Initial actual-display Qt Files adapter tests",
+            "cases": 14,
+            "passed": 14,
+            "failures": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Initial actual Qt/OpenSSH/SFTP integration",
+            "cases": 5,
+            "passed": 4,
+            "failures": 1,
+            "skipped": 0,
+            "reason": "Bulk test loop starved same-process local server; unchanged test passed with explicit GIL yield and original deadline/predicates. Harness correction, not product transport failure."
+          },
+          {
+            "scope": "Actual-display rev2 Qt adapter tests before active-window precondition",
+            "cases": 24,
+            "passed": 23,
+            "failures": 1,
+            "skipped": 0,
+            "reason": "Native Xvfb window inactive for keyboard test. Unchanged test passed after window activation, source stable; test-fixture correction now frozen. Product Escape handler remains unchanged with prior2/2 limit retained."
+          },
+          {
+            "scope": "Existing synthetic legacy payload/resolver suites",
+            "cases": 192,
+            "passed": 192,
+            "failures": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Updated shell-runner Bats contracts",
+            "cases": 18,
+            "passed": 18,
+            "failures": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Current backend before deterministic stalled-read precondition",
+            "cases": 90,
+            "passed": 89,
+            "failures": 1,
+            "skipped": 0,
+            "reason": "First job event did not prove a stalled READ; source-proven fixture precondition gap. Exact historical scheduling not reconstructed; product unchanged."
+          },
+          {
+            "scope": "Initial 32 MiB supplemental harness",
+            "status": "unqualified",
+            "exit_code": 143,
+            "reason": "Abrupt termination; empty log and no completion receipt. Cause unknown, no product defect inferred. Second isolated diagnostic supplied actual phase evidence and passed."
+          }
+        ],
+        "limits": "Synthetic loopback transports and real rendered Qt only; no working Pi, production data, actual Tailscale overlay, physical Android input, reboot or production deployment."
+      },
+      "review": {
+        "architecture": "Fixed isolated Astra-high read-only assessment completed; recommendation only, not implementation acceptance.",
+        "code_security": {
+          "status": "INITIAL_CHANGES_REQUESTED_CORRECTED_AND_CONFIRMED",
+          "scope": "Immutable intermediate development source snapshot, 15 verified source hashes; no live operation or final acceptance.",
+          "findings": [
+            {
+              "severity": "high",
+              "finding": "Local downloads could replace protected Manager/installer/tools source; destination-only trusted-root guard required."
+            },
+            {
+              "severity": "high",
+              "finding": "Other-user-writable local parent could permit temporary PART substitution before commit; trusted write-parent and PART/fd identity checks required."
+            },
+            {
+              "severity": "medium",
+              "finding": "Write authorization could publish after concurrent revocation; final grant/stop/cancel recheck under publication lock required."
+            }
+          ],
+          "correction": "All three findings corrected at1/2 each and independently confirmed;15dedicated security cases pass. Initial verdict/findings retained historically."
+        },
+        "actual_visual": "PASS for visible states after personally opening all33current PNGs. Compact scrolling/truncation nonblocking. Active/cancelled-row appearance not established by the three affected pixels.",
+        "final": {
+          "status": "SCOPED_ACCEPTANCE_WITH_REPORTING_QUALIFICATIONS_APPLIED",
+          "finished_utc": "2026-12-10T19:32:45Z",
+          "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never; integrations/hooks/nested agents disabled",
+          "reviewed_baseline": "cb1a6eee357eb56bbeaafa1530e7926d8f1190db",
+          "reviewed_staged_tree": "10ff13449e854ec0eb5853d4fa24e4607be91d9b",
+          "reviewed_manifest_sha256": "ef7cdc99b1810b11f9682f3728119d0f99175d8e1e5bf5d1f6ca810cc831398b",
+          "protected_pins_verified": 58,
+          "private_proof_pins_verified": 26,
+          "code_security": "PASS scoped; no blockers. All three earlier security fixes hold, with meaningful15case regressions.",
+          "actual_visual": "PASS for visible states after personally opening all33current PNGs. Compact scrolling/truncation nonblocking. Active/cancelled-row appearance not established by the three affected pixels.",
+          "supplied_test_evidence": "Supported:923cases922passes1expected root-only skip83groups;123new Python methods included. Targeted counts overlap canonical. Native result is a coordinator receipt without full retained final raw native log. Scans not clean.",
+          "public_privacy": "PASS scoped; no real credential/private key/patient/private device endpoint found in public code, reports or pixels.",
+          "reporting_findings": [
+            {
+              "severity": "P2",
+              "finding": "Active/cancelled row below viewport in two active-queue captures and one cancelled capture; prior visual coverage claim overstated.",
+              "disposition": "Descriptions and per-frame limitations corrected; source and pixels unchanged. Functional cancellation/progress remains supported by actual tests, not these pixels."
+            },
+            {
+              "severity": "P3",
+              "finding": "Directory listing accumulator can return up to2050non-dot entries, not the2048stated in proposal; transfer manifest still2048.",
+              "disposition": "Corrected proposal/guide/report distinction without changing implementation or authorizing live access."
+            }
+          ],
+          "boundary": "Exact candidate and supplied local synthetic evidence only. No reviewer rerun, independent target observation, whole-branch/live/hardware/deployment/merge acceptance.",
+          "bookkeeping": "Coordinator applied only requested factual qualifications and review/publication disposition afterward; no source/image/test edits or repetitive application test run.",
+          "public_pins_verified": 67
+        }
+      },
+      "screenshots": {
+        "directory": "docs/screenshots/step-148b-2/",
+        "count": 33,
+        "manifest": "docs/screenshots/step-148b-2/manifest.json",
+        "renderer": "Production Manager/load_window + native Files.qml + QQuickWindow.grabWindow",
+        "captured_at": "2026-12-10T19:19:59.112007+00:00",
+        "sizes": [
+          [
+            1280,
+            900
+          ],
+          [
+            900,
+            700
+          ],
+          [
+            720,
+            1000
+          ],
+          [
+            720,
+            600
+          ]
+        ],
+        "synthetic": true,
+        "privacy": "Only disposable synthetic local server/files/identity and private disposable laptop fixture paths. No real device/private key/password/patient/QA contents.",
+        "independent_acceptance": "PASS for visible states; active/cancelled-row appearance remains unverified because relevant rows are below viewport in three frames.",
+        "coverage_limit": "light-actual-active-queue.png, dark-actual-active-queue.png and light-cancelled-queue.png capture real background session states but show earlier completed rows. Do not use them as visual evidence of the active/cancelled row."
+      },
+      "limits": [
+        "No resume, automatic retry/reconnect or route fallback; lost commit acknowledgement remains unknown.",
+        "SFTPv3 checks are cooperative with the same account, not server-enforced confinement, remote snapshot, authoritative server checksum or atomic compare-and-swap.",
+        "Owned partial cleanup is best-effort on poisoned transports; remote PART may remain. Files0600/directories 0700, no original mode/time preservation.",
+        "Remote writes only separately confirmed private CloudStick-Transfers workspace; no protected system/USB/image/application/config destination writes. Local destinations require trusted owned write ancestry; no permission repair.",
+        "2,048 entries/depth16/64GiB per-plan policy limits do not constitute maximum-size performance qualification. Actual supplemental roundtrip32 MiB+empty.",
+        "Narrow windows scroll and stack panes; Android physical input/HiDPI and actual Pi/Tailscale SFTP remain unqualified.",
+        "One password session conservatively excludes other Manager password prompts; external helper needs authenticated X11/Xwayland.",
+        "No recursive deletion, directory merge or permission editor. Known inherited Terminal WebEngine profile deprecation/GLX software warnings remain; negative CSP test rejections expected.",
+        "Remote listing accumulator allows up to2,050non-dot entries across replies (at most2,048per reply); transfer manifests remain2,048entries. Three queue frames do not establish active/cancelled-row appearance."
+      ],
+      "pi_access": false,
+      "pi_modified": false,
+      "global_configuration_changed": false,
+      "publication": {
+        "status": "accepted_for_authorized_branch_publication",
+        "branch": "rtariq2015/cloudstick-direct-manager",
+        "receipt": "Exact published commit and current-head hosted feedback recorded in PR metadata/private coordination after ordinary push; reporting commit resolves through file history. No merge/deployment."
+      },
+      "next_action": "Publish this accepted local milestone on the authorized branch and stop. Future bounded read-only Pi SFTP proposal requires separate exact owner approval; no subsequent development milestone.",
+      "structural_tools": {
+        "parsed_files": 242,
+        "nodes": 3382,
+        "edges": 9052,
+        "graph_fresh": true,
+        "changed_stale_added_removed": 0,
+        "context_missing": true,
+        "pending_summaries": 3382,
+        "consistency_findings": 0,
+        "context_query": "FileSession scoped to sftp_session.py returned actual class/source",
+        "limits": "Local structural graph only; QML/dynamic bindings not parsed; meaning/context layer missing and summaries deliberately not generated. Existing three notes read, no new permanent architecture learning required or written. Cache never staged."
+      }
     }
   },
   "operational_health": {
