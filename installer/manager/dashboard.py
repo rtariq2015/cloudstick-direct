@@ -17,6 +17,7 @@ from dashboard_ui import DashboardUI
 from device_integration import LOCAL_ERRORS, Completion, UIJobs, identity_context
 from device_registry import Registry
 from system_monitor import inspect_remote
+from ssh_auth import KEY, PasswordSession
 
 SERVICE_LABELS = {
     "cloudstick-direct-ui.service": "CloudStick website",
@@ -30,8 +31,11 @@ SERVICE_LABELS = {
 }
 
 
-def read_device(routes, name, mode):
-    return routes.inspect(name, inspect_remote, mode=mode)
+def read_device(routes, name, mode, *, authentication=KEY, password_session=None):
+    if authentication == KEY:
+        return routes.inspect(name, inspect_remote, mode=mode)
+    return routes.inspect(name, inspect_remote, mode=mode, authentication=authentication,
+                          password_session=password_session)
 
 
 def measurements(report):
@@ -62,6 +66,7 @@ class Dashboard(DashboardUI):
         self.request=None
         self.poll_id=None
         self.selection_epoch=0
+        self.password_session=None
         self.jobs=UIJobs(self)
         self.build_ui()
         self.reload()
@@ -97,6 +102,8 @@ class Dashboard(DashboardUI):
 
     def selection_changed(self,*unused):
         self.selection_epoch += 1
+        if self.password_session is not None:
+            self.password_session.cancel()
         self.clear_report()
         self.status.set("Selection changed. Refresh to retrieve current readings.")
         if hasattr(self, "devices_page"):
@@ -116,6 +123,7 @@ class Dashboard(DashboardUI):
         name,mode=self.device.get(),self.mode.get()
         self.request=(name,mode)
         epoch=self.selection_epoch
+        authentication=self.authentication.get()
         try:
             context=identity_context(self.registry,self.routes,name,mode)
         except LOCAL_ERRORS:
@@ -123,10 +131,19 @@ class Dashboard(DashboardUI):
             return
         self.clear_report()
         self.status.set("Retrieving read-only status for "+name+" ...")
-        self.jobs.start(lambda: read_device(self.routes,name,mode), self.apply_report,
+        session=self.new_password_session()
+        work = (lambda: read_device(self.routes,name,mode)) if authentication == KEY else (
+            lambda: read_device(self.routes,name,mode,authentication=authentication,password_session=session))
+        self.jobs.start(work, self.apply_report,
                         lambda: epoch == self.selection_epoch and
                         (name,mode) == (self.device.get(),self.mode.get()) and
-                        self.context_matches(context))
+                        authentication == self.authentication.get() and self.context_matches(context))
+
+    def new_password_session(self):
+        if self.password_session is not None:
+            self.password_session.cancel()
+        self.password_session = None if self.authentication.get() == KEY else PasswordSession(self.theme)
+        return self.password_session
 
     def context_matches(self,context):
         try:
@@ -181,6 +198,8 @@ class Dashboard(DashboardUI):
         if self.closed:
             return
         self.closed=True
+        if self.password_session is not None:
+            self.password_session.cancel()
         self.devices_page.close()
         if self.poll_id is not None:
             self.root.after_cancel(self.poll_id)

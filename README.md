@@ -6,11 +6,24 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
+## Desktop Manager
+
+The laptop Manager provides device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.
+
+[Sign-in instructions](docs/MANAGER-PASSWORD-LOGIN.md) · [Password-login test and review evidence](docs/MANAGER-SSH-PASSWORD-LOGIN.json) · [Actual Manager screenshots](docs/screenshots/password-login/README.md)
+
+```sh
+cd ~/orca/workspaces/cloudstick-direct/unified-installer
+python3 -B installer/manager/dashboard.py
+```
+
+Password login must already be permitted on the device. This update is tested with disposable local fixtures; it does not reconfigure or live-test the working Pi's password authentication. Existing key login remains available.
+
 [Verified readiness](docs/VERIFIED-READINESS.md): the bounded device baseline,
 ShellCheck/Bats configuration and existing-agent SSH recovery are documented with
 their limits. Actual Orca-restart local recovery passed; Decision Gate's idle-turn
-button-only continuation remains unsupported. The existing spare-SD installer is
-the next proposed development scope, with no production deployment implied.
+button-only continuation remains unsupported. See current status for the active
+development scope; historical readiness does not authorize production deployment.
 
 > The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
 

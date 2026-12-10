@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-10T12:10:21.464530Z — Manager password sign-in
+
+Implemented owner-requested password sign-in using existing OpenSSH plus a small masked Tk ASKPASS helper. Preserved key-mode argv, strict enrolled host identity, fixed read-only probes and approved main UI. Added35tests; canonical692pass/1root skip of693, legacy192pass and8supplemental actual-dialog/SSH localhost scenarios. Captured8actual synthetic renders. Independent code/security, supplied-test, actual visual and privacy review PASS with no blockers. No Pi access or new dependencies. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).
+
 ## 2026-12-10T01:59:22.535529Z — Step148A-Live actual Pi enrolled and measured
 
 Completed explicitly approved task-local existing-agent refresh and actual GUI enrollment; saved verified routes in the private laptop registry after backup. Private Tailscale key authentication and monitoring passed; direct LAN transport unavailable. Compared metrics and all eight unit ActiveStates against independent direct read-only observations; captured six actual Light/Dark screenshots with identifiers redacted. No manager source, dependencies or Pi configuration/files changed by requested operations. [Report](MANAGER-LIVE-QUALIFICATION.json) · [screenshots](screenshots/step-148a-live/README.md).

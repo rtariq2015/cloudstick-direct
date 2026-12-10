@@ -1229,3 +1229,12 @@ No package installed or authorized.
 - No sudo, installs, requested Pi writes, restarts or network/auth/USB/Filen/website changes. Stop after148A-Live.
 - [Report](../../docs/MANAGER-LIVE-QUALIFICATION.json) / [screenshots](../../docs/screenshots/step-148a-live/README.md).
 - Independent actual-live evidence/source-boundary, six-image visual and public privacy/report accuracy review PASS; no blockers or required corrections. Scoped supplied-evidence review, not new target observation or release acceptance.
+
+## Owner-requested Manager password sign-in — 2026-12-10T12:10:21.464530Z
+
+- Existing OpenSSH retained; explicit key/password choice shared by Overview and Devices, session-only.
+- Masked bounded Tk ASKPASS, strict registered host pin, no real password storage/argv/env/logs and no automatic authentication fallback.
+-35new tests; full693cases:692passed/1root-only skip;192legacy and8supplemental actual product-dialog/SSH localhost checks pass.
+-8actual synthetic Light/Dark desktop/compact/prompt renders; no real device or new dependencies.
+- Independent code/security, supplied-test evidence, actual visual and privacy review PASS;34path hashes/14source/53protected verified,8images personally viewed; no required correction. No merge or unrelated feature.
+- [Evidence](../../docs/MANAGER-SSH-PASSWORD-LOGIN.json) / [guide](../../docs/MANAGER-PASSWORD-LOGIN.md).

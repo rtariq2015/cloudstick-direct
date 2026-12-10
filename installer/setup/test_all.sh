@@ -384,6 +384,13 @@ run_gui_test python3 -B installer/manager/test_dashboard_refinement.py
 echo "===== FUNCTIONAL DEVICE ENROLLMENT AND MANAGEMENT ====="
 run_gui_test python3 -B installer/manager/test_device_integration.py
 
+echo "===== EXPLICIT PASSWORD SIGN-IN CONTRACTS ====="
+python3 -B installer/manager/test_password_login.py
+
+# Paramiko is a test-only fixture. Missing system binding is reported as skipped.
+/usr/bin/python3 -B installer/manager/test_password_e2e.py
+run_gui_test python3 -B installer/manager/test_password_gui.py
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

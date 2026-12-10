@@ -17,6 +17,7 @@ from device_integration import (
 )
 from device_registry import fingerprint
 from ssh_connection import inspect_device
+from ssh_auth import CHOICES, KEY
 
 CHECK_LABELS = {
     "supported_hardware": "Raspberry Pi Zero 2 W",
@@ -81,6 +82,11 @@ class DevicesPage:
         for mode, title in (("automatic", "Automatic"), ("local", "Local"), ("tailscale", "Private Tailscale")):
             ttk.Radiobutton(modes, text=title, value=mode, variable=app.mode,
                             style="Device.TRadiobutton").pack(anchor="w")
+        ttk.Label(self.frame, text="SSH sign-in · shared with Overview · session only", style="Muted.TLabel").pack(anchor="w", pady=(8, 0))
+        self.auth_choice = ttk.Combobox(self.frame, textvariable=app.authentication, state="readonly", values=CHOICES, width=30)
+        self.auth_choice.pack(anchor="w", pady=(4, 4))
+        ttk.Label(self.frame, text="Password is asked only for an explicit check and never saved. One prompt per route (at most two); up to 60 extra seconds per route. Existing devices need no re-registration.",
+                  style="Muted.TLabel", wraplength=400).pack(fill="x", pady=(0, 8))
         for title, command in (("Test connection", lambda: self.check("connection")),
                                ("Check compatibility", lambda: self.check("compatibility")),
                                ("Refresh monitoring", app.refresh)):
@@ -227,12 +233,16 @@ class DevicesPage:
         except LOCAL_ERRORS:
             self.result.set("Registered device details are unavailable. No connection was made.")
             return
+        authentication = app.authentication.get()
+        session = app.new_password_session()
         probe = inspect_device if kind == "connection" else compatibility.inspect_remote
         self.result.set(f"Checking {name} · {mode}. No remote changes requested.")
         # Route writes are disabled until completion; registry identity is immutable here.
-        app.jobs.start(lambda: app.routes.inspect(name, probe, mode=mode),
+        work = (lambda: app.routes.inspect(name, probe, mode=mode)) if authentication == KEY else (
+            lambda: app.routes.inspect(name, probe, mode=mode, authentication=authentication, password_session=session))
+        app.jobs.start(work,
                        lambda report: self.show_result(kind, name, mode, report),
-                       lambda: not app.closed and epoch == app.selection_epoch and self.selection == (name,) and app.mode.get() == mode and app.context_matches(context))
+                       lambda: not app.closed and epoch == app.selection_epoch and self.selection == (name,) and app.mode.get() == mode and authentication == app.authentication.get() and app.context_matches(context))
 
     def show_result(self, kind, name, mode, report):
         route = report.get("connection_route", "Unavailable")
@@ -352,7 +362,7 @@ class EnrollmentWizard:
     def build_details(self):
         frame = ttk.Frame(self.content)
         self.pages.append(frame)
-        self.paragraph(frame, "SSH key authentication must already work. This manager does not request or store login passwords, configure SSH keys, or unlock your SSH agent.")
+        self.paragraph(frame, "Enter the device address and SSH account. Choose SSH key or Password on Devices or Overview before an explicit check. Password is asked when connecting and never saved; this manager does not configure keys or unlock an SSH agent. Registration is offline and still requires independent server identity verification.")
         self.discover_button = ttk.Button(frame, text="Find local SSH services", command=self.discover)
         self.discover_button.pack(fill="x", pady=6)
         self.paragraph(frame, "Discovery finds untrusted SSH services, not confirmed Raspberry Pis. You can always enter an address manually.")
@@ -370,7 +380,7 @@ class EnrollmentWizard:
     def build_trust(self):
         frame = ttk.Frame(self.content)
         self.pages.append(frame)
-        self.paragraph(frame, "Get the server's PUBLIC host key and SHA256 fingerprint through a trusted local console or administrator channel. This is different from your login key. Never paste a private key or password. No key scan or connection happens here.")
+        self.paragraph(frame, "Get the server's PUBLIC host key and SHA256 fingerprint through a trusted local console or administrator channel. This verifies the server identity, separately from your login password or private login key. Never paste a private key or password. No key scan or connection happens here.")
         self.entry(frame, "public_key", "Ed25519 public host key (ssh-ed25519 …)")
         self.entry(frame, "expected", "Expected SHA256 fingerprint from the independent channel")
         self.paragraph(frame, variable=self.preview)

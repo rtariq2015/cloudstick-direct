@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-10T12:10:21.464530Z — Manager password sign-in
+
+Password mode requires an already password-enabled server and an authenticated local X11/Xwayland display. It is session-only and does not remember passwords. Working Pi password login has not been tested. Ruff/Bandit findings are disclosed; no clean scan claim. Prior LAN reachability limitation remains historical, with no new probe or repair. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).
+
 ## 2026-12-10T01:59:22.535529Z — Current live qualification limitations
 
 The broad private-route connectivity blocker is resolved: actual enrollment and Tailscale monitoring succeeded. **LIVE-LAN-01** remains: explicit direct LAN transport unavailable; no Pi-side cause or repair established. The UI correctly reports raw active states but uses the generic label Running for active timers, a listening socket and an exited oneshot. These unit observations do not prove backup, scanner or website functionality. Existing installation compatibility requires review and grants no installation authority. Current health is unknown after the dated snapshots. [Evidence](MANAGER-LIVE-QUALIFICATION.json). Earlier blocker entries are dated history.

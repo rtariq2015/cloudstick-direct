@@ -353,7 +353,7 @@ def validate_report(data):
     return result
 
 
-def inspect_remote(device, known_hosts):
+def inspect_remote(device, known_hosts, *, password_session=None):
     if known_hosts is None:
         raise ValueError(
             "Registered host identity required"
@@ -364,13 +364,14 @@ def inspect_remote(device, known_hosts):
         + shlex.quote(PROBE)
     )
 
-    arguments = ssh_arguments(
-        device,
-        known_hosts=known_hosts,
-    )
+    if password_session is None:
+        arguments = ssh_arguments(device, known_hosts=known_hosts)
+    else:
+        from ssh_auth import probe_arguments
+        arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
-        result = subprocess.run(
+        result = (subprocess.run if password_session is None else password_session.run)(
             arguments + [command],
             stdin=subprocess.DEVNULL,
             capture_output=True,

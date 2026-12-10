@@ -211,7 +211,12 @@ class ConnectionRoutes:
         name,
         probe,
         mode="automatic",
+        *,
+        authentication="SSH key",
+        password_session=None,
     ):
+        from ssh_auth import selected_probe
+        probe = selected_probe(probe, authentication, password_session)
         attempts = []
         candidates = self.candidates(
             name, mode

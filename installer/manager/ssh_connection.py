@@ -209,13 +209,15 @@ def validate_identity(data):
     }
 
 
-def inspect_device(device, known_hosts=None):
-    arguments = ssh_arguments(
-        device, known_hosts=known_hosts
-    )
+def inspect_device(device, known_hosts=None, *, password_session=None):
+    if password_session is None:
+        arguments = ssh_arguments(device, known_hosts=known_hosts)
+    else:
+        from ssh_auth import probe_arguments
+        arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
-        result = subprocess.run(
+        result = (subprocess.run if password_session is None else password_session.run)(
             arguments + [IDENTITY_COMMAND],
             stdin=subprocess.DEVNULL,
             capture_output=True,

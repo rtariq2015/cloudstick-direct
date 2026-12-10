@@ -329,6 +329,17 @@ class DashboardUI:
         self.reload_button.pack(side="left")
         self.device.trace_add("write", self.selection_changed)
         self.mode.trace_add("write", self.selection_changed)
+        from ssh_auth import CHOICES, KEY
+        self.authentication = tk.StringVar(value=KEY)
+        auth_row = ttk.Frame(self.connection_card.body, style="Surface.TFrame")
+        auth_row.pack(fill="x", pady=(8, 0))
+        self.label(auth_row, "SSH sign-in · session only", role="muted", size=9).pack(anchor="w")
+        self.auth_choice = ttk.Combobox(auth_row, textvariable=self.authentication, state="readonly",
+                                        values=CHOICES, width=30)
+        self.auth_choice.pack(anchor="w")
+        self.authentication.trace_add("write", self.selection_changed)
+        self.label(self.connection_card.body, "Password: never saved. One prompt per route (at most two); up to 60 extra seconds per route.",
+                   role="muted", size=9, wraplength=280).pack(fill="x", pady=(4, 0))
         self.snapshot_label = self.label(self.connection_card.body, textvariable=self.connection_state, bold=True)
         self.snapshot_label.pack(anchor="w", pady=(10, 2))
         self.status_label = self.label(self.connection_card.body, textvariable=self.status, role="muted", wraplength=700)

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-10T12:10:21.464530Z — Manager password sign-in
+
+Password sign-in is implemented, locally tested and independently accepted. Reopen the Manager, select the existing registered device and Password (ask when connecting), then explicitly test. The working Pi password configuration remains unchanged and untested. No additional feature or remote operation follows automatically. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).
+
 ## 2026-12-10T01:59:22.535529Z — Step148A-Live complete; stop
 
 The actual Pi is registered as **CloudStick-Pi**. Use the already-open **CloudStick Direct Manager — refreshed session** window, select **tailscale**, and click **Refresh status** for an explicit new snapshot. Key authentication and independently pinned identity passed; direct LAN transport remains unavailable. No Pi changes or further automatic requests. [Qualification report](MANAGER-LIVE-QUALIFICATION.json) · [actual screenshots](screenshots/step-148a-live/README.md). Do not proceed to Step148B. Earlier blocked entries below are historical.

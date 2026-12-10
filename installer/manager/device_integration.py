@@ -98,13 +98,13 @@ def identity_context(registry, routes, name, mode):
 
 MESSAGES = {
     "CONNECTED": "Connection test succeeded. This is a past test, not a live connection.",
-    "AUTHENTICATION_REQUIRED": "SSH key authentication failed. Check your existing login key and SSH agent; this manager does not request passwords or configure keys.",
+    "AUTHENTICATION_REQUIRED": "SSH authentication failed, was cancelled or the prompt expired. Check the selected method and account. Password needs an authenticated local graphical display; key mode uses your existing login key. Authentication failure stops route fallback.",
     "HOST_IDENTITY_REJECTED": "Server identity was rejected. Stop and verify the host key through your trusted administrator or local console.",
     "CONNECTION_TIMEOUT": "Connection timed out. Check the selected address and network, then explicitly test again.",
     "CONNECTION_UNAVAILABLE": "Device could not be reached. Check the address and network.",
     "HOST_NOT_FOUND": "Hostname could not be found. Check the address or use a manual IP address.",
     "SSH_CLIENT_MISSING": "The existing SSH client is unavailable.",
-    "SSH_CLIENT_ERROR": "The SSH client could not complete the check.",
+    "SSH_CLIENT_ERROR": "The SSH client could not complete the check. Password sign-in requires an authenticated local graphical display; cancel or close stops the check.",
     "PRELIMINARY_COMPATIBLE": "Preliminary compatibility checks passed. This does not authorize installation.",
     "EXISTING_INSTALLATION_REVIEW": "An existing installation needs review. Installation is not authorized.",
     "INVENTORY_REVIEW_REQUIRED": "Some installation paths could not be checked. Review is required; installation is not authorized.",

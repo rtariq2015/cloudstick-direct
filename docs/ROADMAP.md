@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-10T12:10:21.464530Z — Manager password sign-in
+
+Owner explicitly authorized this focused password-login enhancement and GitHub publication after completed148A-Live. Local implementation, tests and independent code/security/actual visual/privacy review complete. The authorized branch publication is the final step. No unrelated148B capability, Pi change, installation, merge or next development step is authorized. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).
+
 ## 2026-12-10T01:59:22.535529Z — Step148A-Live private-route qualification complete
 
 Actual persistent enrollment, independently verified identity, private-route authentication, compatibility assessment, real Devices/Overview monitoring and direct read-only comparisons completed. Direct LAN availability remains unqualified because the bounded connection failed. Preserve the approved UI/backend; no code change was needed. Publish sanitized report and six actual screenshots, then stop. No Step148B, merge, installation or Pi modification. [Evidence](MANAGER-LIVE-QUALIFICATION.json).

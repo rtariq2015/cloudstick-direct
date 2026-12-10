@@ -1,5 +1,11 @@
 # Existing-agent SSH readiness
 
+## Explicit Manager password sign-in
+
+The [Manager password option](MANAGER-PASSWORD-LOGIN.md) is a separate, owner-requested manual graphical login path. It uses the existing OpenSSH client and a bounded ASKPASS dialog when the user explicitly requests a read-only check; it does not require a loaded SSH agent. The enrolled host identity remains mandatory, and no password is saved.
+
+The existing-agent readiness rules below still govern assistant-run key-based SSH tasks. Password mode does not authorize an agent to collect real passwords, bypass host verification, repeat exhausted target operations or change the Pi. Its local synthetic validation is recorded in [the feature report](MANAGER-SSH-PASSWORD-LOGIN.json).
+
 ## Actual Orca restart verified — 2026-12-07 03:31 UTC
 
 The owner quit/reopened Orca normally. Both application process identity/start time
