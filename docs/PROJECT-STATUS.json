@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T16:25:03.408090Z",
+  "updated_at": "2026-12-10T17:01:32.387966Z",
   "development": {
-    "milestone": "Step148B-1-Live \u2014 bounded terminal qualification",
-    "overall_status": "BLOCKED before Pi connection: mandatory local SSH readiness returned unavailable (exit1). Zero connection attempts, sessions, remote commands or screenshots. No registry or Pi changes. Step148B-1 implementation remains independently accepted at a2a549f; historical synthetic tests do not qualify this live task. Independent blocked-report accuracy/privacy review PASS; authorized reporting publication follows; stop without recovery, retry or Step148B-2.",
+    "milestone": "Step148B-1-Live \u2014 actual Qt terminal qualification",
+    "overall_status": "Actual Qt terminal qualification PASS after owner-approved backed-up existing-agent recovery: one strict key/Tailscale connection, all seven allowed commands, one resize/stty match, normal exit and owned-process/trust cleanup in6.103seconds. Two actual privacy-masked Light/Dark post-exit captures. Manager source/registry and Pi configuration/application data operations unchanged. Independent live-evidence, actual screenshot visual/privacy and reporting review PASS; authorized publication tracked in PR12; no148B-2.",
     "source_version": {
-      "git_sha": "a2a549f26ada6d548ff0a1823181d45e1b020085",
-      "sha_semantics": "Last verified published Manager implementation baseline; this containing change is reporting-only for a stopped live qualification.",
+      "git_sha": "1a9e439189c86aeac4060fb4ca1998cdea8a3185",
+      "sha_semantics": "Last verified reporting head at task start; application source remains a2a549f. This containing change publishes recovery/actual terminal evidence and reporting only.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "No target contact or deployed-source comparison in Step148B-1-Live; current Pi health and equivalence were not assessed.",
-      "previous_published_application_commit": "a661461c40a8918b552a14ab67984ff5288337c9"
+      "deployed_equivalence": "Actual narrow terminal session is qualified; no fresh deployed-source hashes or whole-system equivalence/health claim.",
+      "previous_published_application_commit": "a2a549f26ada6d548ff0a1823181d45e1b020085"
     },
     "pull_requests": [
       {
@@ -105,9 +105,10 @@
       }
     ],
     "active_tasks": [
-      "Authorized ordinary publication of independently reviewed blocked result, then stop. No live or agent-recovery operation."
+      "Ordinary authorized publication and current-head GitHub receipts, then stop after successful148B-1-Live."
     ],
     "completed_work": [
+      "Step148B-1-Live: existing desktop agent independently verified and backed-up reference corrected; actual one-session Qt terminal commands/resize/exit/cleanup PASS; two actual masked captures.",
       "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
       "Qt Overview, Devices, guided enrollment/results and Settings preserve original backend/security.",
       "Historical Qt migration validation:20new actual Qt tests and4new Bats contracts; canonical712passed/1root skip;192legacy and13Bats passed. Current terminal counts are reported separately.",
@@ -192,7 +193,7 @@
       }
     ],
     "remaining_work": [
-      "Actual terminal connection, commands, resize, cleanup qualification and live screenshots remain unperformed. Await owner direction following restoration of existing-agent readiness."
+      "Publication/consolidation only. Permanent launch-context prevention remains unimplemented and separately gated; no additional live test or148B-2."
     ],
     "new_audit_findings": [
       {
@@ -230,9 +231,9 @@
     },
     "automated_tests": [
       {
-        "scope": "Current Step148B-1-Live local readiness check failed with exit1 before target contact",
-        "passed": 0,
-        "failed": 1,
+        "scope": "Current bounded actual Qt/OpenSSH read-only qualification scenario",
+        "passed": 1,
+        "failed": 0,
         "skipped": 0,
         "total": 1
       },
@@ -888,18 +889,27 @@
         "scope": "Supplied blocked readiness run and reporting only",
         "finished_utc": "2026-12-10T16:23:57.279175+00:00",
         "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json"
+      },
+      {
+        "reviewer": "Fixed isolated actual Qt terminal evidence/boundary, screenshot visual/privacy and report review",
+        "reviewed_sha": "1a9e439189c86aeac4060fb4ca1998cdea8a3185",
+        "reviewed_candidate_manifest_sha256": "ba00b3ab2204ec3e0c9720a710506e0f1725cd6a8656b5dff98d69466b0cc383",
+        "finished_utc": "2026-12-10T17:00:05.454020+00:00",
+        "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json",
+        "scope": "Exact14path reporting/capture candidate over baseline; no broader source/device certification",
+        "result": "Three scoped PASS verdicts,14public/55protected/7proof pins and both actual1920x967 PNGs verified; oneSSH/sevencommands/one resize21x148/exit0/cleanup6.103s supported. No blocker or correction. Private helper untriggered failure-path limitation disclosed; no reuse. No raw trust reobservation or extra target operation."
       }
     ],
     "defects_and_blockers": [
-      "Current approved live qualification stopped before target contact because the existing-agent resolver returned unavailable. Underlying cause and Pi connectivity/authentication remain unassessed. No Manager defect established."
+      "No active qualification blocker. Stale inherited socket was diagnosed; authorized current child context is ready. Broader permanent launch-path prevention remains unimplemented. One-shot private recovery helper has an untriggered timeout/readback bookkeeping limitation and must not be reused; actual success/readback verified."
     ],
     "required_owner_approvals": [
-      "Live qualification was explicitly approved. No agent recovery, new keys, alternate authentication, retry or follow-on milestone was performed or authorized by the stopped run."
+      "Current recovery and live test were explicitly approved and completed. Proposed permanent Manager launch-context change needs separate approval. No next milestone or Pi change."
     ],
-    "next_action": "Publish this independently reviewed sanitized blocked result, then stop. Await owner direction before local existing-agent recovery or resumed bounded live testing.",
-    "suggested_owner_prompt": "Help me restore access to the existing loaded SSH agent on the laptop without changing keys or the Pi; verify local readiness before resuming any live test.",
+    "next_action": "Publish this independently accepted recovery/live qualification, then stop. Permanent Manager launch changes require separate approval; no further Pi operation or148B-2.",
+    "suggested_owner_prompt": "Review the actual terminal qualification and separately proposed Manager launch-context prevention; do not start148B-2.",
     "pi_modified": false,
-    "pi_activity": "Step148B-1-Live: zero Pi connections or remote commands; no configuration/application data modification.",
+    "pi_activity": "One actual strictly verified key/Tailscale interactive session; only hostname,uptime,free -b,df -B1 /,temperature,stty size,exit. No requested Pi configuration/application data changes; normal login/history behavior may occur.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
     "reporting_copy_correction": {
@@ -3443,13 +3453,14 @@
       "independent_review": "Four scoped PASS verdicts; one factual reporting correction applied."
     },
     "step148b1_live": {
-      "status": "BLOCKED_BEFORE_PI_CONNECTION",
+      "status": "ACTUAL_QT_READ_ONLY_QUALIFICATION_COMPLETE",
       "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json",
-      "connections": 0,
-      "commands": 0,
-      "screenshots": 0,
-      "readiness": "unavailable",
-      "independent_review": "Evidence/report accuracy PASS scoped; public privacy PASS; zero live or visual qualification"
+      "connections": 1,
+      "commands": 7,
+      "screenshots": 2,
+      "session_seconds": 6.103,
+      "agent_readiness": "ready after authorized existing-agent recovery",
+      "independent_review": "Three scoped PASS verdicts; two actual PNGs personally viewed; no required correction."
     }
   },
   "operational_health": {

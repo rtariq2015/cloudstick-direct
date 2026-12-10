@@ -1,0 +1,28 @@
+{
+  "actual": true,
+  "session_started_utc": "2026-12-10T16:54:14.112648+00:00",
+  "connection_count": 1,
+  "captures": [
+    {
+      "file": "light-terminal.png",
+      "width": 1920,
+      "height": 967,
+      "sha256": "f720af3c561933fd80392d2d8cd4fbe6fb7435c045335b4c562eee48966deb33",
+      "captured_utc": "2026-12-10T16:54:20.715810+00:00",
+      "theme": "Light",
+      "actual": true,
+      "redaction": "Opaque capture-only Qt overlays cover identity/prompt/hostname/address lines; metrics and terminal bytes unchanged"
+    },
+    {
+      "file": "dark-terminal.png",
+      "width": 1920,
+      "height": 967,
+      "sha256": "9df465dc28f52d407b79b08e3e768016c8f985badd925e726c72579a1f8447db",
+      "captured_utc": "2026-12-10T16:54:21.115230+00:00",
+      "theme": "Dark",
+      "actual": true,
+      "redaction": "Opaque capture-only Qt overlays cover identity/prompt/hostname/address lines; metrics and terminal bytes unchanged"
+    }
+  ],
+  "privacy_review": "PASS scoped: fixed independent reviewer personally viewed both actual1920x967 PNGs; image identities/dimensions matched, masks opaque and resource output readable. Post-exit/disconnected/unconfirmed status retained."
+}

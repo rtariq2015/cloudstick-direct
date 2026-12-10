@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-10T16:56:59.776317Z — SSH recovery and actual Qt terminal qualification
+
+Owner-approved recovery verified the existing desktop agent and all five loaded public identities, backed up the saved/caller references, and corrected only the saved reference plus explicit Qt child context. Both readiness checks report ready. One actual Qt key/Tailscale session completed all seven allowed commands, one resize with matching `stty size`, normal exit0 and owned SSH/thread/trust cleanup in **6.103seconds**. Two actual Light/Dark post-exit screenshots have visible identity masks; no output was fabricated. No Manager source/registry, Pi configuration/application-data operation, service/network/key change, installation or file transfer. Normal SSH accounting/shell history may occur. Final independent review/publication follows; stop after this qualification. Permanent launcher prevention remains an unimplemented separate approval proposal. [Qualification](MANAGER-TERMINAL-LIVE-QUALIFICATION.json) · [recovery](MANAGER-SSH-AGENT-RECOVERY.json) · [actual screenshots](screenshots/step-148b-1-live/README.md) · [unimplemented launch proposal](MANAGER-SSH-AGENT-LAUNCH-PROPOSAL.md).
+
+Final independent review PASS for live execution evidence/boundary, both actual screenshot visual/privacy checks and reporting accuracy/public privacy. No blocking finding or correction. Original source/PNG bytes unchanged after review; only this factual receipt was added. Publication completes this scope; no further Pi operation or permanent launch change.
+
+Earlier dated entries preserve historical evidence and approvals.
+
 ## 2026-12-10T16:19:20.848982Z — Step148B-1-Live stopped before connection
 
 The approved live qualification stopped at the mandatory local check: `python3 -B tools/ssh_context.py --check` returned `{"status":"unavailable"}` with exit1. **Zero Pi connection attempts, sessions, remote commands or live screenshots.** The registry/identity stage and Qt launch were not reached. No alternate agent, new keys, password fallback, network changes or retry was attempted. The precise underlying agent-context cause and Pi reachability/authentication remain unassessed. No Manager defect or correction is established. Existing Step148B-1 synthetic results remain historical, not live acceptance. Restore access to the existing loaded laptop agent under separately directed recovery before resuming; stop after this report, with no Step148B-2. [Sanitized evidence](MANAGER-TERMINAL-LIVE-QUALIFICATION.json).

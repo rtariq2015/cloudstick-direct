@@ -1,5 +1,5 @@
-# Live terminal screenshots
+# Actual live Qt terminal screenshots
 
-No screenshots were captured or published. The approved qualification stopped at unavailable laptop SSH readiness before launching the Qt terminal or connecting to the Raspberry Pi.
+The earlier no-capture readiness blocker is retained in the qualification report history. After the new owner-approved agent recovery, one actual strictly verified key/Tailscale session completed the seven listed commands and exited normally. These are actual post-exit Qt window captures, with identifiers covered by clearly visible capture-only opaque overlays. Metrics/output bytes were not changed. No AI-generated images or synthetic device output.
 
-See [the qualification report](../../MANAGER-TERMINAL-LIVE-QUALIFICATION.json). Historical synthetic screenshots are not substituted for live evidence.
+[Light](light-terminal.png) · [Dark](dark-terminal.png) · [manifest](MANIFEST.json) · [qualification](../../MANAGER-TERMINAL-LIVE-QUALIFICATION.json).
