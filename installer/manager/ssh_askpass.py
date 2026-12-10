@@ -5,6 +5,7 @@ The sole response goes directly to OpenSSH's ASKPASS pipe, never manager output.
 No arguments, input, secret files, IPC broker or password cache are used.
 """
 import os
+import re
 import signal
 import sys
 import tkinter as tk
@@ -41,8 +42,17 @@ def valid_response(value):
     return 0 < len(value) <= MAX_LENGTH and not any(ord(c) < 32 or ord(c) == 127 or 0xD800 <= ord(c) <= 0xDFFF for c in value)
 
 
+def presentation_text(purpose=None, device=None):
+    """Only fixed purpose and enrollment-name grammar; never SSH prompt argv."""
+    if purpose == "interactive-terminal":
+        if isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
+            return f"Interactive SSH sign-in to enrolled device {device}."
+        return "Interactive SSH sign-in to the enrolled device."
+    return "For the device check you just requested."
+
+
 class PasswordDialog:
-    def __init__(self, root, dark=False):
+    def __init__(self, root, dark=False, purpose=None, device=None):
         self.root = root
         self.accepted = False
         root.title("CloudStick · SSH password")
@@ -57,7 +67,7 @@ class PasswordDialog:
         frame = ttk.Frame(root, padding=20, style="Prompt.TFrame")
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="SSH login password", style="Prompt.TLabel").pack(anchor="w")
-        ttk.Label(frame, text="For the device check you just requested.\nNot saved · one attempt · 60-second limit.",
+        ttk.Label(frame, text=presentation_text(purpose, device) + "\nNot saved · one attempt · 60-second limit.",
                   style="Prompt.TLabel", wraplength=300).pack(anchor="w", pady=(6, 12))
         self.entry = ttk.Entry(frame, show="•", width=30, style="Prompt.TEntry",
                                validate="key", validatecommand=(root.register(lambda value: len(value) <= MAX_LENGTH), "%P"))
@@ -97,7 +107,9 @@ def main():
     # An unhandled display error must never become a blank successful response.
     try:
         root = tk.Tk()
-        dialog = PasswordDialog(root, os.environ.get("CLOUDSTICK_ASKPASS_THEME") == "Dark")
+        dialog = PasswordDialog(root, os.environ.get("CLOUDSTICK_ASKPASS_THEME") == "Dark",
+                                os.environ.get("CLOUDSTICK_ASKPASS_PURPOSE"),
+                                os.environ.get("CLOUDSTICK_ASKPASS_DEVICE"))
         root.mainloop()
         if not dialog.accepted:
             root.destroy()

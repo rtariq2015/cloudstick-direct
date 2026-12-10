@@ -26,6 +26,11 @@ from device_registry import Registry, fingerprint
 from ssh_auth import CHOICES, KEY, PasswordSession
 from ssh_connection import inspect_device
 
+try:
+    import qt_terminal
+except (ImportError, OSError):
+    qt_terminal = None
+
 CHECK_LABELS = {
     "supported_hardware": "Raspberry Pi Zero 2 W",
     "supported_architecture": "ARM64",
@@ -253,6 +258,11 @@ class ManagerBridge(QObject):
             self.status = "Registered device details are unavailable. No connection was made."
             self.changed.emit()
             return
+        if (auth != KEY and hasattr(self, "terminal_controller")
+                and self.terminal_controller.password_busy()):
+            self.status = "Finish the existing terminal password session before another password prompt."
+            self.changed.emit()
+            return
         self.cancel_password()
         session = None if auth == KEY else PasswordSession(self.theme)
         self.password_session = session
@@ -447,13 +457,26 @@ class ManagerBridge(QObject):
         if self.closed:
             return
         self.closed = True
+        if hasattr(self, "terminal_controller"):
+            self.terminal_controller.close()
         self.cancel_password()
         self.wizard = False
         self.wizard_epoch += 1
         self.timer.stop()
 
 
-def load_window(engine, bridge):
+def load_window(engine, bridge, *, terminal_controller=None, agent_resolver=None):
+    available = qt_terminal is not None and qt_terminal._PREPARED
+    if terminal_controller is None and qt_terminal is not None:
+        terminal_controller = qt_terminal.TerminalController(
+            bridge.routes, available=available, agent_resolver=agent_resolver,
+            password_guard=lambda: bridge.busy or bridge.password_session is not None, parent=bridge)
+    if terminal_controller is not None:
+        bridge.terminal_controller = terminal_controller
+        terminal_controller.set_theme(bridge.theme)
+        bridge.changed.connect(lambda: terminal_controller.set_theme(bridge.theme))
+    engine.rootContext().setContextProperty("terminalAvailable", available)
+    engine.rootContext().setContextProperty("terminalController", terminal_controller)
     engine.rootContext().setContextProperty("manager", bridge)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("qml") / "Main.qml")))
     return engine.rootObjects()[0] if engine.rootObjects() else None
@@ -462,6 +485,8 @@ def load_window(engine, bridge):
 def main():
     if os.geteuid() == 0:
         raise SystemExit("Run the manager as your regular laptop user.")
+    if qt_terminal is not None:
+        qt_terminal.prepare_renderer()
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication([sys.argv[0]])
     app.setFont(QFont("DejaVu Sans", 10))
@@ -471,7 +496,8 @@ def main():
         print("Cannot open the private device registry.", file=sys.stderr)
         return 1
     engine = QQmlApplicationEngine()
-    window = load_window(engine, bridge)
+    window = load_window(engine, bridge, agent_resolver=(
+        qt_terminal.existing_agent_context if qt_terminal is not None else None))
     if window is None:
         bridge.close()
         print("Qt Manager QML could not load.", file=sys.stderr)

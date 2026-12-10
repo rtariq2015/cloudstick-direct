@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T13:57:06.102950Z",
+  "updated_at": "2026-12-10T16:05:10.627811Z",
   "development": {
-    "milestone": "Owner-approved Qt Manager migration",
-    "overall_status": "Functional PySide6/QtQuick Manager implemented and independently code/security/visual accepted. Canonical712passed/1expected root skip of713,192legacy and13Bats passed;24new tests and30actual synthetic screenshots. Minor report arithmetic corrected. Existing backend and working Pi unchanged.",
+    "milestone": "Step148B-1 \u2014 Functional Qt Remote Terminal",
+    "overall_status": "Step148B-1 implemented and locally qualified: 770 passed, one expected root-only skip of771; all74groups and optional integrations executed. Added58Python+2Bats methods;192additional legacy and15Bats passed. Twelve actual synthetic Light/Dark screenshots. Independent code/security, actual visual, supplied evidence/reporting and privacy reviews PASS with one factual status correction applied. Authorized branch publication tracked in PR12; no Pi contact or merge.",
     "source_version": {
-      "git_sha": "759d077cb3b60e2235d7aeeef512abde71746799",
-      "sha_semantics": "Verified published parent. Current candidate source hashes in MANAGER-QT-MIGRATION.json; containing publication SHA resolves from history/PR metadata.",
+      "git_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
+      "sha_semantics": "Last verified published baseline before Step148B-1. This containing change includes terminal implementation, tests, screenshots and reporting; resolve its publication SHA from GitHub history/PR12 metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Laptop-only Qt presentation migration. No fresh Pi connection, readings or deployed source comparison.",
-      "previous_published_application_commit": "759d077cb3b60e2235d7aeeef512abde71746799"
+      "deployed_equivalence": "Laptop-only functional terminal implementation and synthetic qualification; no new Pi contact or deployed-source comparison.",
+      "previous_published_application_commit": "a661461c40a8918b552a14ab67984ff5288337c9"
     },
     "pull_requests": [
       {
@@ -22,10 +22,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "759d077cb3b60e2235d7aeeef512abde71746799",
+        "verified_head_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
         "verified_at": "2026-12-10T13:49:26.438177Z",
-        "checks_at_verified_head": "Current GitHub head verified759d077. Candidate independent review pending; no hosted CI or bot approval inferred.",
-        "scope": "Cumulative Manager branch; current candidate migrates graphical layer to Qt while preserving backends. No merge."
+        "checks_at_verified_head": "Published Qt migration baseline verified at task start. No new hosted CI or bot approval claimed for Step 148B-1.",
+        "scope": "Cumulative Manager branch with approved Qt interface, verified device management and independently accepted interactive terminal. No merge."
       },
       {
         "number": 7,
@@ -105,12 +105,13 @@
       }
     ],
     "active_tasks": [
-      "Final ordinary publication to existing authorized development branch; stop afterward."
+      "Ordinary authorized branch publication and fresh-head GitHub receipts; stop after Step148B-1."
     ],
     "completed_work": [
+      "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
       "Qt Overview, Devices, guided enrollment/results and Settings preserve original backend/security.",
-      "20new actual Qt tests and4new Bats contracts; canonical712passed/1root skip;192legacy and13Bats passed.",
-      "30actual synthetic screenshots across both themes/six sizes; no real device access.",
+      "Historical Qt migration validation:20new actual Qt tests and4new Bats contracts; canonical712passed/1root skip;192legacy and13Bats passed. Current terminal counts are reported separately.",
+      "Historical Qt migration:30actual synthetic screenshots across both themes/six sizes; no real device access.",
       "Distinct semantic service text/dot colors; legacy masked password helper preserved."
     ],
     "component_status": [
@@ -186,13 +187,12 @@
       },
       {
         "component": "Status/tests/reviews",
-        "status": "Consolidation complete;135 local tests passed/1 root-only skip;49 payload files read.",
+        "status": "Historical source-consolidation evidence:135local tests passed/1root-only skip;49payload files read. Current Step148B-1 results are under automated_tests and MANAGER-REMOTE-TERMINAL.json.",
         "remaining": "Source review, local tests and historical physical work remain separate evidence. Historical bot reviews are not fresh approval."
       }
     ],
     "remaining_work": [
-      "Ordinary authorized branch publication and final handoff.",
-      "Owner can launch through existing approved Qt Python; no new live device acceptance in this task."
+      "Publish the accepted scoped package and record current-head GitHub receipts, then stop. Execute no live Pi terminal test without separate explicit approval."
     ],
     "new_audit_findings": [
       {
@@ -230,20 +230,20 @@
     },
     "automated_tests": [
       {
-        "scope": "Current Qt migration canonical suite",
-        "cases": 713,
-        "passed": 712,
+        "scope": "Current canonical771-case command; all optional groups executed",
+        "passed": 770,
+        "failed": 0,
         "skipped": 1,
-        "exit_code": 0
+        "total": 771
       },
       {
-        "scope": "Current additional legacy modules",
+        "scope": "Additional legacy modules outside canonical",
         "passed": 192,
         "skipped": 0
       },
       {
-        "scope": "Current synthetic Bats contracts",
-        "passed": 13,
+        "scope": "Synthetic shell-runner contracts",
+        "passed": 15,
         "skipped": 0
       }
     ],
@@ -444,7 +444,8 @@
       ],
       "finished_at": "2026-12-06T16:45:43.873735Z",
       "only_skip": "TestProvision.test_prepare_tree_in_disposable_root",
-      "application_payload_changed": false
+      "application_payload_changed": false,
+      "evidence_class": "Historical December6source-consolidation run; not current Step148B-1 results."
     },
     "historical_physical_progress": [
       {
@@ -861,22 +862,30 @@
         "evidence": "MANAGER-QT-MIGRATION.json",
         "reviewer": "Qt Manager exact-candidate independent code/security/actual visual/supplied-evidence/privacy review",
         "result": "CODE/VISUAL/TESTS PASS; privacyPASS; minor reporting correction applied; Exact working candidate manifest349d6d0a...,50paths/30actualPNG; source/image identity checks. ParentSHA is not a current-head whole-branch approval."
+      },
+      {
+        "reviewer": "Fixed isolated Step148B-1 code/security, actual visual, supplied evidence/report accuracy and public privacy review",
+        "baseline_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
+        "reviewed_candidate_manifest_sha256": "b7ad003057336d1b77e1abf0f1093c22b4c8af0dd298f024a09d5469109e24e8",
+        "finished_utc": "2026-12-10T16:01:12.675177Z",
+        "evidence": "MANAGER-REMOTE-TERMINAL.json",
+        "result": "Four scoped PASS verdicts; all50public/35protected/12proof pins matched and all12actual PNGs personally viewed. One low factual status correction applied without source/image changes. No blocking findings; scans and qualification limitations retained.",
+        "reviewed_sha": "a661461c40a8918b552a14ab67984ff5288337c9",
+        "scope": "Pinned working Step148B-1 candidate over baseline; manifest binds exact reviewed source/images, not approval of the baseline SHA or whole cumulative branch."
       }
     ],
     "defects_and_blockers": [
-      "Ruff14 style/context warnings; Bandit3 existing test-only warnings, not clean scans.",
-      "Password prompt retains authenticated X11/Xwayland and existing Tk prerequisites; physical touch/HiDPI not qualified.",
-      "Historical direct LAN and real-device password qualification limits unchanged; no new live test."
+      "No failing final tests or blocking independent findings. Declared limits: authentication unconfirmed, one password session, X11/Xwayland prerequisite, profile deprecation and nonclean contextual scan findings. No real Pi/overlay/physical-Android terminal qualification."
     ],
     "required_owner_approvals": [
-      "Owner approved adopting Qt design; existing same-branch GitHub publication instructions retained. No merge, Pi, extra installation or privileged management authority."
+      "No additional approval needed for this local milestone. The owner-authorized dialog exception passed; any live Pi terminal test remains separately gated."
     ],
-    "next_action": "Complete independent review and authorized branch publication, then stop. Owner may open Qt Manager manually; no automatic Pi probe or next feature.",
-    "suggested_owner_prompt": "I will open the approved Qt Manager and choose my device for an explicit read-only check.",
+    "next_action": "Publish the accepted scoped package and record current-head GitHub receipts, then stop. Execute no live Pi terminal test without separate explicit approval.",
+    "suggested_owner_prompt": "Review the published Step148B-1 completion report and separate unexecuted live proposal; no next milestone is automatic.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi connections/commands or configuration changes during Qt migration. Historical operational snapshot remains dated.",
+    "pi_activity": "No Pi contact or modification in Step148B-1.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Per-issue maximum2. Sidebar/footer2/2 and capture labeling2/2 closed; semantic service colors1/2 and synthetic localhost fixture1/2. Prior task counters retained.",
+    "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -3405,6 +3414,17 @@
           }
         ]
       }
+    },
+    "step148b1": {
+      "status": "LOCAL_QUALIFICATION_COMPLETE_INDEPENDENTLY_ACCEPTED",
+      "evidence": "MANAGER-REMOTE-TERMINAL.json",
+      "new_python_methods": 58,
+      "new_bats_methods": 2,
+      "actual_screenshots": 12,
+      "dependencies_owner_approved": true,
+      "pi_contact": false,
+      "live_proposal": "MANAGER-TERMINAL-LIVE-PROPOSAL.md",
+      "independent_review": "Four scoped PASS verdicts; one factual reporting correction applied."
     }
   },
   "operational_health": {

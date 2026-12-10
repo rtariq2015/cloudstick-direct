@@ -214,7 +214,7 @@ ApplicationWindow {
             }
             Item { Layout.fillHeight: true }
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: "#2a3a51" }
-            Copy { visible: !win.collapsed; text: win.height < 720 ? "READ-ONLY MANAGER" : "READ-ONLY MANAGER\nExplicit checks · no auto connection"; color: "#9eafc8"; font.pixelSize: 10; lineHeight: 1.6; Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 0 : 8 }
+            Copy { visible: !win.collapsed; text: win.height < 720 ? "MONITORING + TERMINAL" : "MONITORING + TERMINAL\nExplicit actions · no auto connection"; color: "#9eafc8"; font.pixelSize: 10; lineHeight: 1.6; Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 0 : 8 }
             Button {
                 id: collapseControl
                 objectName: "collapseButton"; Layout.fillWidth: true; implicitHeight: 36
@@ -246,8 +246,22 @@ ApplicationWindow {
                 Action { objectName: "themeButton"; text: win.dark ? "Light" : "Dark"; Accessible.name: "Switch Light Dark theme"; onClicked: manager.setAppearance(win.dark ? "Light" : "Dark") }
             }
         }
+        Loader {
+            anchors.top: header.bottom; anchors.bottom: parent.bottom
+            anchors.left: parent.left; anchors.right: parent.right
+            visible: win.selectedPage === "Terminal"
+            active: terminalAvailable
+            Component.onCompleted: if (terminalAvailable) setSource("Terminal.qml", {shell: win, controller: terminalController, names: Qt.binding(() => manager.state.names)})
+        }
+        Copy {
+            anchors.top: header.bottom; anchors.left: parent.left; anchors.right: parent.right
+            anchors.margins: 26
+            visible: win.selectedPage === "Terminal" && !terminalAvailable
+            text: "Optional terminal renderer unavailable. Restart with the approved Qt WebEngine runtime; Overview and Devices remain available."
+        }
         Flickable {
             id: scroll
+            visible: win.selectedPage !== "Terminal"
             objectName: "overviewScroll"
             anchors.top: header.bottom; anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right
             contentWidth: width; contentHeight: page.implicitHeight + 48

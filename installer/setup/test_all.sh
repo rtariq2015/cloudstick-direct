@@ -366,6 +366,12 @@ run_gui_test python3 -B installer/setup/test_boot_mode_selection.py
 echo "===== VERIFIED INTERACTIVE SESSIONS ====="
 python3 -B installer/manager/test_remote_session.py
 
+echo "===== OWNED INTERACTIVE TERMINAL TRANSPORT ====="
+python3 -B installer/manager/test_terminal_session.py
+# Actual disposable loopback SSH; Paramiko is fixture-only, never installed here.
+/usr/bin/python3 -B installer/manager/test_terminal_transport_e2e.py
+/usr/bin/python3 -B installer/manager/test_terminal_apps.py
+
 echo "===== RESTRICTED SERVICE MANAGEMENT ====="
 python3 -B installer/manager/test_service_control.py
 
@@ -403,6 +409,18 @@ if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' 
         QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QSG_RHI_BACKEND=software \
             "$QT_TEST_PYTHON" -B "$qt_test"
     done
+    echo "===== EMBEDDED TERMINAL RENDERER AND QT INTEGRATION ====="
+    if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtWebEngineQuick, QtWebChannel' >/dev/null 2>&1; then
+        # Authenticated Xvfb; Chromium sandbox remains enabled. No public server.
+        for terminal_test in installer/manager/test_qt_terminal.py installer/manager/test_qt_terminal_e2e.py; do
+            run_gui_test env QT_QUICK_BACKEND=software QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu \
+                CLOUDSTICK_REAL_TERMINAL_QT=1 \
+                "$QT_TEST_PYTHON" -B "$terminal_test"
+        done
+    else
+        echo "SKIP: Approved Qt WebEngine/WebChannel environment unavailable"
+        OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+    fi
 elif [ -n "${CLOUDSTICK_QT_PYTHON:-}" ]; then
     echo "FAIL: Selected Qt test environment is unavailable"
     exit 1

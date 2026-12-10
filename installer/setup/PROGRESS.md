@@ -1,5 +1,16 @@
 # CloudStick Direct Unified Installer
 
+## 2026-12-10T16:05:10.627811Z — Step148B-1 final independent acceptance
+
+Step148B-1 is implemented, locally qualified and independently accepted. Canonical suite: **770 passed, one expected root-only skip of771**, across74groups;192additional legacy and15Bats passed. Added **58Python +2Bats methods**. Independent code/security, actual visual, supplied evidence/reporting and public privacy reviews PASS; all12actual screenshots viewed. Corrected two stale status descriptions and labeled older counts historical; no source/image correction was required. Scans remain nonclean with reviewed nonblocking findings. No Pi contact or merge. Authorized branch publication is recorded in PR12; stop after this milestone. [Evidence](../../docs/MANAGER-REMOTE-TERMINAL.json) · [actual screenshots](../../docs/screenshots/step-148b-1/README.md) · [unexecuted live proposal](../../docs/MANAGER-TERMINAL-LIVE-PROPOSAL.md).
+
+Earlier dated entries below are historical and preserve their original evidence and approval state.
+
+## 2026-12-10T15:50:33.087522Z — Step148B-1 functional Qt remote terminal
+
+Terminal uses local pinned xterm.js/Qt WebEngine and existing OpenSSH, enrolled trust, registry/routes and password helper. Full canonical770pass/1expected root skip of771,192additional legacy and15Bats passed;60new methods across Python/Bats. Twelve actual synthetic frames cover Light/Dark, four sizes, empty states and paste confirmation. Final independent code/security/visual/privacy review pending; no Pi contact, merge or next milestone. [Evidence](../../docs/MANAGER-REMOTE-TERMINAL.json) · [screenshots](../../docs/screenshots/step-148b-1/README.md) · [guide](../../docs/MANAGER-REMOTE-TERMINAL.md).
+
+
 ## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
 
 Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](../../docs/MANAGER-QT-MIGRATION.json) · [Launch guide](../../docs/MANAGER-QT.md).
