@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T17:01:32.387966Z",
+  "updated_at": "2026-12-10T17:26:52.481462Z",
   "development": {
-    "milestone": "Step148B-1-Live \u2014 actual Qt terminal qualification",
-    "overall_status": "Actual Qt terminal qualification PASS after owner-approved backed-up existing-agent recovery: one strict key/Tailscale connection, all seven allowed commands, one resize/stty match, normal exit and owned-process/trust cleanup in6.103seconds. Two actual privacy-masked Light/Dark post-exit captures. Manager source/registry and Pi configuration/application data operations unchanged. Independent live-evidence, actual screenshot visual/privacy and reporting review PASS; authorized publication tracked in PR12; no148B-2.",
+    "milestone": "Approved Manager registered-agent launch correction",
+    "overall_status": "Manager-only launch wrapper implemented/tested: explicitly validated saved agent, readiness in identical child environment and immediate registration/socket recheck before fixed GUI exec.29new launcher tests and11existing resolver tests passed; canonical799passed/oneexpected root skip of800across75groups, all optional groups executed; ShellCheck0/Bats15. Original resolver/Manager GUI/backends remain unchanged. Independent code/security, supplied evidence/reporting and public privacy reviews PASS; authorized publication tracked in PR12; no new Pi access.",
     "source_version": {
-      "git_sha": "1a9e439189c86aeac4060fb4ca1998cdea8a3185",
-      "sha_semantics": "Last verified reporting head at task start; application source remains a2a549f. This containing change publishes recovery/actual terminal evidence and reporting only.",
+      "git_sha": "27ca3d9fc0ae6178b5ac16b67bbf115642fa6399",
+      "sha_semantics": "Last verified published baseline at approval. This containing change adds a scoped Manager launcher/test/runner hook and reporting; exact publication SHA is in GitHub history/PR12 metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Actual narrow terminal session is qualified; no fresh deployed-source hashes or whole-system equivalence/health claim.",
+      "deployed_equivalence": "Laptop-only launch correction with synthetic qualification; prior actual Pi terminal snapshot remains dated, no new deployed-source or current-health comparison.",
       "previous_published_application_commit": "a2a549f26ada6d548ff0a1823181d45e1b020085"
     },
     "pull_requests": [
@@ -105,9 +105,10 @@
       }
     ],
     "active_tasks": [
-      "Ordinary authorized publication and current-head GitHub receipts, then stop after successful148B-1-Live."
+      "Ordinary authorized branch publication/fresh-head receipts, then stop after the approved launch correction."
     ],
     "completed_work": [
+      "Approved Manager-only saved-agent launcher and29new tests implemented; canonical799pass/1expected root skip; original SSH resolver and Manager source retained.",
       "Step148B-1-Live: existing desktop agent independently verified and backed-up reference corrected; actual one-session Qt terminal commands/resize/exit/cleanup PASS; two actual masked captures.",
       "Step148B-1 functional Qt/xterm/OpenSSH terminal implemented, locally qualified and independently accepted; 60new methods and12actual screenshots.",
       "Qt Overview, Devices, guided enrollment/results and Settings preserve original backend/security.",
@@ -193,7 +194,7 @@
       }
     ],
     "remaining_work": [
-      "Publication/consolidation only. Permanent launch-context prevention remains unimplemented and separately gated; no additional live test or148B-2."
+      "Publication/consolidation only. Invoke the new wrapper for saved-agent launches; no new Pi test, global desktop installation or148B-2."
     ],
     "new_audit_findings": [
       {
@@ -231,28 +232,25 @@
     },
     "automated_tests": [
       {
-        "scope": "Current bounded actual Qt/OpenSSH read-only qualification scenario",
-        "passed": 1,
-        "failed": 0,
-        "skipped": 0,
-        "total": 1
-      },
-      {
-        "scope": "Historical Step148B-1 synthetic canonical suite at a2a549f; not rerun or live acceptance",
-        "passed": 770,
+        "scope": "Current canonical800case command, all75groups/optional integrations executed",
+        "passed": 799,
         "failed": 0,
         "skipped": 1,
-        "total": 771
+        "total": 800
       },
       {
-        "scope": "Historical additional legacy tests at a2a549f; not rerun",
-        "passed": 192,
-        "skipped": 0
+        "scope": "Current existing resolver targeted suite outside canonical",
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "total": 11
       },
       {
-        "scope": "Historical Bats at a2a549f; not rerun",
+        "scope": "Current Bats shell-runner contracts",
         "passed": 15,
-        "skipped": 0
+        "failed": 0,
+        "skipped": 0,
+        "total": 15
       }
     ],
     "test_refresh": {
@@ -898,18 +896,27 @@
         "evidence": "MANAGER-TERMINAL-LIVE-QUALIFICATION.json",
         "scope": "Exact14path reporting/capture candidate over baseline; no broader source/device certification",
         "result": "Three scoped PASS verdicts,14public/55protected/7proof pins and both actual1920x967 PNGs verified; oneSSH/sevencommands/one resize21x148/exit0/cleanup6.103s supported. No blocker or correction. Private helper untriggered failure-path limitation disclosed; no reuse. No raw trust reobservation or extra target operation."
+      },
+      {
+        "reviewer": "Fixed isolated registered-agent launcher code/security, supplied evidence/report accuracy and public privacy review",
+        "reviewed_sha": "27ca3d9fc0ae6178b5ac16b67bbf115642fa6399",
+        "reviewed_candidate_manifest_sha256": "9bb0ff0b1b3e9544d7dad70e3b3879c39ff9c0b11da014e9e1d59cc0a9e052fe",
+        "finished_utc": "2026-12-10T17:25:17.365931+00:00",
+        "scope": "Exact14path source/report candidate over baseline; no real-agent/GUI/reboot/live acceptance",
+        "result": "Three scoped PASS verdicts;14public/59protected/17proof pins match, canonical799pass1root skip/800 and29new11resolver15Bats reconcile. No blocker/source correction. Minor archived-log mapping annotated preserving original receipts; disclosed5LOW Bandit accepted contextually.",
+        "evidence": "MANAGER-AGENT-LAUNCH.json"
       }
     ],
     "defects_and_blockers": [
-      "No active qualification blocker. Stale inherited socket was diagnosed; authorized current child context is ready. Broader permanent launch-path prevention remains unimplemented. One-shot private recovery helper has an untriggered timeout/readback bookkeeping limitation and must not be reused; actual success/readback verified."
+      "No failing final tests or blocking independent findings. Bandit5LOW fixed process-launch findings independently triaged as nonblocking; not a clean scan. Wrapper-only/new-process and same-userTOCTOU limits remain. Historical failed harness startup extent remains unverified and disclosed."
     ],
     "required_owner_approvals": [
-      "Current recovery and live test were explicitly approved and completed. Proposed permanent Manager launch-context change needs separate approval. No next milestone or Pi change."
+      "This narrow launcher development/publication was explicitly approved. No new dependency, desktop installation, global config or Pi activity is authorized or needed."
     ],
-    "next_action": "Publish this independently accepted recovery/live qualification, then stop. Permanent Manager launch changes require separate approval; no further Pi operation or148B-2.",
-    "suggested_owner_prompt": "Review the actual terminal qualification and separately proposed Manager launch-context prevention; do not start148B-2.",
+    "next_action": "Publish the independently accepted scoped change and current-head receipts, then stop. Use the documented new launch command; no new Pi test, desktop installation or148B-2.",
+    "suggested_owner_prompt": "Use the new Manager launch command and review its completed evidence; no next milestone is automatic.",
     "pi_modified": false,
-    "pi_activity": "One actual strictly verified key/Tailscale interactive session; only hostname,uptime,free -b,df -B1 /,temperature,stty size,exit. No requested Pi configuration/application data changes; normal login/history behavior may occur.",
+    "pi_activity": "Zero Pi connections/commands or changes in this launch-correction task. Prior148B-1-Live qualification remains separate dated evidence.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Original counters retained, including closed2/2 limits. Owner explicitly approved exactly one additional dialog attempt3; it passed. No retry/reset/other extra permission inferred.",
     "reporting_copy_correction": {
@@ -3461,6 +3468,16 @@
       "session_seconds": 6.103,
       "agent_readiness": "ready after authorized existing-agent recovery",
       "independent_review": "Three scoped PASS verdicts; two actual PNGs personally viewed; no required correction."
+    },
+    "agent_launch": {
+      "status": "IMPLEMENTED_VALIDATED_INDEPENDENTLY_ACCEPTED",
+      "evidence": "MANAGER-AGENT-LAUNCH.json",
+      "new_tests": 29,
+      "canonical_passed": 799,
+      "canonical_skipped": 1,
+      "protected_originals": 59,
+      "pi_connections": 0,
+      "independent_review": "Three scoped PASS verdicts; no source correction; archived log mapping annotated."
     }
   },
   "operational_health": {

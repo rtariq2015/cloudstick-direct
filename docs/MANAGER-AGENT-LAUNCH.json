@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "milestone": "Owner-approved Manager registered-agent launch correction",
+  "updated_utc": "2026-12-10T17:26:52.481462Z",
+  "baseline": "27ca3d9fc0ae6178b5ac16b67bbf115642fa6399",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "status": "IMPLEMENTED_VALIDATED_INDEPENDENTLY_ACCEPTED",
+  "owner_approval": "Explicit Approve to Manager-only launch correction after successful148B-1-Live; scoped implementation/tests/review/publication, no new Pi operations",
+  "implementation": {
+    "entrypoint": "tools/launch_manager.py",
+    "new_tests": "tests/test_manager_launcher.py",
+    "selection": "Explicitly use only existing validated user-manager registration via original resolve_context({}); inherited SSH_AUTH_SOCK is intentionally ignored even when valid, not a fallback policy in the original resolver",
+    "environment": "Preserve caller GUI/runtime environment, replace only SSH_AUTH_SOCK in the new child; readiness and exact fixed dashboard exec share that environment",
+    "readiness": "Original CLI, same Python executable, bounded10second wait, captured diagnostics; ready/inherited/positive real integer identity count required before GUI",
+    "revalidation": "Recheck registered pathname and socket/parent identity immediately before exec; changed/disappeared/replaced context stops without retry",
+    "argv": "Exact current Python -B absolute dashboard.py; optional explicit --legacy-tk only; no arbitrary interpreter, script or command argument",
+    "errors": "Root or invalid/not-ready/malformed/timed-out context refuses startup with redacted local message; no socket/key identifiers or raw subprocess diagnostics printed",
+    "existing_behavior": "Original direct dashboard entrypoint, inherited-context fail-closed resolver, key/password flow, registry/routes, strict host identity and approved GUI remain byte-identical",
+    "desktop_integration": "No installed desktop entry, service, hook, global environment or existing process changed; invoke this new tracked wrapper for subsequent saved-agent launches",
+    "protected_original_files": 59,
+    "source_hashes": {
+      "tools/launch_manager.py": "9bdda668db6ee95639e47040544acd721bd17df945fed95165d6b8a8e207fc24",
+      "tests/test_manager_launcher.py": "fe1eff04005f4ed1f82be95d1c40bf33385bdb7a307469767813cef77f73bcd4",
+      "installer/setup/test_all.sh": "0eb04cd65b80b24fb6437ffa096a3f756eb29a594cf7fa10e1115862cdc8e483"
+    }
+  },
+  "validation": {
+    "new_methods": 29,
+    "targeted_new_tests": {
+      "passed": 29,
+      "skipped": 0,
+      "failed": 0,
+      "scope": "Disposable actual UNIX sockets plus clearly mocked manager/readiness/exec; fresh-process mocked control-flow proofs, no actual GUI launch/real-agent readiness acceptance"
+    },
+    "existing_resolver_tests": {
+      "passed": 11,
+      "skipped": 0,
+      "failed": 0,
+      "scope": "Unchanged resolver with synthetic sockets/mocked local manager; outside canonical total"
+    },
+    "canonical": {
+      "command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved Qt Python> bash installer/setup/test_all.sh",
+      "started_utc": "2026-12-10T17:18:07.821474+00:00",
+      "finished_utc": "2026-12-10T17:19:49.026063+00:00",
+      "seconds": 101.205,
+      "exit_code": 0,
+      "groups": 75,
+      "total": 800,
+      "skipped": 1,
+      "passed": 799,
+      "failed": 0,
+      "fixture_scope": "Short private HOME/TMPDIR under protected user-home ancestors, umask077, synthetic devices/agents/servers only; no inherited SSH_AUTH_SOCK or real caller configuration",
+      "log": "FULL-REGRESSION.log"
+    },
+    "shellcheck": {
+      "findings": 0,
+      "scope": "Changed canonical shell runner"
+    },
+    "bats": {
+      "passed": 15,
+      "failed": 0,
+      "new": 0
+    },
+    "source_preservation": "All protected baseline bytes match; no original resolver/Manager backend/GUI/payload/test change",
+    "scope_selection": "No new parsing/search/public web/visual behavior or dependencies; relevant launcher/socket/state tests and canonical Qt/transport regressions run, no unrelated browser/property suite or installation",
+    "history": {
+      "worker_final": "18passed/11explicit socket-capability skips; unchanged resolver11setup errors from denied socket capability, not passes. Coordinator actual socket cases resolved those limits.",
+      "worker_prior_harness_deviation": "A failed fresh-process wraps mock initially forwarded actual execve and attempted existing dashboard startup under synthetic agent/display values, exited2. Diagnostics were not retained; exact GUI/registry startup extent is unverified. Corrected final harness explicitly stubs exec; current fresh-process passes are labeled mocked. No target operation was requested or automatically initiated by the wrapper; no historical all-harnesses-no-GUI claim.",
+      "coordinator_fixture_errors": "Initial targeted resolver run used an overlong UNIX socket path (11setup errors); corrected only disposable path. Initial canonical run stopped at479cases with2setup errors because HOME was under world-writable /tmp; moved only HOME/TMPDIR under a short protected disposable home path, preserving guards. All original receipts retained; final800case run passed. Archived mapping: the first receipt retains generic FULL-REGRESSION.log label but is bound to FULL-REGRESSION-ATTEMPT1.log; the final successful receipt maps to current FULL-REGRESSION.log. Original bytes were preserved.",
+      "retries": "Worker fixture partition2/2, import formatting2/2 and exec mock1/2 retained; no counter reset or new live allowance."
+    }
+  },
+  "scans": {
+    "source": "Retained same-content fixed-worker read-only scan receipts; exact frozen source hashes verified",
+    "ruff": {
+      "findings": 0,
+      "exit_code": 0,
+      "version": "0.17.6"
+    },
+    "bandit": {
+      "findings": 5,
+      "severities": {
+        "LOW": 5,
+        "MEDIUM": 0,
+        "HIGH": 0
+      },
+      "codes": {
+        "B404": 2,
+        "B603": 2,
+        "B606": 1
+      },
+      "triage": "Two subprocess imports, fixed argv readiness subprocess/fresh-process fixture and fixed current-interpreter execve; no shell or arbitrary command. Not a clean scan; independent source review accepted the disclosed nonblocking triage."
+    }
+  },
+  "tooling": {
+    "trail": "Structural graph rebuilt/fresh; targeted source retrieval passed. Context summaries absent and2964pending summaries intentionally retained under no-paid/deep-summary policy; no graph completeness claim for dynamic behavior. One verified privacy-safe learning saved locally after duplicate check; generated caches/learning not staged. Consistency check passed for14scoped paths with no findings; the only overlap is historical documentation paths on another branch."
+  },
+  "independent_review": {
+    "status": "THREE_SCOPED_PASS_VERDICTS",
+    "code_security": "PASS scoped",
+    "supplied_test_evidence_report_accuracy": "PASS scoped",
+    "public_privacy": "PASS scoped",
+    "finished_utc": "2026-12-10T17:25:17.365931+00:00",
+    "actual_model": "gpt-6.1-sol",
+    "actual_effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "isolated": true,
+    "reviewed_manifest_sha256": "9bb0ff0b1b3e9544d7dad70e3b3879c39ff9c0b11da014e9e1d59cc0a9e052fe",
+    "verified_pins": {
+      "public_paths": 14,
+      "protected_originals": 59,
+      "proof_files": 17
+    },
+    "blocking_findings": 0,
+    "required_source_corrections": 0,
+    "minor_bookkeeping_note": "First canonical receipt was renamed but still contains its original generic log label. Mapping is now explicitly annotated, preserving original receipt bytes and all prior failures.",
+    "limits": "Supplied evidence and exact scoped code only; reviewer did not rerun tests or query real agent/registry/Pi. No current-desktop/reboot/whole-branch/production/hardware/merge/deployment acceptance."
+  },
+  "remaining_limitations": [
+    "Use the new wrapper: existing windows or programs launched directly retain their own environment; no global stale-socket repair or reboot/login persistence guarantee.",
+    "The wrapper deliberately requires ready saved-agent context. Offline/password-only access without a ready agent remains available through the unchanged direct dashboard entrypoint.",
+    "Immediate registration/socket recheck is best effort, not an atomic lock against same-user changes after final validation.",
+    "Actual current desktop/agent or GUI exec through this wrapper was not exercised; current tests mock those external effects while checking real disposable socket validation and fresh-process control flow.",
+    "Prior successful Pi terminal evidence is dated and remains separate; this correction makes no new target-health or live-device claim."
+  ],
+  "boundaries": {
+    "pi_connections": 0,
+    "pi_changes": false,
+    "real_agent_queries_in_final_tests": false,
+    "global_configuration_change": false,
+    "installation": false,
+    "dependencies_added": false,
+    "website_usb_filen_tailscale_change": false,
+    "ui_redesign": false,
+    "step148b2": false,
+    "merge_release_deployment": false,
+    "real_user_agent_or_key_mutations": false,
+    "synthetic_agent_key_fixtures": "Existing disposable full-regression fixtures only; no user-agent/key state change."
+  },
+  "launch_command": "cd ~/orca/workspaces/cloudstick-direct/unified-installer\n/home/home/orca/projects/cloudstick-direct-coordination/qt-ui-comparison-20261210/runtime/bin/python -B tools/launch_manager.py",
+  "direct_entrypoint": "Use the same Python with installer/manager/dashboard.py for explicit offline/password-only use; its original checks are unchanged.",
+  "next_action": "Publish the independently accepted scoped change and current-head receipts, then stop. Use the documented new launch command; no new Pi test, desktop installation or148B-2.",
+  "publication": {
+    "pr": 12,
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "containing_commit": "Resolve from GitHub history/PR12 metadata after ordinary authorized push; no self-referential commit"
+  }
+}

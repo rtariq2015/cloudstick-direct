@@ -1,11 +1,15 @@
-# Proposed Manager launch-context correction
+# Approved Manager launch-context correction
 
-**Not implemented. Separate owner approval is required.**
+The owner approved this proposal after commit27ca3d9. The scoped wrapper is implemented and locally tested; final independent review/publication is recorded in [the implementation evidence](MANAGER-AGENT-LAUNCH.json).
 
-The current resolver deliberately rejects an invalid explicit `SSH_AUTH_SOCK`. A long-running application can retain a dead socket even after the saved user-manager setting has been corrected. This run verified that distinction; it did not identify which process originally wrote the differing saved value.
+Launch with the existing Qt Python:
 
-Proposed scope: add a narrowly scoped Manager launch wrapper or update its existing desktop launch entry. Before spawning a new Manager child, obtain only the already-registered user-manager agent through the existing validated resolver, check readiness in that identical child environment, and supply that verified reference explicitly. Preserve the existing single saved reference, socket ownership/private-parent checks and independently verified key/host trust. No socket discovery, alternate-agent search, new agent, private-key loading, unlock, fallback authentication or automatic SSH connection. Invalid/ambiguous/not-ready registration stops with a clear local message.
+```sh
+"$QT_PYTHON" -B tools/launch_manager.py
+```
 
-This would change the Manager launch path, so the current recovery approval does not implement it. Prepare/review the exact launcher delta before owner approval; test using disposable local sockets and synthetic contexts, including stale inherited versus valid registered context and both invalid cases. Keep the existing runtime resolver's fail-closed behavior unchanged. Desktop launch coverage and future login/reboot behavior would need explicit verification; do not promise permanent persistence from a session-scoped setting.
+The wrapper explicitly selects only the existing validated user-manager SSH agent, checks readiness in the same child environment, revalidates the saved registration/socket identity and execs the fixed Manager entrypoint. It refuses unavailable/ambiguous/empty/changed context without looking for another agent. The original resolver remains fail-closed on invalid inherited context; no SSH trust/key checks change.
 
-The present live qualification instead used an explicit owner-approved child context and succeeded. No restart of Orca, desktop agent or service was needed.
+No agent creation/unlock, private-key loading, configuration update, installed shortcut, daemon or automatic target connection is added. The correction applies to new launches through this wrapper, not existing process environments. No reboot/login persistence or actual current-desktop launch is claimed. Direct `installer/manager/dashboard.py` remains available for offline/password-only use without requiring a ready saved agent.
+
+The earlier recovery and actual Pi qualification remain dated evidence in [the live report](MANAGER-TERMINAL-LIVE-QUALIFICATION.json). No new Pi connection occurs in this implementation task.

@@ -5,7 +5,7 @@ this checkout using the already approved Python environment containing
 PySide6-Essentials 6.12.1 and shiboken6 6.12.1:
 
 ```sh
-"$QT_PYTHON" -B installer/manager/dashboard.py
+"$QT_PYTHON" -B tools/launch_manager.py
 ```
 
 `QT_PYTHON` must name that existing Python executable; it is not a launcher
@@ -13,6 +13,25 @@ installed by this change. No packages are downloaded or installed automatically.
 Run as the ordinary laptop user with a graphical session. The Qt runtime must
 provide QtQuick, QtQuick.Controls, QtQuick.Layouts and the appropriate existing
 platform plugin/display libraries. Qt Quick uses the Basic controls style.
+
+This explicit launcher uses only the already-registered user-manager SSH agent,
+checks readiness in the new Manager environment, and supplies that same reference
+to the child. A stale inherited socket cannot override the registered choice.
+Invalid, missing, ambiguous, empty or changed agent context stops before GUI
+startup with a local error. It never searches for an agent, creates or unlocks
+keys, changes registration, or connects to a device. See
+[the launch-context evidence](MANAGER-AGENT-LAUNCH.json).
+
+The original direct entrypoint remains available for offline inspection and
+password-only use when an SSH agent is unavailable:
+
+```sh
+"$QT_PYTHON" -B installer/manager/dashboard.py
+```
+
+Direct launch retains the original inherited-context checks; it does not silently
+adopt another agent. The new launcher does not update already-running processes
+or install a desktop shortcut, service, hook or global environment setting.
 
 An explicit compatibility fallback keeps the original Tk Manager:
 

@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## 2026-12-10T17:21:33.987917Z — Approved Manager launch-context correction
+
+The owner-approved `tools/launch_manager.py` explicitly selects the validated saved user-manager agent, checks readiness in the identical child environment and rechecks the registered socket before fixed Manager exec. Original `tools/ssh_context.py`, SSH identity/authentication and Manager GUI/backends are unchanged. **29new launcher tests,11existing resolver tests, canonical799passed/1expected root-only skip of800, ShellCheck0 and15Bats passed.** Fresh-process tests are explicitly mocked control-flow proofs, not actual current-agent/desktop coverage. No new dependency, agent/global configuration, shortcut installation or Pi connection. Independent review/publication follows; use the new wrapper for subsequent saved-agent launches and stop after this correction. [Evidence](MANAGER-AGENT-LAUNCH.json) · [launch guide](MANAGER-QT.md).
+
+Final independent code/security, supplied evidence/report accuracy and public privacy review PASS; no source correction. One minor archived-log reference is explicitly mapped without changing old receipts. Source/test bytes remain the independently reviewed candidate; publication completes this scope. No Pi operation or next milestone.
+
+Earlier dated records preserve their original observations and approvals.
+
 ## 2026-12-10T16:56:59.776317Z — SSH recovery and actual Qt terminal qualification
 
 Owner-approved recovery verified the existing desktop agent and all five loaded public identities, backed up the saved/caller references, and corrected only the saved reference plus explicit Qt child context. Both readiness checks report ready. One actual Qt key/Tailscale session completed all seven allowed commands, one resize with matching `stty size`, normal exit0 and owned SSH/thread/trust cleanup in **6.103seconds**. Two actual Light/Dark post-exit screenshots have visible identity masks; no output was fabricated. No Manager source/registry, Pi configuration/application-data operation, service/network/key change, installation or file transfer. Normal SSH accounting/shell history may occur. Final independent review/publication follows; stop after this qualification. Permanent launcher prevention remains an unimplemented separate approval proposal. [Qualification](MANAGER-TERMINAL-LIVE-QUALIFICATION.json) · [recovery](MANAGER-SSH-AGENT-RECOVERY.json) · [actual screenshots](screenshots/step-148b-1-live/README.md) · [unimplemented launch proposal](MANAGER-SSH-AGENT-LAUNCH-PROPOSAL.md).

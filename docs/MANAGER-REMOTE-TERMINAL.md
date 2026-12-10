@@ -72,8 +72,16 @@ On the configured development laptop:
 
 ```sh
 cd ~/orca/workspaces/cloudstick-direct/unified-installer
-/home/home/orca/projects/cloudstick-direct-coordination/qt-ui-comparison-20261210/runtime/bin/python -B installer/manager/dashboard.py
+/home/home/orca/projects/cloudstick-direct-coordination/qt-ui-comparison-20261210/runtime/bin/python -B tools/launch_manager.py
 ```
 
 Development and tests use disposable synthetic devices. Opening the Manager does
 not automatically connect to a registered device.
+
+The launcher explicitly selects the validated saved desktop agent, checks
+readiness in the same child environment and stops if that registration is not
+ready or changes during startup. It does not repair or switch agents automatically.
+This prevents an old inherited socket from overriding the saved choice on a new
+launch. Existing open windows are unaffected. For offline/password-only use
+without a ready agent, the original `installer/manager/dashboard.py` entrypoint
+remains available with its unchanged authentication behavior.
