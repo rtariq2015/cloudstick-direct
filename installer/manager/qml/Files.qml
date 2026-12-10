@@ -127,7 +127,7 @@ Rectangle {
                 Keys.onReturnPressed: if (currentIndex >= 0 && currentIndex < count && pane.paneState.entries[currentIndex].type === "directory") root.controller.navigate(pane.side, pane.paneState.entries[currentIndex].path)
                 Copy { anchors.centerIn: parent; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; visible: !list.count; color: root.shell.muted; text: pane.paneState.loading ? "Loading…" : pane.side === "remote" && !root.viewState.ready ? "Explicitly connect to browse remote files." : "No entries. Refresh or choose a directory." }
             }
-            Copy { Layout.fillWidth: true; text: pane.side.toUpperCase() + " · " + (pane.paneState.path || "Server home after Connect"); color: root.shell.muted; font.pixelSize: 10 }
+            Copy { Layout.fillWidth: true; text: pane.side.toUpperCase() + " · " + (pane.paneState.path || "Start folder after Connect"); color: root.shell.muted; font.pixelSize: 10 }
         }
     }
     Flickable {
@@ -144,12 +144,29 @@ Rectangle {
             Copy { Layout.fillWidth: true; text: "USB, images and application storage stay protected. Remote starts read-only. Transfers restart only on a fresh action; no resume or automatic retry."; color: root.shell.muted }
             Flow {
                 Layout.fillWidth: true; spacing: 6
-                ComboBox { id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device" }
+                ComboBox { id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
                 ComboBox { objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; onActivated: root.route = currentText }
                 ComboBox { objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; onActivated: root.authentication = currentText }
-                Action { objectName: "filesConnect"; text: "Connect"; enabled: !root.viewState.locked && device.currentText !== ""; onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication) }
+
                 Action { objectName: "filesDisconnect"; text: "Disconnect"; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
             }
+            Copy { text: "Start folder"; font.bold: true }
+            TextField {
+                id: startFolder
+                objectName: "filesStartFolder"
+                property string folderDevice: ""
+                Layout.fillWidth: true; implicitHeight: 42
+                enabled: !root.viewState.locked
+                selectByMouse: true
+                placeholderText: "Full remote folder path"
+                placeholderTextColor: root.shell.muted
+                color: root.shell.ink
+                Accessible.name: "Start folder"
+                Accessible.description: "Enter the full remote folder path. Only this folder will be listed when you connect."
+                background: Rectangle { radius: 7; color: root.shell.surface; border.color: startFolder.activeFocus ? root.shell.accent : root.shell.line }
+            }
+            Copy { objectName: "filesStartFolderHelp"; Layout.fillWidth: true; text: "Enter the full remote folder path. Only this folder will be listed when you connect."; color: root.shell.muted }
+            Action { objectName: "filesConnect"; text: "Connect"; enabled: !root.viewState.locked && device.currentText !== "" && root.controller.validStartFolder(startFolder.text); onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication, startFolder.text) }
             Copy { objectName: "filesStatus"; Layout.fillWidth: true; text: root.viewState.message; color: root.shell.accent }
             Copy { Layout.fillWidth: true; visible: root.viewState.locked; text: "Bound session: " + root.viewState.device + " · " + root.viewState.route + " · " + root.viewState.authentication + " · " + root.viewState.connection }
             Flow {

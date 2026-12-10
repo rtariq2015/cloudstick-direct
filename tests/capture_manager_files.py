@@ -77,9 +77,11 @@ Rectangle {
                                theme=theme, width=width, height=height,
                                captured_at=datetime.now(UTC).isoformat(),
                                state=name, synthetic=True, focus=target))
+        rig.find('filesStartFolder').setProperty('text', rig.fixture.remote_home)
         for theme in ('Light', 'Dark'):
             capture(theme.lower() + '-disconnected', theme)
-        rig.connect()
+            capture(theme.lower() + '-start-folder-720x600', theme, 720, 600, 'filesStartFolder')
+        rig.connect(rig.fixture.remote_home)
         rig.click('filesAuthorize')
         support.until(lambda: bool(rig.controller.plan))
         for theme in ('Light', 'Dark'):

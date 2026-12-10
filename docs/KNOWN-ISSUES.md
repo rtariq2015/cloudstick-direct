@@ -1,5 +1,56 @@
 # Known issues and evidence gaps
 
+## 2026-12-10T20:41:57.342830Z — Initial-directory correction independently accepted
+
+Start folder is required before connection; chosen first listing is captured and
+missing/denied paths never fall back to home/root/parent. Independent code/security,
+visible visual and privacy PASS, all eight actual PNGs viewed. Supplied validation:
+**932 passed/1 expected root skip of 933 across 83 groups; 10 new methods**.
+Only a footer-copy literal changed after that full run; current 33 graphical cases
+and eight actual captures passed afterward. Pre-footer actual SFTP10 passed;
+counts overlap canonical. A P3 old-behavior label is now historical, with no
+source/image change after review. Scoped Ruff17preexisting/Bandit0 retained.
+Ordinary authorized branch publication follows; no merge or Pi access. Synthetic
+file creation and exact later live qualification remain separately unapproved.
+[Accepted evidence](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json) ·
+[actual screenshots](screenshots/step-148b-2-initial-directory/README.md).
+
+Earlier dated records preserve their original evidence and approval state.
+
+## 2026-12-10T20:36:03.409964Z — Initial-folder correction locally qualified; review pending
+
+The approved Start folder control requires an explicit normalized absolute path
+before connection. First listing uses the captured folder; missing/denied paths do
+not fall back to home/root/parent. Existing trust/auth/backend/storage/launcher and
+other pages remain unchanged. **10newmethods; canonical932pass/1expected root skip
+of933 across83groups**. Only a footer-copy literal changed after the full suite;
+current33graphical tests and8actual Light/Dark desktop/compact captures passed after
+that change. Actual10Qt/OpenSSH/SFTP cases passed; counts overlap canonical.
+Independent code/security/visual/privacy review and authorized publication pending.
+No Pi connection, synthetic creation, live approval, merge or later milestone.
+[Evidence](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json) ·
+[actual captures](screenshots/step-148b-2-initial-directory/README.md).
+
+Earlier dated records retain their original evidence and approval state.
+
+## 2026-12-10T19:50:41.027784Z — Step148B-2-Live preparation; approval required
+
+Local/GitHub baseline c943056 matches; the workspace started clean. The registered-
+agent launcher context is ready with five loaded identities; inherited shell
+context remains unavailable. No settings or keys changed. Historical synthetic
+usb-test.txt was observed at63bytes on December8, but no independently recorded Pi
+SHA256 or current-existence evidence was found. No qualified multi-file set is
+established. Initial-folder-only Manager and separate controlled three-file creation
+proposals are prepared, not implemented/executed. New fixture hashes are proposed
+deterministic expectations, not Pi observations. Later live approval must bind a
+reviewed corrected commit, exact files/hashes and one120second read-only session.
+Zero Pi connections, source edits, remote creation or service/network/config effects.
+Earlier923case results remain historical; no app regressions rerun for preparation.
+Preparation reporting remains local; no new GitHub commit or Step148B-3.
+[Preparation facts and gates](MANAGER-FILE-MANAGER-LIVE-PREPARATION.json).
+
+Earlier dated records retain their original evidence and approval state.
+
 ## 2026-12-10T19:35:00.481968Z — Step148B-2 independently accepted; publication
 
 Functional Qt dual-pane SFTP is locally qualified: **922 passed, one expected root-only

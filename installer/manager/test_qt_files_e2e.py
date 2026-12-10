@@ -9,9 +9,14 @@ import contextlib
 import hashlib
 import os
 import socket
+import threading
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from paramiko import Message
+from ssh_auth import KEY, PASSWORD
 
 from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QGuiApplication
@@ -145,7 +150,8 @@ class FilesFixture:
                          item.mapToScene(item.boundingRect().center()).toPoint())
         QTest.qWait(30)
 
-    def connect(self):
+    def connect(self, initial_path=None):
+        self.find('filesStartFolder').setProperty('text', initial_path if initial_path is not None else self.fixture.remote_home)
         self.click('filesConnect')
         until(lambda: self.controller.connection == 'ready' and bool(self.controller.panes['remote']['entries']))
         if self.controller.home != self.fixture.remote_home:
@@ -359,3 +365,157 @@ class ActualFilesSFTP(unittest.TestCase):
             rig.controller.disconnectSession()
             until(lambda: owner.wait(0))
             self.assertFalse((rig.local / 'download.txt').exists())
+
+
+    def test_initial_nonhome_only_key_and_password_preserve_default_readonly(self):
+        import ssh_auth
+
+        for authentication, expected_auth in ((KEY, 'publickey'), (PASSWORD, 'password')):
+            with self.subTest(authentication=authentication), FilesFixture() as rig:
+                chosen = '/chosen-synthetic'
+                directory = rig.fixture.server_root / chosen.lstrip('/')
+                directory.mkdir(mode=0o700)
+                (directory / 'chosen.txt').write_bytes(b'SYNTHETIC chosen only\n')
+                sentinel = rig.remote / 'unrelated-home-sentinel.txt'
+                sentinel.write_bytes(b'SYNTHETIC unrelated home must not be listed\n')
+                if authentication == PASSWORD:
+                    helper = rig.fixture.root / 'initial-folder-askpass'
+                    helper.write_text('#!/usr/bin/python3 -I\nprint(' + repr(rig.fixture.password) + ')\n')
+                    helper.chmod(0o700)
+                    rig.stack.enter_context(patch.object(ssh_auth, 'HELPER', helper))
+                    self.assertTrue(rig.find('filesAuthentication').setProperty('currentIndex', 1))
+                    # ComboBox programmatic selection does not emit activated.
+                    rig.find('filesWorkspace').setProperty('authentication', PASSWORD)
+                owner = rig.connect(chosen)
+                self.assertEqual(rig.controller.panes['remote']['path'], chosen)
+                self.assertEqual([e['name'] for e in rig.controller.panes['remote']['entries']], ['chosen.txt'])
+                self.assertEqual(rig.controller.home, rig.fixture.remote_home)
+                self.assertFalse(rig.controller.writable)
+                self.assertFalse(owner.status()['writable'])
+                self.assertFalse(rig.find('filesUpload').isEnabled())
+                self.assertFalse(rig.find('filesDelete').isEnabled())
+                self.assertEqual(set(rig.fixture.auths), {expected_auth})
+                self.assertEqual(owner.context.authentication, authentication)
+                self.assertFalse(rig.fixture.effects)
+                self.assert_initial_directory_requests(rig, chosen, read=True)
+                self.assertTrue(sentinel.is_file())
+
+    def assert_initial_directory_requests(self, rig, chosen, *, read, opened_expected=True):
+        listing = [(kind, payload) for kind, payload in rig.fixture.requests if kind in ('opendir', 'readdir')]
+        if not opened_expected:
+            self.assertEqual(listing, [])
+            checked = [Message(payload).get_text() for kind, payload in rig.fixture.requests if kind == 'lstat']
+            self.assertIn(chosen, checked)
+            return
+        self.assertTrue(listing)
+        self.assertEqual(listing[0][0], 'opendir')
+        opened = [Message(payload).get_text() for kind, payload in listing if kind == 'opendir']
+        self.assertEqual(opened, [chosen])
+        handles = [Message(payload).get_binary() for kind, payload in listing if kind == 'readdir']
+        if read:
+            self.assertGreaterEqual(len(handles), 1)
+            self.assertEqual(listing[1][0], 'readdir')
+            self.assertEqual(len(set(handles)), 1)
+        else:
+            self.assertEqual(handles, [])
+        # REALPATH('.') is policy metadata; only OPENDIR/READDIR list content.
+        self.assertNotIn(rig.fixture.remote_home, opened)
+        self.assertNotIn('/', opened)
+        self.assertFalse(any(e['name'] == 'unrelated-home-sentinel.txt'
+                             for e in rig.controller.panes['remote']['entries']))
+
+    def test_initial_missing_and_denied_directory_empty_no_fallback_or_retry(self):
+        for denied in (False, True):
+            with self.subTest(denied=denied), FilesFixture() as rig:
+                chosen = '/denied-synthetic' if denied else '/missing-synthetic'
+                directory = rig.fixture.server_root / chosen.lstrip('/')
+                (rig.remote / 'unrelated-home-sentinel.txt').write_bytes(b'SYNTHETIC unrelated home\n')
+                original = Path.iterdir
+                def listing(path, denied=denied, directory=directory, original=original):
+                    if denied and path == directory:
+                        raise PermissionError(13, 'Synthetic fixture denial')
+                    return original(path)
+                if denied:
+                    directory.mkdir(mode=0o700)
+                with patch.object(Path, 'iterdir', listing):
+                    rig.find('filesStartFolder').setProperty('text', chosen)
+                    rig.click('filesConnect')
+                    until(lambda denied=denied: rig.controller.connection == 'ready' and not rig.controller.panes['remote']['loading']
+                          and ('Permission denied' in rig.controller.message if denied else 'unavailable' in rig.controller.message))
+                self.assertEqual(rig.controller.panes['remote']['entries'], [])
+                self.assertEqual(rig.controller.panes['remote']['history'], [])
+                self.assertFalse(rig.controller.writable)
+                self.assertFalse(rig.fixture.effects)
+                self.assert_initial_directory_requests(rig, chosen, read=False, opened_expected=denied)
+                before = list(rig.fixture.requests)
+                QTest.qWait(200)
+                self.assertEqual(rig.fixture.requests, before)
+                self.assertEqual(rig.find('filesStatus').property('text'), rig.controller.message)
+
+    def test_initial_invalid_path_no_session_or_ssh_subsystem(self):
+        with FilesFixture() as rig:
+            with patch.object(rig.controller, 'factory') as factory:
+                for path in ('', 'relative', '/a/../b', '/a\n', '//a'):
+                    rig.controller.connectDevice(rig.fixture.name, 'local', KEY, path)
+                    self.assertFalse(rig.controller.creating)
+                    self.assertEqual(rig.controller.panes['remote']['entries'], [])
+                factory.assert_not_called()
+            self.assertEqual(rig.fixture.sessions, [])
+            self.assertEqual(rig.fixture.requests, [])
+
+
+    def test_initial_path_frozen_across_async_creation_real_first_listing(self):
+        with FilesFixture() as rig:
+            chosen = '/chosen-synthetic'
+            directory = rig.fixture.server_root / chosen.lstrip('/')
+            directory.mkdir(mode=0o700)
+            (directory / 'chosen.txt').write_bytes(b'SYNTHETIC chosen\n')
+            (rig.remote / 'unrelated-home-sentinel.txt').write_bytes(b'SYNTHETIC unrelated\n')
+            entered, release = threading.Event(), threading.Event()
+            original = rig.controller.factory
+            def delayed(*args, **kwargs):
+                entered.set()
+                release.wait(2)
+                return original(*args, **kwargs)
+            rig.controller.factory = delayed
+            rig.find('filesStartFolder').setProperty('text', chosen)
+            rig.click('filesConnect')
+            until(entered.is_set)
+            captured = rig.controller.initial_attempt
+            rig.find('filesStartFolder').setProperty('text', '/later-edit')
+            rig.controller.connectDevice('Other synthetic', 'tailscale', PASSWORD, '/other')
+            self.assertEqual(rig.controller.initial_attempt, captured)
+            release.set()
+            until(lambda: rig.controller.panes['remote']['path'] == chosen)
+            self.assert_initial_directory_requests(rig, chosen, read=True)
+            self.assertEqual(rig.controller.device, rig.fixture.name)
+            self.assertEqual(rig.controller.auth, KEY)
+            self.assertFalse(rig.controller.writable)
+
+    def test_initial_stale_creation_no_ssh_and_new_device_clears_editable_path(self):
+        with FilesFixture() as rig:
+            entered, release = threading.Event(), threading.Event()
+            original = rig.controller.factory
+            def delayed(*args, **kwargs):
+                entered.set()
+                release.wait(2)
+                return original(*args, **kwargs)
+            rig.controller.factory = delayed
+            rig.find('filesStartFolder').setProperty('text', '/chosen-synthetic')
+            rig.click('filesConnect')
+            until(entered.is_set)
+            captured = rig.controller.initial_attempt
+            rig.controller.disconnectSession()
+            release.set()
+            until(lambda: not rig.controller.creating and rig.controller.owner is None)
+            self.assertEqual(rig.fixture.requests, [])
+            self.assertTrue(all(owner.wait(0) for owner in rig.fixture.sessions))
+            self.assertEqual(rig.controller.panes['remote']['entries'], [])
+            rig.bridge.names = [rig.fixture.name, 'Other synthetic']
+            rig.bridge.changed.emit()
+            rig.find('filesStartFolder').setProperty('text', '/old-device')
+            rig.find('filesDevice').setProperty('currentIndex', 1)
+            QTest.qWait(30)
+            self.assertEqual(rig.find('filesStartFolder').property('text'), '')
+            self.assertFalse(rig.find('filesConnect').isEnabled())
+            self.assertEqual(rig.controller.initial_attempt, captured)

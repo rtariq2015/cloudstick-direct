@@ -236,7 +236,7 @@ class FilesQML(unittest.TestCase):
         QTest.qWait(30)
 
     def connect(self, name='Synthetic A', auth=KEY):
-        self.controller.connectDevice(name, 'local', auth)
+        self.controller.connectDevice(name, 'local', auth, '/home/synthetic')
         until(lambda: self.controller.connection == 'ready' and bool(self.controller.panes['remote']['entries']))
         return self.sessions[-1]
 
@@ -284,7 +284,7 @@ class FilesQML(unittest.TestCase):
         def fail(*args, **kwargs):
             raise OSError('RAW-private-credential')
         self.controller.factory = fail
-        self.controller.connectDevice('Synthetic A', 'local', KEY)
+        self.controller.connectDevice('Synthetic A', 'local', KEY, '/home/synthetic')
         until(lambda: self.controller.connection == 'error')
         message = self.controller.state['message']
         self.assertIn('SSH/SFTP connection or sign-in failed or is unavailable', message)
@@ -579,7 +579,7 @@ class FilesQML(unittest.TestCase):
         session.emit('listing', request_id='1', **entries('/late'))
         self.controller.poll()
         self.assertEqual(self.controller.panes['remote']['entries'], [])
-        self.controller.connectDevice('Synthetic B', 'tailscale', KEY)
+        self.controller.connectDevice('Synthetic B', 'tailscale', KEY, '/home/synthetic')
         self.assertEqual(len(self.sessions), 1)
         session.finished = True
         self.controller.poll()
@@ -590,11 +590,11 @@ class FilesQML(unittest.TestCase):
 
     def test_password_guard_cleanup_and_connection_controls_locked(self):
         self.bridge.busy = True
-        self.controller.connectDevice('Synthetic A', 'local', PASSWORD)
+        self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
         self.assertEqual(self.sessions, [])
         self.bridge.busy = False
         with patch.object(self.bridge.terminal_controller, 'password_busy', return_value=True):
-            self.controller.connectDevice('Synthetic A', 'local', PASSWORD)
+            self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
             self.assertEqual(self.sessions, [])
         session = self.connect(auth=PASSWORD)
         self.assertTrue(self.bridge.terminal_controller.password_guard())
@@ -703,7 +703,7 @@ class FilesQML(unittest.TestCase):
             release.wait(2)
             return original(*args, **kwargs)
         self.controller.factory = delayed
-        self.controller.connectDevice('Synthetic A', 'local', PASSWORD)
+        self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
         until(entered.is_set)
         self.controller.disconnectSession()
         self.assertTrue(self.controller.password_busy())
@@ -724,7 +724,7 @@ class FilesQML(unittest.TestCase):
             release.wait(2)
             return original(*args, **kwargs)
         self.controller.factory = delayed
-        self.controller.connectDevice('Synthetic A', 'local', KEY)
+        self.controller.connectDevice('Synthetic A', 'local', KEY, '/home/synthetic')
         until(entered.is_set)
         self.controller.close()
         release.set()
@@ -807,7 +807,7 @@ class FilesQML(unittest.TestCase):
         self.controller.poll()
         self.assertIsNone(self.controller.owner)
         self.assertEqual(self.controller.plan, {})
-        self.controller.connectDevice('Synthetic B', 'tailscale', KEY)
+        self.controller.connectDevice('Synthetic B', 'tailscale', KEY, '/home/synthetic')
         self.assertEqual(self.controller.panes['remote']['entries'], [])
         self.assertEqual(self.controller.panes['remote']['selection'], [])
         self.assertEqual(self.controller.panes['remote']['history'], [])
@@ -815,3 +815,111 @@ class FilesQML(unittest.TestCase):
         self.assertEqual(self.controller.home, '')
         until(lambda: self.controller.owner is not None)
         self.assertEqual(self.controller.device, 'Synthetic B')
+
+
+    def test_start_folder_invalid_input_never_calls_factory(self):
+        with patch.object(self.controller, 'factory') as factory:
+            for path in ('', 'relative', '~', '$HOME', '/a/../b', '/a/./b', '//a', '/a/', '/a\\b', '/a\n', '/a\x00', '/a\x7f', '/a\ud800'):
+                with self.subTest(path=repr(path)):
+                    self.controller.connectDevice('Synthetic A', 'local', KEY, path)
+                    self.assertFalse(self.controller.creating)
+                    self.assertEqual(self.controller.epoch, 0)
+                    self.assertIn('No connection started', self.controller.message)
+            factory.assert_not_called()
+        self.assertEqual(self.sessions, [])
+
+    def test_start_folder_frozen_during_creation_and_ready_only_once(self):
+        entered, release = threading.Event(), threading.Event()
+        original = self.controller.factory
+        def delayed(*args, **kwargs):
+            entered.set()
+            release.wait(2)
+            return original(*args, **kwargs)
+        self.controller.factory = delayed
+        field = self.find('filesStartFolder')
+        field.setProperty('text', '/chosen/nonhome')
+        self.click('filesConnect')
+        until(entered.is_set)
+        field.setProperty('text', '/later/edit')
+        self.controller.connectDevice('Synthetic B', 'tailscale', PASSWORD, '/other')
+        release.set()
+        until(lambda: bool(self.sessions) and bool(self.sessions[0].requests))
+        session = self.sessions[0]
+        self.assertEqual(self.controller.initial_attempt, (1, 'Synthetic A', 'local', KEY, '/chosen/nonhome'))
+        self.assertEqual(session.requests, [('list', {'path': '/chosen/nonhome'})])
+        session.emit('state', state='connecting')
+        session.emit('state', state='ready', home='/home/synthetic')
+        self.controller.poll()
+        self.assertEqual(session.requests, [('list', {'path': '/chosen/nonhome'})])
+
+    def test_start_folder_stale_creation_closes_without_listing_and_device_clears(self):
+        entered, release = threading.Event(), threading.Event()
+        original = self.controller.factory
+        def delayed(*args, **kwargs):
+            entered.set()
+            release.wait(2)
+            return original(*args, **kwargs)
+        self.controller.factory = delayed
+        self.find('filesStartFolder').setProperty('text', '/chosen')
+        self.click('filesConnect')
+        until(entered.is_set)
+        captured = self.controller.initial_attempt
+        self.controller.disconnectSession()
+        release.set()
+        until(lambda: bool(self.sessions) and self.sessions[0].closed)
+        self.assertFalse(self.sessions[0].started)
+        self.assertEqual(self.sessions[0].requests, [])
+        self.assertEqual(self.controller.initial_attempt, captured)
+        self.sessions[0].finished = True
+        self.controller.poll()
+        self.find('filesStartFolder').setProperty('text', '/old-device')
+        self.find('filesDevice').setProperty('currentIndex', 1)
+        QTest.qWait(30)
+        self.assertEqual(self.find('filesStartFolder').property('text'), '')
+        self.assertFalse(self.find('filesConnect').isEnabled())
+
+    def test_start_folder_actual_qml_themes_small_controls_and_validation(self):
+        self.window.setWidth(720)
+        self.window.setHeight(600)
+        for theme in ('Light', 'Dark'):
+            self.bridge.setAppearance(theme)
+            QTest.qWait(30)
+            field = self.find('filesStartFolder')
+            self.assertEqual(field.property('placeholderTextColor'), self.find('filesWorkspace').property('shell').property('muted'))
+            for path, valid in (('', False), ('relative', False), ('/a/../b', False), ('/chosen/nonhome', True)):
+                field.setProperty('text', path)
+                QTest.qWait(20)
+                self.assertEqual(self.find('filesConnect').isEnabled(), valid)
+            for item in (field, self.find('filesConnect')):
+                center = item.mapToScene(item.boundingRect().center())
+                self.assertTrue(0 < center.x() < 720)
+                self.assertTrue(0 < center.y() < 600)
+                self.assertGreaterEqual(item.height(), 42)
+            self.assertEqual(self.warnings, [])
+
+
+    def test_initial_listing_error_stays_empty_without_fallback_or_retry(self):
+        from sftp_session import safe_error
+
+        for error in (FileNotFoundError(2, 'synthetic missing'), PermissionError(13, 'synthetic denied')):
+            with self.subTest(error=type(error).__name__):
+                session = Session('Synthetic A', KEY)
+                self.sessions.append(session)
+                def request(action, session=session, error=error, **payload):
+                    session.requests.append((action, payload))
+                    session.emit('error', request_id='initial', **safe_error(error))
+                    return 'initial'
+                session.request = request
+                self.controller.factory = lambda *args, session=session, **kwargs: session
+                self.controller.connectDevice('Synthetic A', 'local', KEY, '/chosen/nonhome')
+                until(lambda session=session: 'initial' not in self.controller.pending and bool(session.requests)
+                      and not self.controller.panes['remote']['loading'])
+                self.assertEqual(session.requests, [('list', {'path': '/chosen/nonhome'})])
+                self.assertEqual(self.controller.panes['remote']['entries'], [])
+                self.assertEqual(self.controller.panes['remote']['history'], [])
+                self.assertEqual(self.controller.message, safe_error(error)['message'])
+                QTest.qWait(100)
+                self.assertEqual(len(session.requests), 1)
+                self.assertEqual(self.find('filesStatus').property('text'), safe_error(error)['message'])
+                session.finished = True
+                self.controller.poll()

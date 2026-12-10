@@ -17,12 +17,14 @@ expected SHA256 values through the existing trusted channel. If suitable files d
 not already exist, stop: creating or staging them remotely is outside this read-only
 proposal. Never choose patient files, private QA reports or credentials.
 
-The current Files page automatically lists the implicit SSH account home after
-connection. The later approval must separately allow that **metadata-only home
-listing**, and the owner must confirm that its visible names are non-sensitive.
-If that initial listing cannot be approved, do not run this proposal; an initial-
-folder selection improvement would need a separate scoped correction first.
-Do not imply that the current application can bypass its initial home listing.
+The corrected Files page requires the explicit **Start folder** before connecting.
+Set it to the exact later-approved synthetic directory. The first listing uses
+only that captured path; missing/denied folders never fall back to home/root/parent.
+No automatic home-directory contents listing approval is needed for this corrected
+flow. Existing backend home REALPATH/path-component metadata remains for policy;
+that does not enumerate directory contents. Bind the reviewed corrected Manager
+commit in the later live approval. The correction grants no connection or creation
+authority. See [correction evidence](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json).
 
 Use one explicit SFTP connection, at most two minutes from transport start, with no
 reconnect or route/authentication fallback. Keep remote access read-only throughout.
@@ -62,7 +64,7 @@ Independent review must inspect the sanitized evidence and actual images before
 publication. A manager defect must be documented and proposed separately; it grants
 no second connection or remote modification.
 
-Exact device/path/file/hash bindings, the initial home-metadata permission and
+Exact device/path/file/hash bindings, the explicit initial directory and
 the two-minute/one-connection limits must be included in the owner's later
 approval. Stop after that qualification; no
 subsequent development milestone is included.

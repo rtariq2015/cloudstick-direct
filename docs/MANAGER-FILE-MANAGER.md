@@ -8,13 +8,17 @@ state are in [the structured report](MANAGER-FILE-MANAGER.json).
 ## Connecting and browsing
 
 Open **Files**, select a registered device, an explicit **local** or **tailscale**
-route, and **SSH key** or **Password**, then choose **Connect**. Existing OpenSSH
+route, and **SSH key** or **Password**. Enter the full remote **Start folder**
+path, then choose **Connect**. Blank, relative or non-normalized paths are refused
+before any connection. The folder is not saved to preferences or the registry. Existing OpenSSH
 verifies the independently registered host identity; unknown or changed identities
 are refused. There is no automatic route fallback or reconnect. Password entry
 uses the separate masked helper; passwords are not saved.
 
 The left pane shows laptop files; the right shows the selected device. Remote
-access starts read-only and initially lists the SSH account's home directory.
+access starts read-only and initially lists only the explicitly chosen folder.
+A missing or denied folder gives an empty pane and safe error; no automatic home,
+parent, root or route fallback occurs. Changing devices clears the editable path.
 Use the address bar, Back, Forward, Parent or Refresh. Choose a sort column,
 reverse its order, filter names and use checkboxes for multiple selection.
 Rows show actual type, byte size, modification time and permissions. Symlinks,
@@ -100,3 +104,5 @@ authentication. Screenshots show actual synthetic local Qt/SFTP sessions.
 Physical Android interaction and actual Pi SFTP remain unqualified. The
 [separate read-only live proposal](MANAGER-FILE-MANAGER-LIVE-PROPOSAL.md)
 requires later explicit owner approval. Stop after Step 148B-2 publication.
+
+Initial-folder correction evidence: [qualification report](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json). Backend home REALPATH metadata for policy remains unchanged; it does not enumerate home contents.

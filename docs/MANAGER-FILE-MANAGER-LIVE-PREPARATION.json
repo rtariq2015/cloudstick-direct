@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "milestone": "Step 148B-2-Live preparation",
+  "updated_utc": "2026-12-10T19:53:34.422386Z",
+  "status": "PREPARATION_COMPLETE_APPROVAL_REQUIRED",
+  "verified_baseline": "c943056266b73ea2d2e939daa2b5650e66a229a7",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "baseline_verification": {
+    "local_matches_github": true,
+    "workspace_clean_at_start": true,
+    "application_source_modified": false
+  },
+  "local_readiness": {
+    "inherited_shell_check": "unavailable",
+    "registered_launcher_context": "ready",
+    "identity_count": 5,
+    "saved_socket_parent_identity_rechecked_stable": true,
+    "manager_gui_executed": false,
+    "scope": "Imported existing launcher registered_context, used the same child readiness environment and rechecked identity; no saved/inherited environment mutation. Local agent readiness does not prove Pi authentication or future availability.",
+    "recorded_utc": "2026-12-10T19:44:12.154403+00:00",
+    "freshness": "Historical laptop preparation snapshot; not recollected for initial-folder code changes. Must recheck before separately approved remote connection."
+  },
+  "historical_file_audit": {
+    "reviewer": "Fixed isolated gpt-6-luna low/read-only/approval never notes audit",
+    "candidate": "Historical December8 synthetic usb-test.txt, initially38bytes then63bytes after laptop append",
+    "independently_recorded_pi_sha256": null,
+    "current_existence": "unknown; no Pi connection",
+    "bulk_set_qualified": false,
+    "other_fixtures": "R1 commissioning plans and offline synthetic PDFs do not establish actual Pi creation or Pi-side hashes.",
+    "limits": "Targeted allowlisted historical records only; not an inventory of every Pi file. Absence of sufficient evidence is not evidence the file is absent."
+  },
+  "initial_listing": {
+    "proposal_id": "CD-MANAGER-FILES-INITIAL-DIRECTORY-R1-20261210",
+    "implemented": true,
+    "new_dependencies": false,
+    "approval_required": false,
+    "owner_decision": "Initial-folder-only correction approved, implemented, locally qualified and independently accepted. Creation/live remain unapproved.",
+    "historical_behavior_at_c943056": "First ready event requests empty path, which backend substitutes with server home; editing existing address field before Connect does not suppress this.",
+    "current_behavior": "Owner-approved correction requires explicit normalized absolute Start folder before connection, captures it with connection context and lists only that folder once; missing/denied path has no home/root/parent fallback.",
+    "implemented_change": "Session-only Start folder field; require normalized absolute path before connection, freeze with connection epoch, list only that path; missing/denied path never falls back to home/root/parent. Existing backend home REALPATH policy metadata remains, without home contents listing."
+  },
+  "proposed_fixture": {
+    "proposal_id": "CD-MANAGER-FILES-SYNTHETIC-CREATE-R1-20261210",
+    "status": "PROPOSED_ONLY_NOT_CREATED",
+    "directory_binding": "Exact private directory outside USB/config/application storage bound in owner review package; never inferred from a live inventory.",
+    "files": [
+      {
+        "file": "01-note.txt",
+        "bytes": 52,
+        "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+      },
+      {
+        "file": "nested/02 space ☃.bin",
+        "bytes": 262144,
+        "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+      },
+      {
+        "file": "03-empty.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "total_bytes": 262196,
+    "checksum_provenance": "Computed on laptop from proposed deterministic bytes. Not a current or historical Pi observation. Separate approved creation reread receipt must match before live bindings are accepted.",
+    "execution_limits": "Separate one-use explicit key/Tailscale Terminal session <=30s, exact single Python command then exit; exclusive new private directory and files only; existing target/error/timeout stops without retry, overwrite or cleanup.",
+    "creation_script_sha256": "2b328cdb636843fced657ff9bd95d5f5b6850f8a7f957a2b48ba6b2888c7bd88",
+    "approved": false,
+    "executed": false
+  },
+  "proposed_readonly_live": {
+    "proposal_id": "CD-MANAGER-FILES-LIVE-R1-20261210",
+    "approved": false,
+    "executed": false,
+    "required_preconditions": [
+      "Separately approved initial-folder correction locally qualified, independently reviewed and exact published commit bound",
+      "Existing synthetic set independently qualified OR separately approved creation completed with matching readback receipt",
+      "Fresh saved-agent readiness",
+      "Explicit owner approval of exact directory/files/sizes/SHA256s and revised Manager commit"
+    ],
+    "connection_limit": 1,
+    "session_limit_seconds": 120,
+    "route": "Existing explicitly selected private Tailscale route, no fallback",
+    "authentication": "Existing loaded key and independently enrolled host identity",
+    "operations": [
+      "Initial approved directory metadata listing; nested navigation/Back/root Refresh, max4explicit directory listings",
+      "Individual52byte note download into new empty private local individual destination",
+      "Bulk3regular files+1directory,262196bytes into separate new empty bulk destination",
+      "Compare actual sizes/previously bound expected hashes; inspect actual progress/completion",
+      "Actual Light/Dark screenshots with relevant row visible, privacy masks and honest intermediate-progress limits",
+      "Explicit disconnect and owned process/helper/trust cleanup"
+    ],
+    "maximum_download_file_payload_bytes": 262248,
+    "remote_mutation": false,
+    "limits": "No auto retry/reconnect, remote command/upload/workspace grant, private home/parent listing, USB image, patient/QA, service/network/auth/config change or sudo. Stop on unexpected names/results. SSH accounting/access times may occur."
+  },
+  "review": {
+    "preparation_accuracy": "PASS scoped; proposal approval boundaries and sanitized accuracy/privacy independently checked",
+    "live_acceptance": "None",
+    "independent": {
+      "finished_utc": "2026-12-10T19:52:35Z",
+      "reviewer": "Fixed isolated gpt-6-luna low/read-only/approval never",
+      "preparation_approval_boundary": "PASS scoped",
+      "sanitized_report_accuracy_privacy": "PASS scoped",
+      "issues": [],
+      "scope": "Pinned proposals/local reporting/source references only; no script/test/agent/device/network execution, no implementation/live acceptance. All manifest pins matched."
+    }
+  },
+  "current_task_effects": {
+    "pi_connections": 0,
+    "remote_commands": 0,
+    "remote_files_created": 0,
+    "application_source_changes": 0,
+    "credential_or_ssh_key_changes": 0,
+    "service_network_global_changes": 0
+  },
+  "publication": "Preparation documents retained locally. No new GitHub commit; sanitized actual live evidence publication remains conditional on separately approved qualification.",
+  "next_action": "Publish accepted initial-directory correction and stop. Synthetic-file establishment and later exact read-only live bindings require separate approval."
+}

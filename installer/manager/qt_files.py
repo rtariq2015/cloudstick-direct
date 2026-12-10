@@ -13,6 +13,7 @@ from datetime import datetime
 from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
 
 from ssh_auth import CHOICES, KEY, PASSWORD
+from sftp_policy import absolute
 
 
 CONNECTION_ERROR = ('SSH/SFTP connection or sign-in failed or is unavailable. '
@@ -63,6 +64,8 @@ class FilesController(QObject):
         self.closed = False
         self.creation_lock = threading.Lock()
         self.epoch = 0
+        self.initial_attempt = None
+        self.initial_list_pending = False
         self.owner = None
         self.creating = False
         self.auth = KEY
@@ -118,12 +121,22 @@ class FilesController(QObject):
         return (self.creating and self.auth == PASSWORD) or bool(
             self.owner is not None and self.owner.password_busy())
 
-    @Slot(str, str, str)
-    def connectDevice(self, name, route, authentication):
+    @Slot(str, result=bool)
+    def validStartFolder(self, path):
+        try:
+            absolute(path)
+        except (ValueError, UnicodeError):
+            return False
+        return True
+
+    @Slot(str, str, str, str)
+    def connectDevice(self, name, route, authentication, initial_path):
         if self.closed or self.owner is not None or self.creating:
             return
         if not name or route not in ('local', 'tailscale') or authentication not in CHOICES:
             self.message = 'Choose a registered device, explicit route and sign-in method.'
+        elif not self.validStartFolder(initial_path):
+            self.message = 'Enter a nonempty normalized absolute remote Start folder. No connection started.'
         elif authentication == PASSWORD and self.password_guard():
             self.message = 'Finish the existing monitoring, Terminal or Files password session first.'
         elif authentication == KEY and self.factory is _backend_create and self.agent_resolver is None:
@@ -131,6 +144,8 @@ class FilesController(QObject):
         else:
             self.epoch += 1
             epoch = self.epoch
+            self.initial_attempt = (epoch, name, route, authentication, initial_path)
+            self.initial_list_pending = True
             self.device, self.route, self.auth = name, route, authentication
             self.creating, self.connection = True, 'connecting'
             self.connection_error = False
@@ -388,8 +403,10 @@ class FilesController(QObject):
                         self.message = CONNECTION_ERROR
                     elif not (self.connection_error and self.connection in ('closing', 'disconnected')):
                         self.message = f'{self.device} · {self.route} · {self.connection}'
-                    if first:
-                        self.navigate('remote', '')
+                    if first and self.initial_list_pending:
+                        self.initial_list_pending = False
+                        if self.initial_attempt and self.initial_attempt[0] == self.epoch:
+                            self.navigate('remote', self.initial_attempt[4])
                 elif kind == 'listing' and event.get('request_id') in self.pending:
                     self.pending.pop(event['request_id'])
                     self._listing('remote', event)
