@@ -84,6 +84,9 @@ class LocalPasswordSSH(unittest.TestCase):
                     channel.sendall(json.dumps(IDENTITY).encode())
                     channel.send_exit_status(0)
                     channel.close()
+                    # Let OpenSSH finish its disconnect before forcing teardown.
+                    # Bounded wait; the existing 8s/3s/12s limits are unchanged.
+                    transport.join(1)
             except (EOFError, OSError, paramiko.SSHException) as error:
                 errors.append(type(error).__name__)
             finally:

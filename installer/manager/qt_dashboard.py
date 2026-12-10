@@ -1,0 +1,486 @@
+"""Qt presentation of the existing explicitly invoked, read-only Manager backends.
+
+The queue timer delivers local worker results only; it never schedules probes.
+No credential value enters this module or QML. PasswordSession owns ASKPASS.
+"""
+import os
+import queue
+import sys
+from pathlib import Path
+
+from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtGui import QFont, QGuiApplication
+from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQuickControls2 import QQuickStyle
+
+import compatibility
+import discovery
+from appearance import DARK, LIGHT, Appearance, service_presentation, system_theme
+from connection_routes import ConnectionRoutes, MODES, validate_tailscale_address
+from dashboard import SERVICE_LABELS, measurements, read_device
+from device_integration import (
+    LOCAL_ERRORS, Completion, FormError, UIJobs, connection_details,
+    identity_context, message, prepare_enrollment, receipt, save_enrollment,
+)
+from device_registry import Registry, fingerprint
+from ssh_auth import CHOICES, KEY, PasswordSession
+from ssh_connection import inspect_device
+
+CHECK_LABELS = {
+    "supported_hardware": "Raspberry Pi Zero 2 W",
+    "supported_architecture": "ARM64",
+    "supported_os_version": "Debian / Raspberry Pi OS 13",
+    "sufficient_storage": "Enough free system storage",
+    "pi_account_matches": "Required pi account",
+    "systemd_running": "systemd running",
+    "fresh_installation_candidate": "No existing installation found",
+}
+FORM_DEFAULTS = dict(name="", host="", username="pi", port="22", tailscale="",
+                     public_key="", expected="", acknowledged=False)
+
+
+class ManagerBridge(QObject):
+    changed = Signal()
+
+    def __init__(self, registry, *, appearance_path=None, system_theme_resolver=system_theme):
+        super().__init__()
+        self.registry = registry
+        self.routes = ConnectionRoutes(registry)
+        self.appearance = Appearance(appearance_path or registry.directory / "appearance.json",
+                                     system_theme_resolver)
+        self.theme = self.appearance.resolve()
+        self.results = queue.Queue()
+        self.busy = False
+        self.closed = False
+        self.selection_epoch = 0
+        self.password_session = None
+        self.jobs = UIJobs(self)
+        self.selection = []
+        self.mode = "automatic"
+        self.authentication = KEY
+        self.report = None
+        self.report_receipt = ""
+        self.last_tests = {}
+        self.private_tests = {}
+        self.status = "No reading. Select a device and explicitly refresh."
+        self.result = "Registered does not mean connected. Checks require exactly one device."
+        self.names = []
+        self.details = "No device selected."
+        self.private_address = ""
+        self.context = None
+        self.wizard = False
+        self.wizard_epoch = 0
+        self.step = 0
+        self.form = dict(FORM_DEFAULTS)
+        self.feedback = ""
+        self.preview = "Derived fingerprint: unavailable"
+        self.review = ""
+        self.candidates = []
+        self.reload()
+        self.timer = QTimer(self)
+        self.timer.setInterval(50)
+        self.timer.timeout.connect(self.poll)
+        self.timer.start()
+
+    def name(self):
+        return self.selection[0] if len(self.selection) == 1 else ""
+
+    def snapshot(self):
+        report = self.report or {}
+        complete = report.get("status") == "MONITORING_COMPLETE"
+        data = dict(cpu_percent=None, memory_total_bytes=None, memory_available_bytes=None,
+                    root_total_bytes=None, root_available_bytes=None, temperature_c=None,
+                    uptime_seconds=None, boot_target="", last_refreshed=self.report_receipt,
+                    virtual_usb="Unavailable · not measured", services=[])
+        if complete:
+            data.update(cpu_percent=report.get("cpu_percent"),
+                        memory_total_bytes=report.get("memory_total"),
+                        memory_available_bytes=report.get("memory_available"),
+                        root_total_bytes=report.get("storage_total"),
+                        root_available_bytes=report.get("storage_available"),
+                        temperature_c=report.get("temperature_c"),
+                        uptime_seconds=report.get("uptime_seconds"), boot_target=report.get("boot_target", ""))
+        for unit, label in SERVICE_LABELS.items():
+            state = report.get("services", {}).get(unit, "unknown") if complete else "unknown"
+            health, tag = service_presentation(state)
+            data["services"].append(dict(label=label, state=state, health=health, tag=tag))
+        return data
+
+    @Property("QVariantMap", notify=changed)
+    def state(self):
+        theme = DARK if self.theme == "Dark" else LIGHT
+        return dict(names=self.names, selection=self.selection, selected=self.name(), mode=self.mode,
+                    authentication=self.authentication, authChoices=list(CHOICES), busy=self.busy,
+                    canCheck=bool(self.name()) and not self.busy, theme=self.theme,
+                    appearance=self.appearance.choice, status=self.status, result=self.result,
+                    details=self.details, privateAddress=self.private_address,
+                    rows=[dict(name=n, receipt=self.last_tests.get(n, "Registered · not tested")) for n in self.names],
+                    data=self.snapshot(), hasReport=self.report is not None,
+                    serviceColors=dict(active=theme["success"], inactive=theme["muted"],
+                                       failed=theme["danger"], transition=theme["transition"],
+                                       **{"not-installed": theme["warning"]},
+                                       masked=theme["purple"], unknown=theme["muted"]),
+                    wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
+                    preview=self.preview, review=self.review,
+                    candidates=[f"{c.hostname} · {c.address}:{c.port} · untrusted" for c in self.candidates])
+
+    def update_job_controls(self):
+        self.changed.emit()
+
+    def cancel_password(self):
+        if self.password_session is not None:
+            self.password_session.cancel()
+            self.password_session = None
+
+    def invalidate(self):
+        self.selection_epoch += 1
+        self.cancel_password()
+        self.report = None
+        self.report_receipt = ""
+        self.status = "Selection changed. Refresh for a new reading."
+        self.result = "Selection changed. Start an explicit check for a new result."
+        self.show_details()
+        self.changed.emit()
+
+    def show_details(self):
+        self.context = None
+        self.private_address = ""
+        self.details = "Select exactly one device for details and read-only checks."
+        if not self.name():
+            return
+        try:
+            record = self.registry.get(self.name())
+            self.private_address = self.routes.get_tailscale(self.name()) or ""
+            self.context = identity_context(self.registry, self.routes, self.name(), self.mode)
+            private_result = self.private_tests.get((self.name(), self.private_address), "unverified")
+            self.details = (f"{self.name()} · registered, not a live connection\n"
+                            f"Local: {record['username']}@{record['host']} · SSH port {record['port']}\n"
+                            f"Pinned host fingerprint: {record['fingerprint']}\n"
+                            f"Private address: {self.private_address or 'Not saved'} · {private_result}")
+        except LOCAL_ERRORS:
+            self.details = "Registered device details are unavailable. No connection was made."
+
+    @Slot()
+    def reload(self):
+        try:
+            self.names = self.registry.names()
+            selected = [n for n in self.selection if n in self.names]
+            if not selected and not self.selection and self.names:
+                selected = [self.names[0]]
+            old_context = self.context
+            changed = selected != self.selection
+            self.selection = selected
+            self.show_details()
+            if changed or old_context != self.context:
+                self.invalidate()
+        except LOCAL_ERRORS:
+            self.names = []
+            self.selection = []
+            self.invalidate()
+            self.status = "Private device registry unavailable. No connection was made."
+        self.changed.emit()
+
+    @Slot(str)
+    def selectDevice(self, name):
+        selection = [name] if name in self.names else []
+        if selection != self.selection:
+            self.selection = selection
+            self.invalidate()
+
+    @Slot(str, bool, bool)
+    def selectRow(self, name, additive, range_select):
+        if name not in self.names:
+            return
+        if range_select and self.selection:
+            start, end = sorted((self.names.index(self.selection[0]), self.names.index(name)))
+            selected = self.names[start:end + 1]
+        elif additive:
+            selected = [n for n in self.selection if n != name] if name in self.selection else self.selection + [name]
+        else:
+            selected = [name]
+        if selected != self.selection:
+            self.selection = selected
+            self.invalidate()
+
+    @Slot(str)
+    def setRoute(self, mode):
+        if mode in MODES and mode != self.mode:
+            self.mode = mode
+            self.invalidate()
+
+    @Slot(str)
+    def setAuthentication(self, authentication):
+        if authentication in CHOICES and authentication != self.authentication:
+            self.authentication = authentication
+            self.invalidate()
+
+    @Slot(str)
+    def setAppearance(self, choice):
+        try:
+            self.appearance.save(choice)
+            self.theme = self.appearance.resolve()
+            if self.appearance.error:
+                self.status = self.appearance.error
+        except (OSError, ValueError):
+            self.status = "Appearance preference could not be saved."
+        self.changed.emit()
+
+    @Slot()
+    def resolveAppearance(self):
+        self.theme = self.appearance.resolve()
+        self.changed.emit()
+
+    @Slot()
+    def cancel(self):
+        self.invalidate()
+        self.status = "Check cancelled. Waiting for the bounded worker to finish." if self.busy else "No active check."
+        self.changed.emit()
+
+    def context_matches(self, context):
+        try:
+            return context == identity_context(self.registry, self.routes, context[0], context[1])
+        except LOCAL_ERRORS:
+            return False
+
+    @Slot(str)
+    def check(self, kind):
+        if self.closed or self.busy or not self.name() or kind not in ("monitoring", "connection", "compatibility"):
+            return
+        name, mode, epoch, auth = self.name(), self.mode, self.selection_epoch, self.authentication
+        try:
+            context = identity_context(self.registry, self.routes, name, mode)
+        except LOCAL_ERRORS:
+            self.status = "Registered device details are unavailable. No connection was made."
+            self.changed.emit()
+            return
+        self.cancel_password()
+        session = None if auth == KEY else PasswordSession(self.theme)
+        self.password_session = session
+        self.status = f"Checking {name} · {mode}. No remote changes requested."
+        self.result = self.status
+        if kind == "monitoring":
+            self.report = None
+            self.report_receipt = ""
+            work = (lambda: read_device(self.routes, name, mode)) if auth == KEY else (
+                lambda: read_device(self.routes, name, mode, authentication=auth, password_session=session))
+        else:
+            probe = inspect_device if kind == "connection" else compatibility.inspect_remote
+            work = (lambda: self.routes.inspect(name, probe, mode=mode)) if auth == KEY else (
+                lambda: self.routes.inspect(name, probe, mode=mode, authentication=auth, password_session=session))
+        self.jobs.start(work, lambda report: self.deliver(kind, name, mode, report),
+                        lambda: not self.closed and epoch == self.selection_epoch and self.selection == [name]
+                        and mode == self.mode and auth == self.authentication and self.context_matches(context))
+
+    def deliver(self, kind, name, mode, report):
+        self.cancel_password()
+        observed = report.get("connection_route", "Unavailable")
+        when = receipt()
+        lines = [f"{name} · requested {mode} · observed route: {observed}",
+                 f"Last {kind} check received: {when} (manager receipt)", message(report)]
+        if kind == "monitoring":
+            self.report = report if report.get("status") == "MONITORING_COMPLETE" else None
+            self.report_receipt = when
+            self.status = f"Last-read snapshot received via {observed}. Refresh for a new reading." if self.report else message(report)
+            if self.report:
+                lines.append(" · ".join(f"{label}: {value}" for label, value in zip(
+                    ("CPU", "RAM", "Root disk", "Temperature"), measurements(report))))
+                lines.append("Last-read values, not live. View services on Overview.")
+        elif kind == "connection":
+            ok = report.get("status") == "CONNECTED" and report.get("connected") is True
+            self.last_tests[name] = ("Last test succeeded" if ok else "Last test failed") + f" · {when} · not live"
+            if observed == "tailscale":
+                self.private_tests[(name, self.private_address)] = self.last_tests[name]
+                self.show_details()
+            for key, label in (("hostname", "Observed hostname"), ("model", "Hardware"), ("architecture", "Architecture")):
+                lines.append(f"{label}: {report.get('identity', {}).get(key, 'Unavailable')}")
+            self.status = message(report)
+        else:
+            for key, label in (("hardware", "Hardware"), ("kernel", "Kernel"),
+                               ("available_storage", "Free system storage (bytes)"),
+                               ("available_memory", "Available memory (bytes)"),
+                               ("usb_controller_available", "USB controller available")):
+                lines.append(f"{label}: {report.get(key, 'Unavailable')}")
+            checks = report.get("checks", {})
+            for key, label in CHECK_LABELS.items():
+                value = "Unavailable" if key not in checks else "Passed" if checks[key] is True else "Needs review"
+                lines.append(f"{label}: {value}")
+            lines.append("OS version / architecture text: unavailable in this assessment. No installation is authorized.")
+            self.status = message(report)
+        self.result = "\n".join(lines)
+        self.changed.emit()
+
+    @Slot(str)
+    def savePrivateAddress(self, address):
+        if self.busy or not self.name():
+            return
+        try:
+            address = validate_tailscale_address(address)
+            self.routes.register_tailscale(self.name(), address)
+        except LOCAL_ERRORS:
+            self.result = "Private address was not saved. Use a distinct 100.64.0.0/10 address or full MagicDNS name; check private storage."
+        else:
+            self.last_tests.pop(self.name(), None)
+            self.private_tests.pop((self.name(), address), None)
+            self.invalidate()
+            self.result = "Private address saved · unverified. No connection was made."
+        self.changed.emit()
+
+    @Slot()
+    def openEnrollment(self):
+        if self.busy or self.closed:
+            return
+        self.wizard_epoch += 1
+        self.wizard = True
+        self.form = dict(FORM_DEFAULTS)
+        self.step = 0
+        self.feedback = ""
+        self.preview = "Derived fingerprint: unavailable"
+        self.review = ""
+        self.candidates = []
+        self.changed.emit()
+
+    @Slot()
+    def closeEnrollment(self):
+        self.candidates = []
+        self.wizard = False
+        self.wizard_epoch += 1
+        self.changed.emit()
+
+    @Slot(str, str)
+    def setField(self, key, value):
+        if self.wizard and key in FORM_DEFAULTS and key != "acknowledged":
+            self.form[key] = value
+
+    @Slot(bool)
+    def acknowledge(self, value):
+        self.form["acknowledged"] = value
+
+    @Slot()
+    def previewFingerprint(self):
+        try:
+            self.preview = "Derived fingerprint: " + fingerprint(self.form["public_key"])
+        except LOCAL_ERRORS:
+            self.preview = "Enter a valid Ed25519 public host key without a comment."
+        self.changed.emit()
+
+    @Slot()
+    def previousEnrollment(self):
+        if self.wizard and not self.busy:
+            self.step = max(0, self.step - 1)
+            self.feedback = ""
+            self.changed.emit()
+
+    @Slot()
+    def advanceEnrollment(self):
+        if not self.wizard or self.busy:
+            return
+        values = [self.form[k] for k in ("name", "host", "username", "port", "tailscale", "public_key", "expected", "acknowledged")]
+        try:
+            if self.step == 0:
+                connection_details(*values[:5])
+            else:
+                draft = prepare_enrollment(*values)
+        except FormError as error:
+            self.feedback = str(error)
+            self.changed.emit()
+            return
+        if self.step == 2:
+            saved, text = save_enrollment(self.registry, self.routes, draft)
+            self.feedback = text
+            if saved:
+                self.reload()
+                self.selectDevice(draft.name)
+                self.result = text
+                self.closeEnrollment()
+        else:
+            self.step += 1
+            self.feedback = ""
+            if self.step == 2:
+                self.review = (f"Name: {draft.name}\nAddress: {draft.device.host}\n"
+                               f"SSH: {draft.device.username} · port {draft.device.port}\n"
+                               f"Independently confirmed fingerprint:\n{draft.expected}\n"
+                               f"Private address: {draft.tailscale or 'Not supplied'}\nRegistered / not tested after save.")
+        self.changed.emit()
+
+    @Slot()
+    def discover(self):
+        if self.busy or not self.wizard or self.step != 0:
+            return
+        epoch = self.wizard_epoch
+        self.feedback = "Looking for local SSH services. Candidates are untrusted; no SSH connection."
+        self.jobs.start(discovery.discover, self.discovery_result,
+                        lambda: self.wizard and epoch == self.wizard_epoch and not self.closed)
+
+    def discovery_result(self, report):
+        self.candidates = report.get("candidates", []) if report.get("status") == "COMPLETED" else []
+        self.feedback = ("Untrusted candidates. Select one explicitly or enter an address manually."
+                         if self.candidates else "No SSH services found. Enter an address manually.") if report.get("status") == "COMPLETED" else message(report)
+        self.changed.emit()
+
+    @Slot(int)
+    def useCandidate(self, index):
+        if self.busy or not self.wizard or not 0 <= index < len(self.candidates):
+            return
+        try:
+            device = discovery.select_candidate(self.candidates[index], self.form["username"])
+        except LOCAL_ERRORS:
+            self.feedback = "Candidate or username invalid. Enter connection details manually."
+        else:
+            self.form["host"] = device.host
+            self.form["port"] = str(device.port)
+            self.feedback = "Candidate copied · untrusted. Verify its identity independently before saving."
+        self.changed.emit()
+
+    @Slot()
+    def poll(self):
+        if self.closed:
+            return
+        try:
+            completion = self.results.get_nowait()
+        except queue.Empty:
+            return
+        if isinstance(completion, Completion):
+            self.jobs.complete(completion)
+
+    @Slot()
+    def close(self):
+        if self.closed:
+            return
+        self.closed = True
+        self.cancel_password()
+        self.wizard = False
+        self.wizard_epoch += 1
+        self.timer.stop()
+
+
+def load_window(engine, bridge):
+    engine.rootContext().setContextProperty("manager", bridge)
+    engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("qml") / "Main.qml")))
+    return engine.rootObjects()[0] if engine.rootObjects() else None
+
+
+def main():
+    if os.geteuid() == 0:
+        raise SystemExit("Run the manager as your regular laptop user.")
+    QQuickStyle.setStyle("Basic")
+    app = QGuiApplication([sys.argv[0]])
+    app.setFont(QFont("DejaVu Sans", 10))
+    try:
+        bridge = ManagerBridge(Registry(Path.home() / ".cloudstick-manager"))
+    except LOCAL_ERRORS:
+        print("Cannot open the private device registry.", file=sys.stderr)
+        return 1
+    engine = QQmlApplicationEngine()
+    window = load_window(engine, bridge)
+    if window is None:
+        bridge.close()
+        print("Qt Manager QML could not load.", file=sys.stderr)
+        return 2
+    app.aboutToQuit.connect(bridge.close)
+    result = app.exec()
+    bridge.close()
+    return result
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

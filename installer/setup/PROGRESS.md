@@ -1,5 +1,9 @@
 # CloudStick Direct Unified Installer
 
+## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
+
+Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](../../docs/MANAGER-QT-MIGRATION.json) · [Launch guide](../../docs/MANAGER-QT.md).
+
 ## Project objective
 
 Create a lightweight graphical installer for deploying

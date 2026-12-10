@@ -391,6 +391,26 @@ python3 -B installer/manager/test_password_login.py
 /usr/bin/python3 -B installer/manager/test_password_e2e.py
 run_gui_test python3 -B installer/manager/test_password_gui.py
 
+echo "===== QT MANAGER FUNCTIONAL AND GRAPHICAL INTEGRATION ====="
+# Reuse an explicitly selected Qt environment; never install a dependency here.
+QT_TEST_PYTHON="${CLOUDSTICK_QT_PYTHON:-python3}"
+if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' >/dev/null 2>&1; then
+    for qt_test in installer/manager/test_qt_manager*.py; do
+        if [ ! -f "$qt_test" ]; then
+            echo "FAIL: Qt Manager tests are missing"
+            exit 1
+        fi
+        QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QSG_RHI_BACKEND=software \
+            "$QT_TEST_PYTHON" -B "$qt_test"
+    done
+elif [ -n "${CLOUDSTICK_QT_PYTHON:-}" ]; then
+    echo "FAIL: Selected Qt test environment is unavailable"
+    exit 1
+else
+    echo "SKIP: Qt environment unavailable; select CLOUDSTICK_QT_PYTHON for full coverage"
+    OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+fi
+
 echo "===== GIT VALIDATION ====="
 git diff --check
 

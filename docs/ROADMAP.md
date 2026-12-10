@@ -1,5 +1,9 @@
 # Focus and roadmap
 
+## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
+
+Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](MANAGER-QT-MIGRATION.json) · [Launch guide](MANAGER-QT.md).
+
 ## 2026-12-10T12:10:21.464530Z — Manager password sign-in
 
 Owner explicitly authorized this focused password-login enhancement and GitHub publication after completed148A-Live. Local implementation, tests and independent code/security/actual visual/privacy review complete. The authorized branch publication is the final step. No unrelated148B capability, Pi change, installation, merge or next development step is authorized. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).

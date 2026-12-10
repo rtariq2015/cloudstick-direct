@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
+
+Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](MANAGER-QT-MIGRATION.json) · [Launch guide](MANAGER-QT.md).
+
 ## 2026-12-10T12:10:21.464530Z — Manager password sign-in
 
 Implemented owner-requested password sign-in using existing OpenSSH plus a small masked Tk ASKPASS helper. Preserved key-mode argv, strict enrolled host identity, fixed read-only probes and approved main UI. Added35tests; canonical692pass/1root skip of693, legacy192pass and8supplemental actual-dialog/SSH localhost scenarios. Captured8actual synthetic renders. Independent code/security, supplied-test, actual visual and privacy review PASS with no blockers. No Pi access or new dependencies. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).

@@ -8,14 +8,16 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 ## Desktop Manager
 
-The laptop Manager provides device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.
+The laptop Manager uses the owner-approved **PySide6 + Qt Quick** interface, with Light/Dark/Follow system themes, device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.
 
-[Sign-in instructions](docs/MANAGER-PASSWORD-LOGIN.md) · [Password-login test and review evidence](docs/MANAGER-SSH-PASSWORD-LOGIN.json) · [Actual Manager screenshots](docs/screenshots/password-login/README.md)
+[Qt launch guide](docs/MANAGER-QT.md) · [Migration evidence](docs/MANAGER-QT-MIGRATION.json) · [Light screenshot](docs/screenshots/qt-manager-migration/light-overview-standard.png) · [Dark screenshot](docs/screenshots/qt-manager-migration/dark-overview-standard.png) · [Sign-in instructions](docs/MANAGER-PASSWORD-LOGIN.md)
 
 ```sh
 cd ~/orca/workspaces/cloudstick-direct/unified-installer
-python3 -B installer/manager/dashboard.py
+"$QT_PYTHON" -B installer/manager/dashboard.py
 ```
+
+Set `QT_PYTHON` to the Python executable in the existing approved Qt environment; see the launch guide. The app never installs dependencies automatically. Use `python3 -B installer/manager/dashboard.py --legacy-tk` for the explicit original Tk interface.
 
 Password login must already be permitted on the device. This update is tested with disposable local fixtures; it does not reconfigure or live-test the working Pi's password authentication. Existing key login remains available.
 

@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
+
+Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](MANAGER-QT-MIGRATION.json) · [Launch guide](MANAGER-QT.md).
+
 ## 2026-12-10T12:10:21.464530Z — Manager password sign-in
 
 Password mode requires an already password-enabled server and an authenticated local X11/Xwayland display. It is session-only and does not remember passwords. Working Pi password login has not been tested. Ruff/Bandit findings are disclosed; no clean scan claim. Prior LAN reachability limitation remains historical, with no new probe or repair. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).

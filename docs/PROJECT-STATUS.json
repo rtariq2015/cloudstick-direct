@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T12:17:38.759325Z",
+  "updated_at": "2026-12-10T13:57:06.102950Z",
   "development": {
-    "milestone": "Owner-requested Manager OpenSSH password sign-in",
-    "overall_status": "Owner-requested OpenSSH password sign-in implemented, locally tested and independently accepted within scope. Canonical692passed/1root skip of693;192legacy and8actual-dialog/OpenSSH localhost checks pass. Explicit session-only choice, strict host identity and key defaults preserved. Eight actual synthetic screenshots. No Pi access, new dependencies or global changes.",
+    "milestone": "Owner-approved Qt Manager migration",
+    "overall_status": "Functional PySide6/QtQuick Manager implemented and independently code/security/visual accepted. Canonical712passed/1expected root skip of713,192legacy and13Bats passed;24new tests and30actual synthetic screenshots. Minor report arithmetic corrected. Existing backend and working Pi unchanged.",
     "source_version": {
-      "git_sha": "843f480cac51302d946dbd5436777c7ac5af802c",
-      "sha_semantics": "Last verified published parent. Current password-login working-tree source hashes are in MANAGER-SSH-PASSWORD-LOGIN.json; its containing publication SHA resolves from Git history/PR metadata.",
+      "git_sha": "759d077cb3b60e2235d7aeeef512abde71746799",
+      "sha_semantics": "Verified published parent. Current candidate source hashes in MANAGER-QT-MIGRATION.json; containing publication SHA resolves from history/PR metadata.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "New password-sign-in source is laptop-only. Prior Pi identity/readings are dated; no fresh deployed hashes or Pi password test. No deployed Git equivalence established.",
-      "previous_published_application_commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd"
+      "deployed_equivalence": "Laptop-only Qt presentation migration. No fresh Pi connection, readings or deployed source comparison.",
+      "previous_published_application_commit": "759d077cb3b60e2235d7aeeef512abde71746799"
     },
     "pull_requests": [
       {
@@ -22,10 +22,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "6acf4aea50c3e9642e74a7b4f3e455b92fabf03f",
-        "verified_at": "2026-12-10T01:59:22.535529Z",
-        "checks_at_verified_head": "Application baseline b8f478b published in PR12. At its prior exact-head collection, Actions/checks/status contexts absent and CodeRabbit draft review skipped. Reporting-publication receipts are recorded in PR metadata after push; no CI or bot approval inferred.",
-        "scope": "Cumulative manager development branch. Latest change is sanitized actual-live qualification report and screenshots; source unchanged from b8f478b. No merge."
+        "verified_head_sha": "759d077cb3b60e2235d7aeeef512abde71746799",
+        "verified_at": "2026-12-10T13:49:26.438177Z",
+        "checks_at_verified_head": "Current GitHub head verified759d077. Candidate independent review pending; no hosted CI or bot approval inferred.",
+        "scope": "Cumulative Manager branch; current candidate migrates graphical layer to Qt while preserving backends. No merge."
       },
       {
         "number": 7,
@@ -105,13 +105,13 @@
       }
     ],
     "active_tasks": [
-      "Approved sign-in feature complete; stop after authorized branch publication."
+      "Final ordinary publication to existing authorized development branch; stop afterward."
     ],
     "completed_work": [
-      "Added explicit password sign-in to existing read-only Devices/Overview checks; no stored password or new dependency.",
-      "Preserved approved main themes, registry, host trust, fixed probes and default key behavior.",
-      "Canonical692passed/1root skip of693;35new committed tests;192legacy and8supplemental actual product-dialog/OpenSSH checks pass.",
-      "Eight actual visibly synthetic Light/Dark renders captured with process/network dispatch blocked."
+      "Qt Overview, Devices, guided enrollment/results and Settings preserve original backend/security.",
+      "20new actual Qt tests and4new Bats contracts; canonical712passed/1root skip;192legacy and13Bats passed.",
+      "30actual synthetic screenshots across both themes/six sizes; no real device access.",
+      "Distinct semantic service text/dot colors; legacy masked password helper preserved."
     ],
     "component_status": [
       {
@@ -191,8 +191,8 @@
       }
     ],
     "remaining_work": [
-      "Owner may reopen Manager and use Password for explicit checks if the server already permits it.",
-      "Working Pi password acceptance and historical LAN availability remain untested; no automatic probe or repair."
+      "Ordinary authorized branch publication and final handoff.",
+      "Owner can launch through existing approved Qt Python; no new live device acceptance in this task."
     ],
     "new_audit_findings": [
       {
@@ -230,9 +230,9 @@
     },
     "automated_tests": [
       {
-        "scope": "Current password-login canonical suite",
-        "cases": 693,
-        "passed": 692,
+        "scope": "Current Qt migration canonical suite",
+        "cases": 713,
+        "passed": 712,
         "skipped": 1,
         "exit_code": 0
       },
@@ -242,13 +242,8 @@
         "skipped": 0
       },
       {
-        "scope": "Current supplementary real product-dialog + OpenSSH localhost scenarios",
-        "passed": 8,
-        "skipped": 0
-      },
-      {
         "scope": "Current synthetic Bats contracts",
-        "passed": 9,
+        "passed": 13,
         "skipped": 0
       }
     ],
@@ -859,23 +854,29 @@
         "reviewed_sha": "843f480cac51302d946dbd5436777c7ac5af802c",
         "reviewed_candidate_manifest_sha256": "53cfaee5eb91f5d6c5dc1212543550a1cad80a41e30c490e7c5830c1c325b393",
         "result": "PASS scoped;34public paths,14current source hashes and53protected hashes verified; all8actual PNGs personally viewed. No blockers/corrections. Supplied local evidence only, no Pi password proof or whole-branch/production certification. Ruff18/Bandit7 contextual nonblocking; not clean scans. CodeRabbit/current-head check receipts follow in PR metadata after push; Pullfrog not invoked."
+      },
+      {
+        "reviewed_sha": "759d077cb3b60e2235d7aeeef512abde71746799",
+        "scope": "Exact working candidate manifest349d6d0a...,50paths/30actualPNG; source/image identity checks. ParentSHA is not a current-head whole-branch approval.",
+        "evidence": "MANAGER-QT-MIGRATION.json",
+        "reviewer": "Qt Manager exact-candidate independent code/security/actual visual/supplied-evidence/privacy review",
+        "result": "CODE/VISUAL/TESTS PASS; privacyPASS; minor reporting correction applied; Exact working candidate manifest349d6d0a...,50paths/30actualPNG; source/image identity checks. ParentSHA is not a current-head whole-branch approval."
       }
     ],
     "defects_and_blockers": [
-      "Working Pi password acceptance not tested; server must already permit password login.",
-      "Local X11/Xwayland display required; session-only auth choice and per-request password prompt.",
-      "Ruff18findings including8new style suggestions; Bandit6LOW/1inheritedMEDIUM, not clean scans.",
-      "Historical direct LAN transport unavailable; no current probe or repair."
+      "Ruff14 style/context warnings; Bandit3 existing test-only warnings, not clean scans.",
+      "Password prompt retains authenticated X11/Xwayland and existing Tk prerequisites; physical touch/HiDPI not qualified.",
+      "Historical direct LAN and real-device password qualification limits unchanged; no new live test."
     ],
     "required_owner_approvals": [
-      "Owner explicitly authorized this local password-sign-in feature and existing GitHub branch publication. No Pi, real credential, installation, merge or unrelated feature authority."
+      "Owner approved adopting Qt design; existing same-branch GitHub publication instructions retained. No merge, Pi, extra installation or privileged management authority."
     ],
-    "next_action": "Stop after owner-requested password sign-in enhancement. Reopen Manager, choose registered device/route and Password (ask when connecting), then explicitly test. No automatic real Pi password test, merge or additional feature.",
-    "suggested_owner_prompt": "I will reopen the Manager, select my registered device and Password, then run an explicit connection test myself.",
+    "next_action": "Complete independent review and authorized branch publication, then stop. Owner may open Qt Manager manually; no automatic Pi probe or next feature.",
+    "suggested_owner_prompt": "I will open the approved Qt Manager and choose my device for an explicit read-only check.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi connections, commands, real passwords or configuration changes during this feature. Historical key-login/monitoring observations remain dated in MANAGER-LIVE-QUALIFICATION.json.",
+    "pi_activity": "Zero Pi connections/commands or configuration changes during Qt migration. Historical operational snapshot remains dated.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Source implementation1; per-issue corrections bounded2 and retained in password-login report. Current main authentication copy fix1/2; local test/capture fixture corrections1/2 each. No prior live attempt/review counter reset; new independent feature review1 PASS, no required correction.",
+    "attempt_budget_state": "Per-issue maximum2. Sidebar/footer2/2 and capture labeling2/2 closed; semantic service colors1/2 and synthetic localhost fixture1/2. Prior task counters retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -3341,6 +3342,68 @@
         "review_attempt": 1,
         "correction_counters_preserved": true,
         "post_review_changes": "Receipt/status/next-action documentation only, plus relabel prior published application SHA as historical. No source, tests, probes or image changes."
+      }
+    },
+    "qt_migration": {
+      "report": "MANAGER-QT-MIGRATION.json",
+      "status": "IMPLEMENTED_TESTED_INDEPENDENTLY_REVIEWED",
+      "canonical": {
+        "exit_code": 0,
+        "elapsed_seconds": 59.18,
+        "groups": 69,
+        "cases": 713,
+        "passed": 712,
+        "skipped": 1,
+        "all_optional_groups_executed": true,
+        "command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved-existing-Qt-Python> bash installer/setup/test_all.sh",
+        "scope": "Canonical legacy and Qt groups; protected-ancestor private HOME, normal Debian tool PATH incl sbin, umask077; synthetic only",
+        "fixture_corrections": {
+          "protected_home": 1,
+          "debian_sbin_path": 1
+        }
+      },
+      "new_tests": 24,
+      "actual_synthetic_screenshots": 30,
+      "pi_changes": false,
+      "independent_review": {
+        "status": "CODE_VISUAL_TESTS_PASS_REPORT_CORRECTION_APPLIED",
+        "code_security": "PASS",
+        "actual_visual": "PASS",
+        "supplied_test_evidence": "PASS",
+        "privacy": "PASS",
+        "original_report_accuracy": "CHANGES_REQUESTED_MINOR",
+        "finding": "Ruff breakdown was10new/4inherited; actual artifacts prove9new/5inherited, total14 unchanged.",
+        "coordinator_correction": "Updated the single breakdown phrase and verified per-file counts: qt_dashboard6 +test_qt_manager3 new; dashboard3 +unchanged test_password_e2e2 inherited. Reporting-only, no new application test required.",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox": "read-only",
+        "approval": "never",
+        "actual_exit_code": 0,
+        "started_utc": "2026-12-10T13:51:58Z",
+        "finished_utc": "2026-12-10T13:55:16Z",
+        "reviewed_parent": "759d077cb3b60e2235d7aeeef512abde71746799",
+        "reviewed_manifest_sha256": "349d6d0a4d873de38ae6161641a5918c0ffe90a9020444c20ccf9573d4fcf72b",
+        "reviewed_paths": 50,
+        "actual_images_personally_viewed": 30,
+        "blocking_application_findings": [],
+        "post_review_changes": "Report receipt/number correction and handoff wording; final empty line removed in two new validation helpers, Python AST/remaining shell bytes identical. Application source/QML and all30PNGs unchanged.",
+        "limits": "Scoped candidate review and supplied local evidence. No whole-branch, actual-device password, hardware, deployment, merge, commercial or owner final-design acceptance.",
+        "post_review_formatting": [
+          {
+            "path": "tests/capture_manager_qt.py",
+            "kind": "Remove final empty line only",
+            "reviewed_sha256": "4c40f8c01716975c60b9aa9a0d3564974f6f3ef558507d231b081011401ad9c1",
+            "publication_sha256": "4b44759e86ad60054f29b79fb39aec121669d0af4d2b188b76891de54accbb96",
+            "executable_semantics_unchanged": true
+          },
+          {
+            "path": "tests/shell/qt_runner.bats",
+            "kind": "Remove final empty line only",
+            "reviewed_sha256": "1f09670910cad83b9ee6d87bb33a2c0d8f335f40a28d81f70ec3d6db01fec703",
+            "publication_sha256": "ee5dfbc57bab41089ae6769a009ba3be1a97c6d9cc72fc791fb266db757ebf36",
+            "executable_semantics_unchanged": true
+          }
+        ]
       }
     }
   },

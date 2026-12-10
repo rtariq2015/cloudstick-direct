@@ -209,6 +209,14 @@ class Dashboard(DashboardUI):
 def main():
     if os.geteuid()==0:
         raise SystemExit("Run the manager as your regular laptop user.")
+    if "--legacy-tk" not in sys.argv[1:]:
+        try:
+            from qt_dashboard import main as qt_main
+        except ImportError:
+            print("Qt unavailable. Run with Python containing PySide6-Essentials 6.12.1, "
+                  "or explicitly use --legacy-tk. No packages were installed.", file=sys.stderr)
+            return 2
+        return qt_main()
     import tkinter as tk
     from tkinter import messagebox
     root=tk.Tk()
