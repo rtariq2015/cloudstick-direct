@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "milestone": "Step 148B-2-Live — actual Qt graphical SFTP qualification",
+  "updated_utc": "2026-12-10T22:08:45.883826Z",
+  "status": "PARTIAL_QUALIFICATION_BLOCKED_BY_HARNESS_WAIT",
+  "source_commit": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "authorization": {
+    "package": "CD-MANAGER-FILES-LIVE-R3-20261210",
+    "owner_approved": true,
+    "connection_limit": 1,
+    "seconds_limit": 120,
+    "download_file_bytes_limit": 262248,
+    "authentication": "Existing loaded SSH key; independently enrolled host identity",
+    "route": "Explicit private Tailscale, no fallback or automatic retry",
+    "source_binding": "Exact privately bound synthetic test directory and three files; absolute paths and infrastructure identifiers omitted"
+  },
+  "evidence_class": "Actual production Qt Files page and unchanged backend over strict OpenSSH SFTP, using approved non-sensitive synthetic files on the existing Pi. Supplied receipts, not a new independent target observation.",
+  "observed_utc": "2026-12-10T21:57:44.564417+00:00",
+  "transport": {
+    "connection_attempts": 1,
+    "session_seconds": null,
+    "final_session_seconds": 36.746,
+    "strict_enrolled_host_check": true,
+    "authentication_and_sftp_ready": true,
+    "ssh_return_codes": [
+      255
+    ],
+    "owned_cleanup_verified": true,
+    "automatic_retry": false,
+    "normal_ui_disconnect_control_reached": false,
+    "transport_closed_by_owned_cleanup": true,
+    "closure_limit": "Planned Disconnect button was not reached; failure-path owned cleanup closed and reaped SSH with return255."
+  },
+  "privacy_boundary": {
+    "initial_folder_explicit": true,
+    "home_or_parent_content_listings": 0,
+    "metadata_only_home_canonicalization": "Existing backend REALPATH and ancestor LSTAT retained; no permission relaxation",
+    "remote_mutation_requests": 0,
+    "remote_shell_commands": 0,
+    "raw_logs_or_private_addresses_keys_accounts_paths_published": false
+  },
+  "metadata_observations": [
+    [
+      {
+        "file": "03-empty.txt",
+        "type": "file",
+        "bytes": 0,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "nested",
+        "type": "directory",
+        "bytes": 4096,
+        "permissions": "drwx------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "01-note.txt",
+        "type": "file",
+        "bytes": 52,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      }
+    ],
+    [
+      {
+        "file": "nested/02 space ☃.bin",
+        "type": "file",
+        "bytes": 262144,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      }
+    ],
+    [
+      {
+        "file": "03-empty.txt",
+        "type": "file",
+        "bytes": 0,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "nested",
+        "type": "directory",
+        "bytes": 4096,
+        "permissions": "drwx------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "01-note.txt",
+        "type": "file",
+        "bytes": 52,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      }
+    ],
+    [
+      {
+        "file": "03-empty.txt",
+        "type": "file",
+        "bytes": 0,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "nested",
+        "type": "directory",
+        "bytes": 4096,
+        "permissions": "drwx------",
+        "mtime": 1796938525
+      },
+      {
+        "file": "01-note.txt",
+        "type": "file",
+        "bytes": 52,
+        "permissions": "-rw-------",
+        "mtime": 1796938525
+      }
+    ]
+  ],
+  "source_root_mode_verified": "0700",
+  "directory_listing_counts": {
+    "explicit_ui": 4,
+    "protocol_opens": 6,
+    "distinction": "Four explicit UI lists, plus two internal nested manifest traversals for bulk plan and confirmation when fully qualified."
+  },
+  "transfers": [
+    {
+      "label": "individual",
+      "files": [
+        {
+          "file": "01-note.txt",
+          "bytes": 52,
+          "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+        }
+      ],
+      "entries": 1,
+      "bytes": 52,
+      "state": "complete"
+    }
+  ],
+  "fully_qualified_completed_batch_file_bytes": 52,
+  "actual_acknowledged_file_payload_bytes": 262248,
+  "retained_completed_files": [
+    {
+      "destination": "individual",
+      "file": "01-note.txt",
+      "bytes": 52,
+      "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+    },
+    {
+      "destination": "bulk",
+      "file": "03-empty.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "destination": "bulk",
+      "file": "01-note.txt",
+      "bytes": 52,
+      "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+    }
+  ],
+  "incomplete_bulk_binary_retained": false,
+  "operation_owned_partial_files_remaining": false,
+  "checksum_provenance": "Deterministic expected bytes/SHA256 recorded on laptop before separately approved creation; creation command independently reread its own files and matched. Live downloads are compared with those prior expectations, not with expectations derived from the downloads.",
+  "progress": {
+    "actual_backend_job_event_states": {
+      "queued": 2,
+      "transferring": 20,
+      "verifying": 8,
+      "committing": 6,
+      "complete": 5,
+      "cancelled": 2
+    },
+    "actual_progress_bytes": [
+      52,
+      52,
+      52,
+      52,
+      32768,
+      32820,
+      65536,
+      65588,
+      98304,
+      98356,
+      131072,
+      131124,
+      163840,
+      163892,
+      196608,
+      196660,
+      229376,
+      229428,
+      262144,
+      262196
+    ],
+    "screenshots_show": "No screenshot reached: the test stopped before its planned captures. No visual acceptance or fabricated/replayed screenshots."
+  },
+  "application": {
+    "source_unchanged": true,
+    "registry_unchanged": true,
+    "qml_warning_count": 0,
+    "start_folder_correction": "Already published before live qualification; no new application fix in this task."
+  },
+  "screenshots": [],
+  "tests": {
+    "new_application_tests": 0,
+    "application_regression_rerun": false,
+    "reason": "Live qualification/reporting only; protected source hashes unchanged. No new application implementation.",
+    "historical_source_validation": "Before this task: 933 canonical cases, 932 passed and one expected root-only skip across 83 groups; current 33 graphical cases and 8 synthetic captures after footer text fix. These are historical overlapping source evidence, not new live test counts.",
+    "local_startup_smoke": "Actual Qt startup, zero connections and zero QML warnings; private harness syntax check passed."
+  },
+  "independent_review": {
+    "status": "Evidence/boundary/causality/privacy PASS scoped; two P3 reporting corrections applied",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "isolated": true,
+    "evidence_receipt": "20261210T220426Z-consultation-1be12d6f",
+    "reviewed_baseline": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
+    "reviewed_index_tree": "0f01c8dc8ef1c31b22bcb974c7180943a9d8929f",
+    "scope": "11 public report paths,74 protected source hashes and13proof pins verified; supplied evidence only, no new target observation, tests or raw trust/registry/key/socket inspection.",
+    "verdicts": {
+      "evidence": "PASS scoped",
+      "execution_boundary": "PASS scoped",
+      "causality": "PASS scoped",
+      "public_privacy": "PASS scoped",
+      "report_accuracy": "Two P3 corrections required in reviewed snapshot; coordinator applied and verified exact factual corrections.",
+      "actual_visual": "NOT ASSESSED: zero captures"
+    },
+    "reporting_corrections": [
+      {
+        "issue": "Stale current not-performed/approval-gated wording",
+        "status": "Corrected to approved, consumed, partial; new approval required for another connection."
+      },
+      {
+        "issue": "False disconnected flag conflates cleanup with normal UI action",
+        "status": "Separated normal UI disconnect not reached from verified transport closure by cleanup."
+      }
+    ],
+    "post_review_boundary": "Only factual reporting/review bookkeeping changed. No application/image change, new device operation or redundant application test/review cycle.",
+    "limitations": "No full live qualification, current health, pristine/whole-system unchanged Pi, whole-branch/hardware/merge/deployment certification."
+  },
+  "effects": {
+    "remote_file_or_configuration_mutation_requested": false,
+    "remote_uploads": 0,
+    "service_network_auth_key_filen_website_usb_actions": 0,
+    "earlier_approved_synthetic_creation": "Separate dated receipt: three files totaling262196bytes; not repeated in this read-only test.",
+    "accounting_caveat": "Ordinary SSH/SFTP server accounting, shell-independent authentication logs or access-time updates may occur."
+  },
+  "limitations": [
+    "One bounded key/Tailscale connection and small approved synthetic set; not LAN, password, interruption, large-file or production-data qualification.",
+    "Stable metadata and expected hashes support these downloads; no remote snapshot/durability or all-device health guarantee.",
+    "Software-rendered actual Qt window in an authenticated local virtual X11 display; no physical Android touch, HiDPI or screen-reader qualification.",
+    "Back navigation used the existing controller slot; this run does not independently qualify the Back button hit target.",
+    "No upload, overwrite, writable workspace, rename, delete, resume or remote mutation exercised.",
+    "Historical non-clean static scan findings and earlier file-manager limitations remain unchanged."
+  ],
+  "publication": {
+    "authority": "Owner-approved R3 includes sanitized outcome publication to existing Manager branch",
+    "prepared_before_commit": true,
+    "actual_commit_receipt": "Recorded after push in coordinator state and PR12 metadata; resolve this report commit from GitHub file history.",
+    "merged": false
+  },
+  "next_action": "Stop after Step148B-2-Live; no Step148B-3.",
+  "blocker": {
+    "error_type": "TimeoutError",
+    "direct_cause": "Private harness transfer() waits at most20seconds for each aggregate terminal outcome; its bounded Qt-condition TimeoutError invokes finally and closes the session. Bulk data reached verifying before cancellation; the105second session stop was not reached.",
+    "timing_cause_unknown": "Why verification had not completed within that shorter condition budget is not established. QTest.qWait loop differs from existing fixture processEvents+time.sleep; starvation/performance or network cause is not proven.",
+    "backend_interruption_disposition": "CONNECTION_INTERRUPTED was emitted during cancellation/closure after the local timeout. It does not independently establish a preceding network/authentication failure.",
+    "recommendation": "No product change established. For a separately approved new live package, use the existing yielding Qt wait helper and a condition deadline bounded by the remaining approved session budget, with fresh empty local destinations. Do not reuse/replay this consumed package.",
+    "manager_side_correction": "None applied; any product defect requires a separate evidence-backed proposal.",
+    "action": "Stopped without reconnect or replay. Preserve actual results; manager correction requires separate proposal."
+  }
+}

@@ -1,5 +1,73 @@
 # Next steps and priorities
 
+## 2026-12-10T22:08:45.883826Z — Partial live evidence reviewed; reporting corrections applied
+
+Independent evidence, execution-boundary, causality and public-privacy checks passed
+within supplied-evidence limits. Two P3 factual corrections were applied: current
+status now says R3 approved/consumed/partial, and closure by cleanup is distinguished
+from the unexercised normal Disconnect button. No application defect established.
+Zero captures: actual visual quality remains unassessed. No additional Pi operation,
+source change or repeated application suite. Authorized reporting publication only;
+then stop. Any new connection requires new exact approval; no Step148B-3 or merge.
+[Actual outcome](MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-10T22:01:37.089577Z — Actual Qt SFTP qualification partial; no retry
+
+One strict key/Tailscale SFTP connection lasted36.746seconds. Four explicit approved
+directory listings, metadata checks and the52byte individual download/SHA256 passed.
+Bulk payload262196bytes was acknowledged, but its batch did not complete: the private
+harness20second aggregate wait expired during verification and invoked cleanup.
+The binary partial was removed locally; earlier completed note/empty entries remain.
+Owned process/thread/trust cleanup and unchanged source/registry verified. No remote
+mutation or shell command, no fallback/retry. Zero screenshots captured; no visual
+qualification or full live PASS. Timing root cause is not established and no Manager
+defect is proven. Outcome/privacy review and authorized reporting publication pending.
+The one-use connection is consumed; any repeat requires a new exact owner approval.
+No Step148B-3 or merge. [Actual outcome](MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-10T21:44:38.516606Z — Synthetic creation evidence independently accepted
+
+Independent execution-boundary/report-accuracy and public-privacy checks both
+passed, with no required correction. All 28 permitted artifact pins matched.
+The review relied on supplied receipts and source, without another Pi connection.
+Only the authorized three new synthetic files were created; this does not prove
+a whole-system unchanged state or current health. No SFTP qualification has run.
+The exact read-only live R3 package still requires separate owner approval.
+Creation reporting remains local; no new GitHub publication or Step148B-3.
+[Creation receipt](MANAGER-FILE-MANAGER-FIXTURE-CREATION.json).
+
+## 2026-12-10T21:38:01.403924Z — Approved synthetic fixture created; SFTP live remains gated
+
+One actual existing-key/Tailscale Qt Terminal connection completed in3.83seconds.
+Only the exact approved Python creation command and exit were sent. Three new
+synthetic files total262196bytes; each remote readback SHA256 and size matches
+expectations fixed before connection. Normal exit0, owned SSH/thread/trust cleanup,
+zero QML warnings and unchanged laptop registry verified. No retry, SFTP download
+or screenshot qualification. Only approved synthetic Pi data changed; no
+configuration/USB/Filen/website/Tailscale/service/key changes requested. This narrow
+receipt does not establish current health or a whole-system unchanged comparison.
+Independent receipt/privacy check pending. Exact live R3 approval still required;
+no Step148B-3 or new GitHub publication.
+[Creation receipt](MANAGER-FILE-MANAGER-FIXTURE-CREATION.json).
+
+Earlier dated no-Pi/preparation records retain their original scope.
+
+## 2026-12-10T21:24:21.258670Z — Live preparation refreshed; fixture approval remains gated
+
+Latest local/GitHub baseline is7128da05bef4b59c6682cc3d9c4e864d5a397615, superseding
+the repeated request's older c943056. Workspace started clean. Fresh saved-agent
+launcher-equivalent check: ready, five loaded identities, stable context. No GUI or
+Pi connection. Explicit Start folder/no-home-fallback is already independently
+accepted and published; no further Manager improvement is needed. Existing exact
+historical audit/proposal evidence reused unchanged, with no new scans/tests/review.
+Historical63byte file has unknown current existence/PiSHA; proposed three-file
+fixture hashes remain expectations, not Pi observations. Separate creation and
+later exact live R2 approvals required. Only local preparation reporting changed;
+GitHub/app/Pi/credentials/services/network remain unchanged. No Step148B-3.
+[Current preparation](MANAGER-FILE-MANAGER-LIVE-PREPARATION.json).
+
+Earlier dated records retain their original evidence and approval state.
+
 ## 2026-12-10T20:41:57.342830Z — Initial-directory correction independently accepted
 
 Start folder is required before connection; chosen first listing is captured and
