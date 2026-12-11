@@ -211,5 +211,172 @@ class CompletionTests(unittest.TestCase):
             self.assertFalse((Path(td)/STATE/"apt.conf").exists())
 
 
+class NativePreclaimTests(unittest.TestCase):
+    def prepared(self, reuse=False):
+        from test_sd_install import NativeStagingTests
+        case = NativeStagingTests("test_offline_only_stages_and_preserves_os_product_image")
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        if reuse:
+            case.candidate_fixture()
+        plan = case.plan()
+        result = __import__("sd_install").apply_transaction(plan, case.product, case.root, case.boot)
+        self.assertEqual(result["status"], "SD_OFFLINE_PREPARED")
+        return case, plan
+
+    def invoke(self, case):
+        # Only platform/root/metadata/effects are simulated. Saved plan/receipt,
+        # bootstrap bytes, target bindings, native guards and run ordering are real.
+        from contextlib import ExitStack
+        _target, data = CompletionTests().pi_metadata()
+        real_read = case.root.read
+        def owned(name, *args):
+            raw, info = real_read(name, *args)
+            attrs = {n: getattr(info, n) for n in dir(info) if n.startswith("st_")}
+            attrs["st_gid"] = 0
+            return raw, SimpleNamespace(**attrs)
+        with ExitStack() as stack:
+            for obj, attr, kw in (
+                (first.os, "geteuid", {"return_value": 0}),
+                (first.sys, "flags", {"new": SimpleNamespace(isolated=True)}),
+                (first.platform, "machine", {"return_value": "aarch64"}),
+                (first, "__file__", {"new": str(first.BOOTSTRAP_PATH / "sd_firstboot.py")}),
+                (first, "preimport_trust", {}),
+                (first.Path, "read_bytes", {"return_value": b"Raspberry Pi Zero 2 W"}),
+                (first, "Tree", {"side_effect": [case.root, case.boot]}),
+                (case.root, "close", {}), (case.boot, "close", {}),
+                (case.root, "read", {"side_effect": owned}),
+                (first, "collect_metadata", {"return_value": data}),
+                (first, "native_detached", {}),
+            ):
+                stack.enter_context(patch.object(obj, attr, **kw))
+            effects = {}
+            for name in ("package_ready", "required_dependencies", "prepare_filen"):
+                effects[name] = stack.enter_context(patch.object(first, name,
+                                    side_effect=AssertionError("effect boundary: " + name)))
+            effects["provisioner_import"] = stack.enter_context(patch.object(first.runpy, "run_path",
+                                                 side_effect=AssertionError("account/image stage import")))
+            effects["subprocess"] = stack.enter_context(patch.object(first.subprocess, "run",
+                                            side_effect=AssertionError("external effect")))
+            try:
+                result = first.run()
+            except SDRejected as error:
+                return error, effects
+            return result, effects
+
+    def test_changed_card_blocks_actual_entry_before_claim_and_all_effects(self):
+        scenarios = ("collision", "space", "pre-invoke", "path-exclude", "symlink",
+                     "python3", "openssh-client", "extra-stage-file", "nonmerged-unit",
+                     "merged-unit", "boot-temp", "partial", "trigger",
+                     "reuse-python3", "reuse-openssh-client")
+        for scenario in scenarios:
+            with self.subTest(scenario=scenario):
+                case, plan = self.prepared(scenario.startswith("reuse-"))
+                # Establish the receipt is valid before introducing the defect.
+                original = case.root.read
+                def owned(name, *args, original=original):
+                    raw, info = original(name, *args)
+                    attrs = {n: getattr(info, n) for n in dir(info) if n.startswith("st_")}
+                    attrs["st_gid"] = 0
+                    return raw, SimpleNamespace(**attrs)
+                with patch.object(case.root, "read", side_effect=owned):
+                    first.verify_saved(case.root, case.boot, first.BootstrapProduct(case.root), plan,
+                                       json.loads(original(STATE + "/receipt.json")[0]))
+                if scenario == "collision":
+                    case.root.mkdir("opt/cloudstick", 0o755)
+                elif scenario in ("pre-invoke", "path-exclude"):
+                    case.root.new("root/.dpkg.cfg", (scenario + "=/forbidden\n").encode())
+                elif scenario == "symlink":
+                    case.root.mkdir("root", 0o700)
+                    (case.path/"root/root/.dpkg.cfg").symlink_to("/nonexistent")
+                elif scenario in ("python3", "openssh-client", "reuse-python3", "reuse-openssh-client"):
+                    package = scenario.removeprefix("reuse-")
+                    path = case.path/"root/var/lib/dpkg/status"
+                    path.write_bytes(b"\n\n".join(p for p in path.read_bytes().split(b"\n\n")
+                                     if ("Package: " + package + "\n").encode() not in p))
+                elif scenario == "extra-stage-file":
+                    case.root.new(STATE + "/unapproved.json", b"{}")
+                elif scenario == "nonmerged-unit":
+                    case.root.new("lib/systemd/system/cloudstick-foreign.service", b"synthetic")
+                elif scenario == "merged-unit":
+                    case.root.new("usr/lib/systemd/system/cloudstick-foreign.service", b"synthetic")
+                    (case.path/"root/lib").symlink_to("usr/lib")
+                elif scenario == "boot-temp":
+                    case.boot.new("config.txt.cloudstick-new", b"synthetic")
+                elif scenario in ("partial", "trigger"):
+                    path = case.path/"root/var/lib/dpkg/status"
+                    path.write_bytes(path.read_bytes() + (b"Package: other\nStatus: install ok unpacked\n\n"
+                                     if scenario == "partial" else
+                                     b"Package: other\nStatus: install ok installed\nTriggers-Pending: unsafe\n\n"))
+                if scenario == "space":
+                    with patch.object(os, "fstatvfs", return_value=SimpleNamespace(f_bavail=1, f_frsize=4096)):
+                        result, effects = self.invoke(case)
+                else:
+                    result, effects = self.invoke(case)
+                self.assertIsInstance(result, SDRejected)
+                if scenario.removeprefix("reuse-") in ("python3", "openssh-client"):
+                    self.assertIn("Candidate3 prerequisite not configured", str(result))
+                self.assertFalse((case.path/"root/piusb.img").exists())
+                self.assertFalse((case.path/"root/var/lib/cloudstick-provision").exists())
+                from test_sd_install import originals
+                for name in ("passwd", "group", "shadow", "gshadow"):
+                    self.assertEqual((case.path/"root/etc"/name).read_bytes(), originals()[name])
+                self.assertFalse((case.path/"root"/STATE/"FIRSTBOOT_CLAIMED.json").exists())
+                for effect in effects.values():
+                    effect.assert_not_called()
+                case.doCleanups()
+
+    def test_valid_absent_and_exact_reuse_reach_effect_only_after_claim(self):
+        for reuse in (False, True):
+            with self.subTest(reuse=reuse):
+                case, _ = self.prepared(reuse)
+                result, effects = self.invoke(case)
+                self.assertEqual(result["status"], "SD_REVIEW_REQUIRED")
+                self.assertTrue((case.path/"root"/STATE/"FIRSTBOOT_CLAIMED.json").exists())
+                effects["package_ready"].assert_called_once()
+                for name in ("required_dependencies", "prepare_filen", "subprocess", "provisioner_import"):
+                    effects[name].assert_not_called()
+                case.doCleanups()
+
+    def test_root_config_rechecked_at_package_and_dependency_boundaries(self):
+        from sd_install import native_package_guard
+        for reuse in (False, True):
+            case, plan = self.prepared(reuse)
+            case.root.new("root/.dpkg.cfg", b"pre-invoke=/forbidden\n")
+            with patch.object(first, "native_detached"), \
+                 patch.object(first.subprocess, "run", side_effect=AssertionError("effect")):
+                with self.assertRaises(SDRejected):
+                    first.package_ready(case.root, plan)
+                with self.assertRaises(SDRejected):
+                    first.required_dependencies(plan, case.root)
+                with self.assertRaises(SDRejected):
+                    native_package_guard(case.root)
+            case.doCleanups()
+
+    def test_root_config_introduced_at_artifact_and_between_apt_effects_blocks(self):
+        case, plan = self.prepared()
+        def changed_artifact(*args):
+            case.root.new("root/.dpkg.cfg", b"path-exclude=/usr/*\n")
+            return b"unused"
+        with patch.object(first, "native_detached"), \
+             patch.object(first, "verify_artifact", side_effect=changed_artifact), \
+             patch.object(first.subprocess, "run") as effect:
+            with self.assertRaises(SDRejected):
+                first.package_ready(case.root, plan)
+            effect.assert_not_called()
+        (case.path/"root/root/.dpkg.cfg").unlink()
+        report = {"missing_packages": ["curl"], "debian_packages": ["curl"],
+                  "tailscale_setup_required": False}
+        def apt_effect(*args, **kwargs):
+            case.root.new("root/.dpkg.cfg", b"pre-invoke=/forbidden\n")
+        with patch("dependencies.inspect_dependencies", return_value=report), \
+             patch.object(first.subprocess, "run", side_effect=apt_effect) as effect:
+            with self.assertRaises(SDRejected):
+                first.required_dependencies(plan, case.root)
+            self.assertEqual(effect.call_count, 1)
+            self.assertEqual(effect.call_args.args[0][0], "/usr/bin/apt-get")
+            self.assertEqual(effect.call_args.args[0][-1], "update")
+
+
 
 if __name__ == "__main__": unittest.main()

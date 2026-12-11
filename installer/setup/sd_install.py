@@ -892,8 +892,97 @@ def native_trigger_inventory(root):
     return result
 
 
+# Fixed candidate3 provisioning destinations, independent of an installed module.
+NATIVE_NEW_PATHS = frozenset({
+    'opt/cloudstick',
+    'opt/cloudstick-guardian',
+    'opt/cloudstick-storage',
+    'opt/cloudstick-maintenance',
+    'usr/local/lib/cloudstick',
+    'home/pi/cloudstick-direct-v2',
+    'etc/cloudstick-auth',
+    'var/cloudstick',
+    'var/lib/cloudstick-storage',
+    'var/lib/cloudstick-storage/operations',
+    'var/backups/cloudstick',
+    'var/backups/cloudstick/verified-backups',
+    'var/lib/cloudstick-desktop',
+    'var/lib/cloudstick-maintenance',
+    'var/lib/cloudstick-guardian',
+    'var/lib/cloudstick-public-status',
+    'mnt/cloudstick_ro',
+    'var/lib/cloudstick-public-probe',
+    'piusb.img',
+    'etc/cloudstick-auth/credentials.json',
+    'opt/cloudstick-maintenance/auth.json',
+    'opt/cloudstick-storage/backup_registry.json',
+    'var/cloudstick/software-install.lock',
+    'etc/systemd/system/cloudstick.service',
+    'var/lib/cloudstick-provision',
+})
+
+
+def native_prerequisites(root):
+    missing = set(missing_packages(root.read("var/lib/dpkg/status", 32 * 1024**2)[0]))
+    required = sorted(missing & {"python3", "openssh-client"})
+    require(not required, "Candidate3 prerequisite not configured: " + ", ".join(required))
+
+
+def native_fresh_readiness(root, plan):
+    """Full collision/space gate before claim; caller authenticates staging first."""
+    reuse = inert_installer(root)
+    require(reuse == plan["snapshot"]["inert_installer"], "Candidate3 state changed")
+    prefix = "usr/lib/cloudstick-installer/payload/"
+    destinations = {name[len(prefix):] for name in CANDIDATE3_FILES if name.startswith(prefix)}
+    forbidden = destinations | NATIVE_NEW_PATHS | {
+        "opt/cloudstick-filen", "home/pi/cloudstick-filen",
+        "var/lib/cs-direct-installer-state", "var/lib/cloudstick-installer-state"}
+    for name in sorted(forbidden):
+        root.absent(name)
+    # Only these exact authenticated preparation/package namespaces are exempt.
+    allowed = {STATE, BOOTSTRAP, UNIT_PATH, LINK_PATH}
+    if reuse is not None:
+        allowed.add("usr/lib/cloudstick-installer")
+    directories = ["opt", "etc", "var/lib", "var/backups", "etc/systemd/system",
+                   "usr/lib/systemd/system", "etc/systemd/system/multi-user.target.wants",
+                   "usr/lib"]
+    # Pi OS normally merges /lib into /usr/lib. Inspect the link itself; never
+    # follow an arbitrary alias, and cover non-merged layouts as candidate3 does.
+    try:
+        info = os.stat("lib", dir_fd=root.fd, follow_symlinks=False)
+    except FileNotFoundError:
+        pass
+    else:
+        if stat.S_ISLNK(info.st_mode):
+            require(os.readlink("lib", dir_fd=root.fd) in ("usr/lib", "/usr/lib"),
+                    "Unreviewed system library alias")
+        else:
+            directories.append("lib/systemd/system")
+    for directory in directories:
+        try:
+            parent, _ = root.parent(directory + "/unused")
+        except (FileNotFoundError, SDRejected):
+            root.absent(directory)
+            continue
+        try:
+            require(not any("cloudstick" in name.lower() and directory + "/" + name not in allowed
+                            for name in os.listdir(parent)), "Existing CloudStick state")
+        finally:
+            os.close(parent)
+    packages = root.read("var/lib/dpkg/status", 32 * 1024**2)[0]
+    tailscale_fresh(root, packages)
+    for name in ACCOUNT_FILES:
+        root.absent("etc/" + name + ".cloudstick-original")
+        root.absent("etc/" + name + ".cloudstick-new")
+    space = os.fstatvfs(root.fd)
+    require(space.f_bavail * space.f_frsize >= CAPACITY + RESERVE,
+            "Insufficient target image space and reserve")
+
+
 def native_package_guard(root):
     """No pending dpkg transactions or triggers, and no apt executable config."""
+    root.absent("root/.dpkg.cfg")
+    native_prerequisites(root)
     status = root.read("var/lib/dpkg/status", 32 * 1024**2)[0]
     for paragraph in status.decode().split("\n\n"):
         fields = dict(line.split(": ", 1) for line in paragraph.splitlines()
@@ -1079,6 +1168,7 @@ def os_mount_bindings(root, boot, target):
 
 
 def inspect_tree(root, boot, manifest, target):
+    native_package_guard(root)
     # Refuse working/source/state paths by names before reading any OS files.
     reuse = fresh_paths(root, manifest)
     osraw = root.os_release()

@@ -58,7 +58,7 @@ if __name__ == "__main__":
 from sd_target import Tree, canonical, collect_metadata, digest, require
 from sd_install import (APP, CAPACITY, STATE, BOOTSTRAP, PACKAGE_PATH, PACKAGE_SHA, PACKAGE_SIZE,
                         UNIT_PATH, LINK_PATH, APT_SOURCES, apt_trust, dpkg_trust,
-                        native_package_guard, native_trigger_inventory, inert_installer, bootstrap_inventory,
+                        native_package_guard, native_trigger_inventory, native_fresh_readiness, inert_installer, bootstrap_inventory,
                         bootstrap_bytes, journal, os_mount_bindings, sha, validate_plan,
                         verify_artifact, verify_enable_link)
 
@@ -177,6 +177,14 @@ def verify_saved(root, boot, product, plan, receipt):
     require(native_trigger_inventory(root) == plan["snapshot"]["trigger_trust"], "Triggers/apt state changed")
     for name in ("passwd", "group"):
         require(sha(root.read("etc/" + name)[0]) == plan["snapshot"][name], "OS accounts changed")
+    parent, _ = root.parent(STATE + "/unused")
+    try:
+        require(set(os.listdir(parent)) == {"plan.json", "receipt.json", "candidate3.deb",
+                "CLAIMED.json", "OFFLINE_PREPARED.json"}, "Unexpected staging artifact")
+    finally:
+        os.close(parent)
+    require(json.loads(root.read(STATE + "/CLAIMED.json")[0]) ==
+            {"state": "CLAIMED", "plan_digest": plan["digest"]}, "Staging claim mismatch")
     prepared = json.loads(root.read(STATE + "/OFFLINE_PREPARED.json")[0])
     require(prepared == {"state": "OFFLINE_PREPARED", "receipt_digest": digest(receipt)})
     root.absent(STATE + "/REVIEW_REQUIRED.json")
@@ -187,6 +195,7 @@ def package_ready(root, plan):
     """Candidate3 inventory and its dpkg status are independent of bootstrap."""
     root.check()
     native_detached()
+    require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
     reuse = inert_installer(root)
     require(reuse == plan["snapshot"]["inert_installer"], "Candidate3 state changed")
     if reuse is not None:
@@ -196,6 +205,7 @@ def package_ready(root, plan):
     require(native_trigger_inventory(root) == plan["snapshot"]["trigger_trust"], "Triggers/apt state changed")
     verify_artifact("/" + PACKAGE_PATH, plan["release"])
     root.check()
+    require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
     subprocess.run(["/usr/bin/dpkg", "--install", "/" + PACKAGE_PATH],
                    env=ENVIRONMENT, check=True, stdin=subprocess.DEVNULL,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
@@ -389,6 +399,9 @@ def run():
         require(osinfo.get("VERSION_ID", "").strip('"') == "13"
                 and osinfo.get("ID", "").strip('"') in ("debian", "raspbian"))
         native_detached()
+        boot.absent("config.txt.cloudstick-new")
+        native_fresh_readiness(root, plan)
+        require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
         claim_once(root, plan["digest"])
         try:
             package_state = package_ready(root, plan)

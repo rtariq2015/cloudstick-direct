@@ -34,7 +34,7 @@ def fixture(tree, boot, target):
     tree.new("etc/os-release", b'ID=debian\nVERSION_ID="13"\n')
     tree.new("usr/bin/dpkg", b"\x7fELF\x02\x01" + b"\0"*12 + b"\xb7\x00")
     tree.new("etc/fstab", b"PARTUUID=part1 /boot/firmware vfat defaults 0 2\nPARTUUID=part2 / ext4 defaults 0 1\n")
-    tree.new("var/lib/dpkg/status", b"Package: python3\nStatus: install ok installed\nArchitecture: arm64\n\n")
+    tree.new("var/lib/dpkg/status", b"Package: python3\nStatus: install ok installed\nArchitecture: arm64\n\nPackage: openssh-client\nStatus: install ok installed\nArchitecture: arm64\n\n")
     for name, (uris, keyring) in sd.APT_SOURCES.items():
         uri = sorted(uris)[0]
         tree.new(name, (f"Types: deb\nURIs: {uri}\nSuites: trixie\nComponents: main\nSigned-By: {keyring}\n").encode())
@@ -121,6 +121,37 @@ class NativeStagingTests(unittest.TestCase):
         mocked = patch.object(self.root, "read", side_effect=owned)
         mocked.start()
         self.addCleanup(mocked.stop)
+
+    def test_root_dpkg_input_blocks_staging_without_reading_or_executing(self):
+        path = self.path / "root/root/.dpkg.cfg"
+        path.parent.mkdir(mode=0o700)
+        for raw in (b"pre-invoke=touch /forbidden\n", b"path-exclude=/usr/*\n"):
+            path.write_bytes(raw)
+            with self.subTest(raw=raw), self.assertRaises(SDRejected), \
+                 patch.object(subprocess, "run", side_effect=AssertionError("hook executed")):
+                self.plan()
+            self.root.absent(sd.STATE)
+            path.unlink()
+        path.symlink_to("/nonexistent-dpkg-config")
+        with self.assertRaises(SDRejected):
+            self.plan()
+        self.root.absent(sd.STATE)
+
+    def test_fixed_prerequisites_required_for_absent_and_exact_candidate(self):
+        path = self.path / "root/var/lib/dpkg/status"
+        for reuse in (False, True):
+            if reuse:
+                self.candidate_fixture()
+            saved = path.read_bytes()
+            for package in (b"openssh-client", b"python3"):
+                path.write_bytes(b"\n\n".join(p for p in saved.split(b"\n\n")
+                                 if b"Package: " + package + b"\n" not in p))
+                with self.subTest(reuse=reuse, package=package), \
+                     self.assertRaisesRegex(SDRejected, "Candidate3 prerequisite not configured"):
+                    self.plan()
+                self.root.absent(sd.STATE)
+                path.write_bytes(saved)
+            self.plan()
 
     def test_real_package_digest_filename_and_no_parser(self):
         renamed = self.path/sd.PACKAGE_SHA
