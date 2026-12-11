@@ -62,6 +62,7 @@ class QtInstallationTests(unittest.TestCase):
                                     system_theme_resolver=lambda: "Light")
         self.backend = Mock(return_value=staged())
         self.controller = InstallationController(self.bridge, backend=self.backend)
+        self.controller.setMethod("pi-console")
         self.engine = QQmlApplicationEngine()
         self.warnings = []
         self.engine.warnings.connect(lambda warnings: self.warnings.extend(w.toString() for w in warnings))

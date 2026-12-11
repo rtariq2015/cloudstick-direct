@@ -73,6 +73,19 @@ python3 -B installer/agent/test_release_checksum.py
 python3 -B installer/agent/test_github_release.py
 python3 -B installer/setup/test_unified_checksum.py
 
+echo "===== SELECTED SD CARD AND NATIVE STARTUP PROVISIONING ====="
+SD_TEST_PYTHON="${CLOUDSTICK_SD_TEST_PYTHON:-python3}"
+PYTHONPATH=installer/setup:installer/agent "$SD_TEST_PYTHON" -B -m unittest \
+    test_sd_target test_sd_install test_sd_firstboot test_sd_image
+if "$SD_TEST_PYTHON" -B -c 'import hypothesis' >/dev/null 2>&1; then
+    PYTHONPATH=installer/setup:installer/agent "$SD_TEST_PYTHON" -B -m unittest test_sd_properties
+else
+    echo "SKIP: SD property-test runtime unavailable; no dependency installed"
+    OPTIONAL_SKIPS=$((OPTIONAL_SKIPS + 1))
+fi
+python3 -B installer/manager/test_sd_media.py
+python3 -B tests/test_sd_installer_package.py
+
 echo "===== SIMPLE INSTALLED PACKAGE CHECKSUM WORKFLOW ====="
 python3 -B tests/test_simple_installer_package.py
 python3 -B tests/test_simple_installer_https.py
@@ -416,7 +429,8 @@ echo "===== QT MANAGER FUNCTIONAL AND GRAPHICAL INTEGRATION ====="
 # Reuse an explicitly selected Qt environment; never install a dependency here.
 QT_TEST_PYTHON="${CLOUDSTICK_QT_PYTHON:-python3}"
 if "$QT_TEST_PYTHON" -B -c 'from PySide6 import QtCore, QtQml, QtQuick, QtTest' >/dev/null 2>&1; then
-    for qt_test in installer/manager/test_qt_manager*.py installer/manager/test_qt_installation.py; do
+    for qt_test in installer/manager/test_qt_manager*.py installer/manager/test_qt_installation.py \
+                   installer/manager/test_qt_sd_installation.py; do
         if [ ! -f "$qt_test" ]; then
             echo "FAIL: Qt Manager tests are missing"
             exit 1

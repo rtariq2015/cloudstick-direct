@@ -29,7 +29,7 @@ CANDIDATE="$(mktemp "$(dirname -- "$OUTPUT")/.cloudstick-build-XXXXXX")"
 trap 'rm -rf -- "$WORK"; rm -f -- "$CANDIDATE"' EXIT
 python3 -I -B installer/install.py verify
 python3 -I -B installer/packaging/verify_deb.py --stage "$WORK/package" --version "$VERSION"
-dpkg-deb --root-owner-group --build "$WORK/package" "$CANDIDATE"
+dpkg-deb --root-owner-group -Zxz --build "$WORK/package" "$CANDIDATE"
 # Atomic no-clobber publication, including concurrent builders of the same name.
 ln -T -- "$CANDIDATE" "$OUTPUT"
 sha256sum -- "$OUTPUT"

@@ -392,38 +392,14 @@ def commission(manifest,network_maintenance=False):
     need(input('Type COMMISSION-LOCAL-CLOUDSTICK to start LOCAL services (scanner disconnected): ').strip()=='COMMISSION-LOCAL-CLOUDSTICK','Not authorized')
     if network_maintenance:
         need(input('Type ENABLE-CLOCK-AND-WIFI to opt into clock recovery and saved Wi-Fi failover: ').strip()=='ENABLE-CLOCK-AND-WIFI','Not authorized')
-    journal(ROOT,'COMMISSIONING',**{k:v for k,v in info.items() if k!='state'})
-    attempted=[]
-    enabled=ENABLE+(OPTIONAL_TIMERS if network_maintenance else ())
-    try:
-        command('systemctl','daemon-reload')
-        command('systemd-tmpfiles','--create','/etc/tmpfiles.d/cloudstick-direct.conf')
-        units=[str(ROOT/name) for name in manifest if name.startswith('etc/systemd/system/') and name.endswith(('.service','.timer','.socket'))]
-        command('systemd-analyze','verify',*units)
-        for unit in START:
-            attempted.append(unit); command('systemctl','start',unit,timeout=120)
-        for _ in range(10):
-            if http_status(8091)==401 and http_status(8092)==200: break
-            time.sleep(1)
-        need(http_status(8091)==401 and http_status(8092)==200,'Local website health check failed')
-        fields=command('findmnt','-rn','-M','/mnt/cloudstick_ro','-o','SOURCE,FSTYPE,OPTIONS').split()
-        need(len(fields)==3 and fields[1]=='vfat' and 'ro' in fields[2].split(',') and command('losetup','-n','-O','BACK-FILE',fields[0])==str(image),'Read-only USB mount not verified')
-        detached()
-        if network_maintenance:
-            for unit in OPTIONAL_TIMERS:
-                attempted.append(unit); command('systemctl','start',unit)
-        command('systemctl','enable',*enabled)
-        journal(ROOT,'LOCAL_COMMISSIONED',**{k:v for k,v in info.items() if k!='state'},network_maintenance=network_maintenance)
-    except BaseException:
-        # Stop only services attempted by this fresh-device commissioning.
-        # Never force detach a loop or remove the new image. Disable autostart.
-        subprocess.run(['systemctl','disable',*enabled],check=False,timeout=60)
-        for unit in reversed(attempted):
-            subprocess.run(['systemctl','stop',unit],check=False,timeout=90)
-        print('Commissioning incomplete. Preserve the image and local journal; do not repeat or attach a scanner until reviewed.',file=sys.stderr)
-        raise
-    print('PASS: Local-only services started and initial HTTP/mount checks passed.')
-    print('Still required: physical USB qualification, Tailscale authorization and explicit approved remote-access setup. No Funnel was enabled.')
+    _commission_effects(manifest, info, network_maintenance)
+
+
+def _commission_effects(manifest, info, network_maintenance=False):
+    # Legacy commission() retains physical-console and typed consent gates.
+    adapter = runpy.run_path(str(BASE / 'setup/sd_provision.py'))
+    return adapter['commission_effects'](globals(), manifest, info, network_maintenance)
+
 
 def main():
     os.umask(0o077)

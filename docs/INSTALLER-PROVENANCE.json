@@ -6,6 +6,7 @@
   "source_mtime": 1796487318,
   "source_mtime_units": "seconds since Unix epoch (UTC)",
   "source_mtime_origin": "original tar archive member mtime",
-  "sha256": "365c2fe7ddafcc458662138fb5cfe8c95513dea06d893cd1bfab905d6413248b",
-  "reconciliation": "Original provisioner; probe directory ownership and documentation reference corrections; shared folder configuration integration; shared strict USB boot readiness assessment. Current development hash reconciled against the exact Step 120 Pullfrog audit source. Original export provenance retained. Physical installation qualification pending."
+  "sha256": "966f21517edb39557e58138f877aee2777b753bdfe93bca57ede14608a528a72",
+  "reconciliation": "Original provisioner; probe directory ownership and documentation reference corrections; shared folder configuration integration; shared strict USB boot readiness assessment. Current development hash reconciled against the exact Step 120 Pullfrog audit source. Original export provenance retained. Physical installation qualification pending. Owner-directed native SD bootstrap reuses accepted provisioning; current development delegates shared commissioning effects to the admitted sd_provision adapter while retaining legacy physical-console guards. Original archive fields above remain unchanged; native physical qualification is pending.",
+  "previous_development_sha256": "365c2fe7ddafcc458662138fb5cfe8c95513dea06d893cd1bfab905d6413248b"
 }

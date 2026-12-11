@@ -1,3 +1,13 @@
+## Native SD staging candidate — December 11, 2026
+
+Owner-directed simplification stages the unchanged accepted candidate3 Debian
+package, preferences and a separately admitted one-use bootstrap. Native Pi setup
+reuses existing provisioning, dependency, storage, checkpoint and postcondition
+code. The laptop does not create the image, edit OS accounts or overlay the Pi
+application. Legacy console guards remain. Focused disposable tests passed;
+independent integrated review and physical qualification remain pending. No real
+SD preparation, native Pi installation or cloud success is claimed.
+
 # CloudStick Direct Unified Installer
 
 ## December 11, 2026 — Actual fresh-device password preflight correction

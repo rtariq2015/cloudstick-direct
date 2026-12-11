@@ -12,8 +12,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.6.0+candidate3'
+VERSION = '0.6.0+candidate4'
 APP = Path('usr/lib/cloudstick-installer')
+SD_ADMISSION = APP / 'setup/sd-admission.json'
+SD_BOOTSTRAP_ADMISSION = APP / 'setup/sd-bootstrap-admission.json'
+SD_BOOTSTRAP_FILES = ('sd_firstboot.py', 'sd_install.py', 'sd_target.py', 'sd_provision.py')
+SD_CAPTURE = Path('installer/manager/capture_qt_sd_installation.py')
 COMPONENTS = ('setup', 'manager', 'agent')
 EXECUTABLE_FILES = frozenset({
     APP / 'manager/ssh_askpass.py',
@@ -50,6 +54,9 @@ def source_inventory(root=ROOT):
         base = root / 'installer' / component
         for source in base.rglob('*'):
             relative = source.relative_to(base)
+            if source.relative_to(root) == SD_CAPTURE:
+                # Synthetic UI capture depends on deliberately excluded test modules.
+                continue
             if any(part.startswith(('.', 'test_')) or part == '__pycache__' or part in
                    {'tests', 'fixtures', 'build', 'dist', 'node_modules', 'history',
                     'private', 'state', 'cache', 'keys', 'credentials',
@@ -131,6 +138,62 @@ def validate_version(version):
     command('dpkg', '--validate-version', version)
 
 
+def sd_bootstrap_admission():
+    """Admit only the fixed native startup runtime, independently of the Pi deb."""
+    files = {}
+    for name in SD_BOOTSTRAP_FILES:
+        source = ROOT / 'installer/setup' / name
+        require(source.is_file() and not source.is_symlink(), 'Unsafe bootstrap source')
+        files[name] = {'sha256': digest(source), 'mode': 0o644}
+    return json.dumps({'schema': 1, 'files': files}, sort_keys=True,
+                      separators=(',', ':'), ensure_ascii=True, allow_nan=False)
+
+
+def sd_admission(version, source_commit=None):
+    """Nonrecursive installed-file identity; archive SHA belongs in its manifest.
+
+    The admission is itself an archive member, so it cannot contain the SHA of
+    that same archive. The laptop helper and native startup runtime have their own
+    installed-file admission; the accepted Pi package has a separate pinned digest.
+    """
+    source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
+    require(re.fullmatch(r'[a-f0-9]{40}', source_commit), 'Invalid source identity')
+    manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+
+    def record(source, installed):
+        mode = 0o755 if installed in EXECUTABLE_FILES else 0o644
+        if installed.is_relative_to(APP / 'payload'):
+            mode = manifest[installed.relative_to(APP / 'payload').as_posix()]['mode']
+        return {'sha256': digest(source), 'mode': mode}
+
+    files = {}
+    for source in source_inventory():
+        installed = installed_path(source)
+        files[installed.relative_to(APP).as_posix()] = record(ROOT / source, installed)
+    for installed, source in extra_sources().items():
+        files[installed.relative_to(APP).as_posix()] = record(source, installed)
+    files[SD_BOOTSTRAP_ADMISSION.relative_to(APP).as_posix()] = {
+        'sha256': hashlib.sha256(sd_bootstrap_admission().encode('ascii')).hexdigest(),
+        'mode': 0o644,
+    }
+    external = {}
+    for installed, content in generated_files(version).items():
+        if installed == Path('DEBIAN/control'):
+            continue
+        require(not installed.is_relative_to(APP), 'Unexpected generated product member')
+        external[installed.as_posix()] = {
+            'sha256': hashlib.sha256(content.encode('utf-8')).hexdigest(),
+            'mode': 0o755 if installed in EXECUTABLE_FILES else 0o644,
+        }
+    value = {'schema': 2,
+             'identity': {'schema': 1, 'product': 'cloudstick-installer',
+                          'version': version, 'architecture': 'all',
+                          'source_commit': source_commit},
+             'files': files, 'external_files': external}
+    return json.dumps(value, sort_keys=True, separators=(',', ':'),
+                      ensure_ascii=True, allow_nan=False)
+
+
 def stage(destination, version=VERSION):
     validate_version(version)
     destination = Path(destination)
@@ -149,6 +212,8 @@ def stage(destination, version=VERSION):
         target.parent.mkdir(parents=True, exist_ok=True)
         require(not target.exists(), 'Generated file collides with source: ' + str(relative))
         target.write_text(content)
+    (destination / SD_BOOTSTRAP_ADMISSION).write_text(sd_bootstrap_admission(), encoding='ascii')
+    (destination / SD_ADMISSION).write_text(sd_admission(version), encoding='ascii')
     manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
     for path in destination.rglob('*'):
         path.chmod(0o755 if path.is_dir() else 0o644)
@@ -204,7 +269,8 @@ def verify(package, version=VERSION, qt_python=None):
         expected = {installed_path(relative): ROOT / relative for relative in inventory}
         expected.update(extra_sources())
         generated = generated_files(version)
-        expected_paths = set(expected) | (set(generated) - {Path('DEBIAN/control')})
+        expected_paths = set(expected) | (set(generated) - {Path('DEBIAN/control')}) | {
+            SD_ADMISSION, SD_BOOTSTRAP_ADMISSION}
         actual = {path.relative_to(extracted) for path in extracted.rglob('*') if path.is_file()}
         require(actual == expected_paths, 'Exact package inventory mismatch')
         manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
@@ -216,11 +282,16 @@ def verify(package, version=VERSION, qt_python=None):
         for relative, content in generated.items():
             target = control / 'control' if relative == Path('DEBIAN/control') else extracted / relative
             require(target.read_text() == content, 'Generated entry mismatch: ' + str(relative))
+        require((extracted / SD_ADMISSION).read_text() == sd_admission(version),
+                'Nonrecursive SD admission mismatch')
+        require((extracted / SD_BOOTSTRAP_ADMISSION).read_text() == sd_bootstrap_admission(),
+                'Native bootstrap admission mismatch')
         verify_modes(extracted, manifest)
         app = extracted / APP
         require(command('/usr/bin/python3', '-I', '-B', str(app / 'install.py'),
                         'verify').startswith('PASS:'), 'Packaged payload verification failed')
-        for subcommand in (None, 'plan', 'verify-release', 'stage-release', 'status'):
+        for subcommand in (None, 'plan', 'verify-release', 'stage-release', 'status',
+                           'sd-discover', 'sd-inspect', 'sd-plan', 'sd-apply'):
             arguments = [] if subcommand is None else [subcommand]
             help_text = command('/usr/bin/python3', '-I', '-B',
                                 str(app / 'setup_entry.py'), *arguments, '--help')

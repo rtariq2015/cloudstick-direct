@@ -20,6 +20,42 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE / "agent"))
 sys.path.insert(0, str(BASE / "setup"))
 
+# New root admission happens before importing sibling product modules. Normal
+# planning and the existing physical-console entry points retain their behavior.
+if (__name__ == "__main__" and sys.argv[1:2] in
+        (["sd-apply"], ["sd-inspect"], ["sd-plan"])):
+    try:
+        _app = Path("/usr/lib/cloudstick-installer")
+        if (os.geteuid() != 0 or not sys.flags.isolated or BASE != _app
+                or Path(__file__).absolute() != _app / "setup/unified_install.py"):
+            raise RuntimeError("Installed isolated administrator helper required")
+        for _path in (Path("/"), Path("/usr"), Path("/usr/lib"), _app, _app / "setup"):
+            _info = _path.lstat()
+            if not stat.S_ISDIR(_info.st_mode) or _info.st_uid != 0 or _info.st_mode & 0o022:
+                raise RuntimeError("Unsafe installed helper ancestry")
+        _info = (_app / "setup/privileged_helper.py").lstat()
+        if (not stat.S_ISREG(_info.st_mode) or _info.st_uid != 0
+                or _info.st_nlink != 1 or _info.st_mode & 0o022):
+            raise RuntimeError("Unsafe installed verifier")
+        # Validate the WHOLE installed tree before loading even the verifier.
+        def _walk_error(error):
+            raise RuntimeError("Trusted tree traversal failed") from error
+        for _directory, _dirs, _files in os.walk(_app, followlinks=False, onerror=_walk_error):
+            for _name in _dirs + _files:
+                _entry = Path(_directory) / _name
+                _meta = _entry.lstat()
+                _isdir = _name in _dirs
+                if (not (stat.S_ISDIR(_meta.st_mode) if _isdir else stat.S_ISREG(_meta.st_mode))
+                        or _meta.st_uid != 0 or _meta.st_mode & 0o022
+                        or not _isdir and _meta.st_nlink != 1):
+                    raise RuntimeError("Unsafe installed tree")
+        from privileged_helper import verify_trusted_tree as _verify_sd_tree
+        _verify_sd_tree()
+    except (OSError, RuntimeError):
+        print(json.dumps({"status": "REJECTED", "error": "Installed administrator SD helper required",
+                          "error_code": "REQUEST_REJECTED", "installation_performed": False}))
+        raise SystemExit(1) from None
+
 from github_release import GitHubRejected, GitHubReleases
 from installation_plan import InstallationPlan
 from local_install import installation_stages
@@ -29,6 +65,7 @@ from release_auth import stage_authenticated_release, verify_release
 from release_checksum import verify_checksum_release
 
 MAX_REQUEST = 16384
+SD_MAX_REQUEST = 1048576  # Bounded schema2 staging plan; no embedded payload or archive.
 HELPER = ["/usr/bin/python3", "-I", "-B",
           "/usr/lib/cloudstick-installer/setup/privileged_helper.py"]
 PLAN_FIELDS = frozenset({
@@ -46,9 +83,9 @@ def unique_fields(pairs):
     return result
 
 
-def read_request(stream):
-    raw = stream.read(MAX_REQUEST + 1)
-    if not raw or len(raw) > MAX_REQUEST:
+def read_request(stream, limit=MAX_REQUEST):
+    raw = stream.read(limit + 1)
+    if not raw or len(raw) > limit:
         raise ValueError("Invalid request size")
     return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
 
@@ -251,6 +288,8 @@ def main(argv=None):
     parser = JsonParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True, parser_class=JsonParser)
     sub.add_parser("plan")
+    for name in ("sd-discover", "sd-inspect", "sd-plan", "sd-apply"):
+        sub.add_parser(name)
     status = sub.add_parser("status")
     status.add_argument("--checkpoint-dir", required=True)
     for name in ("verify-release", "stage-release"):
@@ -278,7 +317,19 @@ def main(argv=None):
                           "installation_performed": False}))
         return 2
     try:
-        if args.command == "plan":
+        if args.command.startswith("sd-"):
+            import sd_install
+            request = read_request(sys.stdin.buffer, SD_MAX_REQUEST)
+            if args.command == "sd-discover":
+                if type(request) is not dict or request:
+                    raise ValueError("Invalid discovery request")
+                result = sd_install.discover()
+            else:
+                handler = {"sd-inspect": sd_install.inspect,
+                           "sd-plan": sd_install.plan_request,
+                           "sd-apply": sd_install.apply_request}[args.command]
+                result = handler(request)
+        elif args.command == "plan":
             result = plan_request(read_request(sys.stdin.buffer))
         elif args.command == "status":
             result = local_status(args.checkpoint_dir)
