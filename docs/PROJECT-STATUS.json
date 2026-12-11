@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T20:33:49.557287Z",
+  "updated_at": "2026-12-11T21:07:00.600042Z",
   "development": {
-    "milestone": "Owner physical first-boot setup exited0 \u2014 actual functionality checks next",
-    "overall_status": "Owner physical console photos show the prepared test Pi one-use setup process exited0/SUCCESS and finished successfully; inactive(dead) follows its one-time execution. Maintenance account creation is visible. This establishes the observed service outcome, not complete hardware/application acceptance. Protected commission receipt not independently inspected; USB, website/login/downloads, account/cloud, reboot persistence and resource checks remain pending. No coordinator Pi connection or installer replay. Prior preparation/readback/eject evidence and non-green tests retained.",
+    "milestone": "Fresh-Pi qualification \u2014 website login, Tailscale and USB write/readback passed",
+    "overall_status": "Actual first-boot service exit0 observed. Website unauthenticated401 and authenticated200 reported; owner sees page and12/17overviewchecks. Approved Tailscale sign-in succeeded, followed by one direct Tailscale probe and one normal ICMP packet through its address; same-LAN only. Actual16GiB virtual USB exposed; one58byte synthetic file written/read back with matching SHA256 and volume safely unmounted. Test-procedure root/share path error corrected1/2 by moving the same file, without source changes or extra files. Website search/download integrity, Filen/cloud, selected remote website, reboot/interruption persistence and resources remain pending. No complete product/hardware/cloud acceptance or original-device change.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Verify actual local website challenge and authenticated behavior; continue approved fresh-test functionality qualification within effect boundaries."
+      "Owner disconnects test USB data and downloads exact synthetic file from website; compare downloaded checksum."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -976,13 +976,13 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Exact R2 card preparation completed1/1 and verified/ejected; no replay. Owner physical reinsertion/power-on handoff required.",
-      "Account sign-in/activation, cloud uploads/public exposure and further live qualification retain separate exact authorization boundaries."
+      "Synthetic normal USB/website testing remains within approved Phase2; no format/overwrite/image or original-device operation.",
+      "Filen account/activation/cloud transfer, remote website exposure and bounded interruption/reboot effects retain their separate exact approval boundaries."
     ],
-    "next_action": "On the test Pi run curl -i http://127.0.0.1:8091/ and share the response. Expected unauthenticated401 is an initial challenge check, not full website acceptance. No restart/reinstall.",
-    "suggested_owner_prompt": "Here is the test Pi local website response; continue qualification.",
+    "next_action": "With test USB safely unmounted, disconnect data while leaving Pi powered. In website Files refresh/search CloudStick-Test.txt and download it; verify exact58bytes/SHA256 before advancing.",
+    "suggested_owner_prompt": "The synthetic website file downloaded; verify its checksum and continue the bounded qualification checklist.",
     "pi_modified": true,
-    "pi_activity": "Owner booted the prepared test card and supplied physical service-status photos showing native setup exit0 and maintenance account creation. No coordinator SSH/live operation. Original working card remains excluded.",
+    "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -5705,8 +5705,8 @@
       "current_card_limit": "Known inert candidate3 installer path is rejected by current fresh-path guard; no upgrade/removal/overwrite exception implemented."
     },
     "sd_native_preparation": {
-      "status": "OWNER_PHOTO_NATIVE_SETUP_EXIT0_FUNCTIONAL_QUALIFICATION_PENDING",
-      "observed_report_time_utc": "2026-12-11T20:33:49.557287Z",
+      "status": "FUNCTIONAL_QUALIFICATION_WEB_LOGIN_TAILSCALE_USB_WRITE_READBACK_PASSED",
+      "observed_report_time_utc": "2026-12-11T21:07:00.600042Z",
       "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
       "release": {
@@ -5817,11 +5817,13 @@
         "helper_installed": true,
         "card_prepared": true,
         "native_boot_executed": "Owner physical photo shows setup process executed and exited0; no independent target read",
-        "cloud_operations": false,
+        "cloud_operations": "Approved Tailscale account sign-in only; no Filen backup data transfer",
         "original_working_card_modified": false,
-        "main_merge": false
+        "main_merge": false,
+        "tailscale_account_sign_in": true,
+        "filen_backup_transfer": false
       },
-      "remaining_essential_boundary": "Read-only local website challenge check on test Pi, then authenticated functional qualification. Do not replay installer from service success alone; account/cloud effects remain separately gated.",
+      "remaining_essential_boundary": "With test USB safely unmounted, disconnect data while leaving Pi powered. In website Files refresh/search CloudStick-Test.txt and download it; verify exact58bytes/SHA256 before advancing.",
       "guide": "docs/SD-CARD-INSTALLATION.md",
       "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
       "actual_execution": {
@@ -5919,6 +5921,60 @@
         "duration": "unknown; clock timestamps not used as elapsed time",
         "commission_receipt": "not independently inspected",
         "functional_checks": "USB/website/authentication/downloads/Filen/Tailscale/reboot/resource verification pending"
+      },
+      "functional_qualification": {
+        "website": {
+          "unauthenticated": 401,
+          "authenticated": 200,
+          "authenticated_evidence": "Owner-pasted Pi curl result and reported laptop browser page loaded; no passwords retained",
+          "overview": "Owner reports12/17checks; service checks are not complete functional acceptance",
+          "browser_content_inspection": "Brave accessibility tree unavailable; no automated visual pass"
+        },
+        "tailscale": {
+          "login": "Owner executed approved bounded sign-in and reported Success",
+          "self_status": "Owner reports test node signed in",
+          "same_lan_discovery_probe": {
+            "sent": 1,
+            "reply": 1,
+            "exit": 0
+          },
+          "normal_icmp_through_tailscale_address": {
+            "sent": 1,
+            "reply": 1,
+            "exit": 0
+          },
+          "off_lan_or_website_over_tailscale": "not yet tested",
+          "public_serve_funnel": "not enabled",
+          "dns_route_acceptance_tailscale_ssh": "left disabled"
+        },
+        "usb": {
+          "evidence_class": "Actual laptop selected fresh-Pi USB gadget filesystem test",
+          "capacity_bytes": 17179869184,
+          "filesystem": "vfat",
+          "relative_file": "qualification/CloudStick-Test.txt",
+          "bytes": 58,
+          "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+          "files_created": 1,
+          "write_readback": "PASS",
+          "safe_unmount": "PASS verified mount absence",
+          "overwrite": false,
+          "format": false,
+          "direct_backing_image_access": false,
+          "procedure_correction": {
+            "used": 1,
+            "maximum": 2,
+            "issue": "Test file initially placed at USB root outside website shared folder",
+            "resolution": "Moved same verified file into existing qualification folder with no-clobber; safely unmounted again. No source correction or extra file creation."
+          },
+          "website_search_download_hash": "pending"
+        },
+        "optional_timers": "Guardian/HTTPS clock timers deliberately unenabled by native commissioning; no functional failure established",
+        "remaining_groups": [
+          "Finish synthetic USB-to-website search/download/hash round trip",
+          "Native Filen account/setup and independently verified automatic backup to separate test folder",
+          "Selected remote website access",
+          "One bounded reboot/short interruption recovery with persistence and resource checks"
+        ]
       }
     }
   },

@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-11T21:07:00.600042Z — Website login, Tailscale and USB write/readback passed
+
+Owner verified website401/200login and reported the page/overview visible. The
+approved test-node Tailscale sign-in succeeded; one discovery probe and one normal
+ICMP packet passed on the same LAN. The actual16GiB USB gadget accepted one58byte
+synthetic file with exact readback hash and verified safe unmount. A coordinator
+test-procedure location error was corrected1/2 by moving that same file into the
+existing qualification folder, no source change or additional file. Website search/
+download integrity and Filen/cloud/remote-site/reboot/interruption/resources remain
+pending. Optional timers remain intentionally off; original device unchanged.
+
 ## 2026-12-11T20:33:49.557287Z — Owner physical first-boot service outcome observed
 
 Two owner-supplied console photos show the prepared test Pi one-use setup

@@ -1,6 +1,6 @@
 {
-  "status": "OWNER_PHOTO_NATIVE_SETUP_EXIT0_FUNCTIONAL_QUALIFICATION_PENDING",
-  "observed_report_time_utc": "2026-12-11T20:33:49.557287Z",
+  "status": "FUNCTIONAL_QUALIFICATION_WEB_LOGIN_TAILSCALE_USB_WRITE_READBACK_PASSED",
+  "observed_report_time_utc": "2026-12-11T21:07:00.600042Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -111,11 +111,13 @@
     "helper_installed": true,
     "card_prepared": true,
     "native_boot_executed": "Owner physical photo shows setup process executed and exited0; no independent target read",
-    "cloud_operations": false,
+    "cloud_operations": "Approved Tailscale account sign-in only; no Filen backup data transfer",
     "original_working_card_modified": false,
-    "main_merge": false
+    "main_merge": false,
+    "tailscale_account_sign_in": true,
+    "filen_backup_transfer": false
   },
-  "remaining_essential_boundary": "Read-only local website challenge check on test Pi, then authenticated functional qualification. Do not replay installer from service success alone; account/cloud effects remain separately gated.",
+  "remaining_essential_boundary": "With test USB safely unmounted, disconnect data while leaving Pi powered. In website Files refresh/search CloudStick-Test.txt and download it; verify exact58bytes/SHA256 before advancing.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
   "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
   "actual_execution": {
@@ -213,5 +215,59 @@
     "duration": "unknown; clock timestamps not used as elapsed time",
     "commission_receipt": "not independently inspected",
     "functional_checks": "USB/website/authentication/downloads/Filen/Tailscale/reboot/resource verification pending"
+  },
+  "functional_qualification": {
+    "website": {
+      "unauthenticated": 401,
+      "authenticated": 200,
+      "authenticated_evidence": "Owner-pasted Pi curl result and reported laptop browser page loaded; no passwords retained",
+      "overview": "Owner reports12/17checks; service checks are not complete functional acceptance",
+      "browser_content_inspection": "Brave accessibility tree unavailable; no automated visual pass"
+    },
+    "tailscale": {
+      "login": "Owner executed approved bounded sign-in and reported Success",
+      "self_status": "Owner reports test node signed in",
+      "same_lan_discovery_probe": {
+        "sent": 1,
+        "reply": 1,
+        "exit": 0
+      },
+      "normal_icmp_through_tailscale_address": {
+        "sent": 1,
+        "reply": 1,
+        "exit": 0
+      },
+      "off_lan_or_website_over_tailscale": "not yet tested",
+      "public_serve_funnel": "not enabled",
+      "dns_route_acceptance_tailscale_ssh": "left disabled"
+    },
+    "usb": {
+      "evidence_class": "Actual laptop selected fresh-Pi USB gadget filesystem test",
+      "capacity_bytes": 17179869184,
+      "filesystem": "vfat",
+      "relative_file": "qualification/CloudStick-Test.txt",
+      "bytes": 58,
+      "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "files_created": 1,
+      "write_readback": "PASS",
+      "safe_unmount": "PASS verified mount absence",
+      "overwrite": false,
+      "format": false,
+      "direct_backing_image_access": false,
+      "procedure_correction": {
+        "used": 1,
+        "maximum": 2,
+        "issue": "Test file initially placed at USB root outside website shared folder",
+        "resolution": "Moved same verified file into existing qualification folder with no-clobber; safely unmounted again. No source correction or extra file creation."
+      },
+      "website_search_download_hash": "pending"
+    },
+    "optional_timers": "Guardian/HTTPS clock timers deliberately unenabled by native commissioning; no functional failure established",
+    "remaining_groups": [
+      "Finish synthetic USB-to-website search/download/hash round trip",
+      "Native Filen account/setup and independently verified automatic backup to separate test folder",
+      "Selected remote website access",
+      "One bounded reboot/short interruption recovery with persistence and resource checks"
+    ]
   }
 }
