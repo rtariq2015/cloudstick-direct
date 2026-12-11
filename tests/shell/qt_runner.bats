@@ -2,8 +2,10 @@
 
 setup() {
     export QT_CASE_DIR="$BATS_TEST_TMPDIR/case"
-    mkdir -p "$QT_CASE_DIR/installer/manager" "$QT_CASE_DIR/bin"
+    mkdir -p "$QT_CASE_DIR/installer/manager" "$QT_CASE_DIR/bin" "$QT_CASE_DIR/tests"
     printf '%s\n' '# synthetic test placeholder' > "$QT_CASE_DIR/installer/manager/test_qt_manager_fixture.py"
+    printf '%s\n' '# synthetic installation test placeholder' > "$QT_CASE_DIR/installer/manager/test_qt_installation.py"
+    printf '%s\n' '# synthetic package test placeholder' > "$QT_CASE_DIR/tests/test_unified_package.py"
     /usr/bin/python3 -c 'from pathlib import Path; import sys; source=Path(sys.argv[1]).read_text(); start=source.index("echo \"===== QT MANAGER FUNCTIONAL AND GRAPHICAL INTEGRATION =====\""); stop=source.index("echo \"===== GIT VALIDATION =====\"",start); Path(sys.argv[2]).write_text("set -euo pipefail\nOPTIONAL_SKIPS=0\nrun_gui_test() { printf \"%s\\n\" \"$*\" >> \"$QT_CASE_DIR/gui-calls\"; \"$@\"; }\n"+source[start:stop]+"printf \"SKIPS=%s\\n\" \"$OPTIONAL_SKIPS\"\n")' "$BATS_TEST_DIRNAME/../../installer/setup/test_all.sh" "$QT_CASE_DIR/runner.sh"
     printf '%s\n' '#!/bin/sh' 'if [ "$2" = "-c" ]; then case "$3" in *QtWebEngineQuick*) exit "${QT_WEBENGINE_RC:-0}" ;; *paramiko*) exit "${QT_SFTP_RC:-0}" ;; *) exit "${QT_PROBE_RC:-0}" ;; esac; fi' 'printf "%s\n" "$*" >> "$QT_CASE_DIR/calls"' 'case "$*" in *test_qt_terminal.py*) exit "${QT_TERMINAL_RC:-0}" ;; *test_sftp_policy.py*) exit "${QT_SFTP_TEST_RC:-0}" ;; *test_qt_files.py*) exit "${QT_FILES_RC:-0}" ;; *) exit "${QT_RUN_RC:-0}" ;; esac' > "$QT_CASE_DIR/bin/qt-python"
     chmod 700 "$QT_CASE_DIR/bin/qt-python"
@@ -15,7 +17,7 @@ setup() {
     run env CLOUDSTICK_QT_PYTHON="$QT_CASE_DIR/bin/qt-python" bash runner.sh
     [ "$status" -eq 0 ]
     [[ "$output" == *"SKIPS=0"* ]]
-    [ "$(wc -l < calls)" -eq 11 ]
+    [ "$(wc -l < calls)" -eq 12 ]
     [[ "$(cat calls)" == *"installer/manager/test_qt_manager_fixture.py"* ]]
     [[ "$(cat calls)" == *"installer/manager/test_qt_terminal.py"* ]]
     [[ "$(cat calls)" == *"installer/manager/test_qt_terminal_e2e.py"* ]]
@@ -59,7 +61,7 @@ setup() {
     [ "$status" -eq 0 ]
     [[ "$output" == *"Approved Qt WebEngine/WebChannel environment unavailable"* ]]
     [[ "$output" == *"SKIPS=1"* ]]
-    [ "$(wc -l < calls)" -eq 9 ]
+    [ "$(wc -l < calls)" -eq 10 ]
     [[ "$(cat gui-calls)" != *"CLOUDSTICK_REAL_TERMINAL_QT=1"* ]]
 }
 
@@ -74,7 +76,7 @@ setup() {
     [ "$status" -eq 0 ]
     [[ "$output" == *"Approved SFTP runtime unavailable; no packages installed"* ]]
     [[ "$output" == *"SKIPS=1"* ]]
-    [ "$(wc -l < calls)" -eq 3 ]
+    [ "$(wc -l < calls)" -eq 4 ]
     [[ "$(cat calls)" != *"test_sftp_"* ]]
     [[ "$(cat calls)" != *"test_qt_files"* ]]
 }

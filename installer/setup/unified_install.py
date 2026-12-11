@@ -6,6 +6,7 @@ physical-console helper. This module never executes them or opens a terminal.
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -19,11 +20,13 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE / "agent"))
 sys.path.insert(0, str(BASE / "setup"))
 
+from github_release import GitHubRejected, GitHubReleases
 from installation_plan import InstallationPlan
 from local_install import installation_stages
 from package_staging import PackageStaging
 from recovery import RecoveryBlocked, load_checkpoint, recovery_status
 from release_auth import stage_authenticated_release, verify_release
+from release_checksum import verify_checksum_release
 
 MAX_REQUEST = 16384
 HELPER = ["/usr/bin/python3", "-I", "-B",
@@ -53,7 +56,7 @@ def read_request(stream):
 def plan_request(request):
     """Pure planning: no host discovery, network, writes or command execution."""
     if (type(request) is not dict or not PLAN_FIELDS <= request.keys()
-            or request.keys() - PLAN_FIELDS - {"device_label", "capacity_gib"}):
+            or request.keys() - PLAN_FIELDS - {"device_label", "capacity_gib", "verification_method"}):
         raise ValueError("Invalid plan fields")
     # InstallationPlan validates values; explicit types cover disabled fields too.
     for key in PLAN_FIELDS - {"enable_filen", "enable_tailscale"}:
@@ -67,10 +70,18 @@ def plan_request(request):
         raise ValueError("Invalid descriptive device label")
     if type(capacity) is not int or capacity != 16:
         raise ValueError("Only 16 GiB is supported")
+    method = request.get("verification_method", "publisher-signature")
+    if method not in ("sha256", "publisher-signature"):
+        raise ValueError("Invalid verification method")
     settings = {**asdict(plan), "device_label": label, "capacity_gib": capacity}
     canonical = json.dumps({"schema": 1, "installation_plan_digest": plan.digest(),
                             "device_label": label, "capacity_gib": capacity},
                            sort_keys=True, separators=(",", ":"))
+    if "verification_method" in request:
+        settings["verification_method"] = method
+        canonical = json.dumps({"legacy_plan": json.loads(canonical),
+                                "verification_method": method},
+                               sort_keys=True, separators=(",", ":"))
     stages = []
 
     def add(identifier, title, detail, operation=None, args=()):
@@ -78,11 +89,16 @@ def plan_request(request):
                        "argv": HELPER + [operation, *args] if operation else [],
                        "requires_human": True, "detail": detail})
 
+    package_detail = (
+        "Select an explicit published GitHub release or local canonical checksum candidate; "
+        "verify SHA256 and stage that exact package. SHA256 provides integrity against the "
+        "selected metadata, not independent publisher authentication."
+        if method == "sha256" else
+        "Independently trust the release signing public key; verify and stage the signed package.")
     add("bootstrap", "Prepare fresh Pi and verified package",
-        "Use Raspberry Pi Imager or the physical console for OS, WiFi, user and "
-        "hostname. Independently trust the release signing public key; verify and "
-        "stage the signed package with this CLI. Separately approve and install "
-        "that exact verified package on a fresh Pi; no automatic root bootstrap.")
+        "Use Raspberry Pi Imager or the physical console for OS, WiFi, user and hostname. "
+        + package_detail + " Separately approve and install that exact verified package on a "
+        "fresh Pi; no automatic root bootstrap.")
     add("usb_boot", "Configure USB boot", "Existing console boot guard applies; "
         "separate root/physical-console approval and detached USB are required.",
         "configure-usb-boot")
@@ -103,13 +119,20 @@ def plan_request(request):
         "install-core", ("--shared-folder", plan.shared_folder, "--tailscale-mode", mode))
     if plan.enable_filen:
         add("configure_filen", "Configure Filen", "Separate installation/account "
-            "approval required; destination is not a credential.",
+            "approval required; preserve existing credentials. Backup source remains the whole "
+            "/mnt/cloudstick_ro; destination is the validated chosen cloud path, not a "
+            "credential or proof of account correctness/cloud-folder creation.",
             "configure-filen", ("--shared-folder", plan.filen_destination))
         add("authenticate_filen", "Authenticate Filen", "Authenticate only using "
-            "the existing physical-console flow; never enter credentials in JSON.",
+            "the existing physical-console flow, CONDITIONAL only when sign-in was deferred "
+            "during configure-filen. Skip when already signed in; never overwrite existing "
+            "credentials or enter them in JSON.",
             "authenticate-filen")
         add("activate_filen", "Activate Filen", "Separate cloud activation approval "
-            "and existing commissioned/detached-source checks apply.", "activate-filen")
+            "and existing commissioned/detached-source checks apply. Active service is distinct "
+            "from verified backup transfer; independently verify a synthetic transfer with "
+            "separate approval.", "activate-filen")
+        stages[-2]["condition"] = "sign-in-deferred-during-configure-filen"
     if plan.enable_tailscale:
         add("activate_funnel", "Activate Tailscale Funnel", "Separate public Funnel "
             "approval required after account connection and commissioning.", "activate-funnel")
@@ -124,9 +147,12 @@ def plan_request(request):
         "Return to Manager after verification; hardware qualification remains separate.")
     return {
         "status": "PLAN_READY", "plan_digest": hashlib.sha256(canonical.encode()).hexdigest(),
+        "verification_method": method,
         "release_sha256": plan.release_sha256, "settings": settings, "stages": stages,
         "prerequisites": [
-            "Fresh supported Raspberry Pi and independently authenticated package.",
+            ("Fresh supported Raspberry Pi and selected GitHub/checksum candidate verified and staged."
+             if method == "sha256" else
+             "Fresh supported Raspberry Pi and independently authenticated package."),
             "Existing installed root-owned trusted helper; direct fresh physical console.",
             "Separate root, detachment, dependency, account and Funnel approvals as applicable.",
             "WiFi/user/hostname configured using Imager or manual NetworkManager.",
@@ -137,7 +163,9 @@ def plan_request(request):
             "Only the existing fixed 16 GiB USB image is supported.",
             ("Laptop, SSH and graphical pseudo-consoles do not qualify as physical console; "
              "opening a terminal grants no approval."),
-            "No permanent production signer is configured; trust is explicit external input.",
+            ("SHA256 is integrity against selected metadata, not independent publisher proof."
+             if method == "sha256" else
+             "No permanent production signer is configured; trust is explicit external input."),
         ],
         "installation_performed": False, "physical_console_required": True,
         "remote_privileged_installation": False,
@@ -232,10 +260,21 @@ def main(argv=None):
             release.add_argument("--" + flag, required=True)
         if name == "stage-release":
             release.add_argument("--staging-dir", required=True)
+    for name in ("verify-checksum-release", "stage-checksum-release"):
+        release = sub.add_parser(name)
+        release.add_argument("--package", required=True)
+        release.add_argument("--manifest", required=True)
+        if name == "stage-checksum-release":
+            release.add_argument("--staging-dir", required=True)
+    sub.add_parser("list-github-releases")
+    resolve = sub.add_parser("resolve-github-release")
+    resolve.add_argument("--release-id", required=True, type=int)
+    fetch = sub.add_parser("fetch-stage-github-release")
+    fetch.add_argument("--staging-dir", required=True)
     try:
         args = parser.parse_args(argv)
     except ValueError:
-        print(json.dumps({"status": "REJECTED", "error": "Invalid CLI arguments",
+        print(json.dumps({"status": "REJECTED", "error": "Invalid CLI arguments", "error_code": "INVALID_ARGUMENTS",
                           "installation_performed": False}))
         return 2
     try:
@@ -243,11 +282,28 @@ def main(argv=None):
             result = plan_request(read_request(sys.stdin.buffer))
         elif args.command == "status":
             result = local_status(args.checkpoint_dir)
+        elif args.command in ("verify-checksum-release", "stage-checksum-release"):
+            raw = read_bounded_file(args.manifest, 8192)
+            result = verify_checksum_release(args.package, raw)
+            if args.command == "stage-checksum-release":
+                result = verify_checksum_release(args.package, raw, PackageStaging(args.staging_dir))
+        elif args.command == "list-github-releases":
+            result = GitHubReleases().list_releases()
+        elif args.command == "resolve-github-release":
+            result = {"status": "RELEASE_RESOLVED",
+                      "descriptor": GitHubReleases().resolve(args.release_id)}
+        elif args.command == "fetch-stage-github-release":
+            request = read_request(sys.stdin.buffer)
+            if type(request) is not dict or set(request) != {"descriptor"}:
+                raise ValueError("Invalid descriptor request")
+            result = GitHubReleases().fetch_stage(request["descriptor"], args.staging_dir)
         else:
             result = release_request(args)
-    except (OSError, ValueError, TypeError, RuntimeError, KeyboardInterrupt):
+    except (OSError, ValueError, TypeError, RuntimeError, KeyboardInterrupt,
+            RecursionError, http.client.HTTPException) as error:
         # Never reflect untrusted request values, credentials, paths or tool output.
         print(json.dumps({"status": "REJECTED", "error": "Request rejected; no installation performed",
+                          "error_code": error.code if isinstance(error, GitHubRejected) else "REQUEST_REJECTED",
                           "installation_performed": False}))
         return 1
     print(json.dumps(result, sort_keys=True, allow_nan=False))

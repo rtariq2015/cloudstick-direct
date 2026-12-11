@@ -1,5 +1,27 @@
 # CloudStick Direct Unified Installer
 
+## December 11, 2026 — Simple public installer candidate
+
+The normal installation workflow now uses a selected CloudStick GitHub release
+and SHA-256 manifest, with a local-candidate path for qualification. Publisher
+signing keys and publisher Filen backups are not normal-user prerequisites.
+The owner explicitly accepted the reduced independent publisher assurance.
+Advanced signature verification and signed privileged-agent contracts remain.
+
+The Qt workflow guides package selection, device review, preferences, protected
+console actions, native Pi Filen sign-in/activation and final verification.
+Filen backup retains its validated cloud destination and read-only USB source,
+independent of the website. Configuration or service activation is not proof of
+a completed cloud transfer.
+
+Installation effects still require the existing installed trusted helper,
+physical console, root approval, fresh host, detached USB and checkpoints.
+The graphical preparation workflow does not execute privileged installation or
+certify a remote Pi. No physical installation is claimed. No GitHub Release is
+published automatically. Test/build/review evidence and remaining boundaries are
+reported in the public project status and simple-installer qualification report;
+local simulations must never be reported as hardware acceptance.
+
 ## 2026-12-10T22:36:21.512441Z — Bounded SFTP passed; unified installer is next priority
 
 The one additional approved read-only Qt SFTP attempt passed in6.36seconds.

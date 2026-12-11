@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.6.0~candidate1'
+VERSION = '0.6.0+candidate2'
 APP = Path('usr/lib/cloudstick-installer')
 COMPONENTS = ('setup', 'manager', 'agent')
 

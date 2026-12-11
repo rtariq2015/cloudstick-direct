@@ -68,6 +68,15 @@ python3 -B installer/setup/wizard.py --self-test
 echo "===== UNIFIED INSTALLATION PLAN AND AUTHENTICATED STAGING ====="
 python3 -B installer/setup/test_unified_install.py
 
+echo "===== SIMPLE CHECKSUM RELEASES AND FIXED GITHUB DOWNLOADS ====="
+python3 -B installer/agent/test_release_checksum.py
+python3 -B installer/agent/test_github_release.py
+python3 -B installer/setup/test_unified_checksum.py
+
+echo "===== SIMPLE INSTALLED PACKAGE CHECKSUM WORKFLOW ====="
+python3 -B tests/test_simple_installer_package.py
+python3 -B tests/test_simple_installer_https.py
+
 echo "===== COMPATIBILITY ====="
 python3 -B installer/setup/engine.py self-test
 
