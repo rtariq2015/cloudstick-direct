@@ -1,6 +1,6 @@
 {
-  "status": "ACTUAL_TEST_CARD_PREPARED_READBACK_PASS_SAFE_EJECT_VERIFIED",
-  "observed_report_time_utc": "2026-12-11T20:09:02.999069Z",
+  "status": "OWNER_PHOTO_NATIVE_SETUP_EXIT0_FUNCTIONAL_QUALIFICATION_PENDING",
+  "observed_report_time_utc": "2026-12-11T20:33:49.557287Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -110,12 +110,12 @@
     "new_system_dependencies": 0,
     "helper_installed": true,
     "card_prepared": true,
-    "native_boot_executed": false,
+    "native_boot_executed": "Owner physical photo shows setup process executed and exited0; no independent target read",
     "cloud_operations": false,
     "original_working_card_modified": false,
     "main_merge": false
   },
-  "remaining_essential_boundary": "Owner inserts safely ejected card into powered-off test Pi, original card separate, USB data detached, then powers on. Observe actual one-use native result before claiming physical installation. Account/cloud actions remain separate.",
+  "remaining_essential_boundary": "Read-only local website challenge check on test Pi, then authenticated functional qualification. Do not replay installer from service success alone; account/cloud effects remain separately gated.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
   "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
   "actual_execution": {
@@ -201,5 +201,17 @@
     "exit": 0,
     "reviewed_candidate_base": "75260cdf09d51f132122d7bdad069162888a2a72",
     "limits": "Pinned public report and supplied local receipts/readback verifier only; no target reobservation, screenshots, native/physical/whole-system acceptance. Pending-review placeholders synchronized after completion."
+  },
+  "owner_first_boot_observation": {
+    "observed_at": "2026-12-11T20:33:49.557287Z",
+    "evidence_class": "Owner-supplied physical console photos; no coordinator Pi connection",
+    "unit": "cloudstick-sd-finalize.service",
+    "process_exit": "0/SUCCESS",
+    "post_run_state": "inactive(dead)",
+    "finished_successfully_visible": true,
+    "maintenance_account_creation_visible": true,
+    "duration": "unknown; clock timestamps not used as elapsed time",
+    "commission_receipt": "not independently inspected",
+    "functional_checks": "USB/website/authentication/downloads/Filen/Tailscale/reboot/resource verification pending"
   }
 }

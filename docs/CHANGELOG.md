@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-11T20:33:49.557287Z — Owner physical first-boot service outcome observed
+
+Two owner-supplied console photos show the prepared test Pi one-use setup
+service finished with process exit0/SUCCESS and inactive(dead) afterward.
+Maintenance account creation is visible. This is an owner physical observation,
+not a fresh remote collection or complete installation/functionality acceptance.
+Protected commission receipt remains uninspected; website/authentication, USB,
+Filen/Tailscale/account/cloud, reboot persistence and resource qualification remain.
+Next: one read-only Pi-local website challenge check; no installer replay/restart.
+
 ## 2026-12-11T20:09:02.999069Z — Actual test SD preparation, read-back and safe eject passed
 
 The approved Candidate5 helper prepared the actual test card once through Qt

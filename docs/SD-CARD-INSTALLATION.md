@@ -7,8 +7,9 @@ read back and safely ejected on December 11, 2026. The four bootstrap files, pac
 unit/link, receipts and boot backup/delta matched;157existing Candidate3 files and
 OS/account/package records remained unchanged. Both partitions were verified unmounted.
 
-Physical boot/native installation, hardware/USB/website and account/cloud success
-remain pending. Candidate5 fixes actual PiOS official `.pgp` keyring admission;
+Owner console photos now show physical boot and the one-use native setup process
+exiting0/SUCCESS. The protected completion receipt and actual hardware/USB/website
+and account/cloud functionality remain unverified. Candidate5 fixes actual PiOS official `.pgp` keyring admission;
 independent review accepted this correction scoped. The older Candidate4 release
 remains published; Candidate5 has been built/verified/installed locally, and its
 release asset is not yet published. [Actual evidence and limits](SD-CARD-INSTALLATION.json).

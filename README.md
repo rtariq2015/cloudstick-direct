@@ -14,7 +14,7 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 admission and prepared/read-back/safely ejected one actual test card. Its source
 is published on the development branch; its release asset is not yet published.
 The Candidate4 download above remains historical and may stop on newer OS keyring
-filenames. Physical Pi installation is still pending. [Actual results](docs/SD-CARD-INSTALLATION.json).
+filenames. Owner photos show the native setup service exited0; full physical functionality remains unverified. [Actual results](docs/SD-CARD-INSTALLATION.json).
 
 Candidate4 prepares an SD card with the unchanged verified candidate3 Pi package, preferences and a one-use native startup installer. The Pi performs dependency, storage and service setup after boot. [Graphical SD walkthrough](docs/SD-CARD-INSTALLATION.md). Fresh-card physical qualification is pending; do not use this candidate on an existing working CloudStick.
 
