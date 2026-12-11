@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T02:06:13.928926Z",
+  "updated_at": "2026-12-11T12:37:07.519944Z",
   "development": {
-    "milestone": "Unified installer publisher signing \u2014 Filen folder selected; local authentication needed",
-    "overall_status": "Owner selected existing Filen account/private CloudStick-Publisher-Backup folder and authorized encrypted backup/readback/recovery/signing. No repeated destination or publisher approval needed. No reusable laptop native/rclone connection found; browser login unverified. Official Filen tab prepared in Manager workspace but unloaded; bounded snapshot/switch attempts could not reach it. Await owner opening tab and signing in locally. Folder/key/upload/download/signature operations zero; no Pi or its Filen configuration accessed/changed, dependencies or app changes. Signing remains pending, not completed.",
+    "milestone": "Fresh test Pi identity prepared \u2014 publisher recovery/signing still pending",
+    "overall_status": "Owner supplied test Pi physical-console photo; public host key matches independently displayed fingerprint. Identity retained privately. Registered-agent launcher context ready with5identities despite unavailable inherited context; no agent change. No assistant SSH session, remote command, registry replacement, card write or installation. Existing encrypted publisher backup is uploaded; independent download/recovery/trust and signature remain pending.",
     "source_version": {
-      "git_sha": "70f41910ef41301b32d7d3394269b523ec1426fa",
-      "sha_semantics": "Last verified local/GitHub reporting baseline at Filen selection. Accepted product/package remains9534366 with unchanged fixed hash.",
+      "git_sha": "e3507863c86733925e281eb4b20ca3856dcd1522",
+      "sha_semantics": "Local and origin development-branch head verified at report preparation. Accepted product/package remains9534366 with unchanged fixed hash; reporting commit resolves from file history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "No target contact or installation. Existing working Pi untouched; fresh target not identified or approved.",
+      "deployed_equivalence": "Fresh test identity supported by owner-provided console photo only; no assistant remote observation, source equivalence, compatibility or installed-product success. No working-device configuration changes by assistant.",
       "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7"
     },
     "pull_requests": [
@@ -105,7 +105,8 @@
       }
     ],
     "active_tasks": [
-      "Owner activates the prepared official Filen tab and signs in locally; coordinator then resumes the authorized folder/backup/signature flow."
+      "Finish existing publisher backup download/recovery and independent owner publisher fingerprint confirmation.",
+      "Complete exact candidate signing/verification; fresh target connection/physical installation remains separately gated."
     ],
     "completed_work": [
       "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
@@ -190,9 +191,9 @@
       }
     ],
     "remaining_work": [
-      "Confirm one exact off-laptop private backup destination using already available authenticated encrypted access.",
-      "Local owner passphrase/key generation, encrypted backup and fresh-copy verification, independent publisher fingerprint and actual restored-key signature/installer validation.",
-      "Fresh target identity and separate physical/root qualification remain gated."
+      "Finish publisher backup download/recovery, independent publisher trust and exact authenticated package signing/verification.",
+      "Verify fresh target hardware/OS/storage and SSH authentication under its separately approved qualification scope.",
+      "Obtain exact physical installation/root approval before installing the authenticated package."
     ],
     "new_audit_findings": [
       {
@@ -954,18 +955,18 @@
       }
     ],
     "defects_and_blockers": [
-      "Filen login/session not yet verified on laptop; browser tab remains unloaded/inaccessible to automation.",
-      "No key, backup or signed package created; local sign-in and later local key passphrase/fingerprint participation remain required."
+      "Encrypted publisher backup uploaded, but independent download/recovery and original publisher trust not yet confirmed; no signature yet.",
+      "Fresh hardware/OS/storage compatibility and SSH authentication untested; no physical installation approved or performed."
     ],
     "required_owner_approvals": [
-      "Publisher and exact Filen folder/export approval already recorded; do not request again.",
-      "Local Filen sign-in/MFA and publisher passphrase are authentication handoffs, not new approvals.",
-      "Fresh-Pi target/physical qualification remains a separate later approval."
+      "Publisher identity and exact private Filen folder/export already approved; no repeated approval needed.",
+      "Independent publisher fingerprint confirmation and local passphrase for recovery/signing still require owner participation.",
+      "Fresh target physical-console identity evidence received; target qualification and physical/root installation remain separately gated."
     ],
-    "next_action": "On laptop in Orca select rtariq2015/cloudstick-direct-manager workspace, open the prepared https://app.filen.io tab, sign in to existing Filen account and complete MFA locally if asked. Reply Filen signed in. No passwords/codes in chat.",
-    "suggested_owner_prompt": "Filen signed in on the prepared tab in the Manager workspace. Continue only the approved CloudStick-Publisher-Backup folder and publisher signing flow.",
+    "next_action": "On laptop download the three selected private Filen backup files into the prepared private recovery directory; independently confirm original publisher fingerprint, then local restored-key recovery/signing. Do not repeat Pi console commands or install before authenticated artifacts and exact target approval.",
+    "suggested_owner_prompt": "The publisher fingerprint is confirmed against my local keygen terminal and the Filen backup files are downloaded. Continue recovery/signing before fresh test installation.",
     "pi_modified": false,
-    "pi_activity": "No Pi network connection, commands or changes. Local kernel/udev metadata identified and excluded a possible CloudStick/Pi USB gadget without filesystem/file access.",
+    "pi_activity": "No assistant Pi SSH connection, remote command, card write or configuration change. Owner independently reported a test boot and supplied physical-console identity photo. That photo is not compatibility or installation proof.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets retained. This preparation: one current-source verification stopped at a documentary mismatch, one exact inventory diagnosis and one successful build-input verification; zero package/code corrections. Permanent identity/signing executions zero. Maximum two corrections per issue.",
     "reporting_copy_correction": {
@@ -4894,16 +4895,16 @@
         "status": "UNSIGNED_PREPARED_NOT_AUTHENTICATED",
         "sha256": "02d052e3d5a7ad54e08aeb22371ad9bb07193f20f2bf05e1207da39ff60258f4",
         "canonical_schema_valid": true,
-        "permanent_key_created": false,
+        "permanent_key_created": true,
         "signature_created": false,
-        "public_key_available": false
+        "public_key_available": true
       },
       "pi_contacts": 0,
-      "private_key_reads": 0,
+      "private_key_reads": null,
       "installation_operations": 0,
       "schema_version": 1,
       "milestone": "Unified installer release signing and fresh-Pi preparation",
-      "status": "FILEN_SELECTED_AWAITING_LOCAL_SIGN_IN_AND_BROWSER_ACTIVATION",
+      "status": "ENCRYPTED_KEY_UPLOADED_AWAITING_INDEPENDENT_DOWNLOAD_AND_OWNER_TRUST",
       "approval_package": "CS-PUBLISHER-V1-9534366-R1",
       "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
       "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -4911,10 +4912,10 @@
       "prepared_manifest_only": true,
       "authenticated_artifacts_ready": false,
       "signing_executions": 0,
-      "permanent_identity_configurations": 0,
-      "backup_destination": "No suitable separate drive found; owner destination confirmation remains required",
-      "public_fingerprint": null,
-      "fresh_target_identified": false,
+      "permanent_identity_configurations": 1,
+      "backup_destination": "Owner-selected private Filen CloudStick-Publisher-Backup folder; created in authenticated Cloud Drive, no share/link actions.",
+      "public_fingerprint": "SHA256:NX9N8ypJ7WdbCE39mvF8rJIzeuqJDXec5xq3VgmldYk",
+      "fresh_target_identified": true,
       "fresh_pi_operations_authorized": false,
       "working_pi_untouched": true,
       "application_source_changes": 0,
@@ -4937,18 +4938,19 @@
         "corrections": "Coordinator-discovered historical test_refresh replacement restored verbatim from9534366; no product/proposal changes or repeated review."
       },
       "future_sequence": [
-        "Owner approved exact publisher package; approval retained, no need to repeat it.",
-        "Provide separate offline backup media, confirm exact destination, then owner passphrase and public fingerprint participation.",
-        "Sign exact prepared manifest, verify/authenticated-stage existing package, publish sanitized public artifacts",
-        "Independently identify fresh target and obtain separate exact physical/root qualification approval",
-        "Follow existing protected console installer; working Pi excluded"
+        "Compare local terminal public fingerprint and record it separately.",
+        "Save the three selected backup files from Filen into the prepared private laptop recovery directory; no credentials in chat.",
+        "Compare freshly downloaded encrypted/public/metadata hashes with the pre-upload record.",
+        "Test restored encrypted key with local owner passphrase and verify original trusted public identity.",
+        "Sign exact accepted manifest and use existing installer signature/package verification and staging.",
+        "Sanitized branch publication; fresh-Pi identity, physical console and root qualification remain separately gated."
       ],
       "limits": [
         "Prepared manifest is unsigned; no claimed publisher authentication or fabricated key fingerprint.",
         "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
         "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
       ],
-      "report_updated_utc": "2026-12-11T02:06:13.928926Z",
+      "report_updated_utc": "2026-12-11T12:37:54.673656Z",
       "approved_execution_status": {
         "updated_utc": "2026-12-11T00:34:42.291391Z",
         "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -5064,7 +5066,108 @@
         "pi_network_or_config_operations": 0,
         "new_dependencies": 0,
         "next_actions": "After authorized session is verified, create/reuse only the selected private folder, prompt for local publisher passphrase, upload only encrypted key/public recovery metadata, independently download/verify and complete restored-key signing/installer validation."
-      }
+      },
+      "filen_ready_and_passphrase_handoff": {
+        "observed_utc": "2026-12-11T02:40:32.608545+00:00",
+        "status": "AWAITING_LOCAL_PUBLISHER_PASSPHRASE",
+        "filen_authenticated": true,
+        "owner_reports_two_factor_completed": true,
+        "private_folder": "CloudStick-Publisher-Backup",
+        "folder_created": true,
+        "public_sharing_actions": 0,
+        "key_generation_helper_started_once": true,
+        "local_tty_passphrase_prompt_verified": true,
+        "generation_completion_verified": false,
+        "encrypted_key_verified": false,
+        "backup_uploads": 0,
+        "independent_downloads": 0,
+        "recovery_checks": 0,
+        "signatures": 0,
+        "pi_operations": 0,
+        "next_action": "In Orca select CloudStick Publisher Key terminal. Enter a strong unique nonempty passphrase twice locally, keep it separately, then report key generated. Never send the passphrase in chat. Do not rerun the one-use helper."
+      },
+      "publisher_backup_progress": {
+        "updated_utc": "2026-12-11T02:46:42.884274Z",
+        "status": "ENCRYPTED_KEY_UPLOADED_AWAITING_INDEPENDENT_DOWNLOAD_AND_OWNER_TRUST",
+        "key_generation_executions": 1,
+        "key_generation_exit_code": 0,
+        "encrypted": true,
+        "kdf": "bcrypt",
+        "kdf_rounds": 100,
+        "private_key_mode": "0600",
+        "private_directory_mode": "0700",
+        "generated_public_fingerprint": "SHA256:NX9N8ypJ7WdbCE39mvF8rJIzeuqJDXec5xq3VgmldYk",
+        "owner_independent_fingerprint_confirmation": false,
+        "filen_folder_created": true,
+        "uploaded_files": 3,
+        "uploaded_content": [
+          "Passphrase-encrypted publisher key",
+          "Public key",
+          "Non-secret recovery metadata"
+        ],
+        "passphrase_exported": false,
+        "public_sharing_operations": 0,
+        "upload_observation": "Actual Filen UI reports transfers finished and all three intended filenames/sizes in new private owner Cloud Drive folder.",
+        "independent_download_attempts": 1,
+        "independent_download_completed": false,
+        "download_limit": "Fresh browser tab download opened native destination chooser; Orca closed it with browser_file_chooser_opened. No download, ciphertext comparison, key recovery or signature success inferred.",
+        "recovery_verified": false,
+        "signature_executions": 0,
+        "authenticated_package_ready": false,
+        "working_pi_operations": 0,
+        "manual_actions": [
+          "Compare local terminal public fingerprint and record it separately.",
+          "Save the three selected backup files from Filen into the prepared private laptop recovery directory; no credentials in chat."
+        ],
+        "next_automatic_actions": [
+          "Compare freshly downloaded encrypted/public/metadata hashes with the pre-upload record.",
+          "Test restored encrypted key with local owner passphrase and verify original trusted public identity.",
+          "Sign exact accepted manifest and use existing installer signature/package verification and staging."
+        ],
+        "limits": "Uploaded is not recovery-verified. Online encrypted backup is not an offline/ransomware-proof copy. Existing Filen/Pi backup configuration not accessed or changed."
+      },
+      "fresh_identity_limits": "Owner-provided physical-console public key/fingerprint match recorded privately; OS/hardware/storage, network authentication and installation are unverified. No assistant target contact or fresh physical qualification approval.",
+      "private_key_access": {
+        "encrypted_ciphertext_and_format_metadata_read": true,
+        "purpose": "Approved metadata checks, encrypted-byte hash and private Filen upload; aggregate read count not instrumented.",
+        "plaintext_private_material_exported": false,
+        "recovery_decryption_or_signing_performed": false
+      },
+      "record_semantics": "Dated initial preparation, approval, authentication and passphrase-handoff objects are historical. Current top-level state and publisher_backup_progress govern pending recovery/trust/signing; current fresh identity has only the stated photo evidence."
+    },
+    "fresh_sd_preparation": {
+      "observed_utc": "2026-12-11T11:54:13.212317Z",
+      "status": "OWNER_REPORTED_TEST_BOOT_IDENTITY_RECORDED",
+      "candidate_capacity_bytes": 196865949696,
+      "content_indication": "Home Assistant OS partition labels/layout; not a blank card",
+      "card_identity_confirmed_by_owner": false,
+      "metadata_only": true,
+      "card_files_opened": false,
+      "existing_raspberry_pi_imager_available": true,
+      "card_write_operations": 0,
+      "pi_connections": 0,
+      "next_action": "Owner supplied fresh test console evidence; no further erase or formatting action is planned by the assistant. Complete existing publisher recovery/trust and signed artifacts before separately approved target compatibility/physical installation.",
+      "publisher_signing": "Encrypted publisher backup uploaded; independent download/recovery/fingerprint confirmation and signing remain separately pending."
+    },
+    "fresh_test_identity_preparation": {
+      "observed_utc": "2026-12-11T12:37:07.519944Z",
+      "evidence_class": "owner-provided physical-console photograph",
+      "public_host_key_and_independently_displayed_fingerprint_match": true,
+      "private_identity_retained_outside_repository": true,
+      "ssh_sessions": 0,
+      "remote_commands": 0,
+      "registry_changes": 0,
+      "existing_working_device_record_preserved": true,
+      "local_name_resolution": "Two bounded laptop lookups unsuccessful; no network/root cause inferred",
+      "registered_launcher_readiness": {
+        "status": "ready",
+        "loaded_identity_count": 5,
+        "stable_recheck": true
+      },
+      "inherited_context_readiness": "unavailable; approved registered-launcher context ready without changes",
+      "compatibility_or_installation_verified": false,
+      "owner_fresh_boot_report": true,
+      "card_write_operations_by_assistant": 0
     }
   },
   "operational_health": {

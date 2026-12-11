@@ -1,5 +1,41 @@
 # Project changelog
 
+## 2026-12-11T12:37:07.519944Z — Fresh test identity recorded; signing prerequisites pending
+
+Owner supplied the test Pi physical-console photo. Its public key matches the
+independently displayed fingerprint; private identity evidence stays outside Git.
+Approved registered-agent launcher context reports ready with5identities without
+agent changes; this does not prove target authentication. No assistant SSH session,
+remote command, registry change, card write or install. Publisher encrypted-backup
+readback/recovery/trust and signing remain pending; physical qualification is gated.
+
+## 2026-12-11T11:54:13.212317Z — Test SD card identified; erase disposition pending
+
+Connected roughly200GB removable card appears to contain Home Assistant OS; only
+hardware/partition/mount metadata read. Existing Imager is available. Await exact
+spare-card/erase versus backup confirmation; no card files opened, writing,
+formatting or Pi contact. Publisher recovery/signing remains pending separately.
+
+## 2026-12-11T02:46:42.884274Z — Encrypted publisher backup uploaded; recovery pending
+
+One approved dedicated passphrase-encrypted publisher key generated successfully;
+bcrypt100 and0600/0700 checks passed. Three intended encrypted-key/public/recovery
+files uploaded to the new private Filen folder; actual UI reports finished.
+Fresh-tab download hit native destination chooser closed by Orca; no download,
+recovery or signature verified. Await native save and independent local public
+fingerprint confirmation. No upload retry, Pi/configuration/product/dependency
+change or regression rerun. [Evidence](RELEASE-PREPARATION.json).
+
+## 2026-12-11T02:40:32.608545+00:00 — Filen folder ready; local passphrase handoff
+
+Authenticated Filen Cloud Drive observed; separate private CloudStick-Publisher-Backup
+folder created with no share/link action. Owner reports two-factor authentication
+completed. Reviewed one-use keygen helper is awaiting hidden passphrase entry in
+the CloudStick Publisher Key terminal; completion/encryption not yet verified.
+No upload, independent download/recovery, signature, Pi operation, dependency
+installation or product change. Existing approvals retained, no repeat request.
+[Status](RELEASE-PREPARATION.json).
+
 ## 2026-12-11T02:06:13.928926Z — Filen selected; local sign-in handoff
 
 Owner selected the private Filen folder CloudStick-Publisher-Backup; no repeated
