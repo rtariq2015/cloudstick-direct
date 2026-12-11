@@ -12,9 +12,14 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.6.0+candidate2'
+VERSION = '0.6.0+candidate3'
 APP = Path('usr/lib/cloudstick-installer')
 COMPONENTS = ('setup', 'manager', 'agent')
+EXECUTABLE_FILES = frozenset({
+    APP / 'manager/ssh_askpass.py',
+    Path('usr/bin/cloudstick-setup'),
+    Path('usr/bin/cloudstick-manager'),
+})
 
 
 def require(condition, message):
@@ -150,8 +155,22 @@ def stage(destination, version=VERSION):
     destination.chmod(0o755)
     for name, record in manifest.items():
         (destination / APP / 'payload' / name).chmod(record['mode'])
-    for name in ('setup', 'manager'):
-        (destination / f'usr/bin/cloudstick-{name}').chmod(0o755)
+    for relative in EXECUTABLE_FILES:
+        (destination / relative).chmod(0o755)
+
+
+def verify_modes(extracted, manifest):
+    """Require exact installed modes, with only explicit executable exceptions."""
+    for path in extracted.rglob('*'):
+        mode = stat.S_IMODE(path.stat().st_mode)
+        relative = path.relative_to(extracted)
+        wanted = 0o755 if path.is_dir() or relative in EXECUTABLE_FILES else 0o644
+        payload = APP / 'payload'
+        if path.is_file() and relative.is_relative_to(payload):
+            record = manifest[relative.relative_to(payload).as_posix()]
+            wanted = record['mode']
+            require(digest(path) == record['sha256'], 'Payload manifest checksum mismatch')
+        require(mode == wanted, 'Unexpected mode: ' + str(relative))
 
 
 def verify(package, version=VERSION, qt_python=None):
@@ -197,16 +216,7 @@ def verify(package, version=VERSION, qt_python=None):
         for relative, content in generated.items():
             target = control / 'control' if relative == Path('DEBIAN/control') else extracted / relative
             require(target.read_text() == content, 'Generated entry mismatch: ' + str(relative))
-        for path in extracted.rglob('*'):
-            mode = stat.S_IMODE(path.stat().st_mode)
-            relative = path.relative_to(extracted)
-            wanted = 0o755 if path.is_dir() or str(relative).startswith('usr/bin/') else 0o644
-            payload = APP / 'payload'
-            if path.is_file() and relative.is_relative_to(payload):
-                record = manifest[relative.relative_to(payload).as_posix()]
-                wanted = record['mode']
-                require(digest(path) == record['sha256'], 'Payload manifest checksum mismatch')
-            require(mode == wanted, 'Unexpected mode: ' + str(relative))
+        verify_modes(extracted, manifest)
         app = extracted / APP
         require(command('/usr/bin/python3', '-I', '-B', str(app / 'install.py'),
                         'verify').startswith('PASS:'), 'Packaged payload verification failed')

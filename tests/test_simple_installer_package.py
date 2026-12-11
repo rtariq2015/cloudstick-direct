@@ -2,10 +2,13 @@
 import hashlib
 import importlib.util
 import json
+import os
+import stat
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +56,58 @@ class SimpleInstallerPackageTests(unittest.TestCase):
         selected = LAYOUT.source_inventory()
         self.assertFalse(any('publisher-v1' in str(p) or 'publisher-v2' in str(p)
                              or p.suffix in ('.key', '.sig') for p in selected))
+
+    def test_installed_password_helper_preflight_and_exact_executable_modes(self):
+        helper = self.app / 'manager/ssh_askpass.py'
+        self.assertEqual(stat.S_IMODE(helper.stat().st_mode), 0o755)
+        self.assertTrue(os.access(helper, os.X_OK))
+        for name in ('setup', 'manager'):
+            launcher = self.layout / f'usr/bin/cloudstick-{name}'
+            self.assertEqual(stat.S_IMODE(launcher.stat().st_mode), 0o755)
+        for source in LAYOUT.source_inventory():
+            if source.is_relative_to('installer/payload'):
+                continue
+            installed = self.layout / LAYOUT.installed_path(source)
+            if installed != helper:
+                self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o644, str(source))
+        spec = importlib.util.spec_from_file_location(
+            'packaged_ssh_auth', self.app / 'manager/ssh_auth.py')
+        auth = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(auth)
+        with patch.dict(os.environ, {'DISPLAY': ':123.0',
+                                     'XAUTHORITY': '/synthetic/display-authority'}, clear=True):
+            env = auth.password_environment()
+        self.assertEqual(auth.HELPER, helper)
+        self.assertEqual(env['SSH_ASKPASS'], str(helper))
+        self.assertEqual(env['SSH_ASKPASS_REQUIRE'], 'force')
+        self.assertEqual(env['DISPLAY'], ':123.0')
+        self.assertEqual(env['XAUTHORITY'], '/synthetic/display-authority')
+
+    def test_exact_mode_verifier_rejects_missing_helper_execute_and_unsafe_modes(self):
+        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        LAYOUT.verify_modes(self.layout, manifest)
+        cases = [('manager/ssh_askpass.py', mode) for mode in
+                 (0o644, 0o775, 0o757, 0o4755, 0o2755)]
+        cases.append(('manager/ssh_auth.py', 0o755))
+        for relative, mode in cases:
+            with self.subTest(relative=relative, mode=oct(mode)):
+                target = self.app / relative
+                original = stat.S_IMODE(target.stat().st_mode)
+                try:
+                    target.chmod(mode)
+                    with self.assertRaisesRegex(RuntimeError, 'Unexpected mode: .*' + relative):
+                        LAYOUT.verify_modes(self.layout, manifest)
+                finally:
+                    target.chmod(original)
+        # Even a file placed next to the generated launchers is not implicitly executable.
+        unexpected = self.layout / 'usr/bin/unlisted-helper'
+        try:
+            unexpected.write_text('synthetic inert bytes')
+            unexpected.chmod(0o755)
+            with self.assertRaisesRegex(RuntimeError, 'Unexpected mode: usr/bin/unlisted-helper'):
+                LAYOUT.verify_modes(self.layout, manifest)
+        finally:
+            unexpected.unlink()
 
     def test_installed_help_exposes_normal_and_advanced_paths_without_network(self):
         for command in ('list-github-releases', 'resolve-github-release',

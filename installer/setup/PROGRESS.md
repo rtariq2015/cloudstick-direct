@@ -1,5 +1,18 @@
 # CloudStick Direct Unified Installer
 
+## December 11, 2026 — Actual fresh-device password preflight correction
+
+The first candidate2 password-based compatibility request stopped locally before
+starting SSH: the package normalized the existing ASKPASS helper to0644, while its
+accepted authentication preflight requires an executable helper. No Pi command or
+configuration change occurred. Candidate3 gives only that existing helper and the
+two existing command launchers exact0755 modes; all other code and payload modes
+remain constrained. New installed-layout preflight and negative mode regressions
+cover the actual failure. Authentication, strict host trust, privilege boundaries
+and the original47payload files are unchanged. Targeted package/build/synthetic
+SSH evidence and independent review are recorded externally in the fresh-install
+qualification report. No physical installation or native Filen success is claimed.
+
 ## December 11, 2026 — Simple public installer candidate
 
 The normal installation workflow now uses a selected CloudStick GitHub release
