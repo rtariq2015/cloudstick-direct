@@ -4,6 +4,11 @@ Use a **fresh test Pi**, never the working CloudStick. This product reuses the
 Direct payload, protected installer, native Filen integration and Qt Manager.
 It is not an upgrade tool. Physical installation has not been qualified.
 
+The owner accepted candidate9534366 and requested reuse of its retained package.
+For the current signing approval boundary and exact button/console sequence, use
+[Publisher signing approval](RELEASE-SIGNING-APPROVAL.md) and the
+[Fresh-Pi walkthrough](FRESH-PI-WALKTHROUGH.md). Do not rebuild that accepted package.
+
 ## Build without installing
 
 ```sh

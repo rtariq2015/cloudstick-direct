@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-10T23:54:57.385656Z",
+  "updated_at": "2026-12-11T00:21:38.551395Z",
   "development": {
-    "milestone": "Unified CloudStick Direct installer \u2014 implemented candidate; signing/fresh hardware gated",
-    "overall_status": "Qt signed-release staging/planning and protected console handoff integrated with existing Direct installer. Actual155-file inert package built/verified;47payload files preserved.48new tests passed. Complete case coverage across canonical/continuation:978pass,1existing Files GUI failure,1expected root skip of980; no green full-suite claim. Independent pinned code/security and two-image visual/privacy review passed; final supplemental evidence/report accuracy and public privacy check passed scoped. No Pi contact/installation. Production signer and fresh physical qualification remain required.",
+    "milestone": "Unified installer \u2014 release signing/fresh-Pi preparation; publisher approval required",
+    "overall_status": "Owner accepted9534366. Retained338534byte package/hash unchanged, not rebuilt. Canonical unsigned manifest prepared.151source-backed package files compared: only bundled historical PROGRESS.md differs; zero executable/payload differences. Current-source verifier correctly rejects that document drift; unchanged verifier passes exact recorded build inputs155files/47payload. Dedicated passphrase-encrypted Ed25519 publisher custody/backup/independent trust proposal and exact Qt/physical-console walkthrough prepared. No permanent key, signature, authenticated release or Pi operation yet. Independent security/approval-boundary, supplied evidence/report accuracy and public privacy/usability reviews passed scoped; no material proposal correction. Stop before owner publisher identity approval.",
     "source_version": {
-      "git_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
-      "sha_semantics": "Latest verified local/GitHub baseline at candidate preparation; publication commit is resolved from file history/PR head.",
+      "git_sha": "9534366f4299019e1e57f63606915564895579ef",
+      "sha_semantics": "Owner-accepted product candidate and latest verified local/GitHub baseline at preparation. New documentation publication SHA resolves from file history/PR head; accepted package hash is independently fixed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "No Pi contact or installation in this task; no current deployed-source or device-health equivalence claimed.",
+      "deployed_equivalence": "No target contact or installation. Existing working Pi untouched; fresh target not identified or approved.",
       "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7"
     },
     "pull_requests": [
@@ -105,12 +105,12 @@
       }
     ],
     "active_tasks": [
-      "Authorized development-branch publication; then stop at production signing/fresh-hardware boundary."
+      "Publish preparation documents, then wait for owner approval of CS-PUBLISHER-V1-9534366-R1."
     ],
     "completed_work": [
-      "Existing Direct payload and protected installation engine reused.",
-      "Qt/headless/package essential integration completed; actual candidate and48new passing methods.",
-      "Independent pinned code/security and visible lower-plan visual/privacy review passed."
+      "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
+      "Unsigned canonical manifest and concrete permanent-publisher approval package prepared.",
+      "Actual source button labels and protected physical-console commands documented."
     ],
     "component_status": [
       {
@@ -190,9 +190,9 @@
       }
     ],
     "remaining_work": [
-      "Genuine production release signing/trust bootstrap.",
-      "Separately approved installation/postcondition qualification on a fresh test Pi.",
-      "Deferred existing Files dialog GUI assertion; no installer defect established."
+      "Explicit permanent publisher identity/storage/backup approval and interactive owner passphrase/backup destination/fingerprint confirmation.",
+      "Real signing, existing authenticated release verification/staging and sanitized public artifacts.",
+      "Independent fresh target identification and separate physical/root qualification approval."
     ],
     "new_audit_findings": [
       {
@@ -230,14 +230,14 @@
     },
     "automated_tests": [
       {
-        "scope": "Current canonical plus distinct continuation/opt-in completion; not one green suite",
+        "scope": "Historical accepted9534366: Current canonical plus distinct continuation/opt-in completion; not one green suite",
         "total": 980,
         "passed": 978,
         "failed": 1,
         "skipped": 1
       },
       {
-        "scope": "New installer methods included above",
+        "scope": "Historical accepted9534366: New installer methods included above",
         "total": 48,
         "passed": 48,
         "failed": 0,
@@ -943,21 +943,32 @@
         "result": "Pinned code/security PASS; two visible actual synthetic plan states visual/privacy PASS. Separate final supplemental evidence/report accuracy and public privacy PASS. Unresolved Files assertion retained; no green full-suite or hardware claim.",
         "reviewed_sha": "312df7991e48bc313cfffa323b8f562efe486ba1",
         "sha_semantics": "Parent baseline; exact candidate is bound by manifest, not baseline-SHA approval."
+      },
+      {
+        "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+        "reviewed_sha": "9534366f4299019e1e57f63606915564895579ef",
+        "sha_semantics": "Parent accepted product; exact preparation candidate bound by manifest.",
+        "manifest_sha256": "8d59b5fab518b2bfaea4aef7d00e63308b16746202703e6ac528312a95f69c10",
+        "evidence": "RELEASE-PREPARATION.json",
+        "result": "SECURITY/APPROVAL BOUNDARY PASS; EVIDENCE/REPORT ACCURACY PASS; PUBLIC PRIVACY/USABILITY PASS scoped; no permanent identity/Pi authority. Historical test_refresh restored by coordinator from exact parent."
       }
     ],
     "defects_and_blockers": [
-      "Production signing identity/envelope and fresh hardware remain genuine gates.",
-      "Existing Files dialog visibility assertion unresolved after two checks; accepted source unchanged, cause unknown, deferred noncritical limitation."
+      "Permanent publisher identity creation/configuration explicitly requires owner approval.",
+      "No backup destination or independent publisher fingerprint confirmed yet.",
+      "Only documentary bundled PROGRESS.md drift; accepted binary unchanged and build-input verifier passes.",
+      "Fresh device remains unidentified/unapproved; no install authorized. Historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Production trust/signing arrangement and exact fresh-Pi live/root qualification; no working-Pi installation authorized."
+      "Approve CS-PUBLISHER-V1-9534366-R1 before permanent key creation/configuration/signing; owner passphrase, backup destination and fingerprint participation required.",
+      "Separate exact physical qualification approval after independent fresh-target identification."
     ],
-    "next_action": "Complete authorized candidate publication, then obtain genuine signing trust and fresh test hardware before separately approved physical qualification.",
-    "suggested_owner_prompt": "Provide a fresh test Raspberry Pi Zero2W and approve the exact authenticated-package physical-console qualification described in docs/INSTALLATION.md; keep the working Pi untouched.",
+    "next_action": "Review and approve the exact publisher proposal. No permanent key or signature creation until approval; no Pi contact/install.",
+    "suggested_owner_prompt": "Approve CS-PUBLISHER-V1-9534366-R1 for the dedicated passphrase-protected publisher key, owner-controlled offline backup/fingerprint confirmation and signing/verification of only the accepted package. No Pi operations.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi contact, remote commands, installs, root actions or configuration/data changes during unified-installer development.",
+    "pi_activity": "Zero Pi contacts, remote commands, installation or configuration/data changes in release preparation.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "All historical budgets retained. Unified installer helper/fixture/capture and harness corrections at1/2 each; existing Files assertion investigated twice then deferred without source changes. One product review and one final reporting check; no further optional loop.",
+    "attempt_budget_state": "Prior budgets retained. This preparation: one current-source verification stopped at a documentary mismatch, one exact inventory diagnosis and one successful build-input verification; zero package/code corrections. Permanent identity/signing executions zero. Maximum two corrections per issue.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -4844,6 +4855,101 @@
       "dependencies_installed": 0,
       "merged": false,
       "production_deployment": false
+    },
+    "release_preparation": {
+      "updated_utc": "2026-12-11T00:12:18.770987+00:00",
+      "accepted_candidate_commit": "9534366f4299019e1e57f63606915564895579ef",
+      "package": {
+        "filename": "cloudstick-installer_0.6.0~candidate1_all.deb",
+        "sha256": "25ea818dcc7de4aaa68148690809fcbbdccf9dc7c2044199cc2310c9e3dbf8c1",
+        "size": 338534,
+        "reused": true,
+        "rebuilt": false
+      },
+      "current_checkout_verifier": {
+        "exit_code": 1,
+        "reason": "Bundled setup/PROGRESS.md predates post-build status update; current-source verifier correctly rejects documentary mismatch."
+      },
+      "inventory_comparison": {
+        "source_files_compared": 151,
+        "executable_or_payload_mismatches": 0,
+        "differences": [
+          {
+            "path": "usr/lib/cloudstick-installer/setup/PROGRESS.md",
+            "packaged_sha256": "3f01672f83cc96d776825ba2826331d422d51a8703a9bff3cf733a434c2d4e0e",
+            "accepted_checkout_sha256": "7a4f6cec6237435226d204657fd5c519fe297933b769d47edcdbca274f91e2f0"
+          }
+        ]
+      },
+      "build_input_verifier": {
+        "exit_code": 0,
+        "source_commit": "9534366f4299019e1e57f63606915564895579ef",
+        "only_historical_override": "installer/setup/PROGRESS.md",
+        "historical_blob_commit": "312df7991e48bc313cfffa323b8f562efe486ba1",
+        "verifier_modified": false,
+        "package_modified": false,
+        "inventory_files": 155,
+        "payload_files": 47
+      },
+      "manifest": {
+        "status": "UNSIGNED_PREPARED_NOT_AUTHENTICATED",
+        "sha256": "02d052e3d5a7ad54e08aeb22371ad9bb07193f20f2bf05e1207da39ff60258f4",
+        "canonical_schema_valid": true,
+        "permanent_key_created": false,
+        "signature_created": false,
+        "public_key_available": false
+      },
+      "pi_contacts": 0,
+      "private_key_reads": 0,
+      "installation_operations": 0,
+      "schema_version": 1,
+      "milestone": "Unified installer release signing and fresh-Pi preparation",
+      "status": "AWAITING_OWNER_PUBLISHER_IDENTITY_APPROVAL",
+      "approval_package": "CS-PUBLISHER-V1-9534366-R1",
+      "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
+      "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
+      "public_unsigned_manifest": "docs/releases/candidate-9534366/release.manifest.unsigned.json",
+      "prepared_manifest_only": true,
+      "authenticated_artifacts_ready": false,
+      "signing_executions": 0,
+      "permanent_identity_configurations": 0,
+      "backup_destination": "Owner selection pending; no removable media accessed",
+      "public_fingerprint": null,
+      "fresh_target_identified": false,
+      "fresh_pi_operations_authorized": false,
+      "working_pi_untouched": true,
+      "application_source_changes": 0,
+      "dependencies_installed": 0,
+      "regression_rerun": false,
+      "deferred_files_issue_revisited": false,
+      "checks": {
+        "package_hash_size": "PASS exact accepted binding",
+        "canonical_manifest_schema": "PASS existing release_auth canonical/validate_manifest",
+        "original_current_checkout_verifier": "FAIL correctly at historical PROGRESS.md difference; preserved",
+        "build_input_existing_verifier": "PASS unchanged verifier, exact public build inputs, no installation",
+        "renderer": "PASS JSON/Markdown consistency",
+        "diff_privacy": "PASS scoped independent privacy review and coordinator staged diff checks"
+      },
+      "independent_review": {
+        "status": "SECURITY/APPROVAL BOUNDARY PASS; EVIDENCE/REPORT ACCURACY PASS; PUBLIC PRIVACY/USABILITY PASS scoped",
+        "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+        "manifest_sha256": "8d59b5fab518b2bfaea4aef7d00e63308b16746202703e6ac528312a95f69c10",
+        "scope": "13public/239protected/4evidence pins; proposal and supplied local evidence only. No key generation/signing/target/hardware execution.",
+        "corrections": "Coordinator-discovered historical test_refresh replacement restored verbatim from9534366; no product/proposal changes or repeated review."
+      },
+      "future_sequence": [
+        "Owner approves exact publisher proposal",
+        "Owner enters passphrase locally, chooses offline backup and confirms public fingerprint",
+        "Sign exact prepared manifest, verify/authenticated-stage existing package, publish sanitized public artifacts",
+        "Independently identify fresh target and obtain separate exact physical/root qualification approval",
+        "Follow existing protected console installer; working Pi excluded"
+      ],
+      "limits": [
+        "Prepared manifest is unsigned; no claimed publisher authentication or fabricated key fingerprint.",
+        "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
+        "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
+      ],
+      "report_updated_utc": "2026-12-11T00:21:38.551395Z"
     }
   },
   "operational_health": {

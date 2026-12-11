@@ -1,5 +1,19 @@
 # Focus and roadmap
 
+## 2026-12-11T00:17:29.634679Z — Accepted package release-signing preparation
+
+Owner accepted9534366. Existing package/hash reused without rebuild; canonical
+unsigned manifest prepared.151source-backed entries compared: only the historical
+bundled PROGRESS.md differs, no executable/payload mismatch. Current-source verifier
+correctly stops at that document; unchanged verifier passes recorded build inputs.
+Dedicated encrypted Ed25519 publisher storage/backup/independent-trust proposal and
+exact Qt/physical-console walkthrough prepared. Independent scoped security, evidence
+and privacy/usability reviews passed. No permanent key,
+signature, authenticated artifact or Pi operation. Stop before publisher approval;
+fresh-target identification/physical qualification remain separately gated.
+[Approval proposal](RELEASE-SIGNING-APPROVAL.md) · [Walkthrough](FRESH-PI-WALKTHROUGH.md) ·
+[Evidence](RELEASE-PREPARATION.json). No candidate/Files feature changes or new suite.
+
 ## 2026-12-10T23:52:17.507025Z — Unified installer candidate
 
 Existing Direct payload, protected local installation stages, signatures/staging,

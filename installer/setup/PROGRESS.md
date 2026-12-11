@@ -1493,3 +1493,17 @@ Light/Dark visual/privacy checks passed. Final report/evidence accuracy and publ
 No Pi contact or installation. Production signing/trust and fresh physical Zero2W
 qualification remain required. No further optional Manager milestone.
 [Candidate evidence](../../docs/UNIFIED-INSTALLER.json) · [Fresh-install guide](../../docs/INSTALLATION.md).
+
+## 2026-12-11T00:17:29.634679Z — Accepted package release-signing preparation
+
+Owner accepted9534366. Existing package/hash reused without rebuild; canonical
+unsigned manifest prepared.151source-backed entries compared: only the historical
+bundled PROGRESS.md differs, no executable/payload mismatch. Current-source verifier
+correctly stops at that document; unchanged verifier passes recorded build inputs.
+Dedicated encrypted Ed25519 publisher storage/backup/independent-trust proposal and
+exact Qt/physical-console walkthrough prepared. Independent scoped security, evidence
+and privacy/usability reviews passed. No permanent key,
+signature, authenticated artifact or Pi operation. Stop before publisher approval;
+fresh-target identification/physical qualification remain separately gated.
+[Approval proposal](../../docs/RELEASE-SIGNING-APPROVAL.md) · [Walkthrough](../../docs/FRESH-PI-WALKTHROUGH.md) ·
+[Evidence](../../docs/RELEASE-PREPARATION.json). No candidate/Files feature changes or new suite.
