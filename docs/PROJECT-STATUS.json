@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T16:06:00.444033Z",
+  "updated_at": "2026-12-11T16:19:25.984433Z",
   "development": {
-    "milestone": "Physical boot preparation blocked \u2014 existing configuration review required",
-    "overall_status": "Actual inert candidate3 package bootstrap observed. First owner boot-preparation attempt stopped at REVIEW_REQUIRED; second stopped at the earlier safety confirmation. Both failure positions precede boot writes/backups. No reboot or core/USB/service/cloud success. Stop retries and obtain a narrow read-only boot-setting excerpt; no guard bypass or speculative source correction.",
+    "milestone": "Owner-requested offline SD installation \u2014 new permission model approval pending",
+    "overall_status": "Owner requested direct CloudStick installation/configuration onto the Pi OS test SD card connected to the Linux laptop. One bounded19-file static assessment confirms reusable payload/configuration code but no safe existing offline executor. Dedicated selected-card administrator writer and truthful post-boot completion require a new permission model; concrete development approval prepared. No source implementation, media access, root/Pi/cloud action or successful SD preparation claimed. Existing physical boot blocker retained without retry.",
     "source_version": {
-      "git_sha": "07d5895be56841f795f6be780ecb6198fd884e77",
-      "sha_semantics": "Verified development head before this reporting update; product code2db303a unchanged. Reporting commit resolves from history.",
+      "git_sha": "bbdce5370900c89987fbccd062664619601acde3",
+      "sha_semantics": "Verified published head and architecture baseline before this reporting update; product code2db303a unchanged. Reporting commit resolves from history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Owner photo supports inert candidate3 package setup on fresh test card only; no independent full installed-file/source equivalence or core success implied.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Owner read-only boot-setting excerpt to diagnose REVIEW_REQUIRED; no repeated boot command."
+      "Owner approval of new selected-card laptop administrator writer/guarded completion development model; no actual media effects."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -192,9 +192,9 @@
       }
     ],
     "remaining_work": [
-      "Approved protected USB boot backup/configuration, one manual reboot and one read-only eligibility check.",
-      "Separate approved CloudStick core16GiB image/service installation and actual functional qualification.",
-      "Separate native Tailscale/Filen account/cloud consent and synthetic transfer/recovery/persistence checks."
+      "After exact permission-model approval, implement essential offline adapter and Qt flow using existing components.",
+      "Synthetic root/boot-tree and actual Qt/package integration tests plus independent code/security/visual review.",
+      "Later exact administrator/media approval and fresh-card physical qualification; no old boot-command retry."
     ],
     "new_audit_findings": [
       {
@@ -975,13 +975,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Exact fresh-card bootstrap approved by explicit chat. No further approval needed for its already-listed commands once verified prerequisites hold.",
-      "Core/image/service installation and account/cloud effects remain separate approvals."
+      "New selected-card laptop-writer/guarded post-boot-completion permission model before its implementation.",
+      "Actual card identification/write inventory, privileged helper installation and fresh-hardware execution after reviewed implementation.",
+      "Account/cloud/public exposure effects remain separately approved."
     ],
-    "next_action": "Owner read-only filtered section/USB-overlay/include excerpt of the already approved boot configuration; no sudo/edit/reboot/retry. Diagnose exact REVIEW_REQUIRED cause before any correction or changed execution package. Preserve two command attempts and all existing counters.",
-    "suggested_owner_prompt": "In the existing app Terminal, display only boot section headers, dwc2 and include lines from config.txt and provide the result; do not edit or reboot.",
+    "next_action": "Approve or defer scoped local development of SD-card installation permission model. No actual card/root/Pi/cloud effects are requested now. See docs/SD-CARD-INSTALLATION.md.",
+    "suggested_owner_prompt": "Approve SD installer development: build and locally qualify the selected-card administrator writer and bounded post-boot completion; no actual card writes or privileged installation yet.",
     "pi_modified": true,
-    "pi_activity": "Owner inert installer package setup observed on fresh test card. Both subsequent boot-preparation failures occur before write/backup; no reboot observed. Original working card remains protected; no coordinator root or new remote operation.",
+    "pi_activity": "No new Pi/card effect in SD-mode planning. Historical owner inert package bootstrap remains observed on fresh test card; both boot-preparation failures precede writes. Original working card remains protected.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -5596,7 +5597,29 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "Fresh test card inert installer package bootstrap only; original working card/device excluded."
+    "pi_modified_scope": "Fresh test card inert installer package bootstrap only; original working card/device excluded.",
+    "sd_offline_installation": {
+      "status": "PROPOSED_NEW_PERMISSION_MODEL_PENDING",
+      "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
+      "source_implementation": false,
+      "actual_media_access": false,
+      "actual_media_writes": 0,
+      "new_privileged_installations": 0,
+      "new_dependencies_installed": 0,
+      "architecture_review": {
+        "class": "Bounded static development source assessment",
+        "model": "gpt-6-astra",
+        "reasoning": "high",
+        "sandbox": "read-only",
+        "approval": "never",
+        "isolated": true,
+        "files": 19,
+        "code_acceptance": false,
+        "limitation": "Assessor build_deb.py reference was absent; coordinator reconciled existing build_deb.sh/verify_deb.py and prior inert-package evidence. Proposed one-use completion needs its own implementation/security review."
+      },
+      "proposal": "docs/SD-CARD-INSTALLATION.md",
+      "limits": "Current candidate does not implement this path. No offline success, first-boot acceptance or hardware health implied."
+    }
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",

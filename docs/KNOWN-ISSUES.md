@@ -1,5 +1,14 @@
 # Known issues and evidence gaps
 
+## 2026-12-11T16:19:25.984433Z — Owner requested direct offline SD installation
+
+Prepare/configure the Pi OS test card from Linux Manager, not merely copy an
+installer. A bounded19-file static assessment identified reusable components and
+a necessary new selected-card administrator writer/completion permission model.
+Concrete local-development approval is pending; no implementation, media access,
+privileged installation, Pi connection or new dependency. Do not repeat the old
+boot command. [Proposed scope](SD-CARD-INSTALLATION.md).
+
 ## 2026-12-11T16:06:00.444033Z — Protected boot preparation stopped
 
 Owner boot preparation stopped at `REVIEW_REQUIRED`; a second attempt stopped at

@@ -1,5 +1,14 @@
 # Focus and roadmap
 
+## Current installation direction — December11,2026
+
+Owner requested direct offline installation/configuration of the Pi OS test SD
+card through Linux Manager. Reuse the existing payload and installer; no application
+rewrite. A concrete selected-card administrator-writer and guarded completion
+permission-model proposal is awaiting approval. No media effects or new source
+implementation yet. [Scope and limits](SD-CARD-INSTALLATION.md). Existing physical
+boot-preparation blocker is retained without retry; optional management work stays deferred.
+
 ## 2026-12-11T15:07:20.827427Z — Candidate3 published; actual fresh-card readiness passed
 
 The corrected candidate3 download is live and matches the348340-byte reviewed
