@@ -1,5 +1,15 @@
 # Known issues and evidence gaps
 
+## 2026-12-11T15:59:01.733967Z — Physical fresh-card installer bootstrap observed
+
+Owner terminal output reports both candidate3 checksum entries OK. A physical tty3
+photo shows the inert installer package unpacked and set up. This qualifies package
+bootstrap only, not CloudStick core, USB storage, services or cloud backup. The
+previous private copy-helper receipt/cleanup limitations remain retained. Next is
+the already-approved protected USB boot backup/configuration and one manual reboot,
+then one bounded readiness check. No optional development or original-card action.
+[Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
 ## 2026-12-11T15:44:20.848133Z — Approved fresh bootstrap; copy outcome uncertain
 
 Owner approved the exact fresh test-card bootstrap scope. One existing-backend SFTP

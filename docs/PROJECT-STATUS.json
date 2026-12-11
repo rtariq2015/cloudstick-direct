@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T15:44:20.848133Z",
+  "updated_at": "2026-12-11T15:59:01.733967Z",
   "development": {
-    "milestone": "Fresh bootstrap approved \u2014 copy result uncertain, physical checksum check required",
-    "overall_status": "Candidate3 published; dated real fresh-Pi readiness passed. Owner approved exact test-card bootstrap. One private SFTP copy helper stopped while recording cleanup after SSH leader reaping; transfer events were not saved, so remote copy outcome is unknown. No automatic retry or coordinator-issued root/boot/core/service/account/cloud command. Await already-approved physical-console checksum observation. Wizard acknowledgements are not execution evidence.",
+    "milestone": "Actual fresh-card installer bootstrap observed \u2014 protected boot preparation next",
+    "overall_status": "Owner physical tty3 photo shows candidate3 installer package unpacked and set up. Owner terminal checksum check reports package and manifest OK. This is inert installer bootstrap, not CloudStick core/USB/service/Filen acceptance. Earlier private copy-helper final receipt failure and incomplete cleanup evidence are retained. Existing exact boot-backup/configuration and one manual reboot remain approved; no new development or automatic replay.",
     "source_version": {
-      "git_sha": "a147e322bf0903d0e10965692b0438d8530bfb60",
-      "sha_semantics": "Verified development head at report preparation; product code2db303a. Reporting commit resolves from file history.",
+      "git_sha": "5922f9fb2d1d39754cb08447f75bc5eb4d7ae059",
+      "sha_semantics": "Verified development head before this reporting update; product code2db303a unchanged. Reporting commit resolves from history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Fresh test-card preinstallation readiness is dated evidence; installer-file copy outcome unknown. No equivalence to working original card or completed physical installation is implied.",
+      "deployed_equivalence": "Owner photo supports inert candidate3 package setup on fresh test card only; no independent full installed-file/source equivalence or core success implied.",
       "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7",
       "last_verified_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8"
     },
@@ -106,12 +106,13 @@
       }
     ],
     "active_tasks": [
-      "Owner physical-console checksum check of approved candidate3 files; no copy replay."
+      "Owner protected physical-console USB boot backup/configuration and one manual reboot, then single already-approved readiness check."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
       "Confirmed local packaged ASKPASS execution-mode defect before SSH; exact mode-only candidate3 correction built/verified with47payloads preserved.",
-      "30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped."
+      "30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped.",
+      "Owner actual checksum output reports both checked files OK; physical tty3 photo shows inert candidate3 package unpacked and set up."
     ],
     "component_status": [
       {
@@ -191,9 +192,9 @@
       }
     ],
     "remaining_work": [
-      "Confirm exact copied package bytes before protected physical-console inert bootstrap/USB boot backup and one manual reboot.",
-      "Separately approved core16GiB image/service installation and functional qualification.",
-      "Separate native account/cloud approvals and synthetic Filen/Tailscale qualification."
+      "Approved protected USB boot backup/configuration, one manual reboot and one read-only eligibility check.",
+      "Separate approved CloudStick core16GiB image/service installation and actual functional qualification.",
+      "Separate native Tailscale/Filen account/cloud consent and synthetic transfer/recovery/persistence checks."
     ],
     "new_audit_findings": [
       {
@@ -977,10 +978,10 @@
       "Exact fresh-card bootstrap approved by explicit chat. No further approval needed for its already-listed commands once verified prerequisites hold.",
       "Core/image/service installation and account/cloud effects remain separate approvals."
     ],
-    "next_action": "Pause Filen/manual acknowledgements. Observe already-approved physical-console checksum result for exact candidate3 files. No additional SSH copy/retry; no root/core/boot/account/cloud command issued by coordinator. Later privileged bootstrap/boot steps remain conditional on successful verification and physical guards.",
-    "suggested_owner_prompt": "On the fresh test Pi physical console, run the approved folder change and sha256sum -c SHA256SUMS; provide non-sensitive result, not passwords.",
-    "pi_modified": false,
-    "pi_activity": "Original working card/device untouched by this task. Fresh test-card SFTP copy outcome is unknown; no coordinator-issued root, boot, core, service or account/cloud operation. The false flag is scoped to the protected original, not proof of zero effects on the fresh test card.",
+    "next_action": "At the fresh Pi direct physical text console, with USB data detached and separate power retained, run the already-approved protected USB boot preparation. Confirm only its expected proposal; stop on failure. One owner reboot follows successful backup/update. Then use the already-approved single read-only readiness check; no copy replay or core/account/cloud execution.",
+    "suggested_owner_prompt": "At the Pi physical console, run the approved configure-usb-boot command, confirm its expected proposal, preserve successful backup/update output, then perform the one approved reboot.",
+    "pi_modified": true,
+    "pi_activity": "Owner physical-console package installation observed on fresh test card. Original working card remains removed/protected. Boot/core/image/service/account/cloud setup unobserved. No coordinator root or extra remote command.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE correction1/2 reviewed; candidate3 dated readiness passed. Existing accessibility recovery2/2 exhausted. One approved fresh-copy connection claimed; private helper final-receipt failure leaves copy uncertain, no replay or retry. No Files/Terminal budget reset.",
     "reporting_copy_correction": {
@@ -5396,9 +5397,9 @@
     },
     "fresh_install_qualification": {
       "schema": 1,
-      "updated_utc": "2026-12-11T15:44:20.848133Z",
+      "updated_utc": "2026-12-11T15:59:01.733967Z",
       "milestone": "Fresh installation and real-world qualification",
-      "status": "BOOTSTRAP_APPROVED_COPY_UNCERTAIN_PHYSICAL_CHECK_REQUIRED",
+      "status": "OWNER_PHYSICAL_INERT_BOOTSTRAP_OBSERVED_BOOT_PREPARATION_PENDING",
       "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
       "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
       "candidate2_actual_experience": {
@@ -5493,18 +5494,18 @@
         "release_id": 478336470,
         "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
         "branch": "rtariq2015/cloudstick-direct-manager",
-        "last_verified_commit": "a147e322bf0903d0e10965692b0438d8530bfb60",
+        "last_verified_commit": "5922f9fb2d1d39754cb08447f75bc5eb4d7ae059",
         "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
         "package_size": 348340,
         "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
         "public_cli_download": "Actual list/resolve/fetch-stage passed; fresh downloaded bytes equal built corrected package,0400 staging, not execution or publisher authentication",
         "main_merge": false
       },
-      "pi_configuration_changes": 0,
-      "pi_installations": 0,
+      "pi_configuration_changes": 1,
+      "pi_installations": 1,
       "filen_cloud_operations": 0,
       "private_key_changes": 0,
-      "next_action": "Pause Filen/manual acknowledgements. Observe already-approved physical-console checksum result for exact candidate3 files. No additional SSH copy/retry; no root/core/boot/account/cloud command issued by coordinator. Later privileged bootstrap/boot steps remain conditional on successful verification and physical guards.",
+      "next_action": "At the fresh Pi direct physical text console, with USB data detached and separate power retained, run the already-approved protected USB boot preparation. Confirm only its expected proposal; stop on failure. One owner reboot follows successful backup/update. Then use the already-approved single read-only readiness check; no copy replay or core/account/cloud execution.",
       "actual_fresh_readiness": {
         "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
         "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
@@ -5564,7 +5565,7 @@
         "automatic_retries": 0,
         "ssh_child_started": true,
         "authenticated_session_established": "unknown",
-        "remote_copy_outcome": "unknown",
+        "remote_copy_outcome": "Owner subsequently observed destination folder and both expected checksum entries OK. This supports delivered files, not recovery of missing helper events or complete cleanup proof.",
         "reason": "Private transfer helper final receipt failed with ProcessLookupError: group check performed after owned SSH leader had been reaped. In-memory transfer events were not persisted. No copy success or failure inferred.",
         "independent_cleanup_verification": "Incomplete; later local command-metadata scan found no enrolled SSH leader, but is not full group/trust proof",
         "root_installer_commands_issued_by_coordinator": 0,
@@ -5572,9 +5573,18 @@
         "no_replay": true,
         "product_defect_established": false,
         "next": "Owner uses already-approved physical-console folder change and checksum check; observe output before privileged installation. Do not reuse current private helper."
+      },
+      "pi_installation_scope": "Owner-performed inert candidate3 installer package bootstrap; no CloudStick core installation or physical functional acceptance",
+      "pi_configuration_changes_scope": "One observed inert package/dpkg database installation on fresh test card; boot preparation remains pending",
+      "owner_physical_bootstrap": {
+        "evidence_class": "Owner-supplied physical tty3 photo; no coordinator remote command",
+        "version": "0.6.0+candidate3",
+        "observed": "dpkg selected previously unselected cloudstick-installer, unpacked/set up candidate3, processed triggers and returned prompt; no displayed final error",
+        "limits": "Package bootstrap only; no independent installed-file inventory, boot configuration, virtual image/core/service/account/cloud or full installation acceptance",
+        "next": "Existing approved physical-console configure-usb-boot, original backup, exact confirmation and successful output before one manual reboot"
       }
     },
-    "pi_modified_scope": "Original working CloudStick card/device; fresh test-card installer-file effects are separately unknown in bootstrap_attempt."
+    "pi_modified_scope": "Fresh test card inert installer package bootstrap only; original working card/device excluded."
   },
   "operational_health": {
     "mode": "dated_read_only_snapshot_not_live",

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-11T15:44:20.848133Z",
+  "updated_utc": "2026-12-11T15:59:01.733967Z",
   "milestone": "Fresh installation and real-world qualification",
-  "status": "BOOTSTRAP_APPROVED_COPY_UNCERTAIN_PHYSICAL_CHECK_REQUIRED",
+  "status": "OWNER_PHYSICAL_INERT_BOOTSTRAP_OBSERVED_BOOT_PREPARATION_PENDING",
   "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
   "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
   "candidate2_actual_experience": {
@@ -97,18 +97,18 @@
     "release_id": 478336470,
     "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
     "branch": "rtariq2015/cloudstick-direct-manager",
-    "last_verified_commit": "a147e322bf0903d0e10965692b0438d8530bfb60",
+    "last_verified_commit": "5922f9fb2d1d39754cb08447f75bc5eb4d7ae059",
     "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
     "package_size": 348340,
     "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
     "public_cli_download": "Actual list/resolve/fetch-stage passed; fresh downloaded bytes equal built corrected package,0400 staging, not execution or publisher authentication",
     "main_merge": false
   },
-  "pi_configuration_changes": 0,
-  "pi_installations": 0,
+  "pi_configuration_changes": 1,
+  "pi_installations": 1,
   "filen_cloud_operations": 0,
   "private_key_changes": 0,
-  "next_action": "Pause Filen/manual acknowledgements. Observe already-approved physical-console checksum result for exact candidate3 files. No additional SSH copy/retry; no root/core/boot/account/cloud command issued by coordinator. Later privileged bootstrap/boot steps remain conditional on successful verification and physical guards.",
+  "next_action": "At the fresh Pi direct physical text console, with USB data detached and separate power retained, run the already-approved protected USB boot preparation. Confirm only its expected proposal; stop on failure. One owner reboot follows successful backup/update. Then use the already-approved single read-only readiness check; no copy replay or core/account/cloud execution.",
   "actual_fresh_readiness": {
     "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
     "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
@@ -168,7 +168,7 @@
     "automatic_retries": 0,
     "ssh_child_started": true,
     "authenticated_session_established": "unknown",
-    "remote_copy_outcome": "unknown",
+    "remote_copy_outcome": "Owner subsequently observed destination folder and both expected checksum entries OK. This supports delivered files, not recovery of missing helper events or complete cleanup proof.",
     "reason": "Private transfer helper final receipt failed with ProcessLookupError: group check performed after owned SSH leader had been reaped. In-memory transfer events were not persisted. No copy success or failure inferred.",
     "independent_cleanup_verification": "Incomplete; later local command-metadata scan found no enrolled SSH leader, but is not full group/trust proof",
     "root_installer_commands_issued_by_coordinator": 0,
@@ -176,5 +176,14 @@
     "no_replay": true,
     "product_defect_established": false,
     "next": "Owner uses already-approved physical-console folder change and checksum check; observe output before privileged installation. Do not reuse current private helper."
+  },
+  "pi_installation_scope": "Owner-performed inert candidate3 installer package bootstrap; no CloudStick core installation or physical functional acceptance",
+  "pi_configuration_changes_scope": "One observed inert package/dpkg database installation on fresh test card; boot preparation remains pending",
+  "owner_physical_bootstrap": {
+    "evidence_class": "Owner-supplied physical tty3 photo; no coordinator remote command",
+    "version": "0.6.0+candidate3",
+    "observed": "dpkg selected previously unselected cloudstick-installer, unpacked/set up candidate3, processed triggers and returned prompt; no displayed final error",
+    "limits": "Package bootstrap only; no independent installed-file inventory, boot configuration, virtual image/core/service/account/cloud or full installation acceptance",
+    "next": "Existing approved physical-console configure-usb-boot, original backup, exact confirmation and successful output before one manual reboot"
   }
 }
