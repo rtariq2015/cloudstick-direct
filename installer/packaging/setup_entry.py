@@ -12,6 +12,7 @@ COMMANDS = (
     'plan', 'status', 'verify-release', 'stage-release',
     'list-github-releases', 'resolve-github-release', 'fetch-stage-github-release',
     'verify-checksum-release', 'stage-checksum-release',
+    'sd-discover', 'sd-inspect', 'sd-plan', 'sd-apply',
 )
 
 
@@ -19,6 +20,12 @@ def help_parser():
     parser = argparse.ArgumentParser(prog='cloudstick-setup', description=__doc__,
                                      allow_abbrev=False)
     commands = parser.add_subparsers(dest='command', required=True)
+    for name, detail in (
+            ('sd-discover', 'List removable-card metadata; no installation.'),
+            ('sd-inspect', 'Administrator check of one selected card; no preparation.'),
+            ('sd-plan', 'Administrator review of one bound staging plan; no preparation.'),
+            ('sd-apply', 'Administrator preparation of an approved card; native Pi setup remains pending.')):
+        commands.add_parser(name, help=detail, description=detail + ' Read bounded JSON from stdin.')
     commands.add_parser('plan', help='Read a bounded InstallationPlan JSON from stdin; plan only.',
                         description='Read JSON from stdin: release_sha256, shared_folder, '
                         'enable_filen, enable_tailscale, filen_destination, operating_mode; '

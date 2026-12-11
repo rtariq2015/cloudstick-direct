@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,6 +75,13 @@ class SDAdmissionPackagingTests(unittest.TestCase):
             self.assertFalse((stage / BUILDER.APP / 'manager/capture_qt_sd_installation.py').exists())
             self.assertEqual((stage / BUILDER.APP / 'manager/ssh_askpass.py').stat().st_mode & 0o777, 0o755)
             self.assertEqual((stage / BUILDER.SD_ADMISSION).stat().st_mode & 0o777, 0o644)
+            entry = stage / BUILDER.APP / 'setup_entry.py'
+            for action in ('sd-discover', 'sd-inspect', 'sd-plan', 'sd-apply'):
+                result = subprocess.run(['/usr/bin/python3', '-I', '-B', str(entry), action, '--help'],
+                                        capture_output=True, text=True, timeout=15, check=False)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('usage:', result.stdout)
+                self.assertNotIn('"installation_performed"', result.stdout)
 
 
 if __name__ == '__main__':
