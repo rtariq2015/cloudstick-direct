@@ -1,10 +1,17 @@
 # Prepare an SD card for native Pi installation
 
-Current candidate: laptop Manager/helper `0.6.0+candidate4`, using the unchanged
-Pi installer `0.6.0+candidate3`. Independent integrated code/security and installation-correctness confirmation
-passed scoped at source `4b3069decda3dd3728cade14d33187963bd0f9e6`. Actual card
-qualification remains pending. Do not prepare a real card before the exact
-device/write approval. Physical installation has not been established.
+Actual qualification used reviewed laptop helper `0.6.0+candidate5` (source
+`cb5f45633fb2e70ec2f58a83dc0c1240f16f635b`) and unchanged Pi package
+`0.6.0+candidate3`. One owner-approved actual test card was prepared through Qt,
+read back and safely ejected on December 11, 2026. The four bootstrap files, package,
+unit/link, receipts and boot backup/delta matched;157existing Candidate3 files and
+OS/account/package records remained unchanged. Both partitions were verified unmounted.
+
+Physical boot/native installation, hardware/USB/website and account/cloud success
+remain pending. Candidate5 fixes actual PiOS official `.pgp` keyring admission;
+independent review accepted this correction scoped. The older Candidate4 release
+remains published; Candidate5 has been built/verified/installed locally, and its
+release asset is not yet published. [Actual evidence and limits](SD-CARD-INSTALLATION.json).
 
 ## What the laptop and Pi do
 

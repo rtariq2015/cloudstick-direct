@@ -1,6 +1,6 @@
 {
-  "status": "REVIEWED_CANDIDATE_PUBLISHED_ACTUAL_DEVICE_APPROVAL_PENDING",
-  "observed_report_time_utc": "2026-12-11T18:45:10.035778Z",
+  "status": "ACTUAL_TEST_CARD_PREPARED_READBACK_PASS_SAFE_EJECT_VERIFIED",
+  "observed_report_time_utc": "2026-12-11T20:09:02.999069Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -16,7 +16,8 @@
     "sha256": "96942970e7433b71a24e75fe673566bb4c3e12112614ac47916c800846e49435",
     "inventory_files": 164,
     "original_payloads_preserved": 47,
-    "verification": "PASS actual native inventory/ownership/modes/inert control/headless/Qt import/checksum process; no installation"
+    "verification": "Package verification PASS; actual approved laptop installation exited0 and all164 installed files matched package hashes/modes/ownership. No laptop services or Pi effects.",
+    "evidence_class": "Historical published Candidate4 package; actual current helper is Candidate5 in compatibility_correction.package"
   },
   "pi_package": {
     "version": "0.6.0+candidate3",
@@ -107,14 +108,98 @@
   },
   "effects": {
     "new_system_dependencies": 0,
-    "helper_installed": false,
-    "card_prepared": false,
+    "helper_installed": true,
+    "card_prepared": true,
     "native_boot_executed": false,
     "cloud_operations": false,
     "original_working_card_modified": false,
     "main_merge": false
   },
-  "remaining_essential_boundary": "Exact selected-card/admin approval, local credential input and physical boot; then actual functionality qualification.",
+  "remaining_essential_boundary": "Owner inserts safely ejected card into powered-off test Pi, original card separate, USB data detached, then powers on. Observe actual one-use native result before claiming physical installation. Account/cloud actions remain separate.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
-  "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked."
+  "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
+  "actual_execution": {
+    "owner_approved": true,
+    "helper_install_exit": 0,
+    "installed_helper_files_verified": 164,
+    "selected_card_identity_reconfirmed": true,
+    "candidate3_files_reverified_unchanged": 157,
+    "card_write_operations": 1,
+    "safe_ejection_verified": true,
+    "installation_on_pi_verified": false,
+    "actual_gui_inspection": "PASS offline_target supportedmountedOSaccounts; physicalhardwareunverified",
+    "candidate5_upgrade": {
+      "exit": 143,
+      "owner_reports_auth_window_absent": true,
+      "candidate4_files_reverified": 164,
+      "candidate5_installed": false,
+      "installer_processes_remaining": false,
+      "card_writes": 0,
+      "historical_failed_pkexec_attempt": true
+    },
+    "candidate5_installed": true,
+    "candidate5_installed_files_verified": 164,
+    "candidate3_release_verified_in_gui": true,
+    "card_writes": 1,
+    "status": "prepared-offline and safely ejected",
+    "protected_readback": "PASS scoped exact written-file verification",
+    "staged_package_verified": true,
+    "bootstrap_files_verified": 4,
+    "preserved_candidate3_files": 157,
+    "boot_backup_and_delta": "exact",
+    "unit_and_enable_link": "exact",
+    "plan_receipt_and_journals": "matching",
+    "os_accounts_package_database": "unchanged snapshot hashes",
+    "partitions_and_filesystem_identities": "unchanged",
+    "partitions_unmounted": 2,
+    "drive_powered_off": false,
+    "account_cloud_pending": true,
+    "helper_version": "0.6.0+candidate5",
+    "owned_admin_terminal_closed": true,
+    "installer_processes_remaining": false
+  },
+  "compatibility_correction": {
+    "issue": "ACTUAL-APT-PGP-KEYRING",
+    "attempt": 1,
+    "maximum": 2,
+    "source_commit": "cb5f45633fb2e70ec2f58a83dc0c1240f16f635b",
+    "change": "Admit only exact official .pgp alternatives for both fixed archive keyrings; hash every referenced keyring and retain authenticated-only native APT guards.",
+    "official_reference": "https://packages.debian.org/trixie/all/debian-archive-keyring/filelist",
+    "tests": {
+      "run": 51,
+      "passed": 50,
+      "root_pi_skip": 1,
+      "package_tests_passed": 4,
+      "two_new_cases_after_test_only_loop_adjustment_passed": 2
+    },
+    "actual_readonly_component": "Updated apt_trust accepts selected card source/keyring bindings; this is not full root inspection, card preparation or native success.",
+    "package": {
+      "version": "0.6.0+candidate5",
+      "bytes": 376096,
+      "sha256": "c19c73478c69babf0767430cee8692d24475a59d17a947af15e7c0fbcb742ad9",
+      "verification": "164files47payloadsPASS",
+      "installed": true,
+      "release_published": false
+    },
+    "review": {
+      "source": "cb5f45633fb2e70ec2f58a83dc0c1240f16f635b",
+      "code_security": "ACCEPTED scoped",
+      "installation_correctness": "ACCEPTED filename compatibility correction",
+      "blockers": 0,
+      "limits": "Static source and supplied verifier evidence only; no actual updated helper/card/native execution."
+    },
+    "scan_limit": "Non-clean Ruff/Bandit retained; Ruff artifact predates test-only loop simplification. No exact-final clean scan claim.",
+    "structural": "Local structural graph refreshed; graph current, semantic context missing/pending; Trail consistency no findings.",
+    "approval": "R2 and one explicit visible-terminal authentication attempt approved; installed postconditions verified. Prior pkexec143 evidence preserved."
+  },
+  "actual_result_review": {
+    "status": "PASS scoped supplied evidence/report accuracy and public privacy",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "sandbox": "read-only",
+    "approval": "never",
+    "exit": 0,
+    "reviewed_candidate_base": "75260cdf09d51f132122d7bdad069162888a2a72",
+    "limits": "Pinned public report and supplied local receipts/readback verifier only; no target reobservation, screenshots, native/physical/whole-system acceptance. Pending-review placeholders synchronized after completion."
+  }
 }

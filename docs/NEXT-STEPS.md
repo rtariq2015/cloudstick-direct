@@ -1,5 +1,19 @@
 # Next steps and priorities
 
+## 2026-12-11T20:09:02.999069Z — Actual test SD preparation, read-back and safe eject passed
+
+The approved Candidate5 helper prepared the actual test card once through Qt
+Manager using SHA256-verified Candidate3 and owner-entered local credentials.
+Protected read-only verification confirmed package/four bootstrap files/unit/link,
+bound plan/receipt/journals and exact boot backup/delta. All157 Candidate3 files,
+OS/account/package/mount-reference hashes and partition identities stayed unchanged.
+Both partitions are independently verified unmounted; the card is safe to remove.
+The reader remains powered. Owner physical reinsertion and power-on are next;
+no native installation, hardware/USB/website or account/cloud success is established.
+Original working card excluded; no erase/repartition or automatic retry. Earlier
+failed/blocked evidence and non-green regression history remain. Independent supplied-evidence/report accuracy and public privacy review PASS scoped;
+review-state placeholders synchronized after completion.
+
 ## 2026-12-11T19:58:15.503695Z — Actual updated-helper installation and SD readiness passed
 
 Candidate5 is installed and all164files match reviewed package hashes/modes/owners.
