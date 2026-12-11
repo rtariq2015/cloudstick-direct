@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-11T13:59:33.605698Z",
+  "updated_utc": "2026-12-11T14:01:24.981655Z",
   "milestone": "CD-SIMPLE-INSTALLER-20261211",
-  "status": "LOCAL_QUALIFICATION_AND_INDEPENDENT_REVIEW_COMPLETE_PUBLICATION_PENDING",
+  "status": "REVIEWED_CANDIDATE_PUBLISHED_AND_REAL_GITHUB_DOWNLOAD_VERIFIED",
   "baseline_commit": "c680d7b39b0e0330f11d5e93c19f5ea4f35192af",
   "code_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8",
   "owner_choices": {
@@ -110,27 +110,69 @@
     "actual_visual": "PASS after personally opening12PNGs, visible synthetic states only",
     "evidence_report_accuracy": "PASS with non-green suite, retained failures and evidence limits disclosed",
     "public_privacy": "PASS",
-    "limits": "No independent rerun/device/account/current-health/physical-install/production proof. Download publication pending."
+    "limits": "Source/code/tests and12synthetic images reviewed; no independent execution or target/account/current-health/physical-install/production proof. Public download verification afterward is coordinator evidence."
   },
   "limitations": [
     "Fresh Pi installation and native Filen cloud transfer not performed",
     "Qt guides protected physical-console/root steps; it does not execute privileged installation from laptop",
     "Laptop Manager needs existing approved Qt/WebEngine runtime; package does not auto-install those dependencies",
     "Only16GiB image supported; hostname/Wi-Fi via Imager, desktop must already exist",
-    "GitHub release download path qualified through real disposable TLS fixture and injected protocol faults; real published candidate download validation awaits publication",
     "Advanced signed agent trust unchanged; checksum route grants no privileged admission",
     "Deferred Files assertion retained; suite explicitly non-green",
-    "Old signing key and private Filen backup untouched; no replacement/recovery/signature operations"
+    "Old signing key and private Filen backup untouched; no replacement/recovery/signature operations",
+    "Real published candidate CLI download passed after review; no online Qt click-through or fresh-Pi install/backup proof."
   ],
   "pi_contacts": 0,
   "cloud_operations": 0,
   "new_dependencies": 0,
   "publisher_key_operations": 0,
   "publication": {
-    "status": "not yet published; review pending",
-    "planned_tag": "v0.6.0+candidate2",
+    "status": "Published candidate prerelease and development-branch instructions; no main merge",
     "branch": "rtariq2015/cloudstick-direct-manager",
     "pr": 12,
-    "merge": false
+    "last_verified_development_commit": "8ba833a8a86691efe4c840a87fc1368963941896",
+    "reporting_commit_semantics": "Final reporting commit resolves from file history; actual pushed SHA retained in coordination/PR metadata",
+    "tag": "v0.6.0+candidate2",
+    "tag_target_commit": "8ba833a8a86691efe4c840a87fc1368963941896",
+    "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2",
+    "release_id": 478279553,
+    "prerelease": true,
+    "published_at": "2026-12-11T13:59:49Z",
+    "assets": [
+      {
+        "name": "cloudstick-installer_0.6.0+candidate2_all.deb",
+        "size": 348074,
+        "sha256": "454043359266dfcf497ab118e95bbf4d7592210a4e6e78510652b2692888ccb9"
+      },
+      {
+        "name": "release.manifest.json",
+        "size": 304,
+        "sha256": "eba82f58cdeb48ee27b74523e8ec04048e19e69ad60fb5ce75a2f896227690fe"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 200,
+        "sha256": "b5e7d87b4d3be8bf9853d4386e29a8a68c56a1f4082ed2f1b400f8e65f4c599e"
+      }
+    ],
+    "coordinator_public_download_check": {
+      "class": "actual public HTTPS using new production CLI after reviewed publication; not an independent code review rerun",
+      "list": "RELEASES_AVAILABLE; candidate selected explicitly",
+      "resolve": "RELEASE_RESOLVED; release/assets and canonical manifest frozen",
+      "fetch_stage_exit_code": 0,
+      "staged_bytes": 348074,
+      "byte_for_byte_matches_built_package": true,
+      "sha256_matches": true,
+      "staged_mode": "0400",
+      "checksum_verified": true,
+      "publisher_authenticated": false,
+      "installation_authorized": false,
+      "installation_performed": false,
+      "package_executed": false,
+      "automatic_retry": false
+    },
+    "hosted_checks_at_last_verified_commit": "No check runs or commit statuses observed; no CodeRabbit/Actions approval claimed. Pullfrog not invoked.",
+    "main_merged": false,
+    "physical_installation_performed": false
   }
 }

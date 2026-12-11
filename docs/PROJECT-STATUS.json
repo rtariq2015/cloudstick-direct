@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T13:59:33.605698Z",
+  "updated_at": "2026-12-11T14:01:24.981655Z",
   "development": {
-    "milestone": "Simple public installer \u2014 reviewed candidate download preparation",
-    "overall_status": "Normal GitHub/SHA256 guided setup implemented with native Pi Filen guidance, strict signed Advanced mode and existing root/physical-console/storage guards preserved. Actual348074-byte candidate built/verified;60new tests passed. Canonical/continuation1040distinct:1038pass,1deferred Files dialog failure,1expected root-only skip; suite not green. No Pi/cloud/key action. Independent code/security/actual visual/evidence/privacy review passed scoped; authorized prerelease publication pending.",
+    "milestone": "Simple public installer candidate published \u2014 fresh physical qualification pending",
+    "overall_status": "Reviewed GitHub/SHA256 guided installer candidate2 published with real package/manifest/checksum download, setup guide and12synthetic Qt screenshots. Public production-CLI download passed byte-for-byte verification. Native Pi Filen guidance and all signed Advanced/SSH/root/storage safeguards preserved.60new tests passed;1040distinct regression cases:1038pass,1deferred Files failure,1expected root-only skip; not green. No Pi/cloud/signing-key action or physical installation. Guide still requires protected Pi console for privileged steps.",
     "source_version": {
-      "git_sha": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8",
-      "sha_semantics": "Local candidate2 code commit; origin baseline c680d7b verified before development. Public reporting commit and prerelease publication pending.",
+      "git_sha": "8ba833a8a86691efe4c840a87fc1368963941896",
+      "sha_semantics": "Development branch verified after candidate publication; packaged production source is98aa2d9. This final reporting commit resolves from file history. No deployed equivalence inferred.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Fresh test identity supported by owner-provided console photo only; no assistant remote observation, source equivalence, compatibility or installed-product success. No working-device configuration changes by assistant.",
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "fbf07b4fbe187f5cc14f269b77bc62b3600fe7c2",
-        "verified_at": "2026-12-11T00:41:03.960544Z",
-        "checks_at_verified_head": "Branch head verified for investigation; no fresh hosted CI/bot acceptance inferred.",
-        "scope": "Cumulative Manager branch with approved Qt interface, verified device management and independently accepted interactive terminal. No merge."
+        "verified_head_sha": "8ba833a8a86691efe4c840a87fc1368963941896",
+        "verified_at": "2026-12-11T14:01:24.981655Z",
+        "checks_at_verified_head": "No check runs or commit statuses observed. Scoped fixed independent candidate review passed; no bot/hosted/full-branch/hardware acceptance.",
+        "scope": "Cumulative Qt Manager and guided unified installer; candidate2 prerelease published, no main merge."
       },
       {
         "number": 7,
@@ -105,9 +105,7 @@
         "merged_at": "2026-12-06T16:02:06Z"
       }
     ],
-    "active_tasks": [
-      "Publish reviewed candidate package, checksums, guide and screenshots on authorized development branch/prerelease; verify actual download."
-    ],
+    "active_tasks": [],
     "completed_work": [
       "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
       "Unsigned canonical manifest and concrete permanent-publisher approval package prepared.",
@@ -191,9 +189,9 @@
       }
     ],
     "remaining_work": [
-      "Publish authorized candidate download and verify exact public package/manifest bytes.",
-      "Separately identify/approve fresh-Pi physical qualification and actual protected console/root installation.",
-      "Optional future graphical privileged execution requires separately reviewed privilege boundary; not implemented or implied."
+      "Independently identify/approve the fresh test Pi and exact protected physical installation; no working-Pi action.",
+      "Perform actual fresh hardware postcondition qualification and separately approved native Filen synthetic transfer/readback.",
+      "Graphical privileged installation dispatch is not implemented; existing protected console workflow remains required."
     ],
     "new_audit_findings": [
       {
@@ -964,8 +962,8 @@
       "Fresh Pi installation/root/account/cloud actions remain separately gated.",
       "Additional dependencies or broader graphical privilege dispatch need separate approval."
     ],
-    "next_action": "Finish independent review and publish candidate2 package/checksum/guide to requested GitHub download; do not contact any Pi.",
-    "suggested_owner_prompt": "After candidate download is ready, identify the fresh test Pi and prepare the exact protected physical installation approval.",
+    "next_action": "Use the published candidate and practical walkthrough to prepare the exact fresh-target physical qualification approval; do not contact/install any Pi without that approval.",
+    "suggested_owner_prompt": "Prepare the exact protected physical installation test for my independently identified fresh test Pi using published candidate2. Keep my working CloudStick untouched.",
     "pi_modified": false,
     "pi_activity": "No assistant Pi SSH connection, remote command, card write or configuration change. Owner independently reported a test boot and supplied physical-console identity photo. That photo is not compatibility or installation proof.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -5197,9 +5195,9 @@
     },
     "simple_installer": {
       "schema": 1,
-      "updated_utc": "2026-12-11T13:59:33.605698Z",
+      "updated_utc": "2026-12-11T14:01:24.981655Z",
       "milestone": "CD-SIMPLE-INSTALLER-20261211",
-      "status": "LOCAL_QUALIFICATION_AND_INDEPENDENT_REVIEW_COMPLETE_PUBLICATION_PENDING",
+      "status": "REVIEWED_CANDIDATE_PUBLISHED_AND_REAL_GITHUB_DOWNLOAD_VERIFIED",
       "baseline_commit": "c680d7b39b0e0330f11d5e93c19f5ea4f35192af",
       "code_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8",
       "owner_choices": {
@@ -5307,28 +5305,70 @@
         "actual_visual": "PASS after personally opening12PNGs, visible synthetic states only",
         "evidence_report_accuracy": "PASS with non-green suite, retained failures and evidence limits disclosed",
         "public_privacy": "PASS",
-        "limits": "No independent rerun/device/account/current-health/physical-install/production proof. Download publication pending."
+        "limits": "Source/code/tests and12synthetic images reviewed; no independent execution or target/account/current-health/physical-install/production proof. Public download verification afterward is coordinator evidence."
       },
       "limitations": [
         "Fresh Pi installation and native Filen cloud transfer not performed",
         "Qt guides protected physical-console/root steps; it does not execute privileged installation from laptop",
         "Laptop Manager needs existing approved Qt/WebEngine runtime; package does not auto-install those dependencies",
         "Only16GiB image supported; hostname/Wi-Fi via Imager, desktop must already exist",
-        "GitHub release download path qualified through real disposable TLS fixture and injected protocol faults; real published candidate download validation awaits publication",
         "Advanced signed agent trust unchanged; checksum route grants no privileged admission",
         "Deferred Files assertion retained; suite explicitly non-green",
-        "Old signing key and private Filen backup untouched; no replacement/recovery/signature operations"
+        "Old signing key and private Filen backup untouched; no replacement/recovery/signature operations",
+        "Real published candidate CLI download passed after review; no online Qt click-through or fresh-Pi install/backup proof."
       ],
       "pi_contacts": 0,
       "cloud_operations": 0,
       "new_dependencies": 0,
       "publisher_key_operations": 0,
       "publication": {
-        "status": "not yet published; review pending",
-        "planned_tag": "v0.6.0+candidate2",
+        "status": "Published candidate prerelease and development-branch instructions; no main merge",
         "branch": "rtariq2015/cloudstick-direct-manager",
         "pr": 12,
-        "merge": false
+        "last_verified_development_commit": "8ba833a8a86691efe4c840a87fc1368963941896",
+        "reporting_commit_semantics": "Final reporting commit resolves from file history; actual pushed SHA retained in coordination/PR metadata",
+        "tag": "v0.6.0+candidate2",
+        "tag_target_commit": "8ba833a8a86691efe4c840a87fc1368963941896",
+        "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2",
+        "release_id": 478279553,
+        "prerelease": true,
+        "published_at": "2026-12-11T13:59:49Z",
+        "assets": [
+          {
+            "name": "cloudstick-installer_0.6.0+candidate2_all.deb",
+            "size": 348074,
+            "sha256": "454043359266dfcf497ab118e95bbf4d7592210a4e6e78510652b2692888ccb9"
+          },
+          {
+            "name": "release.manifest.json",
+            "size": 304,
+            "sha256": "eba82f58cdeb48ee27b74523e8ec04048e19e69ad60fb5ce75a2f896227690fe"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 200,
+            "sha256": "b5e7d87b4d3be8bf9853d4386e29a8a68c56a1f4082ed2f1b400f8e65f4c599e"
+          }
+        ],
+        "coordinator_public_download_check": {
+          "class": "actual public HTTPS using new production CLI after reviewed publication; not an independent code review rerun",
+          "list": "RELEASES_AVAILABLE; candidate selected explicitly",
+          "resolve": "RELEASE_RESOLVED; release/assets and canonical manifest frozen",
+          "fetch_stage_exit_code": 0,
+          "staged_bytes": 348074,
+          "byte_for_byte_matches_built_package": true,
+          "sha256_matches": true,
+          "staged_mode": "0400",
+          "checksum_verified": true,
+          "publisher_authenticated": false,
+          "installation_authorized": false,
+          "installation_performed": false,
+          "package_executed": false,
+          "automatic_retry": false
+        },
+        "hosted_checks_at_last_verified_commit": "No check runs or commit statuses observed; no CodeRabbit/Actions approval claimed. Pullfrog not invoked.",
+        "main_merged": false,
+        "physical_installation_performed": false
       }
     }
   },
