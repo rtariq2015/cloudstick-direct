@@ -1507,3 +1507,16 @@ signature, authenticated artifact or Pi operation. Stop before publisher approva
 fresh-target identification/physical qualification remain separately gated.
 [Approval proposal](../../docs/RELEASE-SIGNING-APPROVAL.md) · [Walkthrough](../../docs/FRESH-PI-WALKTHROUGH.md) ·
 [Evidence](../../docs/RELEASE-PREPARATION.json). No candidate/Files feature changes or new suite.
+
+## 2026-12-11T00:34:42.291391Z — Publisher approved; separate backup media unavailable
+
+Exact publisher approval is recorded; no repeat approval needed. Owner authorized
+local drive metadata inspection. No suitable separate backup disk found; possible
+CloudStick/Pi USB storage and system disk excluded without file access. No mount,
+format, backup folder, key generation terminal, key or signature. Reviewed local
+keygen helper remains unexecuted. Accepted package/manifest unchanged; no app/Files
+retest or Pi network operation/modification.
+Next physical action: connect a separate already-formatted USB flash drive/external
+SSD. Coordinator will identify it and ask exact destination confirmation before any
+backup-folder creation; then local passphrase/backup/fingerprint/signing can proceed.
+[Sanitized result](../../docs/RELEASE-PREPARATION.json). Do not bypass the backup requirement.

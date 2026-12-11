@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T00:21:38.551395Z",
+  "updated_at": "2026-12-11T00:34:42.291391Z",
   "development": {
-    "milestone": "Unified installer \u2014 release signing/fresh-Pi preparation; publisher approval required",
-    "overall_status": "Owner accepted9534366. Retained338534byte package/hash unchanged, not rebuilt. Canonical unsigned manifest prepared.151source-backed package files compared: only bundled historical PROGRESS.md differs; zero executable/payload differences. Current-source verifier correctly rejects that document drift; unchanged verifier passes exact recorded build inputs155files/47payload. Dedicated passphrase-encrypted Ed25519 publisher custody/backup/independent trust proposal and exact Qt/physical-console walkthrough prepared. No permanent key, signature, authenticated release or Pi operation yet. Independent security/approval-boundary, supplied evidence/report accuracy and public privacy/usability reviews passed scoped; no material proposal correction. Stop before owner publisher identity approval.",
+    "milestone": "Unified installer publisher signing \u2014 approved; separate backup drive unavailable",
+    "overall_status": "Owner approved CS-PUBLISHER-V1-9534366-R1. Read-only laptop drive metadata check found no suitable separate backup drive: one possible CloudStick/Pi gadget and system disk excluded. No files browsed, mounting, formatting, backup folder, key generation terminal, key, fingerprint or signature. Local keygen helper prepared and static safety review passed; not executed. Accepted package and unsigned manifest retained unchanged. Key generation/signing held until separate media and exact destination confirmation, then local passphrase/independent fingerprint participation. No Pi network contact or modification. No Files retest or application change.",
     "source_version": {
       "git_sha": "9534366f4299019e1e57f63606915564895579ef",
       "sha_semantics": "Owner-accepted product candidate and latest verified local/GitHub baseline at preparation. New documentation publication SHA resolves from file history/PR head; accepted package hash is independently fixed.",
@@ -105,7 +105,7 @@
       }
     ],
     "active_tasks": [
-      "Publish preparation documents, then wait for owner approval of CS-PUBLISHER-V1-9534366-R1."
+      "Waiting for separate backup media; do not generate key or sign."
     ],
     "completed_work": [
       "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
@@ -190,9 +190,9 @@
       }
     ],
     "remaining_work": [
-      "Explicit permanent publisher identity/storage/backup approval and interactive owner passphrase/backup destination/fingerprint confirmation.",
-      "Real signing, existing authenticated release verification/staging and sanitized public artifacts.",
-      "Independent fresh target identification and separate physical/root qualification approval."
+      "Owner connects separate already-formatted removable media; coordinator identifies and asks exact destination confirmation before folder creation.",
+      "Then local owner passphrase, encrypted-key generation/backup, independent public fingerprint confirmation, exact artifact signing and existing verification/staging.",
+      "Fresh target identity and separately approved physical/root installation remain required."
     ],
     "new_audit_findings": [
       {
@@ -954,19 +954,19 @@
       }
     ],
     "defects_and_blockers": [
-      "Permanent publisher identity creation/configuration explicitly requires owner approval.",
-      "No backup destination or independent publisher fingerprint confirmed yet.",
-      "Only documentary bundled PROGRESS.md drift; accepted binary unchanged and build-input verifier passes.",
-      "Fresh device remains unidentified/unapproved; no install authorized. Historical Files assertion remains deferred."
+      "No suitable separate offline backup media connected; signing-key setup held without bypass.",
+      "Exact backup destination and owner local passphrase/public fingerprint participation remain required.",
+      "Historical Files regression deferred; accepted application/package unchanged; fresh Pi remains unqualified."
     ],
     "required_owner_approvals": [
-      "Approve CS-PUBLISHER-V1-9534366-R1 before permanent key creation/configuration/signing; owner passphrase, backup destination and fingerprint participation required.",
-      "Separate exact physical qualification approval after independent fresh-target identification."
+      "Publisher approval already recorded; do not request it again.",
+      "Confirm exact removable-drive destination after identification, before creating a backup folder.",
+      "Separate fresh-target physical/root qualification approval later; no current Pi authority."
     ],
-    "next_action": "Review and approve the exact publisher proposal. No permanent key or signature creation until approval; no Pi contact/install.",
-    "suggested_owner_prompt": "Approve CS-PUBLISHER-V1-9534366-R1 for the dedicated passphrase-protected publisher key, owner-controlled offline backup/fingerprint confirmation and signing/verification of only the accepted package. No Pi operations.",
+    "next_action": "Owner plugs a separate already-formatted USB flash drive or external SSD into the laptop and says it is connected. Coordinator identifies it and asks destination confirmation before writing.",
+    "suggested_owner_prompt": "A separate backup drive is connected. Identify it and show me the exact proposed destination before creating a backup folder.",
     "pi_modified": false,
-    "pi_activity": "Zero Pi contacts, remote commands, installation or configuration/data changes in release preparation.",
+    "pi_activity": "No Pi network connection, commands or changes. Local kernel/udev metadata identified and excluded a possible CloudStick/Pi USB gadget without filesystem/file access.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets retained. This preparation: one current-source verification stopped at a documentary mismatch, one exact inventory diagnosis and one successful build-input verification; zero package/code corrections. Permanent identity/signing executions zero. Maximum two corrections per issue.",
     "reporting_copy_correction": {
@@ -4904,7 +4904,7 @@
       "installation_operations": 0,
       "schema_version": 1,
       "milestone": "Unified installer release signing and fresh-Pi preparation",
-      "status": "AWAITING_OWNER_PUBLISHER_IDENTITY_APPROVAL",
+      "status": "PUBLISHER_APPROVED_BLOCKED_SEPARATE_BACKUP_MEDIA_UNAVAILABLE",
       "approval_package": "CS-PUBLISHER-V1-9534366-R1",
       "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
       "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -4913,7 +4913,7 @@
       "authenticated_artifacts_ready": false,
       "signing_executions": 0,
       "permanent_identity_configurations": 0,
-      "backup_destination": "Owner selection pending; no removable media accessed",
+      "backup_destination": "No suitable separate drive found; owner destination confirmation remains required",
       "public_fingerprint": null,
       "fresh_target_identified": false,
       "fresh_pi_operations_authorized": false,
@@ -4938,8 +4938,8 @@
         "corrections": "Coordinator-discovered historical test_refresh replacement restored verbatim from9534366; no product/proposal changes or repeated review."
       },
       "future_sequence": [
-        "Owner approves exact publisher proposal",
-        "Owner enters passphrase locally, chooses offline backup and confirms public fingerprint",
+        "Owner approved exact publisher package; approval retained, no need to repeat it.",
+        "Provide separate offline backup media, confirm exact destination, then owner passphrase and public fingerprint participation.",
         "Sign exact prepared manifest, verify/authenticated-stage existing package, publish sanitized public artifacts",
         "Independently identify fresh target and obtain separate exact physical/root qualification approval",
         "Follow existing protected console installer; working Pi excluded"
@@ -4949,7 +4949,47 @@
         "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
         "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
       ],
-      "report_updated_utc": "2026-12-11T00:21:38.551395Z"
+      "report_updated_utc": "2026-12-11T00:34:42.291391Z",
+      "approved_execution_status": {
+        "updated_utc": "2026-12-11T00:34:42.291391Z",
+        "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
+        "approval_source": "owner-chat",
+        "decision_history_mirror": "Installed-plugin dev request unavailable/refused; card remains pending. Explicit owner chat is canonical authority, not panel history.",
+        "owner_backup_status": "Owner reported Not available yet and instructed no bypass; then authorized read-only connected-drive identification and exact destination confirmation before folder creation.",
+        "drive_inventory": {
+          "observed_utc": "2026-12-11T00:32:59.788718+00:00",
+          "metadata_only": true,
+          "separate_suitable_backup_drives": 0,
+          "excluded_possible_CloudStick_or_Pi_storage": 1,
+          "excluded_system_disks": 1,
+          "drive_or_filesystem_contents_browsed": false,
+          "mounted_by_coordinator": false,
+          "formatted": false,
+          "backup_folders_created": 0,
+          "backup_destination_confirmed": false,
+          "limits": "Kernel/udev hardware and mount metadata only. The possible gadget was excluded without directory/file access, not independently qualified as a Pi. No serials, labels, mountpoints or device paths published."
+        },
+        "key_generation_executions": 0,
+        "permanent_key_created": false,
+        "key_generation_terminal_opened": false,
+        "fingerprint_available": false,
+        "fingerprint_independently_confirmed": false,
+        "signing_executions": 0,
+        "authenticated_release_ready": false,
+        "backups_created": 0,
+        "working_pi_network_contacts": 0,
+        "working_pi_modifications": 0,
+        "helper_prepared": true,
+        "helper_executed": false,
+        "helper_review": {
+          "verdict": "PASS scoped static safety review; no execution or material blocker",
+          "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+          "limits": "No key/fingerprint/terminal input/backup/signature or hardware acceptance."
+        },
+        "next_physical_action": "Plug a separate already-formatted USB flash drive or external SSD into the laptop and notify the coordinator. Use an existing writable filesystem; no formatting or use of CloudStick storage. If not mounted, open it normally in the laptop file manager; coordinator will not mount/format it.",
+        "next_automatic_steps": "Read-only identify candidate, present exact private backup destination for owner confirmation before folder creation, then local passphrase entry/key generation, verified encrypted backup, independent public fingerprint confirmation, exact package signing/validation/staging and sanitized publication.",
+        "stop": "BLOCKED_SEPARATE_BACKUP_MEDIA_UNAVAILABLE; do not generate or sign while this block persists. Approval is retained; destination confirmation/passphrase/trust participation still required."
+      }
     }
   },
   "operational_health": {
