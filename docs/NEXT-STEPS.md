@@ -1,5 +1,16 @@
 # Next steps and priorities
 
+## 2026-12-11T02:06:13.928926Z — Filen selected; local sign-in handoff
+
+Owner selected the private Filen folder CloudStick-Publisher-Backup; no repeated
+publisher/destination approval needed. No usable laptop native/rclone connection
+found; existing browser login could not be verified. Official Filen tab is prepared
+but unloaded/inaccessible. Open it in the Manager workspace and sign in locally;
+never send credentials/MFA codes in chat. No folder/key/upload/download/signature,
+Pi/Filen configuration operation, dependency installation or app change occurred.
+Resume the authorized encrypted-backup/readback/recovery/signing flow after login.
+[Status](RELEASE-PREPARATION.json).
+
 ## 2026-12-11T01:55:40.184306Z — NAS backup replaces the USB dependency in the proposed workflow
 
 Owner requested no further USB checks. Recommend an existing private personal NAS

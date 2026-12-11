@@ -46,7 +46,7 @@
   "installation_operations": 0,
   "schema_version": 1,
   "milestone": "Unified installer release signing and fresh-Pi preparation",
-  "status": "EXISTING_NAS_BACKUP_RECOMMENDED_AWAITING_DESTINATION",
+  "status": "FILEN_SELECTED_AWAITING_LOCAL_SIGN_IN_AND_BROWSER_ACTIVATION",
   "approval_package": "CS-PUBLISHER-V1-9534366-R1",
   "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
   "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -91,7 +91,7 @@
     "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
     "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
   ],
-  "report_updated_utc": "2026-12-11T01:55:40.184306Z",
+  "report_updated_utc": "2026-12-11T02:06:13.928926Z",
   "approved_execution_status": {
     "updated_utc": "2026-12-11T00:34:42.291391Z",
     "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -180,5 +180,32 @@
     "exact_destination_confirmed": false,
     "next_required_input": "Owner-selected existing private NAS folder and access method, or existing cloud provider/private folder. One destination confirmation; publisher approval retained.",
     "working_pi_operations": 0
+  },
+  "filen_authentication": {
+    "observed_utc": "2026-12-11T02:06:13.928926Z",
+    "provider": "Filen",
+    "authorized_private_folder": "CloudStick-Publisher-Backup",
+    "exact_destination_selected_by_owner": true,
+    "repeat_destination_approval_needed": false,
+    "laptop_native_client": "No filen/filen-cli executable, named desktop entry or common config directory found; no running Filen client observed.",
+    "existing_rclone": "Installed, but no configured remotes/config; no credential contents read or cloud connection attempted.",
+    "existing_external_browser": "Browser access host unavailable; an existing browser login could not be verified.",
+    "prepared_web_tab": "https://app.filen.io in the existing Manager workspace; tab metadata exists, loaded:false.",
+    "browser_attempts": [
+      "Initial snapshot refused browser_tab_not_found",
+      "After confirming persisted unloaded tab, one tab-switch attempt refused browser_tab_not_found in worktree"
+    ],
+    "browser_retry_disposition": "No further automatic attempt until owner opens the prepared tab/workspace; no certificate/authentication bypass.",
+    "minimum_owner_action": "On laptop in Orca select rtariq2015/cloudstick-direct-manager workspace, open the prepared https://app.filen.io tab, sign in to existing Filen account and complete MFA locally if asked. Reply Filen signed in. No passwords/codes in chat.",
+    "cloud_folder_created": false,
+    "authenticated_account_verified": false,
+    "key_created": false,
+    "key_generation_terminal_opened": false,
+    "upload_operations": 0,
+    "download_operations": 0,
+    "signature_operations": 0,
+    "pi_network_or_config_operations": 0,
+    "new_dependencies": 0,
+    "next_actions": "After authorized session is verified, create/reuse only the selected private folder, prompt for local publisher passphrase, upload only encrypted key/public recovery metadata, independently download/verify and complete restored-key signing/installer validation."
   }
 }
