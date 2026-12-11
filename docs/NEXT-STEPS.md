@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## 2026-12-11T19:29:05.157344Z — Approved upgrade stopped at local authentication
+
+Owner approved Candidate5 and the unchanged test-card preparation scope. The
+single pkexec upgrade exited143; owner reports no authentication window appeared.
+No installer remains running, and all164 installed files still match Candidate4.
+Card writes remain0. One normal visible-terminal sudo/dpkg attempt is proposed
+for explicit authorization; no automatic retry, guard bypass or new card scope.
+
 ## 2026-12-11T19:09:03.840658Z — Actual inspection found official-keyring compatibility defect
 
 The actual graphical card check stopped before writes. The existing PiOS sources
