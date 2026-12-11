@@ -105,7 +105,9 @@
         "merged_at": "2026-12-06T16:02:06Z"
       }
     ],
-    "active_tasks": [],
+    "active_tasks": [
+      "Await explicit fresh-target physical qualification approval; no Pi action is running or authorized by this report."
+    ],
     "completed_work": [
       "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
       "Unsigned canonical manifest and concrete permanent-publisher approval package prepared.",
