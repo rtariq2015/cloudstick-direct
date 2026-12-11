@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## 2026-12-11T01:55:40.184306Z — NAS backup replaces the USB dependency in the proposed workflow
+
+Owner requested no further USB checks. Recommend an existing private personal NAS
+folder with authenticated encrypted access; existing secure cloud with HTTPS/MFA is
+fallback. Preserve encrypted OpenSSH key/separate passphrase, fresh-download SHA256
+and independent fingerprint checks, then restored-key signature and existing installer
+validation. No new software, USB check, NAS/cloud connection, export, key or Pi action.
+Confirm only the exact existing destination/access method; publisher approval retained.
+[Method and limits](PUBLISHER-BACKUP-ALTERNATIVE.md).
+
 ## 2026-12-11T00:41:03.960544Z — Backup connected by owner, not yet detected
 
 Local block-device and USB metadata still show no separate backup disk; possible

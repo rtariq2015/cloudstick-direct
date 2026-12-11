@@ -46,7 +46,7 @@
   "installation_operations": 0,
   "schema_version": 1,
   "milestone": "Unified installer release signing and fresh-Pi preparation",
-  "status": "BACKUP_DRIVE_REPORTED_CONNECTED_NOT_DETECTED",
+  "status": "EXISTING_NAS_BACKUP_RECOMMENDED_AWAITING_DESTINATION",
   "approval_package": "CS-PUBLISHER-V1-9534366-R1",
   "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
   "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -91,7 +91,7 @@
     "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
     "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
   ],
-  "report_updated_utc": "2026-12-11T00:41:03.960544Z",
+  "report_updated_utc": "2026-12-11T01:55:40.184306Z",
   "approved_execution_status": {
     "updated_utc": "2026-12-11T00:34:42.291391Z",
     "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -159,5 +159,26 @@
     "next_action": "Owner reconnects only the separate drive directly to the laptop and checks Zorin Files; supplies brand/capacity and whether it appears. Recheck only after new physical information, then exact destination confirmation before writes.",
     "automatic_retries": false,
     "publisher_approval_retained": true
+  },
+  "backup_alternative_evaluation": {
+    "evaluated_utc": "2026-12-11T01:55:40.184306Z",
+    "status": "RECOMMEND_EXISTING_PRIVATE_NAS_AWAITING_DESTINATION",
+    "owner_direction": "No repeated USB detection; evaluate secure NAS/cloud alternative without new software or approval loops.",
+    "recommendation": "Existing personal NAS private folder using already configured authenticated encrypted transfer.",
+    "fallback": "Existing trusted cloud account via HTTPS with MFA and private folder if NAS access requires new setup.",
+    "encryption": "Existing approved passphrase-encrypted OpenSSH Ed25519 private key; passphrase stored separately and entered only locally.",
+    "verification": "Fresh independent download/session, encrypted-file SHA256 comparison and independent original public fingerprint; then signature using restored encrypted copy verified by existing installer release_auth against original trusted public key.",
+    "limits": "Online NAS/cloud is not an offline or ransomware-proof copy; use existing access restrictions/retained versions where available. No reachability, encryption, MFA, snapshots or durability assumed.",
+    "current_local_observation": "No mounted CIFS/SMB/NFS/SSHFS share in local mount table; no NAS connection/discovery attempted. Other existing web/client access unknown.",
+    "usb_checks_repeated": false,
+    "nas_or_cloud_accesses": 0,
+    "exports": 0,
+    "private_key_created": false,
+    "signatures_created": 0,
+    "software_development": false,
+    "independent_sanity_check": "Supports recommendation with constraint: use an already configured method/private folder with authenticated encrypted access; no added service/reconfiguration. Static advice only.",
+    "exact_destination_confirmed": false,
+    "next_required_input": "Owner-selected existing private NAS folder and access method, or existing cloud provider/private folder. One destination confirmation; publisher approval retained.",
+    "working_pi_operations": 0
   }
 }

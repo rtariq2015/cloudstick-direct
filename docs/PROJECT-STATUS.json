@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T00:41:03.960544Z",
+  "updated_at": "2026-12-11T01:55:40.184306Z",
   "development": {
-    "milestone": "Unified installer publisher signing \u2014 approved; newly connected backup drive not detected",
-    "overall_status": "Owner reports backup drive connected. Bounded local block-device and USB hardware metadata checks still detect only excluded possible CloudStick/Pi storage and the laptop system disk; no additional disk/empty removable device appears. No safe destination to confirm. Cause unknown, before mounting/folder selection. No files browsed, mount, format, backup folder, key-generation terminal, key, signature or Pi change. Publisher approval retained; reconnect/check the separate drive and provide brand/capacity/Files visibility. No automatic retry, signing or backup bypass.",
+    "milestone": "Unified installer publisher signing \u2014 existing NAS backup recommended; destination needed",
+    "overall_status": "Owner stopped USB checks and requested NAS/cloud alternative. Recommend existing private personal NAS folder over already configured authenticated encrypted transfer; existing secure-cloud account with HTTPS/MFA is fallback. Preserve OpenSSH passphrase encryption, separate passphrase custody, fresh-copy SHA256/public-fingerprint checks and restored-key signing verified through existing installer. No USB recheck, network share access, key/export/signature, new software or working-Pi operation. Publisher approval retained; only exact existing destination/access method remains to confirm. Read-only sanity check supports method within existing-access constraint.",
     "source_version": {
-      "git_sha": "fbf07b4fbe187f5cc14f269b77bc62b3600fe7c2",
-      "sha_semantics": "Latest verified local/GitHub reporting baseline at this drive-detection investigation; accepted product/package remains9534366 with fixed artifact hash.",
+      "git_sha": "1e7a0e4c18e47991fbd1a87b6b03abb7506721ce",
+      "sha_semantics": "Last verified development reporting baseline at alternative-backup evaluation; accepted product/package remains9534366 with unchanged artifact hash.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "No target contact or installation. Existing working Pi untouched; fresh target not identified or approved.",
@@ -105,7 +105,7 @@
       }
     ],
     "active_tasks": [
-      "Waiting for a separate backup drive to be detected and exact destination confirmation; key generation/signing held."
+      "Await exact existing private NAS folder/access method or existing cloud provider/private folder; no further USB checks."
     ],
     "completed_work": [
       "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
@@ -190,9 +190,9 @@
       }
     ],
     "remaining_work": [
-      "Owner connects separate already-formatted removable media; coordinator identifies and asks exact destination confirmation before folder creation.",
-      "Then local owner passphrase, encrypted-key generation/backup, independent public fingerprint confirmation, exact artifact signing and existing verification/staging.",
-      "Fresh target identity and separately approved physical/root installation remain required."
+      "Confirm one exact off-laptop private backup destination using already available authenticated encrypted access.",
+      "Local owner passphrase/key generation, encrypted backup and fresh-copy verification, independent publisher fingerprint and actual restored-key signature/installer validation.",
+      "Fresh target identity and separate physical/root qualification remain gated."
     ],
     "new_audit_findings": [
       {
@@ -954,17 +954,16 @@
       }
     ],
     "defects_and_blockers": [
-      "Additional backup drive reported connected but not enumerated by block-device/USB metadata. Cause unknown.",
-      "No safe separate destination identified or confirmed; no backup/security bypass.",
-      "Fresh target identity/physical qualification still separately gated; accepted application/Files issue unchanged."
+      "No exact NAS/cloud destination or existing encrypted access method selected yet.",
+      "Key/signature still absent; backup recovery and publisher authentication not yet established.",
+      "No new service/software or USB investigation; working Pi remains excluded."
     ],
     "required_owner_approvals": [
-      "Publisher approval already recorded; do not request it again.",
-      "Confirm exact removable-drive destination after identification, before creating a backup folder.",
-      "Separate fresh-target physical/root qualification approval later; no current Pi authority."
+      "Do not repeat general publisher approval. Confirm only exact NAS/private-cloud destination and existing access method before any export.",
+      "Fresh-Pi physical/root qualification remains a later separate approval."
     ],
-    "next_action": "Owner reconnects only the separate drive directly to the laptop and checks Zorin Files; supplies brand/capacity and whether it appears. Recheck only after new physical information, then exact destination confirmation before writes.",
-    "suggested_owner_prompt": "The separate drive is connected directly to the laptop. Its brand/capacity is [...], and Zorin Files [does/does not] show it. Recheck and show the destination before creating any folder.",
+    "next_action": "Owner-selected existing private NAS folder and access method, or existing cloud provider/private folder. One destination confirmation; publisher approval retained.",
+    "suggested_owner_prompt": "Use my existing private NAS folder [...] over [...] for the passphrase-encrypted publisher-key backup, or my existing cloud provider/folder [...]. No public sharing; do not change services.",
     "pi_modified": false,
     "pi_activity": "No Pi network connection, commands or changes. Local kernel/udev metadata identified and excluded a possible CloudStick/Pi USB gadget without filesystem/file access.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -4904,7 +4903,7 @@
       "installation_operations": 0,
       "schema_version": 1,
       "milestone": "Unified installer release signing and fresh-Pi preparation",
-      "status": "BACKUP_DRIVE_REPORTED_CONNECTED_NOT_DETECTED",
+      "status": "EXISTING_NAS_BACKUP_RECOMMENDED_AWAITING_DESTINATION",
       "approval_package": "CS-PUBLISHER-V1-9534366-R1",
       "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
       "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -4949,7 +4948,7 @@
         "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
         "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
       ],
-      "report_updated_utc": "2026-12-11T00:41:03.960544Z",
+      "report_updated_utc": "2026-12-11T01:55:40.184306Z",
       "approved_execution_status": {
         "updated_utc": "2026-12-11T00:34:42.291391Z",
         "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -5017,6 +5016,27 @@
         "next_action": "Owner reconnects only the separate drive directly to the laptop and checks Zorin Files; supplies brand/capacity and whether it appears. Recheck only after new physical information, then exact destination confirmation before writes.",
         "automatic_retries": false,
         "publisher_approval_retained": true
+      },
+      "backup_alternative_evaluation": {
+        "evaluated_utc": "2026-12-11T01:55:40.184306Z",
+        "status": "RECOMMEND_EXISTING_PRIVATE_NAS_AWAITING_DESTINATION",
+        "owner_direction": "No repeated USB detection; evaluate secure NAS/cloud alternative without new software or approval loops.",
+        "recommendation": "Existing personal NAS private folder using already configured authenticated encrypted transfer.",
+        "fallback": "Existing trusted cloud account via HTTPS with MFA and private folder if NAS access requires new setup.",
+        "encryption": "Existing approved passphrase-encrypted OpenSSH Ed25519 private key; passphrase stored separately and entered only locally.",
+        "verification": "Fresh independent download/session, encrypted-file SHA256 comparison and independent original public fingerprint; then signature using restored encrypted copy verified by existing installer release_auth against original trusted public key.",
+        "limits": "Online NAS/cloud is not an offline or ransomware-proof copy; use existing access restrictions/retained versions where available. No reachability, encryption, MFA, snapshots or durability assumed.",
+        "current_local_observation": "No mounted CIFS/SMB/NFS/SSHFS share in local mount table; no NAS connection/discovery attempted. Other existing web/client access unknown.",
+        "usb_checks_repeated": false,
+        "nas_or_cloud_accesses": 0,
+        "exports": 0,
+        "private_key_created": false,
+        "signatures_created": 0,
+        "software_development": false,
+        "independent_sanity_check": "Supports recommendation with constraint: use an already configured method/private folder with authenticated encrypted access; no added service/reconfiguration. Static advice only.",
+        "exact_destination_confirmed": false,
+        "next_required_input": "Owner-selected existing private NAS folder and access method, or existing cloud provider/private folder. One destination confirmation; publisher approval retained.",
+        "working_pi_operations": 0
       }
     }
   },
