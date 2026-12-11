@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-11T16:06:00.444033Z — Protected boot preparation stopped
+
+Owner boot preparation stopped at `REVIEW_REQUIRED`; a second attempt stopped at
+the earlier safety confirmation. Both precede boot writes. No reboot or core setup
+accepted. Stop retries; diagnose a narrow read-only existing boot-setting excerpt.
+The omitted earlier prompt is a guidance issue; no guard bypass or source fix.
+[Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
 ## 2026-12-11T15:59:01.733967Z — Physical fresh-card installer bootstrap observed
 
 Owner terminal output reports both candidate3 checksum entries OK. A physical tty3

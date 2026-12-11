@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-11T15:59:01.733967Z",
+  "updated_utc": "2026-12-11T16:06:00.444033Z",
   "milestone": "Fresh installation and real-world qualification",
-  "status": "OWNER_PHYSICAL_INERT_BOOTSTRAP_OBSERVED_BOOT_PREPARATION_PENDING",
+  "status": "PHYSICAL_BOOT_PREPARATION_STOPPED_REVIEW_REQUIRED",
   "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
   "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
   "candidate2_actual_experience": {
@@ -97,7 +97,7 @@
     "release_id": 478336470,
     "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
     "branch": "rtariq2015/cloudstick-direct-manager",
-    "last_verified_commit": "5922f9fb2d1d39754cb08447f75bc5eb4d7ae059",
+    "last_verified_commit": "07d5895be56841f795f6be780ecb6198fd884e77",
     "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
     "package_size": 348340,
     "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
@@ -108,7 +108,7 @@
   "pi_installations": 1,
   "filen_cloud_operations": 0,
   "private_key_changes": 0,
-  "next_action": "At the fresh Pi direct physical text console, with USB data detached and separate power retained, run the already-approved protected USB boot preparation. Confirm only its expected proposal; stop on failure. One owner reboot follows successful backup/update. Then use the already-approved single read-only readiness check; no copy replay or core/account/cloud execution.",
+  "next_action": "Owner read-only filtered section/USB-overlay/include excerpt of the already approved boot configuration; no sudo/edit/reboot/retry. Diagnose exact REVIEW_REQUIRED cause before any correction or changed execution package. Preserve two command attempts and all existing counters.",
   "actual_fresh_readiness": {
     "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
     "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
@@ -185,5 +185,17 @@
     "observed": "dpkg selected previously unselected cloudstick-installer, unpacked/set up candidate3, processed triggers and returned prompt; no displayed final error",
     "limits": "Package bootstrap only; no independent installed-file inventory, boot configuration, virtual image/core/service/account/cloud or full installation acceptance",
     "next": "Existing approved physical-console configure-usb-boot, original backup, exact confirmation and successful output before one manual reboot"
+  },
+  "owner_boot_preparation": {
+    "evidence_class": "Two owner-supplied actual physical-console photos",
+    "command_attempts_observed": 2,
+    "first": "Expected physical safety confirmation accepted; existing configuration proposal refused with REVIEW_REQUIRED before boot write",
+    "second": "Boot-change phrase entered at earlier physical safety prompt; Confirmation missing before boot write",
+    "boot_file_writes_from_these_attempts": 0,
+    "boot_backup_created_by_these_attempts": false,
+    "reboot_observed": false,
+    "cause": "Unknown pending exact section/USB-overlay/include excerpt. Source can refuse ambiguous or unsupported existing configuration; no generic parser/product defect yet established.",
+    "guidance_limit": "Coordinator omitted the earlier physical safety prompt when describing the boot-change confirmation. Do not bypass or feed confirmations automatically.",
+    "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
   }
 }
