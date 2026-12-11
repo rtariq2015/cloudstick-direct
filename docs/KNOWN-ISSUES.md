@@ -1,5 +1,23 @@
 # Known issues and evidence gaps
 
+## 2026-12-11T17:25:58.155415Z — Offline SD prototype remains unaccepted
+
+The owner approved local SD-workflow development. The Qt flow has 50 passing focused
+synthetic tests. Backend qualification remains non-green: 55 cases, 49 passes,
+5 archive errors and 1 root-only skip. Ordinary GNU long-filename package records
+are rejected; the issue has exhausted 2/2 corrections. One additional bounded
+correction requires owner approval; no guard bypass or counter reset.
+
+Independent static security review verified 17 source and 4 report pins and found
+five P1 blockers: staged artifact naming, trust validation before elevated imports,
+dpkg hook admission, existing Tailscale state preservation and image filesystem
+identity. Source is not accepted. Privacy review viewed all 20 synthetic images
+and passed scoped; one misleading review-state capture and an embedded manifest
+digest qualification remain. No actual media/root/Pi/cloud effect or accepted SD
+package. Candidate3 remains the published download. The prototype also rejects
+the test card's known inert installer path; no overwrite exception is implemented.
+[Current scope and limits](SD-CARD-INSTALLATION.md).
+
 ## 2026-12-11T16:19:25.984433Z — Owner requested direct offline SD installation
 
 Prepare/configure the Pi OS test card from Linux Manager, not merely copy an

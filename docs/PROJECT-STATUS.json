@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T16:19:25.984433Z",
+  "updated_at": "2026-12-11T17:25:58.155415Z",
   "development": {
-    "milestone": "Owner-requested offline SD installation \u2014 new permission model approval pending",
-    "overall_status": "Owner requested direct CloudStick installation/configuration onto the Pi OS test SD card connected to the Linux laptop. One bounded19-file static assessment confirms reusable payload/configuration code but no safe existing offline executor. Dedicated selected-card administrator writer and truthful post-boot completion require a new permission model; concrete development approval prepared. No source implementation, media access, root/Pi/cloud action or successful SD preparation claimed. Existing physical boot blocker retained without retry.",
+    "milestone": "Offline SD installer prototype \u2014 archive budget exhausted; security corrections required",
+    "overall_status": "Owner approved local SD-workflow development. The prototype Qt flow has 50 focused synthetic tests passing. Backend qualification remains non-green: 55 cases, 49 passes, 5 errors, 1 root-only skip. Archive validation rejects ordinary GNU long-filename records and has exhausted 2/2 corrections. Independent static security review found five separate P1 installation/safety blockers; source is not accepted. Independent privacy review viewed all 20 synthetic images and passed scoped, with one misleading plan-review capture and an embedded digest qualification. No actual card/root/Pi/cloud operation occurred in this development task. No new SD installer package or release is ready.",
     "source_version": {
-      "git_sha": "bbdce5370900c89987fbccd062664619601acde3",
-      "sha_semantics": "Verified published head and architecture baseline before this reporting update; product code2db303a unchanged. Reporting commit resolves from history.",
+      "git_sha": "5bd83be8e47e1b85075217048600ecc77888513d",
+      "sha_semantics": "Last verified published reporting head before this update; SD prototype remains uncommitted/unaccepted. Accepted downloadable product remains candidate3.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Owner photo supports inert candidate3 package setup on fresh test card only; no independent full installed-file/source equivalence or core success implied.",
       "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7",
-      "last_verified_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8"
+      "last_verified_commit": "5bd83be8e47e1b85075217048600ecc77888513d"
     },
     "pull_requests": [
       {
@@ -106,7 +106,8 @@
       }
     ],
     "active_tasks": [
-      "Owner approval of new selected-card laptop administrator writer/guarded completion development model; no actual media effects."
+      "Reassess the frozen prototype against five independent P1 findings; no source acceptance.",
+      "Await exact one-additional-attempt archive compatibility exception, preserving the exhausted 2/2 counter."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -192,9 +193,11 @@
       }
     ],
     "remaining_work": [
-      "After exact permission-model approval, implement essential offline adapter and Qt flow using existing components.",
-      "Synthetic root/boot-tree and actual Qt/package integration tests plus independent code/security/visual review.",
-      "Later exact administrator/media approval and fresh-card physical qualification; no old boot-command retry."
+      "After the explicit single-additional-attempt archive exception, correct the five independent P1 findings within their separate existing two-attempt budgets, finish integrated tests/package validation and independent acceptance.",
+      "Resolve the misleading synthetic review capture within existing correction budget; no optional UI redesign.",
+      "Verify how the existing inert candidate3 package on the test card is handled safely; current prototype rejects that existing path.",
+      "Build and verify final consolidated package, then targeted/final regression when integration is viable.",
+      "Later separately approve exact test-card/helper/physical execution and account actions; no existing working-card changes."
     ],
     "new_audit_findings": [
       {
@@ -975,12 +978,12 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "New selected-card laptop-writer/guarded post-boot-completion permission model before its implementation.",
+      "One additional local archive compatibility correction beyond the exhausted 2/2 limit; other counters and all hardware restrictions remain.",
       "Actual card identification/write inventory, privileged helper installation and fresh-hardware execution after reviewed implementation.",
-      "Account/cloud/public exposure effects remain separately approved."
+      "Account/cloud/public exposure actions remain separate."
     ],
-    "next_action": "Approve or defer scoped local development of SD-card installation permission model. No actual card/root/Pi/cloud effects are requested now. See docs/SD-CARD-INSTALLATION.md.",
-    "suggested_owner_prompt": "Approve SD installer development: build and locally qualify the selected-card administrator writer and bounded post-boot completion; no actual card writes or privileged installation yet.",
+    "next_action": "Approve or defer the concrete single-additional-attempt archive exception. If approved, continue the scoped local corrections for the five independent findings and complete package integration/review without actual card/root/Pi/cloud effects.",
+    "suggested_owner_prompt": "Approve one additional local archive compatibility correction only; keep all actual card, root, Pi and cloud operations gated.",
     "pi_modified": true,
     "pi_activity": "No new Pi/card effect in SD-mode planning. Historical owner inert package bootstrap remains observed on fresh test card; both boot-preparation failures precede writes. Original working card remains protected.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -5599,9 +5602,9 @@
     },
     "pi_modified_scope": "Fresh test card inert installer package bootstrap only; original working card/device excluded.",
     "sd_offline_installation": {
-      "status": "PROPOSED_NEW_PERMISSION_MODEL_PENDING",
+      "status": "PROTOTYPE_UNACCEPTED_SECURITY_AND_ARCHIVE_BLOCKED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
-      "source_implementation": false,
+      "source_implementation": true,
       "actual_media_access": false,
       "actual_media_writes": 0,
       "new_privileged_installations": 0,
@@ -5618,7 +5621,91 @@
         "limitation": "Assessor build_deb.py reference was absent; coordinator reconciled existing build_deb.sh/verify_deb.py and prior inert-package evidence. Proposed one-use completion needs its own implementation/security review."
       },
       "proposal": "docs/SD-CARD-INSTALLATION.md",
-      "limits": "Current candidate does not implement this path. No offline success, first-boot acceptance or hardware health implied."
+      "limits": "Uncommitted prototype and synthetic evidence only. No real card durability, first-boot completion, installed-system success or live health claim.",
+      "owner_development_approved": true,
+      "source_acceptance": false,
+      "qt_tests": {
+        "cases": 50,
+        "passed": 50,
+        "skipped": 0,
+        "class": "Production QML with synthetic adapter and intercepted administrator transport; not actual card installation"
+      },
+      "backend_tests": {
+        "cases": 55,
+        "passed": 49,
+        "errors": 5,
+        "skipped": 1,
+        "root_only_skip": true,
+        "limitations": "Archive error precedes intended complete plan and some negative assertions; not accepted integration."
+      },
+      "archive_issue": {
+        "used": 2,
+        "maximum": 2,
+        "exhausted": true,
+        "reason": "Normal dpkg GNU LongLink records for five admitted long paths are rejected; admission safeguards remain in force."
+      },
+      "other_checks": {
+        "package_metadata_tests_passed": 3,
+        "properties_passed": 2,
+        "property_examples_each": 30,
+        "bats_passed": 18,
+        "shellcheck_findings": 0,
+        "scans": "Ruff/Bandit non-clean; no clean-scan or overall security claim"
+      },
+      "visual_review": {
+        "images_personally_opened": 20,
+        "class": "Synthetic actual offscreen Qt captures",
+        "privacy": "PASS scoped",
+        "quality": "CHANGES REQUESTED: one dark plan-review capture shows a stopped status",
+        "manifest_limit": "Per-image/source pins match; reviewer could not resolve embedded capture-manifest digest."
+      },
+      "code_security_review": {
+        "verdict": "CHANGES REQUESTED",
+        "class": "Independent static pinned-source review",
+        "source_pins_verified": 17,
+        "report_pins_verified": 4,
+        "files_reviewed": 25,
+        "findings": [
+          {
+            "id": "SD-STAGED-ARTIFACT-NAME",
+            "priority": "P1",
+            "finding": "Qt stages a digest-named package, but SD verification requires the original release filename.",
+            "used": 0,
+            "maximum": 2
+          },
+          {
+            "id": "SD-PREIMPORT-TRUST",
+            "priority": "P1",
+            "finding": "Elevated inspect/plan import siblings before validating the installed tree.",
+            "used": 0,
+            "maximum": 2
+          },
+          {
+            "id": "SD-DPKG-HOOK-ADMISSION",
+            "priority": "P1",
+            "finding": "Private APT options do not exclude or bind dpkg configuration hooks.",
+            "used": 0,
+            "maximum": 2
+          },
+          {
+            "id": "SD-TAILSCALE-STATE-PRESERVATION",
+            "priority": "P1",
+            "finding": "Firstboot missing-package path omits existing Tailscale state/config protections.",
+            "used": 0,
+            "maximum": 2
+          },
+          {
+            "id": "SD-FIRSTBOOT-IMAGE-FILESYSTEM",
+            "priority": "P1",
+            "finding": "Firstboot image admission does not require the admitted current-root filesystem device.",
+            "used": 0,
+            "maximum": 2
+          }
+        ],
+        "source_acceptance": false
+      },
+      "candidate_package_ready": false,
+      "current_card_limit": "Known inert candidate3 installer path is rejected by current fresh-path guard; no upgrade/removal/overwrite exception implemented."
     }
   },
   "operational_health": {
