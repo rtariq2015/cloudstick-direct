@@ -8,7 +8,9 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 ## Download the installer candidate
 
-[**Download CloudStick Direct 0.6.0+candidate2**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2)
+[**Download CloudStick Direct 0.6.0+candidate3**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3)
+
+Candidate3 corrects the password-window helper permission defect found during candidate2 readiness. [Actual qualification record](docs/FRESH-INSTALL-QUALIFICATION.json).
 
 Get the `.deb`, `release.manifest.json` and `SHA256SUMS`. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
 

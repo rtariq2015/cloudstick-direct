@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T14:01:24.981655Z",
+  "updated_at": "2026-12-11T14:45:12.488645Z",
   "development": {
-    "milestone": "Simple public installer candidate published \u2014 fresh physical qualification pending",
-    "overall_status": "Reviewed GitHub/SHA256 guided installer candidate2 published with real package/manifest/checksum download, setup guide and12synthetic Qt screenshots. Public production-CLI download passed byte-for-byte verification. Native Pi Filen guidance and all signed Advanced/SSH/root/storage safeguards preserved.60new tests passed;1040distinct regression cases:1038pass,1deferred Files failure,1expected root-only skip; not green. No Pi/cloud/signing-key action or physical installation. Guide still requires protected Pi console for privileged steps.",
+    "milestone": "Fresh installation qualification \u2014 actual password preflight defect correction",
+    "overall_status": "Actual candidate2 Qt download/checksum staging observed. First fresh-device password compatibility request failed locally before any SSH: packaged ASKPASS helper0644. Scoped candidate3 corrects exact execution mode with unchanged SSH/host/root/storage protections.30targeted package/build/composed synthetic SSH/Tk cases passed. Independent code/security/evidence/privacy review passed scoped; candidate3 publication pending; no Pi connection/command/install/configuration or Filen operation.",
     "source_version": {
-      "git_sha": "8ba833a8a86691efe4c840a87fc1368963941896",
-      "sha_semantics": "Development branch verified after candidate publication; packaged production source is98aa2d9. This final reporting commit resolves from file history. No deployed equivalence inferred.",
+      "git_sha": "2db303a2be9d0921957c6d18ecc0018151c66830",
+      "sha_semantics": "Local candidate3 correction source commit; last published development head06e663f. Final reporting commit resolves from history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Fresh test identity supported by owner-provided console photo only; no assistant remote observation, source equivalence, compatibility or installed-product success. No working-device configuration changes by assistant.",
@@ -106,12 +106,12 @@
       }
     ],
     "active_tasks": [
-      "Await explicit fresh-target physical qualification approval; no Pi action is running or authorized by this report."
+      "Publish reviewed candidate3 and verify actual public download; await local password handoff for one read-only fresh-device compatibility check."
     ],
     "completed_work": [
-      "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
-      "Unsigned canonical manifest and concrete permanent-publisher approval package prepared.",
-      "Actual source button labels and protected physical-console commands documented."
+      "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
+      "Confirmed local packaged ASKPASS execution-mode defect before SSH; exact mode-only candidate3 correction built/verified with47payloads preserved.",
+      "30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped."
     ],
     "component_status": [
       {
@@ -241,6 +241,13 @@
         "scope": "Historical accepted9534366: New installer methods included above",
         "total": 48,
         "passed": 48,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Candidate3 exact packaged helper mode correction:28targeted installed-layout/product/build methods plus2composed real synthetic SSH/Tk cases; overlaps prior tests, not a new full suite",
+        "total": 30,
+        "passed": 30,
         "failed": 0,
         "skipped": 0
       }
@@ -952,24 +959,31 @@
         "manifest_sha256": "8d59b5fab518b2bfaea4aef7d00e63308b16746202703e6ac528312a95f69c10",
         "evidence": "RELEASE-PREPARATION.json",
         "result": "SECURITY/APPROVAL BOUNDARY PASS; EVIDENCE/REPORT ACCURACY PASS; PUBLIC PRIVACY/USABILITY PASS scoped; no permanent identity/Pi authority. Historical test_refresh restored by coordinator from exact parent."
+      },
+      {
+        "reviewer": "Fixed isolated candidate3 package correction code/security, supplied evidence/report accuracy and public privacy review",
+        "reviewed_sha": "2db303a2be9d0921957c6d18ecc0018151c66830",
+        "reviewed_candidate_manifest_sha256": "d416c4a55360ea3a0a71c3ce0729e2bb29cf8fac2036b4eb4791c2a408e0f034",
+        "result": "Three scoped PASS verdicts;268file pins,157inventory/47payloads,348340Bpackage and helper0755 supported. No blocking findings. Two stale reporting fields consolidated; no test rerun. No real Pi/direct released-helper/full-branch/installation proof. Prior1040case non-green history preserved."
       }
     ],
     "defects_and_blockers": [
-      "Deferred Files dialog visibility assertion remains non-green; no installer-blocking cause established.",
-      "No fresh physical installation or native Filen cloud-transfer qualification.",
-      "Qt guides existing physical-console commands; no laptop privileged install dispatch."
+      "Candidate2 packaged password helper is not executable; do not use it for password sign-in. Corrected candidate3 locally qualified, review pending.",
+      "Native desktop dropdown/key automation unavailable after bounded helper recovery; stop GUI plumbing loops and use necessary human inputs.",
+      "Fresh-Pi compatibility, physical installation and actual Filen/cloud/USB qualification not yet performed.",
+      "Deferred historical Files dialog assertion retained; not reopened."
     ],
     "required_owner_approvals": [
-      "Normal GitHub/SHA256 flow and candidate download publication explicitly approved.",
-      "Fresh Pi installation/root/account/cloud actions remain separately gated.",
-      "Additional dependencies or broader graphical privilege dispatch need separate approval."
+      "Fresh read-only readiness and essential confirmed correction/publication approved; local password entry is authentication only.",
+      "Exact privileged/destructive/configuration/storage/service/account/cloud actions on independently bound fresh Pi still require explicit approval.",
+      "No merge into main or optional milestone authority."
     ],
-    "next_action": "Use the published candidate and practical walkthrough to prepare the exact fresh-target physical qualification approval; do not contact/install any Pi without that approval.",
-    "suggested_owner_prompt": "Prepare the exact protected physical installation test for my independently identified fresh test Pi using published candidate2. Keep my working CloudStick untouched.",
+    "next_action": "Complete independent review/publication; then one strict read-only compatibility connection on only the independently bound fresh test card, with local password handoff. Exact root/storage/service/account effects require separate approval.",
+    "suggested_owner_prompt": "Continue the reviewed candidate3 fresh-device compatibility check with a local Pi-password handoff, then prepare the exact protected physical installation approval. Keep the original working card/device untouched.",
     "pi_modified": false,
     "pi_activity": "No assistant Pi SSH connection, remote command, card write or configuration change. Owner independently reported a test boot and supplied physical-console identity photo. That photo is not compatibility or installation proof.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Prior budgets retained. This preparation: one current-source verification stopped at a documentary mismatch, one exact inventory diagnosis and one successful build-input verification; zero package/code corrections. Permanent identity/signing executions zero. Maximum two corrections per issue.",
+    "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE correction1/2, independent review1/2 accepted. First actual candidate2 request started0SSH processes and0remote commands. One strict read-only fresh transport remains pending local password handoff. Existing laptop accessibility helper recovery2/2 restored semantic controls; one process-onlyX11input fallback failed, further environment troubleshooting stopped. No previous Files/Terminal budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2122,6 +2136,14 @@
           "deployed_equivalence": "Actual device identity and readings verified privately. No deployed-source hashes collected; no deployed Git equivalence established.",
           "latest_application_commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd"
         }
+      },
+      "before_fresh_mode_correction_06e663f": {
+        "completed_work": [
+          "Accepted retained package hash/size and exact build inputs verified without rebuild/install.",
+          "Unsigned canonical manifest and concrete permanent-publisher approval package prepared.",
+          "Actual source button labels and protected physical-console commands documented."
+        ],
+        "attempt_budget_state": "Prior budgets retained. This preparation: one current-source verification stopped at a documentary mismatch, one exact inventory diagnosis and one successful build-input verification; zero package/code corrections. Permanent identity/signing executions zero. Maximum two corrections per issue."
       }
     },
     "live_website_deployment": {
@@ -5372,6 +5394,111 @@
         "main_merged": false,
         "physical_installation_performed": false
       }
+    },
+    "fresh_install_qualification": {
+      "schema": 1,
+      "updated_utc": "2026-12-11T14:45:12.488645Z",
+      "milestone": "Fresh installation and real-world qualification",
+      "status": "PACKAGING_CORRECTION_INDEPENDENTLY_ACCEPTED_PUBLICATION_PENDING",
+      "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
+      "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+      "candidate2_actual_experience": {
+        "actual_qt_package_download": "Owner screenshot shows selected candidate2, expected manifest andSHA256 verified/staged; no installation authority",
+        "read_only_fresh_device_request": "Existing candidate backend called strict registered-device compatibility probe, explicit local route/password mode",
+        "result": "SSH_CLIENT_ERROR before transport; no password dialog",
+        "ssh_processes_started": 0,
+        "remote_commands": 0,
+        "cause": "Packaged existing manager/ssh_askpass.py0644; password_environment rejects non-executable helper",
+        "working_device_contacted": false
+      },
+      "defect": {
+        "id": "PKG-ASKPASS-MODE",
+        "classification": "essential installation blocker for password sign-in",
+        "source_cause": "Package stage and mode verifier treated helper as ordinary0644 code",
+        "correction_attempt": 1,
+        "maximum": 2,
+        "correction": "Exact0755 executable allowlist for existing ASKPASS helper and two existing launchers; other code0644 and payload modes unchanged",
+        "no_runtime_bypass": true,
+        "auth_host_privilege_implementation_unchanged": true
+      },
+      "corrected_package": {
+        "schema": 1,
+        "product": "cloudstick-installer",
+        "version": "0.6.0+candidate3",
+        "architecture": "all",
+        "filename": "cloudstick-installer_0.6.0+candidate3_all.deb",
+        "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+        "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+        "size": 348340
+      },
+      "qualification": {
+        "targeted_distinct_cases": 30,
+        "passed": 30,
+        "failed": 0,
+        "remaining_skips": 0,
+        "worker_run": {
+          "cases": 28,
+          "passed": 23,
+          "skipped": 5,
+          "reason": "Three actual package build and two existing Qt opt-ins disabled in worker sandbox"
+        },
+        "parent_capability_completion": {
+          "previously_skipped_cases_executed": 5,
+          "passed": 5,
+          "additional_distinct_cases": 0
+        },
+        "new_tracked_regression_methods": 2,
+        "negative_mode_subcases": 7,
+        "actual_composed_ssh_tk_cases": {
+          "total": 2,
+          "passed": 2,
+          "scope": "Real disposable loopback OpenSSH/Paramiko + masked packaged Tk dialog code loaded by synthetic driver wrapper; strict host mismatch before prompt and owned cleanup. The actual packaged helper executable and environment preflight independently checked. Synthetic credential only; no real Pi/password. Not native desktop input acceptance."
+        },
+        "actual_package_build": "PASS exact157-file current source inventory/root ownership/safe modes/inert controls;47original payloads preserved; no install",
+        "full_canonical": "Not repeated for this narrow mode-only correction. Historical candidate2 full1040:1038pass,1deferred Files assertion failure,1expected root-only skip remains non-green and does not qualify current entire branch.",
+        "ruff": {
+          "findings": 2,
+          "inherited": 2,
+          "clean": false
+        },
+        "bandit": {
+          "findings": 5,
+          "all_low": true,
+          "new": 0,
+          "clean": false
+        }
+      },
+      "gui_takeover": {
+        "owner_approved_laptop_helper_start": true,
+        "bounded_existing_helper_recovery": "Two attempts; stale desktop accessibility owner replaced with existing helper only; no install/global configuration file change",
+        "observed": "Actual Manager semantic window/control tree and Load releases action worked; native Wayland dropdown/key input unsupported",
+        "one_process_only_x11_fallback": "No accessibility registration; further environment troubleshooting stopped",
+        "remaining": "User-assisted unavoidable UI actions; no new graphical privileged dispatcher or optional redesign"
+      },
+      "independent_review": {
+        "status": "CODE/SECURITY PASS; SUPPLIED EVIDENCE/REPORT ACCURACY scoped PASS; PUBLIC PRIVACY PASS",
+        "review_attempt": 1,
+        "model": "gpt-6.1-sol",
+        "reasoning": "high",
+        "sandbox": "read-only",
+        "approval": "never",
+        "manifest_sha256": "d416c4a55360ea3a0a71c3ce0729e2bb29cf8fac2036b4eb4791c2a408e0f034",
+        "file_pins": 268,
+        "blocking_findings": 0,
+        "reporting_consolidation": "Stale candidate2 owner prompt and zero-corrections wording corrected; no source or test change",
+        "limits": "Supplied local evidence/static source only; no reviewer execution/real Pi/direct release-helper execution or full-branch/hardware acceptance"
+      },
+      "publication": {
+        "status": "pending reviewed candidate3 publication",
+        "planned_release": "v0.6.0+candidate3",
+        "branch": "rtariq2015/cloudstick-direct-manager",
+        "main_merge": false
+      },
+      "pi_configuration_changes": 0,
+      "pi_installations": 0,
+      "filen_cloud_operations": 0,
+      "private_key_changes": 0,
+      "next_action": "Complete independent review/publication; then one strict read-only compatibility connection on only the independently bound fresh test card, with local password handoff. Exact root/storage/service/account effects require separate approval."
     }
   },
   "operational_health": {

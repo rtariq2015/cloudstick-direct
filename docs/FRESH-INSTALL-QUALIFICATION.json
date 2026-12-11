@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-11T14:45:12.488645Z",
+  "milestone": "Fresh installation and real-world qualification",
+  "status": "PACKAGING_CORRECTION_INDEPENDENTLY_ACCEPTED_PUBLICATION_PENDING",
+  "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
+  "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+  "candidate2_actual_experience": {
+    "actual_qt_package_download": "Owner screenshot shows selected candidate2, expected manifest andSHA256 verified/staged; no installation authority",
+    "read_only_fresh_device_request": "Existing candidate backend called strict registered-device compatibility probe, explicit local route/password mode",
+    "result": "SSH_CLIENT_ERROR before transport; no password dialog",
+    "ssh_processes_started": 0,
+    "remote_commands": 0,
+    "cause": "Packaged existing manager/ssh_askpass.py0644; password_environment rejects non-executable helper",
+    "working_device_contacted": false
+  },
+  "defect": {
+    "id": "PKG-ASKPASS-MODE",
+    "classification": "essential installation blocker for password sign-in",
+    "source_cause": "Package stage and mode verifier treated helper as ordinary0644 code",
+    "correction_attempt": 1,
+    "maximum": 2,
+    "correction": "Exact0755 executable allowlist for existing ASKPASS helper and two existing launchers; other code0644 and payload modes unchanged",
+    "no_runtime_bypass": true,
+    "auth_host_privilege_implementation_unchanged": true
+  },
+  "corrected_package": {
+    "schema": 1,
+    "product": "cloudstick-installer",
+    "version": "0.6.0+candidate3",
+    "architecture": "all",
+    "filename": "cloudstick-installer_0.6.0+candidate3_all.deb",
+    "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+    "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "size": 348340
+  },
+  "qualification": {
+    "targeted_distinct_cases": 30,
+    "passed": 30,
+    "failed": 0,
+    "remaining_skips": 0,
+    "worker_run": {
+      "cases": 28,
+      "passed": 23,
+      "skipped": 5,
+      "reason": "Three actual package build and two existing Qt opt-ins disabled in worker sandbox"
+    },
+    "parent_capability_completion": {
+      "previously_skipped_cases_executed": 5,
+      "passed": 5,
+      "additional_distinct_cases": 0
+    },
+    "new_tracked_regression_methods": 2,
+    "negative_mode_subcases": 7,
+    "actual_composed_ssh_tk_cases": {
+      "total": 2,
+      "passed": 2,
+      "scope": "Real disposable loopback OpenSSH/Paramiko + masked packaged Tk dialog code loaded by synthetic driver wrapper; strict host mismatch before prompt and owned cleanup. The actual packaged helper executable and environment preflight independently checked. Synthetic credential only; no real Pi/password. Not native desktop input acceptance."
+    },
+    "actual_package_build": "PASS exact157-file current source inventory/root ownership/safe modes/inert controls;47original payloads preserved; no install",
+    "full_canonical": "Not repeated for this narrow mode-only correction. Historical candidate2 full1040:1038pass,1deferred Files assertion failure,1expected root-only skip remains non-green and does not qualify current entire branch.",
+    "ruff": {
+      "findings": 2,
+      "inherited": 2,
+      "clean": false
+    },
+    "bandit": {
+      "findings": 5,
+      "all_low": true,
+      "new": 0,
+      "clean": false
+    }
+  },
+  "gui_takeover": {
+    "owner_approved_laptop_helper_start": true,
+    "bounded_existing_helper_recovery": "Two attempts; stale desktop accessibility owner replaced with existing helper only; no install/global configuration file change",
+    "observed": "Actual Manager semantic window/control tree and Load releases action worked; native Wayland dropdown/key input unsupported",
+    "one_process_only_x11_fallback": "No accessibility registration; further environment troubleshooting stopped",
+    "remaining": "User-assisted unavoidable UI actions; no new graphical privileged dispatcher or optional redesign"
+  },
+  "independent_review": {
+    "status": "CODE/SECURITY PASS; SUPPLIED EVIDENCE/REPORT ACCURACY scoped PASS; PUBLIC PRIVACY PASS",
+    "review_attempt": 1,
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "manifest_sha256": "d416c4a55360ea3a0a71c3ce0729e2bb29cf8fac2036b4eb4791c2a408e0f034",
+    "file_pins": 268,
+    "blocking_findings": 0,
+    "reporting_consolidation": "Stale candidate2 owner prompt and zero-corrections wording corrected; no source or test change",
+    "limits": "Supplied local evidence/static source only; no reviewer execution/real Pi/direct release-helper execution or full-branch/hardware acceptance"
+  },
+  "publication": {
+    "status": "pending reviewed candidate3 publication",
+    "planned_release": "v0.6.0+candidate3",
+    "branch": "rtariq2015/cloudstick-direct-manager",
+    "main_merge": false
+  },
+  "pi_configuration_changes": 0,
+  "pi_installations": 0,
+  "filen_cloud_operations": 0,
+  "private_key_changes": 0,
+  "next_action": "Complete independent review/publication; then one strict read-only compatibility connection on only the independently bound fresh test card, with local password handoff. Exact root/storage/service/account effects require separate approval."
+}

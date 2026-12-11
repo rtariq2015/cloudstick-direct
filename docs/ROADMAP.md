@@ -1,5 +1,17 @@
 # Focus and roadmap
 
+## 2026-12-11T14:40:26.819229Z — Real readiness found a packaged password-helper defect
+
+Actual candidate2 Qt download and checksum staging succeeded. The first fresh-device
+password compatibility request then stopped locally: the package made the existing
+ASKPASS helper0644, so no SSH process, remote command or Pi modification occurred.
+Candidate3 corrects only that executable mode via an exact allowlist, retaining all
+host/authentication/root/storage guards and47original payloads. Thirty targeted
+package/build/composed synthetic SSH/Tk cases passed; fixed code/security/evidence/privacy reviews passed scoped; publication is
+pending. The full historical1040-case suite remains non-green and was not repeated.
+Further desktop-control troubleshooting is deferred; no optional development.
+[Actual evidence and limits](FRESH-INSTALL-QUALIFICATION.json).
+
 ## 2026-12-11T13:54:27.092214+00:00 — GitHub/checksum installer candidate and Filen guidance
 
 Owner selected normal GitHub release plus SHA256 verification and requested a public download. The six-page Qt flow now guides package selection, device checks, preferences, protected-console installation, native Pi Filen and final verification. No publisher key or signing passphrase is needed in the normal path. Advanced signing and all SSH/root/storage protections remain.

@@ -4,7 +4,7 @@ This is a **fresh-install test candidate**, not an upgrade or a physically quali
 
 ## Download
 
-Get the package, `release.manifest.json` and `SHA256SUMS` from [candidate2](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2).
+Get the package, `release.manifest.json` and `SHA256SUMS` from [candidate3](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3).
 
 Normal setup uses the selected GitHub release and SHA-256. You do not generate a publisher key, enter a signing passphrase or back up a signing key to Filen. SHA-256 checks agreement with GitHub metadata; it provides less independent publisher assurance than a separately trusted signature. **Advanced signed publisher release** remains available and never silently falls back to checksums.
 
@@ -28,8 +28,8 @@ The source is the whole read-only `/mnt/cloudstick_ro` view, independent of the 
 ## Build without installing
 
 ```sh
-bash installer/packaging/build_deb.sh --version '0.6.0+candidate2' --output /new/output/cloudstick-installer_0.6.0+candidate2_all.deb
-python3 -I -B installer/packaging/verify_deb.py /new/output/cloudstick-installer_0.6.0+candidate2_all.deb
+bash installer/packaging/build_deb.sh --version '0.6.0+candidate3' --output /new/output/cloudstick-installer_0.6.0+candidate3_all.deb
+python3 -I -B installer/packaging/verify_deb.py /new/output/cloudstick-installer_0.6.0+candidate3_all.deb
 ```
 
 Existing outputs are refused. Builds do not run package scripts or services. The original manifest-selected Direct payload is retained; historical experiments and private data are excluded. [Qualification evidence](SIMPLE-INSTALLER.json) records actual counts, hashes and limits.

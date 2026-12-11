@@ -28,14 +28,14 @@ Download the `.deb`, canonical manifest and SHA256SUMS from that same selected r
 
    ```sh
    sha256sum -c SHA256SUMS
-   stat -c %s cloudstick-installer_0.6.0+candidate2_all.deb
+   stat -c %s cloudstick-installer_0.6.0+candidate3_all.deb
    ```
 
    Require both checksums to pass, and compare package digest/size with the selected laptop release. Stop on any difference.
 3. With explicit administrator approval:
 
    ```sh
-   sudo dpkg -i ./cloudstick-installer_0.6.0+candidate2_all.deb
+   sudo dpkg -i ./cloudstick-installer_0.6.0+candidate3_all.deb
    ```
 
    This places inert root-owned installer files; it does not activate CloudStick. Never bypass sudo or pipe a password.
