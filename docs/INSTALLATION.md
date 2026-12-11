@@ -7,6 +7,45 @@ procedure below remains an advanced path with its existing safeguards.
 
 This is a **fresh-install test candidate**, not an upgrade or a physically qualified production installer. It reuses the Direct payload, Qt Manager, protected console engine and native Filen integration. Never reinstall your working CloudStick.
 
+## Laptop Filen account setup — local Candidate6, not released or installed yet
+
+The current local candidate reuses the installed **Filen Rust CLI0.3.1**. Its native
+email/password/2FA prompts appear inside the Manager; this is not a separate graphical
+credential form. Account sign-in and automatic backup are separate approvals.
+
+After an explicitly approved update of the laptop and prepared test Pi:
+
+1. Safely eject and disconnect USB data; keep separate Pi power connected.
+2. In Manager **Terminal**, select the independently enrolled test Pi, explicit route,
+   and **Password (ask when connecting)** (or your already configured SSH key).
+3. Click **Connect Filen**, review the target, and confirm. Enter the Pi administrator
+   password in the tab when requested; answer `yes` to the sign-in confirmation.
+   Enter Filen email, password and any requested 2FA privately in that same tab.
+   Follow the native consent to save its private authentication file. Do not send
+   credentials or authentication output in chat or diagnostics. Stop on any error.
+4. Before uploading, confirm the intended account and a separate empty test cloud
+   folder. Click **Enable Filen backup**, review the target, and check the exact source
+   and destination printed in its tab before answering `yes` to enable uploads.
+   Do not reuse the original working Pi's destination. Only synthetic files are admitted
+   for current qualification. Existing credentials or service configuration cause a stop,
+   not automatic replacement. A lost connection has uncertain effects: do not replay.
+5. Independently download the synthetic cloud copy and compare its bytes/SHA256.
+   Signed-in and active-service states alone do not prove a backup.
+
+The client needs reusable private authentication on the Pi for unattended backup;
+that file is sensitive login material protected with mode0600, not a password hash.
+The Manager does not save account passwords in settings or pass them in command-line
+arguments. Core/default physical-console requirements remain; these new explicit
+SSH operations cover Filen account setup only. No live success is established yet.
+
+For Tailscale, the intended guided action opens the device authorization URL in the
+**laptop** browser, preserving existing enrolled state. Its new GUI action is not
+implemented by this Filen change; no reauthentication is needed for an already connected Pi.
+
+Design references: [Filen authentication](https://docs.filen.io/docs/cli-rs/auth/),
+[Filen CLI usage](https://docs.filen.io/docs/cli-rs/usage/), and
+[Tailscale up](https://tailscale.com/docs/reference/tailscale-cli/up).
+
 ## Download
 
 Get the package, `release.manifest.json` and `SHA256SUMS` from [candidate3](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3).

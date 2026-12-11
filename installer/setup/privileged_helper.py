@@ -288,7 +288,7 @@ def execute(operation, folder=None, tailscale_mode=None):
             "activate_funnel()",
         ]]
 
-    elif operation == "activate-filen":
+    elif operation in ("activate-filen", "activate-filen-ssh"):
         if folder is not None:
             raise InstallationBlocked(
                 "Activation takes no destination"
@@ -304,10 +304,12 @@ def execute(operation, folder=None, tailscale_mode=None):
             "'/usr/lib/cloudstick-installer/setup'); "
             "from filen_activate import "
             "activate_filen_backup; "
-            "activate_filen_backup()",
+            + ("activate_filen_backup(via_ssh=True)"
+               if operation == "activate-filen-ssh"
+               else "activate_filen_backup()"),
         ]]
 
-    elif operation == "authenticate-filen":
+    elif operation in ("authenticate-filen", "authenticate-filen-ssh"):
         if folder is not None:
             raise InstallationBlocked(
                 "Authentication takes no destination"
@@ -323,7 +325,9 @@ def execute(operation, folder=None, tailscale_mode=None):
             "'/usr/lib/cloudstick-installer/setup'); "
             "from filen_activate import "
             "resume_filen_authentication; "
-            "resume_filen_authentication()",
+            + ("resume_filen_authentication(via_ssh=True)"
+               if operation == "authenticate-filen-ssh"
+               else "resume_filen_authentication()"),
         ]]
 
     elif operation == "configure-filen":
@@ -418,7 +422,9 @@ def execute(operation, folder=None, tailscale_mode=None):
         if operation in (
             "configure-filen",
             "authenticate-filen",
+            "authenticate-filen-ssh",
             "activate-filen",
+            "activate-filen-ssh",
             "activate-funnel",
             "boot-desktop",
             "boot-headless",
@@ -512,7 +518,9 @@ def main():
             "install-local",
             "configure-filen",
             "authenticate-filen",
+            "authenticate-filen-ssh",
             "activate-filen",
+            "activate-filen-ssh",
             "activate-funnel",
             "boot-desktop",
             "boot-headless",

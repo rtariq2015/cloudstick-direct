@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T21:35:38.083036Z",
+  "updated_at": "2026-12-11T22:24:46.224636Z",
   "development": {
-    "milestone": "Fresh-Pi synthetic USB-to-website download integrity passed \u2014 Filen next",
-    "overall_status": "First-boot outcome, authenticated website and same-LAN Tailscale reachability remain supported. Owner-designated website download is58bytes and exactly matches independently prepared SHA256 after actual USB write/readback and safe unmount. This passes one synthetic USB-to-website-download round trip, not all search/bulk/concurrency/recovery behavior. Native Filen client/private profile/inactive service are already staged; no reinstall proposed. Exact account authentication/new backup-service activation to a dedicated empty test folder is prepared for approval. No Filen/cloud-transfer or full product/hardware acceptance.",
+    "milestone": "Laptop-guided Filen candidate accepted \u2014 update approval pending",
+    "overall_status": "Research supports existing native Filen prompts and Tailscale laptop browser authorization. Reviewed Candidate6 adds Connect Filen and Enable Filen backup over enrolled interactive SSH without Linux command typing. Final64focused cases,34subtests and2actual synthetic WebEngine dialog tests passed; prior23installationQML passes retained. Broader terminal clipboard assertion remains unresolved in offscreen tests; browser cache unavailable. Final fixed independent security review PASS within pinned scope, not hardware/account/whole-branch acceptance. Built/verified package not installed or released; cloud transfer remains unqualified.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -5983,6 +5983,72 @@
           "One bounded reboot/short interruption recovery with persistence and resource checks"
         ]
       }
+    },
+    "laptop_filen_onboarding": {
+      "updated_at": "2026-12-11T22:24:46.224636Z",
+      "status": "LOCAL_CANDIDATE_ACCEPTED_UPDATE_APPROVAL_PENDING",
+      "version": "0.6.0+candidate6",
+      "package": {
+        "sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
+        "bytes": 377628,
+        "inventory_files": 164,
+        "unchanged_original_payload_files": 47,
+        "installed": false,
+        "released": false
+      },
+      "implementation": "Manager fixed-purpose Connect Filen and Enable Filen backup actions using enrolled interactive OpenSSH; native0.3.1 prompts, no Linux command typing. Consent freezes target/route/auth. Account sign-in and cloud activation remain separately confirmed. Existing physical core/default Filen commands unchanged.",
+      "research": {
+        "decision": "Reuse installed pinned Rust CLI in existing Manager terminal; no new SDK/runtime/server. Tailscale uses laptop browser authorization URL, not Pi browser. New graphical credential form not implemented; native private prompts are shown in Manager.",
+        "official_sources": [
+          "https://docs.filen.io/docs/cli-rs/auth/",
+          "https://docs.filen.io/docs/cli-rs/usage/",
+          "https://docs.filen.io/docs/sdk/authentication/",
+          "https://tailscale.com/docs/reference/tailscale-cli/up",
+          "https://github.com/FilenCloudDienste/filen-rs/blob/main/filen-cli/src/auth/mod.rs"
+        ],
+        "limits": "Current upstream source supports documented approach but is not binary-source equivalence proof. Local pinned Filen version remains0.3.1; no upgrade/download executed."
+      },
+      "security": "Root approval, isolated trusted-tree helper, completed checkpoint, verified native binary, protected profile, no credential/service overwrite, detached readonly USB source retained. SSH ancestry is checked using root-owned admitted server executable, not caller environment. Credentials stay in native client/600private profile on Pi, not command arguments, Manager settings or logs. Saved Filen auth is sensitive reusable login material, not a password hash.",
+      "tests": {
+        "focused": {
+          "passed": 64,
+          "subtests_passed": 34,
+          "command": "pytest -p no:cacheprovider installer/setup/test_filen_resume.py installer/setup/test_filen_activate.py installer/setup/test_filen_enable.py installer/setup/test_privileged_helper.py installer/manager/test_terminal_session.py -q"
+        },
+        "installation_qml": {
+          "passed": 23,
+          "class": "Synthetic existing Qt runtime unittest; no live device"
+        },
+        "terminal_qt_broad": {
+          "run": 22,
+          "passed": 21,
+          "failed": 1,
+          "limitation": "Existing offscreen terminal selection/clipboard assertion failed; cause not established and accepted terminal milestone not reopened."
+        },
+        "final_actual_dialogs": {
+          "passed": 2,
+          "class": "Actual sandbox-enabled WebEngine with synthetic session factory; sign-in confirmation target freeze/cancel/accept and backup cancel; no actual SSH/account/data"
+        },
+        "historical_failures": "First pytest collection lacked PySide; reused existing Qt runtime without installing. First actual-renderer run3pass1failure due new dialog sizing loop, corrected1/2 using existing dialog pattern. New focused trust-file test fixture corrected1/2 before final64pass. Earlier results retained.",
+        "browser_smoke": "Unavailable installed Playwright browser cache; no browser download or pass claim",
+        "package": "Exact164file root-owned safe-mode inert controls/import verification and47payload preservation PASS",
+        "scan": "Final four changed production Python modules: Ruff15findings versus16baseline (candidate adds one C408style finding and removes two ISC004); Bandit11LOW bothbaseline/candidate. Non-clean, no new severity claim."
+      },
+      "independent_review": {
+        "r1": "PASS scoped static auth-only implementation, prior source pins; historical",
+        "r2": "PASS scoped static final authentication/activation and GUI consent source; all10pins matched before/after, no source-proven security/correctness/data-integrity blocker",
+        "reviewed_product_pins": {
+          "installer/setup/filen_activate.py": "01e25a9d57a6e95ab65e97c45d2e645c5038fe6741fa609ed47d40195e0aeeaf",
+          "installer/setup/privileged_helper.py": "4594e5e2814cf9083042f2de9a15b537284842595debe1280c930fe9f348fdf6",
+          "installer/manager/terminal_session.py": "279a9413672249c20d210e14dcdb3112becd0c77b59ba02d7cb93325ac2b78ee",
+          "installer/manager/qt_terminal.py": "5147c61d94efa328636d7961a1fe680e008aabdaf47034f9c5870ccfaccdaaf9",
+          "installer/manager/qml/Terminal.qml": "33848c65dd6b19357a4aa10d5d072b758af700b32ba7e752beb8523df0703cb3",
+          "installer/manager/qml/Installation.qml": "ae69c54260071988b8f4cfcdacf305f8b4167b6737d37aea5a2f64e1acc4387f"
+        },
+        "hardware_or_cloud_acceptance": false,
+        "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
+      },
+      "remaining": "Exact package update approval and normal administrator authentication; fresh test Pi identity reconfirmation, native Filen sign-in, empty dedicated cloud destination confirmation, activation and independent cloud-download integrity test. No new live Pi or cloud operation executed."
     }
   },
   "operational_health": {

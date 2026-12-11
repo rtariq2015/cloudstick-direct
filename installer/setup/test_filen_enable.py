@@ -95,6 +95,30 @@ class TestFilenEnable(unittest.TestCase):
 
             self.assertEqual(len(command), 5)
 
+    def test_remote_activation_requires_explicit_cloud_consent(self):
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(activation.os, "geteuid", return_value=0))
+            flags = stack.enter_context(patch.object(activation.sys, "flags"))
+            flags.isolated = 1
+            stack.enter_context(patch.object(activation, "__file__",
+                "/usr/lib/cloudstick-installer/setup/filen_activate.py"))
+            stack.enter_context(patch.object(activation, "verify_trusted_tree"))
+            guard = stack.enter_context(patch.object(activation, "verify_local_installation"))
+            stack.enter_context(patch.object(activation, "check_root_directory"))
+            stack.enter_context(patch.object(activation, "require_service_absent"))
+            stack.enter_context(patch.object(activation, "verified_service_configuration",
+                return_value=("/Synthetic-Empty-Test", "synthetic service")))
+            stack.enter_context(patch.object(activation, "verify_native_authentication"))
+            stack.enter_context(patch("builtins.input", return_value="no"))
+            write = stack.enter_context(patch.object(activation.os, "open"))
+            command = stack.enter_context(patch.object(activation, "system_command"))
+            with self.assertRaises(activation.FilenActivationBlocked):
+                activation.activate_filen_backup(via_ssh=True)
+            guard.assert_called_once_with(ssh_account_setup=True)
+            write.assert_not_called()
+            command.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

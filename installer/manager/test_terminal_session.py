@@ -72,6 +72,28 @@ class TerminalTests(unittest.TestCase):
         self.assertEqual(terminal.terminal_arguments(session.context.endpoint,
                          '/tmp/cloudstick-trust-fixture/known_hosts', KEY).count('IdentityAgent=none'), 1)
 
+    def test_guided_filen_command_is_fixed_and_identity_pinned(self):
+        session = self.create(purpose='filen-signin')
+        self.assertEqual(session.context.purpose, 'filen-signin')
+        for auth in (KEY, PASSWORD):
+            args = terminal.terminal_arguments(session.context.endpoint,
+                '/tmp/cloudstick-trust-fixture/known_hosts', auth, purpose='filen-signin')
+            self.assertEqual(args[-3:], ['--', 'pi@127.0.0.1', terminal.FILEN_SIGN_IN])
+            self.assertIn('StrictHostKeyChecking=yes', args)
+            self.assertIn('HostKeyAlias=cloudstick-enrolled', args)
+            self.assertNotIn('activate-filen', args[-1])
+        backup = terminal.terminal_arguments(session.context.endpoint, '/tmp/cloudstick-trust-fixture/known_hosts', KEY,
+                                             purpose='filen-backup')
+        self.assertEqual(backup[-1], terminal.FILEN_BACKUP)
+        self.assertIn('StrictHostKeyChecking=yes', backup)
+        with self.assertRaises(FrozenInstanceError):
+            session.context.purpose = 'shell'
+        with self.assertRaises(ConnectionBlocked):
+            self.create(purpose='rm -rf /')
+        with self.assertRaises(ConnectionBlocked):
+            terminal.terminal_arguments(session.context.endpoint, '/tmp/known_hosts', KEY,
+                                        purpose='arbitrary-command')
+
     def test_approval_root_route_and_size(self):
         with self.assertRaises(ConnectionBlocked):
             terminal.TerminalSession.create(self.routes, 'Fixture', mode='local')

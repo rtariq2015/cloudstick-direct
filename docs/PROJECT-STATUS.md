@@ -3,8 +3,8 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-11T21:35:38.083036Z (UTC). **Milestone:** Fresh-Pi synthetic USB-to-website download integrity passed — Filen next.
-**Overall status:** First-boot outcome, authenticated website and same-LAN Tailscale reachability remain supported. Owner-designated website download is58bytes and exactly matches independently prepared SHA256 after actual USB write/readback and safe unmount. This passes one synthetic USB-to-website-download round trip, not all search/bulk/concurrency/recovery behavior. Native Filen client/private profile/inactive service are already staged; no reinstall proposed. Exact account authentication/new backup-service activation to a dedicated empty test folder is prepared for approval. No Filen/cloud-transfer or full product/hardware acceptance.
+**Updated:** 2026-12-11T22:24:46.224636Z (UTC). **Milestone:** Laptop-guided Filen candidate accepted — update approval pending.
+**Overall status:** Research supports existing native Filen prompts and Tailscale laptop browser authorization. Reviewed Candidate6 adds Connect Filen and Enable Filen backup over enrolled interactive SSH without Linux command typing. Final64focused cases,34subtests and2actual synthetic WebEngine dialog tests passed; prior23installationQML passes retained. Broader terminal clipboard assertion remains unresolved in offscreen tests; browser cache unavailable. Final fixed independent security review PASS within pinned scope, not hardware/account/whole-branch acceptance. Built/verified package not installed or released; cloud transfer remains unqualified.
 
 | Status field | Evidence at this update |
 |---|---|

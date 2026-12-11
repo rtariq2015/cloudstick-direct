@@ -402,6 +402,17 @@ class TerminalController(QObject):
 
     @Slot(str, str, str)
     def connectDevice(self, name, route, authentication):
+        self._connect(name, route, authentication)
+
+    @Slot(str, str, str)
+    def connectFilen(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='filen-signin')
+
+    @Slot(str, str, str)
+    def enableFilenBackup(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='filen-backup')
+
+    def _connect(self, name, route, authentication, *, purpose='shell'):
         if self.closed or not self.available:
             return
         if len(self.panes) >= 4:
@@ -415,13 +426,22 @@ class TerminalController(QObject):
         else:
             session = None
             try:
-                session = self.factory(self.routes, name, mode=route, authentication=authentication,
-                                       approved=True, theme=self.theme, agent_resolver=self.agent_resolver)
+                options = dict(mode=route, authentication=authentication, approved=True,
+                               theme=self.theme, agent_resolver=self.agent_resolver)
+                if purpose != 'shell':
+                    options['purpose'] = purpose
+                session = self.factory(self.routes, name, **options)
                 pane = TerminalPane(self, session)
                 self._model.append(pane)
                 if not session.start():
                     pane.fail('Transport refused session start.')
-                self.message = 'Interactive account shell. Commands you type can change this device.'
+                self.message = ('Filen sign-in: enter Pi administrator and Filen credentials only in this tab. '
+                                'Updated Pi helper required. Backup remains disabled; no success inferred from exit.'
+                                if purpose == 'filen-signin' else
+                                'Filen backup: verify the displayed source and destination before approving uploads. '
+                                'An active service does not prove a completed backup.'
+                                if purpose == 'filen-backup' else
+                                'Interactive account shell. Commands you type can change this device.')
             except (OSError, ValueError, RuntimeError, sqlite3.Error):
                 if session is not None:
                     session.close()
@@ -452,6 +472,10 @@ class TerminalController(QObject):
                 self.changed.emit()
                 return
             ctx = pane.session.context
+            if getattr(ctx, 'purpose', 'shell') != 'shell':
+                self.message = 'Account action is not replayed. Check its outcome before starting another sign-in.'
+                self.changed.emit()
+                return
             self.closeTab(index)
             self.connectDevice(ctx.name, ctx.mode, ctx.authentication)
 

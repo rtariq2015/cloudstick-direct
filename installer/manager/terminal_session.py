@@ -41,6 +41,16 @@ CHUNK = 32768
 INPUT_LIMIT = 65536
 DRAIN_SECONDS = 2.0
 TERM_SECONDS = 0.3
+FILEN_SIGN_IN = (
+    "/usr/bin/sudo /usr/bin/python3 -I -B "
+    "/usr/lib/cloudstick-installer/setup/privileged_helper.py authenticate-filen-ssh"
+)
+FILEN_BACKUP = (
+    "/usr/bin/sudo /usr/bin/python3 -I -B "
+    "/usr/lib/cloudstick-installer/setup/privileged_helper.py activate-filen-ssh"
+)
+GUIDED_COMMANDS = {'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP}
+
 
 
 @dataclass(frozen=True)
@@ -53,6 +63,7 @@ class FrozenContext:
     authentication: str
     agent: tuple | None
     environment: tuple
+    purpose: str = 'shell'
 
 
 @dataclass(frozen=True)
@@ -72,9 +83,9 @@ class Status:
     authentication: str = 'unconfirmed'
 
 
-def terminal_arguments(device, known_hosts, authentication, agent=None):
+def terminal_arguments(device, known_hosts, authentication, agent=None, *, purpose='shell'):
     """Reuse the probe's password transform, without widening selected_probe."""
-    if authentication not in CHOICES or known_hosts is None:
+    if authentication not in CHOICES or known_hosts is None or purpose not in ('shell', *GUIDED_COMMANDS):
         raise ConnectionBlocked('Invalid terminal authentication')
     args = probe_arguments(device, known_hosts,
                            object() if authentication == PASSWORD else None)
@@ -87,6 +98,8 @@ def terminal_arguments(device, known_hosts, authentication, agent=None):
                     'IdentityAgent=' + (agent[0] if agent else 'none')]
     index = args.index('--')
     args[index:index] = [part for option in options for part in ('-o', option)]
+    if purpose in GUIDED_COMMANDS:
+        args.append(GUIDED_COMMANDS[purpose])
     return ['/usr/bin/setsid', '--ctty', *args]
 
 
@@ -100,12 +113,14 @@ class TerminalSession:
 
     @classmethod
     def create(cls, routes, name, *, mode, authentication=KEY, approved=False,
-               agent_resolver=None, theme='Light', cols=80, rows=24):
+               agent_resolver=None, theme='Light', cols=80, rows=24, purpose='shell'):
         if os.geteuid() == 0 or approved is not True:
             raise ConnectionBlocked('Explicit unprivileged session approval required')
         validate_name(name)
         if mode not in ('local', 'tailscale') or authentication not in CHOICES:
             raise ConnectionBlocked('Explicit terminal route/authentication required')
+        if purpose not in ('shell', *GUIDED_COMMANDS):
+            raise ConnectionBlocked('Unsupported guided account action')
         if not _dimensions(cols, rows):
             raise ValueError('Invalid terminal dimensions')
         candidates = routes.candidates(name, mode)
@@ -131,7 +146,7 @@ class TerminalSession:
             env['SSH_AUTH_SOCK'] = agent[0]
         frozen = FrozenContext(name, mode, candidates[0][1],
                                identity_context(routes.registry, routes, name, mode),
-                               key, authentication, agent, tuple(sorted(env.items())))
+                               key, authentication, agent, tuple(sorted(env.items())), purpose)
         return cls(routes, frozen, agent_resolver, theme, cols, rows)
 
     def __init__(self, routes, context, resolver, theme, cols, rows):
@@ -352,7 +367,7 @@ class TerminalSession:
             self._winsize(slave, size)
             self._revalidate(device, known_hosts)
             args = terminal_arguments(device, known_hosts, self._context.authentication,
-                                      self._context.agent)
+                                      self._context.agent, purpose=self._context.purpose)
             if self._stop.is_set():
                 return
             process = subprocess.Popen(args, stdin=slave, stdout=slave, stderr=slave,

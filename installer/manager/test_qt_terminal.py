@@ -103,6 +103,25 @@ def setUpModule():
 
 
 class TerminalContracts(unittest.TestCase):
+    def test_filen_launch_has_no_command_paste_and_no_reconnect(self):
+        calls = []
+        def guided_factory(routes, name, **kwargs):
+            calls.append(kwargs)
+            session = factory(routes, name, **kwargs)
+            session.context.purpose = kwargs.get('purpose', 'shell')
+            return session
+        self.controller.factory = guided_factory
+        self.controller.connectFilen('Fresh', 'local', KEY)
+        pane = self.controller.panes[-1]
+        self.assertEqual(calls[0]['purpose'], 'filen-signin')
+        self.assertEqual(pane.session.sent, [])
+        self.assertEqual(pane.session.starts, 1)
+        pane.revoked = True
+        pane.session.cleaned = True
+        self.controller.reconnect(len(self.controller.panes) - 1)
+        self.assertEqual(len(calls), 1)
+        self.assertIn('not replayed', self.controller.message)
+
     def setUp(self):
         self.patch = patch.object(terminal, 'QQuickWebEngineProfile', ProfileDouble)
         self.patch.start()
@@ -426,6 +445,44 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
     def write(self, data, sequence):
         self.pane.session.frames.append(Output(sequence, data))
         self.until(lambda: sequence in self.pane.session.acks)
+
+    def test_filen_dialog_requires_consent_and_keeps_selected_target(self):
+        button = self.find_visual(self.window.contentItem(), 'terminalFilenSignIn')
+        self.assertIsNotNone(button)
+        before = len(self.controller.panes)
+        button.clicked.emit()
+        dialog = self.window.findChild(QObject, 'filenSignInConsent')
+        self.until(lambda: dialog.property('visible'))
+        self.assertEqual(len(self.controller.panes), before)
+        target = dialog.property('device')
+        self.assertTrue(target)
+        dialog.reject()
+        self.assertEqual(len(self.controller.panes), before)
+        button.clicked.emit()
+        self.until(lambda: dialog.property('visible'))
+        dialog.accept()
+        self.assertEqual(len(self.controller.panes), before + 1)
+        self.assertEqual(self.controller.panes[-1].session.context.name, target)
+        self.assertEqual(self.controller.panes[-1].session.sent, [])
+        self.assertEqual(self.warnings, [])
+
+    def test_filen_backup_dialog_can_cancel_without_upload_action(self):
+        button = self.find_visual(self.window.contentItem(), 'terminalFilenBackup')
+        self.assertIsNotNone(button)
+        before = len(self.controller.panes)
+        button.clicked.emit()
+        dialog = self.window.findChild(QObject, 'filenSignInConsent')
+        self.until(lambda: dialog.property('visible'))
+        self.assertTrue(dialog.property('backup'))
+        self.assertIn('Enable Filen backup', dialog.property('title'))
+        self.assertEqual(len(self.controller.panes), before)
+        capture = os.environ.get('CLOUDSTICK_SYNTHETIC_FILEN_CAPTURE')
+        if capture:
+            QTest.qWait(100)
+            self.assertTrue(self.window.grabWindow().save(capture))
+        dialog.reject()
+        self.assertEqual(len(self.controller.panes), before)
+        self.assertEqual(self.warnings, [])
 
     def test_real_output_unicode_alt_screen_escapes_osc52_and_private_channel(self):
         APP.clipboard().setText('sentinel')

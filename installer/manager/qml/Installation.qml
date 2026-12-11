@@ -320,6 +320,9 @@ Rectangle {
                 BusyIndicator { objectName: "sdBusy"; running: root.view.busy; visible: running }
                 Copy { visible: root.view.sd.phase === "applying"; text: "Administrator operation running · awaiting verified result. Keep Manager open and the card connected. Staging admitted inputs only; Pi installation has not started. No percentage or transfer speed is available." }
                 Copy { visible: root.view.sd.phase === "prepared-offline"; text: root.view.sd.ejectStatus === "ejected" ? "Card prepared; installation pending on Pi. Card ejected. Remove it and insert it into the powered-off test Pi, detach USB data, then boot. First-boot setup, hardware, website and account checks remain pending." : "Card prepared; installation pending on Pi. Safely eject it from the laptop, reinsert it into the powered-off test Pi, detach the USB data cable and boot to finish setup and checks. Running Pi, hardware, local USB and website success are not yet verified. Filen account sign-in, destination validation, activation and independent backup verification remain pending. Current Pi health is unknown." }
+                Action { objectName: "sdFilenAfterBoot"; text: "After boot: Connect Filen"
+                    visible: root.view.sd.phase === "prepared-offline" && root.view.fields.enable_filen
+                    onClicked: root.shell.selectedPage = "Terminal" }
                 Toggle { objectName: "sdConfirmEject"; visible: root.view.sd.phase === "prepared-offline"
                     text: "I have closed files on " + root.selectedCardLabel + ". Unmount this exact card so I can remove it."
                     checked: root.view.sd.ejectConfirmed; enabled: !root.view.busy && root.view.sd.ejectStatus === "idle"

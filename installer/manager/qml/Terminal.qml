@@ -76,6 +76,28 @@ Rectangle {
                 }
             }
         }
+        Action {
+            objectName: "terminalFilenSignIn"; text: "Connect Filen"
+            enabled: workspace.device !== "" && workspace.controller.state.available
+            onClicked: {
+                filenConsent.device = workspace.device
+                filenConsent.route = workspace.route
+                filenConsent.authentication = workspace.authentication
+                filenConsent.backup = false
+                filenConsent.open()
+            }
+        }
+        Action {
+            objectName: "terminalFilenBackup"; text: "Enable Filen backup"
+            enabled: workspace.device !== "" && workspace.controller.state.available
+            onClicked: {
+                filenConsent.device = workspace.device
+                filenConsent.route = workspace.route
+                filenConsent.authentication = workspace.authentication
+                filenConsent.backup = true
+                filenConsent.open()
+            }
+        }
         Caption { Layout.fillWidth: true; visible: !workspace.panes.length || !workspace.controller.state.message.startsWith("Interactive account shell."); text: workspace.controller.state.message; color: workspace.shell.muted }
         ScrollView {
             Layout.fillWidth: true; Layout.preferredHeight: workspace.panes.length ? 38 : 0
@@ -206,6 +228,39 @@ Rectangle {
                     onClicked: { workspace.current.touchKey(modelData); workspace.focusTerminal() }
                 }
             }
+        }
+    }
+    Dialog {
+        id: filenConsent; objectName: "filenSignInConsent"
+        property string device: ""
+        property string route: ""
+        property string authentication: ""
+        property bool backup: false
+        title: (backup ? "Enable Filen backup on " : "Connect Filen on ") + device
+        modal: true; anchors.centerIn: parent
+        width: Math.min(520, workspace.width - 30)
+        contentWidth: width - leftPadding - rightPadding
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        contentItem: Item {
+            implicitHeight: filenMessage.implicitHeight
+            Caption {
+                id: filenMessage; width: filenConsent.contentWidth
+                text: filenConsent.backup
+                    ? "This starts automatic uploads from this test Pi's USB storage. Continue only with synthetic test files, "
+                        + "USB data disconnected and separate Pi power. Check the source and dedicated empty test cloud "
+                        + "folder displayed in the tab before approving. Do not use the working Pi's backup folder. "
+                        + "An active service does not prove a completed transfer. Verify a downloaded test file afterward."
+                    : "Continue only for your prepared test Pi with USB data disconnected and separate power. "
+                    + "Sign in to Filen privately in the new tab. Enter the Pi administrator password when asked. "
+                    + "This stores a private Filen credential on that Pi. It does not enable backup or upload files. "
+                    + "The Pi needs the updated installer. If it reports an error, stop without retrying."
+            }
+        }
+        onAccepted: {
+            if (backup) workspace.controller.enableFilenBackup(device, route, authentication)
+            else workspace.controller.connectFilen(device, route, authentication)
+            workspace.activeSession = Math.max(0, workspace.panes.length - 1)
+            workspace.focusTerminal()
         }
     }
     Shortcut { sequence: "F6"; enabled: workspace.visible; onActivated: deviceChoice.forceActiveFocus() }

@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-11T22:22:36.217855Z — Laptop-guided Filen candidate after official-tool research
+
+Candidate6 locally adds **Connect Filen** and **Enable Filen backup** using the existing Manager terminal and installed native client. Users answer private account prompts without typing Linux commands. The fixed SSH-only operations retain root/trust/checkpoint/detachment/readonly-source and credential/service preservation guards; default physical-console/core paths remain. Tailscale browser authorization belongs on the laptop; no Pi browser, SDK, new runtime or server is required. A dedicated graphical credential form is not implemented.
+
+Final64 focused cases plus34subtests and two actual synthetic WebEngine consent-dialog tests passed; installation QML23passed. Broader Qt run21passed/1existing offscreen clipboard assertion failed; browser cache unavailable. Initial sizing and trust-fixture corrections each1/2 are retained in evidence. Final fixed independent review PASS within exact pinned source scope; Candidate6 is built/verified locally, not installed or released. Filen/cloud/remote website/reboot/interruption/resources remain unqualified; original working system untouched. See [current evidence](SD-CARD-INSTALLATION.json).
+
+
 ## 2026-12-11T21:35:38.083036Z — Synthetic website download checksum passed
 
 The owner-designated58byte website download matches the independently prepared

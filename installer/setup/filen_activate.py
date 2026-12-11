@@ -4,6 +4,7 @@
 import json
 import os
 import pwd
+import re
 import runpy
 import stat
 import subprocess
@@ -64,7 +65,46 @@ def check_root_directory(path):
         )
 
 
-def verify_local_installation():
+def require_ssh_console():
+    """Admit only interactive OpenSSH ancestry for explicit Filen account setup.
+
+    Host-key verification is the connecting client's responsibility. Environment
+    variables are not evidence: sudo and the helper deliberately clear them.
+    No credentials or process command lines are inspected here.
+    """
+    if not sys.stdin.isatty() or not re.fullmatch(
+        r"/dev/pts/[0-9]+", os.ttyname(sys.stdin.fileno())
+    ):
+        raise FilenActivationBlocked("Interactive SSH terminal required")
+
+    pid = os.getpid()
+    seen = set()
+    for _ in range(64):
+        if pid <= 1 or pid in seen:
+            break
+        seen.add(pid)
+        parent = Path(f"/proc/{pid}")
+        executable = os.readlink(parent / "exe")
+        if executable in (
+            "/usr/sbin/sshd",
+            "/usr/lib/openssh/sshd-session",
+            "/usr/lib/openssh/sshd-auth",
+        ):
+            info = (parent / "exe").stat()
+            if (
+                stat.S_ISREG(info.st_mode)
+                and info.st_uid == 0
+                and not info.st_mode & 0o022
+            ):
+                return
+            raise FilenActivationBlocked("Untrusted SSH server executable")
+        fields = (parent / "status").read_text().splitlines()
+        pid = int(next(line.split(":", 1)[1].strip()
+                       for line in fields if line.startswith("PPid:")))
+    raise FilenActivationBlocked("OpenSSH session ancestry required")
+
+
+def verify_local_installation(*, ssh_account_setup=False):
     for directory in (
         Path("/"),
         Path("/var"),
@@ -121,7 +161,10 @@ def verify_local_installation():
             "Local commissioning not completed"
         )
 
-    provision["physical_console"]()
+    if ssh_account_setup:
+        require_ssh_console()
+    else:
+        provision["physical_console"]()
     provision["detached"]()
 
     verify_usb_source()
@@ -373,7 +416,7 @@ def install_filen(destination):
     print("No automatic upload authorized")
 
 
-def resume_filen_authentication():
+def resume_filen_authentication(*, via_ssh=False):
     from filen_service import AUTH, BINARY
 
     if os.geteuid() != 0:
@@ -394,7 +437,7 @@ def resume_filen_authentication():
         )
 
     verify_trusted_tree()
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=via_ssh)
 
     for directory in (
         Path("/opt"),
@@ -450,14 +493,13 @@ def resume_filen_authentication():
     print("Existing synchronization history preserved")
     print("Backup remains disabled")
 
-    if input(
-        "Type AUTHENTICATE-FILEN: "
-    ).strip() != "AUTHENTICATE-FILEN":
-        raise FilenActivationBlocked(
-            "Authentication not authorized"
-        )
+    confirmation = "yes" if via_ssh else "AUTHENTICATE-FILEN"
+    prompt = ("Sign this Pi into Filen? Type yes: " if via_ssh
+              else "Type AUTHENTICATE-FILEN: ")
+    if input(prompt).strip() != confirmation:
+        raise FilenActivationBlocked("Authentication not authorized")
 
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=via_ssh)
     verify_binary(binary)
 
     # Inspect user-owned profile directories only
@@ -592,7 +634,7 @@ def require_service_absent():
         )
 
 
-def activate_filen_backup():
+def activate_filen_backup(*, via_ssh=False):
     if os.geteuid() != 0:
         raise FilenActivationBlocked(
             "Administrator privileges required"
@@ -611,7 +653,7 @@ def activate_filen_backup():
         )
 
     verify_trusted_tree()
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=via_ssh)
 
     for directory in (
         Path("/"),
@@ -641,16 +683,17 @@ def activate_filen_backup():
     print("Use synthetic test files only.")
     print("Live mount-loss recovery is not qualified.")
 
-    consent = input(
-        "Type ENABLE-FILEN-TEST-BACKUP: "
-    ).strip()
+    confirmation = "yes" if via_ssh else "ENABLE-FILEN-TEST-BACKUP"
+    prompt = ("Enable uploads to the destination above? Type yes: " if via_ssh
+              else "Type ENABLE-FILEN-TEST-BACKUP: ")
+    consent = input(prompt).strip()
 
-    if consent != "ENABLE-FILEN-TEST-BACKUP":
+    if consent != confirmation:
         raise FilenActivationBlocked(
             "Backup activation not authorized"
         )
 
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=via_ssh)
     require_service_absent()
 
     if verified_service_configuration() != (
