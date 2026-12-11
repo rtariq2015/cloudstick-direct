@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-11T19:09:03.840658Z — Actual inspection found official-keyring compatibility defect
+
+The actual graphical card check stopped before writes. The existing PiOS sources
+reference official `.pgp` archive keyrings; Candidate4 admitted only `.gpg` names.
+A narrow Candidate5 correction retains the exact source/key allowlist, guarded file
+reads, keyring hashes and authenticated-only APT. Targeted51cases:50pass1root/Piskip;
+package4pass; actual inert package164files47payloads verified. Updated source passes
+the actual card package-source component read-only check, not full preparation.
+Independent code/security and correction review ACCEPTED scoped at cb5f456.
+No card writes, native boot, Pi connection or cloud
+action. Original Candidate4 helper installation authority is consumed; changed helper
+and bootstrap require one concrete successor approval.
+
 ## 2026-12-11T19:00:58.106582+00:00 — Approved helper installed; card preparation awaiting local input
 
 The owner approved the exact reviewed test-card preparation package. The laptop
