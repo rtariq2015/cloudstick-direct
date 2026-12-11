@@ -46,7 +46,7 @@
   "installation_operations": 0,
   "schema_version": 1,
   "milestone": "Unified installer release signing and fresh-Pi preparation",
-  "status": "ENCRYPTED_KEY_UPLOADED_AWAITING_INDEPENDENT_DOWNLOAD_AND_OWNER_TRUST",
+  "status": "PUBLISHER_V1_PASSPHRASE_UNAVAILABLE_REPLACEMENT_NOT_APPROVED",
   "approval_package": "CS-PUBLISHER-V1-9534366-R1",
   "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
   "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -92,7 +92,7 @@
     "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
     "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
   ],
-  "report_updated_utc": "2026-12-11T12:37:54.673656Z",
+  "report_updated_utc": "2026-12-11T13:13:48.829587Z",
   "approved_execution_status": {
     "updated_utc": "2026-12-11T00:34:42.291391Z",
     "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -275,5 +275,22 @@
     "plaintext_private_material_exported": false,
     "recovery_decryption_or_signing_performed": false
   },
-  "record_semantics": "Dated initial preparation, approval, authentication and passphrase-handoff objects are historical. Current top-level state and publisher_backup_progress govern pending recovery/trust/signing; current fresh identity has only the stated photo evidence."
+  "record_semantics": "Dated initial preparation, approval, authentication and passphrase-handoff objects are historical. Current top-level state and publisher_backup_progress govern pending recovery/trust/signing; current fresh identity has only the stated photo evidence.",
+  "passphrase_unavailable": {
+    "observed_utc": "2026-12-11T13:13:48.829587Z",
+    "owner_reports_passphrase_unavailable": true,
+    "old_key_and_backup_preserved": true,
+    "no_v1_signature_exists": true,
+    "new_key_generated": false,
+    "proposal": "RELEASE-SIGNING-REPLACEMENT-APPROVAL.md",
+    "replacement_approved": false,
+    "fresh_pi_reimage_required": false
+  },
+  "normal_installer_policy_superseded": {
+    "at_utc": "2026-12-11T13:54:00.104382+00:00",
+    "owner_choice": "GitHub release and checksum",
+    "signing_state": "Historical optional publisher-v1 passphrase unavailable; no key replacement approved/executed",
+    "normal_installation_prerequisite": false,
+    "current_candidate_report": "docs/SIMPLE-INSTALLER.json"
+  }
 }

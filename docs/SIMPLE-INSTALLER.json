@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-11T13:59:33.605698Z",
+  "milestone": "CD-SIMPLE-INSTALLER-20261211",
+  "status": "LOCAL_QUALIFICATION_AND_INDEPENDENT_REVIEW_COMPLETE_PUBLICATION_PENDING",
+  "baseline_commit": "c680d7b39b0e0330f11d5e93c19f5ea4f35192af",
+  "code_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8",
+  "owner_choices": {
+    "normal_verification": "Selected public GitHub release and SHA256, with disclosed lower independent publisher assurance",
+    "filen": "Native Pi account/destination/automatic backup retained; no signing-key-backup prerequisite",
+    "publication": "Owner explicitly requested GitHub download and page update; candidate prerelease only"
+  },
+  "package": {
+    "architecture": "all",
+    "filename": "cloudstick-installer_0.6.0+candidate2_all.deb",
+    "product": "cloudstick-installer",
+    "schema": 1,
+    "sha256": "454043359266dfcf497ab118e95bbf4d7592210a4e6e78510652b2692888ccb9",
+    "size": 348074,
+    "source_commit": "98aa2d91ec4d4ab1f6291795a853d6bd27cb09f8",
+    "version": "0.6.0+candidate2",
+    "inventory_files": 157,
+    "original_payload_files_preserved": 47,
+    "package_installed": false,
+    "postinstall_scripts": false,
+    "verification": "Exact current source inventory, root ownership, safe modes, inert controls and installed headless imports passed unchanged verifier"
+  },
+  "implemented": [
+    "Explicit fixed-repository release listing, selection, frozen resolution, bounded HTTPS download and checksum staging",
+    "Normal checksum flow separated from Advanced strict signature path; checksum never labeled publisher authentication",
+    "Six guided Qt pages, selected-device compatibility handoff, preferences, protected-console instructions, Filen and pending verification",
+    "Native Filen source is whole read-only USB view; destination validation and deferred-only sign-in guidance, preserve credentials",
+    "Input changes invalidate dependent state; stale results ignored; no automatic connection/install/retry"
+  ],
+  "new_distinct_tests": {
+    "total": 60,
+    "backend": 40,
+    "qt": 12,
+    "installed_layout": 5,
+    "real_disposable_https": 3,
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "overlap": "Included in canonical count; not additive"
+  },
+  "regression": {
+    "distinct_cases": 1040,
+    "passed": 1038,
+    "failed": 1,
+    "skipped": 1,
+    "status": "NOT_GREEN: retained deferred Files dialog visibility assertion",
+    "runner_cases": 1003,
+    "runner_groups": 88,
+    "runner_exit_code": 1,
+    "continuation_cases_not_additive_repeats": {
+      "actual_files_ssh_sftp": 10,
+      "terminal_renderer": 20,
+      "terminal_gui_ssh": 7,
+      "three_opt_in_build_cases": "Previously counted as canonical skips, executed successfully in package continuation; no new distinct cases"
+    },
+    "expected_skip": "Root-only disposable provisioning permission fixture; no sudo used",
+    "retained_failure": "test_qt_files.FilesQML.test_placeholder_colors_follow_shared_theme_token_without_losing_active_data: dialog visible assertion false; cause not re-investigated, no installer blocker established",
+    "continuation_fixture_error": "One zero-case Files guard refusal from terminal browser flags; cleared those flags and actual10 passed. Original refusal retained, zero cases excluded."
+  },
+  "other_checks": {
+    "shellcheck_findings": 0,
+    "bats": {
+      "total": 18,
+      "passed": 18,
+      "retained_initial_failures": 6,
+      "fix": "Existing synthetic Qt runner fixture lacked installer/package paths; added synthetic placeholders/counts only, correction1/2; no product or assertions weakened"
+    },
+    "ruff": {
+      "findings": 31,
+      "clean": false,
+      "triage": "24 Qt controller/test style and sanitized exception boundaries;7 parent test style; backend0. No scan execution errors."
+    },
+    "bandit": {
+      "findings": 12,
+      "all_low": true,
+      "clean": false,
+      "triage": "Fixed subprocess/import/test harness contexts; no shell or privileged bypass. Disposable TLS certificate is synthetic and unrelated to publisher keys."
+    },
+    "trail": {
+      "structural_graph_ok": true,
+      "nodes": 3651,
+      "parsed_files": 253,
+      "pending_summaries": 3651,
+      "meaning_context_missing": true,
+      "consistency_findings": 0,
+      "limits": "Structural source mapping only; no QML parsing/dynamic-edge/LLM-context acceptance. No paid summaries, global settings, learning writes or cache publication."
+    }
+  },
+  "actual_screenshots": {
+    "count": 12,
+    "directory": "docs/screenshots/simple-installer/",
+    "class": "Actual Qt renders with synthetic local fixtures, no Pi or cloud operation",
+    "coverage": "Light/Dark package/preferences/console/Filen/pending verification, plus720x600 Filen viewport; scrolling required"
+  },
+  "independent_review": {
+    "status": "PASS within candidate scope; no actionable findings or required corrections",
+    "review": 1,
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "manifest_sha256": "6f204b0656c93fea2e3bae4770d7105eb4bfd37e0464eb7e122b52df30bf75fb",
+    "source_scope": "43public/230protected/26proof hashes; all47payloads unchanged",
+    "code_security": "PASS",
+    "actual_visual": "PASS after personally opening12PNGs, visible synthetic states only",
+    "evidence_report_accuracy": "PASS with non-green suite, retained failures and evidence limits disclosed",
+    "public_privacy": "PASS",
+    "limits": "No independent rerun/device/account/current-health/physical-install/production proof. Download publication pending."
+  },
+  "limitations": [
+    "Fresh Pi installation and native Filen cloud transfer not performed",
+    "Qt guides protected physical-console/root steps; it does not execute privileged installation from laptop",
+    "Laptop Manager needs existing approved Qt/WebEngine runtime; package does not auto-install those dependencies",
+    "Only16GiB image supported; hostname/Wi-Fi via Imager, desktop must already exist",
+    "GitHub release download path qualified through real disposable TLS fixture and injected protocol faults; real published candidate download validation awaits publication",
+    "Advanced signed agent trust unchanged; checksum route grants no privileged admission",
+    "Deferred Files assertion retained; suite explicitly non-green",
+    "Old signing key and private Filen backup untouched; no replacement/recovery/signature operations"
+  ],
+  "pi_contacts": 0,
+  "cloud_operations": 0,
+  "new_dependencies": 0,
+  "publisher_key_operations": 0,
+  "publication": {
+    "status": "not yet published; review pending",
+    "planned_tag": "v0.6.0+candidate2",
+    "branch": "rtariq2015/cloudstick-direct-manager",
+    "pr": 12,
+    "merge": false
+  }
+}

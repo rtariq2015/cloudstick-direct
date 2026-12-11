@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## 2026-12-11T13:54:27.092214+00:00 — GitHub/checksum installer candidate and Filen guidance
+
+Owner selected normal GitHub release plus SHA256 verification and requested a public download. The six-page Qt flow now guides package selection, device checks, preferences, protected-console installation, native Pi Filen and final verification. No publisher key or signing passphrase is needed in the normal path. Advanced signing and all SSH/root/storage protections remain.
+
+Actual candidate2 built/verified:157inventory files,47original payloads preserved.60new tests passed. Canonical/continuation1040distinct cases:1038pass,1deferred Files dialog failure,1expected root-only skip; non-green honestly retained.18Bats passed after one synthetic fixture correction; ShellCheck0. Twelve actual synthetic Qt captures cover both themes. Independent code/security, actual visual, evidence and privacy reviews passed scoped; authorized prerelease publication is pending. No Pi/cloud/key/configuration action.
+
+Fresh physical installation and actual Filen transfer remain unqualified. Qt guides the protected Pi console; it does not run privileged installation from the laptop. See [installation](INSTALLATION.md), [walkthrough](FRESH-PI-WALKTHROUGH.md) and [evidence](SIMPLE-INSTALLER.json). Previous signing/backup entries below are historical and no longer block the normal installer.
+
 ## 2026-12-11T12:37:07.519944Z — Fresh test identity recorded; signing prerequisites pending
 
 Owner supplied the test Pi physical-console photo. Its public key matches the

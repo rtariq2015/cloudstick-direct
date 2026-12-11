@@ -1,103 +1,47 @@
-# Unified CloudStick Direct installer candidate
+# Install CloudStick Direct
 
-Use a **fresh test Pi**, never the working CloudStick. This product reuses the
-Direct payload, protected installer, native Filen integration and Qt Manager.
-It is not an upgrade tool. Physical installation has not been qualified.
+This is a **fresh-install test candidate**, not an upgrade or a physically qualified production installer. It reuses the Direct payload, Qt Manager, protected console engine and native Filen integration. Never reinstall your working CloudStick.
 
-The owner accepted candidate9534366 and requested reuse of its retained package.
-For the current signing approval boundary and exact button/console sequence, use
-[Publisher signing approval](RELEASE-SIGNING-APPROVAL.md) and the
-[Fresh-Pi walkthrough](FRESH-PI-WALKTHROUGH.md). Do not rebuild that accepted package.
+## Download
+
+Get the package, `release.manifest.json` and `SHA256SUMS` from [candidate2](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2).
+
+Normal setup uses the selected GitHub release and SHA-256. You do not generate a publisher key, enter a signing passphrase or back up a signing key to Filen. SHA-256 checks agreement with GitHub metadata; it provides less independent publisher assurance than a separately trusted signature. **Advanced signed publisher release** remains available and never silently falls back to checksums.
+
+## Laptop: buttons to click
+
+Use your existing approved Qt runtime with `tools/launch_manager.py`. After an explicitly approved package install, the desktop **CloudStick Direct Setup** entry or `cloudstick-manager --installation` opens the same page. The package does not bundle or automatically install Qt/WebEngine dependencies. Core Pi installation uses system Python without Qt.
+
+1. Open **Installation**. Leave **Package source → GitHub release · recommended** selected.
+2. Click **Load releases**, select the candidate, then **Resolve selected release → Download and verify**. Review the identity shown. No available release means download stays disabled. Local qualification can instead use **Local candidate · qualification**, package/manifest paths and **Verify SHA256 and stage**.
+3. Click **Continue**. Use **Open Devices** to register the fresh Pi and independently confirm its host key at its physical console. Select its route and authentication. Explicit compatibility checks contact that device only under live approval; registration itself does not connect.
+4. Choose a device label, shared-folder name, fixed **16 GiB** virtual USB capacity, optional Filen/Tailscale and existing desktop/headless boot target. Imager sets Wi-Fi, hostname and Pi login. Website credentials are entered later at the protected console.
+5. Click **Prepare protected-console plan**. Review the fixed instructions. The wizard guides and records acknowledgements; it does **not** run privileged installation from the laptop. An acknowledgement never means “installed”.
+6. Follow [the fresh-Pi walkthrough](FRESH-PI-WALKTHROUGH.md), with the required explicit administrator, storage and account approvals. Stop on failure or uncertain state; preserve checkpoints instead of replaying.
+
+## Filen backup is included in setup
+
+Enable **Include native Pi Filen automatic backup** and enter the intended cloud destination. The existing protected console flow configures native Filen, preserves existing credentials, offers local sign-in and activates backup with account/cloud approval. If configuration already signed in, skip the deferred authentication step.
+
+The source is the whole read-only `/mnt/cloudstick_ro` view, independent of the website. A valid destination does not prove the intended cloud folder/account exists. An active service does not prove backup completion. Separately confirm a harmless synthetic transfer and independent cloud readback. Never put credentials in Manager, reports or GitHub.
 
 ## Build without installing
 
 ```sh
-bash installer/packaging/build_deb.sh --output /new/output/cloudstick-installer_0.6.0~candidate1_all.deb
-python3 -I -B installer/packaging/verify_deb.py /new/output/cloudstick-installer_0.6.0~candidate1_all.deb
+bash installer/packaging/build_deb.sh --version '0.6.0+candidate2' --output /new/output/cloudstick-installer_0.6.0+candidate2_all.deb
+python3 -I -B installer/packaging/verify_deb.py /new/output/cloudstick-installer_0.6.0+candidate2_all.deb
 ```
 
-Existing outputs are refused. No services start. The package includes the original
-manifest-selected payload, setup/agent code, QML, terminal assets/licenses and
-launchers. Core Pi setup needs system Python, not Qt/WebEngine/Tk. Laptop Manager
-uses an existing approved PySide6 runtime; nothing installs it automatically.
+Existing outputs are refused. Builds do not run package scripts or services. The original manifest-selected Direct payload is retained; historical experiments and private data are excluded. [Qualification evidence](SIMPLE-INSTALLER.json) records actual counts, hashes and limits.
 
-**Signing remains an external requirement.** The `.deb` is an unsigned development
-candidate. A permanent publisher identity/key is not configured. Before bootstrap,
-obtain a real signed manifest and independently trusted Ed25519 publisher key,
-expected version and source commit. A hash is not a signature; disposable test
-signers are not production trust. Do not execute an unauthenticated package.
-
-## Laptop wizard and headless commands
-
-From the checkout run the existing Qt Python with `installer/manager/dashboard.py`,
-then open **Installation**. After approved authenticated package installation,
-`cloudstick-manager --installation` or the **CloudStick Direct Setup** desktop entry
-opens that page. `CLOUDSTICK_MANAGER_PYTHON=/absolute/path/to/python` can select an
-existing runtime.
-
-1. In **Devices**, discover/register the fresh Pi, independently verify its SSH
-   identity, and explicitly test its route and compatibility. Nothing connects or
-   installs automatically.
-2. Choose label, shared folder, optional Filen/Tailscale and operating mode.
-   Capacity is **16 GiB only**. The label does not change hostname. Wi-Fi/hostname/
-   user are set in Imager; desktop mode requires an already installed desktop.
-3. Supply package, signed manifest/signature, independently trusted publisher key
-   and expected version/commit. Acknowledge that independent trust, then authenticate
-   and stage the package. Staging is a local verified copy, not root authorization.
-4. Review the fixed console commands. Website username and distinct website/
-   maintenance passwords are entered only at the protected fresh-Pi console.
-
-Installed headless equivalents:
+## Headless equivalents
 
 ```sh
-cloudstick-setup --help
-cloudstick-setup stage-release --package PACKAGE --manifest MANIFEST --signature SIGNATURE --trusted-public-key TRUSTED_KEY --expected-version VERSION --expected-commit COMMIT --staging-dir NEW_PRIVATE_DIRECTORY
+cloudstick-setup list-github-releases
+cloudstick-setup resolve-github-release --release-id RELEASE_ID
+cloudstick-setup verify-checksum-release --package PACKAGE --manifest release.manifest.json
+cloudstick-setup stage-checksum-release --package PACKAGE --manifest release.manifest.json --staging-dir NEW_PRIVATE_DIRECTORY
 cloudstick-setup plan < reviewed-settings.json
-cloudstick-setup status --checkpoint-dir /var/lib/cs-direct-installer-state
 ```
 
-Plan JSON requires `release_sha256`, `shared_folder`, `enable_filen`,
-`enable_tailscale`, `filen_destination`, `operating_mode`; optional `device_label`
-and integer `capacity_gib:16`. Disabled Filen requires an empty destination.
-Unknown fields/credentials are rejected. A plan is not installation approval.
-Local status is not a selected remote Pi's result or proof of live postconditions.
-
-## Separately approved fresh-hardware qualification
-
-These actions require a fresh test device and explicit live/root approval; none
-were performed during development.
-
-1. Image OS **13 aarch64** for a **Zero 2 W**, with `pi` UID/GID1000, Wi-Fi,
-   hostname and SSH configured in Imager. Keep **26 GiB + 256 MiB free** on root.
-   No existing CloudStick installation/image may be present. Use synthetic data.
-2. Authenticate the real signed release independently. Copy only its staged
-   artifact through verified SSH to the fresh Pi; recheck expected bytes/hash before
-   administrator-approved package bootstrap. Package installation places inert
-   root-owned files; it does not activate the payload.
-3. Use a **physical tty console** with USB data detached. Follow the plan's
-   `configure-usb-boot` command if required, retain its backup, manually reboot
-   when instructed, then reassess. SSH/graphical terminals do not satisfy this gate.
-4. Run the exact reviewed core command, for example:
-
-   ```sh
-   sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py install-core --shared-folder qualification --tailscale-mode local
-   ```
-
-   Existing root/dependency/account/preparation/commissioning prompts remain.
-   Checkpointed stages are dependencies → Tailscale client → prepare → commission,
-   with required postconditions. Password verifiers retain their protected modes.
-5. For selected Filen, follow configure → authenticate → activate. Native automatic
-   backup uses the read-only USB view independently of the website. Tailscale login
-   and **public Funnel exposure** need separate consent. Core setup does not silently
-   enable Guardian/clock maintenance timers. Requested boot-target changes use the
-   existing confirmed helper and require a later manual reboot.
-6. Verify core postconditions, units, protected website challenge, image identity/
-   read-only mount and selected optional integrations at the fresh Pi console.
-   Record actual outcomes before returning to Manager for explicit checks. Neither
-   checkpoint completion nor terminal exit0 alone proves installed-device success.
-
-On interruption, unexpected existing paths, failed stage or uncertain state,
-**stop and preserve checkpoints for local review**. Never erase state, overwrite
-an existing image or blindly rerun. Existing recovery remains authoritative.
-Record release identity/hash and sanitized stage results. Publish no credentials,
-private endpoints, patient files or actual QA reports.
+`fetch-stage-github-release --staging-dir NEW_PRIVATE_DIRECTORY` receives the frozen resolver descriptor wrapped as `{"descriptor": ...}` on standard input. Fixed repository/HTTPS origins, identity, byte limits and deadline are enforced. Staging grants no root or installation authority. Signed commands and signed agent admission retain their original requirements.

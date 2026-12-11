@@ -6,6 +6,18 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
+## Download the installer candidate
+
+[**Download CloudStick Direct 0.6.0+candidate2**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate2)
+
+Get the `.deb`, `release.manifest.json` and `SHA256SUMS`. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
+
+**Test candidate:** local qualification does not establish a fresh physical installation. Privileged stages still require the protected Pi console and administrator/storage approvals. The laptop Manager needs an existing approved Qt runtime; dependencies are not installed automatically. Never reinstall the working CloudStick.
+
+![Guided Filen setup — actual Qt, synthetic fixture; no installation](docs/screenshots/simple-installer/checksum-dark-1280-step5-0.png)
+
+[Step-by-step setup](docs/INSTALLATION.md) · [Fresh-Pi buttons and commands](docs/FRESH-PI-WALKTHROUGH.md) · [Evidence and limits](docs/SIMPLE-INSTALLER.json)
+
 ## Desktop Manager
 
 The laptop Manager uses the owner-approved **PySide6 + Qt Quick** interface, with Light/Dark/Follow system themes, device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.
