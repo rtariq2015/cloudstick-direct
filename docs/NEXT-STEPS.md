@@ -1,5 +1,14 @@
 # Next steps and priorities
 
+## 2026-12-11T00:41:03.960544Z — Backup connected by owner, not yet detected
+
+Local block-device and USB metadata still show no separate backup disk; possible
+CloudStick/Pi storage and system disk excluded. Cause unknown. No file browsing,
+mount, format, folder, key, signature, backup or Pi change. Approval retained; no
+automatic retry. Reconnect only the separate drive directly to the laptop and
+report its brand/capacity and whether Zorin Files shows it. Exact destination
+confirmation still precedes all writes. [Evidence](RELEASE-PREPARATION.json).
+
 ## 2026-12-11T00:34:42.291391Z — Publisher approved; separate backup media unavailable
 
 Exact publisher approval is recorded; no repeat approval needed. Owner authorized

@@ -46,7 +46,7 @@
   "installation_operations": 0,
   "schema_version": 1,
   "milestone": "Unified installer release signing and fresh-Pi preparation",
-  "status": "PUBLISHER_APPROVED_BLOCKED_SEPARATE_BACKUP_MEDIA_UNAVAILABLE",
+  "status": "BACKUP_DRIVE_REPORTED_CONNECTED_NOT_DETECTED",
   "approval_package": "CS-PUBLISHER-V1-9534366-R1",
   "proposal": "docs/RELEASE-SIGNING-APPROVAL.md",
   "walkthrough": "docs/FRESH-PI-WALKTHROUGH.md",
@@ -91,7 +91,7 @@
     "source_commit is accepted product9534366; one bundled historical progress document is exact312df799 blob. All executable/payload sources match9534366.",
     "Existing candidate regression limitation retained historically; no new tests/code fixes or physical install claimed."
   ],
-  "report_updated_utc": "2026-12-11T00:34:42.291391Z",
+  "report_updated_utc": "2026-12-11T00:41:03.960544Z",
   "approved_execution_status": {
     "updated_utc": "2026-12-11T00:34:42.291391Z",
     "owner_signing_approval": "Recorded exact explicit owner chat approval of CS-PUBLISHER-V1-9534366-R1; no renewed approval requested.",
@@ -131,5 +131,33 @@
     "next_physical_action": "Plug a separate already-formatted USB flash drive or external SSD into the laptop and notify the coordinator. Use an existing writable filesystem; no formatting or use of CloudStick storage. If not mounted, open it normally in the laptop file manager; coordinator will not mount/format it.",
     "next_automatic_steps": "Read-only identify candidate, present exact private backup destination for owner confirmation before folder creation, then local passphrase entry/key generation, verified encrypted backup, independent public fingerprint confirmation, exact package signing/validation/staging and sanitized publication.",
     "stop": "BLOCKED_SEPARATE_BACKUP_MEDIA_UNAVAILABLE; do not generate or sign while this block persists. Approval is retained; destination confirmation/passphrase/trust participation still required."
+  },
+  "connected_drive_recheck": {
+    "observed_utc": "2026-12-11T00:39:19.973367+00:00",
+    "reported_by_owner": "Backup drive connected; identify and confirm exact destination before backup-folder creation.",
+    "local_metadata_result": "No additional storage device detected. One possible CloudStick/Pi USB gadget and the laptop system disk remain excluded.",
+    "suitable_backup_drives": 0,
+    "destination_identified": false,
+    "destination_confirmed": false,
+    "supporting_checks": [
+      "lsblk ordinary hardware/mount metadata: exit0",
+      "lsusb and USB topology: exit0, one mass-storage interface corresponding to excluded gadget",
+      "lsblk --all: exit0, no additional disk or empty removable block device"
+    ],
+    "root_cause": "Unknown; no second USB mass-storage device is enumerated. This precedes backup-folder selection or mounting.",
+    "privacy": "Only hardware/mount metadata read; no directory listing, existing file contents, drive labels/paths/IDs published.",
+    "effects": {
+      "mounts": 0,
+      "formats": 0,
+      "backup_folders": 0,
+      "key_generations": 0,
+      "signatures": 0,
+      "backups": 0,
+      "pi_network_operations": 0,
+      "pi_changes": 0
+    },
+    "next_action": "Owner reconnects only the separate drive directly to the laptop and checks Zorin Files; supplies brand/capacity and whether it appears. Recheck only after new physical information, then exact destination confirmation before writes.",
+    "automatic_retries": false,
+    "publisher_approval_retained": true
   }
 }
