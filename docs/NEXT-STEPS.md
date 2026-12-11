@@ -1,5 +1,14 @@
 # Next steps and priorities
 
+## 2026-12-11T21:35:38.083036Z — Synthetic website download checksum passed
+
+The owner-designated58byte website download matches the independently prepared
+SHA256 after the actual USB write/readback and safe unmount. One synthetic
+USB-to-website-download round trip passed; explicit search interaction, bulk,
+concurrent-write and recovery behavior are not inferred. Next is approval for
+existing protected Filen authentication/new backup service to the separate empty
+test cloud folder, followed by independent cloud-copy integrity verification.
+
 ## 2026-12-11T21:07:00.600042Z — Website login, Tailscale and USB write/readback passed
 
 Owner verified website401/200login and reported the page/overview visible. The
