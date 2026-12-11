@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T19:29:05.157344Z",
+  "updated_at": "2026-12-11T19:58:15.503695Z",
   "development": {
-    "milestone": "Candidate5 approved \u2014 local authentication handoff blocked",
-    "overall_status": "Owner approved the independently reviewed Candidate5 helper and unchanged test-card scope. The single pkexec upgrade ended143 after no authentication window appeared. No installer remains running; all164 files still match installed Candidate4. Test card writes0, no safe-ejection/native/Pi/cloud success. Normal visible-terminal administrator authentication proposed, requiring explicit retry authorization. Prior tests/reviews and correction counters preserved.",
+    "milestone": "Actual SD readiness passed \u2014 local website credential handoff",
+    "overall_status": "Approved visible-terminal Candidate5 installation completed; all164files match reviewed package hashes/ownership/modes. Actual Manager selected and SHA256-verified Candidate3. Exact selected test-card GUI safety inspection now PASS; mtools/Tailscale deferred to native boot as designed. Approved test label and separate Filen destination set. Waiting owner local website credential entry; card writes0, no safe ejection/native/Pi/cloud success. Earlier failed authentication and non-green regression history retained.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Obtain one explicit visible-terminal authentication retry for exact approved Candidate5 helper; then resume existing approved card preparation."
+      "Owner enters local website credentials; continue already approved bound plan, card staging, verification and safe eject."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -976,11 +976,11 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "One explicit visible-terminal helper upgrade retry; original pkexec attempt ended143 and approved package disallows automatic retry. Existing R2 card scope remains approved.",
+      "R2 helper/card preparation and visible-terminal authentication approved. Private credential input is an authentication handoff, not new scope approval.",
       "Account activation, cloud uploads and public exposure remain separately gated."
     ],
-    "next_action": "Approve one normal sudo/dpkg upgrade attempt in a visible laptop terminal; owner enters password locally. Do not relaunch automatically or modify the card before verified helper installation.",
-    "suggested_owner_prompt": "Approve one visible-terminal authentication attempt for the same reviewed Candidate5 helper.",
+    "next_action": "Enter new website username/password and distinct maintenance password only in Manager, choose Use fresh local credentials, then continue existing approved preparation. No repeated owner scope approval needed.",
+    "suggested_owner_prompt": "Local credentials are ready; continue the approved test-card preparation.",
     "pi_modified": true,
     "pi_activity": "This execution installed the inert Candidate4 helper on the laptop only. Test-card inspection reconfirmed identity, boot configuration and157 Candidate3 files; no card writes, native boot or Pi connection. Historical owner Candidate3 bootstrap retained; original working card excluded.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -5705,8 +5705,8 @@
       "current_card_limit": "Known inert candidate3 installer path is rejected by current fresh-path guard; no upgrade/removal/overwrite exception implemented."
     },
     "sd_native_preparation": {
-      "status": "CANDIDATE5_APPROVED_UPGRADE_AUTHENTICATION_FAILED_NO_CARD_WRITES",
-      "observed_report_time_utc": "2026-12-11T19:29:05.157344Z",
+      "status": "CANDIDATE5_INSTALLED_VERIFIED_ACTUAL_GUI_CARD_INSPECTION_PASS",
+      "observed_report_time_utc": "2026-12-11T19:58:15.503695Z",
       "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
       "release": {
@@ -5820,7 +5820,7 @@
         "original_working_card_modified": false,
         "main_merge": false
       },
-      "remaining_essential_boundary": "Approve one normal sudo/dpkg upgrade attempt in a visible laptop terminal; owner enters password locally. Do not relaunch automatically or modify the card before verified helper installation.",
+      "remaining_essential_boundary": "Enter new website username/password and distinct maintenance password only in Manager, choose Use fresh local credentials, then continue existing approved preparation. No repeated owner scope approval needed.",
       "guide": "docs/SD-CARD-INSTALLATION.md",
       "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
       "actual_execution": {
@@ -5832,15 +5832,20 @@
         "card_write_operations": 0,
         "safe_ejection_verified": false,
         "installation_on_pi_verified": false,
-        "actual_gui_inspection": "BLOCKED before writes: official OS .pgp Signed-By keyrings rejected by .gpg-only source admission",
+        "actual_gui_inspection": "PASS offline_target supportedmountedOSaccounts; physicalhardwareunverified",
         "candidate5_upgrade": {
           "exit": 143,
           "owner_reports_auth_window_absent": true,
           "candidate4_files_reverified": 164,
           "candidate5_installed": false,
           "installer_processes_remaining": false,
-          "card_writes": 0
-        }
+          "card_writes": 0,
+          "historical_failed_pkexec_attempt": true
+        },
+        "candidate5_installed": true,
+        "candidate5_installed_files_verified": 164,
+        "candidate3_release_verified_in_gui": true,
+        "card_writes": 0
       },
       "compatibility_correction": {
         "issue": "ACTUAL-APT-PGP-KEYRING",
@@ -5862,7 +5867,7 @@
           "bytes": 376096,
           "sha256": "c19c73478c69babf0767430cee8692d24475a59d17a947af15e7c0fbcb742ad9",
           "verification": "164files47payloadsPASS",
-          "installed": false,
+          "installed": true,
           "release_published": false
         },
         "review": {
@@ -5874,7 +5879,7 @@
         },
         "scan_limit": "Non-clean Ruff/Bandit retained; Ruff artifact predates test-only loop simplification. No exact-final clean scan claim.",
         "structural": "Local structural graph refreshed; graph current, semantic context missing/pending; Trail consistency no findings.",
-        "approval": "R2 approved; single pkexec upgrade exited143, Candidate4 remains exact164files. No automatic retry."
+        "approval": "R2 and one explicit visible-terminal authentication attempt approved; installed postconditions verified. Prior pkexec143 evidence preserved."
       }
     }
   },

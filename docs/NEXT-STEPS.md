@@ -1,5 +1,14 @@
 # Next steps and priorities
 
+## 2026-12-11T19:58:15.503695Z — Actual updated-helper installation and SD readiness passed
+
+Candidate5 is installed and all164files match reviewed package hashes/modes/owners.
+Manager verified Candidate3 and the selected test-card check now reports PASS for
+mounted OS/accounts. Physical hardware remains unverified. Approved test preferences
+are set; private website credential entry is pending. No card writes, safe ejection,
+native boot or account/cloud success. Earlier blocked/authentication results remain
+historical evidence; existing R2 preparation scope is approved.
+
 ## 2026-12-11T19:29:05.157344Z — Approved upgrade stopped at local authentication
 
 Owner approved Candidate5 and the unchanged test-card preparation scope. The
