@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T18:45:10.035778Z",
+  "updated_at": "2026-12-11T19:00:58.106582Z",
   "development": {
-    "milestone": "Native Pi SD-preparation candidate4 published \u2014 exact test-card approval pending",
-    "overall_status": "Candidate4 publishes the simpler graphical SD preparation path: stage the unchanged verified candidate3 package, preferences and a separately admitted one-use startup runtime; the Pi performs native dependencies, account/storage creation and local service verification. Independent code/security and installation-correctness confirmation passed scoped at 4b3069d after three native preclaim corrections. Final targeted 61 cases: 60 pass, 1 root/Pi skip; Qt 60 pass; 12 synthetic captures independently passed visual/privacy; actual 376024-byte helper package verified 164 files/47 payloads. Public release/readback verified. Earlier grouped 1137 cases: 1129 pass, 3 fail/error, 5 skip remains non-green with two generic protected-reader fixture ancestry errors and the deferred Files dialog failure. No actual helper install/card write/Pi boot/cloud effect; exact device/admin approval is next.",
+    "milestone": "Owner-approved native Pi SD preparation \u2014 laptop helper installed, card staging pending",
+    "overall_status": "Owner approved the exact reviewed Candidate4 helper and identified test-card preparation. Laptop administrator installation exited0; all164 installed helper files matched reviewed package bytes/ownership/modes. Exact test-card identity, original boot configuration and157 Candidate3 files reconfirmed unchanged. Updated Manager is open; necessary local release dropdown and private credential input pending. Card writes0, safe ejection not established, no Pi/native boot/cloud operations. Reviewed implementation and earlier non-green regression limitations remain as recorded in sd_native_preparation.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Await exact consolidated owner approval for reviewed laptop helper installation and one identified test-card preparation."
+      "Execute owner-approved test-card preparation; reviewed helper installed and verified, awaiting necessary local GUI inputs."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -976,13 +976,13 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "CS-NATIVE-SD-PREPARE-R1: one consolidated exact test-disk/admin preparation package; original storage/system disk excluded and no erase/repartition.",
-      "Account authentication/activation, cloud uploads, public website exposure and later qualification effects retain their separate exact boundaries."
+      "Exact reviewed helper and test-card preparation approved by owner; normal local administrator authentication and private credential entry remain interactive handoffs.",
+      "Account activation, cloud uploads and public exposure remain separately gated."
     ],
-    "next_action": "Approve or defer the concrete private CS-NATIVE-SD-PREPARE-R1 package after reviewing its identified disk, preserved data, writes, backups and expected native effects. No real-media or administrator effect has run.",
-    "suggested_owner_prompt": "Approve the reviewed candidate4 helper and exact test-card preparation package; preserve Pi OS and partitions, then stop for physical boot and account handoffs.",
+    "next_action": "Choose candidate3 in the updated Manager release dropdown, resolve/download/verify, then enter local website credentials. Continue approved exact card preparation and verify before ejection.",
+    "suggested_owner_prompt": "The updated Manager SD-card page is open; continue the approved preparation.",
     "pi_modified": true,
-    "pi_activity": "No new helper installation, card preparation, Pi connection/boot, service or cloud action in native-staging development. Only scoped local read-only test-card inspection. Historical owner candidate3 inert bootstrap remains retained; original working card excluded.",
+    "pi_activity": "This execution installed the inert Candidate4 helper on the laptop only. Test-card inspection reconfirmed identity, boot configuration and157 Candidate3 files; no card writes, native boot or Pi connection. Historical owner Candidate3 bootstrap retained; original working card excluded.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -5705,8 +5705,8 @@
       "current_card_limit": "Known inert candidate3 installer path is rejected by current fresh-path guard; no upgrade/removal/overwrite exception implemented."
     },
     "sd_native_preparation": {
-      "status": "REVIEWED_CANDIDATE_PUBLISHED_ACTUAL_DEVICE_APPROVAL_PENDING",
-      "observed_report_time_utc": "2026-12-11T18:45:10.035778Z",
+      "status": "DEVICE_APPROVED_HELPER_INSTALLED_WAITING_LOCAL_GUI_INPUT",
+      "observed_report_time_utc": "2026-12-11T19:00:58.106582+00:00",
       "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
       "release": {
@@ -5722,7 +5722,7 @@
         "sha256": "96942970e7433b71a24e75fe673566bb4c3e12112614ac47916c800846e49435",
         "inventory_files": 164,
         "original_payloads_preserved": 47,
-        "verification": "PASS actual native inventory/ownership/modes/inert control/headless/Qt import/checksum process; no installation"
+        "verification": "Package verification PASS; actual approved laptop installation exited0 and all164 installed files matched package hashes/modes/ownership. No laptop services or Pi effects."
       },
       "pi_package": {
         "version": "0.6.0+candidate3",
@@ -5813,16 +5813,26 @@
       },
       "effects": {
         "new_system_dependencies": 0,
-        "helper_installed": false,
+        "helper_installed": true,
         "card_prepared": false,
         "native_boot_executed": false,
         "cloud_operations": false,
         "original_working_card_modified": false,
         "main_merge": false
       },
-      "remaining_essential_boundary": "Exact selected-card/admin approval, local credential input and physical boot; then actual functionality qualification.",
+      "remaining_essential_boundary": "Local release selection and owner credential input in updated Manager; then approved exact card staging, verification and safe eject. No repeated approval required for the approved package.",
       "guide": "docs/SD-CARD-INSTALLATION.md",
-      "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked."
+      "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
+      "actual_execution": {
+        "owner_approved": true,
+        "helper_install_exit": 0,
+        "installed_helper_files_verified": 164,
+        "selected_card_identity_reconfirmed": true,
+        "candidate3_files_reverified_unchanged": 157,
+        "card_write_operations": 0,
+        "safe_ejection_verified": false,
+        "installation_on_pi_verified": false
+      }
     }
   },
   "operational_health": {

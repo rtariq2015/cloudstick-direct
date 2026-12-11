@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-11T19:00:58.106582+00:00 — Approved helper installed; card preparation awaiting local input
+
+The owner approved the exact reviewed test-card preparation package. The laptop
+helper installed successfully and all 164 installed files matched the reviewed
+Candidate4 package. The selected test-card identity and original boot hash matched;
+all 157 Candidate3 files remained unchanged. No card writes or safe ejection have
+occurred. The updated Manager is open; local release selection and private website
+credential entry are necessary before the approved staging can proceed. No Pi
+connection, native boot or account/cloud operation occurred.
+
 ## 2026-12-11T18:45:10.035778Z — Native Pi staging candidate4 published
 
 Manager now stages the unchanged verified candidate3 package, preferences and an
