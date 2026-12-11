@@ -785,7 +785,8 @@ def apt_trust(root):
     Completion copies these two sources into private apt state with hooks disabled.
     """
     hashes = {}
-    for name, (uris, keyring) in APT_SOURCES.items():
+    for name, (uris, legacy_keyring) in APT_SOURCES.items():
+        admitted_keyrings = {legacy_keyring, legacy_keyring.removesuffix(".gpg") + ".pgp"}
         raw = root.read(name, 65536)[0]
         hashes[name] = sha(raw)
         require(b"\0" not in raw)
@@ -809,9 +810,10 @@ def apt_trust(root):
                     and bool(fields["Suites"].split())
                     and set(fields["Components"].split()) <= {"main", "contrib", "non-free", "non-free-firmware"}
                     and "main" in fields["Components"].split()
-                    and fields["Signed-By"] == keyring
+                    and fields["Signed-By"] in admitted_keyrings
                     and fields.get("Architectures", "arm64") == "arm64", "Unapproved package source")
-        hashes[keyring.lstrip("/")] = sha(root.read(keyring.lstrip("/"), 1024 * 1024)[0])
+            keyring = fields["Signed-By"].lstrip("/")
+            hashes[keyring] = sha(root.read(keyring, 1024 * 1024)[0])
     return hashes
 
 

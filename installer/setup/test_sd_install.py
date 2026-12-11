@@ -98,6 +98,35 @@ class NativeStagingTests(unittest.TestCase):
         return {p.relative_to(self.path/"root").as_posix(): p.read_bytes()
                 for p in (self.path/"root").rglob("*") if p.is_file() and not p.is_symlink()}
 
+    def test_official_pgp_keyrings_bound_and_changed_bytes_detected(self):
+        for name, (_uris, keyring) in sd.APT_SOURCES.items():
+            pgp = keyring.removesuffix(".gpg") + ".pgp"
+            source = self.path / "root" / name
+            source.write_text(source.read_text().replace(keyring, pgp))
+            self.root.new(pgp.lstrip("/"), b"synthetic pgp archive keyring")
+        before = sd.apt_trust(self.root)
+        for _uris, keyring in sd.APT_SOURCES.values():
+            pgp = keyring.removesuffix(".gpg") + ".pgp"
+            self.assertIn(pgp.lstrip("/"), before)
+            self.assertNotIn(keyring.lstrip("/"), before)
+        key = "usr/share/keyrings/debian-archive-keyring.pgp"
+        (self.path / "root" / key).write_bytes(b"changed keyring")
+        self.assertNotEqual(sd.apt_trust(self.root), before)
+
+    def test_unapproved_or_symlinked_package_keyring_rejected(self):
+        name = "etc/apt/sources.list.d/debian.sources"
+        source = self.path / "root" / name
+        original = source.read_text()
+        legacy = sd.APT_SOURCES[name][1]
+        source.write_text(original.replace(legacy, "/usr/share/keyrings/other.pgp"))
+        with self.assertRaises(SDRejected):
+            sd.apt_trust(self.root)
+        pgp = legacy.removesuffix(".gpg") + ".pgp"
+        source.write_text(original.replace(legacy, pgp))
+        (self.path / "root" / pgp.lstrip("/")).symlink_to(legacy)
+        with self.assertRaises(OSError):
+            sd.apt_trust(self.root)
+
     def candidate_fixture(self):
         # Independent native reader, solely to construct disposable byte fixtures.
         # No custom admission parser and no archive extraction API is invoked.
