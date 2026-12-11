@@ -1,5 +1,18 @@
 # Known issues and evidence gaps
 
+## 2026-12-11T15:07:20.827427Z — Candidate3 published; actual fresh-card readiness passed
+
+The corrected candidate3 download is live and matches the348340-byte reviewed
+package. Actual password-based SSH readiness passed, then the actual Manager
+recorded successful connection and compatibility checks. All preliminary checks
+passed on the fresh Zero2W; USB controller is not enabled yet. These are dated
+snapshots, not installed-system/full-hardware acceptance. The original working
+card remains separate; no Pi configuration, bootstrap or cloud operation occurred.
+The real Qt plan is prepared. Its manual acknowledgements do not execute commands.
+Next is exact approval for package copy, inert root bootstrap, protected USB boot
+backup/configuration and one manual reboot; core image/service/account/cloud effects
+remain later approvals. [Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
 ## 2026-12-11T14:40:26.819229Z — Real readiness found a packaged password-helper defect
 
 Actual candidate2 Qt download and checksum staging succeeded. The first fresh-device

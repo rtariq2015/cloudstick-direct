@@ -178,6 +178,6 @@
   "subsequent_actual_qualification": {
     "report": "docs/FRESH-INSTALL-QUALIFICATION.json",
     "candidate2_password_preflight": "Failed before SSH due packaged non-executable helper; historical local review did not establish real fresh-password proof",
-    "corrected_candidate": "candidate3; review/publication pending"
+    "corrected_candidate": "candidate3 reviewed/published; actual fresh password readiness and Manager checks passed; physical installation still pending"
   }
 }

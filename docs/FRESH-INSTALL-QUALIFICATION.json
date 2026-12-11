@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-11T14:45:12.488645Z",
+  "updated_utc": "2026-12-11T15:07:20.827427Z",
   "milestone": "Fresh installation and real-world qualification",
-  "status": "PACKAGING_CORRECTION_INDEPENDENTLY_ACCEPTED_PUBLICATION_PENDING",
+  "status": "CANDIDATE3_PUBLISHED_FRESH_READINESS_PASSED_SYSTEM_CHANGES_AWAIT_APPROVAL",
   "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
   "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
   "candidate2_actual_experience": {
@@ -92,14 +92,72 @@
     "limits": "Supplied local evidence/static source only; no reviewer execution/real Pi/direct release-helper execution or full-branch/hardware acceptance"
   },
   "publication": {
-    "status": "pending reviewed candidate3 publication",
-    "planned_release": "v0.6.0+candidate3",
+    "status": "Published reviewed correction, public download verified, candidate2 advisory added",
+    "release": "v0.6.0+candidate3",
+    "release_id": 478336470,
+    "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
     "branch": "rtariq2015/cloudstick-direct-manager",
+    "last_verified_commit": "777b429f5625de4d296f60a1cb0e0f44384d0b5e",
+    "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+    "package_size": 348340,
+    "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "public_cli_download": "Actual list/resolve/fetch-stage passed; fresh downloaded bytes equal built corrected package,0400 staging, not execution or publisher authentication",
     "main_merge": false
   },
   "pi_configuration_changes": 0,
   "pi_installations": 0,
   "filen_cloud_operations": 0,
   "private_key_changes": 0,
-  "next_action": "Complete independent review/publication; then one strict read-only compatibility connection on only the independently bound fresh test card, with local password handoff. Exact root/storage/service/account effects require separate approval."
+  "next_action": "Obtain exact approval for verified package copy/inert bootstrap/protected USB boot backup and one manual reboot on fresh test card. Core image/service and account/cloud activation remain later approvals. Use physical Pi text console; never root over SSH or fake tty.",
+  "actual_fresh_readiness": {
+    "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
+    "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
+    "coordinator_result": "PRELIMINARY_COMPATIBLE",
+    "coordinator_ssh_processes": 1,
+    "coordinator_owned_process_released": true,
+    "coordinator_available_storage_bytes": 180576825344,
+    "coordinator_available_memory_bytes": 205299712,
+    "hardware": "Raspberry Pi Zero 2 W Rev 1.0",
+    "checks": {
+      "supported_hardware": true,
+      "supported_architecture": true,
+      "supported_os_version": true,
+      "sufficient_storage": true,
+      "pi_account_matches": true,
+      "systemd_running": true,
+      "fresh_installation_candidate": true
+    },
+    "usb_controller_available": false,
+    "manager_connection_result": {
+      "received_utc": "2026-12-11T14:53:20Z",
+      "state": "Last test succeeded, not live",
+      "class": "Actual accessible Manager window and owner screenshot; owner changed sign-in selection; coordinator did not re-run failed UI checks automatically"
+    },
+    "manager_compatibility_result": {
+      "received_utc": "2026-12-11T14:55:18Z",
+      "state": "Preliminary compatibility passed",
+      "available_storage_bytes": 180576825344,
+      "available_memory_bytes": 203935744,
+      "usb_controller_available": false,
+      "class": "Actual accessible Manager window; scoped snapshot, not current overall health"
+    },
+    "earlier_ui_failures": "Manager showed failed connection checks while SSH key sign-in was selected. Owner later selected password; successful GUI receipts retained separately. Exact total user-triggered transport count is not independently captured; not a one-connection total claim.",
+    "installed_cloudstick_version": "Unknown/uninstalled; no package transfer/bootstrap/core operation performed by coordinator",
+    "password_stored": false,
+    "pi_configuration_changes_requested": false,
+    "limitations": "SSH accounting/session logs may change normally; no whole-host unchanged/current-health claim. USB peripheral boot still requires protected configuration and reboot."
+  },
+  "actual_wizard_plan": {
+    "state": "Prepared through actual Qt button; no commands executed",
+    "selected_release": "v0.6.0+candidate3",
+    "device_label": "CloudStick-Test",
+    "capacity_gib": 16,
+    "shared_folder": "qualification",
+    "operating_mode": "desktop",
+    "tailscale_requested": true,
+    "filen_requested": true,
+    "filen_destination_proposed": "/CloudStick-Fresh-Test",
+    "account_cloud_and_public_funnel_approved": false,
+    "acknowledgements": "Owner advanced manual instruction acknowledgements. These do not execute or verify installation; do not treat them as completed bootstrap/boot/reboot stages."
+  }
 }
