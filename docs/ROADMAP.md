@@ -2,14 +2,15 @@
 
 ## Current installation direction — December11,2026
 
-Owner approved direct offline SD-installer source development, reusing the existing
-payload. The prototype is unaccepted: 50 focused Qt cases pass, but backend package
-validation is non-green and its archive issue has exhausted 2/2 corrections.
-Independent static security review found five P1 blockers. One additional narrow
-archive correction needs owner approval; all safety findings still require correction
-and independent acceptance. No actual card/root/Pi/cloud effect, ready SD package
-or hardware success. Current download remains candidate3. Do not retry old physical
-boot preparation. [Scope and limits](SD-CARD-INSTALLATION.md).
+Owner-directed native staging is now implemented and published as candidate4.
+The laptop stages the verified candidate3 installer, preferences and an admitted
+one-use startup service; the Pi performs native dependency/storage/service setup.
+Independent code/security and installation-correctness confirmation passed scoped
+at 4b3069d. Final targeted 60 pass/1 root-Pi skip and GUI 60 pass; broad historical
+regression remains non-green with disclosed unchanged feature/fixture limits.
+Exact test-card/admin approval and actual hardware qualification are next. No
+card writes, Pi boot, cloud operations or main merge performed by this work.
+[Guide](SD-CARD-INSTALLATION.md) and [evidence](SD-CARD-INSTALLATION.json).
 
 ## 2026-12-11T15:07:20.827427Z — Candidate3 published; actual fresh-card readiness passed
 

@@ -1,5 +1,27 @@
 # Project changelog
 
+## 2026-12-11T18:45:10.035778Z — Native Pi staging candidate4 published
+
+Manager now stages the unchanged verified candidate3 package, preferences and an
+admitted one-use startup runtime. The Pi performs native setup using existing
+provisioning/checkpoints/postconditions. Existing OS initialization, network/accounts
+and exact inert candidate3 remain preserved during staging. No custom archive
+repair, laptop image allocation or application overlay.
+
+Reviewed source `4b3069decda3dd3728cade14d33187963bd0f9e6`: code/security and
+installation-correctness confirmation PASS scoped. Final targeted 61 cases: 60 pass
+and 1 root/Pi skip; Qt 60 pass;12 synthetic screenshots independently passed visual/privacy.
+Actual 376024-byte helper verified 164 files and 47 original payloads. All three public
+[release assets](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4)
+were independently downloaded and matched. Earlier grouped regression 1137 cases:
+1129 pass, 3 fail/error, 5 skip remains non-green with explicit fixture/Files limitations;
+no duplicate broad suite or clean-scan claim. [Evidence and limits](SD-CARD-INSTALLATION.json).
+
+Next: one exact test-card/admin approval, actual GUI staging/eject, owner physical
+boot, then real functionality and separately approved account/cloud qualification.
+No actual helper install/card write/Pi boot/cloud operation occurred. Original
+working card remains excluded. [Graphical walkthrough](SD-CARD-INSTALLATION.md).
+
 ## 2026-12-11T17:25:58.155415Z — Offline SD prototype remains unaccepted
 
 The owner approved local SD-workflow development. The Qt flow has 50 passing focused

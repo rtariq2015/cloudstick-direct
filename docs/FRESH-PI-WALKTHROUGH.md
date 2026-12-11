@@ -1,5 +1,10 @@
 # Fresh Pi: buttons and commands
 
+For the graphical SD-card workflow, use the [candidate4 SD walkthrough](SD-CARD-INSTALLATION.md).
+The laptop stages the verified candidate3 package; the Pi completes native setup.
+Exact device/admin approval and physical qualification remain required. The console
+procedure below remains an advanced path with its existing safeguards.
+
 **Instructions only. Identify the fresh target independently and explicitly approve physical qualification before execution.** Keep the working CloudStick and its original card untouched. No fresh installation has been qualified.
 
 ## Prepare

@@ -1,60 +1,94 @@
-# SD-card installation mode — unaccepted prototype
+# Prepare an SD card for native Pi installation
 
-The owner requested this workflow: install and initially set up Raspberry Pi OS,
-shut down the fresh test Pi, move its SD card into the Linux laptop reader, and
-use Manager to install/configure CloudStick directly onto that card. This is not
-merely copying an installer. The source prototype is **implemented in part, but not accepted or ready for use**.
+Current candidate: laptop Manager/helper `0.6.0+candidate4`, using the unchanged
+Pi installer `0.6.0+candidate3`. Independent integrated code/security and installation-correctness confirmation
+passed scoped at source `4b3069decda3dd3728cade14d33187963bd0f9e6`. Actual card
+qualification remains pending. Do not prepare a real card before the exact
+device/write approval. Physical installation has not been established.
 
-Reuse the existing payload, release verification, configuration/image primitives,
-Qt preferences, checkpoints and postconditions. One bounded static architecture
-assessment inspected19relevant files. It confirms that existing live Pi functions
-cannot safely be redirected to a mounted directory: they inspect the running host,
-install packages, create accounts and start services. No rewrite of the application
-payload is proposed.
+## What the laptop and Pi do
 
-The required addition is a dedicated administrator card writer. Qt remains
-unprivileged. A reviewed plan must bind one confirmed disk, paired root/boot
-partitions, mounts, package hashes/settings and exact destinations. Reject laptop
-root disks, working/original cards, existing CloudStick state, unsafe links and
-changed targets. Preserve exclusive configuration backups and durable single-use
-recovery state; never retry uncertain writes automatically.
+Manager checks the selected removable card and stages the verified candidate3
+Debian package, preferences, salted password hashes, a separately admitted
+one-time startup runtime and its service. It preserves initialized Raspberry Pi
+OS settings, existing accounts, Wi-Fi, SSH keys, cloud-init and Debian records.
+It does not run ARM scripts, create the USB image, install dependencies, edit OS
+accounts or overlay the installed CloudStick application on the laptop.
 
-Proposed offline work installs actual application files/configuration and prepares
-a NEW blank16GiB virtual-USB image using existing image checks. It must never format
-SD partitions or replace an existing image. It must not fabricate configured Debian
-package records. Missing ARM package configuration, real hardware/service verification
-and account sign-ins cannot be claimed complete from an x86 laptop. A narrowly
-bounded one-use completion path after Pi boot is a proposed new permission model,
-not an accepted implementation. Filen/Tailscale account login, cloud uploads and
-public Funnel activation remain explicit separate actions.
+On the Pi, the admitted one-use service reuses exact installed candidate3 or
+installs the pinned package natively if it is genuinely absent. It then uses the
+existing dependency, storage, service, checkpoint and verification implementation.
+An altered, partial or foreign installation stops for review. It never fabricates
+package records. Native setup creates a NEW fixed 16 GiB USB image and locked
+maintenance account; it must not replace an existing image or working system.
+Account sign-in, cloud transfer and public website exposure remain separate.
 
-**Development approval:** the owner approved the new laptop-writer/one-use-completion
-source model. It covers source development, disposable root/boot-tree tests, independent
-code/security and visual review, package integration and sanitized development-branch
-publication after acceptance. It grants no actual card writes, privileged helper installation, Pi
-connection, account/cloud operation, new laptop dependency installation or main merge.
-A later exact device-bound approval is required before hardware execution.
+## Graphical walkthrough
 
-Tests must cover wrong/swapped disks/partitions, target replacement, traversal and
-links, protected existing installations, dependency gaps, ownership/hash changes,
-disk-full/interruption/recovery, stale UI state and absence of laptop service or ARM
-execution. Synthetic tests will not establish real-card durability or physical success.
+1. Use Raspberry Pi Imager for a fresh supported 64-bit Trixie card and configure
+   your Pi login and network there. An already initialized compatible card can
+   retain its settings; do not reset cloud-init. Shut down the Pi before removing
+   its card. Keep the original working CloudStick card separate.
+2. Install the reviewed laptop Manager update when authorized. An administrator
+   prompt here asks for the laptop administrator password, not the Pi password.
+3. Open **Installation**, select the SD-card preparation method and the verified
+   removable test card. Check its capacity, partitions and OS identity.
+4. In the package step, load GitHub releases, select **candidate3**, resolve it and
+   choose **Download and verify**. The Pi installer and updated laptop Manager
+   have separate versions. SHA-256 verifies the selected bytes; it does not provide
+   independent publisher authentication. No publisher key/passphrase is needed.
+5. Set the shared folder and website credentials. Use two distinct passwords for
+   the website and maintenance access. Select Filen/Tailscale preferences and the
+   intended new test destination. These preferences do not sign in to an account.
+6. Review the exact staging paths and the separately listed native Pi effects.
+   Confirm the identified test card and one-time native setup. With device-specific
+   approval, choose **Install CloudStick on SD card** and complete normal desktop
+   administrator authorization. Keep Manager open and the card connected.
+7. Wait for **Card prepared; installation pending on Pi**. Only a verified matching
+   receipt establishes preparation. Choose **Safely eject selected card** after
+   closing Files windows or programs using it. Remove it only after verified
+   unmounting; a busy, authorization, failed or unknown state is not safe removal.
+8. Insert the card into the powered-off test Pi. Keep USB data detached, provide
+   separate power and boot. Native setup runs once. Do not reboot or replay it
+   automatically after an uncertain or failed result.
+9. Complete separately authorized Tailscale/Filen authentication through the
+   existing guided account flow. Then use Manager connection/status checks and
+   the qualification procedure to verify actual USB, website, authentication,
+   downloads, backup integrity, reboot persistence and resource use. A prepared
+   card or active service alone does not establish these outcomes.
 
-The Qt flow passes 50 focused synthetic tests. Backend qualification remains non-green:
-55 cases produced 49 passes, 5 archive errors and 1 root-only skip. Its bounded archive
-validator rejects normal GNU long-filename records; 2/2 corrections are exhausted.
-A separate one-additional-attempt exception is proposed; no further correction is
-authorized yet. No package-check bypass is proposed. Independent security review
-found five separate P1 blockers: staged-artifact naming, pre-import trust, dpkg
-hook admission, retained Tailscale state and image filesystem identity. These must
-be corrected and independently accepted. Twenty synthetic screenshots passed scoped
-privacy review, but one review-state message and an embedded manifest-digest qualification remain unresolved.
+## Package identity and recovery
 
-The current prototype rejects the known inert installer path already present on
-the test card. Safe compatibility has not been implemented; no removal/overwrite
-permission or reinstallation claim follows from development approval.
+The fixed Pi package is 348340 bytes, SHA-256
+`cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791`.
+The bootstrap has a separate exact four-file code inventory. Existing inert
+candidate3 must match all 157 admitted files and installed package metadata.
+Unknown files or installations cannot extend overwrite permission.
 
-Current published candidate remains `v0.6.0+candidate3`. Its inert package was installed on
-the fresh test card; boot preparation stopped before writes with `REVIEW_REQUIRED`.
-That route is not being retried while the requested SD workflow is resolved. The
-original working card remains protected. [Actual evidence](FRESH-INSTALL-QUALIFICATION.json).
+Preparation retains the original boot configuration in an exclusive backup and
+creates durable claims/receipts. Existing OS, accounts, network settings, candidate3
+files and package database remain unchanged during staging. Interruption preserves
+evidence and blocks automatic retry. The Pi likewise claims its native operation
+before effects and records checkpoints and actual postconditions. Preserve the card
+and records after failure; do not delete claims, replace images or repeat commands
+without reviewed recovery. Reopening Manager with a retained write claim currently
+requires reviewed recovery even after a previously reported preparation.
+
+The old full-offline archive validator remains frozen with its exhausted 3/3
+history and is not used by this staging workflow. No fourth parser repair is
+claimed. Original payload, host trust, administrator approval, read-only storage,
+independent Filen backup and account/cloud boundaries remain.
+
+## Established tools reused
+
+The laptop already supplies dpkg tools, systemd, UDisks2/Polkit, util-linux, GNU tar
+and FAT utilities; no new system package was installed for this work. The design
+uses native package management and one-use startup provisioning; DietPi or pi-gen
+is not installed and Raspberry Pi OS is not rebuilt.
+
+References: [Raspberry Pi cloud-init](https://www.raspberrypi.com/news/cloud-init-on-raspberry-pi-os/),
+[DietPi automation](https://dietpi.com/docs/usage/),
+[official pi-gen](https://github.com/RPi-Distro/pi-gen),
+[systemd offline configuration](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html),
+[Python archive handling](https://docs.python.org/3/library/tarfile.html),
+[Debian package tools](https://manpages.debian.org/unstable/dpkg/dpkg-deb.1.en.html).

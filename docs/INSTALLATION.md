@@ -1,5 +1,10 @@
 # Install CloudStick Direct
 
+For the graphical SD-card workflow, use the [candidate4 SD walkthrough](SD-CARD-INSTALLATION.md).
+The laptop stages the verified candidate3 package; the Pi completes native setup.
+Exact device/admin approval and physical qualification remain required. The console
+procedure below remains an advanced path with its existing safeguards.
+
 This is a **fresh-install test candidate**, not an upgrade or a physically qualified production installer. It reuses the Direct payload, Qt Manager, protected console engine and native Filen integration. Never reinstall your working CloudStick.
 
 ## Download

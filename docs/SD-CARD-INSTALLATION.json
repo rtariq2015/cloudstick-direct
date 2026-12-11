@@ -1,0 +1,120 @@
+{
+  "status": "REVIEWED_CANDIDATE_PUBLISHED_ACTUAL_DEVICE_APPROVAL_PENDING",
+  "observed_report_time_utc": "2026-12-11T18:45:10.035778Z",
+  "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+  "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
+  "release": {
+    "tag": "v0.6.0+candidate4",
+    "url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4",
+    "prerelease": true,
+    "published": true,
+    "all3_public_assets_downloaded_and_matched": true
+  },
+  "helper_package": {
+    "version": "0.6.0+candidate4",
+    "bytes": 376024,
+    "sha256": "96942970e7433b71a24e75fe673566bb4c3e12112614ac47916c800846e49435",
+    "inventory_files": 164,
+    "original_payloads_preserved": 47,
+    "verification": "PASS actual native inventory/ownership/modes/inert control/headless/Qt import/checksum process; no installation"
+  },
+  "pi_package": {
+    "version": "0.6.0+candidate3",
+    "bytes": 348340,
+    "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "unchanged": true,
+    "exact_existing_inventory": 157
+  },
+  "tests": {
+    "final_native_delta": {
+      "run": 61,
+      "passed": 60,
+      "skipped": 1,
+      "source": "4b3069d",
+      "class": "Disposable files/fixtures; actual native entry orchestrated with root/platform/effect simulation; no actual Pi effects"
+    },
+    "gui": {
+      "passed": 60,
+      "skipped": 0,
+      "source_pins": "unchanged from NATIVE-GUI report"
+    },
+    "package_metadata": {
+      "passed": 4
+    },
+    "visual": {
+      "viewed": 12,
+      "verdict": "Actual synthetic visual/privacy PASS scoped"
+    },
+    "broad_prior_grouped": {
+      "source": "c2d0365",
+      "run": 1137,
+      "passed": 1129,
+      "failed_or_error": 3,
+      "skipped": 5,
+      "green": false,
+      "limits": "Two unchanged protected-reader fixture ancestry errors, one exhausted/deferred Files dialog failure;2root/Pi skips+3opt-in package tests. Final delta is separate; no whole-suite-green claim."
+    },
+    "scans": "Ruff/Bandit retain baseline findings; final correction introduced no new signatures. ShellCheck0; earlier18Bats pass.",
+    "structural": "Existing local Trail graph refreshed; consistency passed against actual published branch. Semantic context remains missing/pending; no paid/deep summaries or savings claim."
+  },
+  "independent_review": {
+    "source": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+    "code_security": "PASS scoped static",
+    "installation_correctness": "PASS three native preclaim findings addressed; no new material blocker",
+    "package_evidence_privacy": "PASS scoped",
+    "limits": "Unchanged components rely on prior20-file review; no actual physical acceptance or whole-branch approval."
+  },
+  "preserved_counters": {
+    "custom_archive": {
+      "used": 3,
+      "maximum": 3,
+      "state": "Frozen/exhausted; retired from reachable workflow, not repaired"
+    },
+    "system_dpkg_hook_log": {
+      "used": 2,
+      "maximum": 2
+    },
+    "image_identity": {
+      "used": 2,
+      "maximum": 2
+    },
+    "tailscale_state": {
+      "used": 2,
+      "maximum": 2
+    },
+    "native_new_findings": {
+      "root_user_dpkg_input": {
+        "used": 1,
+        "maximum": 2
+      },
+      "preclaim_collision_space": {
+        "used": 1,
+        "maximum": 2
+      },
+      "package_prerequisites": {
+        "used": 1,
+        "maximum": 2
+      }
+    }
+  },
+  "actual_inspection": {
+    "class": "Dated local read-only metadata/allowlisted OS/package/boot files; no private keys/passwords or unrelated drive contents",
+    "test_card_os": "Trixie13, ARM64",
+    "existing_inert_candidate3_matches": 157,
+    "python3_and_openssh_client": "installed snapshot",
+    "capacity": "approximately197GB",
+    "no_current_health_claim": true
+  },
+  "effects": {
+    "new_system_dependencies": 0,
+    "helper_installed": false,
+    "card_prepared": false,
+    "native_boot_executed": false,
+    "cloud_operations": false,
+    "original_working_card_modified": false,
+    "main_merge": false
+  },
+  "remaining_essential_boundary": "Exact selected-card/admin approval, local credential input and physical boot; then actual functionality qualification.",
+  "guide": "docs/SD-CARD-INSTALLATION.md",
+  "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked."
+}

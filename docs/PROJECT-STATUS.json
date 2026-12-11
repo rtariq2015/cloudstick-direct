@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T17:25:58.155415Z",
+  "updated_at": "2026-12-11T18:45:10.035778Z",
   "development": {
-    "milestone": "Offline SD installer prototype \u2014 archive budget exhausted; security corrections required",
-    "overall_status": "Owner approved local SD-workflow development. The prototype Qt flow has 50 focused synthetic tests passing. Backend qualification remains non-green: 55 cases, 49 passes, 5 errors, 1 root-only skip. Archive validation rejects ordinary GNU long-filename records and has exhausted 2/2 corrections. Independent static security review found five separate P1 installation/safety blockers; source is not accepted. Independent privacy review viewed all 20 synthetic images and passed scoped, with one misleading plan-review capture and an embedded digest qualification. No actual card/root/Pi/cloud operation occurred in this development task. No new SD installer package or release is ready.",
+    "milestone": "Native Pi SD-preparation candidate4 published \u2014 exact test-card approval pending",
+    "overall_status": "Candidate4 publishes the simpler graphical SD preparation path: stage the unchanged verified candidate3 package, preferences and a separately admitted one-use startup runtime; the Pi performs native dependencies, account/storage creation and local service verification. Independent code/security and installation-correctness confirmation passed scoped at 4b3069d after three native preclaim corrections. Final targeted 61 cases: 60 pass, 1 root/Pi skip; Qt 60 pass; 12 synthetic captures independently passed visual/privacy; actual 376024-byte helper package verified 164 files/47 payloads. Public release/readback verified. Earlier grouped 1137 cases: 1129 pass, 3 fail/error, 5 skip remains non-green with two generic protected-reader fixture ancestry errors and the deferred Files dialog failure. No actual helper install/card write/Pi boot/cloud effect; exact device/admin approval is next.",
     "source_version": {
-      "git_sha": "5bd83be8e47e1b85075217048600ecc77888513d",
-      "sha_semantics": "Last verified published reporting head before this update; SD prototype remains uncommitted/unaccepted. Accepted downloadable product remains candidate3.",
+      "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+      "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
-      "deployed_equivalence": "Owner photo supports inert candidate3 package setup on fresh test card only; no independent full installed-file/source equivalence or core success implied.",
-      "previous_published_application_commit": "c943056266b73ea2d2e939daa2b5650e66a229a7",
-      "last_verified_commit": "5bd83be8e47e1b85075217048600ecc77888513d"
+      "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
+      "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+      "last_verified_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6"
     },
     "pull_requests": [
       {
@@ -106,8 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Reassess the frozen prototype against five independent P1 findings; no source acceptance.",
-      "Await exact one-additional-attempt archive compatibility exception, preserving the exhausted 2/2 counter."
+      "Await exact consolidated owner approval for reviewed laptop helper installation and one identified test-card preparation."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -193,11 +192,10 @@
       }
     ],
     "remaining_work": [
-      "After the explicit single-additional-attempt archive exception, correct the five independent P1 findings within their separate existing two-attempt budgets, finish integrated tests/package validation and independent acceptance.",
-      "Resolve the misleading synthetic review capture within existing correction budget; no optional UI redesign.",
-      "Verify how the existing inert candidate3 package on the test card is handled safely; current prototype rejects that existing path.",
-      "Build and verify final consolidated package, then targeted/final regression when integration is viable.",
-      "Later separately approve exact test-card/helper/physical execution and account actions; no existing working-card changes."
+      "After exact approval and local administrator/password handoffs, use actual GUI to inspect/plan/prepare the identified test card; verify written records and safe eject.",
+      "Owner inserts prepared card into powered-off test Pi with USB data detached and powers on; verify actual native completion afterward.",
+      "Synthetic USB/website/auth/download/reboot/resource qualification and separately approved Tailscale/Filen account/cloud verification remain.",
+      "Defer unchanged Files dialog defect and generic regression fixture-ancestor limitation; no unrelated redesign."
     ],
     "new_audit_findings": [
       {
@@ -978,14 +976,13 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "One additional local archive compatibility correction beyond the exhausted 2/2 limit; other counters and all hardware restrictions remain.",
-      "Actual card identification/write inventory, privileged helper installation and fresh-hardware execution after reviewed implementation.",
-      "Account/cloud/public exposure actions remain separate."
+      "CS-NATIVE-SD-PREPARE-R1: one consolidated exact test-disk/admin preparation package; original storage/system disk excluded and no erase/repartition.",
+      "Account authentication/activation, cloud uploads, public website exposure and later qualification effects retain their separate exact boundaries."
     ],
-    "next_action": "Approve or defer the concrete single-additional-attempt archive exception. If approved, continue the scoped local corrections for the five independent findings and complete package integration/review without actual card/root/Pi/cloud effects.",
-    "suggested_owner_prompt": "Approve one additional local archive compatibility correction only; keep all actual card, root, Pi and cloud operations gated.",
+    "next_action": "Approve or defer the concrete private CS-NATIVE-SD-PREPARE-R1 package after reviewing its identified disk, preserved data, writes, backups and expected native effects. No real-media or administrator effect has run.",
+    "suggested_owner_prompt": "Approve the reviewed candidate4 helper and exact test-card preparation package; preserve Pi OS and partitions, then stop for physical boot and account handoffs.",
     "pi_modified": true,
-    "pi_activity": "No new Pi/card effect in SD-mode planning. Historical owner inert package bootstrap remains observed on fresh test card; both boot-preparation failures precede writes. Original working card remains protected.",
+    "pi_activity": "No new helper installation, card preparation, Pi connection/boot, service or cloud action in native-staging development. Only scoped local read-only test-card inspection. Historical owner candidate3 inert bootstrap remains retained; original working card excluded.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -5602,7 +5599,7 @@
     },
     "pi_modified_scope": "Fresh test card inert installer package bootstrap only; original working card/device excluded.",
     "sd_offline_installation": {
-      "status": "PROTOTYPE_UNACCEPTED_SECURITY_AND_ARCHIVE_BLOCKED",
+      "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
       "source_implementation": true,
       "actual_media_access": false,
@@ -5621,7 +5618,7 @@
         "limitation": "Assessor build_deb.py reference was absent; coordinator reconciled existing build_deb.sh/verify_deb.py and prior inert-package evidence. Proposed one-use completion needs its own implementation/security review."
       },
       "proposal": "docs/SD-CARD-INSTALLATION.md",
-      "limits": "Uncommitted prototype and synthetic evidence only. No real card durability, first-boot completion, installed-system success or live health claim.",
+      "limits": "Historical full-offline implementation/report retained; current native staging candidate is sd_native_preparation. Exhausted archive remains frozen, not repaired.",
       "owner_development_approved": true,
       "source_acceptance": false,
       "qt_tests": {
@@ -5706,6 +5703,126 @@
       },
       "candidate_package_ready": false,
       "current_card_limit": "Known inert candidate3 installer path is rejected by current fresh-path guard; no upgrade/removal/overwrite exception implemented."
+    },
+    "sd_native_preparation": {
+      "status": "REVIEWED_CANDIDATE_PUBLISHED_ACTUAL_DEVICE_APPROVAL_PENDING",
+      "observed_report_time_utc": "2026-12-11T18:45:10.035778Z",
+      "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+      "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
+      "release": {
+        "tag": "v0.6.0+candidate4",
+        "url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4",
+        "prerelease": true,
+        "published": true,
+        "all3_public_assets_downloaded_and_matched": true
+      },
+      "helper_package": {
+        "version": "0.6.0+candidate4",
+        "bytes": 376024,
+        "sha256": "96942970e7433b71a24e75fe673566bb4c3e12112614ac47916c800846e49435",
+        "inventory_files": 164,
+        "original_payloads_preserved": 47,
+        "verification": "PASS actual native inventory/ownership/modes/inert control/headless/Qt import/checksum process; no installation"
+      },
+      "pi_package": {
+        "version": "0.6.0+candidate3",
+        "bytes": 348340,
+        "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+        "unchanged": true,
+        "exact_existing_inventory": 157
+      },
+      "tests": {
+        "final_native_delta": {
+          "run": 61,
+          "passed": 60,
+          "skipped": 1,
+          "source": "4b3069d",
+          "class": "Disposable files/fixtures; actual native entry orchestrated with root/platform/effect simulation; no actual Pi effects"
+        },
+        "gui": {
+          "passed": 60,
+          "skipped": 0,
+          "source_pins": "unchanged from NATIVE-GUI report"
+        },
+        "package_metadata": {
+          "passed": 4
+        },
+        "visual": {
+          "viewed": 12,
+          "verdict": "Actual synthetic visual/privacy PASS scoped"
+        },
+        "broad_prior_grouped": {
+          "source": "c2d0365",
+          "run": 1137,
+          "passed": 1129,
+          "failed_or_error": 3,
+          "skipped": 5,
+          "green": false,
+          "limits": "Two unchanged protected-reader fixture ancestry errors, one exhausted/deferred Files dialog failure;2root/Pi skips+3opt-in package tests. Final delta is separate; no whole-suite-green claim."
+        },
+        "scans": "Ruff/Bandit retain baseline findings; final correction introduced no new signatures. ShellCheck0; earlier18Bats pass.",
+        "structural": "Existing local Trail graph refreshed; consistency passed against actual published branch. Semantic context remains missing/pending; no paid/deep summaries or savings claim."
+      },
+      "independent_review": {
+        "source": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+        "code_security": "PASS scoped static",
+        "installation_correctness": "PASS three native preclaim findings addressed; no new material blocker",
+        "package_evidence_privacy": "PASS scoped",
+        "limits": "Unchanged components rely on prior20-file review; no actual physical acceptance or whole-branch approval."
+      },
+      "preserved_counters": {
+        "custom_archive": {
+          "used": 3,
+          "maximum": 3,
+          "state": "Frozen/exhausted; retired from reachable workflow, not repaired"
+        },
+        "system_dpkg_hook_log": {
+          "used": 2,
+          "maximum": 2
+        },
+        "image_identity": {
+          "used": 2,
+          "maximum": 2
+        },
+        "tailscale_state": {
+          "used": 2,
+          "maximum": 2
+        },
+        "native_new_findings": {
+          "root_user_dpkg_input": {
+            "used": 1,
+            "maximum": 2
+          },
+          "preclaim_collision_space": {
+            "used": 1,
+            "maximum": 2
+          },
+          "package_prerequisites": {
+            "used": 1,
+            "maximum": 2
+          }
+        }
+      },
+      "actual_inspection": {
+        "class": "Dated local read-only metadata/allowlisted OS/package/boot files; no private keys/passwords or unrelated drive contents",
+        "test_card_os": "Trixie13, ARM64",
+        "existing_inert_candidate3_matches": 157,
+        "python3_and_openssh_client": "installed snapshot",
+        "capacity": "approximately197GB",
+        "no_current_health_claim": true
+      },
+      "effects": {
+        "new_system_dependencies": 0,
+        "helper_installed": false,
+        "card_prepared": false,
+        "native_boot_executed": false,
+        "cloud_operations": false,
+        "original_working_card_modified": false,
+        "main_merge": false
+      },
+      "remaining_essential_boundary": "Exact selected-card/admin approval, local credential input and physical boot; then actual functionality qualification.",
+      "guide": "docs/SD-CARD-INSTALLATION.md",
+      "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked."
     }
   },
   "operational_health": {

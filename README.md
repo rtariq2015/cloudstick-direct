@@ -8,13 +8,13 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 ## Download the installer candidate
 
-[**Download CloudStick Direct 0.6.0+candidate3**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3)
+[**Download CloudStick Direct Manager/helper 0.6.0+candidate4**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4)
 
-Candidate3 corrects the password-window helper permission defect found during candidate2 readiness. [Actual qualification record](docs/FRESH-INSTALL-QUALIFICATION.json).
+Candidate4 prepares an SD card with the unchanged verified candidate3 Pi package, preferences and a one-use native startup installer. The Pi performs dependency, storage and service setup after boot. [Graphical SD walkthrough](docs/SD-CARD-INSTALLATION.md). Fresh-card physical qualification is pending; do not use this candidate on an existing working CloudStick.
 
-Get the `.deb`, `release.manifest.json` and `SHA256SUMS`. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
+Download these three assets for the laptop update: `.deb`, `release.manifest.json` and `SHA256SUMS`. In the SD preparation workflow, select the admitted **candidate3** Pi package; its identity is separate from the updated laptop helper. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
 
-**Test candidate:** local qualification does not establish a fresh physical installation. Privileged stages still require the protected Pi console and administrator/storage approvals. The laptop Manager needs an existing approved Qt runtime; dependencies are not installed automatically. Never reinstall the working CloudStick.
+**Test candidate:** local qualification does not establish a fresh physical installation. SD preparation requires desktop administrator/storage approval and explicit consent for the one-use native Pi setup. The legacy console path retains its physical-console protections. The laptop Manager needs an existing approved Qt runtime; dependencies are not installed automatically. Never reinstall the working CloudStick.
 
 ![Guided Filen setup — actual Qt, synthetic fixture; no installation](docs/screenshots/simple-installer/checksum-dark-1280-step5-0.png)
 
