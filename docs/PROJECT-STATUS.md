@@ -3,8 +3,8 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-11T22:24:46.224636Z (UTC). **Milestone:** Laptop-guided Filen candidate accepted — update approval pending.
-**Overall status:** Research supports existing native Filen prompts and Tailscale laptop browser authorization. Reviewed Candidate6 adds Connect Filen and Enable Filen backup over enrolled interactive SSH without Linux command typing. Final64focused cases,34subtests and2actual synthetic WebEngine dialog tests passed; prior23installationQML passes retained. Broader terminal clipboard assertion remains unresolved in offscreen tests; browser cache unavailable. Final fixed independent security review PASS within pinned scope, not hardware/account/whole-branch acceptance. Built/verified package not installed or released; cloud transfer remains unqualified.
+**Updated:** 2026-12-11T22:46:55.160302Z (UTC). **Milestone:** Laptop Candidate6 installed and verified — test Pi update next.
+**Overall status:** Owner approved exact reviewed update package. Laptop Candidate6 installed; all164 installed files match package hashes/root ownership/modes. Installed Manager opened with existing isolated test registry and visible Filen controls, no automatic connection. TestPi update/account/cloud operations not started; manual registered password connection next. Prior64focused/34subtests and2actual synthetic consent tests and scoped independent PASS retained; broader offscreen clipboard failure/browser-cache limitation remain.
 
 | Status field | Evidence at this update |
 |---|---|

@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## 2026-12-11T22:46:55.160302Z — Actual laptop Candidate6 update verified
+
+Owner approved the reviewed update. Laptop package database reports Candidate6 installed; independent readback matches all164 package files, root ownership and modes. Installed Manager is open with the existing isolated test registry and Filen buttons. HOME and original-device registry unchanged. Terminal screen history was unavailable after exit, so no exit-code claim is made. Test-Pi update and Filen account/upload remain pending manual registered password authentication. Original working device untouched; no new service, networking, USB/image or cloud changes. Source baseline abbe80efa28d00b072f84edacca07d268d8a32ae; existing tests/review retained, no application edits or duplicate tests.
+
+
 ## 2026-12-11T22:22:36.217855Z — Laptop-guided Filen candidate after official-tool research
 
 Candidate6 locally adds **Connect Filen** and **Enable Filen backup** using the existing Manager terminal and installed native client. Users answer private account prompts without typing Linux commands. The fixed SSH-only operations retain root/trust/checkpoint/detachment/readonly-source and credential/service preservation guards; default physical-console/core paths remain. Tailscale browser authorization belongs on the laptop; no Pi browser, SDK, new runtime or server is required. A dedicated graphical credential form is not implemented.
