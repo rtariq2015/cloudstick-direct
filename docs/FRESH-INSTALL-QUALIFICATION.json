@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-11T15:07:20.827427Z",
+  "updated_utc": "2026-12-11T15:44:20.848133Z",
   "milestone": "Fresh installation and real-world qualification",
-  "status": "CANDIDATE3_PUBLISHED_FRESH_READINESS_PASSED_SYSTEM_CHANGES_AWAIT_APPROVAL",
+  "status": "BOOTSTRAP_APPROVED_COPY_UNCERTAIN_PHYSICAL_CHECK_REQUIRED",
   "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
   "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
   "candidate2_actual_experience": {
@@ -97,7 +97,7 @@
     "release_id": 478336470,
     "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
     "branch": "rtariq2015/cloudstick-direct-manager",
-    "last_verified_commit": "777b429f5625de4d296f60a1cb0e0f44384d0b5e",
+    "last_verified_commit": "a147e322bf0903d0e10965692b0438d8530bfb60",
     "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
     "package_size": 348340,
     "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
@@ -108,7 +108,7 @@
   "pi_installations": 0,
   "filen_cloud_operations": 0,
   "private_key_changes": 0,
-  "next_action": "Obtain exact approval for verified package copy/inert bootstrap/protected USB boot backup and one manual reboot on fresh test card. Core image/service and account/cloud activation remain later approvals. Use physical Pi text console; never root over SSH or fake tty.",
+  "next_action": "Pause Filen/manual acknowledgements. Observe already-approved physical-console checksum result for exact candidate3 files. No additional SSH copy/retry; no root/core/boot/account/cloud command issued by coordinator. Later privileged bootstrap/boot steps remain conditional on successful verification and physical guards.",
   "actual_fresh_readiness": {
     "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
     "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
@@ -159,5 +159,22 @@
     "filen_destination_proposed": "/CloudStick-Fresh-Test",
     "account_cloud_and_public_funnel_approved": false,
     "acknowledgements": "Owner advanced manual instruction acknowledgements. These do not execute or verify installation; do not treat them as completed bootstrap/boot/reboot stages."
+  },
+  "bootstrap_attempt": {
+    "class": "Actual coordinator private transfer helper using unchanged candidate3 SFTP backend; not Qt wizard execution",
+    "owner_approved": true,
+    "scope": "Exact three public files to fresh test-card private workspace, inert bootstrap, protected USB boot backup/update, manual reboot and one later readiness check; no core/image/services/accounts/cloud",
+    "copy_claims": 1,
+    "automatic_retries": 0,
+    "ssh_child_started": true,
+    "authenticated_session_established": "unknown",
+    "remote_copy_outcome": "unknown",
+    "reason": "Private transfer helper final receipt failed with ProcessLookupError: group check performed after owned SSH leader had been reaped. In-memory transfer events were not persisted. No copy success or failure inferred.",
+    "independent_cleanup_verification": "Incomplete; later local command-metadata scan found no enrolled SSH leader, but is not full group/trust proof",
+    "root_installer_commands_issued_by_coordinator": 0,
+    "boot_changes_issued_by_coordinator": 0,
+    "no_replay": true,
+    "product_defect_established": false,
+    "next": "Owner uses already-approved physical-console folder change and checksum check; observe output before privileged installation. Do not reuse current private helper."
   }
 }

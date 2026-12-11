@@ -1,5 +1,18 @@
 # Next steps and priorities
 
+## 2026-12-11T15:44:20.848133Z — Approved fresh bootstrap; copy outcome uncertain
+
+Owner approved the exact fresh test-card bootstrap scope. One existing-backend SFTP
+copy helper stopped while recording cleanup: its group check ran after the SSH
+leader had been reaped. Transfer events were not persisted, so copied-file outcome
+and complete cleanup are unverified. No retry/reconnect, root/boot/core installation,
+service activation or account/cloud operation was issued by the coordinator.
+This establishes a private qualification-helper reporting defect, not a product
+defect. Preserve the claim and stop replay. Next: the owner runs the already-approved
+physical-console folder change and checksum check before any privileged step.
+The wizard's manual acknowledgements remain guidance, not installation proof.
+[Evidence and limits](FRESH-INSTALL-QUALIFICATION.json).
+
 ## 2026-12-11T15:07:20.827427Z — Candidate3 published; actual fresh-card readiness passed
 
 The corrected candidate3 download is live and matches the348340-byte reviewed
