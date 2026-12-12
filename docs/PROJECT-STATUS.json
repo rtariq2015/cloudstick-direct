@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T02:01:35.827450Z",
+  "updated_at": "2026-12-12T02:05:39.653357Z",
   "development": {
-    "milestone": "Filen USB-state discrepancy observed; recovery preflight blocked",
-    "overall_status": "Owner reports USB data cable was already absent. One actual unprivileged test-Pi read-only collection reports UDC configured and a read-only vfat view; the laptop exact prior synthetic test-volume lookup is absent. Cause remains unproven. No reboot, controller/service change or new Filen authentication occurred. Second bounded recovery review blocked the proposed preflight because it expects a 0600 claim while the verified bootstrap creates 0400. Review limit reached; reassess the exact minimal correction before protected execution.",
+    "milestone": "Recovery permission check corrected; test-Pi restart approval pending",
+    "overall_status": "Owner approved the exact review-prescribed local recovery-check correction. Expected FIRSTBOOT_CLAIMED permission changed from0600 to0400, matching the existing bootstrap; all other preflight bytes and postcheck hash remain unchanged. Syntax and exact one-line delta verified without execution/import. No installed Pi file or safeguard changed, reboot or Filen retry occurred. R2 review was BLOCK for that single mismatch; no third review or R3 independent PASS claimed. Exact R3 one-reboot proposal is ready for separate owner approval.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Resolve the exact recovery-preflight permission expectation within the retained bounded correction policy, then obtain device-specific approval before any reboot or native authentication retry."
+      "Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Recovery preflight reassessment and explicit device-specific approval before reboot or native authentication retry; no backup activation.",
+      "remaining": "Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6102,7 +6102,14 @@
       "cause": "unknown",
       "changes": false,
       "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
-      "next": "Bounded reassessment and exact minimal preflight correction; separate explicit reboot approval remains required."
+      "next": "Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings.",
+      "recovery_correction": {
+        "observed_utc": "2026-12-12T02:05:39.653357Z",
+        "owner_approved": true,
+        "delta": "Proposed claim expected mode0600 to0400 only",
+        "validation": "Exact delta and syntax PASS; no execution or third independent review",
+        "remote_changes": false
+      }
     }
   },
   "operational_health": {

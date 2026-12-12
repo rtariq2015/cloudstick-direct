@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-12T02:05:39.653357Z — Exact recovery check corrected; restart approval pending
+
+Owner approved the exact review-prescribed local recovery-check correction. Expected FIRSTBOOT_CLAIMED permission changed from0600 to0400, matching the existing bootstrap; all other preflight bytes and postcheck hash remain unchanged. Syntax and exact one-line delta verified without execution/import. No installed Pi file or safeguard changed, reboot or Filen retry occurred. R2 review was BLOCK for that single mismatch; no third review or R3 independent PASS claimed. Exact R3 one-reboot proposal is ready for separate owner approval.
+
+Next: Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings. Last verified publication958b4b7d8af14404654f5d84bbbe7e570cc0127b; existing Candidate6 package/source and prior tests unchanged. No new CI/bot or hardware acceptance.
+
 ## 2026-12-12T02:01:35.827450Z — USB-state discrepancy confirmed; recovery blocked
 
 Owner reports USB data cable was already absent. One actual unprivileged test-Pi read-only collection reports UDC configured and a read-only vfat view; the laptop exact prior synthetic test-volume lookup is absent. Cause remains unproven. No reboot, controller/service change or new Filen authentication occurred. Second bounded recovery review blocked the proposed preflight because it expects a 0600 claim while the verified bootstrap creates 0400. Review limit reached; reassess the exact minimal correction before protected execution. Candidate6 remains installed and its earlier scoped review/testing is unchanged. Original working CloudStick remains untouched. Reporting-only update; no repeated application tests, fresh bot approval or hardware acceptance claimed. Last verified published commit c7222d7043a00a62fb057ae41f3a2c38822578e6; existing development branch/PR12 retained.
