@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T17:02:13.761602Z — Manager preview ready to test
+
+The new Manager is open on Home. In **Installation**, choose **Card already prepared? Check my Pi**. In **Diagnostics**, run a check and choose **Preview support report**. New first-boot progress requires a card prepared with the updated installer. Test-Pi changes still need their own approval.
+
 ## 2026-12-12T16:56:56.947904Z — Qualified laptop preview ready
 
 The local Debian `0.7.0~gui3.1` package is ready for a separate laptop installation approval. Try **Installation → Check my Pi** and **Diagnostics → Preview support report**. A spare-card test is needed to qualify the new Pi boot stages. Live first-boot progress, real account workflows with the new helper and laptop deployment remain pending approval. Filen still requires its protected native authentication prompt. A standalone laptop runtime, supported remote settings changes and an independently qualified Pi update/recovery path remain open. [Evidence and workflow](GUI-INTEGRATION.md)
