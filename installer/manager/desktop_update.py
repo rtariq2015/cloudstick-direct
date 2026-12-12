@@ -45,6 +45,13 @@ def installed_version():
     return value if re.fullmatch(r'[0-9][A-Za-z0-9.+:~\-]{0,63}', value) else ''
 
 
+def public_version(component):
+    """Recognize component versions used by the public product manifest."""
+    if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:~rc[1-9][0-9]*)?", component):
+        return component.replace("~rc", "-preview.")
+    return ""
+
+
 def newer(candidate, installed):
     if not installed:
         return False

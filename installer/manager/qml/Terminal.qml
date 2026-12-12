@@ -61,20 +61,21 @@ Rectangle {
         anchors.fill: parent; anchors.margins: workspace.compact ? 10 : workspace.width < 750 ? 14 : 24; spacing: workspace.compact ? 5 : 9
         ScrollView {
             id: accountScroll; Layout.fillWidth: true; clip: true
+            Layout.maximumWidth: workspace.setupGuide ? 800 : Number.POSITIVE_INFINITY
             visible: !workspace.setupGuide || !workspace.graphicalSession || !workspace.operationOpen
             Layout.preferredHeight: Math.min(accountControls.implicitHeight, workspace.height * (workspace.panes.length ? 0.45 : 0.9))
             ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             ColumnLayout {
                 id: accountControls; width: accountScroll.availableWidth; spacing: workspace.compact ? 5 : 9
-        Caption { visible: !workspace.compact; text: workspace.setupGuide ? "Finish CloudStick setup" : "Terminal"; font.pixelSize: 25; font.weight: Font.DemiBold }
+        Caption { text: workspace.setupGuide ? "Connect your accounts" : "Terminal"; font.pixelSize: workspace.compact ? 21 : 26; font.weight: Font.DemiBold }
         Caption {
             Layout.fillWidth: true; visible: !workspace.setupGuide
             text: "Interactive shell. Commands can change the device."
             color: workspace.shell.muted
         }
         Caption { objectName: "accountSetupGuide"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
-            text: "Choose this CloudStick, then select an action. Review the private folder before turning on Filen backup." }
-        Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.guidedSession; text: "Find and verify my device"; onClicked: workspace.shell.selectedPage = "Devices" }
+            text: "Choose the CloudStick you want to set up." }
+        Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.guidedSession; text: "Find and verify my device"; enabled: !workspace.operationOpen; onClicked: workspace.shell.selectedPage = "Devices" }
         Caption { objectName: "accountUsbHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
             text: "Safely eject the USB drive and unplug the Pi’s USB data cable. Leave the Pi powered and connected to your network." }
         RowLayout {
@@ -106,39 +107,62 @@ Rectangle {
                 }
             }
         }
-        Action {
-            objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
-            enabled: workspace.allowAccountAction
-            onClicked: workspace.requestAccount("tailscale", false)
+        Caption {
+            visible: workspace.setupGuide
+            text: "Remote access"
+            font.pixelSize: workspace.style.sectionSize
+            font.weight: Font.DemiBold
+        }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 8
+            Action {
+                objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
+                selected: workspace.setupGuide
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("tailscale", false)
+            }
+            Action {
+                objectName: "terminalPublicWebsite"; text: "Publish website…"
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("public", false)
+            }
         }
         Caption {
-            Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
-            text: "Filen setup still uses the Pi’s built-in prompts."
+            visible: workspace.setupGuide
+            text: "Filen backup"
+            font.pixelSize: workspace.style.sectionSize
+            font.weight: Font.DemiBold
+        }
+        Caption {
+            Layout.fillWidth: true
+            visible: workspace.setupGuide && !workspace.guidedSession
+            text: "Sign in, confirm the private folder, then approve uploads. Filen uses its protected sign-in prompts."
             color: workspace.shell.muted
         }
-        Action {
-            objectName: "terminalFilenSignIn"; text: "Connect Filen"
-            enabled: workspace.allowAccountAction
-            onClicked: workspace.requestAccount("filen", false)
-        }
-        Action {
-            objectName: "terminalFilenBackup"; text: "Enable Filen backup"
-            enabled: workspace.allowAccountAction
-            onClicked: workspace.requestAccount("filen", true)
-        }
-        Action {
-            objectName: "terminalFilenFolder"; text: "Create / check private backup folder"
-            enabled: workspace.allowAccountAction
-            onClicked: workspace.requestAccount("folder", false)
-        }
-        Action {
-            objectName: "terminalPublicWebsite"; text: "Optional · publish password-protected website"
-            enabled: workspace.allowAccountAction
-            onClicked: workspace.requestAccount("public", false)
+        Flow {
+            Layout.fillWidth: true
+            spacing: 8
+            Action {
+                objectName: "terminalFilenSignIn"; text: "Connect Filen"
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("filen", false)
+            }
+            Action {
+                objectName: "terminalFilenFolder"; text: "Review private folder"
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("folder", false)
+            }
+            Action {
+                objectName: "terminalFilenBackup"; text: "Enable backup…"
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("filen", true)
+            }
         }
         Caption { Layout.fillWidth: true; text: workspace.controller.state.message; visible: !workspace.setupGuide ? true : !text.startsWith("Interactive account shell."); color: workspace.shell.muted }
             }
         }
+        Item { Layout.fillHeight: true; visible: workspace.setupGuide && workspace.panes.length === 0 }
         ScrollView {
             Layout.fillWidth: true; Layout.preferredHeight: workspace.panes.length ? 38 : 0
             visible: workspace.panes.length > 0
@@ -280,7 +304,7 @@ Rectangle {
             Caption {
                 anchors.centerIn: parent; width: parent.width - 48
                 horizontalAlignment: Text.AlignHCenter; visible: workspace.panes.length === 0
-                text: workspace.setupGuide ? "Choose your Pi and sign-in method above, then Connect Filen.\nNo connection or upload starts automatically." : "Your shell workspace is ready\nChoose a device, route and sign-in method, then Connect.\nNo connection starts automatically."
+                text: workspace.setupGuide ? "Select an account action to begin." : "Your shell workspace is ready\nChoose a device, route and sign-in method, then Connect.\nNo connection starts automatically."
                 color: workspace.shell.muted
             }
             Repeater {

@@ -33,12 +33,13 @@ class ProductFlowTests(unittest.TestCase):
     def test_one_product_through_protected_review_and_synthetic_preparation(self):
         self.assertFalse(self.f.item('installationWorkspace').property('advancedPackage'))
         self.assertFalse(self.f.item('installReleaseSelection').isVisible())
-        self.download()
+        self.button('startSdSetup').clicked.emit()
+        legacy.wait(lambda: not self.updates.busy)
         self.assertTrue(self.updates.state['canUse'])
-        self.button('useProductRelease').clicked.emit()
         self.assertTrue(self.f.controller.state['verified'])
         self.assertIsNotNone(self.f.controller.product_bundle)
-        self.f.controller.nextStep();QCoreApplication.processEvents()
+        self.assertEqual(self.f.controller.step, 1)
+        QCoreApplication.processEvents()
         self.f.click('sdScan');legacy.wait(lambda:not self.f.controller.busy)
         self.f.controller.selectCard(self.f.synthetic.target['id'])
         self.f.click('sdInspect');legacy.wait(lambda:not self.f.controller.busy)
@@ -60,8 +61,8 @@ class ProductFlowTests(unittest.TestCase):
     def test_actual_update_dialog_cancels_and_rejects_changed_approval_identity(self):
         self.updates.version_reader=lambda:'0.7.0~rc1'
         self.updates.compare=lambda a,b:True
-        self.download()
         self.f.window.setProperty('selectedPage','Updates');QCoreApplication.processEvents()
+        self.download()
         button=self.button('approveLaptopUpdate')
         with patch.object(self.updates,'start') as start:
             button.clicked.emit();QCoreApplication.processEvents()
@@ -103,6 +104,8 @@ class ProductFlowTests(unittest.TestCase):
     def test_compact_keyboard_focus_reveals_update_preferences(self):
         self.f.window.resize(720,600)
         self.f.window.setProperty('selectedPage','Updates');QCoreApplication.processEvents()
+        self.f.item('updatePreferences').setProperty('expanded', True)
+        QCoreApplication.processEvents()
         first=self.button('automaticProductChecks');last=self.button('automaticProductDownloads')
         first.forceActiveFocus();QTest.keyClick(self.f.window,Qt.Key_Tab);QTest.qWait(30)
         self.assertTrue(last.hasActiveFocus())
@@ -111,18 +114,22 @@ class ProductFlowTests(unittest.TestCase):
         self.assertGreaterEqual(point.y(),0)
         self.assertLessEqual(point.y()+last.height(),viewport.height())
 
-    def test_compact_download_continue_stays_visible_and_product_focus_scrolls(self):
+    def test_compact_start_and_next_action_are_visible(self):
         self.f.window.resize(720,600);QCoreApplication.processEvents()
-        self.download();self.button('useProductRelease').clicked.emit();QCoreApplication.processEvents()
-        next_button=self.f.item('installNext')
-        point=next_button.mapToItem(self.f.window.contentItem(),0,0)
-        self.assertTrue(next_button.isEnabled())
-        self.assertGreaterEqual(point.y(),0)
-        self.assertLessEqual(point.y()+next_button.height(),600)
-        button=self.button('downloadProductRelease');button.forceActiveFocus();QTest.qWait(30)
-        viewport=self.f.item('installationScroll');point=button.mapToItem(viewport,0,0)
-        self.assertGreaterEqual(point.y(),0)
-        self.assertLessEqual(point.y()+button.height(),viewport.height())
+        self.f.item('installationWorkspace').setProperty('sdSection', 2)
+        button = self.button('startSdSetup')
+        point = button.mapToItem(self.f.window.contentItem(), 0, 0)
+        self.assertGreaterEqual(point.y(), 0)
+        self.assertLessEqual(point.y() + button.height(), 600)
+        button.clicked.emit()
+        legacy.wait(lambda: not self.updates.busy)
+        button = self.button('sdScan')
+        button.forceActiveFocus()
+        QTest.qWait(30)
+        viewport = self.f.item('installationScroll')
+        point = button.mapToItem(viewport, 0, 0)
+        self.assertGreaterEqual(point.y(), 0)
+        self.assertLessEqual(point.y() + button.height(), viewport.height())
 
 
 if __name__=='__main__':unittest.main()

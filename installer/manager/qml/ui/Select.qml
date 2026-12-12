@@ -4,6 +4,15 @@ ComboBox {
     id: control
     required property var theme
     implicitHeight: theme.controlHeight
+    rightPadding: 34
+    indicator: Text {
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        text: "⌄"
+        color: control.theme.muted
+        font.pixelSize: 17
+    }
     font.family: theme.family; font.pixelSize: theme.bodySize
     palette.text: theme.ink
     palette.buttonText: theme.ink

@@ -6,6 +6,7 @@ import "ui" as Ui
 ApplicationWindow {
     id: win
     objectName: "managerWindow"
+    readonly property bool canOpenAccountTools: terminalAvailable
     readonly property bool updateBlocked: updates.operationsBlocked
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
     function openAccountSetup(action) {
@@ -129,29 +130,6 @@ ApplicationWindow {
             onActiveFocusChanged: if (activeFocus) enrollment.reveal(this)
         }
     }
-    component Metric: Card {
-        property string label
-        property string value
-        property string detail
-        objectName: "metric_" + label
-        property real progress: -1
-        implicitHeight: 153
-        ColumnLayout {
-            anchors.fill: parent; anchors.margins: 18; spacing: 10
-            RowLayout {
-                Layout.fillWidth: true
-                Copy { text: label; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
-                Icon { kind: label; stroke: win.accent; implicitWidth: 20; implicitHeight: 20 }
-            }
-            Copy { text: value; font.pixelSize: 30; font.weight: Font.DemiBold; font.letterSpacing: -0.8 }
-            Rectangle {
-                Layout.fillWidth: true; implicitHeight: 3; radius: 2; color: win.line
-                Rectangle { width: parent.width * Math.max(0, progress) / 100; height: 3; radius: 2; color: win.accent }
-            }
-            Copy { text: detail; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
-        }
-    }
-
     Rectangle {
         id: sidebar
         anchors.left: parent.left; anchors.top: parent.top; anchors.bottom: parent.bottom
@@ -282,9 +260,9 @@ ApplicationWindow {
             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
             ColumnLayout {
                 id: page
-                x: 26; y: 24; width: scroll.width - 52; spacing: 20
+                x: 26; y: 24; width: Math.min(scroll.width - 52, 1120); spacing: 18
                 Rectangle {
-                    visible: ["Overview", "Devices", "Services", "Diagnostics"].indexOf(win.selectedPage) >= 0
+                    visible: win.selectedPage === "Services"
                     Layout.fillWidth: true; implicitHeight: notice.implicitHeight + 26; radius: 9
                     color: win.tint
                     border.color: win.line
@@ -301,14 +279,17 @@ ApplicationWindow {
                     ColumnLayout {
                         Layout.fillWidth: true; spacing: 5
                         Copy { text: win.selectedPage; font.pixelSize: 28; font.weight: Font.DemiBold; font.letterSpacing: -0.7 }
-                        Copy { text: win.selectedPage === "Overview" ? "A clear view of your device and managed units." : win.selectedPage === "Devices" ? "Manage independently verified identities and explicit read-only checks." : win.selectedPage === "Settings" ? "Appearance preferences for this laptop." : win.selectedPage === "Backup" ? "Protect your files with independent cloud backup." : win.selectedPage === "Diagnostics" ? "Understand what works and what needs attention." : win.selectedPage === "Services" ? "Advanced read-only service information." : "Check compatible releases and update this laptop. Device updates require separate approval."; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
                     }
-                    Copy { text: manager.state.busy ? "CHECKING" : "NOT LIVE"; color: win.muted; font.pixelSize: 14; font.letterSpacing: 1.2 }
                 }
                 ColumnLayout {
                     visible: win.selectedPage === "Home"; Layout.fillWidth: true; spacing: 20
                     Copy { text: "Your files. Your CloudStick."; font.pixelSize: 28; font.weight: Font.DemiBold; Layout.fillWidth: true }
                     Copy { text: "Set up a new device or pick up where you left off."; color: win.muted; Layout.fillWidth: true }
+                    Action {
+                        text: "Resume CloudStick setup"
+                        visible: installationController.state.sd.locked || manager.state.installationStage.canContinue
+                        onClicked: win.selectedPage = "Installation"
+                    }
                     GridLayout { Layout.fillWidth: true; columns: win.narrow ? 1 : 2; columnSpacing: 12; rowSpacing: 12
                         Repeater { model: [
                             {title:"Install a new CloudStick", detail:"Prepare a Raspberry Pi SD card", page:"Installation", primary:true},
@@ -318,7 +299,11 @@ ApplicationWindow {
                             {title:"Software updates", detail:"Check compatible releases and update this laptop", page:"Updates"}]
                             delegate: Card { required property var modelData; Layout.fillWidth: true; implicitHeight: homeItem.implicitHeight + 32
                                 ColumnLayout { id: homeItem; anchors.fill: parent; anchors.margins: 16; spacing: 8
-                                    Copy { text: modelData.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        Icon { kind: modelData.page; stroke: win.accent }
+                                        Copy { text: modelData.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                                    }
                                     Copy { text: modelData.detail; color: win.muted; Layout.fillWidth: true }
                                     Action { text: modelData.primary ? "Get started" : "Open"; emphasis: !!modelData.primary; Accessible.name: modelData.title; onClicked: { if (modelData.page === "Accounts") win.openAccountSetup(); else win.selectedPage = modelData.page } }
                                 }
@@ -328,64 +313,22 @@ ApplicationWindow {
                 }
                 Card {
                     visible: win.selectedPage === "Updates"
-                    Layout.fillWidth: true; implicitHeight: updatePanel.implicitHeight + 48
+                    Layout.fillWidth: true; Layout.maximumWidth: 760; implicitHeight: updatePanel.implicitHeight + 48
                     ProductRelease { id: updatePanel; theme: design; anchors.fill: parent; anchors.margins: 24 }
                 }
                 Card {
-                    visible: ["Backup", "Diagnostics", "Services"].indexOf(win.selectedPage) >= 0
+                    visible: win.selectedPage === "Services"
                     Layout.fillWidth: true; implicitHeight: deviceTools.implicitHeight + 40
                     ColumnLayout { id: deviceTools; anchors.fill: parent; anchors.margins: 20; spacing: 16
                         Choice { caption: "Your CloudStick"; Layout.fillWidth: true; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
                         Ui.Message { theme: design; Layout.fillWidth: true; text: manager.state.hasReport ? "Last-read results only. Run a new check after reconnecting or changing the device." : "No check has run for this selection. Nothing connects automatically." }
                         Flow { Layout.fillWidth: true; spacing: 10
-                            Action { objectName: "pageReadStatus"; text: win.selectedPage === "Diagnostics" ? "Run diagnostics" : "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check(win.selectedPage === "Diagnostics" ? "diagnostics" : "monitoring") }
+                            Action { text: "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check("monitoring") }
                             Action { text: "Connection settings"; onClicked: win.selectedPage = "Devices" }
                             BusyIndicator { visible: manager.state.busy; running: visible; width: 32; height: 32 }
                             Action { visible: manager.state.canCancel; text: "Cancel check"; onClicked: manager.cancel() }
                         }
                         Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted }
-                        ColumnLayout { visible: win.selectedPage === "Backup"; Layout.fillWidth: true; spacing: 12
-                            Copy { text: "Automatic Filen backup"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: "Backup runs on the Pi independently of the website. Connect your account, confirm a separate private destination, then approve uploads. If this Pi is already connected, preserve its account and backup history." }
-                            Action { objectName: "backupAccountSetup"; text: "Open backup setup"; onClicked: win.openAccountSetup() }
-                            Copy { Layout.fillWidth: true; text: "A running service is not proof of a completed backup. Verify a synthetic file in the intended cloud folder and compare the downloaded copy."; color: win.muted }
-                        }
-                        ColumnLayout { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; spacing: 12
-                            Copy { objectName: "installationStatusTitle"; text: manager.state.installationStage.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: manager.state.installationStage.detail }
-                            Action { objectName: "continueVerifiedSetup"; text: "Continue to account setup"; visible: manager.state.installationStage.canContinue; enabled: manager.state.canCheck; onClicked: win.openAccountSetup() }
-                            Copy { text: "Your setup results"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: manager.state.configuredWebsite ? "Configured website: " + manager.state.configuredWebsite + "\nUse the website login you chose during setup. Your Pi and cloud passwords are separate. External reachability has not been tested here." : "No public website address was verified in the last check. You can keep CloudStick private; use guided account setup if you want public access." }
-                            Action { text: "Open configured website"; visible: !!manager.state.configuredWebsite; onClicked: manager.openConfiguredWebsite() }
-                            Copy { Layout.fillWidth: true; text: manager.state.diagnosticReceipt ? "Last received: " + manager.state.diagnosticReceipt + ". This is a snapshot, not live monitoring." : "Run diagnostics to check this CloudStick."; color: win.muted }
-                            Repeater { model: manager.state.diagnosticRows || []
-                                delegate: ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 4
-                                    Copy { Layout.fillWidth: true; text: modelData.title + " · " + modelData.state; font.weight: Font.DemiBold }
-                                    Copy { Layout.fillWidth: true; text: modelData.detail; color: win.muted }
-                                    Action {
-                                        objectName: "diagnosticReviewTailscale"
-                                        visible: (modelData.action || "") === "tailscale-signin"
-                                        enabled: terminalAvailable && manager.state.canCheck
-                                        text: terminalAvailable ? "Review and connect Tailscale" : "Tailscale setup unavailable"
-                                        onClicked: win.openAccountSetup("tailscale")
-                                    }
-                                }
-                            }
-                            Copy { visible: !!manager.state.diagnosticVersion; Layout.fillWidth: true; text: "Installed Pi component: " + manager.state.diagnosticVersion }
-                            Action {
-                                objectName: "exportDiagnostics"
-                                text: "Preview support report"
-                                enabled: manager.state.canExportDiagnostics && !win.updateBlocked
-                                onClicked: {
-                                    supportReport.preview = manager.previewDiagnostics()
-                                    supportReport.showJson = false
-                                    supportReport.feedback = ""
-                                    supportReport.open()
-                                }
-                            }
-                            Copy { Layout.fillWidth: true; text: "The support report includes check results and resource readings. It excludes names, addresses, files, passwords and logs."; color: win.muted }
-                            Action { text: "Open detailed Overview"; onClicked: win.selectedPage = "Overview" }
-                        }
                         ColumnLayout { visible: win.selectedPage === "Services"; Layout.fillWidth: true; spacing: 12
                             Copy { text: "Service readings"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
                             Copy { Layout.fillWidth: true; text: "Read the device status to check its services. To restart an active website, select Local or Tailscale and use your existing SSH key in Devices."; color: win.muted }
@@ -409,157 +352,28 @@ ApplicationWindow {
                 }
                 Card {
                     visible: win.selectedPage === "Settings"
-                    Layout.fillWidth: true; implicitHeight: settings.implicitHeight + 40
+                    Layout.fillWidth: true; Layout.maximumWidth: 760; implicitHeight: settings.implicitHeight + 40
                     ColumnLayout { id: settings; anchors.fill: parent; anchors.margins: 20; spacing: 16
                         Copy { text: "Appearance"; font.pixelSize: 18 }
-                        Choice { Layout.fillWidth: true; caption: "Theme"; controlName: "appearanceChoice"; model: ["Light", "Dark", "Follow system"]; currentIndex: model.indexOf(manager.state.appearance); onChosen: value => manager.setAppearance(value) }
-                        Copy { Layout.fillWidth: true; text: "Follow system resolves on startup, explicit selection and window focus. Valid readings and connection choices are retained."; color: win.muted }
-                        Action { text: "Resolve system appearance"; onClicked: manager.resolveAppearance() }
+                        Choice { Layout.fillWidth: true; Layout.maximumWidth: 340; caption: "Theme"; controlName: "appearanceChoice"; model: ["Light", "Dark", "Follow system"]; currentIndex: model.indexOf(manager.state.appearance); onChosen: value => manager.setAppearance(value) }
+                        Copy { Layout.fillWidth: true; text: "Follow system uses your laptop’s appearance."; color: win.muted }
+                        Action { text: "Refresh system appearance"; visible: manager.state.appearance === "Follow system"; onClicked: manager.resolveAppearance() }
+                        Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
+                        Copy { text: "About CloudStick Direct"; font.pixelSize: 18; font.weight: Font.DemiBold }
+                        Copy { text: updates.state.installedProductVersion; Layout.fillWidth: true }
+                        Ui.Details {
+                            theme: design
+                            title: "Technical details"
+                            Layout.fillWidth: true
+                            Copy { Layout.fillWidth: true; text: updates.state.advanced }
+                            Copy { Layout.fillWidth: true; text: updates.state.runtimeStatus; color: win.muted }
+                        }
                     }
                 }
-                Card {
-                    visible: win.selectedPage === "Devices"
-                    Layout.fillWidth: true; implicitHeight: devices.implicitHeight + 40
-                    ColumnLayout { id: devices; anchors.fill: parent; anchors.margins: 20; spacing: 14
-                        Action { objectName: "addDevice"; text: "Add Device"; emphasis: true; enabled: !manager.state.busy; onClicked: manager.openEnrollment() }
-                        Copy { Layout.fillWidth: true; text: "Ctrl / Shift selects several devices. Checks require exactly one selection."; color: win.muted; font.pixelSize: 14 }
-                        Repeater { model: manager.state.rows
-                            delegate: Button {
-                                id: deviceRow
-                                required property var modelData
-                                objectName: "device_" + modelData.name
-                                Layout.fillWidth: true; implicitHeight: rowText.implicitHeight + 24
-                                Accessible.name: modelData.name + ", " + modelData.receipt
-                                Accessible.role: Accessible.CheckBox
-                                Accessible.checkable: true
-                                Accessible.checked: manager.state.selection.indexOf(modelData.name) >= 0
-                                background: Rectangle { radius: 8; color: manager.state.selection.indexOf(deviceRow.modelData.name) >= 0 ? win.tint : win.subtle; border.color: deviceRow.activeFocus ? win.accent : win.line }
-                                contentItem: ColumnLayout { id: rowText; spacing: 5
-                                    Copy { text: deviceRow.modelData.name; Layout.fillWidth: true; font.weight: Font.DemiBold }
-                                    Copy { text: deviceRow.modelData.receipt; Layout.fillWidth: true; color: win.muted; font.pixelSize: 14 }
-                                }
-                                onClicked: manager.selectRow(modelData.name, (deviceRow.modifiers & Qt.ControlModifier) !== 0, (deviceRow.modifiers & Qt.ShiftModifier) !== 0)
-                                // Mouse and keyboard modifiers are captured without handling the click twice.
-                                property int modifiers: 0
-                                TapHandler { acceptedButtons: Qt.LeftButton; onPressedChanged: if (pressed) deviceRow.modifiers = point.modifiers }
-                                Keys.onPressed: event => { deviceRow.modifiers = event.modifiers }
-                            }
-                        }
-                        Copy { Layout.fillWidth: true; text: manager.state.details; font.pixelSize: 14 }
-                        GridLayout { Layout.fillWidth: true; columns: win.narrow ? 1 : 2
-                            Choice { Layout.fillWidth: true; caption: "Connection route"; model: ["automatic", "local", "tailscale"]; currentIndex: model.indexOf(manager.state.mode); onChosen: value => manager.setRoute(value) }
-                            Choice { Layout.fillWidth: true; caption: "SSH sign-in · session only"; model: manager.state.authChoices; currentIndex: model.indexOf(manager.state.authentication); onChosen: value => manager.setAuthentication(value) }
-                        }
-                        Copy { Layout.fillWidth: true; text: "Password is asked only for an explicit check by the existing masked helper and never saved. One prompt per route (at most two); up to 60 extra seconds per route. No keys are configured or unlocked."; color: win.muted; font.pixelSize: 14 }
-                        Flow { Layout.fillWidth: true; spacing: 8
-                            Action { objectName: "testConnection"; text: "Test connection"; enabled: manager.state.canCheck; onClicked: manager.check("connection") }
-                            Action { objectName: "testCompatibility"; text: "Check compatibility"; enabled: manager.state.canCheck; onClicked: manager.check("compatibility") }
-                            Action { text: "Read status"; enabled: manager.state.canCheck; onClicked: manager.check("monitoring") }
-                            Action { text: "View Overview"; onClicked: win.selectedPage = "Overview" }
-                            Action { text: "Cancel check"; visible: manager.state.canCancel; onClicked: manager.cancel() }
-                        }
-                        Copy { text: "Optional private Tailscale address"; font.pixelSize: 14; color: win.muted }
-                        TextField { id: privateAddress; objectName: "privateAddress"; Layout.fillWidth: true; text: manager.state.privateAddress; enabled: manager.state.canCheck; maximumLength: 256; Accessible.name: "Optional private Tailscale address" }
-                        Action { objectName: "savePrivateAddress"; text: "Save private address"; enabled: manager.state.canCheck; onClicked: manager.savePrivateAddress(privateAddress.text) }
-                        Copy { Layout.fillWidth: true; text: "Saving an address does not connect or configure Tailscale. Saved addresses remain unverified until an explicit test."; color: win.muted; font.pixelSize: 14 }
-                        Copy { objectName: "deviceResult"; Layout.fillWidth: true; text: manager.state.result; font.pixelSize: 14 }
-                    }
-                }
-                ColumnLayout {
-                    visible: win.selectedPage === "Overview"
-                    Layout.fillWidth: true; spacing: 20
-                    Card {
-                        Layout.fillWidth: true; implicitHeight: connection.implicitHeight + 36
-                        GridLayout {
-                            id: connection
-                            anchors.fill: parent; anchors.margins: 18
-                            columns: win.narrow ? 1 : 2; uniformCellWidths: true; columnSpacing: 14; rowSpacing: 14
-                            Choice { Layout.fillWidth: true; caption: "SELECTED DEVICE"; controlName: "deviceChoice"; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
-                            Choice { Layout.fillWidth: true; caption: "ROUTE"; controlName: "routeChoice"; model: ["automatic", "local", "tailscale"]; currentIndex: model.indexOf(manager.state.mode); onChosen: value => manager.setRoute(value) }
-                            Choice { Layout.fillWidth: true; caption: "AUTHENTICATION"; controlName: "authChoice"; model: manager.state.authChoices; currentIndex: model.indexOf(manager.state.authentication); onChosen: value => manager.setAuthentication(value) }
-                            Action { objectName: "refreshStatus"; Layout.columnSpan: 1; Layout.fillWidth: win.narrow; Layout.alignment: Qt.AlignBottom; implicitHeight: 38; enabled: manager.state.canCheck; text: "Refresh status"; onClicked: manager.check("monitoring") }
-                            Copy { Layout.columnSpan: win.narrow ? 1 : 2; Layout.fillWidth: true; text: "Explicit read-only checks · no automatic connection · password uses the existing masked helper"; color: win.muted; font.pixelSize: 14 }
-                            Action { visible: manager.state.canCancel; text: "Cancel check"; onClicked: manager.cancel() }
-
-                        }
-                    }
-                    GridLayout {
-                        Layout.fillWidth: true; columns: win.narrow ? 2 : 4; columnSpacing: 14; rowSpacing: 14
-                        Metric { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "CPU"; value: win.pct(win.data.cpu_percent); detail: win.data.cpu_percent == null ? "Utilization unavailable" : "Last-read utilization"; progress: win.data.cpu_percent == null ? -1 : win.data.cpu_percent }
-                        Metric { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "RAM"; value: win.pct(win.used(win.data.memory_total_bytes, win.data.memory_available_bytes)); detail: win.data.memory_total_bytes != null ? win.gib(win.data.memory_total_bytes - win.data.memory_available_bytes) + " / " + win.gib(win.data.memory_total_bytes) + " GiB used" : "Memory unavailable"; progress: win.data.memory_total_bytes != null ? win.used(win.data.memory_total_bytes, win.data.memory_available_bytes) : -1 }
-                        Metric { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "Root disk"; value: win.pct(win.used(win.data.root_total_bytes, win.data.root_available_bytes)); detail: win.data.root_total_bytes != null ? win.gib(win.data.root_total_bytes - win.data.root_available_bytes) + " / " + win.gib(win.data.root_total_bytes) + " GiB · root filesystem" : "Root filesystem unavailable"; progress: win.data.root_total_bytes != null ? win.used(win.data.root_total_bytes, win.data.root_available_bytes) : -1 }
-                        Metric { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "Temperature"; value: win.data.temperature_c == null ? "—" : win.data.temperature_c.toFixed(1) + " °C"; detail: win.data.temperature_c == null ? "Temperature unavailable" : "Last-read sensor value" }
-                    }
-                    GridLayout {
-                        Layout.fillWidth: true; columns: win.narrow ? 1 : 2; columnSpacing: 20; rowSpacing: 20
-                        Card {
-                            Layout.fillWidth: true; Layout.preferredWidth: 3; implicitHeight: services.implicitHeight + 40
-                            ColumnLayout {
-                                id: services
-                                anchors.fill: parent; anchors.margins: 20; spacing: 13
-                                RowLayout { Layout.fillWidth: true; Copy { text: "Service health"; font.pixelSize: 16; font.weight: Font.DemiBold; Layout.fillWidth: true } Copy { text: manager.state.hasReport ? "LAST-READ" : "UNKNOWN"; color: win.accent; font.pixelSize: 14; font.weight: Font.Bold } }
-                                Copy { Layout.fillWidth: true; text: "Managed units · state labels only"; color: win.muted; font.pixelSize: 14 }
-                                Repeater {
-                                    model: win.data.services
-                                    delegate: ColumnLayout {
-                                        required property var modelData
-                                        readonly property color statusColor: manager.state.serviceColors[modelData.tag] || manager.state.serviceColors.unknown
-                                        Layout.fillWidth: true; spacing: 10
-                                        Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
-                                        RowLayout {
-                                            Layout.fillWidth: true; spacing: 10
-                                            Rectangle { objectName: "serviceDot_" + modelData.label; implicitWidth: 6; implicitHeight: 6; radius: 3; color: statusColor }
-                                            Copy { text: modelData.label; font.pixelSize: 14; Layout.fillWidth: true }
-                                            Copy { objectName: "serviceStatus_" + modelData.label; text: modelData.state + " · " + modelData.health; font.pixelSize: 14; color: statusColor }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        Card {
-                            Layout.fillWidth: true; Layout.preferredWidth: 2; Layout.alignment: Qt.AlignTop; implicitHeight: system.implicitHeight + 40
-                            ColumnLayout {
-                                id: system
-                                anchors.fill: parent; anchors.margins: 20; spacing: 17
-                                Copy { text: "System information"; font.pixelSize: 16; font.weight: Font.DemiBold }
-                                Repeater {
-                                    model: [
-                                        {label: "Uptime", value: win.data.uptime_seconds == null ? "Unavailable" : win.data.uptime_seconds + " seconds · last read"},
-                                        {label: "Boot target", value: win.data.boot_target || "Unavailable"},
-                                        {label: "Manager receipt (UTC)", value: win.data.last_refreshed || "Unavailable"},
-                                        {label: "Virtual USB capacity", value: win.data.virtual_usb || "Unavailable"}
-                                    ]
-                                    delegate: ColumnLayout {
-                                        required property var modelData
-                                        Layout.fillWidth: true; spacing: 6
-                                        Copy { text: modelData.label; color: win.muted; font.pixelSize: 14 }
-                                        Copy { text: modelData.value; Layout.fillWidth: true; font.pixelSize: 14; font.weight: Font.Medium }
-                                    }
-                                }
-                                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
-                                Copy { Layout.fillWidth: true; text: "Root disk reports the operating-system filesystem. It is separate from virtual USB storage."; color: win.muted; font.pixelSize: 14; lineHeight: 1.4 }
-                            }
-                        }
-                    }
-                    Card {
-                        Layout.fillWidth: true; implicitHeight: history.implicitHeight + 40
-                        ColumnLayout {
-                            id: history
-                            anchors.fill: parent; anchors.margins: 20; spacing: 16
-                            RowLayout { Layout.fillWidth: true; Copy { text: "Performance history"; font.pixelSize: 16; font.weight: Font.DemiBold; Layout.fillWidth: true } Copy { text: "NO STORED HISTORY"; color: win.muted; font.pixelSize: 14 } }
-                            RowLayout {
-                                Layout.fillWidth: true; spacing: 18
-                                Rectangle { implicitWidth: 52; implicitHeight: 52; radius: 13; color: win.tint; Icon { anchors.centerIn: parent; kind: "history"; stroke: win.accent; width: 28; height: 28 } }
-                                ColumnLayout {
-                                    Layout.fillWidth: true; spacing: 6
-                                    Copy { text: "A snapshot, without a timeline"; font.pixelSize: 14; font.weight: Font.Medium; Layout.fillWidth: true }
-                                    Copy { text: "The current backend has no performance history. No chart or past readings are generated."; color: win.muted; font.pixelSize: 14; lineHeight: 1.4; Layout.fillWidth: true }
-                                }
-                            }
-                        }
-                    }
-                    Copy { Layout.fillWidth: true; text: "READ-ONLY MANAGER   ·   Snapshot receipt time is not measurement time"; color: win.muted; font.pixelSize: 14; horizontalAlignment: Text.AlignHCenter }
-                }
+                BackupPage { visible: win.selectedPage === "Backup"; Layout.fillWidth: true; shell: win; bridge: manager }
+                DiagnosticsPage { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; shell: win; bridge: manager; reportDialog: supportReport }
+                DevicesPage { visible: win.selectedPage === "Devices"; Layout.fillWidth: true; shell: win; bridge: manager }
+                OverviewPage { visible: win.selectedPage === "Overview"; Layout.fillWidth: true; shell: win; bridge: manager }
             }
         }
     }

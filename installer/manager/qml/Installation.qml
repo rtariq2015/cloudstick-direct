@@ -18,7 +18,7 @@ Rectangle {
     readonly property string sdHeading: {
         switch (view.sd.phase) {
         case "applying": return "Preparing card"
-        case "prepared-offline": return "Card prepared; installation pending on Pi"
+        case "prepared-offline": return view.sd.ejectStatus === "ejected" ? "Start your Raspberry Pi" : "Safely eject your card"
         case "review-required":
         case "outcome-unknown": return "Preparation stopped—review needed"
         default: return "Review installation"
@@ -40,7 +40,12 @@ Rectangle {
     function showSdSection(section) { sdSection = section; body.contentY = 0 }
     function finishOnPi() { root.shell.openPreparedPiCheck() }
     onViewChanged: {
-        if (lastStep !== view.step) { body.contentY = 0; lastStep = view.step }
+        if (lastStep !== view.step) {
+            body.contentY = 0
+            lastStep = view.step
+            if (view.method === "sd-card" && !view.sd.locked)
+                sdSection = 0
+        }
         if (view.sd.phase === "prepared-offline") sdSection = 3
         else if (view.sd.locked) sdSection = 2
     }
@@ -62,6 +67,7 @@ Rectangle {
             if ((root.view.sd.phase === "applying" || root.view.sd.ejectStatus === "ejecting") && root.shell.selectedPage !== "Installation")
                 root.shell.selectedPage = "Installation"
             else if (root.shell.selectedPage !== "Installation") {
+                updates.leaveInstallation()
                 sdUsername.clear(); sdPassword.clear(); sdMaintenance.clear()
                 root.controller.dismissSdCredentials()
             }
@@ -97,12 +103,48 @@ Rectangle {
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
         ColumnLayout {
-            id: content; x: 24; y: 20; width: body.width - 48; spacing: 14
-            Copy { text: "Install CloudStick Direct"; font.pixelSize: 26; font.bold: true }
-            Copy { visible: root.view.step === 0; text: "Prepare a fresh Raspberry Pi Zero 2 W. Your working CloudStick must not be reinstalled."; color: root.shell.muted }
-            Action { objectName: "installResumeOnPi"; visible: root.view.step === 0; text: "Card already prepared? Check my Pi"
-                enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
-                onClicked: root.finishOnPi() }
+            id: content
+            x: Math.round((body.width - width) / 2)
+            y: 24
+            width: Math.min(body.width - 48, 720)
+            spacing: 16
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 14
+                Rectangle {
+                    color: root.style.tint
+                    radius: 12
+                    implicitWidth: 48
+                    implicitHeight: 48
+                    Ui.Icon { anchors.centerIn: parent; dark: root.shell.dark; kind: "Installation"; width: 24; height: 24 }
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Copy { text: "Set up CloudStick"; font.pixelSize: 28; font.weight: Font.DemiBold }
+                    Copy {
+                        visible: root.view.step === 0 && !root.view.sd.locked
+                        text: "Create a CloudStick on a fresh Raspberry Pi Zero 2 W."
+                        color: root.style.muted
+                    }
+                }
+            }
+            Ui.Card {
+                visible: root.view.step === 0 && root.view.sd.locked
+                theme: root.style
+                Layout.fillWidth: true
+                implicitHeight: prior.implicitHeight + 38
+                ColumnLayout {
+                    id: prior
+                    anchors.fill: parent
+                    anchors.margins: 19
+                    spacing: 10
+                    Copy { text: "Review your previous installation"; font.pixelSize: 20; font.weight: Font.DemiBold }
+                    Copy { text: "Manager saved a record of a previous card write. Review the record before touching the card."; color: root.style.muted }
+                    Action { objectName: "reviewPreviousInstallation"; text: "Review previous installation"; emphasis: true; onClicked: previousInstall.open() }
+                    Action { objectName: "resumeLockedPi"; text: "Check my Pi"; onClicked: root.finishOnPi() }
+                }
+            }
             Copy { visible: root.view.step === 0 && root.advancedPackage; text: "Installation method"; font.bold: true }
             Ui.Select { theme: root.style;
                 objectName: "installMethod"; visible: root.view.step === 0 && root.advancedPackage; Layout.fillWidth: true; implicitHeight: 46
@@ -111,11 +153,58 @@ Rectangle {
                 enabled: !root.view.busy && !root.view.sd.locked
                 onActivated: root.controller.setMethod(currentIndex === 0 ? "sd-card" : "pi-console")
             }
-            Copy { objectName: "installStepTitle"; text: root.view.method === "sd-card" ? (root.view.step === 0 ? "1 of 5 · Download CloudStick" : (root.sdSection + 2) + " of 5 · " + ["Choose your SD card", "Your CloudStick settings", "Review and prepare", "Boot your Pi and finish setup"][root.sdSection]) : (root.view.step + 1) + " of 6 · " + root.view.steps[root.view.step]; font.pixelSize: 18; font.bold: true }
+            Copy {
+                objectName: "installStepTitle"
+                visible: !root.view.sd.locked || root.view.step > 0
+                text: root.view.method === "sd-card" ?
+                      (root.view.step === 0 ? "1 of 5 · Welcome" : (root.sdSection + 2) + " of 5 · " +
+                       ["Select your SD card", "Personalize CloudStick", "Review and prepare", "Eject and start your Pi"][root.sdSection]) :
+                      (root.view.step + 1) + " of 6 · " + root.view.steps[root.view.step]
+                font.pixelSize: 20
+                font.weight: Font.DemiBold
+            }
 
             ColumnLayout {
-                Layout.fillWidth: true; spacing: 12; visible: root.view.step === 0
-                ProductRelease { theme: root.style; installation: true }
+                Layout.fillWidth: true
+                spacing: 12
+                visible: root.view.step === 0 && !root.view.sd.locked
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    visible: root.view.method === "sd-card"
+                    spacing: 10
+                    Ui.Message {
+                        theme: root.style
+                        Layout.fillWidth: true
+                        text: "Use an SD card with Raspberry Pi OS already installed. Manager will download and verify the setup files before you choose the card."
+                    }
+                    Action {
+                        objectName: "startSdSetup"
+                        text: updates.state.checkingForSetup ? "Checking setup files…" : "Start setup"
+                        emphasis: true
+                        visible: !root.view.verified
+                        enabled: updates.state.canCheck
+                        onClicked: updates.prepareForInstallation()
+                    }
+                    BusyIndicator { running: updates.state.checkingForSetup; visible: running }
+                    Copy {
+                        text: updates.state.message
+                        color: root.style.muted
+                        visible: !root.view.verified && (updates.state.checkingForSetup || updates.state.availableVersion !== "Not checked" ||
+                                 updates.state.message !== "Check for CloudStick updates.")
+                    }
+                    Action {
+                        text: "Open laptop updates"
+                        visible: !updates.state.checkingForSetup && updates.state.updateAvailable && !updates.state.setupComponentMatches
+                        onClicked: root.shell.selectedPage = "Updates"
+                    }
+                }
+            Action {
+                objectName: "installResumeOnPi"
+                visible: root.view.step === 0
+                text: root.view.sd.locked ? "The Pi is already running · Check my Pi" : "Card already prepared? Check my Pi"
+                enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
+                onClicked: root.finishOnPi()
+            }
                 Action { text: root.advancedPackage ? "Hide advanced installation options" : "Advanced installation options"; onClicked: root.advancedPackage = !root.advancedPackage }
                 ColumnLayout { Layout.fillWidth: true; spacing: 12; visible: root.advancedPackage
                 Copy { text: "Package source" }
@@ -187,24 +276,25 @@ Rectangle {
             }
 
             RowLayout {
-                Layout.fillWidth: true; visible: root.view.method === "sd-card" && root.view.step > 0
-                Repeater { model: ["SD card", "Settings", "Prepare", "Boot Pi"]
-                    delegate: Action {
-                        required property string modelData
+                Layout.fillWidth: true
+                visible: root.view.method === "sd-card" && root.view.step > 0
+                spacing: 6
+                Repeater {
+                    model: 5
+                    delegate: Rectangle {
                         required property int index
-                        text: modelData; emphasis: root.sdSection === index
-                        enabled: !root.view.busy && (root.view.sd.locked ? index >= 2 :
-                            index === 0 || (index === 1 && root.view.sd.inspected) || (index === 2 && root.view.sd.canPlan))
-                        onClicked: root.showSdSection(index)
+                        implicitHeight: 4
+                        Layout.fillWidth: true
+                        radius: 2
+                        color: index <= root.sdSection + 1 ? root.style.accent : root.style.line
                     }
                 }
             }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 0
-                Copy { text: "Prepare the test SD card on this laptop"; font.pixelSize: 20; font.bold: true }
-                Copy { text: "Shut down the initially set-up test Pi and move only its SD card to this Linux laptop. Existing Pi login, SSH and Wi-Fi are preserved. Do not select your working CloudStick or laptop disk. Nothing scans or connects automatically."; color: root.shell.muted }
-                Action { objectName: "sdScan"; text: "Scan cards (metadata only)"; enabled: !root.view.busy && !root.view.sd.locked; onClicked: root.controller.scanCards() }
+                Copy { text: "Shut down the fresh Pi and insert its SD card. Leave your working CloudStick card in place."; color: root.shell.muted }
+                Action { objectName: "sdScan"; text: "Find SD cards"; emphasis: root.view.sd.cards.length === 0; enabled: !root.view.busy && !root.view.sd.locked; onClicked: root.controller.scanCards() }
                 Ui.Select { theme: root.style;
                     objectName: "sdCards"; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.sd.cards.map(function(c) { return c.label + " · " + c.id })
@@ -213,14 +303,27 @@ Rectangle {
                     enabled: !root.view.busy && !root.view.sd.locked
                     onActivated: root.controller.selectCard(root.view.sd.cards[currentIndex].id)
                 }
-                Copy { objectName: "sdAdministratorAccess"; text: "Checking the card, reviewing the installation and writing the card may each ask for the LAPTOP administrator password for authentication, not the Pi or website password. Checking and reviewing do not write to the card. Cancelling leaves that action incomplete. Scanning and selecting a card do not ask for administrator access."; color: root.shell.muted }
-                Action { objectName: "sdInspect"; text: "Check SD card (administrator)"; enabled: root.view.sd.targetId !== "" && !root.view.busy && !root.view.sd.locked; onClicked: root.controller.inspectCard() }
-                Repeater { model: root.view.sd.checks
-                    delegate: Copy { required property var modelData; text: (modelData.ok ? "PASS · " : "BLOCKED · ") + modelData.name + ": " + modelData.detail } }
-                Copy { objectName: "sdMissingPackages"; visible: root.view.sd.missingPackages.length > 0; text: "Missing Pi dependencies: " + root.view.sd.missingPackages.join(", ") + ". Pending consented one-use first-boot completion. Nothing is installed by this check; running services remain unverified." }
+                Copy { objectName: "sdAdministratorAccess"; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
+                Action { objectName: "sdInspect"; text: "Check selected card"; emphasis: !!root.view.sd.targetId && !root.view.sd.inspected; enabled: root.view.sd.targetId !== "" && !root.view.busy && !root.view.sd.locked; onClicked: root.controller.inspectCard() }
+                Ui.Message {
+                    theme: root.style
+                    visible: root.view.sd.inspected
+                    Layout.fillWidth: true
+                    text: "The selected card passed the readiness checks."
+                }
+                Ui.Details {
+                    theme: root.style
+                    visible: root.view.sd.checks.length > 0
+                    Layout.fillWidth: true
+                    title: "Card check details"
+                    expanded: root.view.sd.checks.length > 0 && !root.view.sd.inspected
+                    Repeater { model: root.view.sd.checks
+                        delegate: Copy { required property var modelData; text: (modelData.ok ? "Passed · " : "Blocked · ") + modelData.name + " · " + modelData.detail } }
+                    Copy { objectName: "sdMissingPackages"; visible: root.view.sd.missingPackages.length > 0; text: "Packages to install on first boot · " + root.view.sd.missingPackages.join(", ") }
+                }
                 Copy { objectName: "sdBlockedHelp"; visible: root.view.sd.checks.length > 0 && !root.view.sd.inspected
                     text: "This card needs review before you can continue. Nothing was written. Do not erase existing CloudStick files or format the card to get past this check; use the check details above for recovery guidance." }
-                Action { objectName: "sdToSettings"; text: "Continue to settings"
+                Action { objectName: "sdToSettings"; text: "Continue"; emphasis: root.view.sd.inspected
                     enabled: root.view.sd.inspected && !root.view.busy && !root.view.sd.locked
                     onClicked: root.showSdSection(1) }
             }
@@ -233,34 +336,34 @@ Rectangle {
                 Secret { id: sdPassword; objectName: "sdPassword"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "New website password"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
                 Secret { id: sdMaintenance; objectName: "sdMaintenance"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "Different password for maintenance / repairs"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
                 Action { objectName: "sdHashCredentials"; text: root.view.sd.credentialsReady ? "Local credentials ready" : "Save website login for this installation"; enabled: !root.view.busy && !root.view.sd.locked && sdUsername.text.length > 0 && sdPassword.text.length > 0 && sdMaintenance.text.length > 0; onClicked: root.controller.submitCredentials(sdUsername.text, sdPassword.text, sdMaintenance.text) }
-                Copy { text: "Preferences below apply directly to the selected test card. Filen destination is a preference only; use a separate test destination. Account sign-in, backup activation/transfer and public Funnel are separate approvals after boot."; color: root.shell.muted }
+                Copy { text: "Account sign-in, uploads and public website access need your approval after boot."; color: root.shell.muted }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: (root.view.method === "pi-console" && root.view.step === 2) || (root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 1)
                 Copy { text: "USB, website and core"; font.bold: true }
-                Copy { text: "Device label · descriptive only; set hostname in Raspberry Pi Imager" }
+                Copy { text: "Device display name" }
                 Input { objectName: "installDeviceLabel"; field: "device_label" }
-                Copy { text: "Virtual USB capacity · fixed 16 GiB using the accepted installer" }
+                Copy { text: "Virtual USB storage · 16 GiB" }
                 Copy { text: "Folder on your virtual USB drive · one folder name" }
                 Input { objectName: "installFolder"; field: "shared_folder" }
                 Copy { visible: root.view.method === "pi-console"; text: "Website username and two distinct passwords are entered only at the protected fresh-Pi console. This page never receives or stores them. Core setup retains the existing dependency and device safeguards."; color: root.shell.muted }
                 Toggle { objectName: "installTailscale"; text: root.view.method === "sd-card" ? "Set up remote access with Tailscale after boot" : "Include Tailscale account connection / public website setup"; checked: root.view.fields.enable_tailscale; enabled: !root.view.busy && !root.view.sd.locked; onToggled: root.controller.setField("enable_tailscale", checked) }
-                Copy { text: "Tailscale client remains a core prerequisite. Account connection and public Funnel activation require their existing separate approvals."; color: root.shell.muted }
-                Copy { text: "Operating environment" }
+                Copy { visible: root.advancedPackage; text: "Tailscale client remains a core prerequisite. Account connection and public Funnel activation require their existing separate approvals."; color: root.shell.muted }
+                Copy { visible: root.view.method === "pi-console"; text: "Operating environment" }
                 Copy { objectName: "sdPreserveMode"; visible: root.view.method === "sd-card"; text: "Keep the Pi’s current desktop/headless setup" }
                 Ui.Select { theme: root.style; objectName: "installOperatingMode"; visible: root.view.method !== "sd-card"; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.method === "sd-card" ? ["preserve"] : ["preserve", "headless", "desktop"]; enabled: !root.view.busy && !root.view.sd.locked
                     currentIndex: model.indexOf(root.view.fields.operating_mode)
                     onActivated: root.controller.setField("operating_mode", currentText) }
-                Copy { text: root.view.method === "sd-card" ? "The card keeps its existing desktop or headless startup, Wi-Fi and SSH settings. This installation does not switch between desktop and headless." : "Preserve keeps the current boot target. Desktop requires an existing desktop; no desktop packages are installed. Configure Wi-Fi in Imager or the fresh Pi's existing NetworkManager tools."; color: root.shell.muted }
+                Copy { visible: root.advancedPackage; text: root.view.method === "sd-card" ? "The card keeps its existing desktop or headless startup, Wi-Fi and SSH settings. This installation does not switch between desktop and headless." : "Preserve keeps the current boot target. Desktop requires an existing desktop; no desktop packages are installed. Configure Wi-Fi in Imager or the fresh Pi's existing NetworkManager tools."; color: root.shell.muted }
                 Toggle { objectName: "installFilen"; text: root.view.method === "sd-card" ? "Set up automatic Filen backup after boot" : "Include native Pi Filen automatic backup"; checked: root.view.fields.enable_filen; enabled: !root.view.busy && !root.view.sd.locked; onToggled: root.controller.setField("enable_filen", checked) }
                 Copy { visible: root.view.fields.enable_filen; text: "Private folder in your Filen account · use a separate folder for this Pi" }
                 Input { objectName: "installFilenDestination"; field: "filen_destination"; visible: root.view.fields.enable_filen; enabled: root.view.fields.enable_filen && !root.view.busy }
-                Copy { visible: root.view.fields.enable_filen; text: "The Pi backs up the whole virtual USB drive independently of the website. After boot, use Connect Filen on your laptop, confirm the correct account and folder, then approve Enable Filen backup. Choosing a folder here does not create it or start uploads."; color: root.shell.muted }
+                Copy { visible: root.view.fields.enable_filen; text: "After boot, connect Filen and approve uploads for this private folder."; color: root.shell.muted }
             }
 
-            Action { objectName: "sdToReview"; text: root.view.sd.credentialsReady ? "Continue to review" : "Save the website login above to continue"
+            Action { objectName: "sdToReview"; text: "Continue to review"; emphasis: root.view.sd.credentialsReady
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 1
                 enabled: root.view.sd.canPlan; onClicked: root.showSdSection(2) }
 
@@ -329,26 +432,28 @@ Rectangle {
             }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection >= 2
-                Action { objectName: "sdBuildPlan"; text: "Review installation"; visible: !root.view.sd.locked; enabled: root.view.sd.canPlan; onClicked: root.controller.buildSdPlan() }
-                Copy { objectName: "sdPhaseHeading"; text: root.sdHeading; font.pixelSize: 20; font.bold: true }
-                Copy { objectName: "sdCardReview"; text: "Selected card: " + root.selectedCardLabel + "\nCard identifier: " + root.view.sd.targetId }
-                Copy { objectName: "sdPiPackageVersion"; text: "Pi software: 0.6.0+candidate3. The laptop Manager has a separate version; these do not need to match."; color: root.shell.muted }
-                Copy { objectName: "sdPreferencesReview"; visible: root.view.sd.planReady
-                    text: "Local website: salted credential hashes prepared; account setup pending on Pi.\nShared folder: " + root.view.fields.shared_folder
-                        + "\nOn Pi boot: create a NEW blank 16 GiB virtual USB image and locked maintenance account, then configure local services. Existing images are never replaced; conflicting state stops for review."
-                        + "\nKeep the Pi’s current desktop/headless setup, Wi-Fi and SSH."
-                        + "\nFilen backup: " + (root.view.fields.enable_filen ? "requested for " + root.view.fields.filen_destination + "; sign-in and activation pending" : "not requested")
-                        + "\nTailscale: " + (root.view.fields.enable_tailscale ? "requested; sign-in and public access pending" : "not requested")
-                        + "\nAfter boot: native package/dependency setup and hardware, local USB and website checks remain pending. Account sign-in, cloud transfers and public access need separate explicit steps and approvals." }
+                Copy { objectName: "sdPhaseHeading"; text: root.sdHeading; font.pixelSize: 20; font.weight: Font.DemiBold }
+                Copy { objectName: "sdCardReview"; text: "Selected card · " + root.selectedCardLabel; color: root.style.muted }
+                Action { objectName: "sdBuildPlan"; text: "Check preparation plan"; emphasis: !root.view.sd.planReady; visible: !root.view.sd.locked && !root.view.sd.planReady; enabled: root.view.sd.canPlan; onClicked: root.controller.buildSdPlan() }
+                Copy {
+                    objectName: "sdPreferencesReview"
+                    visible: root.view.sd.planReady && !root.view.sd.locked
+                    text: "Virtual USB · new blank 16 GiB drive with folder " + root.view.fields.shared_folder +
+                          "\nWebsite login · ready to configure on first boot" +
+                          "\nFilen backup · " + (root.view.fields.enable_filen ? root.view.fields.filen_destination + " after sign-in" : "Not requested") +
+                          "\nTailscale · " + (root.view.fields.enable_tailscale ? "Connect after boot" : "Not requested")
+                }
+                Copy { objectName: "sdCardTechnicalId"; visible: technicalToggle.checked; text: "Card identifier · " + root.view.sd.targetId; color: root.style.muted }
+                Copy { objectName: "sdPiPackageVersion"; visible: technicalToggle.checked; text: "Pi software · 0.6.0+candidate3"; color: root.style.muted }
                 Copy { objectName: "sdPackageIdentity"; visible: technicalToggle.checked; text: "Expected Pi package: cloudstick-installer 0.6.0+candidate3 · 348340 bytes\nSHA256: cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791\nOnly these admitted Pi bytes can be prepared. The updated laptop Manager/helper has a separate reviewed identity. Exact existing candidate3 (157 files) is verified and reused unchanged; absent candidate3 is installed natively on Pi. Changed or partial installations stop for review."; color: root.shell.muted }
-                Copy { objectName: "sdAccountReminder"; visible: root.view.sd.planReady
+                Copy { objectName: "sdAccountReminder"; visible: root.view.sd.planReady && technicalToggle.checked
                     text: "Your logins: laptop password authorizes this card preparation; Pi password connects Manager after boot; the new website login opens CloudStick; Filen and Tailscale keep their own accounts. No passwords appear in the installation summary."; color: root.shell.muted }
-                Copy { objectName: "sdPackageState"; visible: root.view.sd.planReady; text: root.view.sd.packageState }
+                Copy { objectName: "sdPackageState"; visible: root.view.sd.planReady && technicalToggle.checked; text: root.view.sd.packageState }
                 Copy { objectName: "sdBootstrapIdentity"; visible: root.view.sd.planReady && technicalToggle.checked; text: "Separate reviewed bootstrap inventory SHA256: " + root.view.sd.bootstrapIdentity; color: root.shell.muted }
                 Copy { visible: root.view.sd.planReady && technicalToggle.checked; text: "Reviewed offline staging writes"; font.bold: true }
                 Repeater { model: technicalToggle.checked ? root.view.sd.offlineWrites : []
                     delegate: Copy { required property string modelData; text: "• " + modelData; color: root.shell.muted } }
-                Repeater { model: root.view.sd.summary
+                Repeater { model: technicalToggle.checked ? root.view.sd.summary : []
                     delegate: Copy { required property string modelData; text: "• " + modelData } }
                 Action { id: technicalToggle; objectName: "sdTechnicalDetails"; checked: false
                     visible: root.view.sd.planReady || Object.keys(root.view.sd.receipt).length > 0
@@ -364,43 +469,79 @@ Rectangle {
                         text: root.view.sd.planText; color: root.shell.ink
                         background: Rectangle { color: root.shell.surface; radius: 7; border.color: root.shell.line } }
                 }
-                Toggle { objectName: "sdConfirmTarget"; text: "I confirm the selected TEST card " + root.selectedCardLabel + " (identifier: " + root.view.sd.targetId + ") for the reviewed offline staging writes. This is not my working card; image and account creation happen on Pi boot."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
-                Toggle { objectName: "sdConsentFirstboot"; text: "When this card first boots, I allow the reviewed bootstrap once to verify/reuse the accepted Pi core or natively install it if absent, install required software dependencies, create the maintenance account and NEW blank 16 GiB storage image, configure services and check hardware, local USB and website. If included in this reviewed plan, then install the matching account runtime using Debian's package manager. This does not allow account sign-in, cloud transfers or public website exposure (Funnel); those need separate explicit approval."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
-                Action { objectName: "sdPrepare"; text: "Prepare card for Pi installation"; enabled: root.view.sd.canApply; onClicked: root.controller.prepareSdCard() }
+                Toggle { objectName: "sdConfirmTarget"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "This is my fresh test card (" + root.selectedCardLabel + "). I approve staging setup files on it."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
+                Toggle { objectName: "sdConsentFirstboot"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "At first boot, install the verified software and dependencies, create the maintenance account and a new blank 16 GiB USB drive, then configure and test local services. Account sign-in, public access and uploads stay separate."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
                 BusyIndicator { objectName: "sdBusy"; running: root.view.busy; visible: running }
-                Copy { visible: root.view.sd.phase === "applying"; text: "Administrator operation running · awaiting verified result. Keep Manager open and the card connected. Staging admitted inputs only; Pi installation has not started. No percentage or transfer speed is available." }
-                Copy { visible: root.view.sd.phase === "prepared-offline"; text: root.view.sd.ejectStatus === "ejected" ? "Card prepared; installation pending on Pi. Card ejected. Remove it and insert it into the powered-off test Pi, detach USB data, then boot. First-boot setup, hardware, website and account checks remain pending." : "Card prepared; installation pending on Pi. Safely eject it from the laptop, reinsert it into the powered-off test Pi, detach the USB data cable and boot to finish setup and checks. Running Pi, hardware, local USB and website success are not yet verified. Filen account sign-in, destination validation, activation and independent backup verification remain pending. Current Pi health is unknown." }
-                Copy { objectName: "sdBootSteps"; visible: root.view.sd.phase === "prepared-offline"
-                    text: "1. Safely eject below, then put the card in your powered-off test Pi.\n2. Connect power and Wi-Fi; keep the USB data cable disconnected during setup.\n3. Let the Pi finish its one-time installation. A desktop alone does not prove completion.\n4. From Manager, check the Pi before connecting your accounts." }
-                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi and finish setup"
+                Copy {
+                    objectName: "sdBootSteps"
                     visible: root.view.sd.phase === "prepared-offline"
+                    text: root.view.sd.ejectStatus === "ejected" ?
+                          "Remove the card and insert it into the powered-off test Pi. Leave the USB data cable unplugged, connect power, then check the Pi from Manager." :
+                          "Your card is prepared. Close any files on it and eject it here before removing it."
+                }
+                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi"; emphasis: true
+                    visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus === "ejected"
                     enabled: root.view.sd.ejectStatus === "ejected"
                     onClicked: root.finishOnPi() }
-                Toggle { objectName: "sdConfirmEject"; visible: root.view.sd.phase === "prepared-offline"
+                Toggle { objectName: "sdConfirmEject"; visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus !== "ejected"
                     text: "I have closed files on " + root.selectedCardLabel + ". Unmount this exact card so I can remove it."
                     checked: root.view.sd.ejectConfirmed; enabled: !root.view.busy && root.view.sd.ejectStatus === "idle"
                     onToggled: root.controller.confirmEject(checked) }
-                Action { objectName: "sdEject"; visible: root.view.sd.phase === "prepared-offline"
+                Action { objectName: "sdEject"; emphasis: true; visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus !== "ejected"
                     text: root.view.sd.ejectStatus === "ejected" ? "Card ejected" : "Safely eject selected card"
                     enabled: root.view.sd.canEject; onClicked: root.controller.ejectCard() }
                 Copy { objectName: "sdEjectStatus"; visible: root.view.sd.phase === "prepared-offline"
-                    text: "Eject: " + root.view.sd.ejectLabel + " · Pi boot, hardware, website and account verification remain pending." }
+                    text: root.view.sd.ejectLabel; color: root.style.muted }
                 Copy { visible: root.view.sd.phase === "review-required" || root.view.sd.phase === "outcome-unknown"; text: "REVIEW REQUIRED · Do not retry. Preserve the receipt. Obtain reviewed recovery guidance before further card action." }
-                Repeater { model: root.view.sd.pending
+                Repeater { model: technicalToggle.checked ? root.view.sd.pending : []
                     delegate: Copy { required property string modelData; text: "Pending · " + modelData; color: root.shell.muted } }
                 Copy { objectName: "sdReceipt"; visible: technicalToggle.checked && Object.keys(root.view.sd.receipt).length > 0; text: "Retained operation receipt\n" + JSON.stringify(root.view.sd.receipt, null, 2) }
             }
 
-            Copy { objectName: "installStatus"; text: root.view.message; color: root.shell.accent }
+            Copy { objectName: "installStatus"; visible: root.advancedPackage || (root.view.step > 0 &&
+                (root.view.sd.phase !== "prepared-offline" || !["idle", "ejected"].includes(root.view.sd.ejectStatus))); text: root.view.message; color: root.shell.accent }
             Copy { visible: root.view.busy && root.view.method === "pi-console"; text: "Preparation operation pending. No device installation is running."; color: root.shell.muted }
         }
     }
             RowLayout {
                 id: footer
-                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                anchors.margins: 24; height: implicitHeight; spacing: 12
-                Action { objectName: "installBack"; text: "Back"; visible: root.view.method !== "sd-card" || !root.view.sd.locked; enabled: root.view.step > 0 && !root.view.busy; onClicked: { if (root.view.method === "sd-card" && root.sdSection > 0) root.showSdSection(root.sdSection - 1); else root.controller.previousStep() } }
+                anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom
+                anchors.bottomMargin: 12; width: content.width; height: implicitHeight; spacing: 12
+                visible: root.view.step > 0 || root.view.canNext
+                Action { objectName: "installBack"; text: "Back"; visible: root.view.step > 0 && (root.view.method !== "sd-card" || !root.view.sd.locked); enabled: root.view.step > 0 && !root.view.busy; onClicked: { if (root.view.method === "sd-card" && root.sdSection > 0) root.showSdSection(root.sdSection - 1); else root.controller.previousStep() } }
                 Item { Layout.fillWidth: true }
+                Action {
+                    objectName: "sdPrepare"
+                    text: "Prepare card"
+                    emphasis: true
+                    visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 2 && root.view.sd.planReady && !root.view.sd.locked
+                    enabled: root.view.sd.canApply
+                    onClicked: root.controller.prepareSdCard()
+                }
                 Action { objectName: "installNext"; text: "Continue"; emphasis: true; visible: root.view.method === "pi-console" ? root.view.step < 5 : root.view.step === 0; enabled: root.view.canNext; onClicked: root.controller.nextStep() }
             }
+    Ui.Dialog {
+        id: previousInstall
+        objectName: "previousInstallationReview"
+        theme: root.style
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        width: Math.min(540, parent.width - 40)
+        title: "Previous card preparation"
+        contentItem: ColumnLayout {
+            spacing: 10
+            Copy {
+                text: root.view.sd.previousWrite === "prepared-offline" ?
+                      "The previous session recorded successful card preparation. It did not record that the Pi started or that the card was ejected safely." :
+                      "Manager cannot confirm the previous write. Preserve the card and record for recovery review. A new preparation remains blocked."
+            }
+            Copy { text: "If the card is already in the running Pi, use the read-only Pi check. If it is still in the laptop, keep it connected until the previous operation has been reviewed."; color: root.style.muted }
+        }
+        footer: RowLayout {
+            Item { Layout.fillWidth: true }
+            Action { text: "Close"; onClicked: previousInstall.close() }
+            Action { text: "Check my Pi"; emphasis: true; onClicked: { previousInstall.close(); root.finishOnPi() } }
+        }
+    }
 }

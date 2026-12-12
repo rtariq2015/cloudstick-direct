@@ -149,7 +149,40 @@ class Registry:
                     UNIQUE(fingerprint)
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS device_labels (
+                    fingerprint TEXT PRIMARY KEY,
+                    label TEXT NOT NULL UNIQUE COLLATE NOCASE
+                )
+            """)
             db.commit()
+
+    def display_labels(self):
+        with closing(self.connect()) as db:
+            return dict(db.execute("""
+                SELECT devices.name, device_labels.label
+                FROM devices JOIN device_labels USING (fingerprint)
+            """))
+
+    def set_display_label(self, name, expected_fingerprint, label):
+        label = label.strip()
+        if (not label or len(label) > 64 or not label.isprintable()):
+            raise EnrollmentBlocked("Enter a name from 1 to 64 printable characters")
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            record = db.execute("SELECT fingerprint FROM devices WHERE name = ?", (name,)).fetchone()
+            if record != (expected_fingerprint,):
+                raise EnrollmentBlocked("Device identity changed")
+            if db.execute("SELECT 1 FROM devices WHERE name = ? COLLATE NOCASE AND name != ?",
+                          (label, name)).fetchone():
+                raise EnrollmentBlocked("This display name is already in use")
+            try:
+                db.execute("""
+                    INSERT INTO device_labels VALUES (?, ?)
+                    ON CONFLICT(fingerprint) DO UPDATE SET label = excluded.label
+                """, (expected_fingerprint, label))
+            except sqlite3.IntegrityError as error:
+                raise EnrollmentBlocked("This display name is already in use") from error
 
     def connect(self):
         import stat

@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PySide6.QtCore import QObject, Qt
+from PySide6.QtCore import QMetaObject, QObject, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -309,6 +309,7 @@ class QtManagerTests(unittest.TestCase):
         self.enroll()
         self.window.setWidth(1440)
         self.window.setHeight(1600)
+        self.item("overviewAdvanced").setProperty("expanded", True)
         # Every semantic role is mixed with success/failure in each rendered view.
         batches = (
             (("active", "Running", "success"), ("inactive", "Stopped", "muted"),
@@ -435,7 +436,11 @@ class QtManagerTests(unittest.TestCase):
             inspect.assert_called_once_with("Synthetic", qt.inspect_device, mode="automatic")
         self.assertIn("not live", self.bridge.last_tests["Synthetic"])
         with patch.object(self.bridge.routes, "inspect", return_value={"status": "COMPATIBILITY_REVIEW_REQUIRED", "checks": {"supported_hardware": True}, "stderr": "SECRET"}) as inspect:
-            self.click("testCompatibility")
+            self.item("deviceConnectionDetails").setProperty("expanded", True)
+            QTest.qWait(30)
+            button = self.item("testCompatibility")
+            self.assertTrue(button.isVisible() and button.isEnabled())
+            self.assertTrue(QMetaObject.invokeMethod(button, "clicked"))
             self.wait_job()
             inspect.assert_called_once_with("Synthetic", qt.compatibility.inspect_remote, mode="automatic")
         self.assertIn("Raspberry Pi Zero 2 W: Passed", self.bridge.result)
@@ -450,6 +455,24 @@ class QtManagerTests(unittest.TestCase):
         expression = QQmlExpression(QQmlEngine.contextForObject(result), result, "textFormat === Text.PlainText")
         self.assertEqual(expression.evaluate(), (True, False))
         self.assertIn("<b>untrusted text</b>", result.property("text"))
+
+    def test_rename_and_rejected_identity_keep_the_registered_key(self):
+        self.enroll()
+        self.window.setProperty("selectedPage", "Devices")
+        saved = self.registry.get("Synthetic")
+        self.assertTrue(QMetaObject.invokeMethod(self.item("renameDevice"), "clicked"))
+        dialog = self.window.findChild(QObject, "renameDeviceDialog")
+        self.assertTrue(dialog.property("visible"))
+        self.window.findChild(QObject, "newDeviceLabel").setProperty("text", "Studio Pi")
+        self.assertTrue(QMetaObject.invokeMethod(self.window.findChild(QObject, "saveDeviceLabel"), "clicked"))
+        self.assertEqual(self.registry.get("Synthetic"), saved)
+        self.assertEqual(self.registry.display_labels(), {"Synthetic": "Studio Pi"})
+
+        self.bridge.deliver("connection", "Synthetic", "local", {"status": "HOST_IDENTITY_REJECTED"})
+        self.assertTrue(self.bridge.state["identityIssue"])
+        self.assertTrue(QMetaObject.invokeMethod(self.item("reviewDeviceIdentity"), "clicked"))
+        self.assertTrue(self.window.findChild(QObject, "deviceIdentityGuide").property("visible"))
+        self.assertEqual(self.registry.get("Synthetic"), saved)
 
     def test_theme_persistence_and_state_retention_focus_no_polling(self):
         self.enroll()

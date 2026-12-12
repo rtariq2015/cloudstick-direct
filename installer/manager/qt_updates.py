@@ -7,7 +7,6 @@ private atomic staging; an interrupted installation requires reviewed recovery.
 import json
 import os
 import queue
-import re
 import stat
 import subprocess
 import sys
@@ -48,7 +47,8 @@ class UpdateController(QObject):
         self.compatible = False
         self.descriptor = self.staged = self.expected = None
         self.notes = ''
-        self.message = 'Check for a complete CloudStick release. No Pi is updated by this page.'
+        self.message = 'Check for CloudStick updates.'
+        self.setup_epoch = None
         self.results = queue.Queue()
         try:
             if self.path.exists():
@@ -98,12 +98,15 @@ class UpdateController(QObject):
         release = product.get('manager', {})
         matching = bool(self.staged and self.installed and release.get('version') == self.installed)
         active = self.operation_active()
-        public_version = re.sub(r'~rc([1-9][0-9]*)$', r'-preview.\1', self.installed)
-        if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-preview\.[1-9][0-9]*)?', public_version):
-            public_version = 'Legacy component: ' + self.installed if self.installed else 'Not detected / not checked'
+        public_version = desktop_update.public_version(self.installed)
+        display_version = public_version or ('Development build' if self.installed else 'Checking version')
         return dict(busy=self.busy, installing=self.installing or self.preparing_install, recovery=self.recovery,
                     message=self.message, installedVersion=self.installed or 'Not detected / not checked',
-                    installedProductVersion=public_version,
+                    installedProductVersion=display_version,
+                    checkingForSetup=self.busy and self.setup_epoch is not None,
+                    updateAvailable=self.update_available,
+                    downloaded=bool(self.staged),
+                    setupComponentMatches=bool(self.installed and release.get('version') == self.installed),
                     availableVersion=product.get('version', 'Not checked'), channel=self.preferences['channel'],
                     automaticChecks=self.preferences['automatic_checks'], automaticDownloads=self.preferences['automatic_downloads'],
                     releaseNotes=self.notes, canCheck=not active and not self.busy and not self.installing and not self.recovery,
@@ -164,7 +167,14 @@ class UpdateController(QObject):
     def start_automatic(self):
         # Called by the real entry point only, never by test/render constructors.
         self.auto.start()
-        QTimer.singleShot(2000, self.automaticCheck)
+        QTimer.singleShot(1000, self.initialCheck)
+
+    @Slot()
+    def initialCheck(self):
+        if self.preferences['automatic_checks']:
+            self.automaticCheck()
+        elif not self.installed and not self.recovery:
+            self.start('version', self.version_reader)
 
     @Slot()
     def automaticCheck(self):
@@ -185,7 +195,8 @@ class UpdateController(QObject):
         elif kind == 'download':
             self.staged = None
             self.compatible = False
-        self.message = {'check':'Checking GitHub for a compatible CloudStick release…',
+        self.message = {'version': 'Reading the installed Manager version…',
+                        'check':'Checking GitHub for a compatible CloudStick release…',
                         'download':'Downloading and verifying compatible components…',
                         'install':'Preparing verified recovery before opening the system package installer…',
                         'recovery':'Checking retained packages, installed files and saved settings. No installation is retried…'}[kind]
@@ -196,6 +207,19 @@ class UpdateController(QObject):
             except Exception:
                 self.results.put((kind, None, 'The operation did not complete. No automatic retry. Check connectivity, release compatibility and private storage.'))
         threading.Thread(target=worker, name='cloudstick-product-' + kind, daemon=False).start()
+
+    @Slot()
+    def prepareForInstallation(self):
+        installation = self.manager.installation_controller
+        if (installation.apply_claimed or installation.step != 0 or installation.method != "sd-card"
+                or not self.state["canCheck"]):
+            return
+        self.setup_epoch = installation.epoch
+        self.check()
+
+    @Slot()
+    def leaveInstallation(self):
+        self.setup_epoch = None
 
     @Slot()
     def check(self):
@@ -209,7 +233,8 @@ class UpdateController(QObject):
             if descriptor:
                 body = client.metadata('/releases/' + str(descriptor['release_id'])).get('body')
                 notes = body[:8192] if isinstance(body, str) else ''
-            available = bool(descriptor and installed and self.compare(descriptor['product']['manager']['version'], installed))
+            available = bool(descriptor and desktop_update.public_version(installed)
+                             and self.compare(descriptor['product']['manager']['version'], installed))
             return installed, descriptor, notes, available
         self.start('check', work)
 
@@ -310,18 +335,44 @@ class UpdateController(QObject):
         self.busy = False
         self.preparing_install = False
         if error:
+            self.setup_epoch = None
             self.recovery = os.path.lexists(self.claim)
             self.message = error + (' Preserve the update claim and packages for recovery review.' if self.recovery else '')
+        elif kind == 'version':
+            self.installed = value
+            self.message = 'Check for CloudStick updates.'
         elif kind == 'check':
             self.installed, self.descriptor, self.notes, self.update_available = value
             self.staged = None
             self.compatible = False
-            self.message = ('Compatible product release found. Downloading does not install or restart anything.' if self.descriptor
-                            else 'No coherent release is published in this channel yet. Legacy candidates remain in Advanced installation.')
+            if not self.descriptor:
+                self.message = 'No complete CloudStick release was found on this channel.'
+            elif self.descriptor['product']['manager']['version'] == self.installed:
+                self.message = 'This laptop has the matching release. You can verify its setup files.'
+            elif self.update_available:
+                self.message = 'An update is available for this laptop.'
+            elif desktop_update.public_version(self.installed):
+                self.message = 'This channel has no newer compatible update for this laptop.'
+            elif self.installed:
+                self.message = ('This laptop is running a development build. For SD setup, use a published '
+                                'release with matching desktop and Pi components.')
+            else:
+                self.message = 'Manager could not confirm its installed version.'
+            if self.setup_epoch is not None:
+                if self.descriptor and self.descriptor['product']['manager']['version'] == self.installed:
+                    self.download()
+                    if self.busy:
+                        return
+                self.setup_epoch = None
         elif kind == 'download':
             self.staged, self.compatible = value
-            self.message = ('Ready for SD setup. Choose Use for SD card installation, then Continue.' if self.compatible else
-                            'Components downloaded and checksum-verified. Update this laptop before using this release for SD setup. Installation requires explicit approval.')
+            self.message = ('CloudStick setup files are verified.' if self.compatible else
+                            'The downloaded files do not match this laptop for SD setup.')
+            epoch, self.setup_epoch = self.setup_epoch, None
+            if epoch is not None and self.state['canUse']:
+                installation = self.manager.installation_controller
+                if installation.epoch == epoch and installation.adoptProduct(self.staged):
+                    installation.nextStep()
         elif kind == 'install':
             self.expected, path, self.preserved = value
             self.recovery = self.installing = True

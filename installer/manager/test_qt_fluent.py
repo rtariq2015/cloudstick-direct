@@ -69,11 +69,8 @@ class FluentTests(unittest.TestCase):
     def test_stepper_has_one_numbering_scheme_and_current_stage(self):
         self.f.inspected()
         self.assertIn('3 of 5', self.f.item('installStepTitle').property('text'))
-        buttons = [i for i in legacy.items(self.f.window.contentItem())
-                   if i.property('text') == 'Settings' and i.property('emphasis') is not None]
-        self.assertTrue(any(i.property('emphasis') is True for i in buttons))
-        self.assertFalse(any(i.property('text') == '2 · Settings'
-                             for i in legacy.items(self.f.window.contentItem())))
+        self.assertIn('Personalize CloudStick', self.f.item('installStepTitle').property('text'))
+        self.assertTrue(self.f.item('installBack').isVisible())
 
     def test_browsing_all_pages_is_offline_and_never_installs_or_checks_devices(self):
         for theme in ['Light', 'Dark']:

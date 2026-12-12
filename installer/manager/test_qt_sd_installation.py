@@ -233,8 +233,8 @@ class QtSDInstallationTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0][-1], "sd-discover")
             self.assertNotIn("/usr/bin/pkexec", run.call_args.args[0])
         self.assertFalse(self.controller.state["sd"]["inspected"])
-        self.assertIn("administrator", self.item("sdInspect").property("text"))
-        self.assertIn("authentication", self.item("sdAdministratorAccess").property("text"))
+        self.assertIn("administrator", self.item("sdAdministratorAccess").property("text"))
+        self.assertIn("laptop", self.item("sdAdministratorAccess").property("text"))
 
     def test_authentication_cancel_never_completes_protected_actions(self):
         self.authentication_failure(126)
@@ -279,7 +279,7 @@ class QtSDInstallationTests(unittest.TestCase):
         self.synthetic.missing = ["synthetic-pi-package"]
         self.inspected()
         self.assertEqual(self.controller.state["sd"]["missingPackages"], ["synthetic-pi-package"])
-        self.assertIn("first-boot", self.item("sdMissingPackages").property("text"))
+        self.assertIn("first boot", self.item("sdMissingPackages").property("text"))
         self.assertFalse(self.controller.state["sd"]["canApply"])
 
     def test_actual_pure_backend_credential_helper_uses_existing_hash_semantics(self):
@@ -477,27 +477,25 @@ class QtSDInstallationTests(unittest.TestCase):
         confirmation = self.item("sdConfirmTarget")
         for item in (review, confirmation):
             self.assertTrue(item.isVisible())
-            for value in ("SYNTHETIC TEST CARD", "64 GiB", self.synthetic.target["id"]):
+            for value in ("SYNTHETIC TEST CARD", "64 GiB"):
                 self.assertIn(value, item.property("text"))
+        self.assertFalse(self.item("sdCardTechnicalId").isVisible())
+        self.click("sdTechnicalDetails")
+        self.assertIn(self.synthetic.target["id"], self.item("sdCardTechnicalId").property("text"))
         preferences = self.item("sdPreferencesReview")
         self.assertTrue(preferences.isVisible())
-        for value in (self.controller.fields["shared_folder"], "website", "NEW blank 16 GiB",
-                      "never replaced", "pending", "separate explicit"):
+        for value in (self.controller.fields["shared_folder"], "Website login", "blank 16 GiB"):
             self.assertIn(value, preferences.property("text"))
-        access = self.item("sdAdministratorAccess").property("text")
-        self.assertIn("LAPTOP administrator password", access)
-        self.assertIn("not the Pi or website password", access)
+        self.assertIn("laptop’s administrator password", self.item("sdAdministratorAccess").property("text"))
         consent = self.item("sdConsentFirstboot").property("text")
-        for value in ("once", "required software", "hardware", "local USB", "website", "accepted Pi core", "matching account runtime", "maintenance account", "storage image", "services",
-                      "separate explicit approval"):
+        for value in ("first boot", "dependencies", "maintenance account", "blank 16 GiB", "local services", "stay separate"):
             self.assertIn(value, consent)
-        self.assertEqual(self.item("sdBuildPlan").property("text"), "Review installation")
-        self.assertEqual(self.item("sdPrepare").property("text"), "Prepare card for Pi installation")
+        self.assertEqual(self.item("sdPrepare").property("text"), "Prepare card")
 
     def test_primary_phase_headings_are_plain_language_in_production_qml(self):
         self.planned()
         for phase, expected in (("review", "Review installation"), ("applying", "Preparing card"),
-                                ("prepared-offline", "Card prepared; installation pending on Pi"),
+                                ("prepared-offline", "Safely eject your card"),
                                 ("review-required", "Preparation stopped—review needed"),
                                 ("outcome-unknown", "Preparation stopped—review needed")):
             self.controller.sd_phase = phase
@@ -586,10 +584,10 @@ class QtSDInstallationTests(unittest.TestCase):
             self.assertNotIn(prohibited, "\n".join(writes))
         self.assertIn("157 product files", self.item("sdPackageState").property("text"))
         self.assertIn(plan["product_digest"], self.item("sdBootstrapIdentity").property("text"))
-        self.assertIn("staging writes", self.item("sdConfirmTarget").property("text"))
+        self.assertIn("staging setup files", self.item("sdConfirmTarget").property("text"))
         self.click("sdPrepare")
         wait(lambda: not self.controller.busy)
-        self.assertEqual(self.item("sdPhaseHeading").property("text"), "Card prepared; installation pending on Pi")
+        self.assertEqual(self.item("sdPhaseHeading").property("text"), "Safely eject your card")
         self.assertIn("installation pending on Pi", self.controller.message)
         self.assertFalse(self.controller.sd_receipt["commissioned"])
         self.assertFalse(self.controller.sd_receipt["boot_verified"])
@@ -620,6 +618,26 @@ class QtSDInstallationTests(unittest.TestCase):
                 summary=["Synthetic staging"], pending=self.synthetic.pending))
             self.assertIsNone(self.controller.sd_plan)
             self.assertFalse(self.controller.state["sd"]["canApply"])
+
+    def test_retained_review_preserves_completed_and_unknown_claims(self):
+        from qt_installation import InstallationController
+        for raw, expected in ((json.dumps(dict(schema=1, phase="prepared-offline", target_id="1"*64,
+                                                plan_digest="2"*64)), "prepared-offline"),
+                              ("unreadable", "unreadable")):
+            path = self.controller.write_record
+            path.write_text(raw)
+            path.chmod(0o600)
+            reopened = InstallationController(self.bridge, backend=self.synthetic)
+            try:
+                state = reopened.state["sd"]
+                self.assertTrue(state["locked"])
+                self.assertEqual(state["previousWrite"], expected)
+                reopened.prepareSdCard()
+                self.assertEqual(path.read_text(), raw)
+                self.assertFalse(state["canEject"])
+                self.assertEqual(self.synthetic.calls, [])
+            finally:
+                reopened.close()
 
     def test_parallel_controller_existing_claim_blocks_second_write(self):
         self.confirmed()

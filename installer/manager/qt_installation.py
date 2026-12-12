@@ -304,14 +304,34 @@ class InstallationController(QObject):
         self.eject_status = "idle"
         self.eject_confirmed = False
         self.write_record = self.manager.registry.directory / "sd-write-state.json"
-        if self.write_record.exists():
+        self.previous_write = ""
+        if os.path.lexists(self.write_record):
             # Any prior claim needs reviewed recovery, even a prior offline success.
             # Never replay or infer current card state from a historical receipt.
             self.apply_claimed = True
             self.sd_phase = "outcome-unknown"
-            self.message = "A previous card write is recorded. Do not retry or eject here. Preserve the record and obtain reviewed recovery guidance. Current card and Pi state are unknown."
+            self.previous_write = self.read_previous_write()
+            self.message = "This installation has a saved card record. Review it to continue."
         self.device_context = self.current_device_context()
         self.manager.changed.connect(self.deviceContextChanged)
+
+    def read_previous_write(self):
+        try:
+            fd = os.open(self.write_record, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, "rb") as stream:
+                info = os.fstat(stream.fileno())
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                        or info.st_nlink != 1 or info.st_mode & 0o077 or info.st_size > 1024):
+                    return "unreadable"
+                record = json.loads(stream.read(1025))
+            if (type(record) is not dict or set(record) != {"schema", "phase", "target_id", "plan_digest"}
+                    or type(record["schema"]) is not int or record["schema"] != 1
+                    or not hex_digest(record["target_id"]) or not hex_digest(record["plan_digest"])
+                    or record["phase"] not in {"outcome-unknown", "prepared-offline", "review-required"}):
+                return "unreadable"
+            return record["phase"]
+        except (OSError, TypeError, ValueError):
+            return "unreadable"
 
     def current_device_context(self):
         state = self.manager.state
@@ -690,7 +710,7 @@ class InstallationController(QObject):
                     offlineWrites=self.sd_write_inventory(), bootstrapIdentity=(self.sd_plan or {}).get("product_digest", ""),
                     packageState=self.sd_package_state(),
                     summary=self.sd_summary, pending=self.sd_pending, phase=self.sd_phase,
-                    receipt=self.sd_receipt or {}, locked=self.apply_claimed,
+                    receipt=self.sd_receipt or {}, locked=self.apply_claimed, previousWrite=self.previous_write,
                     ejectStatus=self.eject_status, ejectConfirmed=self.eject_confirmed,
                     ejectLabel={"idle": "Awaiting your confirmation", "ejecting": "Unmounting and checking",
                                 "ejected": "Verified unmounted; safe to remove", "busy": "Card is busy; eject incomplete",
@@ -872,7 +892,7 @@ class InstallationController(QObject):
     def adoptProduct(self, bundle):
         """Use only the controller's verified pair; root admission still decides writes."""
         if self.closed or self.busy or self.apply_claimed:
-            return
+            return False
         try:
             import sys
             agent = str(ROOT / 'agent')
@@ -893,7 +913,7 @@ class InstallationController(QObject):
         except (ValueError, RuntimeError, KeyError, TypeError):
             self.message = 'Compatible verified components are required. No card preparation started.'
             self.changed.emit()
-            return
+            return False
         self.invalidate(release=True)
         self.product_bundle = copy.deepcopy(bundle)
         self.method = 'sd-card'
@@ -902,6 +922,7 @@ class InstallationController(QObject):
         self.step = 0
         self.message = 'CloudStick ' + bundle['product']['version'] + ' is ready. Continue to choose your SD card.'
         self.changed.emit()
+        return True
 
     @Slot(bool)
     def confirmSdTarget(self, approved):

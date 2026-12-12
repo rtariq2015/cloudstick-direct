@@ -84,6 +84,31 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(self.controller.auto.isActive())
         self.assertEqual(self.controller.state['availableVersion'],'Not checked')
 
+    def test_development_build_is_not_offered_an_older_public_package(self):
+        self.controller.version_reader = lambda: "0.7.0~gui3.1"
+        self.controller.compare = Mock(return_value=True)
+        self.downloaded()
+        self.assertEqual(self.controller.state["installedProductVersion"], "Development build")
+        self.assertFalse(self.controller.state["canInstall"])
+        self.assertFalse(self.controller.state["canUse"])
+        self.controller.compare.assert_not_called()
+
+    def test_one_explicit_setup_action_checks_stages_and_advances_matching_pair(self):
+        installation = self.manager.installation_controller
+        installation.apply_claimed = False
+        installation.epoch = 1
+        installation.step = 0
+        installation.method = "sd-card"
+        installation.nextStep = Mock()
+        installation.adoptProduct.return_value = True
+        self.controller.version_reader = lambda: "0.7.0~rc2"
+        self.controller.compatibility_reader = Mock(return_value=True)
+        self.controller.prepareForInstallation()
+        self.wait()
+        self.controller.compatibility_reader.assert_called_once()
+        installation.adoptProduct.assert_called_once()
+        installation.nextStep.assert_called_once()
+
     def test_complete_check_download_and_matching_install_component_selection(self):
         self.downloaded()
         self.assertEqual(self.controller.state['availableVersion'],'0.7.0-preview.2')

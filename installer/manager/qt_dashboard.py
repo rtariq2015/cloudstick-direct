@@ -80,6 +80,9 @@ class ManagerBridge(QObject):
         self.status = "No reading. Select a device and explicitly refresh."
         self.result = "Registered does not mean connected. Checks require exactly one device."
         self.names = []
+        self.labels = {}
+        self.identity_issue = False
+        self.device_check = ""
         self.details = "No device selected."
         self.private_address = ""
         self.context = None
@@ -132,7 +135,10 @@ class ManagerBridge(QObject):
                     websiteApproval=self.website_approval(),
                     appearance=self.appearance.choice, status=self.status, result=self.result,
                     details=self.details, privateAddress=self.private_address,
-                    rows=[dict(name=n, receipt=self.last_tests.get(n, "Registered · not tested")) for n in self.names],
+                    selectedLabel=self.labels.get(self.name(), self.name()),
+                    identityIssue=self.identity_issue, deviceCheck=self.device_check,
+                    rows=[dict(name=n, label=self.labels.get(n, n),
+                               receipt=self.last_tests.get(n, "Check not run")) for n in self.names],
                     data=self.snapshot(), hasReport=self.report is not None,
                     diagnosticRows=setup_diagnostics.rows(self.diagnostics),
                     installationStage=setup_diagnostics.installation_stage(self.diagnostics),
@@ -158,6 +164,8 @@ class ManagerBridge(QObject):
 
     def invalidate(self):
         self.selection_epoch += 1
+        self.identity_issue = False
+        self.device_check = ""
         self.website_result = ""
         self.cancel_password()
         self.report = None
@@ -191,6 +199,7 @@ class ManagerBridge(QObject):
     def reload(self):
         try:
             self.names = self.registry.names()
+            self.labels = self.registry.display_labels()
             selected = [n for n in self.selection if n in self.names]
             if not selected and not self.selection and self.names:
                 selected = [self.names[0]]
@@ -206,6 +215,18 @@ class ManagerBridge(QObject):
             self.invalidate()
             self.status = "Private device registry unavailable. No connection was made."
         self.changed.emit()
+
+    @Slot(str, str, result=bool)
+    def renameSelectedDevice(self, name, label):
+        if self.busy or name != self.name() or not self.context or not self.context_matches(self.context):
+            return False
+        try:
+            self.registry.set_display_label(name, self.context[2], label)
+            self.labels = self.registry.display_labels()
+        except LOCAL_ERRORS:
+            return False
+        self.changed.emit()
+        return True
 
     @Slot(str)
     def selectDevice(self, name):
@@ -369,6 +390,16 @@ class ManagerBridge(QObject):
         self.cancel_password()
         observed = report.get("connection_route", "Unavailable")
         when = receipt()
+        status = report.get("status")
+        if kind in ("monitoring", "diagnostics", "connection"):
+            self.identity_issue = status == "HOST_IDENTITY_REJECTED"
+            if self.identity_issue:
+                self.report = self.diagnostics = None
+                self.report_receipt = self.diagnostic_receipt = ""
+            self.device_check = ("Identity needs review" if self.identity_issue else
+                                 "Last check reached this device" if status in
+                                 {"MONITORING_COMPLETE", "DIAGNOSTICS_COMPLETE", "CONNECTED"} else
+                                 "Last connection check failed")
         lines = [f"{name} · requested {mode} · observed route: {observed}",
                  f"Last {kind} check received: {when} (manager receipt)", message(report)]
         if kind == "monitoring":

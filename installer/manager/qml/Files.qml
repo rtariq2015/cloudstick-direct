@@ -16,6 +16,8 @@ Rectangle {
     property string authentication: controller.state.authChoices[0]
     property string conflict: "ask"
     property string mutation: "mkdir"
+    property string narrowPane: "local"
+    readonly property bool narrow: width < 850
     readonly property var viewState: controller.state
     function verificationText(value) {
         switch (value) {
@@ -50,15 +52,15 @@ Rectangle {
             anchors.fill: parent; anchors.margins: 10; spacing: 6
             RowLayout {
                 Layout.fillWidth: true
-                Copy { text: pane.side === "local" ? "LOCAL · Laptop" : "REMOTE · " + (root.viewState.device || "Disconnected"); font.bold: true; Layout.fillWidth: true }
-                Copy { text: pane.paneState.selection.length + " selected"; color: root.shell.muted }
+                Copy { text: pane.side === "local" ? "Laptop files" : (root.viewState.device || "CloudStick files"); font.bold: true; Layout.fillWidth: true }
+                Copy { visible: pane.paneState.selection.length > 0; text: pane.paneState.selection.length + " selected"; color: root.shell.muted }
             }
             RowLayout {
                 Layout.fillWidth: true
                 Action { text: "‹"; Accessible.name: pane.side + " Back"; enabled: pane.paneState.canBack && !pane.paneState.loading; onClicked: root.controller.history(pane.side, -1) }
                 Action { text: "›"; Accessible.name: pane.side + " Forward"; enabled: pane.paneState.canForward && !pane.paneState.loading; onClicked: root.controller.history(pane.side, 1) }
                 Action { text: "↑"; Accessible.name: pane.side + " Parent"; enabled: !pane.paneState.loading; onClicked: root.controller.parentDirectory(pane.side) }
-                Action { objectName: pane.side + "Refresh"; text: "Refresh"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, pane.paneState.path) }
+                Action { objectName: pane.side + "Refresh"; text: "↻"; Accessible.name: pane.side + " Refresh folder"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, pane.paneState.path) }
                 Item { Layout.fillWidth: true }
             }
             RowLayout {
@@ -135,14 +137,23 @@ Rectangle {
             id: content
             width: body.width - 12; spacing: 9
             Copy { text: "Files"; font.pixelSize: 24; font.bold: true }
-            Copy { Layout.fillWidth: true; text: "USB, images and application storage stay protected. Remote starts read-only. Transfers restart only on a fresh action; no resume or automatic retry."; color: root.shell.muted }
+            Copy { Layout.fillWidth: true; text: "Browse files on your laptop and a connected CloudStick."; color: root.shell.muted }
             Flow {
                 Layout.fillWidth: true; spacing: 6
                 Ui.Select { theme: root.style; id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
+                Action { objectName: "filesDisconnect"; text: "Disconnect"; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
+            }
+            Ui.Details {
+                theme: root.style
+                title: "Connection settings"
+                Layout.fillWidth: true
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 8
                 Ui.Select { theme: root.style; objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; onActivated: root.route = currentText }
                 Ui.Select { theme: root.style; objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; onActivated: root.authentication = currentText }
 
-                Action { objectName: "filesDisconnect"; text: "Disconnect"; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
+                }
             }
             Copy { text: "Start folder"; font.bold: true }
             Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this);
@@ -159,20 +170,26 @@ Rectangle {
                 Accessible.description: "Enter the full remote folder path. Only this folder will be listed when you connect."
                 background: Rectangle { radius: 7; color: root.shell.surface; border.color: startFolder.activeFocus ? root.shell.accent : root.shell.line }
             }
-            Copy { objectName: "filesStartFolderHelp"; Layout.fillWidth: true; text: "Enter the full remote folder path. Only this folder will be listed when you connect."; color: root.shell.muted }
-            Action { objectName: "filesConnect"; text: "Connect"; enabled: !root.viewState.locked && device.currentText !== "" && root.controller.validStartFolder(startFolder.text); onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication, startFolder.text) }
+            Copy { objectName: "filesStartFolderHelp"; visible: !root.viewState.locked; Layout.fillWidth: true; text: "Enter the full folder path on your Pi."; color: root.shell.muted }
+            Action { objectName: "filesConnect"; text: "Connect"; emphasis: true; visible: !root.viewState.locked; enabled: !root.viewState.locked && device.currentText !== "" && root.controller.validStartFolder(startFolder.text); onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication, startFolder.text) }
             Copy { objectName: "filesStatus"; Layout.fillWidth: true; text: root.viewState.message; color: root.shell.accent }
-            Copy { Layout.fillWidth: true; visible: root.viewState.locked; text: "Bound session: " + root.viewState.device + " · " + root.viewState.route + " · " + root.viewState.authentication + " · " + root.viewState.connection }
+            Copy { Layout.fillWidth: true; visible: root.viewState.locked; text: root.viewState.device + " · " + root.viewState.connection }
             Flow {
-                Layout.fillWidth: true; spacing: 6
+                Layout.fillWidth: true; spacing: 6; visible: root.viewState.ready
                 Action { objectName: "filesAuthorize"; text: "Authorize private workspace…"; enabled: root.viewState.ready && !root.viewState.writable; onClicked: root.controller.propose("authorize", "", "ask") }
                 Action { text: "Open workspace"; enabled: root.viewState.ready && root.viewState.writable; onClicked: root.controller.navigate("remote", root.viewState.workspace) }
                 Copy { width: Math.min(400, content.width); text: root.viewState.writable ? "Write grant: " + root.viewState.workspace : "READ-ONLY · Fixed destination: " + (root.viewState.home ? root.viewState.home + "/CloudStick-Transfers" : "<server home>/CloudStick-Transfers") }
             }
+            RowLayout {
+                visible: root.narrow
+                spacing: 8
+                Action { text: "Laptop"; emphasis: root.narrowPane === "local"; onClicked: root.narrowPane = "local" }
+                Action { text: "CloudStick"; emphasis: root.narrowPane === "remote"; onClicked: root.narrowPane = "remote" }
+            }
             GridLayout {
-                Layout.fillWidth: true; columns: root.width < 850 ? 1 : 2; columnSpacing: 10; rowSpacing: 10
-                Pane { side: "local"; Layout.fillWidth: true; Layout.preferredHeight: root.width < 850 ? 410 : Math.max(410, root.height - 490) }
-                Pane { side: "remote"; Layout.fillWidth: true; Layout.preferredHeight: root.width < 850 ? 410 : Math.max(410, root.height - 490) }
+                Layout.fillWidth: true; columns: root.narrow ? 1 : 2; columnSpacing: 12; rowSpacing: 12
+                Pane { side: "local"; visible: !root.narrow || root.narrowPane === side; Layout.fillWidth: true; Layout.preferredHeight: Math.max(390, root.height - 350) }
+                Pane { side: "remote"; visible: !root.narrow || root.narrowPane === side; Layout.fillWidth: true; Layout.preferredHeight: Math.max(390, root.height - 350) }
             }
             Flow {
                 Layout.fillWidth: true; spacing: 6
@@ -183,8 +200,7 @@ Rectangle {
                 Action { objectName: "filesRename"; text: "Rename…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: { root.mutation = "rename"; newName.text = ""; naming.open() } }
                 Action { objectName: "filesDelete"; text: "Delete one entry…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: root.controller.propose("delete", "", "ask") }
             }
-            Copy { Layout.fillWidth: true; text: "Rename one file/folder; delete one file or empty folder per confirmation. Uploads and downloads support multiple selections. Recursive deletion, directory merge and permission editing are unavailable. Verification is reported per job."; color: root.shell.muted }
-            Copy { objectName: "filesQueueTitle"; text: "Transfer queue · " + root.viewState.jobs.length; font.bold: true; font.pixelSize: 15 }
+            Copy { objectName: "filesQueueTitle"; visible: root.viewState.jobs.length > 0; text: "Transfers · " + root.viewState.jobs.length; font.weight: Font.DemiBold; font.pixelSize: 16 }
             Repeater {
                 model: root.viewState.jobs
                 delegate: Rectangle {
