@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-12T03:31:02.564354Z — Interruption paused: physical controls unavailable
+
+The manual interruption test is paused: owner reports unavailable mouse/keyboard control while test USB is connected, so physical Wi-Fi restoration readiness is not established. Exact affected controls remain to be clarified; no hardware-role defect is diagnosed. One bounded fixed-target reachability probe received a reply; that is not backup or host-identity verification. No Wi-Fi interruption, offline fixture write, temporary privileged service or superseded automated procedure executed. Prior measured reboot autostart and fresh postboot cloud upload remain valid dated observations; fresh cloud-download checksum remains pending. Original working CloudStick untouched.
+
+Next: Clarify whether Pi controls, laptop controls or both are unavailable. Leave network unchanged until recovery is available; no third review or automated-disconnect revival. Independently finish fresh postboot cloud-download checksum if laptop controls work. Last verified publication323b40fc7cc1bb520e0e2ef63b47503e512d172d; unchanged Candidate6 implementation/testing, no new release or full hardware acceptance.
+
 ## 2026-12-12T03:25:31.072935Z — Fresh postboot upload seen; manual interruption ready
 
 Actual known16GiB test gadget was reidentified before exclusive58byte CloudStick-Reboot-Test.txt write/readback and normal safe unmount. The exact new object was independently observed in the dedicated cloud folder after reboot without forced client restart/rescan; downloaded checksum pending. Automated NetworkManager interruption proposal was BLOCK and wholly unexecuted. Final static manual-procedure review was QUALIFIED; its two prescribed corrections (all subprocess timeouts and unoptimized isolated Python) were applied/repinned and locally verified, with no third review/new-revision PASS claimed. Ready for owner physical testPi Wi-Fi off/on and one exact no-clobber offline fixture write with failure cleanup. No network interruption, temporary privileged service or original-device action occurred.
