@@ -1,5 +1,10 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T01:45:56.995522Z — Native Filen sign-in stopped at USB detachment guard
+
+First fixed laptop SSH sign-in reached root preconditions, then stopped with USB controller not confirmed detached before native account authentication/export. Physical cable state is not independently observed. No login/upload, source/configuration change, guard bypass or automatic retry from this attempt. Next is owner safe-eject/disconnect of USB data while retaining separate power and one explicitly approved new attempt; if already unplugged, diagnose read-only first. Retain the consumed attempt. Essential usability observations: generic password shell blocks guided sign-in until cleaned up; expected USB precondition failure displays a confusing traceback. Neither is a reason to bypass safety or reopen unrelated accepted milestones. Candidate6 package verification/review remain unchanged; original device untouched.
+
+
 ## 2026-12-12T00:49:07.187338Z — Candidate6 test-Pi package update verified
 
 One approved377628byte Manager upload completed with remote SHA256 readback. Owner authenticated the exact guarded update; fresh target identity and Candidate3 rollback/Candidate6 hashes passed before sudo. The bound native update/readback script exited0 after enforcing installedCandidate6 and all164 file hashes/rootownership/modes. Final terminal history is unavailable; no final stdout quotation or extra verification connection is claimed. Laptop Candidate6 remains independently verified. Running CloudStick service configuration was not changed; no Filen sign-in/upload, public Funnel or original-device action occurred. Next: native Filen prompts inside Manager with USB data disconnected, then separate confirmed synthetic backup/cloud integrity. Implementation baseline abbe80efa28d00b072f84edacca07d268d8a32ae; prior tests/review retained.

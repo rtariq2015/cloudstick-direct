@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T00:49:07.187338Z",
+  "updated_at": "2026-12-12T01:45:56.995522Z",
   "development": {
-    "milestone": "Candidate6 verified on laptop and test Pi \u2014 Filen sign-in next",
-    "overall_status": "Authorized reviewed Candidate6 is installed on laptop and identified fresh test Pi. Laptop independent readback matches164files; Pi bound preflight/update/readback script exited0 after all164file checks. One377628byte Manager upload reports SHA256-readback verification; old Candidate3 rollback preserved. No Filen login, cloud upload, Tailscale/Funnel reconfiguration or whole-system success claimed. Existing source tests and static independent acceptance retained; no new development or duplicate test loop.",
+    "milestone": "Native Filen sign-in reached laptop flow; USB detachment action required",
+    "overall_status": "Reviewed Candidate6 remains verified on laptop and fresh test Pi. First fixed SSH native Filen sign-in reached root preconditions and stopped at USB controller detachment before account authentication. No Filen credentials/export/upload, guard bypass or automatic retry from this attempt. Owner must safely eject/disconnect USB data with separate Pi power; if already unplugged, diagnose read-only. Core/website/USB/Tailscale prior observations retain their original scope; full qualification pending.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -5985,8 +5985,8 @@
       }
     },
     "laptop_filen_onboarding": {
-      "updated_at": "2026-12-12T00:49:07.187338Z",
-      "status": "LAPTOP_AND_TEST_PI_CANDIDATE6_VERIFIED_FILEN_SIGNIN_PENDING",
+      "updated_at": "2026-12-12T01:45:56.995522Z",
+      "status": "NATIVE_FILEN_SIGNIN_BLOCKED_AT_USB_DETACHMENT",
       "version": "0.6.0+candidate6",
       "package": {
         "sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Owner performs one guided native Filen sign-in in Manager with USB data disconnected and separate power; confirm intended account and empty dedicated cloud folder before separately approved backup activation/download integrity qualification.",
+      "remaining": "Owner physical USB-data detachment/separate power confirmation and explicit single retry, or read-only diagnosis if already detached; no backup activation yet.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6075,7 +6075,21 @@
         "limits": "Final screen/stream unavailable after exit; conclusion uses exact guarded script and observed exit0, not a quoted final stdout or additional SSH connection. Package update only, not Filen/cloud/hardware acceptance.",
         "runtime_service_configuration_changes": false,
         "filen_account_or_upload_started": false
-      }
+      },
+      "actual_filen_signin_attempt": {
+        "observed_utc": "2026-12-12T01:45:56.995522Z",
+        "evidence_class": "Owner-pasted actual native traceback mapped to installed reviewed helper; no raw credential/account output exported",
+        "operation": "authenticate-filen-ssh",
+        "result": "Blocked before native account authentication",
+        "reason": "USB controller not confirmed detached",
+        "call_order": "Stopped in installation/source preconditions before native profile authentication/export",
+        "scope": "This attempt did not start Filen login or cloud upload. No guard/configuration/source change or automatic retry. Physical cable state is not independently observed.",
+        "next": "Owner confirms separate power and safely ejected/disconnected USB data. If already unplugged, bounded read-only diagnosis rather than retry. One new owner-directed attempt requires explicit successor approval; prior attempt retained."
+      },
+      "essential_usability_observations": [
+        "A regular password terminal blocks a guided sign-in session with Finish existing password session, requiring cleanup before Connect Filen. No fixed Filen transport had started during that blocked UI request.",
+        "Native physical precondition failure is displayed as a long Python traceback; plain-English USB-data guidance is needed after actual qualification. Runtime guard is retained, not diagnosed as defective."
+      ]
     }
   },
   "operational_health": {
