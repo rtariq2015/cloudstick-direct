@@ -10,7 +10,7 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [**CloudStick Direct 0.7.0-preview.2**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.2) combines the Fluent desktop Manager, guided accounts and compatible SD-card setup under one product version. This is a development prerelease for qualification, not a stable or unattended update.
 
-[Install and update](docs/PRODUCT-RELEASE.md) · [Qualification and limitations](docs/PRODUCT-CONSOLIDATION.md) · [Actual Light/Dark captures](docs/screenshots/product-preview-1/captures.json)
+[Install and update](docs/PRODUCT-RELEASE.md) · [Qualification and limitations](docs/PRODUCT-QUALIFICATION.md) · [Actual Light/Dark captures](docs/screenshots/product-preview-1/captures.json)
 
 ![CloudStick Light — actual Qt, synthetic preview](docs/screenshots/product-preview-1/light-1280-home.png)
 

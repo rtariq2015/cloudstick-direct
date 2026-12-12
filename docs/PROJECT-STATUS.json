@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T15:15:38.089233Z",
+  "updated_at": "2026-12-12T15:19:26.540755Z",
   "development": {
-    "milestone": "Preview2 bounded GitHub asset-name correction; public end-to-end verification required",
-    "overall_status": "One product identity, compatible component selection, explicit native-package updates/recovery and integrated SD/account/diagnostic workflows implemented. Current disposable tests pass; final package and fixed independent comprehensive review pending. Candidate7 remains installed; no new Pi/card/account/privileged change.",
+    "milestone": "Fluent A/B/C consolidated preview2 published; local/package/public-download qualification complete, deployment gated",
+    "overall_status": "Published0.7.0-preview.2 with coherent components, guided setup, explicit update/recovery and diagnostics. Independent reviews and focused corrections completed. Actual production downloader independently verified both published packages;6publicassetdigests match. New preview not installed or physically qualified; Candidate7 and both Pis unchanged.",
     "source_version": {
-      "git_sha": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
-      "sha_semantics": "Latest published increment B verified before C local source/report preparation; final review/publication pending.",
+      "git_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
+      "sha_semantics": "Exact published preview2 application/package source; final reporting-only commit resolves through file history/PR metadata. Installed laptop remains Candidate7; no deployed equivalence claimed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "ea788c81a0bd9141d39989eeec9a860d120c1cdf"
+      "last_verified_commit": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "8ba833a8a86691efe4c840a87fc1368963941896",
-        "verified_at": "2026-12-11T14:01:24.981655Z",
-        "checks_at_verified_head": "No check runs or commit statuses observed. Scoped fixed independent candidate review passed; no bot/hosted/full-branch/hardware acceptance.",
-        "scope": "Cumulative Qt Manager and guided unified installer; candidate2 prerelease published, no main merge."
+        "verified_head_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
+        "verified_at": "2026-12-12T15:19:26.540755Z",
+        "checks_at_verified_head": "0checkruns,0statuscontexts/combinedpending;0formalreviews. HistoricalCodeRabbitdraftskip fromDec9, no currenthead botapproval. Fixed independent source reviews qualified; Pullfrognotinvoked.",
+        "scope": "Authorized cumulative Manager/installer branch; coherent preview2 prerelease published; remainsOPEN DRAFT to main, no merge."
       },
       {
         "number": 7,
@@ -106,14 +106,15 @@
       }
     ],
     "active_tasks": [
-      "Build/review corrected preview2, publish and independently download both actual components through productionclient."
+      "Await exact laptop-only preview2 privileged installation approval; development and publication complete, no live effect authorized."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
       "Confirmed local packaged ASKPASS execution-mode defect before SSH; exact mode-only candidate3 correction built/verified with47payloads preserved.",
       "30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped.",
       "Owner actual checksum output reports both checked files OK; physical tty3 photo shows inert candidate3 package unpacked and set up.",
-      "Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified."
+      "Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified.",
+      "Fluent A/B/C consolidated preview2 built, independently source-reviewed, published and downloaded through production compatibility/checksum client;213files/47unchangedpayloads; no new deployment."
     ],
     "component_status": [
       {
@@ -193,9 +194,9 @@
       }
     ],
     "remaining_work": [
-      "Final package/review/publication of 0.7.0-preview.1.",
-      "Separate approval for new privileged laptop/test-device deployment; no reprepare or original Pi action.",
-      "Fresh-laptop runtime deployment, actual new-preview physical/update qualification and previously deferred recovery limits remain."
+      "Owner approval for exact preview2 laptop-only privileged update, private preference backup, installed-file verification and launch.",
+      "Separately scoped deployment/physical qualification of new account/helper/wizard/update flows; no test SD reprepare or original workingPi action authorized.",
+      "Fresh-laptop bundled/runtime deployment, queuedoffline/mountloss/powerloss/largedata and existing deferred optional Files limits remain unqualified."
     ],
     "new_audit_findings": [
       {
@@ -976,10 +977,10 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "None remaining for the completed laptop-only Candidate7 update. Further privileged installs, Pi/account/cloud/network/service/storage/public-exposure operations retain their exact approval boundaries."
+      "New preview2 laptop-only administrator installation/verification needs explicit approval; previousCandidate7 approval does not cover this new package. No Pi/SD/account/Funnel change included."
     ],
-    "next_action": "Finish current C validation and fixed independent review, publish coherent preview with evidence; request only exact deployment approval afterward.",
-    "suggested_owner_prompt": "No new local development or publication approval needed. Continue final qualification and preview publication.",
+    "next_action": "Request exact laptop-only preview2 installation approval after completed publication; preserve private preferences/previous package and verify installed files/Qt launch. No SD/Pi/account action.",
+    "suggested_owner_prompt": "Approve installing CloudStick Direct0.7.0-preview.2 on my laptop only, preserving settings and verifying launch. Do not change eitherPi or SD card.",
     "pi_modified": true,
     "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -6556,8 +6557,8 @@
         ]
       },
       "increment_c": {
-        "updated_at": "2026-12-12T14:54:48.755040Z",
-        "status": "Recovery review passed; preview1 published but actual production downloader exposed GitHub filename normalization; preview2 correction1/2 tested, final package/review pending",
+        "updated_at": "2026-12-12T15:19:26.540755Z",
+        "status": "Completed local development/package/source reviews/publication and real public download; deployment not performed",
         "public_version": "0.7.0-preview.2",
         "debian_component": "0.7.0~rc2",
         "core_admission": "Original candidate3 SHA-256 and157-file admission unchanged;47originalpayloads unchanged",
@@ -6581,7 +6582,8 @@
           "desktop_diagnostics": "31passed+13subtests",
           "browser": "2sandboxedofflineviewports, cachedexistingbrowser",
           "desktop_recovery": "7passed+2subtests",
-          "files_current": 33
+          "files_current": 33,
+          "final_exact_artifact": "20passed+9subtests using actualpreview2 bytes; native installation mocked"
         },
         "scans": {
           "ruff": 60,
@@ -6594,14 +6596,16 @@
           "Qualified existingLinuxx86_64 Python3.12/PySide6Qt6.12.1runtime, notbundled/freshdeploymentqualified",
           "No actual new-preview SD/boot/packageupdate/account qualification",
           "Checksums are not independent publisher authentication; no unattended privileged updates",
-          "Historical physical tests not repeated; queuedoffline/mountloss/powerloss/largedata remainunqualified"
+          "Historical physical tests not repeated; queuedoffline/mountloss/powerloss/largedata remainunqualified",
+          "Publiccaptures show actualsynthetic preview1 normalUI; preview2 packaging-onlycorrection does not change design. No live device UI or hardware success implied."
         ],
         "deployed": false,
-        "published": false,
+        "published": true,
         "reviews": {
           "comprehensive": "Astra high/read-only/approval never/exit0,40of40pins and exact213file package; BLOCKED two P2 recovery issues, no other critical/important finding",
           "corrections": "Exclusive per-attempt backup identity retained in claim; recovery precedence and backend operation exclusion; source correction1/2 each",
-          "final_delta": "Luna low/read-only/never/exit0 PASS19pins at81f2e38; both P2recovery findings corrected, no confirmed important issue"
+          "final_delta": "Luna low/read-only/never/exit0 PASS19pins at81f2e38; both P2recovery findings corrected, no confirmed important issue",
+          "github_name_delta": "Fixed Luna low/read-only/never/exit0 PASS bounded source delta at5c75d28. Reviewer reported8pins but disclosed local artifact contents not independently verified; coordinator verifies artifact hashes/bytes, actual public download separately. No wholebranch/hardware/publisherauth claim."
         },
         "test_harness_correction": "Two native crashes reproduced during whole-window visual traversal of transient popups; QObject popup lookup plus stable Files-content delegate lookup correction2/2 passes all33; file-transfer implementation unchanged apart from update exclusion.",
         "publication_issue": {
@@ -6611,7 +6615,30 @@
           "tests": "31product/GitHub tests+21subtests PASS, includes canonical/normalized/ambiguous/foreignnames",
           "attempt": 1,
           "maximum": 2
-        }
+        },
+        "package": {
+          "version": "0.7.0~rc2",
+          "public_version": "0.7.0-preview.2",
+          "source_commit": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
+          "filename": "cloudstick-installer_0.7.0.rc2_all.deb",
+          "canonical_staged_filename": "cloudstick-installer_0.7.0~rc2_all.deb",
+          "sha256": "876078f836a790c5e1940aa3746120689f9da6782ec6d4b2b02801c633b7ea39",
+          "bytes": 407828,
+          "verified_files": 213,
+          "original_payload_files_unchanged": 47,
+          "installed": false,
+          "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.2"
+        },
+        "public_download": {
+          "observed_at": "2026-12-12T15:19:26.540755Z",
+          "evidence_class": "actual public GitHub package downloads through production ProductReleases, no installation",
+          "release_id": 479577689,
+          "result": "Preview2 selected/resolved/revalidated; Manager andoriginalcore independently downloaded and SHA256verified;6publicassetname/size/digests match localoutputs",
+          "immutable": false,
+          "attestation": "gh release verify reports noattestations; no independent publisherauthentication",
+          "preview1": "Retained historicalrelease479574034 with warning; actualdownloadCOMPONENT_MISSING from normalizedasset corrected inpreview2, noinstallation"
+        },
+        "trail": "Fresh Python/JS structuralgraph, QMLunsupported; prosecontextmissing; consistencycheckno findingswithin400KBdiffcap, no duplicated learnings or cache publication"
       }
     }
   },
