@@ -92,7 +92,6 @@ class ManagerBridge(QObject):
         self.form = dict(FORM_DEFAULTS)
         self.feedback = ""
         self.preview = "Derived fingerprint: unavailable"
-        self.review = ""
         self.candidates = []
         self.discovering = False
         self.reload()
@@ -152,7 +151,7 @@ class ManagerBridge(QObject):
                                        **{"not-installed": theme["warning"]},
                                        masked=theme["purple"], unknown=theme["muted"]),
                     wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
-                    preview=self.preview, review=self.review,
+                    preview=self.preview,
                     discovering=self.discovering,
                     candidates=[self.candidate_label(candidate) for candidate in self.candidates])
 
@@ -518,7 +517,6 @@ class ManagerBridge(QObject):
         self.step = 0
         self.feedback = ""
         self.preview = "Derived fingerprint: unavailable"
-        self.review = ""
         self.candidates = []
         self.changed.emit()
 
@@ -562,28 +560,19 @@ class ManagerBridge(QObject):
         try:
             if self.step == 0:
                 connection_details(*values[:5])
+                self.step = 1
+                self.feedback = ""
             else:
                 draft = prepare_enrollment(*values)
+                saved, self.feedback = save_enrollment(self.registry, self.routes, draft)
+                if saved:
+                    self.reload()
+                    self.selectDevice(draft.name)
+                    self.result = self.feedback
+                    self.closeEnrollment()
+                    return
         except FormError as error:
             self.feedback = str(error)
-            self.changed.emit()
-            return
-        if self.step == 2:
-            saved, text = save_enrollment(self.registry, self.routes, draft)
-            self.feedback = text
-            if saved:
-                self.reload()
-                self.selectDevice(draft.name)
-                self.result = text
-                self.closeEnrollment()
-        else:
-            self.step += 1
-            self.feedback = ""
-            if self.step == 2:
-                self.review = (f"Name: {draft.name}\nAddress: {draft.device.host}\n"
-                               f"SSH: {draft.device.username} · port {draft.device.port}\n"
-                               f"Independently confirmed fingerprint:\n{draft.expected}\n"
-                               f"Private address: {draft.tailscale or 'Not supplied'}\nRegistered / not tested after save.")
         self.changed.emit()
 
     @Slot()
@@ -631,11 +620,14 @@ class ManagerBridge(QObject):
         except LOCAL_ERRORS:
             self.feedback = "Candidate or username invalid. Enter connection details manually."
         else:
-            self.form.update(host=device.host, port=str(device.port),
-                             tailscale=candidate.address if candidate.source == "tailscale" else "",
-                             public_key="", expected="", acknowledged=False)
+            if candidate.source == "tailscale":
+                self.form["tailscale"] = device.host
+                self.feedback = "Tailscale address filled. Enter or check your Pi’s local address."
+            else:
+                self.form.update(host=device.host, port=str(device.port), tailscale="")
+                self.feedback = "Candidate copied · untrusted. Verify its identity independently before saving."
+            self.form.update(public_key="", expected="", acknowledged=False)
             self.preview = "Derived fingerprint: unavailable"
-            self.feedback = "Candidate copied · untrusted. Verify its identity independently before saving."
         self.changed.emit()
 
     @Slot()

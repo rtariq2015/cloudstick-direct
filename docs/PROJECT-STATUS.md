@@ -3,7 +3,7 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-12T19:56:37Z (UTC). **Milestone:** Preview 5 installed and qualified on the laptop.
+**Updated:** 2026-12-12T20:50:18Z (UTC). **Milestone:** Preview 5 installed and qualified on the laptop.
 **Overall status:** The exact published Preview 5 package is installed and Manager reopened. Installed Light and Dark dropdowns passed. Tailscale listed the test Pi candidate; local discovery listed its saved address after a one-address check.
 
 | Status field | Evidence at this update |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T19:56:37Z",
+  "updated_at": "2026-12-12T20:50:18Z",
   "development": {
     "milestone": "Preview 5 installed and qualified on the laptop",
     "overall_status": "The exact published Preview 5 package is installed and Manager reopened. Installed Light and Dark dropdowns passed. Tailscale listed the test Pi candidate; local discovery listed its saved address after a one-address check.",
@@ -6905,6 +6905,22 @@
         "link_resolver_mdns_enabled": false,
         "ssh_identity_verified": false,
         "pi_modified": false
+      },
+      "enrollment_followup": {
+        "observed_at": "2026-12-12T20:21:55Z",
+        "released_version": "0.7.0~rc5",
+        "confirmed": "Selecting a Tailscale candidate populated both address fields with the same value and validation feedback could be clipped.",
+        "local_source_fix": "Fill only the optional private route and keep validation feedback above the navigation buttons.",
+        "evidence": "Reproduced with installed Qt code at 720×600. All 24 Manager tests passed with the local correction, plus both focused tests at 150 percent scaling and a rendered compact validation state.",
+        "deployed": false,
+        "two_step_enrollment": {
+          "tested_at": "2026-12-12T20:50:18Z",
+          "change": "The verified Qt enrollment saves and closes from the identity step. The connection summary appears on that step and validation errors are visible near Save device.",
+          "manager_tests_passed": 24,
+          "device_integration_tests_passed": 38,
+          "focused_scaled_qt_tests_passed": 2,
+          "deployed": false
+        }
       }
     }
   },

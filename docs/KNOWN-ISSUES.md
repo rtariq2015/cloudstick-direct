@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T20:21:55Z — Preview 5 Tailscale enrollment
+
+Using a Tailscale discovery result can copy the same address into both fields. Put the Pi’s local address in the local field and its Tailscale address in the optional private field. The local correction fills only the private route and keeps validation feedback beside the button. The Qt form now saves and closes in one click after the independent identity check. These changes await release qualification.
+
 ## 2026-12-12T19:53:20Z — Discovery and touchscreen evidence
 
 The local list can omit a Pi until its address enters the laptop’s neighbor cache. The existing Tailscale peer list and manual entry are available. Candidate discovery leaves SSH identity verification pending. Physical touchscreen testing also remains open. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)

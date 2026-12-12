@@ -516,7 +516,7 @@ ApplicationWindow {
         width: Math.min(660, win.width - 40); height: Math.min(690, win.height - 40)
         modal: true; closePolicy: Popup.CloseOnEscape
         visible: manager.state.wizard
-        title: ["1. Connection details", "2. Verify server identity", "3. Review and save"][manager.state.step]
+        title: manager.state.step === 0 ? "1. Connection details" : "2. Verify and save device"
         onClosed: if (manager.state.wizard) manager.closeEnrollment()
         background: Rectangle { color: win.bg; radius: 14; border.color: win.line }
         function reveal(item) {
@@ -569,7 +569,43 @@ ApplicationWindow {
                 }
                 ColumnLayout {
                     visible: manager.state.step === 1; Layout.fillWidth: true; spacing: 12
-                    Copy { Layout.fillWidth: true; text: "Obtain the PUBLIC Ed25519 host key and SHA256 fingerprint from an independent trusted console or administrator. Never paste a private key or password. No keyscan or connection occurs here."; font.pixelSize: 14 }
+                    Copy {
+                        Layout.fillWidth: true
+                        text: manager.state.form.name + " · " + manager.state.form.username + "@" + manager.state.form.host
+                              + " · SSH port " + manager.state.form.port
+                              + (manager.state.form.tailscale ? "\nTailscale " + manager.state.form.tailscale : "")
+                        font.pixelSize: 14
+                        color: win.muted
+                    }
+                    Copy { Layout.fillWidth: true; text: "Run these commands on the Pi’s own terminal, or ask a trusted administrator for the two lines they print. Paste the ssh-ed25519 line into the first field and the SHA256: line into the second."; font.pixelSize: 14 }
+                    TextEdit {
+                        id: hostKeyCommands
+                        objectName: "hostKeyConsoleCommands"
+                        Layout.fillWidth: true
+                        readOnly: true
+                        selectByMouse: true
+                        textFormat: TextEdit.PlainText
+                        wrapMode: TextEdit.WrapAnywhere
+                        color: win.ink
+                        font.family: "monospace"
+                        font.pixelSize: 13
+                        text: "awk '{print $1, $2}' /etc/ssh/ssh_host_ed25519_key.pub\n" +
+                              "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
+                    }
+                    Action {
+                        objectName: "copyHostKeyConsoleCommands"
+                        property bool copied: false
+                        text: copied ? "Commands copied" : "Copy commands"
+                        onVisibleChanged: if (!visible) copied = false
+                        onClicked: {
+                            hostKeyCommands.selectAll()
+                            hostKeyCommands.copy()
+                            hostKeyCommands.deselect()
+                            copied = true
+                        }
+                        onActiveFocusChanged: if (activeFocus) enrollment.reveal(this)
+                    }
+                    Copy { Layout.fillWidth: true; text: "Use the .pub file. After saving, you can choose Password or SSH key under SSH sign-in."; color: win.muted; font.pixelSize: 13 }
                     Field { caption: "Ed25519 public host key (ssh-ed25519 …)"; fieldKey: "public_key" }
                     Field { caption: "Independently confirmed SHA256 fingerprint"; fieldKey: "expected" }
                     Copy { Layout.fillWidth: true; text: manager.state.preview; font.pixelSize: 14 }
@@ -577,21 +613,38 @@ ApplicationWindow {
                     CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; text: "I checked the fingerprint independently"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
                     Copy { Layout.fillWidth: true; text: "The derived preview is not independent evidence and never fills the expected fingerprint."; color: win.muted; font.pixelSize: 14 }
                 }
-                ColumnLayout {
-                    visible: manager.state.step === 2; Layout.fillWidth: true; spacing: 14
-                    Copy { Layout.fillWidth: true; text: manager.state.review; font.pixelSize: 14 }
-                    Copy { Layout.fillWidth: true; text: "Save registers this identity locally. It does not connect, test or authorize installation. The optional private address is saved separately; a failure there leaves the device registered and the private address unsaved."; font.pixelSize: 14; color: win.muted }
-                }
-                Copy { Layout.fillWidth: true; text: manager.state.feedback; font.pixelSize: 14; color: win.accent }
                 Item { implicitHeight: 12 }
             }
         }
-        footer: RowLayout {
-            spacing: 10
-            Action { text: "Back"; enabled: manager.state.step > 0 && !manager.state.busy; onClicked: manager.previousEnrollment() }
-            Item { Layout.fillWidth: true }
-            Action { objectName: "closeEnrollment"; text: "Close"; onClicked: manager.closeEnrollment() }
-            Action { objectName: "advanceEnrollment"; text: manager.state.step === 2 ? "Save device" : "Next"; emphasis: true; enabled: !manager.state.busy; onClicked: { manager.advanceEnrollment(); wizardScroll.contentY = 0 } }
+        footer: ColumnLayout {
+            spacing: 8
+            Copy {
+                objectName: "enrollmentFeedback"
+                Layout.fillWidth: true
+                text: manager.state.feedback
+                visible: text.length > 0
+                font.pixelSize: 14
+                color: win.accent
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Action { text: "Back"; enabled: manager.state.step > 0 && !manager.state.busy; onClicked: manager.previousEnrollment() }
+                Item { Layout.fillWidth: true }
+                Action { objectName: "closeEnrollment"; text: "Close"; onClicked: manager.closeEnrollment() }
+                Action {
+                    objectName: "advanceEnrollment"
+                    text: manager.state.step === 1 ? "Save device" : "Next"
+                    emphasis: true
+                    enabled: !manager.state.busy
+                    onClicked: {
+                        const step = manager.state.step
+                        manager.advanceEnrollment()
+                        if (manager.state.step !== step)
+                            wizardScroll.contentY = 0
+                    }
+                }
+            }
         }
     }
 }

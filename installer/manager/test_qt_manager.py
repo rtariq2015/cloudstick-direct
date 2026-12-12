@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PySide6.QtCore import QMetaObject, QObject, Qt
+from PySide6.QtCore import QMetaObject, QObject, QPointF, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -101,8 +101,6 @@ class QtManagerTests(unittest.TestCase):
         self.bridge.advanceEnrollment()
         self.assertEqual(self.bridge.step, 1)
         self.bridge.advanceEnrollment()
-        self.assertEqual(self.bridge.step, 2)
-        self.bridge.advanceEnrollment()
         self.assertFalse(self.bridge.wizard, self.bridge.feedback)
         QTest.qWait(15)
 
@@ -138,19 +136,20 @@ class QtManagerTests(unittest.TestCase):
             self.bridge.setField(key, val)
         self.click("advanceEnrollment")
         self.assertEqual(self.bridge.step, 1)
-        self.bridge.advanceEnrollment()
+        self.assertEqual(self.item("advanceEnrollment").property("text"), "Save device")
+        self.click("advanceEnrollment")
         self.assertIn("independent", self.bridge.feedback)
         self.assertEqual(self.registry.names(), [])
         self.bridge.previewFingerprint()
         self.assertIn(fingerprint(synthetic_key()), self.bridge.preview)
         self.bridge.acknowledge(True)
         self.bridge.setField("expected", fingerprint(synthetic_key(2)))
-        self.bridge.advanceEnrollment()
-        self.assertIn("does not match", self.bridge.feedback)
-        self.bridge.setField("expected", fingerprint(synthetic_key()))
-        self.bridge.advanceEnrollment()
-        self.assertEqual(self.bridge.step, 2)
         self.click("advanceEnrollment")
+        self.assertIn("does not match", self.bridge.feedback)
+        self.assertTrue(self.bridge.wizard)
+        self.bridge.setField("expected", fingerprint(synthetic_key()))
+        self.click("advanceEnrollment")
+        self.assertFalse(self.bridge.wizard)
         self.assertEqual(self.registry.names(), ["Synthetic"])
         self.assertEqual(self.bridge.selection, ["Synthetic"])
         self.assertIn("not tested", self.bridge.result)
@@ -199,6 +198,7 @@ class QtManagerTests(unittest.TestCase):
     def test_tailscale_button_requires_explicit_choice_and_cancel_discards_results(self):
         candidate = discovery.Candidate("synthetic.example.ts.net", "100.64.0.12", 22, source="tailscale")
         release = threading.Event()
+        self.window.resize(720, 600)
         self.bridge.openEnrollment()
         with patch.object(discovery, "discover_tailscale",
                           side_effect=lambda: (release.wait(1), {"status": "COMPLETED", "candidates": [candidate]})[1]) as search:
@@ -216,10 +216,33 @@ class QtManagerTests(unittest.TestCase):
             self.wait_job()
         self.assertEqual(self.bridge.form["host"], "")
         self.bridge.acknowledge(True)
-        self.bridge.useCandidate(0)
-        self.assertEqual(self.bridge.form["host"], "100.64.0.12")
+        self.item("candidateChoice").setProperty("currentIndex", 0)
+        self.click("useDiscoveryCandidate")
+        self.assertEqual(self.bridge.form["host"], "")
         self.assertEqual(self.bridge.form["tailscale"], "100.64.0.12")
         self.assertFalse(self.bridge.form["acknowledged"])
+        self.bridge.setField("name", "Test-Pi")
+        self.click("advanceEnrollment")
+        self.assertEqual(self.bridge.step, 0)
+        feedback = self.item("enrollmentFeedback")
+        self.assertIn("valid IPv4 address", feedback.property("text"))
+        self.assertTrue(feedback.isVisible())
+        scroll = self.item("enrollmentScroll")
+        self.assertGreaterEqual(
+            feedback.mapToScene(QPointF()).y(),
+            scroll.mapToScene(QPointF(0, scroll.height())).y(),
+        )
+        self.assertLessEqual(
+            feedback.mapToScene(QPointF(0, feedback.height())).y(), self.window.height()
+        )
+        self.bridge.setField("host", "192.0.2.7")
+        self.bridge.setField("port", "2200")
+        self.click("useDiscoveryCandidate")
+        self.assertEqual(self.bridge.form["host"], "192.0.2.7")
+        self.assertEqual(self.bridge.form["port"], "2200")
+        self.click("advanceEnrollment")
+        self.assertEqual(self.bridge.step, 1)
+        self.assertFalse(feedback.isVisible())
         self.assertEqual(self.registry.names(), [])
 
     def test_actual_refresh_dispatch_once_metrics_and_service_mapping(self):
