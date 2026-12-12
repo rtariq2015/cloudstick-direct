@@ -617,10 +617,10 @@
       "limits": "No queued-offline, arbitrary outage, live mount-loss, power-loss or large-data acceptance; current device health is not inferred from dated snapshots."
     }
   },
-  "updated_at": "2026-12-12T12:03:06.670873Z",
+  "updated_at": "2026-12-12T12:11:20.147691Z",
   "installer_usability": {
     "updated_at": "2026-12-12T12:03:06.670873Z",
-    "status": "LOCAL_IMPLEMENTATION_TESTS_AND_STATIC_REVIEW_PASS_NOT_INSTALLED",
+    "status": "CANDIDATE7_INSTALLED_AND_VERIFIED_ON_LAPTOP",
     "owner_approval": "Simplify installer using actual lessons and update GitHub",
     "last_verified_publication": "8bfa41a8feccd52860644384f2d5a2d9853a1873",
     "changes": [
@@ -638,7 +638,7 @@
       "inventory_files": 164,
       "original_payload_files_unchanged": 47,
       "verified": true,
-      "installed": false,
+      "installed": true,
       "github_release_published": false,
       "role": "Laptop Manager usability update; admitted SD-staged Pi package remains candidate3"
     },
@@ -700,11 +700,35 @@
     },
     "limits": [
       "No live Pi/account/cloud/storage/network/service actions in this update",
-      "No installed Manager replacement; administrator approval required",
       "No automatic Tailscale/Funnel setup, cloud-folder creation or final diagnostic summary in this increment",
       "No complete hardware, queued-offline, mount-loss, power-loss or large-data acceptance",
       "PR12 remains draft; no merge or GitHub Release; fresh head CI/CodeRabbit pending collection; Pullfrog not invoked"
     ],
-    "next_action": "Review Candidate7 source/package; obtain laptop administrator installation approval before replacing installed Manager. Keep the existing Pi installation and original working CloudStick untouched."
+    "next_action": "Use installed Manager for the existing test Pi; do not reprepare its card or repeat completed Filen sign-in. Next approved development priority is the remaining guided Tailscale/Funnel and final diagnostic-summary usability work; live operations retain separate approval.",
+    "actual_laptop_install": {
+      "observed_utc": "2026-12-12T12:09:41.074147+00:00",
+      "evidence_class": "Actual owner-approved laptop dpkg update followed by unprivileged exact installed-file readback",
+      "version": "0.6.0+candidate7",
+      "install_exit_code": 0,
+      "installed_files_verified": 164,
+      "hashes_root_ownership_modes": "PASS",
+      "private_configuration_backup_verified": true,
+      "test_device_settings_preserved": true,
+      "manager_reopened": true,
+      "new_resume_button_observed": true,
+      "pi_actions": false,
+      "cloud_account_actions": false,
+      "release_published": false,
+      "limits": "Local installed state and UI startup only; no new hardware/account acceptance."
+    },
+    "github_current_source_checks": {
+      "head": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
+      "check_runs": 0,
+      "status_contexts": 0,
+      "combined": "pending",
+      "current_head_reviews": 0,
+      "coderabbit": "historical draft skip only; no current-head pass",
+      "pullfrog": "not invoked"
+    }
   }
 }

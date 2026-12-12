@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-12T12:11:20.147691Z — Candidate7 laptop update installed and verified
+
+Owner-approved laptop-only Candidate7 update completed with dpkg exit0. All164 installed file hashes, root ownership and modes matched the verified package; private test-device settings backup and preservation passed. The installed Manager reopened and its new resume-after-boot entry was observed. Original working CloudStick and test Pi were not contacted or changed. Published application source630bbe5f25533ddb08fbdfb6f84d27dedb39cc66; PR12 remains draft; current source head has zero check runs/status contexts/current-head reviews, combined status pending, only a historical CodeRabbit draft skip. Pullfrog not invoked. No Release or merge.
+
+Next: Use the installed Manager for the existing test Pi; do not reprepare its SD card or repeat completed sign-in. Remaining GUI Tailscale/Funnel, cloud-folder creation and final diagnostic summary require further scoped work; no new live operation is approved by this installation.
+
 ## 2026-12-12T12:03:06.670873Z — Candidate7 usability update reviewed and package-verified
 
 Candidate7 simplifies the existing wizard into five SD stages, adds resume-after-boot navigation, explains separate passwords and guides the existing laptop Filen actions while preserving target/authentication and explicit consents. No backend privilege or storage guard changed. Local62 wizard tests and four actual sandboxed Qt synthetic-transport tests passed; fixed independent static review PASS on all six source/test pins. Exact164-file package and47 original payloads verified. Candidate7 is379420bytes, SHA-256 91105ad0a9f81827bdc406974d965fbb8f616df3a256912a272fb55da4809dcd. Built locally only: not installed or published as a Release. Last verified publication8bfa41a8feccd52860644384f2d5a2d9853a1873; PR12 draft; fresh-head CI/CodeRabbit not yet observed; Pullfrog not invoked.

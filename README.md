@@ -12,8 +12,8 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 **Development update:** Candidate7 simplifies the SD-card wizard into five stages,
 adds a resume-after-boot entry point and guides laptop Filen setup with clear password
-and USB instructions. It is built and verified locally; **no Candidate7 release asset
-is published and it is not installed automatically**. The Candidate4 download above
+and USB instructions. It is built, verified and installed on the qualification laptop; **no Candidate7 release
+asset is published and existing users are not updated automatically**. The Candidate4 download above
 is historical and may reject newer Pi OS keyring filenames; Candidate5 corrected
 that issue. [Current installation guide](docs/SD-CARD-INSTALLATION.md).
 

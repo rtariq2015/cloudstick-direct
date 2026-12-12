@@ -3,8 +3,8 @@
 The current development source adds the Candidate7 laptop usability update: five
 clear stages, simpler password guidance, technical details collapsed by default,
 verified safe-eject guidance and a **Card already prepared? Finish setup on my Pi**
-entry point. Candidate7 is built and package-verified locally; it is not installed
-or published as a GitHub Release. Candidate3 remains the admitted Pi package for
+entry point. Candidate7 is built, package-verified and installed on the qualification laptop;
+it is not published as a GitHub Release. Candidate3 remains the admitted Pi package for
 SD staging; laptop and Pi package versions need not match.
 
 The actual test card was prepared with Candidate5, then the test Pi and laptop
