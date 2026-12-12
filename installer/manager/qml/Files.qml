@@ -173,6 +173,46 @@ Rectangle {
                 Action { objectName: "filesDownload"; text: "← Download selected"; enabled: root.viewState.ready && root.viewState.remote.selection.length > 0; onClicked: root.controller.propose("download", "", root.conflict) }
                 Action { objectName: "filesMkdir"; text: "New folder…"; visible: root.viewState.canWriteHere; enabled: root.viewState.ready && root.viewState.canWriteHere; onClicked: { root.mutation = "mkdir"; newName.text = ""; naming.open() } }
             }
+            Ui.Details {
+                theme: root.style
+                Layout.fillWidth: true
+                objectName: "filesQueueTitle"
+                visible: root.viewState.jobs.length > 0
+                title: "Transfers · " + root.viewState.jobs.length
+                expanded: root.viewState.jobs.some(job => ["queued", "transferring", "verifying", "committing"].includes(job.state))
+                ScrollView {
+                    id: transferScroll
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: Math.min(200, transferRows.implicitHeight)
+                    clip: true
+                    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                    ColumnLayout {
+                        id: transferRows
+                        width: transferScroll.availableWidth
+                        spacing: 6
+                        Repeater {
+                            model: root.viewState.jobs
+                            delegate: Rectangle {
+                                required property var modelData
+                                objectName: "filesJob" + modelData.job_id
+                                Layout.fillWidth: true; implicitHeight: jobContent.implicitHeight + 16
+                                color: root.shell.surface; border.color: root.shell.line; radius: 7
+                                ColumnLayout {
+                                    id: jobContent
+                                    anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 8
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        Copy { Layout.fillWidth: true; text: modelData.operation + " · " + modelData.name + " · " + modelData.state; font.bold: true }
+                                        Action { objectName: "filesCancel" + modelData.job_id; text: "Cancel"; enabled: ["queued", "transferring", "verifying", "committing"].indexOf(modelData.state) >= 0; onClicked: root.controller.cancel(modelData.job_id) }
+                                    }
+                                    ProgressBar { Layout.fillWidth: true; from: 0; to: modelData.total > 0 ? modelData.total : 1; value: modelData.bytes; indeterminate: modelData.total == null && modelData.state === "transferring" }
+                                    Copy { Layout.fillWidth: true; text: modelData.bytes + " / " + (modelData.total == null ? "unknown" : modelData.total) + " B · " + (modelData.speed_bps == null ? "unknown speed" : Math.round(modelData.speed_bps) + " B/s") + " · " + root.verificationText(modelData.verification) + "\n" + modelData.detail }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             RowLayout {
                 visible: root.narrow
                 spacing: 8
@@ -186,6 +226,7 @@ Rectangle {
             }
             Ui.Details {
                 theme: root.style
+                objectName: "filesConnectionDetails"
                 title: "Advanced connection settings"
                 Layout.fillWidth: true
                 Flow {
@@ -198,37 +239,16 @@ Rectangle {
             }
             Ui.Details {
                 theme: root.style
+                objectName: "filesTransferDetails"
                 title: "File and transfer options"
                 Layout.fillWidth: true
                 Flow {
                     Layout.fillWidth: true; spacing: 6
-                    Ui.Select { theme: root.style; implicitHeight: 42; model: ["Ask on conflict", "Keep Both", "Skip", "Replace (confirm)"]; Accessible.name: "Transfer conflict policy"; onActivated: root.conflict = ["ask", "keep-both", "skip", "replace"][currentIndex] }
+                    Ui.Select { theme: root.style; implicitHeight: 42; objectName: "filesConflictPolicy"; model: ["Ask on conflict", "Keep Both", "Skip", "Replace (confirm)"]; Accessible.name: "Transfer conflict policy"; onActivated: root.conflict = ["ask", "keep-both", "skip", "replace"][currentIndex] }
                     Action { objectName: "filesRename"; text: "Rename…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: { root.mutation = "rename"; newName.text = ""; naming.open() } }
                     Action { objectName: "filesDelete"; text: "Delete one entry…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: root.controller.propose("delete", "", "ask") }
                 }
             }
-            Copy { objectName: "filesQueueTitle"; text: root.viewState.jobs.length ? "Transfers · " + root.viewState.jobs.length : "Transfers"; font.weight: Font.DemiBold; font.pixelSize: 16 }
-            Repeater {
-                model: root.viewState.jobs
-                delegate: Rectangle {
-                    required property var modelData
-                    objectName: "filesJob" + modelData.job_id
-                    Layout.fillWidth: true; implicitHeight: jobContent.implicitHeight + 16
-                    color: root.shell.surface; border.color: root.shell.line; radius: 7
-                    ColumnLayout {
-                        id: jobContent
-                        anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 8
-                        RowLayout {
-                            Layout.fillWidth: true
-                            Copy { Layout.fillWidth: true; text: modelData.operation + " · " + modelData.name + " · " + modelData.state; font.bold: true }
-                            Action { objectName: "filesCancel" + modelData.job_id; text: "Cancel"; enabled: ["queued", "transferring", "verifying", "committing"].indexOf(modelData.state) >= 0; onClicked: root.controller.cancel(modelData.job_id) }
-                        }
-                        ProgressBar { Layout.fillWidth: true; from: 0; to: modelData.total > 0 ? modelData.total : 1; value: modelData.bytes; indeterminate: modelData.total == null && modelData.state === "transferring" }
-                        Copy { Layout.fillWidth: true; text: modelData.bytes + " / " + (modelData.total == null ? "unknown" : modelData.total) + " B · " + (modelData.speed_bps == null ? "unknown speed" : Math.round(modelData.speed_bps) + " B/s") + " · " + root.verificationText(modelData.verification) + "\n" + modelData.detail }
-                    }
-                }
-            }
-            Copy { visible: !root.viewState.jobs.length; text: "No transfers running."; color: root.shell.muted }
             Item { implicitHeight: 12 }
         }
     }

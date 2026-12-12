@@ -705,6 +705,25 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
         self.assertEqual(len(self.controller.panes), before)
         self.assertEqual(self.warnings, [])
 
+    def test_account_actions_are_visible_only_in_account_setup(self):
+        workspace = self.find_visual(self.window.contentItem(), 'terminalWorkspace')
+        auth = self.find_visual(self.window.contentItem(), 'terminalAuthentication')
+        controls = [self.find_visual(self.window.contentItem(), name) for name in (
+            'terminalTailscaleSignIn', 'terminalFilenSignIn', 'terminalPublicWebsite',
+        )]
+        self.assertTrue(auth.isVisible())
+        self.assertTrue(all(not item.isVisible() for item in controls))
+        setup = QQmlExpression(QQmlEngine.contextForObject(workspace), workspace,
+                               'openSetup("Synthetic", "SSH key", "local")')
+        setup.evaluate()
+        self.assertFalse(setup.hasError(), setup.error().toString())
+        QTest.qWait(70)
+        self.assertTrue(all(item.isVisible() for item in controls))
+        self.assertFalse(auth.isVisible())
+        self.find_visual(self.window.contentItem(), 'accountConnectionDetails').clicked.emit()
+        self.assertTrue(auth.isVisible())
+        self.assertEqual(len(self.controller.panes), 1)
+
     def test_new_account_actions_freeze_target_and_do_nothing_until_consent(self):
         for name, kind, purpose in [('terminalTailscaleSignIn', 'tailscale', 'tailscale-signin'),
                                     ('terminalFilenFolder', 'folder', 'filen-folder'),

@@ -13,7 +13,7 @@ ApplicationWindow {
         if (updateBlocked) { selectedPage = "Updates"; return }
         selectedPage = "Account setup"
         if (!terminalAvailable || !accountTerminal.item) return
-        accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication)
+        accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication, manager.state.mode)
         if (action && accountTerminal.item.device)
             accountTerminal.item.requestAccount(action, !!backup)
     }
@@ -70,6 +70,7 @@ ApplicationWindow {
     onActiveFocusItemChanged: Qt.callLater(revealMainFocus)
     onSelectedPageChanged: {
         if (updateBlocked && selectedPage !== "Updates") selectedPage = "Updates"
+        if (selectedPage === "Terminal" && accountTerminal.item) accountTerminal.item.setupGuide = false
         scroll.contentY = 0
     }
     palette.window: bg
@@ -105,15 +106,12 @@ ApplicationWindow {
             Layout.fillWidth: true; implicitHeight: 38
             Accessible.name: parent.caption
             onActivated: parent.chosen(currentText)
-            font.family: design.family; font.pixelSize: 14
-            leftPadding: 12; rightPadding: 30
-            background: Rectangle { radius: 7; color: win.subtle; border.color: combo.activeFocus ? win.accent : win.line; border.width: combo.activeFocus ? 2 : 1 }
-            indicator: Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; text: "⌄"; color: win.muted; font.pixelSize: 18 }
         }
     }
     component Field: ColumnLayout {
         property string caption
         property string fieldKey
+        property alias input: fieldInput
         spacing: 6
         Layout.fillWidth: true
         Copy { text: caption; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
@@ -164,7 +162,6 @@ ApplicationWindow {
                     Accessible.name: modelData
                     enabled: !updates.state.installing && !updates.state.recovery
                     onClicked: {
-                        if (modelData === "Terminal" && accountTerminal.item) accountTerminal.item.setupGuide = false
                         win.selectedPage = modelData
                     }
                     ToolTip.visible: hovered && win.collapsed
@@ -337,8 +334,7 @@ ApplicationWindow {
                     visible: win.selectedPage === "Services"
                     Layout.fillWidth: true; implicitHeight: deviceTools.implicitHeight + 40
                     ColumnLayout { id: deviceTools; anchors.fill: parent; anchors.margins: 20; spacing: 16
-                        Choice { caption: "Your CloudStick"; Layout.fillWidth: true; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
-                        Ui.Message { theme: design; Layout.fillWidth: true; text: manager.state.hasReport ? "Last-read results only. Run a new check after reconnecting or changing the device." : "No check has run for this selection. Nothing connects automatically." }
+                        Choice { caption: "Your CloudStick"; controlName: "servicesDeviceChoice"; Layout.fillWidth: true; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
                         Flow { Layout.fillWidth: true; spacing: 10
                             Action { text: "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check("monitoring") }
                             Action { text: "Connection settings"; onClicked: win.selectedPage = "Devices" }
@@ -348,7 +344,6 @@ ApplicationWindow {
                         Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted }
                         ColumnLayout { visible: win.selectedPage === "Services"; Layout.fillWidth: true; spacing: 12
                             Copy { text: "Service readings"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: "Read the device status to check its services. To restart an active website, select Local or Tailscale and use your existing SSH key in Devices."; color: win.muted }
                             Action { objectName: "reviewWebsiteRestart"; text: "Review website restart"; enabled: !!manager.state.websiteApproval
                                 onClicked: {
                                     websiteRestart.approval = manager.state.websiteApproval
@@ -357,6 +352,12 @@ ApplicationWindow {
                                 }
                             }
                             Copy { Layout.fillWidth: true; text: manager.state.websiteResult; visible: !!text }
+                            Ui.Details {
+                                theme: design
+                                Layout.fillWidth: true
+                                title: "When can I restart the website?"
+                                Copy { Layout.fillWidth: true; text: "Read service status with a verified SSH key connection over Local or Tailscale."; color: win.muted }
+                            }
                             Action { text: "Open account setup"; onClicked: win.openAccountSetup() }
                             Repeater { model: win.data.services || []
                                 delegate: RowLayout { required property var modelData; Layout.fillWidth: true
@@ -536,12 +537,31 @@ ApplicationWindow {
                 width: wizardScroll.width - 12; spacing: 14
                 ColumnLayout {
                     visible: manager.state.step === 0; Layout.fillWidth: true; spacing: 12
-                    Copy { Layout.fillWidth: true; text: "Registration is offline. Enter an address and SSH account. Choose sign-in on Overview or Devices before an explicit check."; font.pixelSize: 14 }
-                    Action { objectName: "discoverButton"; text: "Find devices on my network"; enabled: !manager.state.busy; onClicked: manager.discover() }
-                    Copy { Layout.fillWidth: true; text: "Discovery candidates are untrusted SSH services, not confirmed Raspberry Pis. Manual entry is always available."; color: win.muted; font.pixelSize: 14 }
-                    ComboBox { id: candidate; objectName: "candidateChoice"; Layout.fillWidth: true; model: manager.state.candidates; currentIndex: -1; Accessible.name: "Untrusted SSH service candidates" }
-                    Action { text: "Use selected candidate"; enabled: !manager.state.busy && candidate.currentIndex >= 0; onClicked: manager.useCandidate(candidate.currentIndex) }
-                    Field { caption: "Device name"; fieldKey: "name" }
+                    Copy { Layout.fillWidth: true; text: "Find a device or enter its address. You’ll verify its identity before saving."; color: win.muted }
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Action { objectName: "discoverButton"; text: "Find on local network"; enabled: !manager.state.busy; onClicked: manager.discover() }
+                        Action { objectName: "discoverTailscaleButton"; text: "Find Tailscale devices"; enabled: !manager.state.busy; onClicked: manager.discoverTailscale() }
+                        Action { text: "Add manually"; quiet: true; enabled: !manager.state.busy; onClicked: deviceName.input.forceActiveFocus() }
+                        Action { objectName: "cancelDiscovery"; text: "Cancel search"; visible: manager.state.discovering; onClicked: manager.cancelDiscovery() }
+                    }
+                    Copy { Layout.fillWidth: true; text: "Local results show recently seen addresses. Discovery doesn’t test SSH."; color: win.muted; font.pixelSize: design.secondarySize }
+                    BusyIndicator { running: manager.state.discovering; visible: running; implicitWidth: 24; implicitHeight: 24 }
+                    Ui.Select {
+                        theme: design
+                        id: candidate
+                        objectName: "candidateChoice"
+                        visible: count > 0
+                        Layout.fillWidth: true
+                        model: manager.state.candidates
+                        onModelChanged: currentIndex = -1
+                        currentIndex: -1
+                        displayText: currentIndex < 0 ? "Choose an unverified device" : currentText
+                        Accessible.name: "Unverified devices"
+                    }
+                    Action { objectName: "useDiscoveryCandidate"; text: "Use selected device"; visible: candidate.count > 0; enabled: !manager.state.busy && candidate.currentIndex >= 0; onClicked: manager.useCandidate(candidate.currentIndex) }
+                    Field { id: deviceName; caption: "Device name"; fieldKey: "name" }
                     Field { caption: "Local IP address or hostname"; fieldKey: "host" }
                     Field { caption: "SSH username"; fieldKey: "username" }
                     Field { caption: "SSH port"; fieldKey: "port" }

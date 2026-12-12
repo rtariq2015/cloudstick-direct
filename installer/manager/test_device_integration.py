@@ -177,7 +177,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
         self.assertTrue(trust.is_file())
         self.assertEqual(trust.stat().st_mode & 0o777, 0o600)
         self.assertIn(synthetic_key(), trust.read_text())
-        self.assertFalse(kwargs["shell"])
+        self.assertFalse(kwargs.get("shell", False))
         if argv[-1] == __import__("ssh_connection").IDENTITY_COMMAND:
             data = IDENTITY
         elif "installation_paths" in argv[-1]:
@@ -195,7 +195,8 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
 
     def test_real_compatibility_and_monitor_dispatch(self):
         from dashboard import read_device
-        with patch("subprocess.run", side_effect=self.response):
+        with (patch("subprocess.run", side_effect=self.response),
+              patch("system_monitor.run_bounded_probe", side_effect=self.response)):
             report = self.routes.inspect("Synthetic", compatibility.inspect_remote)
             monitor = read_device(self.routes, "Synthetic", "tailscale")
         self.assertEqual(report["status"], "PRELIMINARY_COMPATIBLE")
@@ -432,13 +433,13 @@ class DevicesTkTests(StorageFixture, unittest.TestCase):
     def test_actual_monitoring_reuses_overview_values_receipt_errors_clear(self):
         self.enroll()
         self.select()
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, json.dumps(monitor_fixture()), "")):
+        with patch("system_monitor.run_bounded_probe", return_value=subprocess.CompletedProcess([], 0, json.dumps(monitor_fixture()), "")):
             self.page.buttons[2].invoke()
             self.pump()
         self.assertEqual(self.app.values[0].get(), "18.5%")
         self.assertIn("18.5%", self.page.result.get())
         self.assertIn(self.app.receipt.get(), self.page.result.get())
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 255, "", "Permission denied SECRET")):
+        with patch("system_monitor.run_bounded_probe", return_value=subprocess.CompletedProcess([], 255, "", "Permission denied SECRET")):
             self.page.buttons[2].invoke()
             self.pump()
         self.assertIn("authentication failed", self.page.result.get())

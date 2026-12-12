@@ -365,7 +365,7 @@ class EnrollmentWizard:
         self.paragraph(frame, "Enter the device address and SSH account. Choose SSH key or Password on Devices or Overview before an explicit check. Password is asked when connecting and never saved; this manager does not configure keys or unlock an SSH agent. Registration is offline and still requires independent server identity verification.")
         self.discover_button = ttk.Button(frame, text="Find local SSH services", command=self.discover)
         self.discover_button.pack(fill="x", pady=6)
-        self.paragraph(frame, "Discovery finds untrusted SSH services, not confirmed Raspberry Pis. You can always enter an address manually.")
+        self.paragraph(frame, "Local discovery shows recently seen addresses. Identify your Pi independently or enter an address manually.")
         self.candidate_tree = ttk.Treeview(frame, columns=("candidate",), show="headings", height=3, selectmode="browse")
         self.candidate_tree.heading("candidate", text="Untrusted SSH service candidates")
         self.candidate_tree.column("candidate", width=300, minwidth=100)
@@ -493,7 +493,7 @@ class EnrollmentWizard:
     def discover(self):
         if self.closed or self.app.busy:
             return
-        self.feedback.set("Looking for local SSH services. Candidates are untrusted; no SSH connection will be made.")
+        self.feedback.set("Reading the current local network’s recent addresses.")
         self.app.jobs.start(discovery.discover, self.discovery_result,
                             lambda: not self.closed and not self.app.closed)
 
@@ -502,8 +502,8 @@ class EnrollmentWizard:
         self.candidates = report.get("candidates", []) if report.get("status") == "COMPLETED" else []
         for i, candidate in enumerate(self.candidates):
             self.candidate_tree.insert("", "end", iid=str(i), values=(f"{candidate.hostname} · {candidate.address}:{candidate.port} · untrusted",))
-        self.feedback.set(("Untrusted SSH services found. Select a candidate or enter an address manually."
-                           if self.candidates else "No SSH services found. Enter an address manually.")
+        self.feedback.set(("Select an untrusted candidate or enter an address manually."
+                           if self.candidates else "No recent local addresses found. Enter an address manually.")
                           if report.get("status") == "COMPLETED" else message(report))
 
     def use_candidate(self):

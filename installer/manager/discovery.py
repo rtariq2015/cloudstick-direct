@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""Read-only local SSH service discovery.
+"""Device candidates from existing local network and Tailscale state.
 
 Discovery results are untrusted candidates.
 No automatic SSH connection or installation.
 """
 
 import ipaddress
+import json
 import re
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 
-from ssh_connection import Device, ConnectionBlocked
+from ssh_auth import run_bounded_probe
+from ssh_connection import ConnectionBlocked, Device
 
 
 AVAHI = "/usr/bin/avahi-browse"
+IP = "/usr/sbin/ip"
+TAILSCALE = "/usr/bin/tailscale"
+PRIVATE_LAN = tuple(ipaddress.IPv4Network(cidr) for cidr in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+TAILNET = ipaddress.IPv4Network("100.64.0.0/10")
 MAX_CANDIDATES = 64
 MAX_OUTPUT = 131072
 
@@ -24,6 +31,7 @@ class Candidate:
     address: str
     port: int
     verified: bool = False
+    source: str = "mdns"
 
 
 def parse_discovery(output):
@@ -117,7 +125,8 @@ def parse_discovery(output):
     )
 
 
-def discover():
+def discover_avahi():
+    """Legacy advertisement browse. The current Manager never calls this unscoped command."""
     try:
         result = subprocess.run(
             [
@@ -177,6 +186,133 @@ def discover():
     }
 
 
+def read_json(*command):
+    result = run_bounded_probe(list(command), timeout=3, output_limit=MAX_OUTPUT)
+    if result.returncode:
+        raise OSError("Local status tool returned an error")
+    return json.loads(result.stdout)
+
+
+def local_interface(routes):
+    if not isinstance(routes, list):
+        raise ValueError("Unexpected route list")
+    links = {
+        route["dev"] for route in routes
+        if isinstance(route, dict) and route.get("dst") == "default"
+        and isinstance(route.get("dev"), str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,14}", route["dev"])
+        and (Path("/sys/class/net") / route["dev"] / "device").exists()
+    }
+    return next(iter(links)) if len(links) == 1 else None
+
+
+def connected_networks(links, interface):
+    if not isinstance(links, list):
+        raise ValueError("Unexpected interface list")
+    networks = []
+    for link in links:
+        if link.get("ifname") != interface or "UP" not in link.get("flags", []):
+            continue
+        for address in link["addr_info"]:
+            if address.get("family") != "inet" or address.get("scope") != "global":
+                continue
+            network = ipaddress.IPv4Network((address["local"], address["prefixlen"]), strict=False)
+            if any(network.subnet_of(private) for private in PRIVATE_LAN):
+                networks.append(network)
+    return networks
+
+
+def neighbor_candidates(records, networks, interface):
+    if not isinstance(records, list):
+        raise ValueError("Unexpected neighbor list")
+    accepted = {}
+    for peer in records:
+        if not isinstance(peer, dict) or peer.get("dev", interface) != interface or not peer.get("lladdr"):
+            continue
+        states = peer.get("state", [])
+        if not isinstance(states, list) or not {"REACHABLE", "STALE", "DELAY", "PROBE"} & set(states):
+            continue
+        try:
+            address = ipaddress.IPv4Address(peer.get("dst"))
+        except (TypeError, ValueError):
+            continue
+        if any(address in network and address not in (network.network_address, network.broadcast_address)
+               for network in networks):
+            ip = str(address)
+            accepted[ip] = Candidate(ip, ip, 22, source="neighbor")
+    return [accepted[ip] for ip in sorted(accepted, key=ipaddress.IPv4Address)[:MAX_CANDIDATES]]
+
+
+def discover():
+    """Use the kernel's existing neighbor cache. This issues no probes or discovery traffic."""
+    try:
+        interface = local_interface(read_json(IP, "-j", "-4", "route", "show", "default"))
+        if not interface:
+            return {"status": "DISCOVERY_NO_LOCAL_LINK", "candidates": []}
+        networks = connected_networks(read_json(IP, "-j", "-4", "address", "show", "dev", interface), interface)
+        if not networks:
+            return {"status": "DISCOVERY_NO_LOCAL_LINK", "candidates": []}
+        peers = read_json(IP, "-j", "-4", "neigh", "show", "dev", interface)
+        return {"status": "COMPLETED", "candidates": neighbor_candidates(peers, networks, interface)}
+    except FileNotFoundError:
+        return {"status": "DISCOVERY_TOOL_MISSING", "candidates": []}
+    except subprocess.TimeoutExpired:
+        return {"status": "DISCOVERY_TIMEOUT", "candidates": []}
+    except OSError:
+        return {"status": "DISCOVERY_UNAVAILABLE", "candidates": []}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {"status": "INVALID_DISCOVERY_RESPONSE", "candidates": []}
+
+
+def tailscale_candidates(status):
+    if not isinstance(status, dict):
+        raise ValueError("Unexpected Tailscale status")
+    state = status.get("BackendState")
+    if state in {"NeedsLogin", "NeedsMachineAuth", "Stopped"}:
+        return {"status": "DISCOVERY_TAILSCALE_SIGN_IN", "candidates": []}
+    if state != "Running":
+        return {"status": "DISCOVERY_TAILSCALE_UNAVAILABLE", "candidates": []}
+    peers = status.get("Peer")
+    if peers is None:
+        peers = {}
+    if not isinstance(peers, dict):
+        raise ValueError("Unexpected Tailscale peers")
+    candidates = {}
+    for peer in peers.values():
+        if not isinstance(peer, dict) or not isinstance(peer.get("TailscaleIPs"), list):
+            continue
+        for value in peer["TailscaleIPs"]:
+            try:
+                address = ipaddress.IPv4Address(value)
+            except (TypeError, ValueError):
+                continue
+            if address not in TAILNET:
+                continue
+            ip = str(address)
+            name = peer.get("DNSName")
+            name = name.rstrip(".") if isinstance(name, str) else ip
+            try:
+                Device(name)
+            except ConnectionBlocked:
+                name = ip
+            candidates[ip] = Candidate(name, ip, 22, source="tailscale")
+            break
+    return {"status": "COMPLETED", "candidates": sorted(candidates.values(), key=lambda row: row.hostname)[:MAX_CANDIDATES]}
+
+
+def discover_tailscale():
+    """Read the already authenticated local daemon, without signing in or connecting to peers."""
+    try:
+        return tailscale_candidates(read_json(TAILSCALE, "status", "--json"))
+    except FileNotFoundError:
+        return {"status": "DISCOVERY_TAILSCALE_MISSING", "candidates": []}
+    except subprocess.TimeoutExpired:
+        return {"status": "DISCOVERY_TIMEOUT", "candidates": []}
+    except OSError:
+        return {"status": "DISCOVERY_TAILSCALE_UNAVAILABLE", "candidates": []}
+    except (TypeError, ValueError):
+        return {"status": "INVALID_DISCOVERY_RESPONSE", "candidates": []}
+
+
 def select_candidate(candidate, username="pi"):
     if not isinstance(candidate, Candidate):
         raise ValueError("Invalid candidate")
@@ -184,7 +320,7 @@ def select_candidate(candidate, username="pi"):
     # Returns a connection target only.
     # SSH host-key verification remains mandatory.
     return Device(
-        host=candidate.hostname,
+        host=candidate.address if candidate.source == "tailscale" else candidate.hostname,
         username=username,
         port=candidate.port,
     )

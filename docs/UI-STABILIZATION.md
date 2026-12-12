@@ -1,0 +1,42 @@
+# Preview 5 UI stabilization
+
+Preview 5 preserves the Preview 4 design and the existing Qt/PySide6 architecture. The package version is `0.7.0~rc5`. Device enrollment, administrator approval, one-use SD preparation, protected account actions and explicit backup activation continue through their existing controllers.
+
+## Confirmed dropdown defect
+
+The installed Preview 4 Terminal reproduced the blank-looking authentication menu on the laptop’s Wayland session. The control had both expected choices and light text from CloudStick’s Dark theme. Qt FluentWinUI3 painted its popup and row backgrounds with images selected from the desktop’s light scheme. The popup palette was already dark. The image backgrounds made the light options hard to read.
+
+All Manager dropdowns now use the shared CloudStick select. It uses Qt’s customizable controls for the popup and delegate, with theme-bound backgrounds, foregrounds and selection marks. The list fits the window, opens above the control when there is more space there, and scrolls when required. The captured authentication menus show both full option labels. [Qt ComboBox customization](https://doc.qt.io/qt-6/qtquickcontrols-customize.html) · [Qt popup positioning and overlay](https://doc.qt.io/qt-6/qml-qtquick-controls-popup.html)
+
+## Discovery on the laptop
+
+Avahi and its command-line tool were available. The current Wi-Fi had a default route and multicast enabled at the interface. Preview 4 only admitted IPv4 SSH advertisements reported by Avahi. Thus a reachable Pi without such an advertisement was invisible to that discovery path. Its command also had no per-interface option. The inspection could establish this coverage gap. It could not establish which advertisements either Pi sent or whether multicast was blocked between devices.
+
+**Find on local network** reads the laptop’s existing neighbor entries on a single connected private hardware-backed interface. It sends no queries to the listed devices. The actual local cache returned three to four recent addresses while inspected. The address may represent any recently seen device. **Find Tailscale devices** read eight IPv4 peers from the existing authenticated local daemon. **Add manually** moves focus to the enrollment fields. Candidate selection clears any prior identity evidence, and enrollment still requires independent host-key confirmation. A cancelled search ignores late results. Missing tooling, unavailable links or daemon, timeout, and an empty list have distinct results. [Avahi browse options](https://manpages.ubuntu.com/manpages/noble/man1/avahi-browse.1.html)
+
+Scoped live service advertisement qualification remains open. Local discovery uses the existing kernel cache. A Pi absent from that cache may still be reachable by its address or hostname. No subnet or port sweep is included. The application does not treat a listed address as evidence that SSH is enabled or that the device is a Pi.
+
+## Actual open menus and other states
+
+The menu gallery uses the real Qt application and synthetic device data. Both before and after images were captured on the laptop’s Wayland environment. The X11 captures used Xvfb at 720×600 logical pixels and 150% Qt scaling. Each gallery contains 22 open-menu captures, including a scrolled discovery menu, plus the default Account setup screen. Five additional advanced installation menus were opened in each theme.
+
+| Evidence | Actual captures |
+| --- | --- |
+| Authentication before and after | [Installed Preview 4](screenshots/preview-5/preview-4-before.png) · [Preview 5 Dark Wayland maximized](screenshots/preview-5/wayland-dark/terminalAuthentication.png) · [Preview 5 Light compact X11 150%](screenshots/preview-5/x11-light/terminalAuthentication.png) |
+| Device discovery and identity review | [Scrolled candidates](screenshots/preview-5/x11-light/candidateChoice-scrolled.png) · [Rejected identity](screenshots/preview-5/states/devices-rejected.png) · [Verification guide](screenshots/preview-5/states/device-identity-guide.png) |
+| Installation | [SD card dropdown](screenshots/preview-5/wayland-dark/sdCards.png) · [Review](screenshots/preview-5/states/installation-review.png) · [Preparing](screenshots/preview-5/states/installation-preparing.png) · [Eject](screenshots/preview-5/states/installation-eject.png) · [Boot](screenshots/preview-5/states/installation-boot.png) · [Recovery](screenshots/preview-5/states/installation-recovery-dialog.png) |
+| Account setup and Files | [Default Account setup](screenshots/preview-5/wayland-dark/account-settings-collapsed.png) · [Advanced authentication](screenshots/preview-5/wayland-dark/account-authentication.png) · [File transfer policy](screenshots/preview-5/wayland-dark/filesConflictPolicy.png) |
+| Overview, diagnostics and preferences | [Overview](screenshots/preview-5/states/overview.png) · [Diagnostics](screenshots/preview-5/states/diagnostics-needs-attention.png) · [Support preview](screenshots/preview-5/states/support-preview.png) · [Update channel](screenshots/preview-5/wayland-dark/productChannel.png) · [Appearance menu](screenshots/preview-5/x11-light/appearanceChoice.png) |
+
+## Interaction qualification
+
+- **Menus.** Real Qt controls accept mouse and keyboard input. The regression test exercises opening with synthesized Qt touch, visible options in Light and Dark, Escape, click outside, keyboard movement and Enter selection. The actual enrollment dropdown scrolled through a larger list. Physical touchscreen input was not exercised.
+- **Navigation and controls.** Walked Home, Overview, Devices, Installation, Files, Backup, Account setup, Diagnostics, Updates, Settings, Services and Terminal using disposable contexts. The existing Home destinations, historical-reading labels, multi-step installer, transfer confirmations, diagnostic report preview, update recovery and protected SSH routes retain their behavior.
+- **Terminal and account actions.** Tailscale, Filen and public-website cards now belong only to Account setup. Its connection controls start collapsed. Ordinary Terminal has more usable space and retains its existing SSH actions.
+- **Files and Services.** Active transfer progress and cancellation appear above the file panes, with a bounded scroll area for multiple jobs. The optional website restart still requires a verified eligible connection and explicit approval. Its requirements are available under details.
+- **Tests.** 178 focused Qt, WebEngine and installer cases, plus 56 discovery and device integration cases. Six Fluent cases repeated at 150% scaling. An initial legacy fixture still mocked the old subprocess entry point. The two affected read-only checks failed against synthetic targets. The fixture now intercepts the bounded probe transport, and all 38 device integration cases passed. The test-only address was absent from the local Tailscale peer list. The existing two-size browser smoke passed.
+- **Independent review.** The reviewer checked 16 source pins and seven actual captures. The scoped review accepted readability, positioning, ordinary Terminal separation, local discovery limits and retained enrollment controls. The reviewer used source and visual captures. Automated tests were run separately.
+
+## Next qualification
+
+Preview 5 is a laptop preview. Installation on the laptop needs a separate approval. Active network discovery qualification and physical touchscreen verification remain open. Filen still uses its protected native sign-in prompts. Safe remote settings changes, Pi upgrades and rollback, and a standalone desktop runtime remain on the backend roadmap.

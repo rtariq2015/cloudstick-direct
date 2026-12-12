@@ -1,6 +1,6 @@
 import subprocess
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import discovery
 
@@ -101,7 +101,7 @@ class TestDiscovery(unittest.TestCase):
             "run",
             side_effect=FileNotFoundError,
         ):
-            report = discovery.discover()
+            report = discovery.discover_avahi()
 
         self.assertEqual(
             report["status"],
@@ -116,7 +116,7 @@ class TestDiscovery(unittest.TestCase):
                 "avahi-browse", 15
             ),
         ):
-            report = discovery.discover()
+            report = discovery.discover_avahi()
 
         self.assertEqual(
             report["status"],
@@ -136,7 +136,7 @@ class TestDiscovery(unittest.TestCase):
             "run",
             return_value=result,
         ) as run:
-            report = discovery.discover()
+            report = discovery.discover_avahi()
 
         self.assertEqual(
             report["status"], "COMPLETED"
@@ -160,7 +160,7 @@ class TestDiscovery(unittest.TestCase):
             "run",
             return_value=result,
         ):
-            report = discovery.discover()
+            report = discovery.discover_avahi()
 
         self.assertEqual(
             report["status"],
@@ -196,6 +196,66 @@ class TestDiscovery(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             discovery.parse_discovery(output)
+
+
+class TestReadOnlyDiscovery(unittest.TestCase):
+    def test_local_candidates_are_on_the_single_connected_private_network(self):
+        link = {"ifname": "wlan0", "flags": ["UP"], "addr_info": [
+            {"local": "192.168.40.5", "family": "inet", "scope": "global", "prefixlen": 24},
+        ]}
+        records = [
+            {"dst": dst, "state": state, "dev": dev, "lladdr": "00:00:5e:00:53:01"}
+            for dst, state, dev in (
+                ("192.168.40.11", ["STALE"], "wlan0"),
+                ("192.168.40.12", ["FAILED"], "wlan0"),
+                ("192.168.40.13", ["REACHABLE"], "eth0"),
+                ("192.168.40.255", ["REACHABLE"], "wlan0"),
+                ("192.168.41.11", ["REACHABLE"], "wlan0"),
+                ("100.64.0.1", ["REACHABLE"], "wlan0"),
+            )
+        ]
+        with patch.object(discovery, "local_interface", return_value="wlan0"), \
+             patch.object(discovery, "read_json", side_effect=[[], [link], records]) as command:
+            report = discovery.discover()
+        self.assertEqual(report, {"status": "COMPLETED", "candidates": [
+            discovery.Candidate("192.168.40.11", "192.168.40.11", 22, source="neighbor"),
+        ]})
+        self.assertEqual(command.mock_calls, [
+            call(discovery.IP, "-j", "-4", "route", "show", "default"),
+            call(discovery.IP, "-j", "-4", "address", "show", "dev", "wlan0"),
+            call(discovery.IP, "-j", "-4", "neigh", "show", "dev", "wlan0"),
+        ])
+
+    def test_no_suitable_link_does_not_read_other_networks(self):
+        with patch.object(discovery, "local_interface", return_value=None), \
+             patch.object(discovery, "read_json", return_value=[]) as command:
+            self.assertEqual(discovery.discover()["status"], "DISCOVERY_NO_LOCAL_LINK")
+        command.assert_called_once_with(discovery.IP, "-j", "-4", "route", "show", "default")
+
+    def test_tailscale_only_returns_local_daemon_peers_as_untrusted_ipv4(self):
+        status = {"BackendState": "Running", "Self": {"TailscaleIPs": ["100.64.0.1"]}, "Peer": {
+            "remote": {"DNSName": "test.example.ts.net.", "TailscaleIPs": ["fd7a:115c:a1e0::10", "100.64.0.12"]},
+            "bad": {"TailscaleIPs": ["192.168.40.5", "8.8.8.8"]},
+        }}
+        with patch.object(discovery, "read_json", return_value=status) as command:
+            report = discovery.discover_tailscale()
+        command.assert_called_once_with(discovery.TAILSCALE, "status", "--json")
+        self.assertEqual(report["candidates"], [
+            discovery.Candidate("test.example.ts.net", "100.64.0.12", 22, source="tailscale"),
+        ])
+        self.assertEqual(discovery.select_candidate(report["candidates"][0]).host, "100.64.0.12")
+
+    def test_discovery_failures_are_distinct(self):
+        self.assertEqual(discovery.tailscale_candidates({"BackendState": "NeedsLogin"})["status"],
+                         "DISCOVERY_TAILSCALE_SIGN_IN")
+        for error, status in [
+            (FileNotFoundError(), "DISCOVERY_TAILSCALE_MISSING"),
+            (OSError(), "DISCOVERY_TAILSCALE_UNAVAILABLE"),
+            (subprocess.TimeoutExpired("tailscale", 3), "DISCOVERY_TIMEOUT"),
+            (ValueError(), "INVALID_DISCOVERY_RESPONSE"),
+        ]:
+            with self.subTest(status=status), patch.object(discovery, "read_json", side_effect=error):
+                self.assertEqual(discovery.discover_tailscale(), {"status": status, "candidates": []})
 
 
 if __name__ == "__main__":

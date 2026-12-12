@@ -2,8 +2,8 @@
 import unittest
 from unittest.mock import patch
 
-from PySide6.QtCore import QCoreApplication, QMetaObject, QObject, Qt
-from PySide6.QtGui import QGuiApplication, QColor
+from PySide6.QtCore import QCoreApplication, QMetaObject, QObject, QPoint, Qt
+from PySide6.QtGui import QColor, QGuiApplication
 from PySide6.QtQml import QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
 from PySide6.QtTest import QTest
@@ -47,6 +47,37 @@ class FluentTests(unittest.TestCase):
                        for x in range(int(point.x()*ratio), int((point.x()+label.width())*ratio))
                        for y in range(int(point.y()*ratio), int((point.y()+label.height())*ratio)))
             self.assertGreater(hits, 4, 'Foreground must actually appear in captured pixels')
+
+    def test_open_select_uses_visible_theme_and_accepts_touch_keyboard_and_mouse(self):
+        self.f.window.resize(720, 600)
+        self.f.window.setProperty("selectedPage", "Settings")
+        select = self.f.item("appearanceChoice")
+        touch = QTest.createTouchDevice()
+        for theme, background, text in (("Dark", "#222832", "#f1f4f9"), ("Light", "#ffffff", "#182230")):
+            with self.subTest(theme=theme):
+                self.f.bridge.setAppearance(theme)
+                QTest.qWait(30)
+                pos = select.mapToScene(QPoint(select.width() / 2, select.height() / 2)).toPoint()
+                QTest.touchEvent(self.f.window, touch).press(0, pos).commit()
+                QTest.touchEvent(self.f.window, touch).release(0, pos).commit()
+                QTest.qWait(40)
+                self.assertTrue(self.expression(select, "popup.visible"))
+                self.assertEqual(self.expression(select, "String(popup.background.color)"), background)
+                self.assertEqual(self.expression(select, "String(popup.contentItem.currentItem.contentItem.color)"), text)
+                QTest.keyClick(self.f.window, Qt.Key_Escape)
+                self.assertFalse(self.expression(select, "popup.visible"))
+                QTest.mouseClick(self.f.window, Qt.LeftButton, Qt.NoModifier, pos)
+                self.assertTrue(self.expression(select, "popup.visible"))
+                QTest.mouseClick(self.f.window, Qt.LeftButton, Qt.NoModifier, QPoint(180, 30))
+                self.assertFalse(self.expression(select, "popup.visible"))
+        select.forceActiveFocus()
+        QTest.keyClick(self.f.window, Qt.Key_Space)
+        self.assertTrue(self.expression(select, "popup.visible"))
+        QTest.keyClick(self.f.window, Qt.Key_Down)
+        QTest.keyClick(self.f.window, Qt.Key_Return)
+        self.assertFalse(self.expression(select, "popup.visible"))
+        self.assertEqual(self.f.bridge.state["appearance"], "Dark")
+        self.assertEqual(self.f.warnings, [])
 
     def test_compact_keyboard_focus_keeps_credentials_in_view(self):
         self.f.window.resize(720, 600)

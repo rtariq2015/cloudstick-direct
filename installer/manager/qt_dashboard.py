@@ -94,6 +94,7 @@ class ManagerBridge(QObject):
         self.preview = "Derived fingerprint: unavailable"
         self.review = ""
         self.candidates = []
+        self.discovering = False
         self.reload()
         self.timer = QTimer(self)
         self.timer.setInterval(50)
@@ -152,9 +153,20 @@ class ManagerBridge(QObject):
                                        masked=theme["purple"], unknown=theme["muted"]),
                     wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
                     preview=self.preview, review=self.review,
-                    candidates=[f"{c.hostname} · {c.address}:{c.port} · untrusted" for c in self.candidates])
+                    discovering=self.discovering,
+                    candidates=[self.candidate_label(candidate) for candidate in self.candidates])
+
+    @staticmethod
+    def candidate_label(candidate):
+        if candidate.source == "neighbor":
+            return f"{candidate.address} · Recently seen"
+        if candidate.source == "tailscale":
+            return f"{candidate.hostname} · {candidate.address}"
+        return f"{candidate.hostname} · {candidate.address}:{candidate.port}"
 
     def update_job_controls(self):
+        if not self.busy:
+            self.discovering = False
         self.changed.emit()
 
     def cancel_password(self):
@@ -512,6 +524,7 @@ class ManagerBridge(QObject):
 
     @Slot()
     def closeEnrollment(self):
+        self.discovering = False
         self.candidates = []
         self.wizard = False
         self.wizard_epoch += 1
@@ -575,30 +588,53 @@ class ManagerBridge(QObject):
 
     @Slot()
     def discover(self):
-        if self.busy or not self.wizard or self.step != 0:
+        self.start_discovery(discovery.discover, "Reading recently seen addresses on the local network…")
+
+    @Slot()
+    def discoverTailscale(self):
+        self.start_discovery(discovery.discover_tailscale, "Reading this laptop’s Tailscale device list…")
+
+    def start_discovery(self, work, status):
+        if self.closed or self.busy or not self.wizard or self.step != 0:
             return
         epoch = self.wizard_epoch
-        self.feedback = "Looking for local SSH services. Candidates are untrusted; no SSH connection."
-        self.jobs.start(discovery.discover, self.discovery_result,
+        self.candidates = []
+        self.discovering = True
+        self.feedback = status
+        self.jobs.start(work, self.discovery_result,
                         lambda: self.wizard and epoch == self.wizard_epoch and not self.closed)
+
+    @Slot()
+    def cancelDiscovery(self):
+        if self.discovering:
+            self.discovering = False
+            self.wizard_epoch += 1
+            self.feedback = "Device search cancelled."
+            self.changed.emit()
 
     def discovery_result(self, report):
         self.candidates = report.get("candidates", []) if report.get("status") == "COMPLETED" else []
-        self.feedback = ("Untrusted candidates. Select one explicitly or enter an address manually."
-                         if self.candidates else "No SSH services found. Enter an address manually.") if report.get("status") == "COMPLETED" else message(report)
+        if report.get("status") == "COMPLETED":
+            self.feedback = ("Select a candidate or add the device manually. Verify its identity before saving."
+                             if self.candidates else "No devices were found in this list. Add the device manually or try another discovery option.")
+        else:
+            self.feedback = message(report)
         self.changed.emit()
 
     @Slot(int)
     def useCandidate(self, index):
-        if self.busy or not self.wizard or not 0 <= index < len(self.candidates):
+        if self.busy or not self.wizard or self.step != 0 or not 0 <= index < len(self.candidates):
             return
         try:
-            device = discovery.select_candidate(self.candidates[index], self.form["username"])
+            candidate = self.candidates[index]
+            device = discovery.select_candidate(candidate, self.form["username"])
         except LOCAL_ERRORS:
             self.feedback = "Candidate or username invalid. Enter connection details manually."
         else:
-            self.form["host"] = device.host
-            self.form["port"] = str(device.port)
+            self.form.update(host=device.host, port=str(device.port),
+                             tailscale=candidate.address if candidate.source == "tailscale" else "",
+                             public_key="", expected="", acknowledged=False)
+            self.preview = "Derived fingerprint: unavailable"
             self.feedback = "Candidate copied · untrusted. Verify its identity independently before saving."
         self.changed.emit()
 

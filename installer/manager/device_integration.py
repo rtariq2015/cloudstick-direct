@@ -111,11 +111,15 @@ MESSAGES = {
     "COMPATIBILITY_REVIEW_REQUIRED": "Some compatibility checks need review. Installation is not authorized.",
     "MONITORING_COMPLETE": "Monitoring snapshot received. Services are shown on Overview.",
     "DIAGNOSTICS_COMPLETE": "Read-only diagnostic snapshot received. Functional tests remain separate.",
-    "DISCOVERY_TOOL_MISSING": "Local SSH discovery is unavailable because the existing discovery tool is missing. Enter an address manually.",
-    "DISCOVERY_TIMEOUT": "Local SSH discovery timed out. Enter an address manually or explicitly try again.",
+    "DISCOVERY_TOOL_MISSING": "The local network tool is unavailable. Add the device manually.",
+    "DISCOVERY_TIMEOUT": "Discovery timed out. Try again or add the device manually.",
     "DISCOVERY_ERROR": "Local SSH discovery could not run. Enter an address manually.",
-    "INVALID_DISCOVERY_RESPONSE": "Local SSH discovery returned unusable results. Enter an address manually.",
-    "DISCOVERY_UNAVAILABLE": "Local SSH discovery is unavailable. Enter an address manually.",
+    "INVALID_DISCOVERY_RESPONSE": "Discovery returned unusable results. Add the device manually.",
+    "DISCOVERY_NO_LOCAL_LINK": "No single private Wi-Fi or Ethernet connection is available for local discovery. Add the device manually.",
+    "DISCOVERY_TAILSCALE_MISSING": "Tailscale is unavailable on this laptop. Add the device manually.",
+    "DISCOVERY_TAILSCALE_UNAVAILABLE": "Tailscale device status is unavailable on this laptop. Check the Tailscale app or add the device manually.",
+    "DISCOVERY_TAILSCALE_SIGN_IN": "Open Tailscale on this laptop and check its sign-in and connection, then try again.",
+    "DISCOVERY_UNAVAILABLE": "Local network discovery is unavailable. Add the device manually.",
 }
 
 

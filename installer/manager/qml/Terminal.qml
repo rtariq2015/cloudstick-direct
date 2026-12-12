@@ -16,6 +16,7 @@ Rectangle {
     readonly property var style: workspace.shell.designTheme || fallbackTheme
     color: shell.bg
     property bool setupGuide: false
+    property bool advancedConnection: false
     property bool showSessionDetails: false
     readonly property bool guidedSession: current !== null && current.state.guided
     readonly property bool graphicalSession: current !== null && current.state.graphical
@@ -24,8 +25,10 @@ Rectangle {
     onCurrentChanged: piAdministratorPassword.clear()
     readonly property bool operationOpen: guidedSession && !current.state.canReconnect && !current.state.revoked
     readonly property bool allowAccountAction: device !== "" && controller.state.available && !controller.state.accountBusy
-    function openSetup(name, authentication) {
+    function openSetup(name, authentication, requestedRoute) {
         setupGuide = true
+        workspace.route = requestedRoute === "tailscale" ? "tailscale" : "local"
+        advancedConnection = false
         showSessionDetails = false
         // An unknown target must not silently choose the first registered Pi.
         deviceChoice.currentIndex = workspace.names.indexOf(name)
@@ -82,14 +85,21 @@ Rectangle {
             Layout.fillWidth: true; spacing: 7
             Ui.Select { theme: workspace.style;
                 id: deviceChoice; objectName: "terminalDevice"; Layout.fillWidth: true; Layout.minimumWidth: 100
-                model: workspace.names; Accessible.name: "Terminal device"
+                model: workspace.names
+                enabled: count > 0
+                displayText: currentIndex < 0 ? "Choose a saved device" : currentText
+                Accessible.name: "Terminal device"
             }
             Ui.Select { theme: workspace.style;
+                objectName: "terminalRoute"
+                visible: !workspace.setupGuide || workspace.advancedConnection
                 model: ["local", "tailscale"]; Accessible.name: "Explicit terminal route"
                 Layout.preferredWidth: 110
                 onActivated: workspace.route = currentText
             }
             Ui.Select { theme: workspace.style;
+                objectName: "terminalAuthentication"
+                visible: !workspace.setupGuide || workspace.advancedConnection
                 model: workspace.controller.state.authChoices
                 currentIndex: model.indexOf(workspace.authentication)
                 Accessible.name: "Terminal authentication"
@@ -107,8 +117,16 @@ Rectangle {
                 }
             }
         }
+        Action {
+            objectName: "accountConnectionDetails"
+            visible: workspace.setupGuide
+            quiet: true
+            text: workspace.advancedConnection ? "Hide connection settings" : "Advanced connection settings"
+            onClicked: workspace.advancedConnection = !workspace.advancedConnection
+        }
         Ui.AccountCard {
             theme: workspace.style
+            visible: workspace.setupGuide
             kind: "Devices"
             title: "Tailscale"
             description: "Secure remote access. Sign in in your laptop browser."
@@ -122,6 +140,7 @@ Rectangle {
         }
         Ui.AccountCard {
             theme: workspace.style
+            visible: workspace.setupGuide
             kind: "Backup"
             title: "Filen"
             description: "Filen uses protected sign-in prompts. Review the private folder before approving uploads."
@@ -145,6 +164,7 @@ Rectangle {
         }
         Ui.AccountCard {
             theme: workspace.style
+            visible: workspace.setupGuide
             kind: "Overview"
             title: "Public website"
             description: "Optional public HTTPS access requires separate approval."

@@ -196,6 +196,32 @@ class QtManagerTests(unittest.TestCase):
         self.bridge.openEnrollment()
         self.assertEqual(self.bridge.candidates, [])
 
+    def test_tailscale_button_requires_explicit_choice_and_cancel_discards_results(self):
+        candidate = discovery.Candidate("synthetic.example.ts.net", "100.64.0.12", 22, source="tailscale")
+        release = threading.Event()
+        self.bridge.openEnrollment()
+        with patch.object(discovery, "discover_tailscale",
+                          side_effect=lambda: (release.wait(1), {"status": "COMPLETED", "candidates": [candidate]})[1]) as search:
+            self.click("discoverTailscaleButton")
+            self.assertTrue(self.bridge.state["discovering"])
+            self.assertFalse(self.item("discoverButton").isEnabled())
+            self.click("cancelDiscovery")
+            release.set()
+            self.wait_job()
+            search.assert_called_once_with()
+        self.assertIn("cancelled", self.bridge.feedback)
+        self.assertEqual(self.bridge.candidates, [])
+        with patch.object(discovery, "discover_tailscale", return_value={"status": "COMPLETED", "candidates": [candidate]}):
+            self.click("discoverTailscaleButton")
+            self.wait_job()
+        self.assertEqual(self.bridge.form["host"], "")
+        self.bridge.acknowledge(True)
+        self.bridge.useCandidate(0)
+        self.assertEqual(self.bridge.form["host"], "100.64.0.12")
+        self.assertEqual(self.bridge.form["tailscale"], "100.64.0.12")
+        self.assertFalse(self.bridge.form["acknowledged"])
+        self.assertEqual(self.registry.names(), [])
+
     def test_actual_refresh_dispatch_once_metrics_and_service_mapping(self):
         self.enroll()
         report = validate_report(fixture())
@@ -527,6 +553,10 @@ class QtManagerTests(unittest.TestCase):
                     self.bridge.openEnrollment()
                     QTest.qWait(10)
                     wizard_scroll = self.item("enrollmentScroll")
+                    self.bridge.discovery_result({"status": "COMPLETED", "candidates": [
+                        discovery.Candidate("synthetic.local", "192.0.2.7", 22),
+                    ]})
+                    QTest.qWait(10)
                     self.assertGreater(wizard_scroll.property("contentHeight"), wizard_scroll.height())
                     last = self.item("field_tailscale")
                     last.forceActiveFocus()

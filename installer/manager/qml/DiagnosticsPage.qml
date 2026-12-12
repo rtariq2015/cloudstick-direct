@@ -82,6 +82,7 @@ ColumnLayout {
             }
             Ui.LabeledSelect {
                 theme: root.theme
+                controlName: "diagnosticsDeviceChoice"
                 caption: "Device"
                 Layout.fillWidth: true
                 Layout.maximumWidth: 360

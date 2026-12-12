@@ -206,6 +206,7 @@ ColumnLayout {
                     Copy { text: root.state.details; color: root.theme.muted; Layout.fillWidth: true }
                     Ui.LabeledSelect {
                         theme: root.theme
+                        controlName: "deviceRouteChoice"
                         caption: "Connection route"
                         Layout.fillWidth: true
                         Layout.maximumWidth: 340
@@ -215,6 +216,7 @@ ColumnLayout {
                     }
                     Ui.LabeledSelect {
                         theme: root.theme
+                        controlName: "deviceAuthChoice"
                         caption: "SSH sign-in"
                         Layout.fillWidth: true
                         Layout.maximumWidth: 340
