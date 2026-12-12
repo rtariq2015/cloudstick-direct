@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T03:41:31.983456Z — Download Save boundary and USB-role guidance
+
+Fresh postboot cloud file remains visible but automatic download has not produced a saved file: ordinary download hit save-picker handling, purpose-built browser download returned not-started. Two automated browser methods consumed; no checksum result for the new reboot fixture. Existing original-file round-trip checksum PASS remains separate. Official RaspberryPi guidance explains that a Zero2W USB data port in device/gadget mode cannot also host USB peripherals; this is consistent with owner-reported Pi-control loss, but exact peripheral wiring/type is uninspected. No USB-mode, account, backup or network changes. Interruption remains blocked by unavailable physical controls; owner manual Save is needed for the remaining independent reboot-file checksum. [Official RaspberryPi guidance](https://www.raspberrypi.com/news/usb-gadget-mode-in-raspberry-pi-os-ssh-over-usb/) supports the hardware-role explanation. Last verified publication18149ddecdbe929f2fba64a484c7f57576b7abd0; no new product source, release or hardware acceptance.
+
 ## 2026-12-12T03:31:02.564354Z — Interruption paused: physical controls unavailable
 
 The manual interruption test is paused: owner reports unavailable mouse/keyboard control while test USB is connected, so physical Wi-Fi restoration readiness is not established. Exact affected controls remain to be clarified; no hardware-role defect is diagnosed. One bounded fixed-target reachability probe received a reply; that is not backup or host-identity verification. No Wi-Fi interruption, offline fixture write, temporary privileged service or superseded automated procedure executed. Prior measured reboot autostart and fresh postboot cloud upload remain valid dated observations; fresh cloud-download checksum remains pending. Original working CloudStick untouched.
