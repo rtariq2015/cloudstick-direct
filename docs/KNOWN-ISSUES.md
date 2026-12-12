@@ -1,5 +1,10 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T00:49:07.187338Z — Candidate6 test-Pi package update verified
+
+One approved377628byte Manager upload completed with remote SHA256 readback. Owner authenticated the exact guarded update; fresh target identity and Candidate3 rollback/Candidate6 hashes passed before sudo. The bound native update/readback script exited0 after enforcing installedCandidate6 and all164 file hashes/rootownership/modes. Final terminal history is unavailable; no final stdout quotation or extra verification connection is claimed. Laptop Candidate6 remains independently verified. Running CloudStick service configuration was not changed; no Filen sign-in/upload, public Funnel or original-device action occurred. Next: native Filen prompts inside Manager with USB data disconnected, then separate confirmed synthetic backup/cloud integrity. Implementation baseline abbe80efa28d00b072f84edacca07d268d8a32ae; prior tests/review retained.
+
+
 ## 2026-12-11T22:46:55.160302Z — Actual laptop Candidate6 update verified
 
 Owner approved the reviewed update. Laptop package database reports Candidate6 installed; independent readback matches all164 package files, root ownership and modes. Installed Manager is open with the existing isolated test registry and Filen buttons. HOME and original-device registry unchanged. Terminal screen history was unavailable after exit, so no exit-code claim is made. Test-Pi update and Filen account/upload remain pending manual registered password authentication. Original working device untouched; no new service, networking, USB/image or cloud changes. Source baseline abbe80efa28d00b072f84edacca07d268d8a32ae; existing tests/review retained, no application edits or duplicate tests.

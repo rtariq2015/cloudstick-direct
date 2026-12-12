@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-11T22:46:55.160302Z",
+  "updated_at": "2026-12-12T00:49:07.187338Z",
   "development": {
-    "milestone": "Laptop Candidate6 installed and verified \u2014 test Pi update next",
-    "overall_status": "Owner approved exact reviewed update package. Laptop Candidate6 installed; all164 installed files match package hashes/root ownership/modes. Installed Manager opened with existing isolated test registry and visible Filen controls, no automatic connection. TestPi update/account/cloud operations not started; manual registered password connection next. Prior64focused/34subtests and2actual synthetic consent tests and scoped independent PASS retained; broader offscreen clipboard failure/browser-cache limitation remain.",
+    "milestone": "Candidate6 verified on laptop and test Pi \u2014 Filen sign-in next",
+    "overall_status": "Authorized reviewed Candidate6 is installed on laptop and identified fresh test Pi. Laptop independent readback matches164files; Pi bound preflight/update/readback script exited0 after all164file checks. One377628byte Manager upload reports SHA256-readback verification; old Candidate3 rollback preserved. No Filen login, cloud upload, Tailscale/Funnel reconfiguration or whole-system success claimed. Existing source tests and static independent acceptance retained; no new development or duplicate test loop.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -5985,8 +5985,8 @@
       }
     },
     "laptop_filen_onboarding": {
-      "updated_at": "2026-12-11T22:46:55.160302Z",
-      "status": "LAPTOP_CANDIDATE6_INSTALLED_VERIFIED_TEST_PI_UPDATE_PENDING",
+      "updated_at": "2026-12-12T00:49:07.187338Z",
+      "status": "LAPTOP_AND_TEST_PI_CANDIDATE6_VERIFIED_FILEN_SIGNIN_PENDING",
       "version": "0.6.0+candidate6",
       "package": {
         "sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
@@ -5995,7 +5995,7 @@
         "unchanged_original_payload_files": 47,
         "installed": true,
         "released": false,
-        "installed_scope": "Laptop only; test Pi package update/authentication/upload not started"
+        "installed_scope": "Laptop and independently identified fresh test Pi; account/cloud actions pending"
       },
       "implementation": "Manager fixed-purpose Connect Filen and Enable Filen backup actions using enrolled interactive OpenSSH; native0.3.1 prompts, no Linux command typing. Consent freezes target/route/auth. Account sign-in and cloud activation remain separately confirmed. Existing physical core/default Filen commands unchanged.",
       "research": {
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Manual registered test-Pi password connection, guarded package transfer/update/readback, then native private Filen sign-in and separately confirmed synthetic backup/cloud integrity. No public Funnel or original-device changes.",
+      "remaining": "Owner performs one guided native Filen sign-in in Manager with USB data disconnected and separate power; confirm intended account and empty dedicated cloud folder before separately approved backup activation/download integrity qualification.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6062,6 +6062,19 @@
         "pi_package_update": "not started",
         "filen_authentication_or_cloud_transfer": "not started",
         "limits": "Terminal exited but its screen history unavailable; no terminal exit-code claim. File inventory and dpkg database support installed-state conclusion."
+      },
+      "actual_test_pi_update": {
+        "observed_utc": "2026-12-12T00:49:07.187338Z",
+        "evidence_class": "Actual owner-visible enrolled test-Pi SSH update; bound native preflight/install/readback script exit0 reported by Orca terminal wait",
+        "version": "0.6.0+candidate6",
+        "exit_code": 0,
+        "package_sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
+        "preflight": "Fresh test Pi model/architecture/OS/account/name and exact Candidate3 rollback/Candidate6 package hashes checked before sudo",
+        "postconditions": "InstalledCandidate6 and all164 file hashes/rootownership/modes enforced before successful script exit",
+        "inventory_files_matched": 164,
+        "limits": "Final screen/stream unavailable after exit; conclusion uses exact guarded script and observed exit0, not a quoted final stdout or additional SSH connection. Package update only, not Filen/cloud/hardware acceptance.",
+        "runtime_service_configuration_changes": false,
+        "filen_account_or_upload_started": false
       }
     }
   },

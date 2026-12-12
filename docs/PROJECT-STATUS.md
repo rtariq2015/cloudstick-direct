@@ -3,8 +3,8 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-11T22:46:55.160302Z (UTC). **Milestone:** Laptop Candidate6 installed and verified — test Pi update next.
-**Overall status:** Owner approved exact reviewed update package. Laptop Candidate6 installed; all164 installed files match package hashes/root ownership/modes. Installed Manager opened with existing isolated test registry and visible Filen controls, no automatic connection. TestPi update/account/cloud operations not started; manual registered password connection next. Prior64focused/34subtests and2actual synthetic consent tests and scoped independent PASS retained; broader offscreen clipboard failure/browser-cache limitation remain.
+**Updated:** 2026-12-12T00:49:07.187338Z (UTC). **Milestone:** Candidate6 verified on laptop and test Pi — Filen sign-in next.
+**Overall status:** Authorized reviewed Candidate6 is installed on laptop and identified fresh test Pi. Laptop independent readback matches164files; Pi bound preflight/update/readback script exited0 after all164file checks. One377628byte Manager upload reports SHA256-readback verification; old Candidate3 rollback preserved. No Filen login, cloud upload, Tailscale/Funnel reconfiguration or whole-system success claimed. Existing source tests and static independent acceptance retained; no new development or duplicate test loop.
 
 | Status field | Evidence at this update |
 |---|---|
