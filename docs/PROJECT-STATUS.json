@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T16:25:53.718817Z",
+  "updated_at": "2026-12-12T16:42:13.693095Z",
   "development": {
-    "milestone": "Graphical Tailscale and public website setup implemented and locally tested",
-    "overall_status": "The next local Manager package includes structured, terminal-free Tailscale and public website controls, graphical-only SD authorization, and corrected password diagnostics. Preview 2 remains the public release. The earlier laptop installation is awaiting local authentication.",
+    "milestone": "GUI-first laptop test build installed and opened",
+    "overall_status": "The owner-approved GUI-first laptop build is installed and open. The separately reviewed graphical Tailscale and public website package remains a local test candidate. Preview 2 is the public release.",
     "source_version": {
       "git_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
-      "sha_semantics": "Exact published preview2 application/package source; final reporting-only commit resolves through file history/PR metadata. Installed laptop remains Candidate7; no deployed equivalence claimed.",
+      "sha_semantics": "Published Preview 2 package source remains 5c75d28. The separately installed GUI-first laptop build corresponds to draft source 473cc78. Current reviewed graphical-account draft source is 59ab3ea. These source identities do not establish deployed Pi equivalence.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e"
+      "last_verified_commit": "59ab3ea4315b31202d17b3a230cda4d7da2e0215"
     },
     "pull_requests": [
       {
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Structured account source and internal package qualified for the current draft PR. Separate deployment and full product integration items remain open."
+      "Owner can test the installed GUI-first Manager. Separate graphical-account package deployment and actual test-Pi qualification remain pending."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -979,7 +979,7 @@
     "required_owner_approvals": [
       "New preview2 laptop-only administrator installation/verification needs explicit approval; previousCandidate7 approval does not cover this new package. No Pi/SD/account/Funnel change included."
     ],
-    "next_action": "Continue with the reviewed source in draft PR #12. Complete the separately approved laptop install after local authentication, then qualify the matching Pi helper. Filen remains on the native prompts.",
+    "next_action": "The installed Manager is ready for laptop usability testing. Continue development and review remaining GUI integration. Request separate approval for any later package or Pi deployment.",
     "suggested_owner_prompt": "Approve installing CloudStick Direct0.7.0-preview.2 on my laptop only, preserving settings and verifying launch. Do not change eitherPi or SD card.",
     "pi_modified": true,
     "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
@@ -6662,7 +6662,7 @@
         "website_helper": 11,
         "offline_browser_viewports": 2
       },
-      "deployment": "None. Candidate 7 installation and separately documented historical Pi evidence are unchanged. Native Filen password/MFA remain interactive. Automatic generic service/storage repair is unavailable.",
+      "deployment": "Laptop build 0.7.0~gui1 installed and opened after owner authentication. Both private profiles passed preservation checks before launch. No new Pi qualification.",
       "review": "Fixed isolated independent read-only source review passed all 14 file pins. Reviewer found no important issue in the scoped account, diagnostics and website restart flows. Test runs are coordinator evidence.",
       "package": "Internal validation package only. Exact 213 files, 47 unchanged original payload files, inert controls and Qt imports passed. SHA-256 dc50ba4f3b7583025dd4a2148fb951b88e95b89eef97540f638faa4f37400898.",
       "scans": {
@@ -6670,6 +6670,18 @@
         "bandit_low": 5,
         "bandit_medium_high": 0,
         "note": "Five changed production Python modules. Non-clean results; no scanner certification."
+      },
+      "laptop_installation": {
+        "observed_at": "2026-12-12T16:42:13.693095Z",
+        "evidence_class": "actual owner-approved laptop package installation, installed filesystem and live local Qt window",
+        "version": "0.7.0~gui1",
+        "source_commit": "473cc784c8f41755c62c475884f4d24df52076f9",
+        "sha256": "dc50ba4f3b7583025dd4a2148fb951b88e95b89eef97540f638faa4f37400898",
+        "installation_exit": 0,
+        "verified_files": 213,
+        "saved_profiles_verified": 2,
+        "window": "Visible active Home page in FluentWinUI3. Installed launcher passed runtime check using the saved runtime.",
+        "limitations": "Later 0.7.0~gui2 package was not installed. No new Pi, SD, website, or account effect. User testing pending."
       }
     },
     "graphical_account_increment": {
@@ -6686,7 +6698,7 @@
       },
       "review": "Fixed Astra high read-only architecture review of 13 pins found the baseline password diagnostics blocker. Fixed Luna low read-only review passed the three final delta pins, including the correction and focus on the active account step. Both workers exited 0; no independent live test.",
       "scans": "40 Ruff, 28 LOW Bandit, zero MEDIUM/HIGH, selected production scope and non-clean.",
-      "limitations": "Synthetic GUI, account and PTY tests. Actual sudo, Tailscale/Funnel/Filen and Pi deployment unverified. Existing laptop Candidate7; previous gui1 authorization prompt still waiting. Separate gui2 installation approval needed."
+      "limitations": "Synthetic GUI, account and PTY tests. Actual Pi sudo, Tailscale, Funnel, Filen and Pi deployment are unverified. The earlier GUI-first laptop build is installed. The later gui2 package still needs separate deployment approval."
     }
   },
   "operational_health": {

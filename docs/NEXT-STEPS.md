@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T16:42:13.693095Z — Installed Manager ready for usability testing
+
+The GUI-first laptop build is open. Start with Home, Installation and Account setup. Any later package deployment or real account/Pi operation requires its own approval.
+
 ## 2026-12-12T16:25:07.916348Z — Graphical-account qualification and pending stages
 
 The independent architecture review and the focused correction review are complete. The reviewed source belongs in draft PR #12. Continue approved laptop installation only after its password prompt. Filen GUI authentication, first-boot progress, support preview, runtime packaging and Pi upgrade work remain. See [evidence and remaining work](GUI-INTEGRATION.md).

@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T16:42:13.693095Z — GUI-first Manager opened on the laptop
+
+The approved `0.7.0~gui1` package replaced Candidate 7 after local authentication. All 213 installed files and both saved profiles matched. The live Fluent Home window opened and the desktop shortcut runtime check passed. Reviewed source `473cc78`. The later graphical-account package was not installed.
+
 ## 2026-12-12T16:25:07.916348Z — Graphical Tailscale and public HTTPS setup
 
 Added a bounded account protocol, masked Pi administrator authorization, graphical private and public consent, official browser handoff and fixed password diagnostics. The verified local package contains 215 files and 47 unchanged original payload files. See [evidence and remaining work](GUI-INTEGRATION.md).
