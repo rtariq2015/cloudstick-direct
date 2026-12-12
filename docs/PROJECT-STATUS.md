@@ -3,14 +3,14 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-12T15:09:27.820041Z (UTC). **Milestone:** Fluent product C recovery corrections tested; final rebuilt package/delta review pending.
+**Updated:** 2026-12-12T15:15:38.089233Z (UTC). **Milestone:** Preview2 bounded GitHub asset-name correction; public end-to-end verification required.
 **Overall status:** One product identity, compatible component selection, explicit native-package updates/recovery and integrated SD/account/diagnostic workflows implemented. Current disposable tests pass; final package and fixed independent comprehensive review pending. Candidate7 remains installed; no new Pi/card/account/privileged change.
 
 | Status field | Evidence at this update |
 |---|---|
 | Latest verified project commit | `630bbe5f25533ddb08fbdfb6f84d27dedb39cc66` — Latest published increment B verified before C local source/report preparation; final review/publication pending. |
 | Current branch / PR record | `rtariq2015/cloudstick-direct-manager`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #7](https://github.com/rtariq2015/cloudstick-direct/pull/7) CLOSED / MERGED → main; [PR #6](https://github.com/rtariq2015/cloudstick-direct/pull/6) CLOSED / MERGED → main; [PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) CLOSED / MERGED → main; [PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4) CLOSED / MERGED → main; [PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3) CLOSED / MERGED → main; [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) CLOSED / MERGED → main |
-| Active tasks | Complete final rc1 package validation, bounded independent comprehensive review and authorized preview publication. |
+| Active tasks | Build/review corrected preview2, publish and independently download both actual components through productionclient. |
 | Completed tasks | Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.; Confirmed local packaged ASKPASS execution-mode defect before SSH; exact mode-only candidate3 correction built/verified with47payloads preserved.; 30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped.; Owner actual checksum output reports both checked files OK; physical tty3 photo shows inert candidate3 package unpacked and set up.; Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified. |
 | Remaining tasks | Final package/review/publication of 0.7.0-preview.1.; Separate approval for new privileged laptop/test-device deployment; no reprepare or original Pi action.; Fresh-laptop runtime deployment, actual new-preview physical/update qualification and previously deferred recovery limits remain. |
 | Source reconciliation | Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied. |

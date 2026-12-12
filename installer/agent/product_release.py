@@ -48,6 +48,12 @@ def validate_product(raw):
     return data
 
 
+def github_asset_name(filename):
+    # GitHub normalizes tilde to dot when naming uploaded release assets.
+    # The manifest and staged Debian filename retain their exact version.
+    return filename.replace('~', '.')
+
+
 def assets(data):
     values = data.get('assets')
     if type(values) is not list or not 1 <= len(values) < 100:
@@ -88,9 +94,12 @@ class ProductReleases(GitHubReleases):
         product = validate_product(raw)
         if identity['tag'] != 'v' + product['version'] or identity['prerelease'] != (product['channel'] == 'preview'):
             raise GitHubRejected('INCOMPATIBLE_RELEASE')
-        package = names.get(product['manager']['filename'])
-        if package is None or package['size'] != product['manager']['size']:
+        filename = product['manager']['filename']
+        admitted = {filename, github_asset_name(filename)}
+        candidates = [names[name] for name in admitted if name in names]
+        if len(candidates) != 1 or candidates[0]['size'] != product['manager']['size']:
             raise GitHubRejected('COMPONENT_MISSING')
+        package = candidates[0]
         core = self.resolve(product['pi_core']['release_id'])
         if core['release'] != CORE:
             raise GitHubRejected('INCOMPATIBLE_RELEASE')

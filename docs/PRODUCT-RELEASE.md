@@ -1,10 +1,12 @@
-# CloudStick Direct 0.7.0-preview.1
+# CloudStick Direct 0.7.0-preview.2
 
 This development prerelease brings the Manager, SD preparation, account helpers and release selection together. It is not a stable release or a completed fresh-hardware qualification.
 
 ## Download and open
 
-Open the [preview release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.1). The laptop package is `cloudstick-installer_0.7.0~rc1_all.deb`. Install it through the operating system's package installer after checking the release's SHA-256 information and approving administrator access. Close the Manager before a manual package update. Normal users need no publisher signing key or passphrase.
+Open the [preview release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.2). The laptop package is `cloudstick-installer_0.7.0.rc2_all.deb`. Install it through the operating system's package installer after checking the release's SHA-256 information and approving administrator access. Close the Manager before a manual package update. Normal users need no publisher signing key or passphrase.
+
+The public asset filename uses GitHub’s portable dot form; its actual Debian version is `0.7.0~rc2`. The Manager retains the canonical Debian filename while verifying identical bytes. Preview1 had a confirmed GitHub asset-name download issue and is superseded.
 
 The package currently requires an existing qualified Linux x86_64 Python3.12 environment with PySide6/Qt6.12.1. A successful launch remembers that runtime privately for subsequent launches. Fresh-laptop runtime deployment and Windows packaging are not qualified. Do not install another runtime merely to troubleshoot an unknown problem.
 

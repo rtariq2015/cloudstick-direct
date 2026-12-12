@@ -44,6 +44,27 @@ class ProductReleaseTests(unittest.TestCase):
             self.assertEqual(client.list_products('preview'),[values[1]])
             self.assertEqual(client.list_products('stable'),[values[2]])
 
+    def test_github_normalized_filename_binds_exact_asset_without_changing_manifest(self):
+        client=ProductReleases();product=fixture();raw=json.dumps(product).encode()
+        manifest=dict(name='product.manifest.json',id=10,size=len(raw),state='uploaded')
+        filename=product['manager']['filename']
+        for names,accepted in (([filename],True),([filename.replace('~','.')],True),
+                               ([filename,filename.replace('~','.')],False),
+                               (['different-package.deb'],False)):
+            with self.subTest(names=names):
+                data={'assets':[manifest]+[dict(name=name,id=20+i,size=product['manager']['size'],state='uploaded') for i,name in enumerate(names)]}
+                with (patch.object(client,'metadata',return_value=data),
+                      patch.object(client,'identity',return_value=dict(id=123,tag='v0.7.0-preview.1',prerelease=True)),
+                      patch.object(client,'fetch',return_value=raw),
+                      patch.object(client,'resolve',return_value={'release':dict(CORE)})):
+                    if accepted:
+                        result=client.resolve_product(123)
+                        self.assertEqual(result['manager_asset_id'],20)
+                        self.assertEqual(result['product']['manager']['filename'],filename)
+                        self.assertEqual(result['product']['manager']['sha256'],product['manager']['sha256'])
+                    else:
+                        with self.assertRaises(GitHubRejected):client.resolve_product(123)
+
     def test_changed_descriptor_blocks_before_package_download(self):
         client=ProductReleases()
         descriptor={'release_id':123,'product':fixture()}

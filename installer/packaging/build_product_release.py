@@ -13,7 +13,7 @@ import verify_deb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'installer/agent'))
-from product_release import CORE, DESKTOP_RUNTIME, validate_product
+from product_release import CORE, DESKTOP_RUNTIME, validate_product, github_asset_name
 from release_auth import canonical
 
 
@@ -41,7 +41,7 @@ def prepare(package, destination, *, qt_python=None):
     verify_deb.require(core.is_file() and core.stat().st_size==CORE['size']
                        and verify_deb.digest(core)==CORE['sha256'],'Original core artifact changed')
     destination.mkdir(mode=0o700)
-    artifacts={package.name:package.read_bytes(),CORE['filename']:core.read_bytes(),
+    artifacts={github_asset_name(package.name):package.read_bytes(),CORE['filename']:core.read_bytes(),
                'product.manifest.json':raw,'manager.manifest.json':canonical(release),
                'core.manifest.json':canonical(CORE)}
     for name,data in artifacts.items():

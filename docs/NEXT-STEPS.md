@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T15:15:38.089233Z — Actual GitHub download compatibility correction
+
+Preview1 published with valid bytes but GitHub normalized its asset filename; actual production download correctly stopped. Preview2 uses a strictly bound normalized asset name while preserving canonical staged identity, checksums and original core pins.31product/GitHub tests+21subtests pass. Corrected final package/review/public download pending; no new installation. Prior recovery review passed at81f2e38.
+
 ## 2026-12-12T15:09:27.820041Z — Recovery review corrections
 
 Comprehensive review found two P2 laptop update recovery defects. Exclusive per-attempt backup records and recovery operation exclusion now pass focused regressions; final rebuilt package/delta review is pending. Current33Files tests pass after bounded popup-lookup harness correction. No privileged/live change or publication yet.

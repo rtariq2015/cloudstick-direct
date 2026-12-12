@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T15:15:38.089233Z — Actual GitHub download compatibility correction
+
+Preview1 published with valid bytes but GitHub normalized its asset filename; actual production download correctly stopped. Preview2 uses a strictly bound normalized asset name while preserving canonical staged identity, checksums and original core pins.31product/GitHub tests+21subtests pass. Corrected final package/review/public download pending; no new installation. Prior recovery review passed at81f2e38.
+
 ## 2026-12-12T14:54:48.755040Z — Fluent C local implementation
 
 Added single product manifest/selection, matched first-boot account helper, explicit native updater/recovery, compact keyboard/navigation fixes and truthful completion diagnostics. Current local tests and screenshots recorded in structured status; final package/review/publication pending.
