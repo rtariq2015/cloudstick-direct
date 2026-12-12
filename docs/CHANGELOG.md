@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-12T11:21:37.712368Z — Adapter-attached USB HID not detected
+
+Actual second unprivileged observation after owner reported OTG keyboard/mouse adapter connected returned0: live DT mode otg, controller function mass storage/state configured, one enumerated USB device and zero USB HID interfaces/drivers. No USB keyboard/mouse detection is established. Native Filen backup remains active/running/enabled, restart count1; this is service metadata only. Adapter wiring/power and actual role transition cause remain unproven; configured controller state alone does not prove a laptop is still attached. No USB-mode, module, boot, network or service change performed. Both read-only observations retained; no automatic hotplug qualification or repair claimed.
+
+Next: Obtain a photo or clear physical wiring description of testPi data port, OTG adapter, hub and keyboard/mouse connections; do not expose credentials or change USB drivers/configuration. Connection-interruption test stays paused. Fresh postboot cloud download still needs owner Save for independent checksum. Last verified publication4947c6007ff816c7d2bc61f6e389afce8e4fd477; Candidate6 product code/testing unchanged, no new release, USB repair or general hardware acceptance.
+
 ## 2026-12-12T04:02:03.968586Z — Live OTG configuration measured; safe physical swap ready
 
 Actual unprivileged testPi observation with owner-confirmed laptop data cable reports live device-tree USB mode otg, mass-storage controller configured and zero USB HID interfaces. Native Filen backup remains active/running/enabled with restart count1. This shows the live configuration is dual-role, not an explicitly peripheral-only device-tree setting; it does not prove successful keyboard/mouse hotplug. Owner clarified controls failed after replacing laptop cable with OTG keyboard/mouse adapter, so simultaneous-use guidance alone did not diagnose that case. Exact known16GiB gadget was normally unmounted and verified unmounted on laptop before a physical cable swap. No Pi USB-mode, network, service or boot configuration changed. Adapter-attached observation remains pending.
