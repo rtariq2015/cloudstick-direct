@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "ui" as Ui
 
 Rectangle {
     id: root
@@ -8,6 +9,8 @@ Rectangle {
     required property var shell
     required property var controller
     required property var names
+    Ui.Theme { id: fallbackTheme; dark: root.shell.dark }
+    readonly property var style: root.shell.designTheme || fallbackTheme
     color: shell.bg
     property string route: "local"
     property string authentication: controller.state.authChoices[0]
@@ -24,27 +27,18 @@ Rectangle {
         default: return "Unverified"
         }
     }
-    component Copy: Label {
-        textFormat: Text.PlainText
-        color: root.shell.ink
-        wrapMode: Text.Wrap
-        font.pixelSize: 12
+    component Copy: Ui.Body { theme: root.style }
+    function reveal(item) {
+        var ancestor = item.parent
+        while (ancestor && ancestor !== body) ancestor = ancestor.parent
+        if (!ancestor) return
+        var point = item.mapToItem(body, 0, 0)
+        var target = body.contentY
+        if (point.y < 8) target += point.y - 8
+        else if (point.y + item.height > body.height - 8) target += point.y + item.height - body.height + 8
+        body.contentY = Math.max(0, Math.min(target, body.contentHeight - body.height))
     }
-    component Action: Button {
-        implicitHeight: 42
-        font.pixelSize: 12
-        Accessible.name: text
-        contentItem: Text {
-            text: parent.text; textFormat: Text.PlainText
-            color: parent.enabled ? root.shell.ink : root.shell.muted
-            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-            font: parent.font
-        }
-        background: Rectangle {
-            radius: 7; color: parent.down ? root.shell.tint : root.shell.surface
-            border.color: parent.activeFocus ? root.shell.accent : root.shell.line
-        }
-    }
+    component Action: Ui.Button { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this) }
     component Pane: Rectangle {
         id: pane
         objectName: side + "Pane"
@@ -69,13 +63,13 @@ Rectangle {
             }
             RowLayout {
                 Layout.fillWidth: true
-                TextField { placeholderTextColor: root.shell.muted; id: address; objectName: pane.side + "Address"; Layout.fillWidth: true; implicitHeight: 42; text: pane.paneState.path; selectByMouse: true; Accessible.name: pane.side + " directory address"; onAccepted: root.controller.navigate(pane.side, text) }
+                Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: address; objectName: pane.side + "Address"; Layout.fillWidth: true; implicitHeight: 42; text: pane.paneState.path; selectByMouse: true; Accessible.name: pane.side + " directory address"; onAccepted: root.controller.navigate(pane.side, text) }
                 Action { objectName: pane.side + "Go"; text: "Go"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, address.text) }
             }
-            TextField { placeholderTextColor: root.shell.muted; objectName: pane.side + "Filter"; Layout.fillWidth: true; implicitHeight: 42; placeholderText: "Filter filenames"; Accessible.name: pane.side + " filename filter"; onTextEdited: root.controller.setFilter(pane.side, text) }
+            Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; objectName: pane.side + "Filter"; Layout.fillWidth: true; implicitHeight: 42; placeholderText: "Filter filenames"; Accessible.name: pane.side + " filename filter"; onTextEdited: root.controller.setFilter(pane.side, text) }
             RowLayout {
                 Layout.fillWidth: true
-                ComboBox {
+                Ui.Select { theme: root.style;
                     objectName: pane.side + "Sort"; Layout.fillWidth: true; implicitHeight: 42
                     model: ["Name", "Size", "Date", "Type", "Permissions"]
                     Accessible.name: pane.side + " sort column (choose again to reverse)"
@@ -110,8 +104,8 @@ Rectangle {
                             ColumnLayout {
                                 anchors.fill: parent; spacing: 2
                                 Copy { Layout.fillWidth: true; text: row.modelData.name; elide: Text.ElideRight; wrapMode: Text.NoWrap; font.bold: true }
-                                Copy { Layout.fillWidth: true; text: row.modelData.type + " · " + row.modelData.sizeText + " · " + row.modelData.permissionsText; color: root.shell.muted; font.pixelSize: 10 }
-                                Copy { Layout.fillWidth: true; text: row.modelData.dateText; color: root.shell.muted; font.pixelSize: 10 }
+                                Copy { Layout.fillWidth: true; text: row.modelData.type + " · " + row.modelData.sizeText + " · " + row.modelData.permissionsText; color: root.shell.muted; font.pixelSize: 14 }
+                                Copy { Layout.fillWidth: true; text: row.modelData.dateText; color: root.shell.muted; font.pixelSize: 14 }
                             }
                             MouseArea {
                                 objectName: pane.side + "Entry" + row.index
@@ -127,7 +121,7 @@ Rectangle {
                 Keys.onReturnPressed: if (currentIndex >= 0 && currentIndex < count && pane.paneState.entries[currentIndex].type === "directory") root.controller.navigate(pane.side, pane.paneState.entries[currentIndex].path)
                 Copy { anchors.centerIn: parent; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; visible: !list.count; color: root.shell.muted; text: pane.paneState.loading ? "Loading…" : pane.side === "remote" && !root.viewState.ready ? "Explicitly connect to browse remote files." : "No entries. Refresh or choose a directory." }
             }
-            Copy { Layout.fillWidth: true; text: pane.side.toUpperCase() + " · " + (pane.paneState.path || "Start folder after Connect"); color: root.shell.muted; font.pixelSize: 10 }
+            Copy { Layout.fillWidth: true; text: pane.side.toUpperCase() + " · " + (pane.paneState.path || "Start folder after Connect"); color: root.shell.muted; font.pixelSize: 14 }
         }
     }
     Flickable {
@@ -144,14 +138,14 @@ Rectangle {
             Copy { Layout.fillWidth: true; text: "USB, images and application storage stay protected. Remote starts read-only. Transfers restart only on a fresh action; no resume or automatic retry."; color: root.shell.muted }
             Flow {
                 Layout.fillWidth: true; spacing: 6
-                ComboBox { id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
-                ComboBox { objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; onActivated: root.route = currentText }
-                ComboBox { objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; onActivated: root.authentication = currentText }
+                Ui.Select { theme: root.style; id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
+                Ui.Select { theme: root.style; objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; onActivated: root.route = currentText }
+                Ui.Select { theme: root.style; objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; onActivated: root.authentication = currentText }
 
                 Action { objectName: "filesDisconnect"; text: "Disconnect"; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
             }
             Copy { text: "Start folder"; font.bold: true }
-            TextField {
+            Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this);
                 id: startFolder
                 objectName: "filesStartFolder"
                 property string folderDevice: ""
@@ -184,7 +178,7 @@ Rectangle {
                 Layout.fillWidth: true; spacing: 6
                 Action { objectName: "filesUpload"; text: "Upload selected →"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.local.selection.length > 0; onClicked: root.controller.propose("upload", "", root.conflict) }
                 Action { objectName: "filesDownload"; text: "← Download selected"; enabled: root.viewState.ready && root.viewState.remote.selection.length > 0; onClicked: root.controller.propose("download", "", root.conflict) }
-                ComboBox { implicitHeight: 42; model: ["Ask on conflict", "Keep Both", "Skip", "Replace (confirm)"]; Accessible.name: "Transfer conflict policy"; onActivated: root.conflict = ["ask", "keep-both", "skip", "replace"][currentIndex] }
+                Ui.Select { theme: root.style; implicitHeight: 42; model: ["Ask on conflict", "Keep Both", "Skip", "Replace (confirm)"]; Accessible.name: "Transfer conflict policy"; onActivated: root.conflict = ["ask", "keep-both", "skip", "replace"][currentIndex] }
                 Action { objectName: "filesMkdir"; text: "New folder…"; enabled: root.viewState.ready && root.viewState.canWriteHere; onClicked: { root.mutation = "mkdir"; newName.text = ""; naming.open() } }
                 Action { objectName: "filesRename"; text: "Rename…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: { root.mutation = "rename"; newName.text = ""; naming.open() } }
                 Action { objectName: "filesDelete"; text: "Delete one entry…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: root.controller.propose("delete", "", "ask") }
@@ -215,18 +209,18 @@ Rectangle {
             Item { implicitHeight: 12 }
         }
     }
-    Dialog {
+    Ui.Dialog { theme: root.style;
         id: naming; objectName: "filesNameDialog"
         parent: Overlay.overlay; modal: true; title: root.mutation === "mkdir" ? "New remote folder" : "Rename remote selection"
         width: Math.min(500, root.shell.width - 40); height: Math.min(280, root.shell.height - 40)
         x: (parent.width - width) / 2; y: (parent.height - height) / 2
-        contentItem: TextField { placeholderTextColor: root.shell.muted; id: newName; selectByMouse: true; Accessible.name: "New remote name"; placeholderText: "Single filename or folder name" }
+        contentItem: Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: newName; selectByMouse: true; Accessible.name: "New remote name"; placeholderText: "Single filename or folder name" }
         footer: DialogButtonBox {
             Action { text: "Cancel"; DialogButtonBox.buttonRole: DialogButtonBox.RejectRole; onClicked: naming.close() }
             Action { text: "Review exact plan"; DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole; enabled: newName.text.length > 0; onClicked: { naming.close(); root.controller.propose(root.mutation, newName.text, "ask") } }
         }
     }
-    Dialog {
+    Ui.Dialog { theme: root.style;
         id: confirmation; objectName: "filesConfirmation"
         parent: Overlay.overlay; modal: true; closePolicy: Popup.CloseOnEscape
         title: "Confirm exact " + (root.viewState.plan.operation || "operation")

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "ui" as Ui
 
 Rectangle {
     id: root
@@ -23,8 +24,17 @@ Rectangle {
         }
     }
     // Presentation only: controller still owns every readiness/write/consent gate.
+    Ui.Theme { id: fallbackTheme; dark: root.shell.dark }
+    readonly property var style: root.shell.designTheme || fallbackTheme
     property int sdSection: 0
     property int lastStep: 0
+    function reveal(item) {
+        var point = item.mapToItem(body, 0, 0)
+        var target = body.contentY
+        if (point.y < 16) target += point.y - 16
+        else if (point.y + item.height > body.height - 16) target += point.y + item.height - body.height + 16
+        body.contentY = Math.max(0, Math.min(target, body.contentHeight - body.height))
+    }
     function showSdSection(section) { sdSection = section; body.contentY = 0 }
     function finishOnPi() { root.shell.openAccountSetup() }
     onViewChanged: {
@@ -49,41 +59,27 @@ Rectangle {
         }
     }
     color: shell.bg
-    component Copy: Label {
-        textFormat: Text.PlainText; wrapMode: Text.Wrap
-        color: root.shell.ink; font.pixelSize: 13
-        Layout.fillWidth: true
-    }
-    component Action: Button {
-        implicitHeight: 42; font.pixelSize: 12
-        contentItem: Text { text: parent.text; textFormat: Text.PlainText; font: parent.font
-            color: parent.enabled ? root.shell.ink : root.shell.muted
-            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-        background: Rectangle { radius: 7; color: parent.down ? root.shell.tint : root.shell.surface
-            border.color: parent.activeFocus ? root.shell.accent : root.shell.line }
-    }
-    component Input: TextField {
+    component Copy: Ui.Body { theme: root.style; Layout.fillWidth: true }
+    component Action: Ui.Button { theme: root.style }
+    component Input: Ui.Input {
+        theme: root.style
         required property string field
-        implicitHeight: 42; Layout.fillWidth: true
+        implicitHeight: 44; Layout.fillWidth: true
         text: root.view.fields[field]; enabled: !root.view.busy && !root.view.sd.locked
         color: root.shell.ink; placeholderTextColor: root.shell.muted
         selectByMouse: true
         onTextEdited: root.controller.setField(field, text)
-        background: Rectangle { color: root.shell.surface; radius: 7; border.color: root.shell.line }
+        onActiveFocusChanged: if (activeFocus) root.reveal(this)
     }
-    component Secret: TextField {
-        Layout.fillWidth: true; implicitHeight: 42; echoMode: TextInput.Password
+    component Secret: Ui.Input {
+        theme: root.style
+        Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password
         color: root.shell.ink; placeholderTextColor: root.shell.muted; selectByMouse: true
         enabled: !root.view.busy && !root.view.sd.locked
         onTextEdited: root.controller.credentialsEdited()
-        background: Rectangle { color: root.shell.surface; radius: 7; border.color: root.shell.line }
+        onActiveFocusChanged: if (activeFocus) root.reveal(this)
     }
-    component Toggle: CheckBox {
-        Layout.fillWidth: true
-        contentItem: Text { text: parent.text; textFormat: Text.PlainText; color: root.shell.ink
-            font.pixelSize: 12; leftPadding: parent.indicator.width + parent.spacing
-            verticalAlignment: Text.AlignVCenter; wrapMode: Text.Wrap }
-    }
+    component Toggle: Ui.Toggle { theme: root.style; Layout.fillWidth: true }
     Flickable {
         id: body; objectName: "installationScroll"
         anchors.fill: parent; clip: true; contentHeight: content.implicitHeight + 40
@@ -97,7 +93,7 @@ Rectangle {
                 enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
                 onClicked: root.finishOnPi() }
             Copy { visible: root.view.step === 0; text: "Installation method"; font.bold: true }
-            ComboBox {
+            Ui.Select { theme: root.style;
                 objectName: "installMethod"; visible: root.view.step === 0; Layout.fillWidth: true; implicitHeight: 46
                 model: ["SD card on this laptop (recommended)", "Existing Pi physical-console method"]
                 currentIndex: root.view.method === "sd-card" ? 0 : 1
@@ -109,8 +105,8 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: root.view.step === 0
                 Copy { text: "Package source" }
-                ComboBox {
-                    objectName: "installPackageMode"; Layout.fillWidth: true; implicitHeight: 42
+                Ui.Select { theme: root.style;
+                    objectName: "installPackageMode"; Layout.fillWidth: true; implicitHeight: 44
                     model: ["GitHub release · recommended", "Local candidate · qualification", "Advanced · signed publisher release"]
                     currentIndex: ["github-release", "local-candidate", "publisher-signature"].indexOf(root.view.mode)
                     enabled: !root.view.busy && !root.view.sd.locked
@@ -122,8 +118,8 @@ Rectangle {
                     Action { objectName: "installLoadReleases"; text: "Load releases"; enabled: !root.view.busy && !root.view.sd.locked; onClicked: root.controller.loadReleases() }
                     Copy { visible: root.view.method === "sd-card"; text: "Choose the Pi software release, not the laptop Manager version. This SD-card preparation currently accepts v0.6.0+candidate3; the laptop may have a newer Manager."; color: root.shell.muted }
                     Copy { objectName: "installReleaseState"; text: root.view.releaseState; color: root.shell.muted }
-                    ComboBox {
-                        objectName: "installReleaseSelection"; Layout.fillWidth: true; implicitHeight: 42
+                    Ui.Select { theme: root.style;
+                        objectName: "installReleaseSelection"; Layout.fillWidth: true; implicitHeight: 44
                         model: root.view.releases.map(function(r) { return r.tag + (r.name ? " · " + r.name : "") + (r.prerelease ? " · PRERELEASE" : "") })
                         currentIndex: root.view.releases.findIndex(function(r) { return r.id === root.view.releaseId })
                         displayText: currentIndex < 0 ? "Choose a published release" : currentText
@@ -170,18 +166,18 @@ Rectangle {
                 Action { objectName: "installOpenDevices"; text: "Open Devices"; onClicked: root.shell.selectedPage = "Devices" }
                 Copy { text: "Selected device: " + (root.managerBridge.state.selected || "None") }
                 Action { objectName: "installCheckDevice"; text: "Check selected device"; enabled: !root.managerBridge.state.busy && root.managerBridge.state.selection.length === 1; onClicked: root.managerBridge.check("compatibility") }
-                Copy { objectName: "installDeviceResult"; text: root.managerBridge.state.result; color: root.shell.muted; font.pixelSize: 11 }
+                Copy { objectName: "installDeviceResult"; text: root.managerBridge.state.result; color: root.shell.muted; font.pixelSize: 14 }
                 Toggle { objectName: "installFreshReviewed"; text: "I reviewed the selected device and compatibility result for this fresh Pi. This acknowledgement is not a passed check or installation approval."; checked: root.view.freshReviewed; enabled: !root.view.busy && !root.view.sd.locked; onToggled: root.controller.reviewFreshDevice(checked) }
                 Copy { text: "The protected installer will check the actual local device again. Stop if it is the working CloudStick, not fresh, unsupported, or USB is attached."; color: root.shell.muted }
             }
 
             RowLayout {
                 Layout.fillWidth: true; visible: root.view.method === "sd-card" && root.view.step > 0
-                Repeater { model: ["1 · SD card", "2 · Settings", "3 · Prepare", "4 · Boot Pi"]
+                Repeater { model: ["SD card", "Settings", "Prepare", "Boot Pi"]
                     delegate: Action {
                         required property string modelData
                         required property int index
-                        text: modelData
+                        text: modelData; emphasis: root.sdSection === index
                         enabled: !root.view.busy && (root.view.sd.locked ? index >= 2 :
                             index === 0 || (index === 1 && root.view.sd.inspected) || (index === 2 && root.view.sd.canPlan))
                         onClicked: root.showSdSection(index)
@@ -194,7 +190,7 @@ Rectangle {
                 Copy { text: "Prepare the test SD card on this laptop"; font.pixelSize: 20; font.bold: true }
                 Copy { text: "Shut down the initially set-up test Pi and move only its SD card to this Linux laptop. Existing Pi login, SSH and Wi-Fi are preserved. Do not select your working CloudStick or laptop disk. Nothing scans or connects automatically."; color: root.shell.muted }
                 Action { objectName: "sdScan"; text: "Scan cards (metadata only)"; enabled: !root.view.busy && !root.view.sd.locked; onClicked: root.controller.scanCards() }
-                ComboBox {
+                Ui.Select { theme: root.style;
                     objectName: "sdCards"; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.sd.cards.map(function(c) { return c.label + " · " + c.id })
                     currentIndex: root.view.sd.cards.findIndex(function(c) { return c.id === root.view.sd.targetId })
@@ -216,11 +212,11 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 1
-                Copy { text: "Create your CloudStick website login"; font.bold: true }
-                Copy { text: "Choose a new username and password for the CloudStick website. The different maintenance password protects repair actions. These are not your Pi, laptop, Filen or Tailscale passwords. Save them in your password manager: Manager cannot show them later. Only salted hashes are prepared; the fields clear after you click the button."; color: root.shell.muted }
-                Secret { id: sdUsername; objectName: "sdUsername"; Layout.fillWidth: true; implicitHeight: 42; echoMode: TextInput.Password; placeholderText: "New website username"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
-                Secret { id: sdPassword; objectName: "sdPassword"; Layout.fillWidth: true; implicitHeight: 42; echoMode: TextInput.Password; placeholderText: "New website password"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
-                Secret { id: sdMaintenance; objectName: "sdMaintenance"; Layout.fillWidth: true; implicitHeight: 42; echoMode: TextInput.Password; placeholderText: "Different password for maintenance / repairs"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
+                Copy { text: "Create your website login"; font.pixelSize: 19; font.bold: true }
+                Copy { text: "Choose a website login and a different password for maintenance. Save both in your password manager; CloudStick cannot show them later. These are separate from your Pi and cloud accounts."; color: root.shell.muted }
+                Secret { id: sdUsername; objectName: "sdUsername"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "New website username"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
+                Secret { id: sdPassword; objectName: "sdPassword"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "New website password"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
+                Secret { id: sdMaintenance; objectName: "sdMaintenance"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "Different password for maintenance / repairs"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
                 Action { objectName: "sdHashCredentials"; text: root.view.sd.credentialsReady ? "Local credentials ready" : "Save website login for this installation"; enabled: !root.view.busy && !root.view.sd.locked && sdUsername.text.length > 0 && sdPassword.text.length > 0 && sdMaintenance.text.length > 0; onClicked: root.controller.submitCredentials(sdUsername.text, sdPassword.text, sdMaintenance.text) }
                 Copy { text: "Preferences below apply directly to the selected test card. Filen destination is a preference only; use a separate test destination. Account sign-in, backup activation/transfer and public Funnel are separate approvals after boot."; color: root.shell.muted }
             }
@@ -238,7 +234,7 @@ Rectangle {
                 Copy { text: "Tailscale client remains a core prerequisite. Account connection and public Funnel activation require their existing separate approvals."; color: root.shell.muted }
                 Copy { text: "Operating environment" }
                 Copy { objectName: "sdPreserveMode"; visible: root.view.method === "sd-card"; text: "Keep the Pi’s current desktop/headless setup" }
-                ComboBox { objectName: "installOperatingMode"; visible: root.view.method !== "sd-card"; Layout.fillWidth: true; implicitHeight: 42
+                Ui.Select { theme: root.style; objectName: "installOperatingMode"; visible: root.view.method !== "sd-card"; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.method === "sd-card" ? ["preserve"] : ["preserve", "headless", "desktop"]; enabled: !root.view.busy && !root.view.sd.locked
                     currentIndex: model.indexOf(root.view.fields.operating_mode)
                     onActivated: root.controller.setField("operating_mode", currentText) }
@@ -274,8 +270,8 @@ Rectangle {
                 ColumnLayout {
                     Layout.fillWidth: true; visible: root.view.consoleStage.id === "configure_filen"
                     Copy { text: "After configure-filen, record which native sign-in path was used (guidance only)" }
-                    ComboBox {
-                        objectName: "installFilenSignIn"; Layout.fillWidth: true; implicitHeight: 42
+                    Ui.Select { theme: root.style;
+                        objectName: "installFilenSignIn"; Layout.fillWidth: true; implicitHeight: 44
                         model: ["Not observed yet", "Sign-in deferred · show native authentication step", "Existing credentials preserved · skip authentication", "Signed in during configuration · skip authentication"]
                         currentIndex: ["unknown", "deferred", "preserved", "signed-in"].indexOf(root.view.filenSignIn)
                         onActivated: root.controller.setFilenSignIn(["unknown", "deferred", "preserved", "signed-in"][currentIndex])

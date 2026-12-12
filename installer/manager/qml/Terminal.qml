@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "ui" as Ui
 import QtWebEngine
 import QtWebChannel
 
@@ -11,6 +12,8 @@ Rectangle {
     required property var controller
     required property var names
     readonly property bool compact: height < 650
+    Ui.Theme { id: fallbackTheme; dark: workspace.shell.dark }
+    readonly property var style: workspace.shell.designTheme || fallbackTheme
     color: shell.bg
     property bool setupGuide: false
     function openSetup(name, authentication) {
@@ -33,23 +36,8 @@ Rectangle {
     onActiveSessionChanged: focusTerminal()
     onPanesChanged: if (activeSession >= panes.length) activeSession = Math.max(0, panes.length - 1)
 
-    component Caption: Label {
-        textFormat: Text.PlainText
-        color: workspace.shell.ink
-        wrapMode: Text.WordWrap
-        font.family: "DejaVu Sans"
-        font.pixelSize: 12
-    }
-    component Action: Button {
-        property bool selected: false
-        implicitHeight: 36
-        font.pixelSize: 12
-        Accessible.name: text
-        background: Rectangle {
-            radius: 7; color: parent.down || parent.selected ? workspace.shell.tint : workspace.shell.surface
-            border.color: parent.activeFocus || parent.selected ? workspace.shell.accent : workspace.shell.line
-        }
-    }
+    component Caption: Ui.Body { theme: workspace.style }
+    component Action: Ui.Button { theme: workspace.style; property bool selected: false; emphasis: selected }
     ColumnLayout {
         anchors.fill: parent; anchors.margins: workspace.compact ? 10 : workspace.width < 750 ? 14 : 24; spacing: workspace.compact ? 5 : 9
         ScrollView {
@@ -73,16 +61,16 @@ Rectangle {
             text: "Before account setup, safely eject the virtual USB drive on your laptop, disconnect only the Pi USB DATA cable, and keep the Pi powered separately with Wi-Fi connected. If the safety check still blocks setup, stop for diagnosis. Do not bypass it." }
         RowLayout {
             Layout.fillWidth: true; spacing: 7
-            ComboBox {
+            Ui.Select { theme: workspace.style;
                 id: deviceChoice; objectName: "terminalDevice"; Layout.fillWidth: true; Layout.minimumWidth: 100
                 model: workspace.names; Accessible.name: "Terminal device"
             }
-            ComboBox {
+            Ui.Select { theme: workspace.style;
                 model: ["local", "tailscale"]; Accessible.name: "Explicit terminal route"
                 Layout.preferredWidth: 110
                 onActivated: workspace.route = currentText
             }
-            ComboBox {
+            Ui.Select { theme: workspace.style;
                 model: workspace.controller.state.authChoices
                 currentIndex: model.indexOf(workspace.authentication)
                 Accessible.name: "Terminal authentication"
@@ -262,7 +250,7 @@ Rectangle {
             }
         }
     }
-    Dialog {
+    Ui.Dialog { theme: workspace.style;
         id: filenConsent; objectName: "filenSignInConsent"
         property string device: ""
         property string route: ""
@@ -298,7 +286,7 @@ Rectangle {
     Shortcut { sequence: "F6"; enabled: workspace.visible; onActivated: deviceChoice.forceActiveFocus() }
     Shortcut { sequence: "Ctrl+Shift+C"; enabled: workspace.visible && workspace.current !== null; onActivated: workspace.current.copy() }
     Shortcut { sequence: "Ctrl+Shift+V"; enabled: workspace.visible && workspace.current !== null; onActivated: workspace.current.paste() }
-    Dialog {
+    Ui.Dialog { theme: workspace.style;
         id: pasteConfirmation
         parent: Overlay.overlay
         anchors.centerIn: parent

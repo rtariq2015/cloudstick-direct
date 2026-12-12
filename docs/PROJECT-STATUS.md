@@ -3,14 +3,14 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-12T12:11:20.147691Z (UTC). **Milestone:** Candidate7 laptop update installed, readback verified and Manager reopened.
-**Overall status:** Owner-approved laptop-only Candidate7 installation exited0; all164 installed file hashes, root ownership and modes verified. Private settings backup verified and existing test-device settings preserved. Installed Manager reopened with the new resume-after-boot entry. No Pi, account, cloud, SD-card or network operation performed. No GitHub Release or main merge.
+**Updated:** 2026-12-12T13:02:56.893237Z (UTC). **Milestone:** Fluent product increment A complete; continuing B account setup and summary.
+**Overall status:** Shared design and consistent pages passed focused production-QML/HiDPI tests; one early visual review produced4corrected findings and final source review is QUALIFIED with no material findings. Internal204-file validation package verified;47 original payloads unchanged. Installed Candidate7 and Pi remain untouched. B/C continue within owner-approved scope.
 
 | Status field | Evidence at this update |
 |---|---|
 | Latest verified project commit | `630bbe5f25533ddb08fbdfb6f84d27dedb39cc66` — Published Candidate7 usability source verified on origin development branch before this reporting commit; fixed review covers six product/test pins, not the whole historical branch. |
 | Current branch / PR record | `rtariq2015/cloudstick-direct-manager`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #7](https://github.com/rtariq2015/cloudstick-direct/pull/7) CLOSED / MERGED → main; [PR #6](https://github.com/rtariq2015/cloudstick-direct/pull/6) CLOSED / MERGED → main; [PR #5](https://github.com/rtariq2015/cloudstick-direct/pull/5) CLOSED / MERGED → main; [PR #4](https://github.com/rtariq2015/cloudstick-direct/pull/4) CLOSED / MERGED → main; [PR #3](https://github.com/rtariq2015/cloudstick-direct/pull/3) CLOSED / MERGED → main; [PR #2](https://github.com/rtariq2015/cloudstick-direct/pull/2) CLOSED / MERGED → main |
-| Active tasks | Candidate7 installed and ready on laptop; no active Pi installation or account task. |
+| Active tasks | Continue increment B:guided Tailscale, separately consented Funnel, Filen private-folder handling and truthful final summary. |
 | Completed tasks | Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.; Confirmed local packaged ASKPASS execution-mode defect before SSH; exact mode-only candidate3 correction built/verified with47payloads preserved.; 30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped.; Owner actual checksum output reports both checked files OK; physical tty3 photo shows inert candidate3 package unpacked and set up.; Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified. |
 | Remaining tasks | Guided graphical Tailscale/Funnel setup, cloud-folder creation and final diagnostic-summary automation remain pending.; Physical qualification is bounded to recorded tests; no queued-offline, mount-loss, power-loss or large-data acceptance.; Previously deferred Files dialog and broad fixture-ancestor regression limitations remain; this update does not reopen them. |
 | Source reconciliation | Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied. |
@@ -19,8 +19,8 @@
 | Outstanding defects and blockers | USB peripheral controller not enabled on fresh OS; protected boot configuration/reboot required.; Administrator/system/storage/account changes not authorized by successful compatibility or plan acknowledgements.; Native Wayland dropdown input automation unavailable; necessary human inputs remain, no further desktop plumbing loops.; Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred. |
 | Raspberry Pi modified? | **Yes** |
 | Required owner approvals | None remaining for the completed laptop-only Candidate7 update. Further privileged installs, Pi/account/cloud/network/service/storage/public-exposure operations retain their exact approval boundaries. |
-| Exact recommended next action | Use installed Manager for the existing test Pi; do not reprepare its card or repeat completed Filen sign-in. Next approved development priority is the remaining guided Tailscale/Funnel and final diagnostic-summary usability work; live operations retain separate approval. |
-| Suggested owner prompt | Continue the remaining guided account and diagnostic-summary usability work without reinstalling the existing test Pi. |
+| Exact recommended next action | Continue automatically through approved local B development/tests/review, then C release compatibility/update workflow. Stop only at genuine live/privilege/account boundaries. |
+| Suggested owner prompt | No new development approval needed; continue B and C within approved scope. |
 | Attempt budgets | Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset. |
 
 **Development status and device health are separate.**

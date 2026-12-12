@@ -513,9 +513,9 @@ def main():
         raise SystemExit("Run the manager as your regular laptop user.")
     if qt_terminal is not None:
         qt_terminal.prepare_renderer()
-    QQuickStyle.setStyle("Basic")
+    QQuickStyle.setStyle("FluentWinUI3")
     app = QGuiApplication([sys.argv[0]])
-    app.setFont(QFont("DejaVu Sans", 10))
+    app.setFont(QFont("Inter", 11))
     try:
         bridge = ManagerBridge(Registry(Path.home() / ".cloudstick-manager"))
     except LOCAL_ERRORS:

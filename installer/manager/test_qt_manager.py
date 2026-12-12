@@ -58,6 +58,8 @@ class QtManagerTests(unittest.TestCase):
         self.engine.warnings.connect(lambda items: self.warnings.extend(i.toString() for i in items))
         self.window = qt.load_window(self.engine, self.bridge)
         self.assertIsNotNone(self.window, self.warnings)
+        self.assertEqual(self.window.property("selectedPage"), "Home")
+        self.window.setProperty("selectedPage", "Overview")
         QTest.qWait(30)
         self.assertEqual(self.warnings, [])
         self.addCleanup(self.cleanup_window)
@@ -443,7 +445,9 @@ class QtManagerTests(unittest.TestCase):
         self.assertEqual(self.warnings, [])
 
     def test_navigation_placeholders_and_modal_theme_keyboard(self):
-        for page in ("Overview", "Devices", "Installation", "Files", "Terminal", "Services", "Backup", "Updates", "Diagnostics", "Settings"):
+        self.window.setProperty("advancedOpen", True)
+        QTest.qWait(30)  # Let the navigation layout settle before hit testing.
+        for page in ("Home", "Overview", "Devices", "Installation", "Files", "Terminal", "Services", "Backup", "Updates", "Diagnostics", "Settings"):
             self.click("nav" + page)
             self.assertEqual(self.window.property("selectedPage"), page)
         self.bridge.openEnrollment()

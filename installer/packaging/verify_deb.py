@@ -72,7 +72,7 @@ def source_inventory(root=ROOT):
             requirements = (len(relative.parts) == 1 and name.startswith('requirements')
                             and source.suffix in {'.txt', '.lock'})
             resource = (component == 'manager' and (
-                (relative.parts[0] == 'qml' and source.suffix in {'.qml', '.js', '.svg', '.png'})
+                (relative.parts[0] == 'qml' and (source.suffix in {'.qml', '.js', '.svg', '.png'} or relative.as_posix() == 'qml/ui/icons/LICENSE-MIT'))
                 or (relative.parts[0] == 'terminal_assets' and
                     (source.suffix in {'.html', '.css', '.js'} or
                      name in {'LICENSE', 'ASSET-MANIFEST.json'}))))

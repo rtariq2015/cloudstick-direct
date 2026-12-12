@@ -213,7 +213,8 @@ class FilesQML(unittest.TestCase):
         return item
 
     def click(self, name, modifiers=Qt.NoModifier):
-        # A new dialog's footer must finish its actual Qt layout before hit testing.
+        # Focus follows the keyboard path and reveals controls in the page scroll.
+        self.find(name).forceActiveFocus()
         QTest.qWait(60)
         for side in ('local', 'remote'):
             prefix = side + 'Entry'

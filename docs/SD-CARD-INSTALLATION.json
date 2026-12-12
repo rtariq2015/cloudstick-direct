@@ -617,7 +617,7 @@
       "limits": "No queued-offline, arbitrary outage, live mount-loss, power-loss or large-data acceptance; current device health is not inferred from dated snapshots."
     }
   },
-  "updated_at": "2026-12-12T12:11:20.147691Z",
+  "updated_at": "2026-12-12T13:02:56.893237Z",
   "installer_usability": {
     "updated_at": "2026-12-12T12:03:06.670873Z",
     "status": "CANDIDATE7_INSTALLED_AND_VERIFIED_ON_LAPTOP",
@@ -730,5 +730,101 @@
       "coderabbit": "historical draft skip only; no current-head pass",
       "pullfrog": "not invoked"
     }
+  },
+  "fluent_product": {
+    "increment_a": {
+      "updated_at": "2026-12-12T13:02:56.893237Z",
+      "status": "A_COMPLETE_LOCAL_TESTS_AND_QUALIFIED_REVIEW;B_NEXT",
+      "parent_publication": "9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630",
+      "scope": "Shared FluentWinUI3/Fluent-inspired controls, Home/navigation and consistent existing pages; no live/backend privilege changes",
+      "runtime": {
+        "qt": "6.12.1",
+        "official_style_available": true,
+        "style": "FluentWinUI3 standards; explicit Basic custom primary button",
+        "font": "existing Inter, platform fallback; no font binary redistributed"
+      },
+      "changes": [
+        "Shared typography/color/spacing/focus/controls/dialogs",
+        "Action-oriented Home; Advanced services/terminal; scrollable compact navigation",
+        "Five-stage SD wizard, consistent numbering and visible active step",
+        "Keyboard focus reveals installation and Files controls",
+        "Purpose-specific Backup/Diagnostics/Services using existing guided actions and read-only monitoring",
+        "Microsoft Fluent System Icons subset with MIT license and source hashes"
+      ],
+      "tests": {
+        "manager": 20,
+        "files": 33,
+        "wizard": 62,
+        "fluent": 4,
+        "actual_qt_account_consent": 4,
+        "hidpi_repeat": {
+          "scale": 1.5,
+          "same_fluent_cases": 4,
+          "passed": 4
+        },
+        "scope": "Synthetic transports/media; actual QML and sandboxed Qt WebEngine, no Pi/real account actions"
+      },
+      "reviews": {
+        "shared_visual": "One bounded consultation:QUALIFIED,13source/8PNG pins; all8actual captures viewed;4essential findings",
+        "corrected_findings": "Actual foreground pixel test, shared focus border, consistent numbering/current marker, supported/honest Home routes verified by coordinator",
+        "final_source": "Fixed readonly-check gpt-6-luna low, read-only approval never, actual exit0:QUALIFIED with no material source-proven regression;21pins matched; supplied evidence only; scans non-clean",
+        "current_pins": {
+          "installer/manager/qml/Files.qml": "1982d53845b76aa4d7a543047627520b8c81b9839a95ca75a1b08d27b875e413",
+          "installer/manager/qml/Installation.qml": "890a81e847f2eec5d4f30266e5086b6113dd32df35bd9f2481a37e3d07bf86bd",
+          "installer/manager/qml/Main.qml": "19f22fbc15cfedafbee4a0090fc816f23c1120f214d48782962f0b281648e854",
+          "installer/manager/qml/Terminal.qml": "a881be9ae61d11134a6f0e663daafc37dd05488c5d891c1fd537fbdf738ae793",
+          "installer/manager/qml/ui/Body.qml": "560401e8e9d161fbd113357901e54b07bf489c4c8bd77e8daab888c65ea2634b",
+          "installer/manager/qml/ui/Button.qml": "296c043db17aeb6ea9b1e8375fd7b5e1db092455a6f816ec9318e9dbae900254",
+          "installer/manager/qml/ui/Card.qml": "91e52553454bf15300674ca9ca4ad38f20bea952844edb834c07199797ea60ed",
+          "installer/manager/qml/ui/Details.qml": "9c592dae43f2a3127f8ac420e42f325167e437ebaf71b5a6eb22be2cc288b0c5",
+          "installer/manager/qml/ui/Dialog.qml": "47a2ad01831a2059241c0b5492ab8df7c5e751cfc233b0109259fa473c6fbe80",
+          "installer/manager/qml/ui/Icon.qml": "dcb36ee85db77b307fe9f34f9a9955a70b89c6fe086ed0211c767ae5cf9c6e73",
+          "installer/manager/qml/ui/Input.qml": "dc4f982fb77c5ee3eab06d6317eae9e80240ed91bab218060ed993e1f2991519",
+          "installer/manager/qml/ui/Message.qml": "02556a79ff7ee60788df44674bbc64fd46c97c510b2fc680d06a27d50d111b40",
+          "installer/manager/qml/ui/Select.qml": "2cdcdd29fec6c11e73bc7906c69d72bc3ca677abb39fcf0a82819b49a0d78a30",
+          "installer/manager/qml/ui/Theme.qml": "e618aa661361fec7e25a4872682561bd2e7b905d6331ffe545d321e9d14fc5ce",
+          "installer/manager/qml/ui/Toggle.qml": "c4858f75424d397388681cdd4cddf802f66c6b15f9363dc64c93b2524cabc580",
+          "installer/manager/qt_dashboard.py": "f459bb068c81b5014464a3ec1bf1be0b74bb3f25c7fe2ae492e6ecc6df9173ab",
+          "installer/packaging/verify_deb.py": "9694cec118d7bb2e0627bfc3cb3af465cb6712122b4bdede78b4b2d5fcd96f3a",
+          "installer/manager/test_qt_fluent.py": "9c0e7aff0337afc703f234269eedf6a0a79523f12acb1e3bc507a3ea117f01cd",
+          "installer/manager/test_qt_manager.py": "2f1ca74e69999047c633565a436c580459ff2c4f3493bf8a84f4228bc13e81a1",
+          "installer/manager/test_qt_files.py": "8cb34831d4833b63a0b519b694a996a90536bb67f3dfb0a1dc65c4841a0437ac",
+          "docs/THIRD-PARTY.md": "9ef627aed378294b8d5ed21339dacc8f1585ad31764fb980f0a0999f20e4d331"
+        }
+      },
+      "scans": {
+        "ruff_baseline": 14,
+        "ruff_current": 15,
+        "bandit_baseline": 3,
+        "bandit_current": 3,
+        "non_clean": true,
+        "errors": 0
+      },
+      "package": {
+        "internal_validation_version": "0.7.0~alpha1",
+        "sha256": "b07dd90f68f05ed6f804682d7fb8b9eaaf2e8e3d26549b50a6306535771c04f6",
+        "bytes": 389652,
+        "verified_files": 204,
+        "original_payloads_unchanged": 47,
+        "installed": false,
+        "released": false
+      },
+      "screenshots": [
+        "docs/screenshots/fluent-preview/light-1280-home.png",
+        "docs/screenshots/fluent-preview/dark-1280-home.png",
+        "docs/screenshots/fluent-preview/light-720-settings.png",
+        "docs/screenshots/fluent-preview/dark-720-settings.png"
+      ],
+      "limits": [
+        "GUI update is not installed on the laptop; Candidate7 remains installed",
+        "B graphical Tailscale/Funnel, private cloud-folder handling and final summary remain",
+        "C unified public release/update experience remains; normal SD pins unchanged",
+        "Synthetic tests and UI snapshots are not new physical acceptance; old deferred issues remain",
+        "No Pi, SD-card, credential, account, service/network modification, release or merge"
+      ],
+      "trail": "Structural Python/JS graph fresh; QML relation coverage unavailable and checked through actual Qt; optional prose absent; no duplicate learning write"
+    },
+    "increment_b": "authorized;next",
+    "increment_c": "authorized;afterB"
   }
 }

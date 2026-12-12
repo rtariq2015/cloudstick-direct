@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-12T13:02:56.893237Z — Fluent product increment A
+
+Increment A adds the shared Fluent design system, action-oriented Home, Advanced navigation and consistent existing pages. Existing actions/guards remain; unavailable update controls are identified honestly. Focused synthetic results:20Manager,33Files,62wizard,4Fluent and4actual sandboxed Qt account tests passed; the same4Fluent tests passed at150% scaling. One early visual review QUALIFIED with4essential findings, corrected and coordinator-verified; final fixed source review QUALIFIED with no material finding on21pins. Non-clean scans:Ruff15vs14baseline, Bandit3both. Local internal validation package0.7.0~alpha1 verified204files/47unchangedpayloads; not installed/released. Actual corrected Light/Dark captures are in docs/screenshots/fluent-preview. These are synthetic UI evidence, not physical acceptance. Last verified publication9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630; PR12 draft; fresh-head CI/CodeRabbit follow in metadata; Pullfrog not invoked.
+
+Next: Continue already-authorized B account/summary work, then C coherent release/update experience. No Pi, account, SD or privileged deployment is performed by A. Remaining deferred Files dialog/history/physical limitations are preserved.
+
 ## 2026-12-12T12:11:20.147691Z — Candidate7 laptop update installed and verified
 
 Owner-approved laptop-only Candidate7 update completed with dpkg exit0. All164 installed file hashes, root ownership and modes matched the verified package; private test-device settings backup and preservation passed. The installed Manager reopened and its new resume-after-boot entry was observed. Original working CloudStick and test Pi were not contacted or changed. Published application source630bbe5f25533ddb08fbdfb6f84d27dedb39cc66; PR12 remains draft; current source head has zero check runs/status contexts/current-head reviews, combined status pending, only a historical CodeRabbit draft skip. Pullfrog not invoked. No Release or merge.
