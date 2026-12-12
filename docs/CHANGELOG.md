@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-12T11:25:15.755255Z — Owner input test passed after boot with OTG adapter
+
+Owner reports the testPi returned after the approved normal restart with OTG keyboard/mouse attached, and both controls now work. This is actual owner physical input-use evidence for one boot-with-adapter case. No USB driver program, boot configuration or USB-mode change was installed; normal restart only. Earlier no-HID hotplug observation remains historical and unexplained; automatic adapter switching without reboot is not qualified. No fresh postboot HID enumeration or backup-health collection from this restart has occurred. Original working CloudStick untouched.
+
+Next: Use the now-working testPi desktop for the already authorized manual Wi-Fi off/on qualification only when owner stays present and can restore it. USB source-write stage requires laptop data cable, so resolve the physical sequence before any interruption; do not assume keyboard can remain wired while data cable occupies the same port. Fresh reboot-cloud-file checksum still pending owner Save. Last verified publication3035fcaf74e0dfd4079ed3d9d278d9d013157755; Candidate6 source/tests unchanged, no new release or general hotplug acceptance.
+
 ## 2026-12-12T11:23:53.745043Z — Approved OTG-attached restart requested
 
 Owner explicitly approved one normal testPi restart with OTG keyboard/mouse adapter attached. Exact completed-install/one-use startup unit/four bootstrap/package and active native-backup guards passed; reboot was requested and SSH ended255. Reboot completion remains unconfirmed until owner return observation and changed boot ID. No boot/driver/USB-mode/configuration change or repeat reboot. Prior adapter-attached snapshot detected zero USB HID; no repair or role-switch success claimed.
