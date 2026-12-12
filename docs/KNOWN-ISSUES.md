@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T21:29:45Z — Preview 7 enrollment qualification boundary
+
+A new Pi requires an independently confirmed fingerprint. The Connect and save workflow requires a local address and accepts an optional distinct Tailscale address. The revised flow passed disposable SSH and Qt tests. Live qualification of this build is pending. [Preview 7 qualification](UI-STABILIZATION.md#preview-7-connect-and-save)
+
 ## 2026-12-12T20:21:55Z — Preview 5 Tailscale enrollment
 
 Using a Tailscale discovery result can copy the same address into both fields. Put the Pi’s local address in the local field and its Tailscale address in the optional private field. The local correction fills only the private route and keeps validation feedback beside the button. The Qt form now saves and closes in one click after the independent identity check. These changes await release qualification.

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T21:29:45Z — Preview 7 ready for laptop qualification
+
+The published Preview 7 build uses **Connect and save** and reuses existing device entries. Preview 6 remains installed on the laptop until a separate Preview 7 installation is approved. [Preview 7 qualification](UI-STABILIZATION.md#preview-7-connect-and-save)
+
 ## 2026-12-12T21:11:27Z — Preview 6 is ready to try
 
 Open **CloudStick Direct Manager** from the app menu. Use **Devices → Add device** for a new registration, or select the saved Pi to connect. The wizard now saves and closes from its identity screen. [Installed qualification](UI-STABILIZATION.md#preview-6-installed-laptop-check)

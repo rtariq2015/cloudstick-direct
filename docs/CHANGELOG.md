@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T21:29:45Z — Published Manager Preview 7
+
+Add device now signs in and saves automatically. Known devices reuse their saved identity. New devices require independent fingerprint verification before the password prompt. [Qualification](UI-STABILIZATION.md#preview-7-connect-and-save)
+
 ## 2026-12-12T21:11:27Z — Verified Manager Preview 6 on the laptop
 
 All 230 files and both saved profiles matched. Manager opened to Devices. The installed enrollment fixture saved and closed after identity verification. [Laptop qualification](UI-STABILIZATION.md#preview-6-installed-laptop-check)

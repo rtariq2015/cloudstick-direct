@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T21:11:27Z",
+  "updated_at": "2026-12-12T21:29:45Z",
   "development": {
-    "milestone": "Preview 6 installed and verified on the laptop",
-    "overall_status": "Preview 6 is installed and open to Devices. Both Manager profiles were preserved. An installed-package test verified that Save device keeps validation errors visible and closes after saving a verified device.",
+    "milestone": "Preview 7 Connect and save published",
+    "overall_status": "Preview 7 combines connection and registration after verified SSH sign-in. Local and Tailscale entry, the native password prompt and existing device reuse passed disposal and package checks. Preview 6 remains installed on the laptop.",
     "source_version": {
-      "git_sha": "0e715fa5036b4ee53be95cb186834f0c34e91b83",
-      "sha_semantics": "Exact published Preview 6 source, matching the package verified on the laptop.",
+      "git_sha": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
+      "sha_semantics": "Published Preview 7 source. The laptop is still on the verified Preview 6 package.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
-      "last_verified_commit": "0e715fa5036b4ee53be95cb186834f0c34e91b83"
+      "last_verified_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17"
     },
     "pull_requests": [
       {
@@ -124,7 +124,8 @@
       "Published Preview 5 with shared theme-matched dropdowns, recent local and Tailscale candidates, and account actions separated from Terminal. Checked 74 Qt captures and verified the two public component downloads.",
       "Exact Preview 5 laptop-only installation and readback, both Manager profiles preserved, installed Wayland popup verification and read-only discovery with one bounded local address check.",
       "Published Preview 6 with a two-step enrollment, private-route picker correction and visible validation messages. Exact package and public downloads verified.",
-      "Verified the owner-approved Preview 6 laptop installation, preserved both Manager profiles and recovery records, and opened Devices. The installed wizard passed a save-and-close fixture."
+      "Verified the owner-approved Preview 6 laptop installation, preserved both Manager profiles and recovery records, and opened Devices. The installed wizard passed a save-and-close fixture.",
+      "Published Preview 7 Add device rework with Connect and save, independently verified first connection, and reuse of an existing saved device. Public downloads passed."
     ],
     "component_status": [
       {
@@ -243,6 +244,27 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Preview 7 Qt Manager and independently run Fluent cases",
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Preview 7 enrollment, connection routes and password fixtures",
+        "total": 36,
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Preview 7 extracted-package Qt enrollment",
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Installed Preview 6 enrollment at 720×600 and 150% scaling",
         "total": 1,
@@ -940,6 +962,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Fixed independent security and Qt visual review with bounded delta",
+        "reviewed_sha": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
+        "result": "Accepted the scoped flow. The saved-route concern was cleared against the actual schema and a successful extracted-package fixture using one pinned probe and no duplicate entry."
+      },
+      {
         "reviewer": "Independent fixed local enrollment and package read-only review",
         "reviewed_sha": "0e715fa5036b4ee53be95cb186834f0c34e91b83",
         "result": "Accepted scoped changes, two real Qt captures and seven hashes. Exact package inventory verified independently by the release build check."
@@ -1074,14 +1101,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 6 laptop installation completed under owner approval. Separate approval remains required for Pi or account operations.",
+      "Preview 7 laptop deployment and real-device enrollment require separate explicit authorization. Preview 6 laptop deployment is complete.",
       "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "Use Preview 6 on the laptop and continue the authorized graphical Filen backend work in disposable environments.",
-    "suggested_owner_prompt": "Continue the approved Filen graphical setup work using synthetic credentials.",
+    "next_action": "Verify the published Preview 7 experience on the laptop after separate installation authorization.",
+    "suggested_owner_prompt": "I approve installing the reviewed Preview 7 on my laptop and opening Manager so I can test Add device.",
     "pi_modified": false,
-    "pi_activity": "Preview 6 installation, verification and enrollment fixture ran on the laptop. The fixture used synthetic device data.",
+    "pi_activity": "Preview 7 ran synthetic enrollment and disposable loopback SSH tests. No Raspberry Pi settings or accounts were changed.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -6972,6 +6999,21 @@
           "installed_enrollment_fixture_passed": true,
           "remote_operations_performed": false
         }
+      },
+      "preview7": {
+        "verified_at": "2026-12-12T21:29:45Z",
+        "source_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
+        "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.7",
+        "package_version": "0.7.0~rc7",
+        "size_bytes": 426536,
+        "sha256": "745fde313b935ae8dadb1fd3043da997f02a177aa95e8bfb41565beb7c39cac1",
+        "verified_files": 230,
+        "preserved_payload_files": 47,
+        "verified_asset_count": 6,
+        "public_client_components_verified": 2,
+        "real_ssh_disposable_fixture": true,
+        "existing_saved_route_extracted_fixture": true,
+        "laptop_installation": "Preview 6 still installed"
       }
     }
   },
