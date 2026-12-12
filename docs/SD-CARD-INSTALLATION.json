@@ -1,6 +1,6 @@
 {
   "status": "NATIVE_FILEN_SIGNIN_BLOCKED_AT_USB_DETACHMENT",
-  "observed_report_time_utc": "2026-12-12T02:10:25.350443Z",
+  "observed_report_time_utc": "2026-12-12T02:14:43.998989Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -117,7 +117,7 @@
     "tailscale_account_sign_in": true,
     "filen_backup_transfer": false
   },
-  "remaining_essential_boundary": "Owner confirms test Pi returned, then perform the one approved pinned postboot read-only check; sign-in only if every guard passes.",
+  "remaining_essential_boundary": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
   "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
   "actual_execution": {
@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "Owner confirms test Pi returned, then perform the one approved pinned postboot read-only check; sign-in only if every guard passes.",
+    "remaining": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -394,7 +394,7 @@
       "cause": "unknown",
       "changes": false,
       "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
-      "next": "Owner confirms test Pi returned, then perform the one approved pinned postboot read-only check; sign-in only if every guard passes.",
+      "next": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
       "recovery_correction": {
         "observed_utc": "2026-12-12T02:05:39.653357Z",
         "owner_approved": true,
@@ -410,6 +410,13 @@
         "completed_reboot_commands": 1,
         "postboot": "not measured; owner return confirmation pending",
         "native_filen_retry_started": false
+      },
+      "postboot_connection": {
+        "observed_utc": "2026-12-12T02:13:41.197434Z",
+        "ssh_returncode": 255,
+        "measurement_returned": false,
+        "error": "Connection closed by host",
+        "cause": "unknown"
       }
     }
   }

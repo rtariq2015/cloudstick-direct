@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T02:14:43.998989Z — Postboot connection closed before measurement
+
+The one approved postboot read-only SSH connection closed with return255 before any measurement JSON returned. Cause is unknown; no password-error diagnosis or remote postcheck success claimed. Prior guarded reboot command completed0 and owner reported desktop returned, but changed boot ID, USB state, website and file integrity remain unmeasured. No second reboot or Filen retry. Exact unchanged read-only reconnection R4 is prepared for owner approval; prior counters retained. Last verified publicationf1f01a1af56588d6fd91aecc35079a5d30b314fc; prior implementation/tests/review unchanged. Original working device untouched.
+
 ## 2026-12-12T02:10:25.350443Z — Guarded restart command completed; postboot pending
 
 Owner approved exact R3 restart. One guarded test-Pi preflight passed: effective one-use startup unit and four bootstrap hashes, completed checkpoint/commissioning state, retained one-use claim and absence of native Filen operation verified. The normal reboot command returned0 and SSH closed. This proves the guarded command completed, not successful postboot functionality. Await owner confirmation of desktop/login return before the single read-only postcheck. No Filen retry, backup activation, second reboot or original-device action. Last verified publication820df69df1f0e38e487194c882cb9861f2deed40; prior Candidate6 tests/review unchanged, no fresh bot or full hardware acceptance.

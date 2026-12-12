@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T02:10:25.350443Z",
+  "updated_at": "2026-12-12T02:14:43.998989Z",
   "development": {
-    "milestone": "Guarded test-Pi restart command completed; postboot checks pending",
-    "overall_status": "Owner approved exact R3 restart. One guarded test-Pi preflight passed: effective one-use startup unit and four bootstrap hashes, completed checkpoint/commissioning state, retained one-use claim and absence of native Filen operation verified. The normal reboot command returned0 and SSH closed. This proves the guarded command completed, not successful postboot functionality. Await owner confirmation of desktop/login return before the single read-only postcheck. No Filen retry, backup activation, second reboot or original-device action.",
+    "milestone": "Postboot SSH connection closed; read-only reconnection approval pending",
+    "overall_status": "The one approved postboot read-only SSH connection closed with return255 before any measurement JSON returned. Cause is unknown; no password-error diagnosis or remote postcheck success claimed. Prior guarded reboot command completed0 and owner reported desktop returned, but changed boot ID, USB state, website and file integrity remain unmeasured. No second reboot or Filen retry. Exact unchanged read-only reconnection R4 is prepared for owner approval; prior counters retained.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Owner confirms test Pi returned, then perform the one approved pinned postboot read-only check; sign-in only if every guard passes."
+      "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings.",
+      "remaining": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6102,7 +6102,7 @@
       "cause": "unknown",
       "changes": false,
       "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
-      "next": "Owner confirms test Pi returned, then perform the one approved pinned postboot read-only check; sign-in only if every guard passes.",
+      "next": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
       "recovery_correction": {
         "observed_utc": "2026-12-12T02:05:39.653357Z",
         "owner_approved": true,
@@ -6118,6 +6118,13 @@
         "completed_reboot_commands": 1,
         "postboot": "not measured; owner return confirmation pending",
         "native_filen_retry_started": false
+      },
+      "postboot_connection": {
+        "observed_utc": "2026-12-12T02:13:41.197434Z",
+        "ssh_returncode": 255,
+        "measurement_returned": false,
+        "error": "Connection closed by host",
+        "cause": "unknown"
       }
     }
   },
