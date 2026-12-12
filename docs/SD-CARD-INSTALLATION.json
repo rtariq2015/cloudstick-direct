@@ -1,6 +1,6 @@
 {
-  "status": "OWNER_WIFI_CYCLE_COMPLETE_FRESH_RECONNECTION_TRANSFER_PENDING",
-  "observed_report_time_utc": "2026-12-12T11:31:12.328215Z",
+  "status": "ACTUAL_POSTRECONNECTION_CLOUD_UPLOAD_SEEN_DOWNLOAD_HASH_PENDING",
+  "observed_report_time_utc": "2026-12-12T11:40:35.738012Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -117,7 +117,7 @@
     "tailscale_account_sign_in": true,
     "filen_backup_transfer": false
   },
-  "remaining_essential_boundary": "After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery.",
+  "remaining_essential_boundary": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
   "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
   "actual_execution": {
@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery.",
+    "remaining": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -579,6 +579,19 @@
       "fresh_transfer_after_recovery": "pending",
       "new_offline_file_queued_during_outage": false,
       "remote_network_or_service_commands": 0
+    },
+    "post_reconnection_upload": {
+      "observed_utc": "2026-12-12T11:40:35.738012Z",
+      "evidence_class": "Actual local exclusive source write/readback/safe unmount plus independent authenticated cloud listing",
+      "file": "qualification/CloudStick-Offline-Test.txt",
+      "bytes": 58,
+      "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "cloud_new_object_seen": true,
+      "created_after_reconnection": true,
+      "queued_while_offline": false,
+      "manual_backup_restart_or_new_signin": false,
+      "download_checksum": "pending",
+      "optional_resource_status": "SSH255 no measurement, not retried"
     }
   }
 }

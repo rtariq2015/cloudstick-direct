@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T11:31:12.328215Z",
+  "updated_at": "2026-12-12T11:40:35.738012Z",
   "development": {
-    "milestone": "Owner Wi-Fi interruption completed; fresh post-reconnection transfer pending",
-    "overall_status": "Owner reports completion of the instructed30second testPi Wi-Fi off/on cycle with working OTG controls retained. One fixed-target reachability probe received a reply after restoration. Exact outage duration and kernel transition were not instrumented; owner observation and reachability are separate evidence classes. No coordinator Wi-Fi/service commands or additional reboot performed. Fresh post-reconnection upload is still pending, so backup recovery is not yet accepted. The laptop does not currently see the known test volume while owner OTG adapter remains attached. Original working CloudStick untouched.",
+    "milestone": "Fresh backup upload observed after temporary reconnection; final download hashes pending",
+    "overall_status": "After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery."
+      "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery.",
+      "remaining": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6231,6 +6231,19 @@
         "fresh_transfer_after_recovery": "pending",
         "new_offline_file_queued_during_outage": false,
         "remote_network_or_service_commands": 0
+      },
+      "post_reconnection_upload": {
+        "observed_utc": "2026-12-12T11:40:35.738012Z",
+        "evidence_class": "Actual local exclusive source write/readback/safe unmount plus independent authenticated cloud listing",
+        "file": "qualification/CloudStick-Offline-Test.txt",
+        "bytes": 58,
+        "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "cloud_new_object_seen": true,
+        "created_after_reconnection": true,
+        "queued_while_offline": false,
+        "manual_backup_restart_or_new_signin": false,
+        "download_checksum": "pending",
+        "optional_resource_status": "SSH255 no measurement, not retried"
       }
     },
     "usb_state_diagnosis": {

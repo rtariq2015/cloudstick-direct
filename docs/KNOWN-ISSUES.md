@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T11:40:35.738012Z — Actual fresh upload after Wi-Fi restoration observed
+
+After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.
+
+Next: Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification. Last verified publicationa0559156f3fb66431f4a0ebf56671af41f51abb6; no new Candidate6 source/tests or release, no general recovery guarantee.
+
 ## 2026-12-12T11:31:12.328215Z — Owner Wi-Fi cycle complete; fresh transfer pending
 
 Owner reports completion of the instructed30second testPi Wi-Fi off/on cycle with working OTG controls retained. One fixed-target reachability probe received a reply after restoration. Exact outage duration and kernel transition were not instrumented; owner observation and reachability are separate evidence classes. No coordinator Wi-Fi/service commands or additional reboot performed. Fresh post-reconnection upload is still pending, so backup recovery is not yet accepted. The laptop does not currently see the known test volume while owner OTG adapter remains attached. Original working CloudStick untouched.
