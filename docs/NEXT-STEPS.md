@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-12T11:23:53.745043Z — Approved OTG-attached restart requested
+
+Owner explicitly approved one normal testPi restart with OTG keyboard/mouse adapter attached. Exact completed-install/one-use startup unit/four bootstrap/package and active native-backup guards passed; reboot was requested and SSH ended255. Reboot completion remains unconfirmed until owner return observation and changed boot ID. No boot/driver/USB-mode/configuration change or repeat reboot. Prior adapter-attached snapshot detected zero USB HID; no repair or role-switch success claimed.
+
+Next: Owner confirms testPi desktop/login returned and whether keyboard/mouse respond; then one bounded unprivileged postboot role/HID and backup check. Keep OTG adapter/separate power attached. Do not repeat restart if outcome uncertain. Last verified publication157bb117e15fe1e7fffaf1bfb6c4913c0d2bc273; original working CloudStick untouched, Candidate6 product code unchanged, no new release or input-device acceptance.
+
 ## 2026-12-12T11:21:37.712368Z — Adapter-attached USB HID not detected
 
 Actual second unprivileged observation after owner reported OTG keyboard/mouse adapter connected returned0: live DT mode otg, controller function mass storage/state configured, one enumerated USB device and zero USB HID interfaces/drivers. No USB keyboard/mouse detection is established. Native Filen backup remains active/running/enabled, restart count1; this is service metadata only. Adapter wiring/power and actual role transition cause remain unproven; configured controller state alone does not prove a laptop is still attached. No USB-mode, module, boot, network or service change performed. Both read-only observations retained; no automatic hotplug qualification or repair claimed.

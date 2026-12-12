@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T11:21:37.712368Z",
+  "updated_at": "2026-12-12T11:23:53.745043Z",
   "development": {
-    "milestone": "OTG adapter observation: no USB HID detected; cause unresolved",
-    "overall_status": "Actual second unprivileged observation after owner reported OTG keyboard/mouse adapter connected returned0: live DT mode otg, controller function mass storage/state configured, one enumerated USB device and zero USB HID interfaces/drivers. No USB keyboard/mouse detection is established. Native Filen backup remains active/running/enabled, restart count1; this is service metadata only. Adapter wiring/power and actual role transition cause remain unproven; configured controller state alone does not prove a laptop is still attached. No USB-mode, module, boot, network or service change performed. Both read-only observations retained; no automatic hotplug qualification or repair claimed.",
+    "milestone": "Approved OTG-attached restart requested; postboot detection pending",
+    "overall_status": "Owner explicitly approved one normal testPi restart with OTG keyboard/mouse adapter attached. Exact completed-install/one-use startup unit/four bootstrap/package and active native-backup guards passed; reboot was requested and SSH ended255. Reboot completion remains unconfirmed until owner return observation and changed boot ID. No boot/driver/USB-mode/configuration change or repeat reboot. Prior adapter-attached snapshot detected zero USB HID; no repair or role-switch success claimed.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Obtain a photo or clear physical wiring description of testPi data port, OTG adapter, hub and keyboard/mouse connections; do not expose credentials or change USB drivers/configuration. Connection-interruption test stays paused. Fresh postboot cloud download still needs owner Save for independent checksum."
+      "Owner confirms testPi desktop/login returned and whether keyboard/mouse respond; then one bounded unprivileged postboot role/HID and backup check. Keep OTG adapter/separate power attached. Do not repeat restart if outcome uncertain."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Obtain a photo or clear physical wiring description of testPi data port, OTG adapter, hub and keyboard/mouse connections; do not expose credentials or change USB drivers/configuration. Connection-interruption test stays paused. Fresh postboot cloud download still needs owner Save for independent checksum.",
+      "remaining": "Owner confirms testPi desktop/login returned and whether keyboard/mouse respond; then one bounded unprivileged postboot role/HID and backup check. Keep OTG adapter/separate power attached. Do not repeat restart if outcome uncertain.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6200,6 +6200,15 @@
           "hid_driver_names": [],
           "cause": "unknown; wiring/type/power not physically inspected",
           "changes": false
+        },
+        "adapter_reboot": {
+          "observed_utc": "2026-12-12T11:23:10.569889Z",
+          "owner_approved": true,
+          "preflight": "PASS",
+          "reboots_requested": 1,
+          "ssh_returncode": 255,
+          "postboot_completion": "unconfirmed",
+          "configuration_changes": false
         }
       }
     },
