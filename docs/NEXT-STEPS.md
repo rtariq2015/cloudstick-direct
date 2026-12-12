@@ -1,5 +1,14 @@
 # Next steps and priorities
 
+## 2026-12-12T13:30:09.877831Z — Fluent product increment B
+
+Implemented fixed laptop-guided Tailscale connection, native private Filen folder creation/check and separately consented public HTTPS setup. Existing account/history preservation, pinned binary/SSH checks, USB detachment and one-use recovery gates remain. Corrected the source-proven local-only website-origin mismatch without weakening strict origin equality. Initial fixed architecture review found one P2 console bypass of incomplete origin recovery; correction1/2 now guards both console and SSH. Final fixed read-only review PASS on18pins, no important source-proven regression.
+
+Selected-device diagnostics now distinguish real local HTTP/mount/account observations, service readings, unavailable and not-tested functions. Sanitized private support export excludes names, addresses, credentials, logs and file contents. Focused disposable results:39setup+13subtests;24diagnostics/monitor+13subtests;23terminal;20QtManager;5Fluent;2actual sandboxed Qt account tests PASS. Internal207-file alpha2 package verified47unchangedpayloads, not installed/released; final extra navigation button is subsequent source. Non-clean Ruff48/Bandit39 on broader scope; no scan certification. Last verified publication d3cf383c70cf241241076a35e95e50cc6258624e. PR12 draft; fresh-head feedback collected after publication. Pullfrog not invoked. Installed Candidate7 and both Pis unchanged.
+
+Next: Continue authorized C coherent compatibility selection, release/update experience, final package and comprehensive review. Account helpers are not deployed by this source milestone. No live public access, cloud operation, SD preparation or privilege is performed.
+
+
 ## 2026-12-12T13:02:56.893237Z — Fluent product increment A
 
 Increment A adds the shared Fluent design system, action-oriented Home, Advanced navigation and consistent existing pages. Existing actions/guards remain; unavailable update controls are identified honestly. Focused synthetic results:20Manager,33Files,62wizard,4Fluent and4actual sandboxed Qt account tests passed; the same4Fluent tests passed at150% scaling. One early visual review QUALIFIED with4essential findings, corrected and coordinator-verified; final fixed source review QUALIFIED with no material finding on21pins. Non-clean scans:Ruff15vs14baseline, Bandit3both. Local internal validation package0.7.0~alpha1 verified204files/47unchangedpayloads; not installed/released. Actual corrected Light/Dark captures are in docs/screenshots/fluent-preview. These are synthetic UI evidence, not physical acceptance. Last verified publication9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630; PR12 draft; fresh-head CI/CodeRabbit follow in metadata; Pullfrog not invoked.

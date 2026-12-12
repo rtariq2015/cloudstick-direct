@@ -276,7 +276,7 @@ def require_matching_installed_origin(origin, record):
         )
 
 
-def verify_installed_origin(origin):
+def load_installed_record():
     import os
     import stat
     from pathlib import Path
@@ -321,10 +321,14 @@ def verify_installed_origin(origin):
 
         record = json.load(handle)
 
-    require_matching_installed_origin(origin, record)
+    return record
 
 
-def activate_funnel():
+def verify_installed_origin(origin):
+    require_matching_installed_origin(origin, load_installed_record())
+
+
+def activate_funnel(*, via_ssh=False):
     import os
     import sys
     import time
@@ -356,11 +360,17 @@ def activate_funnel():
         )
 
     verify_trusted_tree()
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=True) if via_ssh else verify_local_installation()
     require_empty_routes()
 
     origin = verified_origin(read_status())
-    verify_installed_origin(origin)
+    prepare_address = False
+    from website_origin import check_prior_change
+    check_prior_change()
+    if via_ssh:
+        prepare_address = load_installed_record().get("origin") == "https://cloudstick.invalid"
+    if not prepare_address:
+        verify_installed_origin(origin)
 
     verify_protected_website(
         "http://127.0.0.1:8091"
@@ -374,6 +384,9 @@ def activate_funnel():
     print("Website authentication remains required.")
     print("Use synthetic test files only.")
     print("Funnel can persist after reboot.")
+    if prepare_address:
+        print("This also configures the website HTTPS address and restarts only the website.")
+        print("Original website/guardian files and installation record are backed up for recovery.")
 
     if input(
         "Type ENABLE-PUBLIC-TEST-WEBSITE: "
@@ -382,8 +395,12 @@ def activate_funnel():
             "Public exposure not authorized"
         )
 
-    verify_local_installation()
+    verify_local_installation(ssh_account_setup=True) if via_ssh else verify_local_installation()
     require_empty_routes()
+    if prepare_address:
+        from website_origin import configure_origin
+        configure_origin(origin)
+        verify_installed_origin(origin)
 
     if verified_origin(read_status()) != origin:
         raise TailscaleActivationBlocked(

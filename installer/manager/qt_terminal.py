@@ -412,6 +412,18 @@ class TerminalController(QObject):
     def enableFilenBackup(self, name, route, authentication):
         self._connect(name, route, authentication, purpose='filen-backup')
 
+    @Slot(str, str, str)
+    def connectTailscale(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='tailscale-signin')
+
+    @Slot(str, str, str)
+    def prepareFilenFolder(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='filen-folder')
+
+    @Slot(str, str, str)
+    def enablePublicWebsite(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='public-website')
+
     def _connect(self, name, route, authentication, *, purpose='shell'):
         if self.closed or not self.available:
             return
@@ -441,6 +453,12 @@ class TerminalController(QObject):
                                 'Filen backup: verify the displayed source and destination before approving uploads. '
                                 'An active service does not prove a completed backup.'
                                 if purpose == 'filen-backup' else
+                                'Tailscale: open the private official login link in your laptop browser. Existing connected accounts are preserved. Public access remains separate.'
+                                if purpose == 'tailscale-signin' else
+                                'Filen folder: check the intended account and installed destination in the private session. No upload is enabled.'
+                                if purpose == 'filen-folder' else
+                                'Public website: separate internet-exposure approval and existing website-origin/authentication guards are required.'
+                                if purpose == 'public-website' else
                                 'Interactive account shell. Commands you type can change this device.')
             except (OSError, ValueError, RuntimeError, sqlite3.Error):
                 if session is not None:

@@ -29,6 +29,14 @@ Rectangle {
     property string authentication: controller.state.authChoices[0]
     readonly property var panes: controller.sessions
     readonly property var current: activeSession >= 0 && activeSession < panes.length ? panes[activeSession] : null
+    function requestAccount(kind, backup) {
+        filenConsent.device = workspace.device
+        filenConsent.route = workspace.route
+        filenConsent.authentication = workspace.authentication
+        filenConsent.kind = kind
+        filenConsent.backup = backup
+        filenConsent.open()
+    }
     function focusTerminal() {
         const item = views.itemAt(activeSession)
         if (item && visible) item.focusTerminal()
@@ -53,8 +61,9 @@ Rectangle {
             color: workspace.shell.muted
         }
         Caption { objectName: "accountSetupGuide"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
-            text: "1 · Choose and verify your TEST Pi below. If it is missing, register it in Devices and verify its SSH fingerprint first.\n2 · Connect Filen, complete sign-in, then Enable Filen backup. These buttons open the existing guided prompts; no Linux command typing is needed.\n3 · Verify a synthetic file reaches the intended cloud folder, download it and compare it. Service status alone is not a backup test." }
+            text: "Choose your verified test Pi. Connect Tailscale, then Filen. Confirm the private backup folder before enabling uploads. Each action opens guided prompts on your laptop; no Linux commands are needed. Existing connections should be preserved, not signed in again." }
         Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.panes.length; text: "Find / verify my Pi in Devices"; onClicked: workspace.shell.selectedPage = "Devices" }
+        Action { visible: workspace.setupGuide; text: "Review setup results"; onClicked: workspace.shell.selectedPage = "Diagnostics" }
         Caption { objectName: "accountPasswordHelp"; Layout.fillWidth: true; visible: workspace.setupGuide
             text: workspace.panes.length ? "Enter passwords in the session below. SSH / sudo = Pi password; Filen = cloud account. Type lowercase yes when asked." : "SSH password and [sudo] password: your Pi login password. Email/password/MFA: your Filen account. Password typing may show no characters. Sign-in does not enable uploads. At a yes prompt, type lowercase yes. If a session fails, stop and read the result; do not keep retrying." }
         Caption { objectName: "accountUsbHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
@@ -89,12 +98,18 @@ Rectangle {
             }
         }
         Action {
+            objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
+            enabled: workspace.device !== "" && workspace.controller.state.available
+            onClicked: workspace.requestAccount("tailscale", false)
+        }
+        Action {
             objectName: "terminalFilenSignIn"; text: "Connect Filen"
             enabled: workspace.device !== "" && workspace.controller.state.available
             onClicked: {
                 filenConsent.device = workspace.device
                 filenConsent.route = workspace.route
                 filenConsent.authentication = workspace.authentication
+                filenConsent.kind = "filen"
                 filenConsent.backup = false
                 filenConsent.open()
             }
@@ -106,12 +121,23 @@ Rectangle {
                 filenConsent.device = workspace.device
                 filenConsent.route = workspace.route
                 filenConsent.authentication = workspace.authentication
+                filenConsent.kind = "filen"
                 filenConsent.backup = true
                 filenConsent.open()
             }
         }
+        Action {
+            objectName: "terminalFilenFolder"; text: "Create / check private backup folder"
+            enabled: workspace.device !== "" && workspace.controller.state.available
+            onClicked: workspace.requestAccount("folder", false)
+        }
+        Action {
+            objectName: "terminalPublicWebsite"; text: "Optional · publish password-protected website"
+            enabled: workspace.device !== "" && workspace.controller.state.available
+            onClicked: workspace.requestAccount("public", false)
+        }
         Caption { objectName: "accountRemoteAccessHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Tailscale: use your laptop browser for the Pi's authorization link; the Pi does not need a browser. Private Tailscale access and a public website (Funnel) are separate. This version has guided Filen buttons; graphical Tailscale/Funnel setup and automatic cloud-folder creation are not implemented here." }
+            text: "Use the laptop browser for the Tailscale sign-in link. Public website access is optional and separately approved; the maintenance port is never published. For Filen, choose the destination during SD preparation, confirm the private folder here, then enable backup. Existing account credentials and synchronization history are preserved. Updated compatible Pi helpers are required; an unsupported-helper error must not be bypassed." }
         Action { objectName: "accountSetupOverview"; visible: workspace.setupGuide && !workspace.panes.length
             text: "Open Overview · select the same Pi to check it"; onClicked: workspace.shell.selectedPage = "Overview" }
         Action { objectName: "accountAdvancedTerminal"; visible: workspace.setupGuide && !workspace.panes.length
@@ -256,7 +282,8 @@ Rectangle {
         property string route: ""
         property string authentication: ""
         property bool backup: false
-        title: (backup ? "Enable Filen backup on " : "Connect Filen on ") + device
+        property string kind: "filen"
+        title: (kind === "tailscale" ? "Connect Tailscale on " : kind === "folder" ? "Private backup folder on " : kind === "public" ? "Publish website on " : backup ? "Enable Filen backup on " : "Connect Filen on ") + device
         modal: true; anchors.centerIn: parent
         width: Math.min(520, workspace.width - 30)
         contentWidth: width - leftPadding - rightPadding
@@ -265,7 +292,13 @@ Rectangle {
             implicitHeight: filenMessage.implicitHeight
             Caption {
                 id: filenMessage; width: filenConsent.contentWidth
-                text: filenConsent.backup
+                text: filenConsent.kind === "tailscale"
+                    ? "Connect only this verified test Pi to your Tailscale account using the official login link in your laptop browser. Existing connected accounts/settings are preserved. This does not enable public access. Pi administrator approval and detached USB data are required."
+                    : filenConsent.kind === "folder"
+                    ? "Contact this Pi's existing Filen account to create/check only the private destination selected at installation. Confirm the displayed account and folder in the session. Existing contents/history are preserved. No uploads or service changes are enabled."
+                    : filenConsent.kind === "public"
+                    ? "This exposes this Pi's password-protected website to the INTERNET through Tailscale Funnel, and can persist after reboot. It may configure its HTTPS name and restart only the website, retaining original files for recovery. Maintenance is not forwarded. Use synthetic test files only. A separate explicit public-exposure confirmation is required in the session."
+                    : filenConsent.backup
                     ? "This starts automatic uploads from this test Pi's USB storage. Continue only with synthetic test files, "
                         + "USB data disconnected and separate Pi power. Check the source and dedicated empty test cloud "
                         + "folder displayed in the tab before approving. Do not use the working Pi's backup folder. "
@@ -277,7 +310,10 @@ Rectangle {
             }
         }
         onAccepted: {
-            if (backup) workspace.controller.enableFilenBackup(device, route, authentication)
+            if (kind === "tailscale") workspace.controller.connectTailscale(device, route, authentication)
+            else if (kind === "folder") workspace.controller.prepareFilenFolder(device, route, authentication)
+            else if (kind === "public") workspace.controller.enablePublicWebsite(device, route, authentication)
+            else if (backup) workspace.controller.enableFilenBackup(device, route, authentication)
             else workspace.controller.connectFilen(device, route, authentication)
             workspace.activeSession = Math.max(0, workspace.panes.length - 1)
             workspace.focusTerminal()

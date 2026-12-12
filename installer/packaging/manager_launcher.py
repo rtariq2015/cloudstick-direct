@@ -60,7 +60,7 @@ def run_dashboard(dashboard, *, installation=False):
         def check(self, kind):
             # Match the original no-op guard before resolving any local context.
             if (self.closed or self.busy or not self.name()
-                    or kind not in ('monitoring', 'connection', 'compatibility')):
+                    or kind not in ('monitoring', 'connection', 'compatibility', 'diagnostics')):
                 return
             if self.authentication == dashboard.KEY:
                 try:

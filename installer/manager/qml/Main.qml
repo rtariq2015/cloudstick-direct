@@ -294,7 +294,7 @@ ApplicationWindow {
                         Choice { caption: "Your CloudStick"; Layout.fillWidth: true; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
                         Ui.Message { theme: design; Layout.fillWidth: true; text: manager.state.hasReport ? "Last-read results only. Run a new check after reconnecting or changing the device." : "No check has run for this selection. Nothing connects automatically." }
                         Flow { Layout.fillWidth: true; spacing: 10
-                            Action { objectName: "pageReadStatus"; text: win.selectedPage === "Diagnostics" ? "Run device checks" : "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check("monitoring") }
+                            Action { objectName: "pageReadStatus"; text: win.selectedPage === "Diagnostics" ? "Run device checks" : "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check(win.selectedPage === "Diagnostics" ? "diagnostics" : "monitoring") }
                             Action { text: "Connection settings"; onClicked: win.selectedPage = "Devices" }
                             Action { visible: manager.state.busy; text: "Cancel check"; onClicked: manager.cancel() }
                         }
@@ -306,8 +306,17 @@ ApplicationWindow {
                             Copy { Layout.fillWidth: true; text: "A running service is not proof of a completed backup. Verify a synthetic file in the intended cloud folder and compare the downloaded copy."; color: win.muted }
                         }
                         ColumnLayout { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; spacing: 12
-                            Copy { text: "What this check covers"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: "Existing read-only monitoring checks services, CPU, memory, temperature and root storage. It does not prove USB writes, website login, remote access or cloud transfer. Unmeasured checks stay not tested." }
+                            Copy { text: "Your setup results"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                            Copy { Layout.fillWidth: true; text: manager.state.diagnosticReceipt ? "Last received: " + manager.state.diagnosticReceipt + ". This is a snapshot, not live monitoring." : "Run device checks to read this CloudStick. No changes or repairs are made."; color: win.muted }
+                            Repeater { model: manager.state.diagnosticRows || []
+                                delegate: ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 4
+                                    Copy { Layout.fillWidth: true; text: modelData.title + " · " + modelData.state; font.weight: Font.DemiBold }
+                                    Copy { Layout.fillWidth: true; text: modelData.detail; color: win.muted }
+                                }
+                            }
+                            Copy { visible: !!manager.state.diagnosticVersion; Layout.fillWidth: true; text: "Installed Pi component: " + manager.state.diagnosticVersion }
+                            Action { objectName: "exportDiagnostics"; text: "Export sanitized support report"; enabled: manager.state.canExportDiagnostics; onClicked: manager.exportDiagnostics() }
+                            Copy { Layout.fillWidth: true; text: "The report includes fixed check results and resource measurements. It excludes device names, addresses, file contents, credentials and logs. No unrestricted automatic repairs are offered."; color: win.muted }
                             Action { text: "Open detailed Overview"; onClicked: win.selectedPage = "Overview" }
                         }
                         ColumnLayout { visible: win.selectedPage === "Services"; Layout.fillWidth: true; spacing: 12

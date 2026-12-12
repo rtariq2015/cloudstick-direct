@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T13:30:09.877831Z — Consolidation limits after B
+
+Unified product compatibility/update integration remains C work: current SD core pin is still exact candidate3, while new account helpers need a qualified component deployment. The new interface is not installed. Public-origin recovery bypass identified by independent review is fixed in source (attempt1/2); no live qualification. Diagnostics deliberately leave cloud transfer, USB roundtrip and remote/browser checks not tested. Existing historical physical limitations remain.
+
 ## 2026-12-12T13:02:56.893237Z — Fluent product increment A
 
 Increment A adds the shared Fluent design system, action-oriented Home, Advanced navigation and consistent existing pages. Existing actions/guards remain; unavailable update controls are identified honestly. Focused synthetic results:20Manager,33Files,62wizard,4Fluent and4actual sandboxed Qt account tests passed; the same4Fluent tests passed at150% scaling. One early visual review QUALIFIED with4essential findings, corrected and coordinator-verified; final fixed source review QUALIFIED with no material finding on21pins. Non-clean scans:Ruff15vs14baseline, Bandit3both. Local internal validation package0.7.0~alpha1 verified204files/47unchangedpayloads; not installed/released. Actual corrected Light/Dark captures are in docs/screenshots/fluent-preview. These are synthetic UI evidence, not physical acceptance. Last verified publication9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630; PR12 draft; fresh-head CI/CodeRabbit follow in metadata; Pullfrog not invoked.

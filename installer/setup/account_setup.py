@@ -1,0 +1,136 @@
+"""Fixed-purpose post-install account setup; never a general remote executor."""
+import json
+import os
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path('/usr/lib/cloudstick-installer/setup')
+STATE = Path('/var/lib/cs-direct-installer-state')
+
+
+class AccountSetupBlocked(RuntimeError):
+    pass
+
+
+def require_context():
+    if os.geteuid() != 0 or not sys.flags.isolated or Path(__file__).resolve().parent != ROOT:
+        raise AccountSetupBlocked('Use the installed administrator account setup action')
+    from privileged_helper import verify_trusted_tree
+    verify_trusted_tree()
+    from filen_activate import verify_local_installation
+    verify_local_installation(ssh_account_setup=True)
+
+
+def claim(name):
+    if name not in ('tailscale-login-attempt', 'filen-folder-attempt'):
+        raise AccountSetupBlocked('Unsupported account operation')
+    from filen_activate import check_root_directory
+    check_root_directory(STATE)
+    fd = os.open(STATE / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'w') as stream:
+        stream.write('OWNER_CONFIRMED\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+    directory = os.open(STATE, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def connect_tailscale():
+    require_context()
+    from tailscale_activate import (read_status, require_empty_routes, verified_origin,
+                                   login_command, ENVIRONMENT)
+    from tailscale_setup import summarize_status, BINARY
+    for directory in (Path('/usr'), Path('/usr/bin')):
+        info = directory.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+            raise AccountSetupBlocked('Unsafe Tailscale installation directory')
+    info = Path(BINARY).lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+        raise AccountSetupBlocked('Unsafe installed Tailscale executable')
+    data = read_status()
+    if summarize_status(data)['connected']:
+        print('PASS: Existing Tailscale connection preserved')
+        if summarize_status(data)['origin_available']:
+            print('Device HTTPS name:', verified_origin(data))
+        print('No account, preferences or public routes changed')
+        return
+    if data.get('BackendState') != 'NeedsLogin':
+        raise AccountSetupBlocked('Tailscale needs review; existing state will not be reset')
+    require_empty_routes()
+    print('Connect this prepared Pi to your Tailscale account.')
+    print('Open the official login link below in the LAPTOP browser; no Pi browser is needed.')
+    print('This does not enable a public website, Tailscale SSH, DNS or route acceptance.')
+    if input('Connect this Pi? Type yes: ').strip() != 'yes':
+        raise AccountSetupBlocked('Tailscale connection not authorized')
+    require_context()
+    require_empty_routes()
+    if read_status().get('BackendState') != 'NeedsLogin':
+        raise AccountSetupBlocked('Tailscale state changed; stop for review')
+    claim('tailscale-login-attempt')
+    subprocess.run(login_command(), cwd='/', env=ENVIRONMENT, check=True, timeout=330)
+    data = read_status()
+    if not summarize_status(data)['connected']:
+        raise AccountSetupBlocked('Tailscale login did not establish a connection')
+    require_empty_routes()
+    print('PASS: Tailscale account connected')
+    if summarize_status(data)['origin_available']:
+        print('Device HTTPS name:', verified_origin(data))
+    print('Public website remains disabled; verify the intended account in your Tailscale console')
+
+
+def filen_folder_as_pi(destination, *, create=False):
+    """The root dispatcher drops privileges before importing/calling this function."""
+    if os.getuid() != 1000 or os.geteuid() != 1000:
+        raise AccountSetupBlocked('Filen must run as the existing Pi user')
+    from filen_service import validate_destination, AUTH, PROFILE, BINARY
+    from filen_auth import verify_auth_file, authentication_environment
+    from filen_profile import check_private_directory
+    from filen_activate import check_root_directory
+    from filen_install import verify_binary
+    destination = validate_destination(destination)
+    for path in (Path('/opt'), Path(BINARY).parent):
+        check_root_directory(path)
+    info = Path(BINARY).lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+            or info.st_mode & 0o022 or info.st_nlink != 1):
+        raise AccountSetupBlocked('Unsafe installed Filen executable')
+    verify_binary(Path(BINARY))
+    for path in (Path('/home/pi/cloudstick-filen'), Path(PROFILE), Path(PROFILE) / 'config'):
+        check_private_directory(path)
+    verify_auth_file(Path(AUTH), 1000)
+    args = [BINARY, '--skip-update', '--no-log-file', '--no-input', '--config-dir',
+            PROFILE + '/config', '--auth-config-path', AUTH, '--concurrency', '1',
+            '--connect-timeout-secs', '15']
+    environment = authentication_environment()
+    # Identity is shown only in the private native session, never returned to Manager/logs.
+    subprocess.run(args + ['whoami'], env=environment, cwd='/', check=True, timeout=60)
+    if not create:
+        return
+    # Native mkdir -r is idempotent for an existing directory; never rm/mv/overwrite.
+    subprocess.run(args + ['mkdir', '--recursive', destination], env=environment,
+                   cwd='/', check=True, timeout=90)
+    subprocess.run(args + ['ls', '--json', destination], env=environment, cwd='/',
+                   stdout=subprocess.DEVNULL, check=True, timeout=60)
+    print('PASS: Private destination exists and is accessible')
+    print('No file upload or backup-service change was performed')
+
+
+def prepare_filen_folder():
+    require_context()
+    from filen_activate import verified_service_configuration, run_as_pi
+    destination, _ = verified_service_configuration()
+    run_as_pi('from account_setup import filen_folder_as_pi; filen_folder_as_pi(' + json.dumps(destination) + ')')
+    print('Create or check the private destination selected during installation:', destination)
+    print('Check the account identity above. Existing contents and history are preserved. No uploads are enabled.')
+    if input('Continue to private folder setup? Type yes: ').strip() != 'yes':
+        raise AccountSetupBlocked('Cloud folder setup not authorized')
+    require_context()
+    if verified_service_configuration()[0] != destination:
+        raise AccountSetupBlocked('Backup destination changed; stop for review')
+    claim('filen-folder-attempt')
+    run_as_pi('from account_setup import filen_folder_as_pi; filen_folder_as_pi(' + json.dumps(destination) + ', create=True)')

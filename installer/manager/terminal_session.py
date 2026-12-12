@@ -49,7 +49,10 @@ FILEN_BACKUP = (
     "/usr/bin/sudo /usr/bin/python3 -I -B "
     "/usr/lib/cloudstick-installer/setup/privileged_helper.py activate-filen-ssh"
 )
-GUIDED_COMMANDS = {'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP}
+GUIDED_COMMANDS = {'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP,
+                   'tailscale-signin': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py authenticate-tailscale-ssh',
+                   'filen-folder': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py prepare-filen-folder-ssh',
+                   'public-website': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py activate-funnel-ssh'}
 
 
 

@@ -86,6 +86,13 @@ class TerminalTests(unittest.TestCase):
                                              purpose='filen-backup')
         self.assertEqual(backup[-1], terminal.FILEN_BACKUP)
         self.assertIn('StrictHostKeyChecking=yes', backup)
+        for purpose in ('tailscale-signin', 'filen-folder', 'public-website'):
+            with self.subTest(purpose=purpose):
+                command = terminal.terminal_arguments(session.context.endpoint,
+                    '/tmp/cloudstick-trust-fixture/known_hosts', KEY, purpose=purpose)
+                self.assertEqual(command[-1], terminal.GUIDED_COMMANDS[purpose])
+                self.assertIn('StrictHostKeyChecking=yes', command)
+                self.assertIn('HostKeyAlias=cloudstick-enrolled', command)
         with self.assertRaises(FrozenInstanceError):
             session.context.purpose = 'shell'
         with self.assertRaises(ConnectionBlocked):

@@ -15,6 +15,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 
 import compatibility
 import discovery
+import setup_diagnostics
 from appearance import DARK, LIGHT, Appearance, service_presentation, system_theme
 from connection_routes import ConnectionRoutes, MODES, validate_tailscale_address
 from dashboard import SERVICE_LABELS, measurements, read_device
@@ -66,6 +67,8 @@ class ManagerBridge(QObject):
         self.authentication = KEY
         self.report = None
         self.report_receipt = ""
+        self.diagnostics = None
+        self.diagnostic_receipt = ""
         self.last_tests = {}
         self.private_tests = {}
         self.status = "No reading. Select a device and explicitly refresh."
@@ -122,6 +125,10 @@ class ManagerBridge(QObject):
                     details=self.details, privateAddress=self.private_address,
                     rows=[dict(name=n, receipt=self.last_tests.get(n, "Registered · not tested")) for n in self.names],
                     data=self.snapshot(), hasReport=self.report is not None,
+                    diagnosticRows=setup_diagnostics.rows(self.diagnostics),
+                    diagnosticReceipt=self.diagnostic_receipt,
+                    canExportDiagnostics=bool(self.diagnostics) and not self.busy,
+                    diagnosticVersion=(self.diagnostics or {}).get('installer_version', ''),
                     serviceColors=dict(active=theme["success"], inactive=theme["muted"],
                                        failed=theme["danger"], transition=theme["transition"],
                                        **{"not-installed": theme["warning"]},
@@ -143,6 +150,8 @@ class ManagerBridge(QObject):
         self.cancel_password()
         self.report = None
         self.report_receipt = ""
+        self.diagnostics = None
+        self.diagnostic_receipt = ""
         self.status = "Selection changed. Refresh for a new reading."
         self.result = "Selection changed. Start an explicit check for a new result."
         self.show_details()
@@ -250,7 +259,7 @@ class ManagerBridge(QObject):
 
     @Slot(str)
     def check(self, kind):
-        if self.closed or self.busy or not self.name() or kind not in ("monitoring", "connection", "compatibility"):
+        if self.closed or self.busy or not self.name() or kind not in ("monitoring", "connection", "compatibility", "diagnostics"):
             return
         name, mode, epoch, auth = self.name(), self.mode, self.selection_epoch, self.authentication
         try:
@@ -270,13 +279,17 @@ class ManagerBridge(QObject):
         self.password_session = session
         self.status = f"Checking {name} · {mode}. No remote changes requested."
         self.result = self.status
+        if kind == "diagnostics":
+            self.diagnostics = None
+            self.diagnostic_receipt = ""
         if kind == "monitoring":
             self.report = None
             self.report_receipt = ""
             work = (lambda: read_device(self.routes, name, mode)) if auth == KEY else (
                 lambda: read_device(self.routes, name, mode, authentication=auth, password_session=session))
         else:
-            probe = inspect_device if kind == "connection" else compatibility.inspect_remote
+            probe = (inspect_device if kind == "connection" else setup_diagnostics.inspect_remote
+                     if kind == "diagnostics" else compatibility.inspect_remote)
             work = (lambda: self.routes.inspect(name, probe, mode=mode)) if auth == KEY else (
                 lambda: self.routes.inspect(name, probe, mode=mode, authentication=auth, password_session=session))
         self.jobs.start(work, lambda report: self.deliver(kind, name, mode, report),
@@ -297,6 +310,16 @@ class ManagerBridge(QObject):
                 lines.append(" · ".join(f"{label}: {value}" for label, value in zip(
                     ("CPU", "RAM", "Root disk", "Temperature"), measurements(report))))
                 lines.append("Last-read values, not live. View services on Overview.")
+        elif kind == "diagnostics":
+            self.diagnostics = report if report.get('status') == 'DIAGNOSTICS_COMPLETE' else None
+            self.diagnostic_receipt = when if self.diagnostics else ''
+            if self.diagnostics:
+                self.report = report['system']
+                self.report_receipt = when
+                self.status = 'Checks received. Review each result below; untested functions remain unverified.'
+                lines.append('Service readings do not establish completed installation or backup integrity.')
+            else:
+                self.status = 'Device checks unavailable. Check the selected device and sign-in method.'
         elif kind == "connection":
             ok = report.get("status") == "CONNECTED" and report.get("connected") is True
             self.last_tests[name] = ("Last test succeeded" if ok else "Last test failed") + f" · {when} · not live"
@@ -319,6 +342,17 @@ class ManagerBridge(QObject):
             lines.append("OS version / architecture text: unavailable in this assessment. No installation is authorized.")
             self.status = message(report)
         self.result = "\n".join(lines)
+        self.changed.emit()
+
+    @Slot()
+    def exportDiagnostics(self):
+        if self.closed or self.busy or not self.diagnostics:
+            return
+        try:
+            path = setup_diagnostics.export_report(self.registry.directory, self.diagnostics, self.diagnostic_receipt)
+            self.status = 'Sanitized support report saved: ' + str(path)
+        except (OSError, ValueError, KeyError, TypeError):
+            self.status = 'Support report could not be saved. Run device checks again and check private storage.'
         self.changed.emit()
 
     @Slot(str)

@@ -354,6 +354,12 @@ def validate_report(data):
 
 
 def inspect_remote(device, known_hosts, *, password_session=None):
+    return inspect_fixed_probe(device, known_hosts, PROBE, validate_report,
+                               password_session=password_session)
+
+
+def inspect_fixed_probe(device, known_hosts, probe, validator, *, password_session=None):
+    """Shared transport for source-defined read-only probes, never caller commands."""
     if known_hosts is None:
         raise ValueError(
             "Registered host identity required"
@@ -361,7 +367,7 @@ def inspect_remote(device, known_hosts, *, password_session=None):
 
     command = (
         "/usr/bin/python3 -I -B -c "
-        + shlex.quote(PROBE)
+        + shlex.quote(probe)
     )
 
     if password_session is None:
@@ -400,7 +406,7 @@ def inspect_remote(device, known_hosts, *, password_session=None):
         if len(result.stdout) > 16384:
             raise ValueError("Oversized report")
 
-        return validate_report(
+        return validator(
             json.loads(result.stdout)
         )
 

@@ -90,7 +90,9 @@ class SessionDouble:
 
 
 def factory(routes, name, *, mode, authentication, **kwargs):
-    return SessionDouble(name, mode, authentication)
+    session = SessionDouble(name, mode, authentication)
+    session.context.purpose = kwargs.get('purpose', 'shell')
+    return session
 
 
 def setUpModule():
@@ -558,6 +560,30 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
             self.assertTrue(self.window.grabWindow().save(capture))
         dialog.reject()
         self.assertEqual(len(self.controller.panes), before)
+        self.assertEqual(self.warnings, [])
+
+    def test_new_account_actions_freeze_target_and_do_nothing_until_consent(self):
+        for name, kind, purpose in [('terminalTailscaleSignIn', 'tailscale', 'tailscale-signin'),
+                                    ('terminalFilenFolder', 'folder', 'filen-folder'),
+                                    ('terminalPublicWebsite', 'public', 'public-website')]:
+            with self.subTest(kind=kind):
+                button = self.find_visual(self.window.contentItem(), name)
+                before = len(self.controller.panes)
+                button.clicked.emit()
+                dialog = self.window.findChild(QObject, 'filenSignInConsent')
+                self.until(lambda: dialog.property('visible'))
+                self.assertEqual(dialog.property('kind'), kind)
+                self.assertEqual(len(self.controller.panes), before)
+                target = dialog.property('device')
+                dialog.reject()
+                self.assertEqual(len(self.controller.panes), before)
+                button.clicked.emit()
+                self.until(lambda: dialog.property('visible'))
+                dialog.accept()
+                self.assertEqual(len(self.controller.panes), before + 1)
+                self.assertEqual(self.controller.panes[-1].session.context.name, target)
+                self.assertEqual(self.controller.panes[-1].session.context.purpose, purpose)
+                self.assertEqual(self.controller.panes[-1].session.sent, [])
         self.assertEqual(self.warnings, [])
 
     def test_real_output_unicode_alt_screen_escapes_osc52_and_private_channel(self):

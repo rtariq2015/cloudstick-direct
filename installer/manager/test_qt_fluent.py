@@ -85,6 +85,23 @@ class FluentTests(unittest.TestCase):
         self.assertFalse(self.f.bridge.busy)
         self.assertEqual(self.f.warnings, [])
 
+    def test_diagnostic_summary_export_and_selection_invalidation(self):
+        import setup_diagnostics
+        import test_setup_diagnostics
+        self.f.window.setProperty('selectedPage', 'Diagnostics')
+        self.f.bridge.deliver('diagnostics', self.f.bridge.name(), 'local',
+                              setup_diagnostics.validate_report(test_setup_diagnostics.fixture()))
+        QCoreApplication.processEvents()
+        state = self.f.bridge.state
+        self.assertTrue(state['canExportDiagnostics'])
+        self.assertEqual(len(state['diagnosticRows']), 9)
+        self.f.bridge.exportDiagnostics()
+        self.assertEqual(len(list(self.f.bridge.registry.directory.glob('cloudstick-support-*.json'))), 1)
+        self.f.bridge.invalidate()
+        self.assertFalse(self.f.bridge.state['canExportDiagnostics'])
+        self.assertEqual(self.f.bridge.state['diagnosticRows'], [])
+        self.assertEqual(self.f.warnings, [])
+
 
 if __name__ == '__main__':
     unittest.main()

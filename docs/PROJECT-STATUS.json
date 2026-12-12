@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T13:02:56.893237Z",
+  "updated_at": "2026-12-12T13:30:09.877831Z",
   "development": {
-    "milestone": "Fluent product increment A complete; continuing B account setup and summary",
-    "overall_status": "Shared design and consistent pages passed focused production-QML/HiDPI tests; one early visual review produced4corrected findings and final source review is QUALIFIED with no material findings. Internal204-file validation package verified;47 original payloads unchanged. Installed Candidate7 and Pi remain untouched. B/C continue within owner-approved scope.",
+    "milestone": "Fluent increment B implemented and independently reviewed; continuing C release integration",
+    "overall_status": "Guided laptop account actions and selected-device diagnostics implemented. Fixed independent security review found one interrupted-origin recovery bypass, corrected and regression-tested; final source review PASS. Disposable tests only; installed Candidate7 and both Pis unchanged. Unified release/update compatibility remains in C.",
     "source_version": {
       "git_sha": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
       "sha_semantics": "Published Candidate7 usability source verified on origin development branch before this reporting commit; fixed review covers six product/test pins, not the whole historical branch.",
@@ -6523,7 +6523,38 @@
         ],
         "trail": "Structural Python/JS graph fresh; QML relation coverage unavailable and checked through actual Qt; optional prose absent; no duplicate learning write"
       },
-      "increment_b": "authorized;next",
+      "increment_b": {
+        "updated_at": "2026-12-12T13:30:09.877831Z",
+        "status": "source complete; not deployed",
+        "last_verified_publication": "d3cf383c70cf241241076a35e95e50cc6258624e",
+        "tests": {
+          "setup": "39passed+13subtests",
+          "diagnostics_monitor": "24passed+13subtests",
+          "terminal": "23passed",
+          "qt_manager": "20passed",
+          "fluent": "5passed",
+          "actual_sandboxed_qt_account_actions": "2passed"
+        },
+        "review": {
+          "initial": "Astra high read-only: one P2 console recovery bypass; fixed attempt1/2",
+          "final": "Luna low read-only:PASS all18pins, no important source-proven regression; supplied tests only"
+        },
+        "internal_package": {
+          "version": "0.7.0~alpha2",
+          "files": 207,
+          "original_payload_files_unchanged": 47,
+          "sha256": "d3cfcfa6a8a5d1615c55e8a72207a4ba4984f7d54f82e9e1f03fc72e17911bbe",
+          "limits": "Internal validation before final navigation button; not installed/released. Final coherent build pending C."
+        },
+        "scans": "Ruff48 and Bandit39 findings on broader18-file B scope; non-clean; subprocess/test/style triaged, no blanket suppressions. Counts not comparable to narrower A scope.",
+        "limits": [
+          "New fixed account helpers require a compatible qualified package on the Pi. No unsupported-helper fallback.",
+          "Account/cloud/public exposure remain separately consented; no live actions in B.",
+          "A running backup service is not proof of cloud folder or transfer integrity.",
+          "Support report contains fixed statuses/resources only; no logs, identities, addresses or file contents.",
+          "No unrestricted repair, automatic account retry or physical acceptance."
+        ]
+      },
       "increment_c": "authorized;afterB"
     }
   },
