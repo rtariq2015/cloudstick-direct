@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T02:26:28.941195Z — Empty test cloud folder created; activation pending
+
+Owner authorized creation of a separate test cloud folder and backup activation. Existing authenticated Filen browser account matched the native sign-in account; the exact new test folder was created once and opened with Nothing here yet. Manager Enable Filen backup consent accepted for enrolled test Pi; fixed native activation session opened. Owner must privately enter Pi password and confirm only the approved test destination at native prompt. Activation outcome and cloud transfer remain unverified; no other cloud folder or original working device modified. Last verified publication7e9fa90446a56595753652766a5680e5ea3ba553; prior scoped tests/review unchanged, no new release or full hardware acceptance.
+
 ## 2026-12-12T02:21:48.582355Z — Native Filen sign-in passed; backup disabled
 
 Owner supplied final native output reports PASS: Native authentication completed. Native keyring unavailable; owner consented to private on-disk login files and export completed. These files contain sensitive reusable account access, not password hashes; no credentials or raw output published. Backup remains disabled and no file upload authorized by sign-in. Confirm intended account and separate empty approved test cloud folder before the retained single activation, then independently verify the cloud test-file download. No login replay or original-device action. Last verified publication612d8164e1bbf60e8fd1c5c18d8db6587e258662; existing Candidate6 source/testing/review unchanged, no new release or complete hardware acceptance.
