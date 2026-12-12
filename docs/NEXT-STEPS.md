@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T02:50:28.685547Z — Native backup active; real cloud upload observed
+
+Owner supplied exact native output reports backup service active and automatic startup enabled after lowercase consent. Independent authenticated cloud browser observation found qualification/CloudStick-Test.txt (58bytes) under the newly created separate test folder. This establishes actual upload visibility, not byte integrity or interruption/reboot recovery. One cloud-download action was blocked by Orca intercepting Filen save picker; no checksum collected. Owner independent download with unique local filename is the remaining integrity check. No service replay, original-device action or other cloud-folder modification. Last verified publication09f48524242f84b51968c91225ea8220fb0fc34a; retained failed uppercase attempt and scoped Candidate6 source review/tests unchanged. No new release or full hardware acceptance.
+
 ## 2026-12-12T02:34:20.332215Z — Native activation consent rejected before changes
 
 Owner supplied exact native activation output confirms expected test source/destination and rejection of uppercase YES where lowercase yes is required. Source order shows rejection before service file creation and enable/start; this attempt did not enable backup. Native Filen sign-in remains completed. One exact activation retry with lowercase consent is prepared for owner approval, retaining prior invocation and all guards. No authentication replay, guard change, reboot or original-device action. Cloud transfer/integrity remain unverified. Last verified publication0018614c472671c6064e7325cb1e7e3dba87bf88; existing code/tests/review unchanged. Usability issue: exact lowercase consent produces a confusing traceback; defer source correction until hardware qualification.
