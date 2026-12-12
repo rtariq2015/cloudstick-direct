@@ -6,6 +6,7 @@ Workers put data on a queue; only the caller's Tk poll may deliver callbacks.
 import hmac
 import re
 import sqlite3
+import subprocess
 import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -14,10 +15,12 @@ from connection_routes import validate_tailscale_address
 from device_registry import (
     EnrollmentBlocked,
     fingerprint,
+    inspect_pinned,
     validate_name,
     validate_public_key,
 )
-from ssh_connection import ConnectionBlocked, Device
+from ssh_auth import ProbeOutputLimit, run_bounded_probe, selected_probe
+from ssh_connection import ConnectionBlocked, Device, inspect_device
 
 LOCAL_ERRORS = (EnrollmentBlocked, ConnectionBlocked, OSError, sqlite3.Error, ValueError)
 
@@ -33,6 +36,21 @@ class Enrollment:
     public_key: str
     expected: str
     tailscale: str = ""
+
+
+@dataclass(frozen=True)
+class EnrollmentConnection:
+    name: str
+    device: Device
+    tailscale: str
+
+    @property
+    def route(self):
+        return "tailscale" if self.tailscale else "local"
+
+    @property
+    def endpoint(self):
+        return Device(self.tailscale or self.device.host, self.device.username, self.device.port)
 
 
 def connection_details(name, host, username="pi", port="22", tailscale=""):
@@ -89,6 +107,75 @@ def save_enrollment(registry, routes, draft):
     return True, "Device registered · not tested. " + ("Private address saved · unverified." if draft.tailscale else "No connection was made.")
 
 
+def enrollment_connection(name, host, username, port, tailscale):
+    name = name.strip()
+    _, device, private = connection_details(name or "CloudStick", host.strip().lower(),
+                                             username.strip(), port.strip(), tailscale.strip())
+    return EnrollmentConnection(name, device, private)
+
+
+def confirmed_fingerprint(value):
+    value = value.strip()
+    if not re.fullmatch(r"SHA256:[A-Za-z0-9+/]{43}", value):
+        raise FormError("Enter the full SHA256 fingerprint from your Pi.")
+    return value
+
+
+def read_enrollment_key(device):
+    """Retrieve a candidate key from one address, without authenticating."""
+    try:
+        reply = run_bounded_probe(
+            ["/usr/bin/ssh-keyscan", "-4", "-T", "4", "-p", str(device.port), "-t", "ed25519", device.host],
+            timeout=6, output_limit=8192,
+        )
+        if reply.returncode != 0:
+            return ""
+        keys = set()
+        for line in reply.stdout.splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            fields = line.split()
+            if len(fields) != 3:
+                return ""
+            keys.add(validate_public_key(" ".join(fields[1:])))
+    except (EnrollmentBlocked, OSError, subprocess.TimeoutExpired, ProbeOutputLimit):
+        return ""
+    return next(iter(keys)) if len(keys) == 1 else ""
+
+
+def check_enrollment(connection, expected, public_key, authentication, session):
+    endpoint = connection.endpoint
+    key = public_key or read_enrollment_key(endpoint)
+    if not key:
+        return {"status": "ENROLLMENT_KEY_UNAVAILABLE"}
+    if not hmac.compare_digest(fingerprint(key), expected):
+        return {"status": "HOST_IDENTITY_REJECTED"}
+    report = inspect_pinned(endpoint, key, selected_probe(inspect_device, authentication, session))
+    return dict(report, enrollment_key=key, connection_route=connection.route)
+
+
+def finish_enrollment(registry, routes, connection, existing, expected, report):
+    key = report["enrollment_key"]
+    current = routes.find_enrollment(connection.device, connection.tailscale)
+    if current != existing:
+        raise EnrollmentBlocked("Saved device details changed during the connection.")
+    if existing:
+        record, saved_private = current
+        name = record["name"]
+        if connection.tailscale and not saved_private:
+            routes.register_tailscale(name, connection.tailscale, expected_fingerprint=expected)
+        return name
+
+    name = connection.name
+    if not name:
+        hostname = report["identity"]["hostname"].split(".")[0]
+        name = re.sub(r"[^A-Za-z0-9_-]", "-", hostname)[:64] or "CloudStick"
+        if name in registry.names():
+            name = name[:54] + "-" + re.sub(r"[^A-Za-z0-9]", "", expected[7:])[:8]
+    registry.enroll(name, connection.device, key, expected, private_address=connection.tailscale)
+    return name
+
+
 def identity_context(registry, routes, name, mode):
     """Immutable local identity/address snapshot; never performs network access."""
     record = registry.get(name)
@@ -102,6 +189,7 @@ MESSAGES = {
     "HOST_IDENTITY_REJECTED": "Server identity was rejected. Stop and verify the host key through your trusted administrator or local console.",
     "CONNECTION_TIMEOUT": "Connection timed out. Check the selected address and network, then explicitly test again.",
     "CONNECTION_UNAVAILABLE": "Device could not be reached. Check the address and network.",
+    "ENROLLMENT_KEY_UNAVAILABLE": "Could not read the device’s public key. Check the address or enter the key under Advanced.",
     "HOST_NOT_FOUND": "Hostname could not be found. Check the address or use a manual IP address.",
     "SSH_CLIENT_MISSING": "The existing SSH client is unavailable.",
     "SSH_CLIENT_ERROR": "The SSH client could not complete the check. Password sign-in requires an authenticated local graphical display; cancel or close stops the check.",

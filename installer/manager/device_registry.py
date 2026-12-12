@@ -83,6 +83,16 @@ def fingerprint(public_key):
     ).decode("ascii").rstrip("=")
 
 
+def inspect_pinned(device, public_key, probe):
+    key = validate_public_key(public_key)
+    with tempfile.TemporaryDirectory(prefix="cloudstick-trust-", dir="/tmp") as directory:
+        path = Path(directory) / "known_hosts"
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as handle:
+            handle.write("cloudstick-enrolled " + key + "\n")
+        return probe(device, known_hosts=path)
+
+
 class Registry:
 
     def __init__(self, directory):
@@ -213,6 +223,8 @@ class Registry:
         device,
         public_key,
         expected_fingerprint,
+        *,
+        private_address="",
     ):
         validate_name(name)
 
@@ -243,8 +255,23 @@ class Registry:
                 "Host fingerprint mismatch"
             )
 
+        if private_address:
+            from connection_routes import validate_tailscale_address
+
+            private_address = validate_tailscale_address(private_address)
+            if device.host.lower() == private_address:
+                raise EnrollmentBlocked("Duplicate connection address")
+
         try:
             with closing(self.connect()) as db:
+                # The Connect and save workflow commits both addresses together.
+                if private_address:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("""
+                        SELECT 1 FROM private_routes JOIN devices USING (name, fingerprint)
+                        WHERE private_routes.address = ? AND devices.port = ?
+                    """, (private_address, device.port)).fetchone():
+                        raise EnrollmentBlocked("Private address already registered")
                 db.execute(
                     """
                     INSERT INTO devices
@@ -259,6 +286,9 @@ class Registry:
                         actual,
                     ),
                 )
+                if private_address:
+                    db.execute("INSERT INTO private_routes VALUES (?, ?, ?)",
+                               (name, private_address, actual))
                 db.commit()
 
         except sqlite3.IntegrityError as error:
@@ -358,30 +388,4 @@ class Registry:
 
             device = endpoint
 
-        with tempfile.TemporaryDirectory(
-            prefix="cloudstick-trust-",
-            dir="/tmp",
-        ) as td:
-
-            path = Path(td) / "known_hosts"
-
-            fd = os.open(
-                path,
-                os.O_WRONLY
-                | os.O_CREAT
-                | os.O_EXCL
-                | os.O_NOFOLLOW,
-                0o600,
-            )
-
-            with os.fdopen(fd, "w") as handle:
-                handle.write(
-                    "cloudstick-enrolled "
-                    + record["public_key"]
-                    + "\n"
-                )
-
-            return probe(
-                device,
-                known_hosts=path,
-            )
+        return inspect_pinned(device, record["public_key"], probe)

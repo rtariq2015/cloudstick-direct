@@ -28,9 +28,10 @@ from device_integration import (
     identity_context,
     message,
     prepare_enrollment,
+    read_enrollment_key,
     save_enrollment,
 )
-from device_registry import Registry, fingerprint
+from device_registry import EnrollmentBlocked, Registry, fingerprint
 from ssh_connection import Device, inspect_device
 from test_compatibility import fixture as compatibility_fixture
 from test_device_registry import synthetic_key
@@ -72,6 +73,32 @@ class EnrollmentTests(StorageFixture, unittest.TestCase):
         second = Registry(self.registry.directory)
         self.assertEqual(second.names(), ["Synthetic"])
         self.assertEqual(second.get("Synthetic")["fingerprint"], draft.expected)
+
+    def test_enrollment_key_lookup_is_bounded_and_rejects_ambiguous_results(self):
+        endpoint = Device("100.64.0.9", "pi", 2222)
+        key = synthetic_key()
+        line = f"[100.64.0.9]:2222 {key}\n"
+        with patch("device_integration.run_bounded_probe") as probe:
+            probe.return_value = subprocess.CompletedProcess([], 0, "# SSH\n" + line + line, "")
+            self.assertEqual(read_enrollment_key(endpoint), key)
+            probe.assert_called_once_with(
+                ["/usr/bin/ssh-keyscan", "-4", "-T", "4", "-p", "2222", "-t", "ed25519", "100.64.0.9"],
+                timeout=6, output_limit=8192)
+            probe.return_value = subprocess.CompletedProcess([], 0, line + "other " + synthetic_key(2), "")
+            self.assertEqual(read_enrollment_key(endpoint), "")
+
+    def test_verified_enrollment_keeps_both_addresses_atomic(self):
+        self.enroll(tailscale="100.64.0.7")
+        key = synthetic_key(2)
+        with self.assertRaises(EnrollmentBlocked):
+            self.registry.enroll("Second", Device("different.invalid"), key, fingerprint(key),
+                                 private_address="100.64.0.7")
+        self.assertEqual(self.registry.names(), ["Synthetic"])
+        self.assertEqual(self.routes.get_tailscale("Synthetic"), "100.64.0.7")
+
+        self.enroll(name="Second", host="different.invalid", value=2)
+        with self.assertRaises(EnrollmentBlocked):
+            self.routes.find_enrollment(Device("different.invalid"), "100.64.0.7")
 
     def test_independent_ack_required_no_registration(self):
         key = synthetic_key()

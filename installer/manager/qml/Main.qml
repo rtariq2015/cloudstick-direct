@@ -122,6 +122,7 @@ ApplicationWindow {
             objectName: "field_" + parent.fieldKey
             Layout.fillWidth: true; implicitHeight: 40
             Accessible.name: parent.caption
+            enabled: !manager.state.busy
             text: manager.state.form[parent.fieldKey]
             selectByMouse: true; maximumLength: 256
             onTextEdited: manager.setField(parent.fieldKey, text)
@@ -516,7 +517,7 @@ ApplicationWindow {
         width: Math.min(660, win.width - 40); height: Math.min(690, win.height - 40)
         modal: true; closePolicy: Popup.CloseOnEscape
         visible: manager.state.wizard
-        title: manager.state.step === 0 ? "1. Connection details" : "2. Verify and save device"
+        title: manager.state.step === 0 ? "Add device" : "Verify your Pi"
         onClosed: if (manager.state.wizard) manager.closeEnrollment()
         background: Rectangle { color: win.bg; radius: 14; border.color: win.line }
         function reveal(item) {
@@ -537,47 +538,76 @@ ApplicationWindow {
                 width: wizardScroll.width - 12; spacing: 14
                 ColumnLayout {
                     visible: manager.state.step === 0; Layout.fillWidth: true; spacing: 12
-                    Copy { Layout.fillWidth: true; text: "Find a device or enter its address. You’ll verify its identity before saving."; color: win.muted }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        Action { objectName: "discoverButton"; text: "Find on local network"; enabled: !manager.state.busy; onClicked: manager.discover() }
-                        Action { objectName: "discoverTailscaleButton"; text: "Find Tailscale devices"; enabled: !manager.state.busy; onClicked: manager.discoverTailscale() }
-                        Action { text: "Add manually"; quiet: true; enabled: !manager.state.busy; onClicked: deviceName.input.forceActiveFocus() }
-                        Action { objectName: "cancelDiscovery"; text: "Cancel search"; visible: manager.state.discovering; onClicked: manager.cancelDiscovery() }
-                    }
-                    Copy { Layout.fillWidth: true; text: "Local results show recently seen addresses. Discovery doesn’t test SSH."; color: win.muted; font.pixelSize: design.secondarySize }
-                    BusyIndicator { running: manager.state.discovering; visible: running; implicitWidth: 24; implicitHeight: 24 }
-                    Ui.Select {
-                        theme: design
-                        id: candidate
-                        objectName: "candidateChoice"
-                        visible: count > 0
-                        Layout.fillWidth: true
-                        model: manager.state.candidates
-                        onModelChanged: currentIndex = -1
-                        currentIndex: -1
-                        displayText: currentIndex < 0 ? "Choose an unverified device" : currentText
-                        Accessible.name: "Unverified devices"
-                    }
-                    Action { objectName: "useDiscoveryCandidate"; text: "Use selected device"; visible: candidate.count > 0; enabled: !manager.state.busy && candidate.currentIndex >= 0; onClicked: manager.useCandidate(candidate.currentIndex) }
-                    Field { id: deviceName; caption: "Device name"; fieldKey: "name" }
-                    Field { caption: "Local IP address or hostname"; fieldKey: "host" }
+                    Field { id: localAddress; caption: "Local IP address or hostname"; fieldKey: "host" }
+                    Field { caption: "Tailscale address (optional)"; fieldKey: "tailscale" }
                     Field { caption: "SSH username"; fieldKey: "username" }
-                    Field { caption: "SSH port"; fieldKey: "port" }
-                    Field { caption: "Optional private Tailscale address"; fieldKey: "tailscale" }
+                    Copy {
+                        Layout.fillWidth: true
+                        text: manager.state.enrollmentAuth === "SSH key"
+                              ? "Manager will sign in with your SSH key and save the device once it connects."
+                              : "Enter your Pi password when prompted. Manager will save the device once it connects."
+                        color: win.muted
+                    }
+                    Ui.Details {
+                        objectName: "enrollmentDiscovery"
+                        theme: design
+                        title: "device discovery"
+                        Layout.fillWidth: true
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Action { objectName: "discoverButton"; text: "Find on local network"; enabled: !manager.state.busy; onClicked: manager.discover() }
+                            Action { objectName: "discoverTailscaleButton"; text: "Find Tailscale devices"; enabled: !manager.state.busy; onClicked: manager.discoverTailscale() }
+                            Action { objectName: "cancelDiscovery"; text: "Cancel search"; visible: manager.state.discovering; onClicked: manager.cancelDiscovery() }
+                        }
+                        Copy { Layout.fillWidth: true; text: "Local results show recently seen addresses. Select one to fill the address."; color: win.muted; font.pixelSize: design.secondarySize }
+                        Ui.Select {
+                            theme: design
+                            id: candidate
+                            objectName: "candidateChoice"
+                            visible: count > 0
+                            Layout.fillWidth: true
+                            model: manager.state.candidates
+                            onModelChanged: currentIndex = -1
+                            currentIndex: -1
+                            displayText: currentIndex < 0 ? "Choose a device address" : currentText
+                            Accessible.name: "Unverified device addresses"
+                            enabled: !manager.state.busy
+                            onActivated: index => {
+                                manager.useCandidate(index)
+                                localAddress.input.forceActiveFocus()
+                            }
+                        }
+                    }
+                    Ui.Details {
+                        objectName: "enrollmentAdvanced"
+                        theme: design
+                        title: "advanced connection settings"
+                        Layout.fillWidth: true
+                        Field { caption: "Device name (optional)"; fieldKey: "name" }
+                        Field { caption: "SSH port"; fieldKey: "port" }
+                        Choice {
+                            caption: "SSH sign-in"
+                            controlName: "enrollmentAuthChoice"
+                            Layout.fillWidth: true
+                            enabled: !manager.state.busy
+                            model: manager.state.authChoices
+                            currentIndex: model.indexOf(manager.state.enrollmentAuth)
+                            onChosen: value => manager.setEnrollmentAuth(value)
+                        }
+                    }
                 }
                 ColumnLayout {
                     visible: manager.state.step === 1; Layout.fillWidth: true; spacing: 12
                     Copy {
                         Layout.fillWidth: true
-                        text: manager.state.form.name + " · " + manager.state.form.username + "@" + manager.state.form.host
-                              + " · SSH port " + manager.state.form.port
-                              + (manager.state.form.tailscale ? "\nTailscale " + manager.state.form.tailscale : "")
+                        text: manager.state.form.tailscale
+                              ? "Connecting through Tailscale · " + manager.state.form.tailscale
+                              : "Connecting on the local network · " + manager.state.form.host
                         font.pixelSize: 14
                         color: win.muted
                     }
-                    Copy { Layout.fillWidth: true; text: "Run these commands on the Pi’s own terminal, or ask a trusted administrator for the two lines they print. Paste the ssh-ed25519 line into the first field and the SHA256: line into the second."; font.pixelSize: 14 }
+                    Copy { Layout.fillWidth: true; text: "Run this on the Pi’s own terminal, or ask a trusted administrator for the fingerprint. Manager matches it before asking you to sign in."; font.pixelSize: 14 }
                     TextEdit {
                         id: hostKeyCommands
                         objectName: "hostKeyConsoleCommands"
@@ -589,13 +619,12 @@ ApplicationWindow {
                         color: win.ink
                         font.family: "monospace"
                         font.pixelSize: 13
-                        text: "awk '{print $1, $2}' /etc/ssh/ssh_host_ed25519_key.pub\n" +
-                              "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
+                        text: "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
                     }
                     Action {
                         objectName: "copyHostKeyConsoleCommands"
                         property bool copied: false
-                        text: copied ? "Commands copied" : "Copy commands"
+                        text: copied ? "Command copied" : "Copy fingerprint command"
                         onVisibleChanged: if (!visible) copied = false
                         onClicked: {
                             hostKeyCommands.selectAll()
@@ -605,26 +634,55 @@ ApplicationWindow {
                         }
                         onActiveFocusChanged: if (activeFocus) enrollment.reveal(this)
                     }
-                    Copy { Layout.fillWidth: true; text: "Use the .pub file. After saving, you can choose Password or SSH key under SSH sign-in."; color: win.muted; font.pixelSize: 13 }
-                    Field { caption: "Ed25519 public host key (ssh-ed25519 …)"; fieldKey: "public_key" }
                     Field { caption: "Independently confirmed SHA256 fingerprint"; fieldKey: "expected" }
-                    Copy { Layout.fillWidth: true; text: manager.state.preview; font.pixelSize: 14 }
-                    Action { text: "Preview derived fingerprint"; onClicked: manager.previewFingerprint() }
-                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; text: "I checked the fingerprint independently"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
-                    Copy { Layout.fillWidth: true; text: "The derived preview is not independent evidence and never fills the expected fingerprint."; color: win.muted; font.pixelSize: 14 }
+                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; enabled: !manager.state.busy; text: "I checked the fingerprint independently"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
+                    Ui.Details {
+                        objectName: "enrollmentManualIdentity"
+                        theme: design
+                        title: "advanced identity options"
+                        Layout.fillWidth: true
+                        Field { caption: "Public Ed25519 host key (optional for Connect)"; fieldKey: "public_key" }
+                        TextEdit {
+                            id: publicKeyCommand
+                            Layout.fillWidth: true
+                            readOnly: true
+                            textFormat: TextEdit.PlainText
+                            wrapMode: TextEdit.WrapAnywhere
+                            color: win.muted
+                            font.family: "monospace"
+                            font.pixelSize: 13
+                            text: "awk '{print $1, $2}' /etc/ssh/ssh_host_ed25519_key.pub"
+                        }
+                        Action {
+                            text: "Copy public key command"
+                            onClicked: {
+                                publicKeyCommand.selectAll()
+                                publicKeyCommand.copy()
+                                publicKeyCommand.deselect()
+                            }
+                        }
+                        Copy { Layout.fillWidth: true; text: manager.state.preview; font.pixelSize: 14 }
+                        Action { text: "Preview derived fingerprint"; enabled: !manager.state.busy; onClicked: manager.previewFingerprint() }
+                        Action { text: "Save without connecting"; enabled: !manager.state.busy; onClicked: manager.saveEnrollmentOffline() }
+                    }
                 }
                 Item { implicitHeight: 12 }
             }
         }
         footer: ColumnLayout {
             spacing: 8
-            Copy {
-                objectName: "enrollmentFeedback"
+            RowLayout {
                 Layout.fillWidth: true
-                text: manager.state.feedback
-                visible: text.length > 0
-                font.pixelSize: 14
-                color: win.accent
+                visible: feedback.text.length > 0
+                BusyIndicator { running: manager.state.enrollmentConnecting || manager.state.discovering; visible: running; implicitWidth: 22; implicitHeight: 22 }
+                Copy {
+                    id: feedback
+                    objectName: "enrollmentFeedback"
+                    Layout.fillWidth: true
+                    text: manager.state.feedback
+                    font.pixelSize: 14
+                    color: win.accent
+                }
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -634,7 +692,7 @@ ApplicationWindow {
                 Action { objectName: "closeEnrollment"; text: "Close"; onClicked: manager.closeEnrollment() }
                 Action {
                     objectName: "advanceEnrollment"
-                    text: manager.state.step === 1 ? "Save device" : "Next"
+                    text: manager.state.step === 1 ? "Verify and connect" : "Connect and save"
                     emphasis: true
                     enabled: !manager.state.busy
                     onClicked: {

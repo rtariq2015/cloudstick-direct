@@ -13,6 +13,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 import ssh_auth as auth
+from connection_routes import ConnectionRoutes
+from device_integration import EnrollmentConnection, check_enrollment, finish_enrollment
+from device_registry import Registry, fingerprint
 from ssh_connection import Device, IDENTITY_COMMAND, inspect_device
 
 try:
@@ -45,7 +48,7 @@ class LocalPasswordSSH(unittest.TestCase):
         raw = Ed25519PrivateKey.generate().private_bytes(Encoding.PEM, PrivateFormat.OpenSSH, NoEncryption())
         return paramiko.Ed25519Key.from_private_key(io.StringIO(raw.decode()))
 
-    def exercise(self, response="correct", mismatch=False, real_helper=False, accept_empty=False):
+    def exercise(self, response="correct", mismatch=False, real_helper=False, accept_empty=False, enroll=False):
         key = self.key()
         attempts, commands, errors = [], [], []
         done = threading.Event()
@@ -72,7 +75,7 @@ class LocalPasswordSSH(unittest.TestCase):
         listener.settimeout(8)
         port = listener.getsockname()[1]
 
-        def serve():
+        def serve_connection():
             transport = None
             try:
                 connection, _ = listener.accept()
@@ -92,6 +95,12 @@ class LocalPasswordSSH(unittest.TestCase):
             finally:
                 if transport:
                     transport.close()
+
+        def serve():
+            try:
+                for _ in range(2 if enroll else 1):
+                    serve_connection()
+            finally:
                 listener.close()
 
         thread = threading.Thread(target=serve)
@@ -112,7 +121,19 @@ class LocalPasswordSSH(unittest.TestCase):
                 helper.write_text(body)
                 helper.chmod(0o700)
                 with patch.dict("os.environ", {"DISPLAY": ":9999", "XAUTHORITY": "/tmp/synthetic-nonexistent-authority"}, clear=True), patch.object(auth, "HELPER", auth.HELPER if real_helper else helper):
-                    report = inspect_device(Device("127.0.0.1", port=port), trust, password_session=auth.PasswordSession())
+                    device = Device("127.0.0.1", port=port)
+                    session = auth.PasswordSession()
+                    if enroll:
+                        request = EnrollmentConnection("", device, "")
+                        expected = fingerprint(pin.get_name() + " " + pin.get_base64())
+                        report = check_enrollment(request, expected, "", auth.PASSWORD, session)
+                        if report.get("connected") is True:
+                            registry = Registry(Path(td) / "registry")
+                            routes = ConnectionRoutes(registry)
+                            name = finish_enrollment(registry, routes, request, None, expected, report)
+                            self.assertEqual(registry.get(name)["fingerprint"], expected)
+                    else:
+                        report = inspect_device(device, trust, password_session=session)
                 prompted = marker.exists()
         finally:
             thread.join(12)
@@ -123,6 +144,13 @@ class LocalPasswordSSH(unittest.TestCase):
 
     def test_real_openssh_password_login_fixed_identity_probe(self):
         report, attempts, commands, prompted = self.exercise()
+        self.assertEqual(report["status"], "CONNECTED")
+        self.assertEqual(attempts, ["pi"])
+        self.assertEqual(commands, [IDENTITY_COMMAND])
+        self.assertTrue(prompted)
+
+    def test_connect_and_save_uses_one_verified_password_attempt(self):
+        report, attempts, commands, prompted = self.exercise(enroll=True)
         self.assertEqual(report["status"], "CONNECTED")
         self.assertEqual(attempts, ["pi"])
         self.assertEqual(commands, [IDENTITY_COMMAND])

@@ -94,6 +94,8 @@ class ConnectionRoutes:
         self,
         name,
         address,
+        *,
+        expected_fingerprint=None,
     ):
         validate_name(name)
 
@@ -111,7 +113,17 @@ class ConnectionRoutes:
         with closing(
             self.registry.connect()
         ) as db:
-
+            if expected_fingerprint is not None:
+                db.execute("BEGIN IMMEDIATE")
+                current = db.execute("SELECT fingerprint FROM devices WHERE name=?", (name,)).fetchone()
+                private = db.execute("SELECT address, fingerprint FROM private_routes WHERE name=?", (name,)).fetchone()
+                if current != (expected_fingerprint,) or private not in (None, (address, expected_fingerprint)):
+                    raise EnrollmentBlocked("Saved device or private address changed")
+                if db.execute("""
+                    SELECT 1 FROM private_routes JOIN devices USING (name, fingerprint)
+                    WHERE private_routes.name != ? AND private_routes.address = ? AND devices.port = ?
+                """, (name, address, record["port"])).fetchone():
+                    raise EnrollmentBlocked("Private address already registered")
             db.execute("""
                 INSERT INTO private_routes
                     (name, address, fingerprint)
@@ -156,6 +168,27 @@ class ConnectionRoutes:
         return validate_tailscale_address(
             row[0]
         )
+
+    def find_enrollment(self, device, address):
+        with closing(self.registry.connect()) as db:
+            names = db.execute("""
+                SELECT devices.name FROM devices LEFT JOIN private_routes USING (name, fingerprint)
+                WHERE devices.port = ? AND (devices.host = ? COLLATE NOCASE
+                    OR (? != '' AND private_routes.address = ?))
+            """, (device.port, device.host, address, address)).fetchall()
+        if not names:
+            return None
+        if len(names) != 1:
+            raise EnrollmentBlocked("These addresses belong to different saved devices.")
+        name, = names[0]
+        record = self.registry.get(name)
+        saved = self.get_tailscale(name)
+        if (record["host"].lower(), record["username"], record["port"]) != (
+                device.host.lower(), device.username, device.port):
+            raise EnrollmentBlocked("This address already belongs to a saved device. Use its saved connection details.")
+        if address and saved and address != saved:
+            raise EnrollmentBlocked("This device has a different saved Tailscale address. Review it in Advanced connection settings.")
+        return record, saved
 
     def candidates(
         self,

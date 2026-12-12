@@ -4,7 +4,9 @@ Use a private disposable HOME/XDG_RUNTIME_DIR and the approved Qt Python runtime
 No real registry, discovery, credentials, subprocess, or network is permitted.
 """
 import builtins
+import json
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -13,7 +15,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PySide6.QtCore import QMetaObject, QObject, QPointF, Qt
+from PySide6.QtCore import Q_ARG, QMetaObject, QObject, QPointF, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -25,7 +27,8 @@ import discovery
 import qt_dashboard as qt
 from connection_routes import ConnectionRoutes
 from device_registry import Registry, fingerprint
-from ssh_auth import CHOICES, KEY, PASSWORD
+from ssh_auth import CHOICES, KEY, PASSWORD, PasswordSession
+from ssh_connection import Device
 from test_device_registry import synthetic_key
 from test_system_monitor import fixture
 from system_monitor import validate_report
@@ -93,15 +96,10 @@ class QtManagerTests(unittest.TestCase):
         QTest.qWait(20)
 
     def enroll(self, name="Synthetic", value=1, host="synthetic.invalid", private=""):
-        self.bridge.openEnrollment()
-        for key, val in dict(name=name, host=host, username="pi", port="22", tailscale=private,
-                             public_key=synthetic_key(value), expected=fingerprint(synthetic_key(value))).items():
-            self.bridge.setField(key, val)
-        self.bridge.acknowledge(True)
-        self.bridge.advanceEnrollment()
-        self.assertEqual(self.bridge.step, 1)
-        self.bridge.advanceEnrollment()
-        self.assertFalse(self.bridge.wizard, self.bridge.feedback)
+        key = synthetic_key(value)
+        self.registry.enroll(name, Device(host), key, fingerprint(key), private_address=private)
+        self.bridge.reload()
+        self.bridge.selectDevice(name)
         QTest.qWait(15)
 
     def wait_job(self):
@@ -125,42 +123,102 @@ class QtManagerTests(unittest.TestCase):
         self.click("navDevices")
         self.click("addDevice")
         self.assertTrue(self.bridge.wizard)
-        field = self.item("field_name")
+        field = self.item("field_host")
         field.forceActiveFocus()
-        # Send actual Qt Quick key events; keyClicks is QWidget only.
-        if not self.bridge.form["name"]:
-            for char in "Synthetic":
-                QTest.keyClick(self.window, char)
-        self.assertEqual(self.bridge.form["name"], "Synthetic")
-        for key, val in dict(host="synthetic.invalid", public_key=synthetic_key(), expected=fingerprint(synthetic_key())).items():
-            self.bridge.setField(key, val)
+        for char in "synthetic.invalid":
+            QTest.keyClick(self.window, char)
+        self.assertEqual(self.bridge.form["host"], "synthetic.invalid")
+        self.assertEqual(self.item("advanceEnrollment").property("text"), "Connect and save")
         self.click("advanceEnrollment")
         self.assertEqual(self.bridge.step, 1)
-        self.assertEqual(self.item("advanceEnrollment").property("text"), "Save device")
+        self.assertEqual(self.item("advanceEnrollment").property("text"), "Verify and connect")
         self.click("advanceEnrollment")
         self.assertIn("independent", self.bridge.feedback)
         self.assertEqual(self.registry.names(), [])
-        self.bridge.previewFingerprint()
-        self.assertIn(fingerprint(synthetic_key()), self.bridge.preview)
         self.bridge.acknowledge(True)
-        self.bridge.setField("expected", fingerprint(synthetic_key(2)))
-        self.click("advanceEnrollment")
-        self.assertIn("does not match", self.bridge.feedback)
-        self.assertTrue(self.bridge.wizard)
-        self.bridge.setField("expected", fingerprint(synthetic_key()))
-        self.click("advanceEnrollment")
+        key = synthetic_key()
+        with patch("device_integration.read_enrollment_key", return_value=key), patch.object(PasswordSession, "run") as sign_in:
+            self.bridge.setField("expected", fingerprint(synthetic_key(2)))
+            self.click("advanceEnrollment")
+            self.wait_job()
+            self.assertIn("identity was rejected", self.bridge.feedback)
+            self.assertTrue(self.bridge.wizard)
+            sign_in.assert_not_called()
+
+            self.bridge.setField("expected", fingerprint(key))
+            sign_in.return_value = subprocess.CompletedProcess([], 255, "", "Permission denied")
+            self.click("advanceEnrollment")
+            self.wait_job()
+            self.assertIn("authentication failed", self.bridge.feedback)
+            self.assertEqual(self.registry.names(), [])
+
+            sign_in.return_value = subprocess.CompletedProcess([], 0, json.dumps(
+                dict(hostname="Synthetic", architecture="aarch64", model="Raspberry Pi Zero 2 W")), "")
+            self.click("advanceEnrollment")
+            self.wait_job()
         self.assertFalse(self.bridge.wizard)
         self.assertEqual(self.registry.names(), ["Synthetic"])
         self.assertEqual(self.bridge.selection, ["Synthetic"])
-        self.assertIn("not tested", self.bridge.result)
+        self.assertIn("observed route: local", self.bridge.result)
+        self.assertEqual(self.bridge.authentication, PASSWORD)
+
+    def test_connect_and_save_reuses_verified_device_and_saves_verified_private_route(self):
+        self.enroll(host="192.0.2.7")
+        self.bridge.openEnrollment()
+        self.bridge.setField("host", "192.0.2.7")
+        self.bridge.setField("tailscale", "100.64.0.12")
+        output = json.dumps(dict(hostname="Synthetic", architecture="aarch64", model="Raspberry Pi Zero 2 W"))
+
+        def sign_in(argv, **options):
+            self.assertIn("pi@100.64.0.12", argv)
+            self.assertIn("StrictHostKeyChecking=yes", argv)
+            pin = next(item.split("=", 1)[1] for item in argv if item.startswith("UserKnownHostsFile="))
+            self.assertIn(synthetic_key(), Path(pin).read_text())
+            return subprocess.CompletedProcess(argv, 0, output, "")
+
+        with patch("device_integration.read_enrollment_key") as lookup, patch.object(
+                PasswordSession, "run", side_effect=sign_in) as password:
+            self.click("advanceEnrollment")
+            self.wait_job()
+            lookup.assert_not_called()
+            password.assert_called_once()
+        self.assertFalse(self.bridge.wizard)
+        self.assertEqual(self.registry.names(), ["Synthetic"])
+        self.assertEqual(self.bridge.routes.get_tailscale("Synthetic"), "100.64.0.12")
+        self.assertIn("observed route: tailscale", self.bridge.result)
+
+    def test_cancel_enrollment_drops_delayed_success_without_saving(self):
+        self.bridge.openEnrollment()
+        self.bridge.setField("host", "192.0.2.8")
+        self.click("advanceEnrollment")
+        key = synthetic_key()
+        self.bridge.setField("expected", fingerprint(key))
+        self.bridge.acknowledge(True)
+        release = threading.Event()
+        result = dict(status="CONNECTED", connected=True, enrollment_key=key,
+                      identity=dict(hostname="Synthetic"), connection_route="local")
+        with patch.object(qt, "check_enrollment", side_effect=lambda *args: (release.wait(2), result)[1]):
+            self.click("advanceEnrollment")
+            self.assertTrue(self.bridge.enrollment_connecting)
+            session = self.bridge.password_session
+            self.click("closeEnrollment")
+            self.assertTrue(session.cancelled)
+            release.set()
+            self.wait_job()
+        self.assertFalse(self.bridge.wizard)
+        self.assertEqual(self.registry.names(), [])
 
     def test_enrollment_validation_and_partial_route_failure(self):
         self.bridge.openEnrollment()
         self.bridge.advanceEnrollment()
-        self.assertIn("Name", self.bridge.feedback)
-        self.bridge.closeEnrollment()
+        self.assertIn("Address", self.bridge.feedback)
+        for field, value in dict(name="Synthetic", host="synthetic.invalid", tailscale="100.64.0.7",
+                                 public_key=synthetic_key(), expected=fingerprint(synthetic_key())).items():
+            self.bridge.setField(field, value)
+        self.bridge.acknowledge(True)
+        self.bridge.advanceEnrollment()
         with patch.object(self.bridge.routes, "register_tailscale", side_effect=OSError("SECRET")):
-            self.enroll(private="100.64.0.7")
+            self.bridge.saveEnrollmentOffline()
         self.assertIn("NOT saved", self.bridge.result)
         self.assertNotIn("SECRET", self.bridge.result)
         self.assertIsNone(self.bridge.routes.get_tailscale("Synthetic"))
@@ -200,6 +258,8 @@ class QtManagerTests(unittest.TestCase):
         release = threading.Event()
         self.window.resize(720, 600)
         self.bridge.openEnrollment()
+        self.item("enrollmentDiscovery").setProperty("expanded", True)
+        QTest.qWait(20)
         with patch.object(discovery, "discover_tailscale",
                           side_effect=lambda: (release.wait(1), {"status": "COMPLETED", "candidates": [candidate]})[1]) as search:
             self.click("discoverTailscaleButton")
@@ -216,8 +276,7 @@ class QtManagerTests(unittest.TestCase):
             self.wait_job()
         self.assertEqual(self.bridge.form["host"], "")
         self.bridge.acknowledge(True)
-        self.item("candidateChoice").setProperty("currentIndex", 0)
-        self.click("useDiscoveryCandidate")
+        self.assertTrue(QMetaObject.invokeMethod(self.item("candidateChoice"), "activated", Q_ARG(int, 0)))
         self.assertEqual(self.bridge.form["host"], "")
         self.assertEqual(self.bridge.form["tailscale"], "100.64.0.12")
         self.assertFalse(self.bridge.form["acknowledged"])
@@ -237,7 +296,7 @@ class QtManagerTests(unittest.TestCase):
         )
         self.bridge.setField("host", "192.0.2.7")
         self.bridge.setField("port", "2200")
-        self.click("useDiscoveryCandidate")
+        self.assertTrue(QMetaObject.invokeMethod(self.item("candidateChoice"), "activated", Q_ARG(int, 0)))
         self.assertEqual(self.bridge.form["host"], "192.0.2.7")
         self.assertEqual(self.bridge.form["port"], "2200")
         self.click("advanceEnrollment")
@@ -576,15 +635,17 @@ class QtManagerTests(unittest.TestCase):
                     self.bridge.openEnrollment()
                     QTest.qWait(10)
                     wizard_scroll = self.item("enrollmentScroll")
+                    self.item("enrollmentDiscovery").setProperty("expanded", True)
+                    self.item("enrollmentAdvanced").setProperty("expanded", True)
                     self.bridge.discovery_result({"status": "COMPLETED", "candidates": [
                         discovery.Candidate("synthetic.local", "192.0.2.7", 22),
                     ]})
                     QTest.qWait(10)
-                    self.assertGreater(wizard_scroll.property("contentHeight"), wizard_scroll.height())
-                    last = self.item("field_tailscale")
+                    last = self.item("field_port")
                     last.forceActiveFocus()
                     QTest.qWait(10)
                     if height == 600:
+                        self.assertGreater(wizard_scroll.property("contentHeight"), wizard_scroll.height())
                         self.assertGreater(wizard_scroll.property("contentY"), 0)
                     QTest.keyClick(self.window, Qt.Key_Escape)
                     QTest.qWait(10)
@@ -599,11 +660,11 @@ class QtManagerTests(unittest.TestCase):
             self.assertEqual(self.window.property("selectedPage"), page)
         self.bridge.openEnrollment()
         QTest.qWait(20)
-        first = self.item("field_name")
+        first = self.item("field_host")
         first.forceActiveFocus()
         QTest.keyClick(self.window, Qt.Key_Tab)
         QTest.qWait(10)
-        self.assertTrue(self.item("field_host").hasActiveFocus())
+        self.assertTrue(self.item("field_tailscale").hasActiveFocus())
         for theme in ("Dark", "Light"):
             self.bridge.setAppearance(theme)
             QTest.qWait(10)

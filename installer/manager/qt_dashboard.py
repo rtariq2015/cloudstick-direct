@@ -23,12 +23,13 @@ from appearance import DARK, LIGHT, Appearance, service_presentation, system_the
 from connection_routes import ConnectionRoutes, MODES, validate_tailscale_address
 from dashboard import SERVICE_LABELS, measurements, read_device
 from device_integration import (
-    LOCAL_ERRORS, Completion, FormError, UIJobs, connection_details,
-    identity_context, message, prepare_enrollment, receipt, save_enrollment,
+    LOCAL_ERRORS, Completion, FormError, UIJobs, check_enrollment, confirmed_fingerprint,
+    enrollment_connection, finish_enrollment, identity_context, message, prepare_enrollment,
+    receipt, save_enrollment,
 )
-from device_registry import Registry, fingerprint
+from device_registry import EnrollmentBlocked, Registry, fingerprint, validate_public_key
 from qt_files import FilesController
-from ssh_auth import CHOICES, KEY, PasswordSession
+from ssh_auth import CHOICES, KEY, PASSWORD, PasswordSession
 from ssh_connection import inspect_device
 
 try:
@@ -90,6 +91,8 @@ class ManagerBridge(QObject):
         self.wizard_epoch = 0
         self.step = 0
         self.form = dict(FORM_DEFAULTS)
+        self.enrollment_auth = PASSWORD
+        self.enrollment_connecting = False
         self.feedback = ""
         self.preview = "Derived fingerprint: unavailable"
         self.candidates = []
@@ -152,6 +155,7 @@ class ManagerBridge(QObject):
                                        masked=theme["purple"], unknown=theme["muted"]),
                     wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
                     preview=self.preview,
+                    enrollmentAuth=self.enrollment_auth, enrollmentConnecting=self.enrollment_connecting,
                     discovering=self.discovering,
                     candidates=[self.candidate_label(candidate) for candidate in self.candidates])
 
@@ -514,6 +518,7 @@ class ManagerBridge(QObject):
         self.wizard_epoch += 1
         self.wizard = True
         self.form = dict(FORM_DEFAULTS)
+        self.enrollment_auth = PASSWORD
         self.step = 0
         self.feedback = ""
         self.preview = "Derived fingerprint: unavailable"
@@ -522,6 +527,9 @@ class ManagerBridge(QObject):
 
     @Slot()
     def closeEnrollment(self):
+        if self.enrollment_connecting:
+            self.cancel_password()
+            self.enrollment_connecting = False
         self.discovering = False
         self.candidates = []
         self.wizard = False
@@ -530,12 +538,19 @@ class ManagerBridge(QObject):
 
     @Slot(str, str)
     def setField(self, key, value):
-        if self.wizard and key in FORM_DEFAULTS and key != "acknowledged":
+        if self.wizard and not self.busy and key in FORM_DEFAULTS and key != "acknowledged":
             self.form[key] = value
+
+    @Slot(str)
+    def setEnrollmentAuth(self, authentication):
+        if self.wizard and not self.busy and authentication in CHOICES:
+            self.enrollment_auth = authentication
+            self.changed.emit()
 
     @Slot(bool)
     def acknowledge(self, value):
-        self.form["acknowledged"] = value
+        if self.wizard and not self.busy:
+            self.form["acknowledged"] = value
 
     @Slot()
     def previewFingerprint(self):
@@ -547,8 +562,10 @@ class ManagerBridge(QObject):
 
     @Slot()
     def previousEnrollment(self):
-        if self.wizard and not self.busy:
-            self.step = max(0, self.step - 1)
+        if self.wizard and not self.busy and self.step == 1:
+            self.step = 0
+            self.form.update(public_key="", expected="", acknowledged=False)
+            self.preview = "Derived fingerprint: unavailable"
             self.feedback = ""
             self.changed.emit()
 
@@ -556,21 +573,99 @@ class ManagerBridge(QObject):
     def advanceEnrollment(self):
         if not self.wizard or self.busy:
             return
-        values = [self.form[k] for k in ("name", "host", "username", "port", "tailscale", "public_key", "expected", "acknowledged")]
+        update = getattr(self, "update_controller", None)
+        if update is not None and (update.state["installing"] or update.state["recovery"]):
+            self.feedback = "Finish the Manager update before connecting to a device."
+            self.changed.emit()
+            return
         try:
-            if self.step == 0:
-                connection_details(*values[:5])
+            connection = enrollment_connection(
+                *(self.form[k] for k in ("name", "host", "username", "port", "tailscale"))
+            )
+            existing = self.routes.find_enrollment(connection.device, connection.tailscale)
+            if self.step == 0 and not existing:
                 self.step = 1
                 self.feedback = ""
+                self.changed.emit()
+                return
+            if existing:
+                record, _ = existing
+                expected, key = record["fingerprint"], record["public_key"]
             else:
-                draft = prepare_enrollment(*values)
-                saved, self.feedback = save_enrollment(self.registry, self.routes, draft)
-                if saved:
-                    self.reload()
-                    self.selectDevice(draft.name)
-                    self.result = self.feedback
-                    self.closeEnrollment()
-                    return
+                expected, key = "", ""
+            if self.step == 1:
+                if not self.form["acknowledged"]:
+                    raise FormError("Confirm that you checked the fingerprint independently.")
+                confirmed = confirmed_fingerprint(self.form["expected"])
+                if expected and confirmed != expected:
+                    raise FormError("The entered fingerprint differs from the saved device identity.")
+                expected = confirmed
+                if not key and self.form["public_key"].strip():
+                    key = validate_public_key(self.form["public_key"].strip())
+        except (FormError, EnrollmentBlocked) as error:
+            self.feedback = str(error)
+            self.changed.emit()
+            return
+        except LOCAL_ERRORS:
+            self.feedback = "The device details could not be checked. Review the fields and try again."
+            self.changed.emit()
+            return
+
+        auth = self.enrollment_auth
+        if auth == PASSWORD and any(controller is not None and controller.password_busy()
+                                    for controller in (getattr(self, "terminal_controller", None),
+                                                       getattr(self, "files_controller", None))):
+            self.feedback = "Finish the current password prompt before connecting another device."
+            self.changed.emit()
+            return
+        epoch = self.wizard_epoch
+        session = PasswordSession(self.theme) if auth == PASSWORD else None
+        self.password_session = session
+        self.enrollment_connecting = True
+        self.feedback = ("Checking identity. Enter the Pi password when prompted."
+                         if session else "Checking identity and signing in with your SSH key…")
+        self.jobs.start(lambda: check_enrollment(connection, expected, key, auth, session),
+                        lambda report: self.enrollment_connected(connection, existing, expected, auth, report),
+                        lambda: self.wizard and epoch == self.wizard_epoch)
+
+    def enrollment_connected(self, connection, existing, expected, auth, report):
+        self.enrollment_connecting = False
+        self.cancel_password()
+        if report.get("status") != "CONNECTED" or report.get("connected") is not True:
+            self.feedback = message(report)
+            return
+        try:
+            name = finish_enrollment(self.registry, self.routes, connection, existing, expected, report)
+        except LOCAL_ERRORS:
+            self.feedback = "SSH connected, but Manager could not save this entry. Check for a duplicate or changed device."
+            return
+        self.reload()
+        self.selectDevice(name)
+        self.setRoute(connection.route)
+        self.setAuthentication(auth)
+        self.deliver("connection", name, connection.route, report)
+        self.closeEnrollment()
+
+    @Slot()
+    def saveEnrollmentOffline(self):
+        if not self.wizard or self.busy or self.step != 1:
+            return
+        update = getattr(self, "update_controller", None)
+        if update is not None and (update.state["installing"] or update.state["recovery"]):
+            self.feedback = "Finish the Manager update before saving a device."
+            self.changed.emit()
+            return
+        try:
+            values = [self.form[k] for k in ("name", "host", "username", "port", "tailscale",
+                                                    "public_key", "expected", "acknowledged")]
+            draft = prepare_enrollment(*values)
+            saved, self.feedback = save_enrollment(self.registry, self.routes, draft)
+            if saved:
+                self.reload()
+                self.selectDevice(draft.name)
+                self.result = self.feedback
+                self.closeEnrollment()
+                return
         except FormError as error:
             self.feedback = str(error)
         self.changed.emit()
