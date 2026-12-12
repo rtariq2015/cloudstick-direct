@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T02:01:35.827450Z — USB-state discrepancy confirmed; recovery blocked
+
+Owner reports USB data cable was already absent. One actual unprivileged test-Pi read-only collection reports UDC configured and a read-only vfat view; the laptop exact prior synthetic test-volume lookup is absent. Cause remains unproven. No reboot, controller/service change or new Filen authentication occurred. Second bounded recovery review blocked the proposed preflight because it expects a 0600 claim while the verified bootstrap creates 0400. Review limit reached; reassess the exact minimal correction before protected execution. Candidate6 remains installed and its earlier scoped review/testing is unchanged. Original working CloudStick remains untouched. Reporting-only update; no repeated application tests, fresh bot approval or hardware acceptance claimed. Last verified published commit c7222d7043a00a62fb057ae41f3a2c38822578e6; existing development branch/PR12 retained.
+
 ## 2026-12-12T01:45:56.995522Z — Native Filen sign-in stopped at USB detachment guard
 
 First fixed laptop SSH sign-in reached root preconditions, then stopped with USB controller not confirmed detached before native account authentication/export. Physical cable state is not independently observed. No login/upload, source/configuration change, guard bypass or automatic retry from this attempt. Next is owner safe-eject/disconnect of USB data while retaining separate power and one explicitly approved new attempt; if already unplugged, diagnose read-only first. Retain the consumed attempt. Essential usability observations: generic password shell blocks guided sign-in until cleaned up; expected USB precondition failure displays a confusing traceback. Neither is a reason to bypass safety or reopen unrelated accepted milestones. Candidate6 package verification/review remain unchanged; original device untouched.

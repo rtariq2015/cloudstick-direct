@@ -1,6 +1,6 @@
 {
   "status": "NATIVE_FILEN_SIGNIN_BLOCKED_AT_USB_DETACHMENT",
-  "observed_report_time_utc": "2026-12-12T01:45:56.995522Z",
+  "observed_report_time_utc": "2026-12-12T02:01:35.827450Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "Owner physical USB-data detachment/separate power confirmation and explicit single retry, or read-only diagnosis if already detached; no backup activation yet.",
+    "remaining": "Recovery preflight reassessment and explicit device-specific approval before reboot or native authentication retry; no backup activation.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -382,6 +382,19 @@
     "essential_usability_observations": [
       "A regular password terminal blocks a guided sign-in session with Finish existing password session, requiring cleanup before Connect Filen. No fixed Filen transport had started during that blocked UI request.",
       "Native physical precondition failure is displayed as a long Python traceback; plain-English USB-data guidance is needed after actual qualification. Runtime guard is retained, not diagnosed as defective."
-    ]
+    ],
+    "usb_state_diagnosis": {
+      "measurement_time_utc": "2026-12-12T01:49:33.632318Z",
+      "evidence_class": "Actual pinned fresh test-Pi unprivileged read-only collection plus exact laptop synthetic-volume absence lookup",
+      "udc_state": "configured",
+      "udc_function": "g_mass_storage",
+      "storage_view": "vfat read-only",
+      "owner_physical_report": "USB data cable was already absent",
+      "laptop_exact_test_volume_present": false,
+      "cause": "unknown",
+      "changes": false,
+      "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
+      "next": "Bounded reassessment and exact minimal preflight correction; separate explicit reboot approval remains required."
+    }
   }
 }

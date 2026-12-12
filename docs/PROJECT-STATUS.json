@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T01:45:56.995522Z",
+  "updated_at": "2026-12-12T02:01:35.827450Z",
   "development": {
-    "milestone": "Native Filen sign-in reached laptop flow; USB detachment action required",
-    "overall_status": "Reviewed Candidate6 remains verified on laptop and fresh test Pi. First fixed SSH native Filen sign-in reached root preconditions and stopped at USB controller detachment before account authentication. No Filen credentials/export/upload, guard bypass or automatic retry from this attempt. Owner must safely eject/disconnect USB data with separate Pi power; if already unplugged, diagnose read-only. Core/website/USB/Tailscale prior observations retain their original scope; full qualification pending.",
+    "milestone": "Filen USB-state discrepancy observed; recovery preflight blocked",
+    "overall_status": "Owner reports USB data cable was already absent. One actual unprivileged test-Pi read-only collection reports UDC configured and a read-only vfat view; the laptop exact prior synthetic test-volume lookup is absent. Cause remains unproven. No reboot, controller/service change or new Filen authentication occurred. Second bounded recovery review blocked the proposed preflight because it expects a 0600 claim while the verified bootstrap creates 0400. Review limit reached; reassess the exact minimal correction before protected execution.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Approve existing protected native Filen authentication and test backup activation; independently verify uploaded synthetic bytes."
+      "Resolve the exact recovery-preflight permission expectation within the retained bounded correction policy, then obtain device-specific approval before any reboot or native authentication retry."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Owner physical USB-data detachment/separate power confirmation and explicit single retry, or read-only diagnosis if already detached; no backup activation yet.",
+      "remaining": "Recovery preflight reassessment and explicit device-specific approval before reboot or native authentication retry; no backup activation.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6090,6 +6090,19 @@
         "A regular password terminal blocks a guided sign-in session with Finish existing password session, requiring cleanup before Connect Filen. No fixed Filen transport had started during that blocked UI request.",
         "Native physical precondition failure is displayed as a long Python traceback; plain-English USB-data guidance is needed after actual qualification. Runtime guard is retained, not diagnosed as defective."
       ]
+    },
+    "usb_state_diagnosis": {
+      "measurement_time_utc": "2026-12-12T01:49:33.632318Z",
+      "evidence_class": "Actual pinned fresh test-Pi unprivileged read-only collection plus exact laptop synthetic-volume absence lookup",
+      "udc_state": "configured",
+      "udc_function": "g_mass_storage",
+      "storage_view": "vfat read-only",
+      "owner_physical_report": "USB data cable was already absent",
+      "laptop_exact_test_volume_present": false,
+      "cause": "unknown",
+      "changes": false,
+      "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
+      "next": "Bounded reassessment and exact minimal preflight correction; separate explicit reboot approval remains required."
     }
   },
   "operational_health": {
