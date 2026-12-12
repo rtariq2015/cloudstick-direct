@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T02:21:48.582355Z — Native Filen sign-in passed; backup disabled
+
+Owner supplied final native output reports PASS: Native authentication completed. Native keyring unavailable; owner consented to private on-disk login files and export completed. These files contain sensitive reusable account access, not password hashes; no credentials or raw output published. Backup remains disabled and no file upload authorized by sign-in. Confirm intended account and separate empty approved test cloud folder before the retained single activation, then independently verify the cloud test-file download. No login replay or original-device action. Last verified publication612d8164e1bbf60e8fd1c5c18d8db6587e258662; existing Candidate6 source/testing/review unchanged, no new release or complete hardware acceptance.
+
 ## 2026-12-12T02:19:13.232093Z — Postboot safety passed; laptop Filen sign-in open
 
 Actual approved postboot read-only reconnection succeeded. Changed boot ID confirmed; USB controller reports not attached with no configfs bindings, vfat source is read-only, local website challenge401 and maintenance200 returned, Candidate6 remains installed, and the58byte synthetic file matches. These are dated narrow observations, not full hardware acceptance. One conditional fixed native Filen sign-in session is now open in laptop Manager; credentials/account success and cloud transfer remain unverified. No backup activation or second reboot. Original working device untouched. Last verified publication3e02971b969e0f3b7ad6402dc55635c19ea6bc37; prior scoped implementation review/tests unchanged. No fresh bot approval or release publication.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T02:19:13.232093Z",
+  "updated_at": "2026-12-12T02:21:48.582355Z",
   "development": {
-    "milestone": "Postboot USB safety checks passed; laptop Filen sign-in open",
-    "overall_status": "Actual approved postboot read-only reconnection succeeded. Changed boot ID confirmed; USB controller reports not attached with no configfs bindings, vfat source is read-only, local website challenge401 and maintenance200 returned, Candidate6 remains installed, and the58byte synthetic file matches. These are dated narrow observations, not full hardware acceptance. One conditional fixed native Filen sign-in session is now open in laptop Manager; credentials/account success and cloud transfer remain unverified. No backup activation or second reboot. Original working device untouched.",
+    "milestone": "Native Filen sign-in passed from laptop; backup destination confirmation pending",
+    "overall_status": "Owner supplied final native output reports PASS: Native authentication completed. Native keyring unavailable; owner consented to private on-disk login files and export completed. These files contain sensitive reusable account access, not password hashes; no credentials or raw output published. Backup remains disabled and no file upload authorized by sign-in. Confirm intended account and separate empty approved test cloud folder before the retained single activation, then independently verify the cloud test-file download. No login replay or original-device action.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks."
+      "Confirm intended Filen account and separate empty /CloudStick-Fresh-Test folder before the previously approved single backup activation; verify independent test-file download afterward."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks.",
+      "remaining": "Confirm intended Filen account and separate empty /CloudStick-Fresh-Test folder before the previously approved single backup activation; verify independent test-file download afterward.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6089,7 +6089,16 @@
       "essential_usability_observations": [
         "A regular password terminal blocks a guided sign-in session with Finish existing password session, requiring cleanup before Connect Filen. No fixed Filen transport had started during that blocked UI request.",
         "Native physical precondition failure is displayed as a long Python traceback; plain-English USB-data guidance is needed after actual qualification. Runtime guard is retained, not diagnosed as defective."
-      ]
+      ],
+      "native_authentication_result": {
+        "observed_utc": "2026-12-12T02:21:48.582355Z",
+        "evidence_class": "Owner supplied native final completion output",
+        "status": "PASS",
+        "keyring": "Unavailable; explicitly consented private-file fallback and export completed",
+        "backup_enabled": false,
+        "cloud_transfer_verified": false,
+        "raw_credentials_or_output_published": false
+      }
     },
     "usb_state_diagnosis": {
       "measurement_time_utc": "2026-12-12T01:49:33.632318Z",
