@@ -54,3 +54,11 @@ The smallest usable fallback is **Find Tailscale devices** when signed in, or en
 ## Next qualification
 
 Graphical Filen authentication is the next backend increment. The current native sign-in requires its protected interactive prompts. Safe remote settings changes, Pi upgrades and rollback, and a standalone desktop runtime remain next-stage work.
+
+## Preview 6 device enrollment
+
+Preview 6 moves **Save device** onto the identity verification step. The connection summary stays alongside the public key and independent fingerprint. The dialog closes after registration succeeds. If validation fails, the message appears beside the button. The Tailscale picker fills the private route and preserves the local address. [Light at 150%](screenshots/preview-6/light-verify-and-save.png) · [Dark at 150%](screenshots/preview-6/dark-verify-and-save.png) · [Preview 6 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.6)
+
+All 24 Qt Manager and 38 device integration cases passed. Two focused Manager cases and the rendered wizard passed at 150% scaling. The exact Debian package verified 230 files, safe root ownership and modes, inert control files, and 47 unchanged Pi payload files. The public client downloaded and verified both release components. The focused release and desktop update suite passed 11 tests with two optional skips. A separate older packaging suite reproduced the same five fixture failures on the Preview 5 baseline. The exact package inventory fixture passed independently.
+
+The independent review accepted the scoped application and visual changes at commit `0e715fa5036b4ee53be95cb186834f0c34e91b83`. It matched all seven supplied hashes and inspected the inert package filesystem. Full inventory and package controls were verified separately. The normal administrator prompt is required for the personally requested laptop upgrade. No Pi or account changes were performed.

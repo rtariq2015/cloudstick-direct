@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T20:59:40Z — Published Manager Preview 6
+
+The identity screen saves and closes in one click after verification. Tailscale discovery preserves the local address, and errors stay visible beside Save. Both public package components verified. [Preview 6 qualification](UI-STABILIZATION.md#preview-6-device-enrollment)
+
 ## 2026-12-12T19:53:20Z — Verified the installed Manager Preview 5
 
 Verified 230 files and preserved both Manager profiles and existing recovery records. Captured 58 installed Qt views on Wayland. Confirmed the test Pi candidate through Tailscale and reproduced the local neighbor-cache limit. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
