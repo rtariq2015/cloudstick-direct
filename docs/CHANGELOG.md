@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T17:59:20.389643Z — Published Preview 3 installed on the laptop
+
+The approved laptop installation exited 0. All 220 installed files matched the package contents, ownership and modes. Both Manager profiles were backed up and matched their original contents. The installed updater verified exact agreement with the published setup manifest. The visible Fluent Home window loaded the new preview controls. The scope was the laptop Manager. [Qualification](UX-REFINEMENT.md)
+
 ## 2026-12-12T17:55:46.164680Z — Published Manager Preview 3
 
 Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. 175 focused Qt tests passed, plus five at 150% scaling. The focused Python suite passed 71 tests and 40 subtests with two skipped. Exact-package SD and desktop update suites each passed 6 tests and 2 subtests, with one optional runtime case skipped in the desktop suite. The two-size browser smoke passed. [Page-by-page evidence](UX-REFINEMENT.md)

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T17:59:20.389643Z — Test Preview 3 on the laptop
+
+Preview 3 is open on Home. Use **Installation → Start setup** to try normal package selection. If a previous write is saved, **Review previous installation** explains how to resume safely. The Pi and any card preparation still need separate approval. [Installation guide](PRODUCT-RELEASE.md)
+
 ## 2026-12-12T17:55:46.164680Z — Preview 3 ready for laptop qualification
 
 Use the Preview 3 laptop package after separate approval. From a development build, use the native package installer. The Preview 3 Manager starts a fresh setup using the matching published components. [Install and update instructions](PRODUCT-RELEASE.md)

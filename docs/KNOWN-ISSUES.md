@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T17:59:20.389643Z — Remaining Preview 3 qualification
+
+The laptop now runs the verified published Preview 3 build. Fresh Pi setup, live Filen account and backup checks, standalone runtime packaging and in-place Pi upgrades remain separate work.
+
 ## 2026-12-12T17:55:46.164680Z — Preview 3 qualification limits
 
 Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open. The latest public release and the installed laptop build have separate identities. [Qualification](UX-REFINEMENT.md)

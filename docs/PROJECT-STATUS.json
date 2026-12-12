@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T17:55:46.164680Z",
+  "updated_at": "2026-12-12T17:59:20.389643Z",
   "development": {
-    "milestone": "Preview 3 published with page-by-page Manager refinement",
-    "overall_status": "Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. The installed laptop development build remains available.",
+    "milestone": "Preview 3 installed and open on the laptop",
+    "overall_status": "The published Preview 3 Manager is installed and open for usability testing. The installed files passed the exact release compatibility check. Physical Pi and account qualification remain separate.",
     "source_version": {
       "git_sha": "c9d98cede9c72e992b70024507c896a650f9c3c5",
-      "sha_semantics": "This is the verified published Preview 3 package source. The laptop is still on the approved 0.7.0~gui3.1 development build.",
+      "sha_semantics": "Published Preview 3 source c9d98ce also matches the exact Manager now installed on the qualification laptop.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
@@ -106,8 +106,8 @@
       }
     ],
     "active_tasks": [
-      "Preview 3 laptop installation and usability trial are available after separate administrator approval.",
-      "Fresh Card/Pi and graphical account workflows await separate live qualification."
+      "Laptop usability testing of the installed Preview 3 Manager.",
+      "Physical Pi first boot and Filen account qualification await their own scoped approval."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -118,7 +118,8 @@
       "Fluent A/B/C consolidated preview2 built, independently source-reviewed, published and downloaded through production compatibility/checksum client;213files/47unchangedpayloads; no new deployment.",
       "Added bounded first-boot status and private support-report preview to the draft. Corrected diagnostic output bounds and stale repair reporting.",
       "Owner-approved Manager 0.7.0~gui3.1 installed on the laptop and opened, with all 215 files and both saved profiles verified.",
-      "Reviewed the installed application page by page, refined all primary tasks, and published coherent Preview 3. The production client verified discovery and both actual downloads."
+      "Reviewed the installed application page by page, refined all primary tasks, and published coherent Preview 3. The production client verified discovery and both actual downloads.",
+      "Installed and opened the owner-approved Preview 3 laptop Manager. Verified all 220 files, preserved both saved profiles, and matched the published setup manifest."
     ],
     "component_status": [
       {
@@ -980,8 +981,7 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Installation of Preview 3 on the user\u2019s laptop requires separate approval. ",
-      "Actual spare card, Pi deployment, live account and Pi-update operations have separate approvals."
+      "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
     "next_action": "The installed Manager is ready for laptop usability testing. Continue development and review remaining GUI integration. Request separate approval for any later package or Pi deployment.",
     "suggested_owner_prompt": "Approve installing CloudStick Direct0.7.0-preview.2 on my laptop only, preserving settings and verifying launch. Do not change eitherPi or SD card.",
@@ -6740,7 +6740,7 @@
       "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.3",
       "release_id": 479697058,
       "product_version": "0.7.0-preview.3",
-      "installed_laptop_version": "0.7.0~gui3.1",
+      "installed_laptop_version": "0.7.0~rc3",
       "status": "published prerelease",
       "bytes": 418680,
       "sha256": "4ec8024a0bd254d4809df3468e644e7d1a38b566ccf9ef68762c97abb52d0ef0",
@@ -6751,7 +6751,20 @@
       "immutable": false,
       "review": "Bounded independent representative visual review, source review and scoped QML delta reviews passed. Test evidence is restricted to disposable contexts.",
       "tests": "175 focused Qt tests passed, plus five at 150% scaling. The focused Python suite passed 71 tests and 40 subtests with two skipped. Exact-package SD and desktop update suites each passed 6 tests and 2 subtests, with one optional runtime case skipped in the desktop suite. The two-size browser smoke passed.",
-      "limitations": "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open."
+      "limitations": "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open.",
+      "laptop_installation": {
+        "verified_at": "2026-12-12T17:59:20.389643Z",
+        "product_version": "0.7.0-preview.3",
+        "debian_version": "0.7.0~rc3",
+        "source_commit": "c9d98cede9c72e992b70024507c896a650f9c3c5",
+        "package_digest": "4ec8024a0bd254d4809df3468e644e7d1a38b566ccf9ef68762c97abb52d0ef0",
+        "verified_files": 220,
+        "preserved_profiles": 2,
+        "compatible_release_inventory": true,
+        "visible_active_home": true,
+        "scope": "Owner-approved laptop Manager installation only.",
+        "verification": "The approved laptop installation exited 0. All 220 installed files matched the package contents, ownership and modes. Both Manager profiles were backed up and matched their original contents. The installed updater verified exact agreement with the published setup manifest. The visible Fluent Home window loaded the new preview controls."
+      }
     }
   },
   "operational_health": {
