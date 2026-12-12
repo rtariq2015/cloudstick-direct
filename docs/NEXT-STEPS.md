@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-12T12:03:06.670873Z — Candidate7 usability update reviewed and package-verified
+
+Candidate7 simplifies the existing wizard into five SD stages, adds resume-after-boot navigation, explains separate passwords and guides the existing laptop Filen actions while preserving target/authentication and explicit consents. No backend privilege or storage guard changed. Local62 wizard tests and four actual sandboxed Qt synthetic-transport tests passed; fixed independent static review PASS on all six source/test pins. Exact164-file package and47 original payloads verified. Candidate7 is379420bytes, SHA-256 91105ad0a9f81827bdc406974d965fbb8f616df3a256912a272fb55da4809dcd. Built locally only: not installed or published as a Release. Last verified publication8bfa41a8feccd52860644384f2d5a2d9853a1873; PR12 draft; fresh-head CI/CodeRabbit not yet observed; Pullfrog not invoked.
+
+Remaining: laptop administrator approval for installation; graphical Tailscale/Funnel setup, automatic cloud-folder creation and final diagnostic summary are still pending. No new Pi actions, full hardware acceptance or background auto-update is claimed. Prior queued-offline/mount-loss/power-loss/large-data limits remain. Original working CloudStick untouched.
+
 ## 2026-12-12T11:48:00.681996Z — Reboot backup download integrity passed
 
 Both fresh synthetic backup files uploaded after the tested reboot and after Wi-Fi restoration independently download with the original 58 bytes and exact SHA-256. Bounded backup qualification is complete for these cases. Reconnection file was created after restoration: offline queued-file recovery, live mount-loss, power loss and large-data behavior remain unqualified. Original working CloudStick untouched. The reboot-file download matches SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Candidate6 product code unchanged; no new release. Last verified publication: 8099c824072278a8cce5bd59b88a83d4cff024c8.

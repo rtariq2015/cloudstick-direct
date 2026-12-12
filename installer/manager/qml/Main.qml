@@ -5,6 +5,11 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: win
     objectName: "managerWindow"
+    function openAccountSetup() {
+        if (!terminalAvailable || !accountTerminal.item) { selectedPage = "Terminal"; return }
+        accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication)
+        selectedPage = "Terminal"
+    }
     visible: true
     width: 1280
     height: 900
@@ -249,6 +254,7 @@ ApplicationWindow {
         Loader {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
+            id: accountTerminal
             visible: win.selectedPage === "Terminal"
             active: terminalAvailable
             Component.onCompleted: if (terminalAvailable) setSource("Terminal.qml", {shell: win, controller: terminalController, names: Qt.binding(() => manager.state.names)})

@@ -1,18 +1,18 @@
 # Prepare an SD card for native Pi installation
 
-Actual qualification used reviewed laptop helper `0.6.0+candidate5` (source
-`cb5f45633fb2e70ec2f58a83dc0c1240f16f635b`) and unchanged Pi package
-`0.6.0+candidate3`. One owner-approved actual test card was prepared through Qt,
-read back and safely ejected on December 11, 2026. The four bootstrap files, package,
-unit/link, receipts and boot backup/delta matched;157existing Candidate3 files and
-OS/account/package records remained unchanged. Both partitions were verified unmounted.
+The current development source adds the Candidate7 laptop usability update: five
+clear stages, simpler password guidance, technical details collapsed by default,
+verified safe-eject guidance and a **Card already prepared? Finish setup on my Pi**
+entry point. Candidate7 is built and package-verified locally; it is not installed
+or published as a GitHub Release. Candidate3 remains the admitted Pi package for
+SD staging; laptop and Pi package versions need not match.
 
-Owner console photos now show physical boot and the one-use native setup process
-exiting0/SUCCESS. The protected completion receipt and actual hardware/USB/website
-and account/cloud functionality remain unverified. Candidate5 fixes actual PiOS official `.pgp` keyring admission;
-independent review accepted this correction scoped. The older Candidate4 release
-remains published; Candidate5 has been built/verified/installed locally, and its
-release asset is not yet published. [Actual evidence and limits](SD-CARD-INSTALLATION.json).
+The actual test card was prepared with Candidate5, then the test Pi and laptop
+received the reviewed Candidate6 account helpers. Bounded physical checks now
+include synthetic USB/website downloads, Filen sign-in and independent downloaded
+checksums after reboot and after Wi-Fi restoration. The reconnection file was
+created after Wi-Fi returned: offline queued-file recovery is not qualified.
+See [dated results and limits](SD-CARD-INSTALLATION.json).
 
 ## What the laptop and Pi do
 
@@ -33,37 +33,56 @@ Account sign-in, cloud transfer and public website exposure remain separate.
 
 ## Graphical walkthrough
 
-1. Use Raspberry Pi Imager for a fresh supported 64-bit Trixie card and configure
-   your Pi login and network there. An already initialized compatible card can
-   retain its settings; do not reset cloud-init. Shut down the Pi before removing
-   its card. Keep the original working CloudStick card separate.
-2. Install the reviewed laptop Manager update when authorized. An administrator
-   prompt here asks for the laptop administrator password, not the Pi password.
-3. Open **Installation**, select the SD-card preparation method and the verified
-   removable test card. Check its capacity, partitions and OS identity.
-4. In the package step, load GitHub releases, select **candidate3**, resolve it and
-   choose **Download and verify**. The Pi installer and updated laptop Manager
-   have separate versions. SHA-256 verifies the selected bytes; it does not provide
-   independent publisher authentication. No publisher key/passphrase is needed.
-5. Set the shared folder and website credentials. Use two distinct passwords for
-   the website and maintenance access. Select Filen/Tailscale preferences and the
-   intended new test destination. These preferences do not sign in to an account.
-6. Review the exact staging paths and the separately listed native Pi effects.
-   Confirm the identified test card and one-time native setup. With device-specific
-   approval, choose **Install CloudStick on SD card** and complete normal desktop
-   administrator authorization. Keep Manager open and the card connected.
-7. Wait for **Card prepared; installation pending on Pi**. Only a verified matching
-   receipt establishes preparation. Choose **Safely eject selected card** after
-   closing Files windows or programs using it. Remove it only after verified
-   unmounting; a busy, authorization, failed or unknown state is not safe removal.
-8. Insert the card into the powered-off test Pi. Keep USB data detached, provide
-   separate power and boot. Native setup runs once. Do not reboot or replay it
-   automatically after an uncertain or failed result.
-9. Complete separately authorized Tailscale/Filen authentication through the
-   existing guided account flow. Then use Manager connection/status checks and
-   the qualification procedure to verify actual USB, website, authentication,
-   downloads, backup integrity, reboot persistence and resource use. A prepared
-   card or active service alone does not establish these outcomes.
+1. Prepare Raspberry Pi OS with Imager. Set the Pi login and Wi-Fi there. Shut down
+   the test Pi, remove its card and connect it to the laptop. Keep the working
+   CloudStick card separate. Existing OS settings are preserved.
+2. Open **Installation**. In **Download CloudStick**, load releases, select
+   **v0.6.0+candidate3**, resolve it and choose **Download and verify**, then
+   **Continue**. This is the Pi software, not the laptop Manager version. SHA-256
+   checks bytes against the manifest; it is not independent publisher proof.
+3. In **SD card**, scan, select the exact test card by model/capacity/identifier and
+   choose **Check SD card (administrator)**. This asks for the **laptop** password.
+   A blocked check stops the workflow; do not erase files or format to bypass it.
+4. Choose **Continue to settings**. Create the website login and a different
+   maintenance/repair password, save both in your password manager, then click
+   **Save website login for this installation**. These are separate from your Pi,
+   laptop and cloud logins. Plaintext fields clear; Manager cannot recover them.
+5. Set the shared USB folder and choose whether to set up Tailscale and Filen later.
+   Use a separate private Filen destination for this Pi. Preferences do not create
+   a cloud folder, sign in, expose a website or start uploads.
+6. Choose **Continue to review**, then **Review installation**. Review the selected
+   card, preserved OS/settings and new blank 16 GiB virtual image to be created on
+   the Pi. Technical details are available if needed. Confirm the exact card and
+   separately authorize the one-use native setup. Choose **Prepare card for Pi
+   installation** and complete normal laptop administrator authentication.
+7. Keep Manager open and the card connected until **Card prepared; installation
+   pending on Pi**. Close programs using it, confirm and choose **Safely eject
+   selected card**. Remove it only after verified unmounting. Unknown or failed
+   outcomes stop for review; do not replay the preparation.
+8. Put the card into the powered-off test Pi, supply separate power, keep USB data
+   disconnected and boot. Let native setup finish. A desktop alone is not proof of
+   completion. Use **Finish setup on my Pi** after ejection, or the resume entry
+   when reopening Manager. Register the correct test Pi in **Devices**, verify its
+   SSH identity independently and select its SSH sign-in method.
+9. In guided account setup, choose **Connect Filen**, confirm the target and enter
+   the Pi password for SSH/sudo and Filen credentials/MFA only in the private native
+   prompts. Keep synchronization history. Sign-in alone leaves uploads disabled.
+   Confirm/create the dedicated private destination in your intended cloud account,
+   then choose **Enable Filen backup** and approve the displayed source/destination
+   using lowercase **yes**. The existing guarded helper performs the action; no
+   Linux command typing is needed for these Filen buttons.
+10. Open **Overview**, select the same Pi and explicitly check it. Verify actual USB
+    writes, authenticated website downloads and an independently downloaded cloud
+    test file. Do not mark installation complete from an active service or an exit
+    code alone. Tailscale uses authorization in the laptop browser; guided graphical
+    Tailscale/Funnel setup, cloud-folder creation and an automatic final diagnostic
+    summary are still pending. No new public endpoint is enabled by this update.
+
+The Pi USB data port serves either the laptop cable or the keyboard/mouse OTG
+adapter at a time. Keep separate power. The tested keyboard/mouse arrangement
+worked after booting with the adapter attached; automatic hot switching is not
+qualified. Account setup checks still require USB data detached. If a guard blocks
+you despite detachment, stop for diagnosis rather than repeatedly retrying.
 
 ## Package identity and recovery
 

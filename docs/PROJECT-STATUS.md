@@ -3,8 +3,8 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-12T11:48:00.681996Z (UTC). **Milestone:** Bounded fresh-Pi backup reboot and reconnection integrity checks complete.
-**Overall status:** Both fresh synthetic backup files uploaded after the tested reboot and after Wi-Fi restoration independently download with the original 58 bytes and exact SHA-256. Bounded backup qualification is complete for these cases. Reconnection file was created after restoration: offline queued-file recovery, live mount-loss, power loss and large-data behavior remain unqualified. Original working CloudStick untouched.
+**Updated:** 2026-12-12T12:03:06.670873Z (UTC). **Milestone:** Candidate7 installer usability update ready; laptop installation approval pending.
+**Overall status:** Simplified existing SD wizard and laptop Filen handoff passed 62 wizard tests, four actual Qt synthetic-renderer checks and fixed independent static review. Candidate7 package verified locally:164 files and47 original payloads preserved. Not installed or released; no new Pi changes. Bounded prior backup evidence remains separate from current device health.
 
 | Status field | Evidence at this update |
 |---|---|
@@ -19,8 +19,8 @@
 | Outstanding defects and blockers | USB peripheral controller not enabled on fresh OS; protected boot configuration/reboot required.; Administrator/system/storage/account changes not authorized by successful compatibility or plan acknowledgements.; Native Wayland dropdown input automation unavailable; necessary human inputs remain, no further desktop plumbing loops.; Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred. |
 | Raspberry Pi modified? | **Yes** |
 | Required owner approvals | CS-TEST-PI-FILEN-QUALIFY-R1: one existing protected account authentication and new-service activation/test upload to separate empty test cloud folder; independent download verification required.; Remote website exposure, website pause, interruption/reboot and optional timer activation remain separate exact boundaries. |
-| Exact recommended next action | Consolidate actual installation lessons into essential Manager/SD-installer usability improvements within approved scope; prioritize clear progress, account setup, folder selection, plain-English errors and final verified summary. Preserve existing security and explicit live-action approvals. No further duplicate backup tests are needed for the completed cases. |
-| Suggested owner prompt | Continue consolidating the tested installation experience into the approved simpler Manager installer. |
+| Exact recommended next action | Review Candidate7 source/package; obtain laptop administrator installation approval before replacing installed Manager. Keep the existing Pi installation and original working CloudStick untouched. |
+| Suggested owner prompt | Approve installing the reviewed Candidate7 laptop Manager only; do not update or reprepare the Pi. |
 | Attempt budgets | Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset. |
 
 **Development status and device health are separate.**

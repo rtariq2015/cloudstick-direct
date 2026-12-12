@@ -617,5 +617,94 @@
       "limits": "No queued-offline, arbitrary outage, live mount-loss, power-loss or large-data acceptance; current device health is not inferred from dated snapshots."
     }
   },
-  "updated_at": "2026-12-12T11:48:00.681996Z"
+  "updated_at": "2026-12-12T12:03:06.670873Z",
+  "installer_usability": {
+    "updated_at": "2026-12-12T12:03:06.670873Z",
+    "status": "LOCAL_IMPLEMENTATION_TESTS_AND_STATIC_REVIEW_PASS_NOT_INSTALLED",
+    "owner_approval": "Simplify installer using actual lessons and update GitHub",
+    "last_verified_publication": "8bfa41a8feccd52860644384f2d5a2d9853a1873",
+    "changes": [
+      "Five SD stages: download, card, settings, review/prepare, boot",
+      "Website/Pi/laptop/cloud password guidance; salted hashes and secret clearing unchanged",
+      "Exact card and native-install consents preserved; technical inventory collapsed",
+      "Resume after boot without repeating card writes",
+      "Guided Filen entry preserves selected Pi and SSH authentication; unknown name is not replaced by another Pi",
+      "Scrollable account help explains USB detachment, separate power, lowercase yes and independent cloud verification"
+    ],
+    "package": {
+      "version": "0.6.0+candidate7",
+      "bytes": 379420,
+      "sha256": "91105ad0a9f81827bdc406974d965fbb8f616df3a256912a272fb55da4809dcd",
+      "inventory_files": 164,
+      "original_payload_files_unchanged": 47,
+      "verified": true,
+      "installed": false,
+      "github_release_published": false,
+      "role": "Laptop Manager usability update; admitted SD-staged Pi package remains candidate3"
+    },
+    "validation": {
+      "wizard_qml": {
+        "tests": 62,
+        "passed": 62,
+        "command": "QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software <existing-qt-python> -B -m unittest discover -s installer/manager -p 'test_qt*installation.py' -q",
+        "class": "Synthetic production QML; no devices/helper/network"
+      },
+      "terminal_contracts": {
+        "run": 25,
+        "passed": 17,
+        "skipped": 8,
+        "limits": "Opt-in actual renderer tests separately exercised only for affected flow; old offscreen clipboard failure not rerun"
+      },
+      "actual_qt_renderer": {
+        "tests": 4,
+        "passed": 4,
+        "scope": "Full Manager handoff, unknown target, auth selection, frozen consent, sign-in accept/cancel, backup cancel; synthetic transport only; Xvfb sandbox enabled"
+      },
+      "captures": {
+        "count": 16,
+        "scope": "Production SD QML Light/Dark at1280x860 and720x600; synthetic only"
+      },
+      "read_only_scans": {
+        "ruff_baseline": 31,
+        "ruff_final": 32,
+        "delta": "One I001 import-order style finding in new test; not clean",
+        "bandit_baseline": 1,
+        "bandit_final": 1,
+        "scope": "Three changed test/capture Python files; no production Python changes or scan errors"
+      },
+      "trail": {
+        "structural_graph_fresh": true,
+        "nodes": 4026,
+        "optional_prose_missing": true,
+        "findings": 0,
+        "learning": "Existing fixed-purpose Filen learning already covers preserved behavior; no duplicate/new architecture learning written"
+      }
+    },
+    "independent_review": {
+      "result": "PASS scoped static review; no material findings",
+      "role": "Fixed raspi-agent consultation",
+      "actual_model": "gpt-6.1-sol",
+      "effort": "high",
+      "sandbox": "read-only",
+      "approval": "never",
+      "exit_code": 0,
+      "reviewed_pins": {
+        "installer/manager/qml/Installation.qml": "113510fe3a2019e2031490c66baae6372c44dd4d07a9ccb52251d6bb59c2393e",
+        "installer/manager/qml/Main.qml": "a78980523df43fc42fde32ecabd9dcaef24acbe9a0e098cc8a3af287c47352b7",
+        "installer/manager/qml/Terminal.qml": "ff44157c1e501508778dfbdd94635731955621da3b2366493296433367edf2ff",
+        "installer/manager/test_qt_sd_installation.py": "1202ef37c76470a5647b34ae3010d38f35f04915f2b852598a8d18fb6ed08515",
+        "installer/manager/test_qt_terminal.py": "e654b604db2b9191aa6bb328cdab912c408b4271c58bb55c1f3754abd9d50b24",
+        "installer/manager/capture_qt_sd_installation.py": "c03429071da873a0f29079138fab6487faf714e67df91d36fb1a34398b9ca736"
+      },
+      "limits": "No independent code execution or device/account acceptance"
+    },
+    "limits": [
+      "No live Pi/account/cloud/storage/network/service actions in this update",
+      "No installed Manager replacement; administrator approval required",
+      "No automatic Tailscale/Funnel setup, cloud-folder creation or final diagnostic summary in this increment",
+      "No complete hardware, queued-offline, mount-loss, power-loss or large-data acceptance",
+      "PR12 remains draft; no merge or GitHub Release; fresh head CI/CodeRabbit pending collection; Pullfrog not invoked"
+    ],
+    "next_action": "Review Candidate7 source/package; obtain laptop administrator installation approval before replacing installed Manager. Keep the existing Pi installation and original working CloudStick untouched."
+  }
 }

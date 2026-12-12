@@ -446,6 +446,82 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
         self.pane.session.frames.append(Output(sequence, data))
         self.until(lambda: sequence in self.pane.session.acks)
 
+    def test_manager_handoff_retains_selection_without_connecting(self):
+        import tempfile
+        from device_registry import Registry
+        from qt_dashboard import ManagerBridge, load_window
+        with tempfile.TemporaryDirectory(prefix='cloudstick-setup-handoff-') as directory:
+            bridge = ManagerBridge(Registry(Path(directory) / 'registry'), system_theme_resolver=lambda: 'Light')
+            bridge.names, bridge.selection = ['Synthetic', 'Second'], ['Second']
+            bridge.authentication = PASSWORD
+            controller = terminal.TerminalController(None, available=True, session_factory=factory)
+            engine = QQmlApplicationEngine()
+            window = None
+            try:
+                with patch('subprocess.run', side_effect=AssertionError('Navigation must not run a command')):
+                    window = load_window(engine, bridge, terminal_controller=controller)
+                    self.assertIsNotNone(window)
+                    expression = QQmlExpression(QQmlEngine.contextForObject(window), window, 'openAccountSetup()')
+                    expression.evaluate()
+                    self.assertFalse(expression.hasError(), expression.error().toString())
+                    self.until(lambda: window.property('selectedPage') == 'Terminal')
+                workspace = self.find_visual(window.contentItem(), 'terminalWorkspace')
+                self.assertTrue(workspace.property('setupGuide'))
+                self.assertEqual(workspace.property('device'), 'Second')
+                self.assertEqual(workspace.property('authentication'), PASSWORD)
+                self.assertEqual(len(controller.panes), 0)
+            finally:
+                bridge.close()
+                controller.close()
+                if window is not None:
+                    window.close()
+                engine.deleteLater()
+                QTest.qWait(50)
+
+    def test_setup_handoff_requires_known_target_and_explicit_frozen_consent(self):
+        workspace = self.find_visual(self.window.contentItem(), 'terminalWorkspace')
+        self.pane.session.cleaned = True  # Fixture confirms child cleanup before removal.
+        self.controller.closeTab(0)
+        before = len(self.controller.panes)
+        self.assertEqual(before, 0)
+        def open_setup(name):
+            expression = QQmlExpression(QQmlEngine.contextForObject(workspace), workspace,
+                                       'openSetup(' + json.dumps(name) + ', ' + json.dumps(PASSWORD) + ')')
+            expression.evaluate()
+            self.assertFalse(expression.hasError(), expression.error().toString())
+        open_setup('Unknown')
+        button = self.find_visual(self.window.contentItem(), 'terminalFilenSignIn')
+        self.assertFalse(button.isEnabled())
+        self.assertEqual(workspace.property('authentication'), PASSWORD)
+        self.assertEqual(len(self.controller.panes), before)
+        capture = os.environ.get('CLOUDSTICK_SETUP_CAPTURE_DIR')
+        for width, height in ((1280, 860), (720, 600)):
+            self.window.resize(width, height)
+            QTest.qWait(80)
+            self.assertTrue(self.find_visual(self.window.contentItem(), 'accountSetupGuide').isVisible())
+            for object_name in ('terminalDevice', 'terminalFilenSignIn', 'terminalFilenBackup'):
+                item = self.find_visual(self.window.contentItem(), object_name)
+                point = item.mapToItem(self.window.contentItem(), 0, 0)
+                self.assertGreaterEqual(point.y(), 0)
+                self.assertLessEqual(point.y() + item.height(), height)
+            if capture:
+                directory = Path(capture)
+                directory.mkdir(parents=True, exist_ok=True)
+                self.assertTrue(self.window.grabWindow().save(str(directory / ('accounts-' + str(width) + '.png'))))
+        open_setup('Second')
+        self.assertTrue(button.isEnabled())
+        button.clicked.emit()
+        dialog = self.window.findChild(QObject, 'filenSignInConsent')
+        self.until(lambda: dialog.property('visible'))
+        self.assertEqual(dialog.property('device'), 'Second')
+        open_setup('Synthetic')
+        self.assertEqual(dialog.property('device'), 'Second')
+        dialog.accept()
+        self.assertEqual(len(self.controller.panes), before + 1)
+        self.assertEqual(self.controller.panes[-1].session.context.name, 'Second')
+        self.assertEqual(self.controller.panes[-1].session.sent, [])
+        self.assertEqual(self.warnings, [])
+
     def test_filen_dialog_requires_consent_and_keeps_selected_target(self):
         button = self.find_visual(self.window.contentItem(), 'terminalFilenSignIn')
         self.assertIsNotNone(button)

@@ -69,7 +69,9 @@ Rectangle {
                                          width=fixture.window.width(), height=fixture.window.height()))
 
                 fixture.inspected()
+                save("settings", "sdUsername", "idle")
                 fixture.controller.submitCredentials("synthetic-website-user", "synthetic-web-password", "synthetic-maint-password")
+                fixture.click("sdToReview")
                 fixture.click("sdBuildPlan")
                 wait(lambda fixture=fixture: not fixture.controller.busy)
                 fixture.controller.confirmSdTarget(True)

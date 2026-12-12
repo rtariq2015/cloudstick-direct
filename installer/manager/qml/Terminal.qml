@@ -12,6 +12,14 @@ Rectangle {
     required property var names
     readonly property bool compact: height < 650
     color: shell.bg
+    property bool setupGuide: false
+    function openSetup(name, authentication) {
+        setupGuide = true
+        // An unknown target must not silently choose the first registered Pi.
+        deviceChoice.currentIndex = workspace.names.indexOf(name)
+        if (workspace.controller.state.authChoices.indexOf(authentication) >= 0)
+            workspace.authentication = authentication
+    }
     property int activeSession: 0
     readonly property string device: deviceChoice.currentText
     property string route: "local"
@@ -44,12 +52,25 @@ Rectangle {
     }
     ColumnLayout {
         anchors.fill: parent; anchors.margins: workspace.compact ? 10 : workspace.width < 750 ? 14 : 24; spacing: workspace.compact ? 5 : 9
-        Caption { visible: !workspace.compact; text: "Terminal"; font.pixelSize: 25; font.weight: Font.DemiBold }
+        ScrollView {
+            id: accountScroll; Layout.fillWidth: true; clip: true
+            Layout.preferredHeight: Math.min(accountControls.implicitHeight, workspace.height * (workspace.panes.length ? 0.45 : 0.9))
+            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            ColumnLayout {
+                id: accountControls; width: accountScroll.availableWidth; spacing: workspace.compact ? 5 : 9
+        Caption { visible: !workspace.compact; text: workspace.setupGuide ? "Finish CloudStick setup" : "Terminal"; font.pixelSize: 25; font.weight: Font.DemiBold }
         Caption {
             Layout.fillWidth: true
-            text: workspace.compact ? "Interactive account shell · your commands can change the device." : "Interactive account shell · commands you type can change the device. Separate from the read-only dashboard."
+            text: workspace.setupGuide ? "Guided account setup · choose each action and confirm before it starts." : workspace.compact ? "Interactive account shell · your commands can change the device." : "Interactive account shell · commands you type can change the device. Separate from the read-only dashboard."
             color: workspace.shell.muted
         }
+        Caption { objectName: "accountSetupGuide"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
+            text: "1 · Choose and verify your TEST Pi below. If it is missing, register it in Devices and verify its SSH fingerprint first.\n2 · Connect Filen, complete sign-in, then Enable Filen backup. These buttons open the existing guided prompts; no Linux command typing is needed.\n3 · Verify a synthetic file reaches the intended cloud folder, download it and compare it. Service status alone is not a backup test." }
+        Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.panes.length; text: "Find / verify my Pi in Devices"; onClicked: workspace.shell.selectedPage = "Devices" }
+        Caption { objectName: "accountPasswordHelp"; Layout.fillWidth: true; visible: workspace.setupGuide
+            text: workspace.panes.length ? "Enter passwords in the session below. SSH / sudo = Pi password; Filen = cloud account. Type lowercase yes when asked." : "SSH password and [sudo] password: your Pi login password. Email/password/MFA: your Filen account. Password typing may show no characters. Sign-in does not enable uploads. At a yes prompt, type lowercase yes. If a session fails, stop and read the result; do not keep retrying." }
+        Caption { objectName: "accountUsbHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
+            text: "Before account setup, safely eject the virtual USB drive on your laptop, disconnect only the Pi USB DATA cable, and keep the Pi powered separately with Wi-Fi connected. If the safety check still blocks setup, stop for diagnosis. Do not bypass it." }
         RowLayout {
             Layout.fillWidth: true; spacing: 7
             ComboBox {
@@ -62,12 +83,15 @@ Rectangle {
                 onActivated: workspace.route = currentText
             }
             ComboBox {
-                model: workspace.controller.state.authChoices; Accessible.name: "Terminal authentication"
+                model: workspace.controller.state.authChoices
+                currentIndex: model.indexOf(workspace.authentication)
+                Accessible.name: "Terminal authentication"
                 Layout.preferredWidth: workspace.width < 750 ? 170 : 240
                 onActivated: workspace.authentication = currentText
             }
             Action {
                 objectName: "terminalConnect"; text: "Connect"
+                visible: !workspace.setupGuide
                 enabled: workspace.device !== "" && workspace.controller.state.available
                 onClicked: {
                     workspace.controller.connectDevice(workspace.device, workspace.route, workspace.authentication)
@@ -98,7 +122,15 @@ Rectangle {
                 filenConsent.open()
             }
         }
+        Caption { objectName: "accountRemoteAccessHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
+            text: "Tailscale: use your laptop browser for the Pi's authorization link; the Pi does not need a browser. Private Tailscale access and a public website (Funnel) are separate. This version has guided Filen buttons; graphical Tailscale/Funnel setup and automatic cloud-folder creation are not implemented here." }
+        Action { objectName: "accountSetupOverview"; visible: workspace.setupGuide && !workspace.panes.length
+            text: "Open Overview · select the same Pi to check it"; onClicked: workspace.shell.selectedPage = "Overview" }
+        Action { objectName: "accountAdvancedTerminal"; visible: workspace.setupGuide && !workspace.panes.length
+            text: "Advanced · show regular terminal"; onClicked: workspace.setupGuide = false }
         Caption { Layout.fillWidth: true; visible: !workspace.panes.length || !workspace.controller.state.message.startsWith("Interactive account shell."); text: workspace.controller.state.message; color: workspace.shell.muted }
+            }
+        }
         ScrollView {
             Layout.fillWidth: true; Layout.preferredHeight: workspace.panes.length ? 38 : 0
             visible: workspace.panes.length > 0
@@ -147,7 +179,7 @@ Rectangle {
             Caption {
                 anchors.centerIn: parent; width: parent.width - 48
                 horizontalAlignment: Text.AlignHCenter; visible: workspace.panes.length === 0
-                text: "Your shell workspace is ready\nChoose a device, route and sign-in method, then Connect.\nNo connection starts automatically."
+                text: workspace.setupGuide ? "Choose your Pi and sign-in method above, then Connect Filen.\nNo connection or upload starts automatically." : "Your shell workspace is ready\nChoose a device, route and sign-in method, then Connect.\nNo connection starts automatically."
                 color: workspace.shell.muted
             }
             Repeater {

@@ -10,13 +10,20 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [**Download CloudStick Direct Manager/helper 0.6.0+candidate4**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4)
 
-**Qualification update:** reviewed Candidate5 fixed official Pi OS `.pgp` keyring
-admission and prepared/read-back/safely ejected one actual test card. Its source
-is published on the development branch; its release asset is not yet published.
-The Candidate4 download above remains historical and may stop on newer OS keyring
-filenames. Owner photos show the native setup service exited0; full physical functionality remains unverified. [Actual results](docs/SD-CARD-INSTALLATION.json).
+**Development update:** Candidate7 simplifies the SD-card wizard into five stages,
+adds a resume-after-boot entry point and guides laptop Filen setup with clear password
+and USB instructions. It is built and verified locally; **no Candidate7 release asset
+is published and it is not installed automatically**. The Candidate4 download above
+is historical and may reject newer Pi OS keyring filenames; Candidate5 corrected
+that issue. [Current installation guide](docs/SD-CARD-INSTALLATION.md).
 
-Candidate4 prepares an SD card with the unchanged verified candidate3 Pi package, preferences and a one-use native startup installer. The Pi performs dependency, storage and service setup after boot. [Graphical SD walkthrough](docs/SD-CARD-INSTALLATION.md). Fresh-card physical qualification is pending; do not use this candidate on an existing working CloudStick.
+Actual test-Pi evidence now includes USB/website file checks and independently
+checksum-verified synthetic Filen transfers after reboot and after Wi-Fi restoration.
+This is bounded qualification, not complete system acceptance. Offline queued-file,
+mount-loss, power-loss and large-data behavior remain unqualified.
+[Actual results](docs/SD-CARD-INSTALLATION.json).
+
+Candidate4 prepares an SD card with the unchanged verified candidate3 Pi package, preferences and a one-use native startup installer. The Pi performs dependency, storage and service setup after boot. [Graphical SD walkthrough](docs/SD-CARD-INSTALLATION.md). Additional physical qualification remains; do not use this candidate on an existing working CloudStick.
 
 Download these three assets for the laptop update: `.deb`, `release.manifest.json` and `SHA256SUMS`. In the SD preparation workflow, select the admitted **candidate3** Pi package; its identity is separate from the updated laptop helper. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
 
