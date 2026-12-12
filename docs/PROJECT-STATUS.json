@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T03:07:29.911708Z",
+  "updated_at": "2026-12-12T03:25:31.072935Z",
   "development": {
-    "milestone": "Filen reboot autostart observed; fresh upload and interruption tests pending",
-    "overall_status": "Actual postboot read-only collection confirms changed boot ID, native Filen service active/running and enabled, unchanged backup-unit SHA256, read-only vfat source, website challenge401/maintenance200 and intact original synthetic file. Service NRestarts=1 was observed after boot; cause is unknown and no crash-free startup claim is made. This verifies automatic service startup/preserved settings, not fresh postboot upload or connectivity recovery. Next: two bounded fresh synthetic file transfers using actual test USB interface and protected temporary network checkpoint. No interruption, new source writes or original-device action yet.",
+    "milestone": "Postboot fresh upload observed; manual interruption test ready",
+    "overall_status": "Actual known16GiB test gadget was reidentified before exclusive58byte CloudStick-Reboot-Test.txt write/readback and normal safe unmount. The exact new object was independently observed in the dedicated cloud folder after reboot without forced client restart/rescan; downloaded checksum pending. Automated NetworkManager interruption proposal was BLOCK and wholly unexecuted. Final static manual-procedure review was QUALIFIED; its two prescribed corrections (all subprocess timeouts and unoptimized isolated Python) were applied/repinned and locally verified, with no third review/new-revision PASS claimed. Ready for owner physical testPi Wi-Fi off/on and one exact no-clobber offline fixture write with failure cleanup. No network interruption, temporary privileged service or original-device action occurred.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Connect enrolled test Pi USB data to laptop, inspect exact test volume, then verify fresh postboot and queued interruption uploads using small synthetic files and independently downloaded checksums. Validate bounded network rollback before interruption."
+      "At physical testPi, turn Wi-Fi off using desktop network control; do not forget/delete the saved network. Keep separate power and test USB data connected, stay present and report Wi-Fi off. Owner may restore Wi-Fi at any point. Coordinator then makes one exact58byte synthetic offline fixture, safely unmounts, checks cloud absence and immediately requests Wi-Fi restoration before later cloud/download verification."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Connect enrolled test Pi USB data to laptop, inspect exact test volume, then verify fresh postboot and queued interruption uploads using small synthetic files and independently downloaded checksums. Validate bounded network rollback before interruption.",
+      "remaining": "At physical testPi, turn Wi-Fi off using desktop network control; do not forget/delete the saved network. Keep separate power and test USB data connected, stay present and report Wi-Fi off. Owner may restore Wi-Fi at any point. Coordinator then makes one exact58byte synthetic offline fixture, safely unmounts, checks cloud absence and immediately requests Wi-Fi restoration before later cloud/download verification.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6153,6 +6153,25 @@
         },
         "fresh_postboot_transfer": "pending",
         "connection_interruption": "not performed"
+      },
+      "postboot_fresh_upload": {
+        "observed_utc": "2026-12-12T03:19:26.077886Z",
+        "evidence_class": "Actual exact-device exclusive source write/readback, safe unmount and independent authenticated cloud listing",
+        "file": "qualification/CloudStick-Reboot-Test.txt",
+        "bytes": 58,
+        "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "new_cloud_file_observed": true,
+        "download_checksum": "pending",
+        "forced_service_restart_or_rescan": false
+      },
+      "interruption_test_preparation": {
+        "automated_r1_review": "BLOCK6material procedure findings; no execution",
+        "selected_r2": "Manual physical testPi Wi-Fi off/on with exact unprivileged synthetic fixture write and guarded cleanup",
+        "final_review": "QUALIFIED manual R2; exact timeout/isolated-invocation corrections applied and repinned; no third review/PASS claimed",
+        "network_interruptions_executed": 0,
+        "new_privileged_services_created": 0,
+        "local_validation": "Syntax and AST finite subprocess timeout check passed; fresh python -I -B ignores inherited PYTHONOPTIMIZE=2 and retains optimize0",
+        "remaining": "Owner physical Wi-Fi off/on; one local fixture write; verify cloud absence during outage and independent downloaded hash after recovery"
       }
     },
     "usb_state_diagnosis": {

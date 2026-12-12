@@ -1,6 +1,6 @@
 {
-  "status": "FILEN_REBOOT_AUTOSTART_OBSERVED_FRESH_TRANSFER_AND_OUTAGE_PENDING",
-  "observed_report_time_utc": "2026-12-12T03:07:29.911708Z",
+  "status": "POSTBOOT_NEW_UPLOAD_SEEN_MANUAL_OUTAGE_PHYSICAL_ACTION_PENDING",
+  "observed_report_time_utc": "2026-12-12T03:25:31.072935Z",
   "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
   "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
   "release": {
@@ -117,7 +117,7 @@
     "tailscale_account_sign_in": true,
     "filen_backup_transfer": false
   },
-  "remaining_essential_boundary": "Connect enrolled test Pi USB data to laptop, inspect exact test volume, then verify fresh postboot and queued interruption uploads using small synthetic files and independently downloaded checksums. Validate bounded network rollback before interruption.",
+  "remaining_essential_boundary": "At physical testPi, turn Wi-Fi off using desktop network control; do not forget/delete the saved network. Keep separate power and test USB data connected, stay present and report Wi-Fi off. Owner may restore Wi-Fi at any point. Coordinator then makes one exact58byte synthetic offline fixture, safely unmounts, checks cloud absence and immediately requests Wi-Fi restoration before later cloud/download verification.",
   "guide": "docs/SD-CARD-INSTALLATION.md",
   "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
   "actual_execution": {
@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "Connect enrolled test Pi USB data to laptop, inspect exact test volume, then verify fresh postboot and queued interruption uploads using small synthetic files and independently downloaded checksums. Validate bounded network rollback before interruption.",
+    "remaining": "At physical testPi, turn Wi-Fi off using desktop network control; do not forget/delete the saved network. Keep separate power and test USB data connected, stay present and report Wi-Fi off. Owner may restore Wi-Fi at any point. Coordinator then makes one exact58byte synthetic offline fixture, safely unmounts, checks cloud absence and immediately requests Wi-Fi restoration before later cloud/download verification.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -501,6 +501,25 @@
       },
       "fresh_postboot_transfer": "pending",
       "connection_interruption": "not performed"
+    },
+    "postboot_fresh_upload": {
+      "observed_utc": "2026-12-12T03:19:26.077886Z",
+      "evidence_class": "Actual exact-device exclusive source write/readback, safe unmount and independent authenticated cloud listing",
+      "file": "qualification/CloudStick-Reboot-Test.txt",
+      "bytes": 58,
+      "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "new_cloud_file_observed": true,
+      "download_checksum": "pending",
+      "forced_service_restart_or_rescan": false
+    },
+    "interruption_test_preparation": {
+      "automated_r1_review": "BLOCK6material procedure findings; no execution",
+      "selected_r2": "Manual physical testPi Wi-Fi off/on with exact unprivileged synthetic fixture write and guarded cleanup",
+      "final_review": "QUALIFIED manual R2; exact timeout/isolated-invocation corrections applied and repinned; no third review/PASS claimed",
+      "network_interruptions_executed": 0,
+      "new_privileged_services_created": 0,
+      "local_validation": "Syntax and AST finite subprocess timeout check passed; fresh python -I -B ignores inherited PYTHONOPTIMIZE=2 and retains optimize0",
+      "remaining": "Owner physical Wi-Fi off/on; one local fixture write; verify cloud absence during outage and independent downloaded hash after recovery"
     }
   }
 }
