@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T17:55:46.164680Z — Preview 3 ready for laptop qualification
+
+Use the Preview 3 laptop package after separate approval. From a development build, use the native package installer. The Preview 3 Manager starts a fresh setup using the matching published components. [Install and update instructions](PRODUCT-RELEASE.md)
+
 ## 2026-12-12T17:02:13.761602Z — Manager preview ready to test
 
 The new Manager is open on Home. In **Installation**, choose **Card already prepared? Check my Pi**. In **Diagnostics**, run a check and choose **Preview support report**. New first-boot progress requires a card prepared with the updated installer. Test-Pi changes still need their own approval.

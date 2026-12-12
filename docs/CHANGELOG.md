@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T17:55:46.164680Z — Published Manager Preview 3
+
+Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. 175 focused Qt tests passed, plus five at 150% scaling. The focused Python suite passed 71 tests and 40 subtests with two skipped. Exact-package SD and desktop update suites each passed 6 tests and 2 subtests, with one optional runtime case skipped in the desktop suite. The two-size browser smoke passed. [Page-by-page evidence](UX-REFINEMENT.md)
+
 ## 2026-12-12T17:02:13.761602Z — Manager preview installed on the laptop
 
 Installed the approved Debian `0.7.0~gui3.1` preview over the previous GUI-first build. Debian installation exited 0. All 215 installed package files matched their bytes, ownership and modes. Both saved Manager profiles were backed up and verified. The installed launcher passed its runtime check and the active Fluent Home window loaded the new preview controls. Approved laptop installation only. No Pi, SD card, service, network or account changes. [Qualification](GUI-INTEGRATION.md)

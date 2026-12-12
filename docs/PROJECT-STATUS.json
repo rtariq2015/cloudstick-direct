@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T17:02:13.761602Z",
+  "updated_at": "2026-12-12T17:55:46.164680Z",
   "development": {
-    "milestone": "New Manager preview installed and open",
-    "overall_status": "Owner-approved Manager 0.7.0~gui3.1 is installed and open for laptop usability testing. Preview 2 remains the public release. Pi and account qualification are separate.",
+    "milestone": "Preview 3 published with page-by-page Manager refinement",
+    "overall_status": "Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. The installed laptop development build remains available.",
     "source_version": {
-      "git_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
-      "sha_semantics": "Preview 2 package source remains 5c75d28. The installed development package files match reviewed draft source 5232ede. Its admission records the build's prior checkout head 5da4af6.",
+      "git_sha": "c9d98cede9c72e992b70024507c896a650f9c3c5",
+      "sha_semantics": "This is the verified published Preview 3 package source. The laptop is still on the approved 0.7.0~gui3.1 development build.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "5232ede549ca9e3cba6ea1de07eac8b1951cdabf"
+      "last_verified_commit": "c9d98cede9c72e992b70024507c896a650f9c3c5"
     },
     "pull_requests": [
       {
@@ -23,9 +23,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "5232ede549ca9e3cba6ea1de07eac8b1951cdabf",
-        "verified_at": "2026-12-12T17:02:13.761602Z",
-        "checks_at_verified_head": "The draft source head had zero check-rollup entries and zero formal reviews. Independent source reviews are recorded with the qualification. Pullfrog was not invoked.",
+        "verified_head_sha": "c9d98cede9c72e992b70024507c896a650f9c3c5",
+        "verified_at": "2026-12-12T17:55:46.164680Z",
+        "checks_at_verified_head": "Zero GitHub check entries and formal reviews observed at the current source head. Fixed independent review evidence is recorded separately.",
         "scope": "Authorized cumulative Manager/installer branch; coherent preview2 prerelease published; remainsOPEN DRAFT to main, no merge."
       },
       {
@@ -106,8 +106,8 @@
       }
     ],
     "active_tasks": [
-      "Usability testing of the installed Manager preview.",
-      "Live first boot and real account workflows with the new helper await separate approval. Graphical Filen sign-in and independent Pi update work remain open."
+      "Preview 3 laptop installation and usability trial are available after separate administrator approval.",
+      "Fresh Card/Pi and graphical account workflows await separate live qualification."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -117,7 +117,8 @@
       "Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified.",
       "Fluent A/B/C consolidated preview2 built, independently source-reviewed, published and downloaded through production compatibility/checksum client;213files/47unchangedpayloads; no new deployment.",
       "Added bounded first-boot status and private support-report preview to the draft. Corrected diagnostic output bounds and stale repair reporting.",
-      "Owner-approved Manager 0.7.0~gui3.1 installed on the laptop and opened, with all 215 files and both saved profiles verified."
+      "Owner-approved Manager 0.7.0~gui3.1 installed on the laptop and opened, with all 215 files and both saved profiles verified.",
+      "Reviewed the installed application page by page, refined all primary tasks, and published coherent Preview 3. The production client verified discovery and both actual downloads."
     ],
     "component_status": [
       {
@@ -197,8 +198,8 @@
       }
     ],
     "remaining_work": [
-      "Separately scoped deployment/physical qualification of new account/helper/wizard/update flows; no test SD reprepare or original workingPi action authorized.",
-      "Fresh-laptop bundled/runtime deployment, queuedoffline/mountloss/powerloss/largedata and existing deferred optional Files limits remain unqualified."
+      "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open.",
+      "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
     "new_audit_findings": [
       {
@@ -979,7 +980,8 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Any test-Pi helper deployment, live account qualification, spare-card preparation or Pi-update validation requires its own scoped approval."
+      "Installation of Preview 3 on the user\u2019s laptop requires separate approval. ",
+      "Actual spare card, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
     "next_action": "The installed Manager is ready for laptop usability testing. Continue development and review remaining GUI integration. Request separate approval for any later package or Pi deployment.",
     "suggested_owner_prompt": "Approve installing CloudStick Direct0.7.0-preview.2 on my laptop only, preserving settings and verifying launch. Do not change eitherPi or SD card.",
@@ -6731,6 +6733,25 @@
         "install_exit_status": 0,
         "window": "Active FluentWinUI3 Home with preview controls."
       }
+    },
+    "ux_refinement": {
+      "updated_at": "2026-12-12T17:55:46.164680Z",
+      "source_commit": "c9d98cede9c72e992b70024507c896a650f9c3c5",
+      "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.3",
+      "release_id": 479697058,
+      "product_version": "0.7.0-preview.3",
+      "installed_laptop_version": "0.7.0~gui3.1",
+      "status": "published prerelease",
+      "bytes": 418680,
+      "sha256": "4ec8024a0bd254d4809df3468e644e7d1a38b566ccf9ef68762c97abb52d0ef0",
+      "verified_files": 220,
+      "original_payload_files": 47,
+      "github_assets_verified": 6,
+      "public_discovery_verified": true,
+      "immutable": false,
+      "review": "Bounded independent representative visual review, source review and scoped QML delta reviews passed. Test evidence is restricted to disposable contexts.",
+      "tests": "175 focused Qt tests passed, plus five at 150% scaling. The focused Python suite passed 71 tests and 40 subtests with two skipped. Exact-package SD and desktop update suites each passed 6 tests and 2 subtests, with one optional runtime case skipped in the desktop suite. The two-size browser smoke passed.",
+      "limitations": "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open."
     }
   },
   "operational_health": {

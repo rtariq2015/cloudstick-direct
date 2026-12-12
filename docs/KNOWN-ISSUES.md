@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T17:55:46.164680Z — Preview 3 qualification limits
+
+Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open. The latest public release and the installed laptop build have separate identities. [Qualification](UX-REFINEMENT.md)
+
 ## 2026-12-12T17:02:13.761602Z — What remains after laptop installation
 
 The new Manager preview is installed on the laptop. Live first-boot progress, the test-Pi account helper, standalone laptop runtime, graphical Filen sign-in and safe in-place Pi updates remain open.

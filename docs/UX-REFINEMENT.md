@@ -31,6 +31,10 @@ Installed references include the earlier [Overview](screenshots/preview-3/instal
 - The production-scope scans recorded 30 Ruff findings and nine Bandit findings. The Medium Bandit entry concerns the existing temporary SSH trust file. These scans are separate from the source review.
 - The corrupt or uncertain card record remains protected. The recovery dialog guides users to keep the record and check an already running Pi. Starting or ejecting the card again remains gated by the existing controller.
 
+## Published package
+
+Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. The Manager package is 418,680 bytes with SHA-256 `4ec8024a0bd254d4809df3468e644e7d1a38b566ccf9ef68762c97abb52d0ef0`. [Preview 3 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.3)
+
 ## Remaining work
 
 Filen still uses its protected native authentication prompts. Account identity, the effective backup destination, and a downloaded transfer remain separate verification steps. The backup page shows the evidence available from service checks and leads to the existing account and folder controls. In-place Pi updates and fresh-laptop runtime provisioning require separate implementation and qualification. Live account, spare-card, and physical first-boot qualification for Preview 3 remain separate from these tests.
