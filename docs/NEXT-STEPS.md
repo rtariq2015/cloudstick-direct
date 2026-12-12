@@ -2,7 +2,7 @@
 
 ## 2026-12-12T19:53:20Z — Continue the approved graphical Filen work
 
-Preview 5 is installed and open. For device registration, use **Devices → Add device → Find Tailscale devices** or enter the Pi’s known address. Verify the device’s public host key independently. The next development task is a private, version-specific Filen prompt adapter with disposable test data. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
+Preview 5 is installed and open. For device registration, use **Devices → Add device → Find Tailscale devices** or enter the Pi’s known address. Verify the device’s public host key independently. The pinned Filen CLI showed its first three native prompts in an isolated private terminal. The next step is to connect them to bounded graphical controls and verify each result. [Filen prompt feasibility](GUI-INTEGRATION.md#native-filen-prompt-feasibility) [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
 
 ## 2026-12-12T19:42:48.026267Z — Preview 5 ready for laptop qualification
 

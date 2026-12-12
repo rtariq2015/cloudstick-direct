@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T19:53:20Z",
+  "updated_at": "2026-12-12T19:56:37Z",
   "development": {
     "milestone": "Preview 5 installed and qualified on the laptop",
     "overall_status": "The exact published Preview 5 package is installed and Manager reopened. Installed Light and Dark dropdowns passed. Tailscale listed the test Pi candidate; local discovery listed its saved address after a one-address check.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Graphical Filen authentication is the next backend increment. The pinned CLI’s JSON output covers results and errors; sign-in input still uses a controlling terminal."
+      "The pinned Filen CLI’s export consent, email and password prompts were observed on a private terminal inside an isolated environment. Graphical prompt handling and independent authentication verification are the next backend work."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -1050,7 +1050,7 @@
       "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "Continue the approved graphical Filen backend work with disposable credentials and the pinned CLI.",
+    "next_action": "Connect the verified Filen prompt sequence to a bounded graphical operation with explicit consent and independent account verification.",
     "suggested_owner_prompt": "Please keep Preview 5 installed as the laptop baseline and qualify the next Filen sign-in increment without using my account.",
     "pi_modified": false,
     "pi_activity": "Laptop package validation, read-only local and Tailscale listing, and a single probe to the known test address. Pi configuration and accounts were unchanged.",
@@ -6769,7 +6769,21 @@
       },
       "review": "Fixed Astra high read-only architecture review of 13 pins found the baseline password diagnostics blocker. Fixed Luna low read-only review passed the three final delta pins, including the correction and focus on the active account step. Both workers exited 0; no independent live test.",
       "scans": "40 Ruff, 28 LOW Bandit, zero MEDIUM/HIGH, selected production scope and non-clean.",
-      "limitations": "Synthetic GUI, account and PTY tests. Actual Pi sudo, Tailscale, Funnel, Filen and Pi deployment are unverified. The earlier GUI-first laptop build is installed. The later gui2 package still needs separate deployment approval."
+      "limitations": "Synthetic GUI, account and PTY tests. Actual Pi sudo, Tailscale, Funnel, Filen and Pi deployment are unverified. The earlier GUI-first laptop build is installed. The later gui2 package still needs separate deployment approval.",
+      "native_filen_prompt_feasibility": {
+        "verified_at": "2026-12-12T19:56:37Z",
+        "evidence": "docs/GUI-INTEGRATION.md#native-filen-prompt-feasibility",
+        "cli_version": "0.3.1",
+        "publisher_source": "b38214667fe5b998e7267e050c5ed21b367bc5ff",
+        "evidence_type": "disposable real CLI, x86-64, isolated network and filesystem",
+        "prompts": [
+          "export consent",
+          "email",
+          "password"
+        ],
+        "cancel_verified": true,
+        "account_contact": false
+      }
     },
     "boot_status_increment": {
       "updated_at": "2026-12-12T16:56:56.947904Z",
