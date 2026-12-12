@@ -192,6 +192,28 @@ class TerminalContracts(unittest.TestCase):
             controller.verifyGuidedSetup(0)
         verify.assert_called_once_with('Synthetic', 'local', KEY)
 
+    def test_graphical_tailscale_rejects_repeated_administrator_prompt_and_raw_input(self):
+        from account_events import event
+
+        controller = terminal.TerminalController(None, available=True, session_factory=factory)
+        self.addCleanup(controller.close)
+        controller.connectTailscaleGraphically('Synthetic', 'local', KEY)
+        pane = controller.panes[0]
+        original_prompt = event('administrator', 'a' * 32)
+        for sequence, frame in enumerate((original_prompt[:9], original_prompt[9:]), 1):
+            pane.session.frames.append(Output(sequence, frame))
+            pane.poll()
+        self.assertEqual(pane.state['accountPhase'], 'administrator')
+        pane.nativeProxy.input(pane.token, base64.b64encode(b'fixture-shell-input').decode())
+        self.assertEqual(pane.session.sent, [])
+        pane.submitPiAdministrator('fixture')
+        pane.session.frames.append(Output(3, event('administrator', 'b' * 32)))
+        pane.poll()
+        self.assertEqual(pane.state['accountPhase'], 'review')
+        self.assertTrue(pane.revoked)
+        self.assertEqual(pane.session.sent, [b'a' * 32 + b' fixture\n'])
+        self.assertNotIn('fixture', pane.state['detail'])
+
     def test_input_unicode_binary_bounds_resize_and_stale_revocation(self):
         data = 'é漢🙂\x03'.encode()
         self.proxy.input(self.pane.token, base64.b64encode(data).decode())
@@ -581,7 +603,9 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
         self.assertEqual(self.controller.panes[-1].session.sent, [])
         self.assertEqual(self.warnings, [])
 
-    def test_guided_tailscale_button_opens_official_browser_only_after_click(self):
+    def test_graphical_tailscale_dispatches_password_consent_and_browser_without_terminal(self):
+        from account_events import event
+
         workspace = self.find_visual(self.window.contentItem(), 'terminalWorkspace')
         expression = QQmlExpression(QQmlEngine.contextForObject(workspace), workspace,
                                    'openSetup("Synthetic", "SSH key")')
@@ -589,18 +613,58 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
         self.find_visual(self.window.contentItem(), 'terminalTailscaleSignIn').clicked.emit()
         self.window.findChild(QObject, 'filenSignInConsent').accept()
         pane = self.controller.panes[-1]
-        self.until(lambda: pane.ready)
-        pane.session.frames.append(Output(1, b'To authenticate, visit:\r\n\t'
-                                          b'https://login.tailscale.com/a/SyntheticToken123\r\n'))
-        button = self.find_visual(self.window.contentItem(), 'openTailscaleBrowser')
+        self.assertEqual(pane.session.context.purpose, 'tailscale-graphical')
+        renderer = Mock()
+        pane.nativeProxy.frame.connect(renderer)
+        pane.session.frames.append(Output(1, event('administrator', 'a' * 32)))
+        self.until(lambda: pane.state['accountPhase'] == 'administrator')
+        field = self.find_visual(self.window.contentItem(), 'piAdministratorPassword')
+        field.setProperty('text', 'disposable-fixture-password')
+        self.find_visual(self.window.contentItem(), 'submitPiAdministrator').clicked.emit()
+        self.assertEqual(field.property('text'), '')
+        self.assertEqual(pane.session.sent, [b'a' * 32 + b' disposable-fixture-password\n'])
+        confirm = self.find_visual(self.window.contentItem(), 'confirmGraphicalTailscale')
+        self.assertFalse(confirm.isVisible())
+        pane.session.frames.append(Output(2, event('confirm-connect', 'b' * 32)))
+        self.until(lambda: confirm.isVisible())
+        confirm.clicked.emit()
+        confirm.clicked.emit()
+        self.assertEqual(pane.session.sent[-1], b'b' * 32 + b' approve\n')
+        self.assertEqual(len(pane.session.sent), 2)
+        pane.session.frames.append(Output(3, event('browser', 'https://login.tailscale.com/a/SyntheticToken123')))
+        browser_button = self.find_visual(self.window.contentItem(), 'openTailscaleBrowser')
         with patch.object(terminal, 'QDesktopServices') as browser:
             browser.openUrl.return_value = True
-            self.until(lambda: button.isVisible())
+            self.until(lambda: browser_button.isVisible())
             browser.openUrl.assert_not_called()
-            button.clicked.emit()
+            browser_button.clicked.emit()
             browser.openUrl.assert_called_once()
-            self.assertFalse(button.isVisible())
+            self.assertFalse(browser_button.isVisible())
+        renderer.assert_not_called()
+        self.assertEqual(self.warnings, [])
+
+    def test_public_graphical_confirmation_displays_exact_origin_and_remains_separate(self):
+        from account_events import event
+
+        workspace = self.find_visual(self.window.contentItem(), 'terminalWorkspace')
+        expression = QQmlExpression(QQmlEngine.contextForObject(workspace), workspace,
+                                   'openSetup("Synthetic", "SSH key")')
+        expression.evaluate()
+        self.find_visual(self.window.contentItem(), 'terminalPublicWebsite').clicked.emit()
+        self.window.findChild(QObject, 'filenSignInConsent').accept()
+        pane = self.controller.panes[-1]
+        self.assertEqual(pane.session.context.purpose, 'public-graphical')
+        origin = 'https://synthetic.example.ts.net'
+        pane.session.frames.append(Output(1, event('confirm-public', 'c' * 32 + ' ' + origin)))
+        button = self.find_visual(self.window.contentItem(), 'confirmGraphicalPublication')
+        self.until(lambda: button.isVisible())
+        self.assertEqual(pane.state['approvalSubject'], origin)
         self.assertEqual(pane.session.sent, [])
+        pane.approveGraphicalConnection()
+        self.assertEqual(pane.session.sent, [])
+        button.clicked.emit()
+        self.assertEqual(pane.session.sent, [b'c' * 32 + b' approve\n'])
+        self.assertFalse(button.isVisible())
         self.assertEqual(self.warnings, [])
 
     def test_filen_dialog_requires_consent_and_keeps_selected_target(self):

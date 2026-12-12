@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T16:25:07.916348Z — GUI-first completion gaps
+
+Filen remains on its protected native prompts. New graphical Tailscale and public website setup are local test candidates. Actual Pi runtime, fresh boot progress, desktop runtime packaging and existing-device upgrades remain unqualified. See [evidence and remaining work](GUI-INTEGRATION.md).
+
 ## 2026-12-12T15:29:37.403704Z — GUI-first limits
 
 Native Filen password and MFA prompts still run inside Manager. Only the guarded website restart has a direct service control. Unknown storage and operation outcomes require review. The GUI-first source update has synthetic validation and needs separate live qualification.

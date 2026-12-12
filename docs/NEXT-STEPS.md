@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T16:25:07.916348Z — Graphical-account qualification and pending stages
+
+The independent architecture review and the focused correction review are complete. The reviewed source belongs in draft PR #12. Continue approved laptop installation only after its password prompt. Filen GUI authentication, first-boot progress, support preview, runtime packaging and Pi upgrade work remain. See [evidence and remaining work](GUI-INTEGRATION.md).
+
 ## 2026-12-12T15:29:37.403704Z — GUI-first qualification
 
 The independent source review passed on 14 pinned files. The existing draft PR #12 is the destination for the reviewed source update. Laptop installation and live device/account tests remain separate approval boundaries.

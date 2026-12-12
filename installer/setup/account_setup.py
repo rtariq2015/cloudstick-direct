@@ -1,9 +1,12 @@
 """Fixed-purpose post-install account setup; never a general remote executor."""
 import json
 import os
+import secrets
+import select
 import stat
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path('/usr/lib/cloudstick-installer/setup')
@@ -40,7 +43,55 @@ def claim(name):
         os.close(directory)
 
 
-def connect_tailscale():
+def connect_tailscale_graphically():
+    connect_tailscale(graphical=True)
+
+
+def emit_event(code, value):
+    from account_events import event
+    sys.stdout.buffer.write(event(code, value))
+    sys.stdout.buffer.flush()
+
+
+def approve_connection(public_origin=None):
+    challenge = secrets.token_hex(16)
+    if public_origin is None:
+        emit_event('confirm-connect', challenge)
+    else:
+        emit_event('confirm-public', challenge + ' ' + public_origin)
+    readable, _, _ = select.select([sys.stdin], [], [], 120)
+    return bool(readable) and sys.stdin.buffer.readline(64) == challenge.encode('ascii') + b' approve\n'
+
+
+def run_graphical_login(command, environment, read_status):
+    from account_events import BROWSER
+    deadline = time.monotonic() + 330
+    url_sent = ''
+    with subprocess.Popen(command, cwd='/', env=environment, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as child:
+        try:
+            while child.poll() is None:
+                if time.monotonic() >= deadline:
+                    raise AccountSetupBlocked('Tailscale sign-in timed out')
+                url = read_status().get('AuthURL', '')
+                if url and url != url_sent:
+                    if not isinstance(url, str) or not BROWSER.fullmatch(url):
+                        raise AccountSetupBlocked('Tailscale returned an unsupported sign-in URL')
+                    emit_event('browser', url)
+                    url_sent = url
+                time.sleep(1)
+            if child.returncode != 0:
+                raise AccountSetupBlocked('Tailscale sign-in did not complete')
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                try:
+                    child.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+
+
+def connect_tailscale(*, graphical=False):
     require_context()
     from tailscale_activate import (read_status, require_empty_routes, verified_origin,
                                    login_command, ENVIRONMENT)
@@ -54,6 +105,9 @@ def connect_tailscale():
         raise AccountSetupBlocked('Unsafe installed Tailscale executable')
     data = read_status()
     if summarize_status(data)['connected']:
+        if graphical:
+            emit_event('helper-finished', 'preserved')
+            return
         print('PASS: Existing Tailscale connection preserved')
         if summarize_status(data)['origin_available']:
             print('Device HTTPS name:', verified_origin(data))
@@ -65,18 +119,26 @@ def connect_tailscale():
     print('Connect this prepared Pi to your Tailscale account.')
     print('Open the official login link below in the LAPTOP browser; no Pi browser is needed.')
     print('This does not enable a public website, Tailscale SSH, DNS or route acceptance.')
-    if input('Connect this Pi? Type yes: ').strip() != 'yes':
+    approved = approve_connection() if graphical else input('Connect this Pi? Type yes: ').strip() == 'yes'
+    if not approved:
         raise AccountSetupBlocked('Tailscale connection not authorized')
     require_context()
     require_empty_routes()
-    if read_status().get('BackendState') != 'NeedsLogin':
+    before_login = read_status()
+    if before_login.get('BackendState') != 'NeedsLogin':
         raise AccountSetupBlocked('Tailscale state changed; stop for review')
     claim('tailscale-login-attempt')
-    subprocess.run(login_command(), cwd='/', env=ENVIRONMENT, check=True, timeout=330)
+    if graphical:
+        run_graphical_login(login_command(), ENVIRONMENT, read_status)
+    else:
+        subprocess.run(login_command(), cwd='/', env=ENVIRONMENT, check=True, timeout=330)
     data = read_status()
     if not summarize_status(data)['connected']:
         raise AccountSetupBlocked('Tailscale login did not establish a connection')
     require_empty_routes()
+    if graphical:
+        emit_event('helper-finished', 'connected')
+        return
     print('PASS: Tailscale account connected')
     if summarize_status(data)['origin_available']:
         print('Device HTTPS name:', verified_origin(data))

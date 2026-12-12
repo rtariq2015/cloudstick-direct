@@ -39,7 +39,7 @@ SD_BOOTSTRAP_FILES = ("sd_firstboot.py", "sd_install.py", "sd_target.py", "sd_pr
 SD_UNIT = "etc/systemd/system/cloudstick-sd-finalize.service"
 SD_LINK = "etc/systemd/system/multi-user.target.wants/cloudstick-sd-finalize.service"
 SD_HELPER = Path("/usr/lib/cloudstick-installer/setup/unified_install.py")
-SD_ARGV = ("/usr/bin/pkexec", "/usr/bin/python3", "-I", "-B", str(SD_HELPER), "sd-apply")
+SD_ARGV = ("/usr/bin/pkexec", "--disable-internal-agent", "/usr/bin/python3", "-I", "-B", str(SD_HELPER), "sd-apply")
 SD_ADMIN_ARGV = {action: (*SD_ARGV[:-1], action)
                  for action in ("sd-inspect", "sd-plan", "sd-apply")}
 

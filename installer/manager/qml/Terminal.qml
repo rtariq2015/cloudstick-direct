@@ -18,6 +18,10 @@ Rectangle {
     property bool setupGuide: false
     property bool showSessionDetails: false
     readonly property bool guidedSession: current !== null && current.state.guided
+    readonly property bool graphicalSession: current !== null && current.state.graphical
+    readonly property string accountPhase: graphicalSession ? current.state.accountPhase : ""
+    onAccountPhaseChanged: if (accountPhase !== "administrator") piAdministratorPassword.clear()
+    onCurrentChanged: piAdministratorPassword.clear()
     readonly property bool operationOpen: guidedSession && !current.state.canReconnect && !current.state.revoked
     readonly property bool allowAccountAction: device !== "" && controller.state.available && !controller.state.accountBusy
     function openSetup(name, authentication) {
@@ -40,12 +44,13 @@ Rectangle {
         filenConsent.route = workspace.route
         filenConsent.authentication = workspace.authentication
         filenConsent.kind = kind
+        filenConsent.graphical = workspace.setupGuide
         filenConsent.backup = backup
         filenConsent.open()
     }
     function focusTerminal() {
         const item = views.itemAt(activeSession)
-        if (item && visible && (!setupGuide || operationOpen)) item.focusTerminal()
+        if (item && visible && !graphicalSession && (!setupGuide || operationOpen)) item.focusTerminal()
     }
     onActiveSessionChanged: focusTerminal()
     onPanesChanged: if (activeSession >= panes.length) activeSession = Math.max(0, panes.length - 1)
@@ -56,6 +61,7 @@ Rectangle {
         anchors.fill: parent; anchors.margins: workspace.compact ? 10 : workspace.width < 750 ? 14 : 24; spacing: workspace.compact ? 5 : 9
         ScrollView {
             id: accountScroll; Layout.fillWidth: true; clip: true
+            visible: !workspace.setupGuide || !workspace.graphicalSession || !workspace.operationOpen
             Layout.preferredHeight: Math.min(accountControls.implicitHeight, workspace.height * (workspace.panes.length ? 0.45 : 0.9))
             ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             ColumnLayout {
@@ -104,6 +110,11 @@ Rectangle {
             objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
             enabled: workspace.allowAccountAction
             onClicked: workspace.requestAccount("tailscale", false)
+        }
+        Caption {
+            Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
+            text: "Filen setup still uses the Pi’s built-in prompts."
+            color: workspace.shell.muted
         }
         Action {
             objectName: "terminalFilenSignIn"; text: "Connect Filen"
@@ -163,14 +174,72 @@ Rectangle {
         }
         Caption {
             Layout.fillWidth: true; visible: workspace.setupGuide && workspace.guidedSession
+            font.weight: Font.DemiBold
+            text: workspace.guidedSession ? workspace.current.state.name + " · " + workspace.current.state.route : ""
+        }
+        Caption {
+            Layout.fillWidth: true; visible: workspace.setupGuide && workspace.guidedSession
             text: !workspace.guidedSession ? ""
+                : workspace.accountPhase === "review" ? "CloudStick could not verify setup. Run diagnostics before you try again."
+                : workspace.accountPhase === "finished" ? "The helper finished. Run diagnostics to verify the connection."
+                : workspace.accountPhase === "helper-finished" ? "The Pi is finishing the setup session."
+                : workspace.accountPhase === "administrator" ? "Approve on the Pi with its administrator password."
+                : workspace.accountPhase === "confirm" ? "The Pi is ready to connect. Review the device and approve below."
+                : workspace.accountPhase === "confirm-public" ? "Publish " + workspace.current.state.approvalSubject
+                    + " on the internet? Website sign-in will still be required."
+                : workspace.accountPhase === "publishing" ? "Configuring public HTTPS and checking the password prompt."
                 : workspace.current.state.browserSignIn ? "Tailscale is waiting for you to sign in."
                 : workspace.current.state.browserOpened ? "Finish signing in in your browser, then return here."
+                : workspace.graphicalSession ? "Waiting for the Pi to respond."
                 : workspace.operationOpen ? "Follow the device prompts here. For administrator approval, use the Pi password."
                 : "The session ended. Run diagnostics to check this CloudStick."
         }
+        RowLayout {
+            id: adminForm
+            Layout.fillWidth: true
+            visible: workspace.setupGuide && workspace.accountPhase === "administrator"
+            function submit() {
+                if (!visible || !piAdministratorPassword.text) return
+                const password = piAdministratorPassword.text
+                piAdministratorPassword.clear()
+                workspace.current.submitPiAdministrator(password)
+            }
+            Ui.Input {
+                id: piAdministratorPassword
+                objectName: "piAdministratorPassword"
+                theme: workspace.style
+                Layout.fillWidth: true
+                placeholderText: "Pi administrator password"
+                Accessible.name: "Pi administrator password"
+                echoMode: TextInput.Password
+                inputMethodHints: Qt.ImhHiddenText | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
+                maximumLength: 256
+                onAccepted: adminForm.submit()
+            }
+            Action {
+                objectName: "submitPiAdministrator"
+                text: "Authorize"
+                emphasis: true
+                enabled: piAdministratorPassword.text.length > 0
+                onClicked: adminForm.submit()
+            }
+        }
         Flow {
             Layout.fillWidth: true; spacing: 6; visible: workspace.setupGuide && workspace.guidedSession
+            Action {
+                objectName: "confirmGraphicalTailscale"
+                text: "Connect this CloudStick"
+                emphasis: true
+                visible: workspace.accountPhase === "confirm"
+                onClicked: workspace.current.approveGraphicalConnection()
+            }
+            Action {
+                objectName: "confirmGraphicalPublication"
+                text: "Publish password-protected website"
+                emphasis: true
+                visible: workspace.accountPhase === "confirm-public"
+                onClicked: workspace.current.approveGraphicalPublication()
+            }
             Action {
                 objectName: "openTailscaleBrowser"; text: "Open Tailscale sign-in"; emphasis: true
                 visible: workspace.guidedSession && workspace.current.state.browserSignIn
@@ -195,7 +264,7 @@ Rectangle {
             }
         }
         Flow {
-            Layout.fillWidth: true; spacing: 6; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
+            Layout.fillWidth: true; spacing: 6; visible: workspace.current !== null && !workspace.graphicalSession && (!workspace.setupGuide || workspace.showSessionDetails)
             Action { text: "Disconnect"; enabled: workspace.current && !workspace.current.state.revoked; onClicked: workspace.current.disconnectSession() }
             Action { text: "Reconnect"; enabled: workspace.current && workspace.current.state.revoked && workspace.current.state.canReconnect; onClicked: workspace.controller.reconnect(workspace.activeSession) }
             Action { text: "Close tab"; onClicked: workspace.controller.closeTab(workspace.activeSession) }
@@ -205,8 +274,8 @@ Rectangle {
         }
         Rectangle {
             Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 100
-            visible: !workspace.setupGuide || workspace.showSessionDetails
-                || (workspace.operationOpen && !workspace.current.state.browserSignIn && !workspace.current.state.browserOpened)
+            visible: !workspace.graphicalSession && (!workspace.setupGuide || workspace.showSessionDetails
+                || (workspace.operationOpen && !workspace.current.state.browserSignIn && !workspace.current.state.browserOpened))
             color: workspace.shell.surface; border.color: workspace.shell.line; radius: 8
             Caption {
                 anchors.centerIn: parent; width: parent.width - 48
@@ -282,8 +351,9 @@ Rectangle {
                 }
             }
         }
+        Item { Layout.fillHeight: true; visible: workspace.setupGuide && workspace.graphicalSession }
         Flow {
-            Layout.fillWidth: true; spacing: 5; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
+            Layout.fillWidth: true; spacing: 5; visible: workspace.current !== null && !workspace.graphicalSession && (!workspace.setupGuide || workspace.showSessionDetails)
             Repeater {
                 model: ["Esc", "Tab", "Ctrl+C", "Up", "Down", "Left", "Right"]
                 delegate: Action {
@@ -301,6 +371,7 @@ Rectangle {
         property string authentication: ""
         property bool backup: false
         property string kind: "filen"
+        property bool graphical: false
         title: (kind === "tailscale" ? "Connect Tailscale on " : kind === "folder" ? "Private backup folder on " : kind === "public" ? "Publish website on " : backup ? "Enable Filen backup on " : "Connect Filen on ") + device
         modal: true; anchors.centerIn: parent
         width: Math.min(520, workspace.width - 30)
@@ -329,7 +400,9 @@ Rectangle {
         }
         onAccepted: {
             if (workspace.controller.state.accountBusy) return
-            if (kind === "tailscale") workspace.controller.connectTailscale(device, route, authentication)
+            if (graphical && kind === "tailscale") workspace.controller.connectTailscaleGraphically(device, route, authentication)
+            else if (graphical && kind === "public") workspace.controller.enablePublicWebsiteGraphically(device, route, authentication)
+            else if (kind === "tailscale") workspace.controller.connectTailscale(device, route, authentication)
             else if (kind === "folder") workspace.controller.prepareFilenFolder(device, route, authentication)
             else if (kind === "public") workspace.controller.enablePublicWebsite(device, route, authentication)
             else if (backup) workspace.controller.enableFilenBackup(device, route, authentication)

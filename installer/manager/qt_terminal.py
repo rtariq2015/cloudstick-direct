@@ -11,6 +11,7 @@ import os
 import re
 import secrets
 import shlex
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import (
@@ -28,7 +29,12 @@ from PySide6.QtWebEngineQuick import QQuickWebEngineProfile, QtWebEngineQuick
 from device_integration import LOCAL_ERRORS, identity_context
 from device_registry import fingerprint
 from ssh_auth import CHOICES, PASSWORD
-from terminal_session import CHUNK, TerminalSession
+from terminal_session import CHUNK, GRAPHICAL_PURPOSES, TerminalSession
+
+setup_modules = str(Path(__file__).resolve().parents[1] / 'setup')
+if setup_modules not in sys.path:
+    sys.path.insert(0, setup_modules)
+from account_events import LINE_LIMIT, PREFIX, parse as parse_account_event
 
 ASSETS = Path(__file__).with_name('terminal_assets')
 ORIGIN = 'cloudstick-terminal://terminal'
@@ -157,7 +163,7 @@ class TerminalProxy(QObject):
     @Slot(str, str)
     def input(self, token, encoded):
         pane = self._pane
-        if not pane.valid(token) or len(encoded) > 4 * ((CHUNK + 2) // 3):
+        if pane.graphical or not pane.valid(token) or len(encoded) > 4 * ((CHUNK + 2) // 3):
             return
         try:
             data = base64.b64decode(encoded, validate=True)
@@ -201,6 +207,14 @@ class TerminalPane(QObject):
         self.revoked, self.ready, self.inflight = False, False, None
         self.copy_nonce, self.pending_paste = '', None
         self.notice = ''
+        self.graphical_purpose = getattr(session.context, 'purpose', '')
+        self.graphical = self.graphical_purpose in GRAPHICAL_PURPOSES
+        self.approval_subject = ''
+        self.account_phase = 'starting'
+        self.account_challenge = ''
+        self.account_stream = bytearray()
+        self.skip_account_line = False
+        self.account_sent_password = False
         self.browser_login = None
         self.browser_opened = False
         self.login_line = bytearray()
@@ -248,6 +262,7 @@ class TerminalPane(QObject):
                     revoked=self.revoked, canReconnect=self.session.wait(0),
                     pastePending=self.pending_paste is not None,
                     guided=getattr(ctx, 'purpose', 'shell') != 'shell',
+                    graphical=self.graphical, accountPhase=self.account_phase, approvalSubject=self.approval_subject,
                     browserOpened=self.browser_opened,
                     browserSignIn=self.browser_login is not None and not self.revoked
                     and status.state == 'unconfirmed')
@@ -272,6 +287,107 @@ class TerminalPane(QObject):
     def apply_theme(self):
         if self.ready and not self.revoked:
             self._proxy.command.emit(self.token, 'theme', self.owner.theme)
+
+    def handle_account_event(self, line):
+        if not line.startswith(PREFIX):
+            return   # OpenSSH and sudo notices are never displayed or logged.
+        code, value = parse_account_event(line)
+        current = self.account_phase
+        if code == 'administrator' and current == 'starting' and not self.account_sent_password:
+            self.account_phase, self.account_challenge = 'administrator', value
+        elif code == 'confirm-connect' and current == 'starting' and self.graphical_purpose == 'tailscale-graphical':
+            self.account_phase, self.account_challenge = 'confirm', value
+        elif code == 'confirm-public' and current == 'starting' and self.graphical_purpose == 'public-graphical':
+            self.account_challenge, self.approval_subject = value.split(' ', 1)
+            self.account_phase = 'confirm-public'
+        elif code == 'browser' and current in ('connecting', 'browser') and self.graphical_purpose == 'tailscale-graphical':
+            self.account_phase, self.browser_login = 'browser', value
+            self.browser_opened = False
+        elif code == 'helper-finished' and (
+            (self.graphical_purpose == 'tailscale-graphical'
+             and ((value == 'preserved' and current == 'starting')
+                  or (value == 'connected' and current in ('connecting', 'browser'))))
+            or (self.graphical_purpose == 'public-graphical'
+                and value == 'public-configured' and current == 'publishing')
+        ):
+            self.account_phase = 'helper-finished'
+            self.browser_login = None
+        else:
+            raise ValueError('Unexpected account event')
+        self.changed.emit()
+
+    def consume_account_output(self, data):
+        for index, part in enumerate(data.split(b'\n')):
+            if index:
+                if not self.skip_account_line:
+                    self.handle_account_event(bytes(self.account_stream).removesuffix(b'\r'))
+                self.account_stream.clear()
+                self.skip_account_line = False
+            if not self.skip_account_line:
+                if len(self.account_stream) + len(part) > LINE_LIMIT:
+                    if bytes(self.account_stream + part).startswith(PREFIX):
+                        raise ValueError('Oversized account event')
+                    self.account_stream.clear()
+                    self.skip_account_line = True
+                else:
+                    self.account_stream.extend(part)
+
+    def send_account_reply(self, phase, reply, next_phase):
+        if (not self.graphical or self.revoked or self.account_phase != phase
+                or not self.account_challenge or self.session.wait(0)
+                or getattr(self.owner, 'operation_guard', lambda: False)()):
+            return False
+        challenge = self.account_challenge.encode('ascii')
+        self.account_challenge = ''
+        self.account_phase = next_phase
+        if not self.session.send(challenge + b' ' + reply + b'\n'):
+            self.fail('Device input could not be delivered. Run diagnostics before you try again.')
+            return False
+        self.changed.emit()
+        return True
+
+    @Slot(str)
+    def submitPiAdministrator(self, password):
+        if self.account_phase != 'administrator':
+            return
+        try:
+            value = password.encode('utf-8')
+        except UnicodeEncodeError:
+            value = b''
+        if not 1 <= len(value) <= 256 or not password.isprintable():
+            self.notice = 'Enter a Pi administrator password of up to 256 bytes.'
+            self.changed.emit()
+            return
+        if self.send_account_reply('administrator', value, 'starting'):
+            self.account_sent_password = True
+
+    @Slot()
+    def approveGraphicalConnection(self):
+        self.send_account_reply('confirm', b'approve', 'connecting')
+
+    @Slot()
+    def approveGraphicalPublication(self):
+        self.send_account_reply('confirm-public', b'approve', 'publishing')
+
+    def poll_graphical(self, cleaned):
+        frame = self.session.output()
+        if frame is not None:
+            try:
+                if not self.revoked:
+                    self.consume_account_output(frame.data)
+            except (ValueError, UnicodeError):
+                self.account_phase = 'review'
+                self.fail('The device returned an unexpected prompt or rejected administrator authorization.')
+            finally:
+                self.session.acknowledge(frame.sequence)
+        elif cleaned and self.account_phase not in ('finished', 'review'):
+            status = self.session.status()
+            self.account_phase = ('finished' if self.account_phase == 'helper-finished'
+                                  and status.returncode == 0 and not status.output_incomplete else 'review')
+            self.account_challenge = ''
+            self.account_stream.clear()
+            self.clear_browser_prompt()
+            self.changed.emit()
 
     def observe_browser_prompt(self, data):
         if getattr(self.session.context, 'purpose', None) != 'tailscale-signin':
@@ -317,10 +433,13 @@ class TerminalPane(QObject):
         cleaned = self.session.wait(0)
         if self.session.events() or cleaned != self.cleanup_done:
             self.cleanup_done = cleaned
-            if cleaned:
+            if cleaned and not self.graphical:
                 self.clear_browser_prompt()
             self.changed.emit()
             self.owner.changed.emit()
+        if self.graphical:
+            self.poll_graphical(cleaned)
+            return
         if not self.ready or self.revoked or self.inflight is not None:
             return
         frame = self.session.output()
@@ -346,6 +465,9 @@ class TerminalPane(QObject):
         self.revoked = True
         self.ready = False
         self.clear_browser_prompt()
+        self.account_challenge = ''
+        self.approval_subject = ''
+        self.account_stream.clear()
         self.pending_paste, self.copy_nonce = None, ''
         self.session.close()
         self.changed.emit()
@@ -361,13 +483,13 @@ class TerminalPane(QObject):
 
     @Slot()
     def copy(self):
-        if self.ready and not self.revoked:
+        if self.ready and not self.revoked and not self.graphical:
             self.copy_nonce = secrets.token_hex(16)
             self._proxy.command.emit(self.token, 'copy', self.copy_nonce)
 
     @Slot()
     def paste(self):
-        if not self.ready or self.revoked:
+        if not self.ready or self.revoked or self.graphical:
             return
         text = QGuiApplication.clipboard().text()
         if not text or len(text.encode('utf-8')) > 16000:
@@ -485,6 +607,10 @@ class TerminalController(QObject):
         self._connect(name, route, authentication, purpose='tailscale-signin')
 
     @Slot(str, str, str)
+    def connectTailscaleGraphically(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='tailscale-graphical')
+
+    @Slot(str, str, str)
     def prepareFilenFolder(self, name, route, authentication):
         self._connect(name, route, authentication, purpose='filen-folder')
 
@@ -492,12 +618,20 @@ class TerminalController(QObject):
     def enablePublicWebsite(self, name, route, authentication):
         self._connect(name, route, authentication, purpose='public-website')
 
+    @Slot(str, str, str)
+    def enablePublicWebsiteGraphically(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='public-graphical')
+
     def _connect(self, name, route, authentication, *, purpose='shell'):
         if getattr(self, 'operation_guard', lambda: False)():
             self.message = 'Review the interrupted laptop update before connecting a device.'
             self.changed.emit()
             return
         if self.closed or not self.available:
+            return
+        if purpose != 'shell' and self.state['accountBusy']:
+            self.message = 'Finish the existing account action before starting another.'
+            self.changed.emit()
             return
         if len(self.panes) >= 4:
             self.message = 'Four sessions maximum. Close a cleaned-up tab first.'
@@ -526,11 +660,11 @@ class TerminalController(QObject):
                                 'An active service does not prove a completed backup.'
                                 if purpose == 'filen-backup' else
                                 'Tailscale setup started. Follow the device prompts until the browser sign-in button appears.'
-                                if purpose == 'tailscale-signin' else
+                                if purpose in ('tailscale-signin', 'tailscale-graphical') else
                                 'Filen folder: check the intended account and installed destination in the private session. No upload is enabled.'
                                 if purpose == 'filen-folder' else
                                 'Public website: separate internet-exposure approval and existing website-origin/authentication guards are required.'
-                                if purpose == 'public-website' else
+                                if purpose in ('public-website', 'public-graphical') else
                                 'Interactive account shell. Commands you type can change this device.')
             except (OSError, ValueError, RuntimeError, sqlite3.Error):
                 if session is not None:

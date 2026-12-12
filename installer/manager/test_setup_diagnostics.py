@@ -33,6 +33,28 @@ class DiagnosticTests(unittest.TestCase):
         exec(compile(ast.Module(body=[function],type_ignores=[]),'<fixed-receipt-probe>','exec'),namespace)
         return namespace['installation_receipt']
 
+    def test_registered_password_route_dispatches_only_the_fixed_diagnostic_probe(self):
+        from connection_routes import ConnectionRoutes
+        from device_registry import Registry, fingerprint
+        from ssh_auth import PASSWORD
+        from ssh_connection import Device
+        from test_device_registry import synthetic_key
+
+        with tempfile.TemporaryDirectory() as temporary:
+            registry = Registry(Path(temporary) / 'registry')
+            key = synthetic_key()
+            registry.enroll("Test", Device("fixture.invalid"), key, fingerprint(key))
+            session = object()
+            with patch.object(diagnostics.system_monitor, 'inspect_fixed_probe',
+                              return_value=diagnostics.validate_report(fixture())) as fixed:
+                result = ConnectionRoutes(registry).inspect(
+                    "Test", diagnostics.inspect_remote, mode="local",
+                    authentication=PASSWORD, password_session=session)
+            self.assertEqual(result['status'], 'DIAGNOSTICS_COMPLETE')
+            self.assertEqual(result['connection_route'], 'local')
+            self.assertIs(fixed.call_args.args[2], diagnostics.PROBE)
+            self.assertIs(fixed.call_args.kwargs['password_session'], session)
+
     def test_review_action_is_only_available_for_confirmed_tailscale_signout(self):
         for state in ('connected', 'logged-out', 'not-connected', 'unavailable'):
             with self.subTest(state=state):

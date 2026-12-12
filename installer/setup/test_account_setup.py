@@ -1,5 +1,9 @@
 """Synthetic native-account operations; no root, network or credentials."""
+import os
+import select
 import stat
+import termios
+import threading
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -60,6 +64,28 @@ class AccountSetupTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):setup.connect_tailscale()
         self.run.assert_not_called()
 
+    def test_graphical_login_uses_structured_decision_and_independent_status(self):
+        with (patch.object(tailscale, 'read_status', side_effect=[LOGIN, LOGIN, CONNECTED]),
+              patch.object(setup, 'approve_connection', return_value=True) as approve,
+              patch.object(setup, 'run_graphical_login') as start,
+              patch.object(setup, 'emit_event') as emit,
+              patch('builtins.input', side_effect=AssertionError('Graphical flow must not use input'))):
+            setup.connect_tailscale_graphically()
+        approve.assert_called_once_with()
+        start.assert_called_once()
+        self.claim.assert_called_once_with('tailscale-login-attempt')
+        emit.assert_called_once_with('helper-finished', 'connected')
+        self.assertEqual(self.context.call_count, 2)
+
+    def test_graphical_refusal_blocks_claim_and_login(self):
+        with (patch.object(tailscale, 'read_status', return_value=LOGIN),
+              patch.object(setup, 'approve_connection', return_value=False),
+              patch.object(setup, 'run_graphical_login') as start,
+              self.assertRaises(setup.AccountSetupBlocked)):
+            setup.connect_tailscale_graphically()
+        self.claim.assert_not_called()
+        start.assert_not_called()
+
     def test_unknown_tailscale_state_never_runs_up(self):
         with patch.object(tailscale, 'read_status', return_value={'BackendState':'Stopped'}):
             with self.assertRaises(setup.AccountSetupBlocked):setup.connect_tailscale()
@@ -116,3 +142,36 @@ class FilenFolderTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class GraphicalAccountProtocolTests(unittest.TestCase):
+    def test_private_pty_hides_password_and_restores_echo(self):
+        from account_askpass import read_password
+        from account_events import PREFIX
+
+        master, slave = os.openpty()
+        self.addCleanup(os.close, master)
+        self.addCleanup(os.close, slave)
+        original = termios.tcgetattr(slave)
+        answer = []
+        thread = threading.Thread(target=lambda: answer.append(read_password(slave, 'a' * 32)), daemon=True)
+        thread.start()
+        self.assertTrue(select.select([master], [], [], 2)[0])
+        self.assertIn(PREFIX, os.read(master, 4096))
+        self.assertFalse(termios.tcgetattr(slave)[3] & termios.ECHO)
+        os.write(master, b'a' * 32 + b' synthetic-no-echo\n')
+        thread.join(2)
+        self.assertEqual(answer, [b'synthetic-no-echo'])
+        self.assertEqual(termios.tcgetattr(slave), original)
+        self.assertFalse(select.select([master], [], [], 0.05)[0])
+
+    def test_event_rejects_ambiguous_fields_hosts_and_forged_codes(self):
+        from account_events import PREFIX, event, parse
+
+        self.assertEqual(parse(event('confirm-connect', 'a' * 32).rstrip()), ('confirm-connect', 'a' * 32))
+        for payload in (b'{"code":"browser","code":"confirm-connect","value":"invalid"}',
+                        b'{"code":"browser","value":"https://login.tailscale.com.invalid/a/0123456789ab"}',
+                        b'{"code":"success","value":"ignored"}',
+                        b'{"code":"helper-finished","value":"connected","private":"unexpected"}'):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                parse(PREFIX + payload)

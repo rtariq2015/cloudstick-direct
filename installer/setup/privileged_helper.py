@@ -270,16 +270,19 @@ def execute(operation, folder=None, tailscale_mode=None):
             operation.removeprefix("boot-"),
         ]]
 
-    elif operation in ("authenticate-tailscale-ssh", "prepare-filen-folder-ssh"):
+    elif operation in ("authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh"):
         if folder is not None:
             raise InstallationBlocked("Account setup takes no caller destination")
-        function = ("connect_tailscale" if operation == "authenticate-tailscale-ssh"
-                    else "prepare_filen_folder")
+        function = {
+            "authenticate-tailscale-ssh": "connect_tailscale",
+            "authenticate-tailscale-gui-ssh": "connect_tailscale_graphically",
+            "prepare-filen-folder-ssh": "prepare_filen_folder",
+        }[operation]
         commands = [["/usr/bin/python3", "-I", "-B", "-c",
                      "import sys; sys.path.insert(0, '/usr/lib/cloudstick-installer/setup'); "
                      "from account_setup import " + function + "; " + function + "()"]]
 
-    elif operation in ("activate-funnel", "activate-funnel-ssh"):
+    elif operation in ("activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh"):
         if folder is not None:
             raise InstallationBlocked(
                 "Funnel activation takes no destination"
@@ -294,7 +297,11 @@ def execute(operation, folder=None, tailscale_mode=None):
             "sys.path.insert(0, "
             "'/usr/lib/cloudstick-installer/setup'); "
             "from tailscale_activate import activate_funnel; "
-            + ("activate_funnel(via_ssh=True)" if operation == "activate-funnel-ssh" else "activate_funnel()"),
+            + {
+                "activate-funnel": "activate_funnel()",
+                "activate-funnel-ssh": "activate_funnel(via_ssh=True)",
+                "activate-funnel-gui-ssh": "activate_funnel(via_ssh=True, graphical=True)",
+            }[operation],
         ]]
 
     elif operation in ("activate-filen", "activate-filen-ssh"):
@@ -434,7 +441,7 @@ def execute(operation, folder=None, tailscale_mode=None):
             "authenticate-filen-ssh",
             "activate-filen",
             "activate-filen-ssh",
-            "activate-funnel", "activate-funnel-ssh", "authenticate-tailscale-ssh", "prepare-filen-folder-ssh",
+            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh",
             "boot-desktop",
             "boot-headless",
         ):
@@ -530,7 +537,7 @@ def main():
             "authenticate-filen-ssh",
             "activate-filen",
             "activate-filen-ssh",
-            "activate-funnel", "activate-funnel-ssh", "authenticate-tailscale-ssh", "prepare-filen-folder-ssh",
+            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh",
             "boot-desktop",
             "boot-headless",
         ),

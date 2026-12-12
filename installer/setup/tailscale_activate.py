@@ -328,7 +328,7 @@ def verify_installed_origin(origin):
     require_matching_installed_origin(origin, load_installed_record())
 
 
-def activate_funnel(*, via_ssh=False):
+def activate_funnel(*, via_ssh=False, graphical=False):
     import os
     import sys
     import time
@@ -359,9 +359,17 @@ def activate_funnel(*, via_ssh=False):
             "Trusted installer required"
         )
 
+    if graphical and not via_ssh:
+        raise TailscaleActivationBlocked("Graphical setup requires the protected SSH operation")
     verify_trusted_tree()
     verify_local_installation(ssh_account_setup=True) if via_ssh else verify_local_installation()
     require_empty_routes()
+
+    directory = Path("/var/lib/cs-direct-installer-state")
+    check_root_directory(directory)
+    marker = directory / "funnel-attempt"
+    if os.path.lexists(marker):
+        raise TailscaleActivationBlocked("Previous public exposure attempt requires review")
 
     origin = verified_origin(read_status())
     prepare_address = False
@@ -388,15 +396,22 @@ def activate_funnel(*, via_ssh=False):
         print("This also configures the website HTTPS address and restarts only the website.")
         print("Original website/guardian files and installation record are backed up for recovery.")
 
-    if input(
-        "Type ENABLE-PUBLIC-TEST-WEBSITE: "
-    ).strip() != "ENABLE-PUBLIC-TEST-WEBSITE":
+    if graphical:
+        from account_setup import approve_connection
+        approved = approve_connection(origin)
+    else:
+        approved = input("Type ENABLE-PUBLIC-TEST-WEBSITE: ").strip() == "ENABLE-PUBLIC-TEST-WEBSITE"
+    if not approved:
         raise TailscaleActivationBlocked(
             "Public exposure not authorized"
         )
 
     verify_local_installation(ssh_account_setup=True) if via_ssh else verify_local_installation()
     require_empty_routes()
+    if verified_origin(read_status()) != origin:
+        raise TailscaleActivationBlocked("Tailscale hostname changed")
+    if os.path.lexists(marker):
+        raise TailscaleActivationBlocked("Previous public exposure attempt requires review")
     if prepare_address:
         from website_origin import configure_origin
         configure_origin(origin)
@@ -415,13 +430,7 @@ def activate_funnel(*, via_ssh=False):
 
     # This checkpoint is separate from local installation.
     # A failed activation must not permit blind retries.
-    directory = Path(
-        "/var/lib/cs-direct-installer-state"
-    )
-
     check_root_directory(directory)
-
-    marker = directory / "funnel-attempt"
 
     fd = os.open(
         marker,
@@ -517,6 +526,10 @@ def activate_funnel(*, via_ssh=False):
 
         raise
 
+    if graphical:
+        from account_setup import emit_event
+        emit_event("helper-finished", "public-configured")
+        return
     print("PASS: Expected HTTPS proxy configured")
     print("PASS: HTTP authentication challenge verified")
     print("Public test URL:", origin)

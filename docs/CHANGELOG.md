@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T16:25:07.916348Z — Graphical Tailscale and public HTTPS setup
+
+Added a bounded account protocol, masked Pi administrator authorization, graphical private and public consent, official browser handoff and fixed password diagnostics. The verified local package contains 215 files and 47 unchanged original payload files. See [evidence and remaining work](GUI-INTEGRATION.md).
+
 ## 2026-12-12T15:29:37.403704Z — GUI-first account and service controls
 
 Added Account setup, a click-to-open Tailscale browser action, original-device diagnostic follow-through, and explicitly approved website restart with verification. Existing native prompts and protected operations remain. The independent source review passed. Synthetic desktop workflows and the internal 213-file package passed. This is a draft source update.

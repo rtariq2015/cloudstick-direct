@@ -746,7 +746,7 @@ class SDTransportTests(unittest.TestCase):
         with patch("qt_installation.installed_sd_helper", return_value=False), patch("subprocess.Popen") as popen:
             self.assertEqual(apply_sd({})["status"], "SD_HELPER_MISSING")
             popen.assert_not_called()
-        self.assertEqual(SD_ARGV, ("/usr/bin/pkexec", "/usr/bin/python3", "-I", "-B",
+        self.assertEqual(SD_ARGV, ("/usr/bin/pkexec", "--disable-internal-agent", "/usr/bin/python3", "-I", "-B",
                                   "/usr/lib/cloudstick-installer/setup/unified_install.py", "sd-apply"))
 
     def test_discovery_uses_unprivileged_cli_json_without_elevation(self):
@@ -764,7 +764,7 @@ class SDTransportTests(unittest.TestCase):
         request = {"action": "status", "path": "/synthetic/attacker.py", "target": {"id": "fixture"}}
         for action in ("sd-inspect", "sd-plan", "sd-apply"):
             with self.subTest(action=action):
-                expected = ("/usr/bin/pkexec", "/usr/bin/python3", "-I", "-B",
+                expected = ("/usr/bin/pkexec", "--disable-internal-agent", "/usr/bin/python3", "-I", "-B",
                             "/usr/lib/cloudstick-installer/setup/unified_install.py", action)
                 def emitter(argv, *, expected=expected, **kwargs):
                     self.assertEqual(argv, expected)

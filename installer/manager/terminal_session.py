@@ -49,7 +49,15 @@ FILEN_BACKUP = (
     "/usr/bin/sudo /usr/bin/python3 -I -B "
     "/usr/lib/cloudstick-installer/setup/privileged_helper.py activate-filen-ssh"
 )
-GUIDED_COMMANDS = {'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP,
+GRAPHICAL_ACCOUNT_COMMAND = (
+    'SUDO_ASKPASS=/usr/lib/cloudstick-installer/setup/account_askpass.py '
+    '/usr/bin/sudo -A -- /usr/bin/python3 -I -B '
+    '/usr/lib/cloudstick-installer/setup/privileged_helper.py '
+)
+GRAPHICAL_PURPOSES = frozenset({'tailscale-graphical', 'public-graphical'})
+GUIDED_COMMANDS = {'tailscale-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'authenticate-tailscale-gui-ssh',
+                   'public-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'activate-funnel-gui-ssh',
+                   'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP,
                    'tailscale-signin': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py authenticate-tailscale-ssh',
                    'filen-folder': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py prepare-filen-folder-ssh',
                    'public-website': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py activate-funnel-ssh'}

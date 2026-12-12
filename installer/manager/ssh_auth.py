@@ -113,15 +113,16 @@ def probe_arguments(device, known_hosts, password_session=None):
 
 
 def selected_probe(probe, authentication=KEY, session=None):
-    """Wrap only the three UI probes. Legacy/key callers keep their exact API."""
+    """Wrap only fixed read-only UI probes. Legacy/key callers keep their exact API."""
     if authentication not in CHOICES:
         raise ValueError("Invalid authentication selection")
     if authentication == KEY:
         return probe
     from compatibility import inspect_remote as compatibility_probe
     from ssh_connection import inspect_device
+    from setup_diagnostics import inspect_remote as diagnostic_probe
     from system_monitor import inspect_remote as monitor_probe
-    if probe not in (inspect_device, compatibility_probe, monitor_probe):
+    if probe not in (inspect_device, compatibility_probe, monitor_probe, diagnostic_probe):
         raise ValueError("Password mode is limited to read-only UI probes")
     session = session if session is not None else PasswordSession()
 

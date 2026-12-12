@@ -21,6 +21,7 @@ SD_CAPTURE = Path('installer/manager/capture_qt_sd_installation.py')
 COMPONENTS = ('setup', 'manager', 'agent')
 EXECUTABLE_FILES = frozenset({
     APP / 'manager/ssh_askpass.py',
+    APP / 'setup/account_askpass.py',
     Path('usr/bin/cloudstick-setup'),
     Path('usr/bin/cloudstick-manager'),
 })
