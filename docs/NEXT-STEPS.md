@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T19:53:20Z — Continue the approved graphical Filen work
+
+Preview 5 is installed and open. For device registration, use **Devices → Add device → Find Tailscale devices** or enter the Pi’s known address. Verify the device’s public host key independently. The next development task is a private, version-specific Filen prompt adapter with disposable test data. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
+
 ## 2026-12-12T19:42:48.026267Z — Preview 5 ready for laptop qualification
 
 Approve the Preview 5 laptop update separately when ready. Try the Terminal authentication menu and **Devices → Add device** in both themes. The next backend work is a private Filen prompt adapter for the pinned CLI. Its JSON support covers results and errors, while input still uses the controlling terminal. [Stabilization evidence](UI-STABILIZATION.md) · [Filen CLI](https://docs.filen.io/docs/cli-rs/usage/)

@@ -41,6 +41,16 @@ The menu gallery uses the real Qt application and synthetic device data. Both be
 
 The verified Debian package contains 230 files and preserves 47 original Pi payload files. An extracted-package launch opened the Dark authentication dropdown successfully. The exact-package and release suite passed 18 tests and 13 subtests, with one optional case skipped. All six published asset sizes and digests matched. The production client discovered the preview and downloaded both verified packages. [Preview 5 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.5)
 
+## Installed laptop qualification
+
+The owner approved the laptop-only upgrade. The released Debian package installed successfully. Readback verified all 230 packaged files, including file contents, modes and root ownership. Both existing Manager profiles and their recovery records were preserved. Manager opened to Home in the laptop’s graphical session.
+
+Installed-package checks used real Qt windows and disposable profiles. The Terminal authentication choices were readable in Light and Dark. The maximized galleries exercised 22 open menu states per theme, including scrolling and Escape dismissal. Five additional installer dropdowns per theme opened at 720×600 with Qt scaling set to 150%. A separate Qt test verified mouse, keyboard and synthesized touch interaction at that scale. Physical touch input remains untested. [Installed Dark menu](screenshots/preview-5/installed-laptop/terminal-dark.png) · [Installed Light menu](screenshots/preview-5/installed-laptop/terminal-light.png)
+
+The Devices buttons listed six local neighbor addresses and eight existing Tailscale peers. The Tailscale list contained the test Pi candidate. The local list missed its saved address initially. After one probe to that address on the directly connected private link, the address appeared in the installed discovery backend. The probe received no ICMP reply. This verifies the neighbor-cache behavior and explains why the saved address was missing from the first result. The laptop’s resolver had mDNS disabled on that link.
+
+The smallest usable fallback is **Find Tailscale devices** when signed in, or entering the Pi’s known address. Selecting the observed Tailscale candidate left identity confirmation pending. SSH identity and service reachability were outside this discovery check. There were no device enrollments, network sweeps, Pi configuration changes or account changes.
+
 ## Next qualification
 
-Preview 5 is a laptop preview. Installation on the laptop needs a separate approval. Active network discovery qualification and physical touchscreen verification remain open. Filen still uses its protected native sign-in prompts. Safe remote settings changes, Pi upgrades and rollback, and a standalone desktop runtime remain on the backend roadmap.
+Graphical Filen authentication is the next backend increment. The current native sign-in requires its protected interactive prompts. Safe remote settings changes, Pi upgrades and rollback, and a standalone desktop runtime remain next-stage work.

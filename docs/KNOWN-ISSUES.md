@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T19:53:20Z — Discovery and touchscreen evidence
+
+The local list can omit a Pi until its address enters the laptop’s neighbor cache. The existing Tailscale peer list and manual entry are available. Candidate discovery leaves SSH identity verification pending. Physical touchscreen testing also remains open. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
+
 ## 2026-12-12T19:42:48.026267Z — Preview 5 qualification limits
 
 Local discovery reads recent neighbors. A Pi absent from the neighbor cache may still be reachable by manual address entry. Active service-advertisement testing and physical touchscreen testing remain open. Fully graphical Filen sign-in, remote configuration changes, in-place Pi updates and rollback, and standalone desktop runtime packaging are separate work. [Scope and evidence](UI-STABILIZATION.md)

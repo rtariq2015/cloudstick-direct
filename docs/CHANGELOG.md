@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T19:53:20Z — Verified the installed Manager Preview 5
+
+Verified 230 files and preserved both Manager profiles and existing recovery records. Captured 58 installed Qt views on Wayland. Confirmed the test Pi candidate through Tailscale and reproduced the local neighbor-cache limit. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
+
 ## 2026-12-12T19:42:48.026267Z — Published Manager Preview 5
 
 Corrected shared dropdown rendering, split account actions from Terminal, and added read-only local and Tailscale candidate lookup. The package verified 230 files, retained 47 original Pi payload files, and passed production discovery and both public downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.5) · [Actual captures and results](UI-STABILIZATION.md)

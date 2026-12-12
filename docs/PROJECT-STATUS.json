@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T19:42:48.026267Z",
+  "updated_at": "2026-12-12T19:53:20Z",
   "development": {
-    "milestone": "Preview 5 UI stabilization published",
-    "overall_status": "Preview 5 fixes Dark dropdowns, improves read-only discovery and separates Terminal from account setup. The full package was verified and both public downloads passed. Preview 4 is the installed laptop version.",
+    "milestone": "Preview 5 installed and qualified on the laptop",
+    "overall_status": "The exact published Preview 5 package is installed and Manager reopened. Installed Light and Dark dropdowns passed. Tailscale listed the test Pi candidate; local discovery listed its saved address after a one-address check.",
     "source_version": {
       "git_sha": "17c8ec65db71ea7bf5a7f9c7004fb5b578b2ce74",
-      "sha_semantics": "Published Preview 5 source. The separately approved laptop installation is still Preview 4.",
+      "sha_semantics": "Published Preview 5 source, matching the release package verified on the laptop.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
@@ -106,8 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Preview 5 is available for a separately approved laptop update and usability test.",
-      "Graphical Filen authentication is the next backend focus. The pinned CLI’s JSON output covers results and errors; prompts still require a controlling terminal."
+      "Graphical Filen authentication is the next backend increment. The pinned CLI’s JSON output covers results and errors; sign-in input still uses a controlling terminal."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -122,7 +121,8 @@
       "Installed and opened the owner-approved Preview 3 laptop Manager. Verified all 220 files, preserved both saved profiles, and matched the published setup manifest.",
       "Preview 4 applies the supplied palette and layout across Manager. Published the verified 230-file package, 57 synthetic UI captures and comparisons, and the matching core/runtime manifest.",
       "Installed the owner-approved Preview 4 laptop Manager with the native administrator installer. Verified all 230 files, preserved both saved profiles and observed the installed Home window active.",
-      "Published Preview 5 with shared theme-matched dropdowns, recent local and Tailscale candidates, and account actions separated from Terminal. Checked 74 Qt captures and verified the two public component downloads."
+      "Published Preview 5 with shared theme-matched dropdowns, recent local and Tailscale candidates, and account actions separated from Terminal. Checked 74 Qt captures and verified the two public component downloads.",
+      "Exact Preview 5 laptop-only installation and readback, both Manager profiles preserved, installed Wayland popup verification and read-only discovery with one bounded local address check."
     ],
     "component_status": [
       {
@@ -241,6 +241,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Installed Preview 5 Qt synthesized touch, mouse and keyboard at 150% scaling",
+        "total": 1,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
       {
         "scope": "Preview 5 focused Qt, WebEngine, discovery and device integration",
         "total": 234,
@@ -1039,14 +1046,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 5 laptop installation, active local discovery qualification, and any Pi or account operation require separate explicit scope.",
+      "Preview 5 laptop installation and bounded discovery qualification completed under owner approval. Additional Pi or account operations require explicit scope.",
       "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "Review the verified Preview 5 package and obtain separate approval for the laptop update.",
-    "suggested_owner_prompt": "I approve installing CloudStick Direct Preview 5 on my laptop and opening Manager for testing.",
+    "next_action": "Continue the approved graphical Filen backend work with disposable credentials and the pinned CLI.",
+    "suggested_owner_prompt": "Please keep Preview 5 installed as the laptop baseline and qualify the next Filen sign-in increment without using my account.",
     "pi_modified": false,
-    "pi_activity": "development used local cached discovery, synthetic UI and disposable package tests. No Pi configuration, SD write or real account operation was performed.",
+    "pi_activity": "Laptop package validation, read-only local and Tailscale listing, and a single probe to the known test address. Pi configuration and accounts were unchanged.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -6866,7 +6873,25 @@
       "public_production_components_verified": 2,
       "public_client_discoverable": true,
       "capture_count": 74,
-      "documentation": "docs/UI-STABILIZATION.md"
+      "documentation": "docs/UI-STABILIZATION.md",
+      "laptop_installation": {
+        "verified_at": "2026-12-12T19:53:20Z",
+        "package_version": "0.7.0~rc5",
+        "verified_files": 230,
+        "preserved_profiles": 2,
+        "visible_manager_home": true,
+        "display": "Wayland",
+        "captures": 58,
+        "physical_touch_tested": false,
+        "local_initial_candidates": 6,
+        "tailscale_candidates": 8,
+        "tailscale_test_pi_candidate": true,
+        "local_saved_address_listed_after_one_probe": true,
+        "echo_reply": false,
+        "link_resolver_mdns_enabled": false,
+        "ssh_identity_verified": false,
+        "pi_modified": false
+      }
     }
   },
   "operational_health": {
