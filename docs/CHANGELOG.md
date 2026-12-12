@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T18:32:49.460239Z — Published Manager Preview 4
+
+Updated the Qt interface from the supplied reference pack. The compact consent layout was corrected after visual review. The verified Manager package contains 230 files and retains 47 Pi payload files. All six uploaded asset sizes and digests matched. The production release client found Preview 4 and verified both exact downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4) · [Captures and qualification](REFERENCE-OVERHAUL.md)
+
 ## 2026-12-12T17:59:20.389643Z — Published Preview 3 installed on the laptop
 
 The approved laptop installation exited 0. All 220 installed files matched the package contents, ownership and modes. Both Manager profiles were backed up and matched their original contents. The installed updater verified exact agreement with the published setup manifest. The visible Fluent Home window loaded the new preview controls. The scope was the laptop Manager. [Qualification](UX-REFINEMENT.md)

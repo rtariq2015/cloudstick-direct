@@ -1,12 +1,12 @@
-# CloudStick Direct 0.7.0-preview.3
+# CloudStick Direct 0.7.0-preview.4
 
 This development prerelease brings the Manager, SD preparation, account helpers and release selection together. It is not a stable release or a completed fresh-hardware qualification.
 
 ## Download and open
 
-Open the [preview release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.3). The laptop package is `cloudstick-installer_0.7.0.rc3_all.deb`. Install it through the operating system's package installer after checking the release's SHA-256 information and approving administrator access. Close the Manager before a manual package update. Normal users need no publisher signing key or passphrase.
+Open the [preview release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4). The laptop package is `cloudstick-installer_0.7.0.rc4_all.deb`. Install it through the operating system's package installer after checking the release's SHA-256 information and approving administrator access. Close the Manager before a manual package update. Normal users need no publisher signing key or passphrase.
 
-The public asset filename uses GitHub’s portable dot form; its actual Debian version is `0.7.0~rc3`. The Manager retains the canonical Debian filename while verifying identical bytes. Preview1 had a confirmed GitHub asset-name download issue and is superseded.
+The public asset filename uses GitHub’s portable dot form; its actual Debian version is `0.7.0~rc4`. The Manager retains the canonical Debian filename while verifying identical bytes. Preview1 had a confirmed GitHub asset-name download issue and is superseded.
 
 The package currently requires an existing qualified Linux x86_64 Python3.12 environment with PySide6/Qt6.12.1. A successful launch remembers that runtime privately for subsequent launches. Fresh-laptop runtime deployment and Windows packaging are not qualified. Do not install another runtime merely to troubleshoot an unknown problem.
 
@@ -26,7 +26,7 @@ The laptop stages the unchanged admitted Pi core plus the matched account-helper
 
 **Updates** shows installed and available product versions, preview/stable channel and release notes. Checks are nonblocking. Automatic downloads are optional; installation is always explicit. Updates are blocked during active operations and while a prepared card awaits safe ejection.
 
-Choose **Update and restart** only after the download is verified. The Manager verifies the existing installation and recovery package, saves private settings, and opens the operating system package installer. Complete its administrator approval, then use **Verify update and restart**. The Manager checks installed files and settings before restart. Verification after handoff confirms the installed package before restart. Development builds such as `0.7.0~gui3.1` transition to Preview 3 through the native package installer.
+Choose **Update this laptop…** after the download is verified. The Manager verifies the existing installation and recovery package, saves private settings, and opens the operating system package installer. Complete its administrator approval, then use **Verify update and restart**. The Manager checks installed files and settings before restart. Verification after handoff confirms the installed package before restart. Development builds such as `0.7.0~gui3.1` transition to Preview 4 through the native package installer.
 
 After an interruption, choose **Review interrupted update**. It checks whether the new package or intact previous package is present; it never blindly replays installation. Unknown partial states require the supplied recovery folder and support guidance. Registered devices and preferences are preserved. Laptop updates never automatically update or restart a Pi.
 
@@ -38,4 +38,4 @@ Diagnostics distinguish healthy observations, failures, unavailable readings and
 
 Existing dated physical evidence includes synthetic USB/website transfers and independent Filen downloads after reboot and Wi-Fi restoration. Queued-offline files, live mount-loss, power loss, large transfers, new-preview physical installation and privileged update recovery remain unqualified. Native account prompts still require user interaction. See [consolidation results](PRODUCT-CONSOLIDATION.md) and [current status](PROJECT-STATUS.md).
 
-See the [page-by-page usability qualification](UX-REFINEMENT.md) for actual Light and Dark captures and test scope.
+See the [Preview 4 captures and qualification](REFERENCE-OVERHAUL.md) for Light and Dark images, comparisons and tests. [Preview 3 evidence](UX-REFINEMENT.md)

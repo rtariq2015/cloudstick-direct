@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T18:32:49.460239Z — Preview 4 remaining qualification
+
+A fully graphical Filen sign-in, remote settings changes, in-place Pi software update and rollback, and standalone Manager runtime packaging remain open. The available backup status cannot independently confirm a transfer. Fresh-card and account verification on actual hardware remain separate. [Release evidence](REFERENCE-OVERHAUL.md)
+
 ## 2026-12-12T17:59:20.389643Z — Remaining Preview 3 qualification
 
 The laptop now runs the verified published Preview 3 build. Fresh Pi setup, live Filen account and backup checks, standalone runtime packaging and in-place Pi upgrades remain separate work.

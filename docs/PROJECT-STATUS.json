@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T17:59:20.389643Z",
+  "updated_at": "2026-12-12T18:32:49.460239Z",
   "development": {
-    "milestone": "Preview 3 installed and open on the laptop",
-    "overall_status": "The published Preview 3 Manager is installed and open for usability testing. The installed files passed the exact release compatibility check. Physical Pi and account qualification remain separate.",
+    "milestone": "Reference-driven Manager Preview 4 published",
+    "overall_status": "The redesigned Qt Manager, Light and Dark captures and before-and-after comparisons are published. The production client verified the two exact package downloads. The laptop is running its approved Preview 3 build.",
     "source_version": {
-      "git_sha": "c9d98cede9c72e992b70024507c896a650f9c3c5",
-      "sha_semantics": "Published Preview 3 source c9d98ce also matches the exact Manager now installed on the qualification laptop.",
+      "git_sha": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
+      "sha_semantics": "Published Preview 4 application source. The separate reporting commit is visible in the PR history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
-      "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "c9d98cede9c72e992b70024507c896a650f9c3c5"
+      "previous_published_application_commit": "c9d98cede9c72e992b70024507c896a650f9c3c5",
+      "last_verified_commit": "cbd66cb93d18dedca04f114f09d2ef23332f16a9"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "c9d98cede9c72e992b70024507c896a650f9c3c5",
-        "verified_at": "2026-12-12T17:55:46.164680Z",
-        "checks_at_verified_head": "Zero GitHub check entries and formal reviews observed at the current source head. Fixed independent review evidence is recorded separately.",
-        "scope": "Authorized cumulative Manager/installer branch; coherent preview2 prerelease published; remainsOPEN DRAFT to main, no merge."
+        "verified_head_sha": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
+        "verified_at": "2026-12-12T18:32:49.460239Z",
+        "checks_at_verified_head": "0 check entries and 0 formal reviews at the application head. Fixed local independent reviews are recorded separately.",
+        "scope": "Cumulative Manager and installer draft PR. Preview 4 is a prerelease. Merge awaits separate authorization."
       },
       {
         "number": 7,
@@ -106,8 +106,8 @@
       }
     ],
     "active_tasks": [
-      "Laptop usability testing of the installed Preview 3 Manager.",
-      "Physical Pi first boot and Filen account qualification await their own scoped approval."
+      "Preview 4 is ready for separately authorized laptop usability testing.",
+      "Fresh-card, test-Pi and live account qualification require separate approval."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -119,7 +119,8 @@
       "Added bounded first-boot status and private support-report preview to the draft. Corrected diagnostic output bounds and stale repair reporting.",
       "Owner-approved Manager 0.7.0~gui3.1 installed on the laptop and opened, with all 215 files and both saved profiles verified.",
       "Reviewed the installed application page by page, refined all primary tasks, and published coherent Preview 3. The production client verified discovery and both actual downloads.",
-      "Installed and opened the owner-approved Preview 3 laptop Manager. Verified all 220 files, preserved both saved profiles, and matched the published setup manifest."
+      "Installed and opened the owner-approved Preview 3 laptop Manager. Verified all 220 files, preserved both saved profiles, and matched the published setup manifest.",
+      "Preview 4 applies the supplied palette and layout across Manager. Published the verified 230-file package, 57 synthetic UI captures and comparisons, and the matching core/runtime manifest."
     ],
     "component_status": [
       {
@@ -130,7 +131,7 @@
       {
         "component": "Website/auth/navigation",
         "status": "**Implemented; dated operation observed:** protected public listener, local administration boundary, navigation, diagnostics, themes and file browsing. Authenticated navigation succeeded December 6.",
-        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7\u2026`; private configuration was not reread. UI version labels do not prove Git version."
+        "remaining": "Fresh hash is accepted private-configuration variant `82a10da7…`; private configuration was not reread. UI version labels do not prove Git version."
       },
       {
         "component": "Downloads",
@@ -174,13 +175,13 @@
       },
       {
         "component": "Historical expansion",
-        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4\u219216 GiB expansion.",
+        "status": "**Historical owner-reported PASS:** V0.9 emergency-copy/candidate work and V1.0 one-time production 4→16 GiB expansion.",
         "remaining": "Not a general resize feature or acceptance of current restoration/activation code. No actual power-loss qualification established."
       },
       {
         "component": "Backup V1/catalog/publisher",
         "status": "**Implemented; synthetic validation and installed corrections:** transaction ownership, receipt order, catalog comparison and status publishing.",
-        "remaining": "Current release\u2019s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
+        "remaining": "Current release’s complete physical backup/recovery flow remains unverified. Historical product catalog count zero is separate from emergency/recovery copies. Current catalog contents unknown."
       },
       {
         "component": "Restoration/activation",
@@ -199,6 +200,7 @@
       }
     ],
     "remaining_work": [
+      "Filen still uses protected native sign-in prompts. In-place Pi upgrades and rollback, remote setting changes and a standalone Manager runtime remain open.",
       "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -237,6 +239,27 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Preview 4 focused actual Qt and WebEngine suites",
+        "total": 175,
+        "passed": 175,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Preview 4 repeated Fluent cases at 150% scale",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Preview 4 exact package and release tests (13 subtests also passed)",
+        "total": 19,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 1
+      },
       {
         "scope": "Historical accepted9534366: Current canonical plus distinct continuation/opt-in completion; not one green suite",
         "total": 980,
@@ -505,7 +528,7 @@
       },
       {
         "version": "V1.0 expansion",
-        "result": "One-time production 4 \u2192 16 GiB expansion/services restored; original retained.",
+        "result": "One-time production 4 → 16 GiB expansion/services restored; original retained.",
         "evidence_class": "dated_owner_reported_physical_or_fixture",
         "source": "https://github.com/rtariq2015/cloudstick-direct/issues/1#issuecomment-7361592810"
       }
@@ -864,6 +887,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent fixed local Qt visual and source reviews",
+        "reviewed_sha": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
+        "result": "Representative pixels examined with one compact consent issue corrected. Scoped source pins and toolbar delta accepted. Exact package and relevant controls tested after button placement. No formal full-head approval asserted."
+      },
+      {
         "reviewer": "Fixed independent password-login security/code, supplied test evidence, actual visual and sanitized reporting review",
         "reviewed_sha": "843f480cac51302d946dbd5436777c7ac5af802c",
         "reviewed_candidate_manifest_sha256": "53cfaee5eb91f5d6c5dc1212543550a1cad80a41e30c490e7c5830c1c325b393",
@@ -975,18 +1003,20 @@
       }
     ],
     "defects_and_blockers": [
+      "This release has no new physical first-boot, real account or in-place upgrade qualification.",
       "USB peripheral controller not enabled on fresh OS; protected boot configuration/reboot required.",
       "Administrator/system/storage/account changes not authorized by successful compatibility or plan acknowledgements.",
       "Native Wayland dropdown input automation unavailable; necessary human inputs remain, no further desktop plumbing loops.",
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
+      "Separate approval for installing Preview 4 on the laptop and for any live Pi, card or account work.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "The installed Manager is ready for laptop usability testing. Continue development and review remaining GUI integration. Request separate approval for any later package or Pi deployment.",
-    "suggested_owner_prompt": "Approve installing CloudStick Direct0.7.0-preview.2 on my laptop only, preserving settings and verifying launch. Do not change eitherPi or SD card.",
-    "pi_modified": true,
-    "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
+    "next_action": "Review the Preview 4 screenshots and approve the specific laptop-only update if desired.",
+    "suggested_owner_prompt": "I approve installing CloudStick Direct Preview 4 on my laptop and opening Manager for testing.",
+    "pi_modified": false,
+    "pi_activity": "the UI and package were tested with disposable fixtures. No Pi, accounts, or physical cards were accessed.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -4042,7 +4072,7 @@
             "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
           },
           {
-            "file": "nested/02 space \u2603.bin",
+            "file": "nested/02 space ☃.bin",
             "bytes": 262144,
             "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
           },
@@ -4353,7 +4383,7 @@
     },
     "fixture_creation": {
       "schema_version": 1,
-      "milestone": "Step148B-2-Live \u2014 approved synthetic fixture creation only",
+      "milestone": "Step148B-2-Live — approved synthetic fixture creation only",
       "updated_utc": "2026-12-10T21:44:38.516606Z",
       "status": "CREATED_AND_READBACK_MATCHED",
       "source_commit": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
@@ -4375,7 +4405,7 @@
             "mode": "0600"
           },
           {
-            "file": "nested/02 space \u2603.bin",
+            "file": "nested/02 space ☃.bin",
             "bytes": 262144,
             "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
             "mode": "0600"
@@ -4498,7 +4528,7 @@
           ],
           [
             {
-              "file": "nested/02 space \u2603.bin",
+              "file": "nested/02 space ☃.bin",
               "type": "file",
               "bytes": 262144,
               "permissions": "-rw-------",
@@ -4576,7 +4606,7 @@
               "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
             },
             {
-              "file": "nested/02 space \u2603.bin",
+              "file": "nested/02 space ☃.bin",
               "bytes": 262144,
               "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
             },
@@ -4787,7 +4817,7 @@
           "automatic_investigations": 2,
           "further_retry": false
         },
-        "qt_signed_integration": "Actual disposable Ed25519 signer \u2192 CLI authenticated staging \u2192 Qt verified artifact \u2192 canonical plan passed. No production key used.",
+        "qt_signed_integration": "Actual disposable Ed25519 signer → CLI authenticated staging → Qt verified artifact → canonical plan passed. No production key used.",
         "actual_package_build_cases": {
           "passed": 3,
           "failed": 0,
@@ -6765,6 +6795,22 @@
         "scope": "Owner-approved laptop Manager installation only.",
         "verification": "The approved laptop installation exited 0. All 220 installed files matched the package contents, ownership and modes. Both Manager profiles were backed up and matched their original contents. The installed updater verified exact agreement with the published setup manifest. The visible Fluent Home window loaded the new preview controls."
       }
+    },
+    "reference_overhaul": {
+      "published_at": "2026-12-12T18:31:14Z",
+      "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4",
+      "package_version": "0.7.0~rc4",
+      "source_commit": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
+      "package_files": 230,
+      "original_payload_files": 47,
+      "manager_size_bytes": 421676,
+      "manager_sha256": "b0996c23cb28a6384629e49ebb80cb68641ae76450caaee925ed379dfd3337ba",
+      "github_asset_count_verified": 6,
+      "public_client_both_downloads_verified": true,
+      "release_immutable": false,
+      "package_qt_launch_verified": true,
+      "proof": "docs/REFERENCE-OVERHAUL.md",
+      "pi_qualified": false
     }
   },
   "operational_health": {

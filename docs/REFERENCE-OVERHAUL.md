@@ -45,9 +45,11 @@ The supplied prototype was exercised in a browser for navigation, wizard forward
 
 ## Install and update
 
-Use the Manager package from the Preview 4 release on an already qualified Linux desktop. In an installed Manager, choose **Updates** and use the Preview channel. Review the update before approving the system package installer. Open **CloudStick Direct Manager** from the application menu and confirm the version under **Settings → About CloudStick Direct**. A fresh SD-card setup automatically checks for the matching release.
+Use the Manager package on an already qualified Linux desktop. [Preview 4 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4) In an installed Manager, choose **Updates** and use the Preview channel. Review the update before approving the system package installer. Open **CloudStick Direct Manager** from the application menu and confirm the version under **Settings → About CloudStick Direct**. A fresh SD-card setup automatically checks for the matching release.
 
 The preview uses the verified Candidate3 core and matching account runtime in the unified manifest. The currently qualified desktop runtime is Python 3.12 with PySide6 and Qt 6.12.1 for Linux x86-64. [Package and update instructions](PRODUCT-RELEASE.md)
+
+The distributed package has 230 verified files and 47 unchanged original Pi payload files. The extracted package loaded its own QML and dispatched Home-to-Installation in a disposable launch. The exact-package tests passed 18 cases and 13 subtests, with one optional case skipped. All six GitHub asset sizes and digests matched. The production client discovered Preview 4 and verified the downloaded Manager and Pi core. GitHub currently lists the release as mutable.
 
 ## Remaining backend qualification
 
