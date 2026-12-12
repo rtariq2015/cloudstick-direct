@@ -5,9 +5,11 @@ Item {
     property bool dark: false
     property color stroke: "#242424"
     implicitWidth: 22; implicitHeight: 22
-    readonly property var names: ({Home:"home",Overview:"overview",Devices:"devices",Installation:"installation",Files:"files",Backup:"backup",Diagnostics:"diagnostics",Updates:"updates",Settings:"settings",Services:"services",collapse:"collapse",CPU:"cpu",RAM:"devices",Temperature:"temperature","Root disk":"disk",history:"diagnostics"})
+    readonly property var names: ({Home:"home",Overview:"overview",Devices:"devices",Installation:"installation",Files:"files",Document:"document",Backup:"backup",Diagnostics:"diagnostics",Updates:"updates",Settings:"settings",Services:"services",collapse:"collapse",CPU:"cpu",RAM:"devices",Temperature:"temperature","Root disk":"disk",history:"diagnostics"})
     Image {
         anchors.fill: parent; visible: root.kind !== "Terminal"
+        sourceSize.width: Math.ceil(width * 2)
+        sourceSize.height: Math.ceil(height * 2)
         source: "icons/" + (root.names[root.kind] || "installation") + (root.dark || String(root.stroke) === "#ffffff" ? "-dark.svg" : "-light.svg")
         fillMode: Image.PreserveAspectFit; smooth: true
     }

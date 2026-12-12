@@ -126,7 +126,7 @@ class ProductFlowTests(unittest.TestCase):
         button = self.button('sdScan')
         button.forceActiveFocus()
         QTest.qWait(30)
-        viewport = self.f.item('installationScroll')
+        viewport = self.f.item('installationWorkspace')
         point = button.mapToItem(viewport, 0, 0)
         self.assertGreaterEqual(point.y(), 0)
         self.assertLessEqual(point.y() + button.height(), viewport.height())

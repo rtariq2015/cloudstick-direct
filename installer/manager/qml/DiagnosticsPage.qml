@@ -32,6 +32,17 @@ ColumnLayout {
         Copy { text: result.detail; color: root.theme.muted; Layout.fillWidth: true }
     }
 
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 8
+        Ui.PageHeader {
+            theme: root.theme
+            title: "Diagnostics"
+            subtitle: "Find device problems and review what to do next."
+        }
+        Action { objectName: "pageReadStatus"; text: "Run diagnostics"; emphasis: true; enabled: root.state.canCheck; onClicked: root.bridge.check("diagnostics") }
+    }
+
     Ui.Card {
         theme: root.theme
         Layout.fillWidth: true
@@ -43,6 +54,32 @@ ColumnLayout {
             anchors.margins: 20
             spacing: 12
 
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 12
+                Ui.IconBadge { theme: root.theme; kind: "Diagnostics"; size: 46 }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+                    Copy {
+                        objectName: "diagnosticSummary"
+                        Layout.fillWidth: true
+                        font.pixelSize: root.theme.sectionSize
+                        font.weight: Font.DemiBold
+                        text: root.state.busy ? "Checking this CloudStick…" :
+                              !root.state.diagnosticReceipt ? "Check your CloudStick" :
+                              root.failed.length ? root.failed.length + (root.failed.length === 1 ? " check needs attention" : " checks need attention") :
+                              root.passed.length ? "All available checks passed" : "No check could be verified"
+                    }
+                    Copy {
+                        text: root.state.diagnosticReceipt ? "Snapshot received " + root.state.diagnosticReceipt :
+                              root.state.selected ? root.state.selectedLabel : "Choose a device to begin."
+                        color: root.theme.muted
+                        Layout.fillWidth: true
+                    }
+                }
+                BusyIndicator { visible: root.state.busy; running: visible; width: 30; height: 30 }
+            }
             Ui.LabeledSelect {
                 theme: root.theme
                 caption: "Device"
@@ -53,22 +90,6 @@ ColumnLayout {
                 onChosen: index => root.bridge.selectDevice(root.state.names[index])
             }
             Copy {
-                objectName: "diagnosticSummary"
-                Layout.fillWidth: true
-                font.pixelSize: root.theme.sectionSize
-                font.weight: Font.DemiBold
-                text: root.state.busy ? "Checking this CloudStick…" :
-                      !root.state.diagnosticReceipt ? "Check your CloudStick" :
-                      root.failed.length ? root.failed.length + (root.failed.length === 1 ? " check needs attention" : " checks need attention") :
-                      root.passed.length ? "All available checks passed" : "No check could be verified"
-            }
-            Copy {
-                text: root.state.diagnosticReceipt ? "Snapshot received " + root.state.diagnosticReceipt :
-                      root.state.selected ? "Check website access, USB storage and backup readiness." : "Choose a device to begin."
-                color: root.theme.muted
-                Layout.fillWidth: true
-            }
-            Copy {
                 visible: !root.state.busy && !root.state.diagnosticReceipt && !!root.state.deviceCheck
                 text: root.state.status
                 color: root.theme.danger
@@ -76,12 +97,17 @@ ColumnLayout {
             }
             Flow {
                 Layout.fillWidth: true
+                visible: root.state.canCancel || !root.state.selected || root.state.identityIssue || !!root.state.diagnosticReceipt
                 spacing: 8
-                Action { objectName: "pageReadStatus"; text: "Run diagnostics"; emphasis: true; enabled: root.state.canCheck; onClicked: root.bridge.check("diagnostics") }
                 Action { text: "Cancel check"; visible: root.state.canCancel; onClicked: root.bridge.cancel() }
                 Action { text: "Review device connection"; visible: !root.state.selected || root.state.identityIssue; onClicked: root.shell.selectedPage = "Devices" }
-                Action { objectName: "exportDiagnostics"; text: "Preview support report"; visible: !!root.state.diagnosticReceipt; enabled: root.state.canExportDiagnostics && !root.shell.updateBlocked; onClicked: root.previewReport() }
-                BusyIndicator { visible: root.state.busy; running: visible; width: 30; height: 30 }
+                Action {
+                    objectName: "exportDiagnostics"
+                    text: "Preview support report"
+                    visible: !!root.state.diagnosticReceipt
+                    enabled: root.state.canExportDiagnostics && !root.shell.updateBlocked
+                    onClicked: root.previewReport()
+                }
             }
         }
     }
@@ -161,4 +187,5 @@ ColumnLayout {
             }
         }
     }
+
 }

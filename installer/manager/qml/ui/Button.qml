@@ -4,9 +4,10 @@ Controls.Button {
     id: control
     required property var theme
     property bool emphasis: false
+    property bool quiet: false
     implicitHeight: theme.controlHeight
-    implicitWidth: contentItem.implicitWidth + 32
-    leftPadding: 16; rightPadding: 16
+    implicitWidth: contentItem.implicitWidth + (quiet ? 16 : 32)
+    leftPadding: quiet ? 8 : 16; rightPadding: leftPadding
     font.family: theme.family; font.pixelSize: theme.bodySize
     Accessible.name: text
     activeFocusOnTab: true
@@ -17,8 +18,8 @@ Controls.Button {
     }
     background: Rectangle {
         radius: control.theme.radius
-        color: !control.enabled ? control.theme.subtle : control.emphasis ? control.theme.accent : control.down ? control.theme.tint : control.hovered ? control.theme.subtle : control.theme.surface
-        border.color: control.activeFocus ? control.theme.accent : control.emphasis ? control.theme.accent : control.theme.line
+        color: !control.enabled ? control.theme.subtle : control.emphasis ? control.theme.accent : control.down ? control.theme.tint : control.hovered ? control.theme.subtle : control.quiet ? "transparent" : control.theme.surface
+        border.color: control.activeFocus ? (control.emphasis ? control.theme.accentText : control.theme.accent) : control.emphasis ? control.theme.accent : control.quiet ? "transparent" : control.theme.line
         border.width: control.activeFocus ? 2 : 1
         opacity: control.enabled ? 1 : 0.65
         Behavior on color { ColorAnimation { duration: 100 } }

@@ -34,7 +34,7 @@ class FluentTests(unittest.TestCase):
         self.f.window.setProperty('selectedPage', 'Home')
         button = next(i for i in legacy.items(self.f.window.contentItem())
                       if i.property('text') == 'Get started' and i.property('emphasis') is True)
-        for theme, expected in [('Light', '#ffffff'), ('Dark', '#102536')]:
+        for theme, expected in [('Light', '#ffffff'), ('Dark', '#142032')]:
             self.f.bridge.setAppearance(theme)
             QTest.qWait(130)  # Finish only the declared 100ms presentation animation.
             label = button.property('contentItem')

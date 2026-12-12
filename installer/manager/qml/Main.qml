@@ -9,13 +9,13 @@ ApplicationWindow {
     readonly property bool canOpenAccountTools: terminalAvailable
     readonly property bool updateBlocked: updates.operationsBlocked
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
-    function openAccountSetup(action) {
+    function openAccountSetup(action, backup) {
         if (updateBlocked) { selectedPage = "Updates"; return }
         selectedPage = "Account setup"
         if (!terminalAvailable || !accountTerminal.item) return
         accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication)
         if (action && accountTerminal.item.device)
-            accountTerminal.item.requestAccount(action, false)
+            accountTerminal.item.requestAccount(action, !!backup)
     }
     function openPreparedPiCheck() {
         if (updateBlocked) { selectedPage = "Updates"; return }
@@ -36,7 +36,7 @@ ApplicationWindow {
     minimumHeight: 600
     title: "CloudStick Direct Manager"
     readonly property bool dark: manager.state.theme === "Dark"
-    property bool collapsed: width < 980
+    property bool collapsed: width < 900
     property string selectedPage: "Home"
     property bool advancedOpen: false
     Ui.Theme { id: design; dark: win.dark }
@@ -79,7 +79,7 @@ ApplicationWindow {
     palette.button: subtle
     palette.buttonText: ink
     palette.highlight: accent
-    palette.highlightedText: dark ? "#10243e" : "#ffffff"
+    palette.highlightedText: design.accentText
     palette.mid: line
     palette.dark: muted
     color: bg
@@ -133,12 +133,12 @@ ApplicationWindow {
     Rectangle {
         id: sidebar
         anchors.left: parent.left; anchors.top: parent.top; anchors.bottom: parent.bottom
-        width: win.collapsed ? 76 : 218
-        color: win.bg
+        width: win.collapsed ? 72 : 218
+        color: design.sidebar
         ColumnLayout {
             anchors.fill: parent; anchors.margins: 16; spacing: win.height < 720 ? 2 : 6
             RowLayout {
-                Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 12 : 31; spacing: 10
+                Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 12 : 23; spacing: 10
                 Rectangle {
                     implicitWidth: 38; implicitHeight: 38; radius: 11; color: "#266add"
                     Icon { anchors.centerIn: parent; kind: "Root disk"; stroke: "#ffffff" }
@@ -149,7 +149,6 @@ ApplicationWindow {
                     Copy { text: "Direct Manager"; color: win.muted; font.pixelSize: 12; font.letterSpacing: 0.5 }
                 }
             }
-            Copy { visible: !win.collapsed && win.height >= 720; text: "WORKSPACE"; color: win.muted; font.pixelSize: 12; font.letterSpacing: 0.5; Layout.leftMargin: 10; Layout.bottomMargin: 8 }
             ScrollView {
                 id: navigationScroll; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
@@ -170,7 +169,13 @@ ApplicationWindow {
                     }
                     ToolTip.visible: hovered && win.collapsed
                     ToolTip.text: modelData
-                    background: Rectangle { radius: 8; color: win.selectedPage === nav.modelData ? win.tint : nav.hovered ? win.surface : "transparent"; border.color: nav.activeFocus ? "#77baff" : "transparent" }
+                    background: Rectangle { radius: 8; color: win.selectedPage === nav.modelData ? win.tint : nav.hovered ? win.surface : "transparent"; border.color: nav.activeFocus ? win.accent : "transparent"
+                        Rectangle {
+                            visible: win.selectedPage === nav.modelData
+                            anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                            width: 3; height: 18; radius: 2; color: win.accent
+                        }
+                    }
                     contentItem: RowLayout {
                         spacing: 12
                         Icon { kind: nav.modelData; stroke: win.selectedPage === nav.modelData ? win.accent : win.muted; Layout.alignment: Qt.AlignHCenter }
@@ -182,14 +187,13 @@ ApplicationWindow {
                 }
             }
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
-            Copy { visible: !win.collapsed; text: "CloudStick Direct"; color: win.muted; font.pixelSize: 14; lineHeight: 1.6; Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 0 : 8 }
             Button {
                 id: collapseControl
                 objectName: "collapseButton"; Layout.fillWidth: true; implicitHeight: 36
                 Accessible.name: "Toggle sidebar collapse"
                 onClicked: win.collapsed = !win.collapsed
                 ToolTip.visible: hovered; ToolTip.text: win.collapsed ? "Expand sidebar" : "Collapse sidebar"
-                background: Rectangle { radius: 8; color: collapseControl.hovered ? "#243f63" : "transparent"; border.color: collapseControl.activeFocus ? "#77baff" : win.line }
+                background: Rectangle { radius: 8; color: collapseControl.hovered ? win.subtle : "transparent"; border.color: collapseControl.activeFocus ? "#77baff" : win.line }
                 contentItem: RowLayout {
                     Icon { kind: "collapse"; stroke: win.muted; Layout.alignment: Qt.AlignHCenter }
                     Copy { visible: !win.collapsed; text: "Collapse sidebar"; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
@@ -202,17 +206,18 @@ ApplicationWindow {
         Rectangle {
             id: header
             enabled: !updates.state.installing && !updates.state.recovery
-            width: parent.width; height: 80; color: win.surface
+            width: parent.width; height: 58; color: win.bg
             Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: win.line }
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 26; anchors.rightMargin: 26; spacing: 10
-                ColumnLayout {
-                    Layout.fillWidth: true; spacing: 4
-                    Copy { text: "MANAGER / " + win.selectedPage.toUpperCase(); font.pixelSize: 14; font.letterSpacing: 1.4; color: win.muted }
-                    Copy { text: win.selectedPage === "Home" ? "Welcome to CloudStick" : win.selectedPage; font.pixelSize: win.narrow ? 15 : 18; font.weight: Font.DemiBold }
+                Copy {
+                    text: "CloudStick Direct Manager"
+                    font.pixelSize: design.secondarySize
+                    color: win.muted
+                    Layout.fillWidth: true
                 }
-                Action { objectName: "reloadButton"; text: "Reload"; Accessible.name: "Reload local registry"; onClicked: manager.reload() }
-                Action { objectName: "themeButton"; text: win.dark ? "Light" : "Dark"; Accessible.name: "Switch Light Dark theme"; onClicked: manager.setAppearance(win.dark ? "Light" : "Dark") }
+                Action { objectName: "reloadButton"; text: "Reload devices"; visible: win.selectedPage === "Devices"; Accessible.name: "Reload local registry"; onClicked: manager.reload() }
+                Action { objectName: "themeButton"; text: win.dark ? "Light mode" : "Dark mode"; Accessible.name: "Switch Light Dark theme"; onClicked: manager.setAppearance(win.dark ? "Light" : "Dark") }
             }
         }
         Loader {
@@ -260,7 +265,7 @@ ApplicationWindow {
             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
             ColumnLayout {
                 id: page
-                x: 26; y: 24; width: Math.min(scroll.width - 52, 1120); spacing: 18
+                x: Math.round((scroll.width - width) / 2); y: 24; width: Math.min(scroll.width - 48, 1140); spacing: design.gap
                 Rectangle {
                     visible: win.selectedPage === "Services"
                     Layout.fillWidth: true; implicitHeight: notice.implicitHeight + 26; radius: 9
@@ -273,48 +278,60 @@ ApplicationWindow {
                         Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted; font.pixelSize: 14 }
                     }
                 }
-                RowLayout {
-                    visible: win.selectedPage !== "Home"
-                    Layout.fillWidth: true
-                    ColumnLayout {
-                        Layout.fillWidth: true; spacing: 5
-                        Copy { text: win.selectedPage; font.pixelSize: 28; font.weight: Font.DemiBold; font.letterSpacing: -0.7 }
-                    }
+                Ui.PageHeader {
+                    visible: ["Home", "Overview", "Devices", "Backup", "Diagnostics"].indexOf(win.selectedPage) < 0
+                    theme: design
+                    title: win.selectedPage === "Updates" ? "Software updates" : win.selectedPage
                 }
                 ColumnLayout {
-                    visible: win.selectedPage === "Home"; Layout.fillWidth: true; spacing: 20
-                    Copy { text: "Your files. Your CloudStick."; font.pixelSize: 28; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                    Copy { text: "Set up a new device or pick up where you left off."; color: win.muted; Layout.fillWidth: true }
+                    visible: win.selectedPage === "Home"
+                    Layout.fillWidth: true
+                    spacing: design.gap
+                    Ui.PageHeader { theme: design; title: "Welcome to CloudStick" }
+                    Ui.ActionCard {
+                        theme: design
+                        kind: "Installation"
+                        title: "Install a new CloudStick"
+                        description: "Prepare an SD card and set up your Raspberry Pi."
+                        actionText: "Get started"
+                        primary: true
+                        onActivated: win.selectedPage = "Installation"
+                    }
                     Action {
                         text: "Resume CloudStick setup"
                         visible: installationController.state.sd.locked || manager.state.installationStage.canContinue
-                        onClicked: win.selectedPage = "Installation"
+                        onClicked: {
+                            if (installationController.state.sd.locked) win.selectedPage = "Installation"
+                            else win.openAccountSetup()
+                        }
                     }
-                    GridLayout { Layout.fillWidth: true; columns: win.narrow ? 1 : 2; columnSpacing: 12; rowSpacing: 12
-                        Repeater { model: [
-                            {title:"Install a new CloudStick", detail:"Prepare a Raspberry Pi SD card", page:"Installation", primary:true},
-                            {title:"Manage my devices", detail:"Connect and check your CloudStick", page:"Devices"},
-                            {title:"Configure backup", detail:"Connect Filen and protect your files", page:"Backup"},
-                            {title:"Run diagnostics", detail:"Read device checks and next steps", page:"Diagnostics"},
-                            {title:"Software updates", detail:"Check compatible releases and update this laptop", page:"Updates"}]
-                            delegate: Card { required property var modelData; Layout.fillWidth: true; implicitHeight: homeItem.implicitHeight + 32
-                                ColumnLayout { id: homeItem; anchors.fill: parent; anchors.margins: 16; spacing: 8
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        Icon { kind: modelData.page; stroke: win.accent }
-                                        Copy { text: modelData.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                                    }
-                                    Copy { text: modelData.detail; color: win.muted; Layout.fillWidth: true }
-                                    Action { text: modelData.primary ? "Get started" : "Open"; emphasis: !!modelData.primary; Accessible.name: modelData.title; onClicked: { if (modelData.page === "Accounts") win.openAccountSetup(); else win.selectedPage = modelData.page } }
-                                }
+                    GridLayout {
+                        Layout.fillWidth: true
+                        columns: width < 500 ? 1 : 2
+                        columnSpacing: 12
+                        rowSpacing: 12
+                        Repeater {
+                            model: [
+                                {title:"My devices", detail:"Connect and check your CloudStick.", page:"Devices"},
+                                {title:"Cloud backup", detail:"Connect Filen and choose a backup folder.", page:"Backup"},
+                                {title:"Diagnostics", detail:"Check your device and review any problems.", page:"Diagnostics"},
+                                {title:"Software updates", detail:"Check for a compatible Manager update.", page:"Updates"}]
+                            delegate: Ui.ActionCard {
+                                required property var modelData
+                                theme: design
+                                kind: modelData.page
+                                title: modelData.title
+                                description: modelData.detail
+                                onActivated: win.selectedPage = modelData.page
                             }
                         }
                     }
                 }
-                Card {
+                ProductRelease {
                     visible: win.selectedPage === "Updates"
-                    Layout.fillWidth: true; Layout.maximumWidth: 760; implicitHeight: updatePanel.implicitHeight + 48
-                    ProductRelease { id: updatePanel; theme: design; anchors.fill: parent; anchors.margins: 24 }
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: 960
+                    theme: design
                 }
                 Card {
                     visible: win.selectedPage === "Services"
@@ -350,23 +367,63 @@ ApplicationWindow {
                         }
                     }
                 }
-                Card {
+                ColumnLayout {
                     visible: win.selectedPage === "Settings"
-                    Layout.fillWidth: true; Layout.maximumWidth: 760; implicitHeight: settings.implicitHeight + 40
-                    ColumnLayout { id: settings; anchors.fill: parent; anchors.margins: 20; spacing: 16
-                        Copy { text: "Appearance"; font.pixelSize: 18 }
-                        Choice { Layout.fillWidth: true; Layout.maximumWidth: 340; caption: "Theme"; controlName: "appearanceChoice"; model: ["Light", "Dark", "Follow system"]; currentIndex: model.indexOf(manager.state.appearance); onChosen: value => manager.setAppearance(value) }
-                        Copy { Layout.fillWidth: true; text: "Follow system uses your laptop’s appearance."; color: win.muted }
-                        Action { text: "Refresh system appearance"; visible: manager.state.appearance === "Follow system"; onClicked: manager.resolveAppearance() }
-                        Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
-                        Copy { text: "About CloudStick Direct"; font.pixelSize: 18; font.weight: Font.DemiBold }
-                        Copy { text: updates.state.installedProductVersion; Layout.fillWidth: true }
-                        Ui.Details {
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: 900
+                    spacing: 12
+                    Ui.SettingsRow {
+                        theme: design
+                        kind: "Settings"
+                        title: "Appearance"
+                        description: "Choose a theme for Manager."
+                        Ui.Select {
                             theme: design
-                            title: "Technical details"
-                            Layout.fillWidth: true
-                            Copy { Layout.fillWidth: true; text: updates.state.advanced }
-                            Copy { Layout.fillWidth: true; text: updates.state.runtimeStatus; color: win.muted }
+                            objectName: "appearanceChoice"
+                            Accessible.name: "Appearance"
+                            Layout.preferredWidth: 146
+                            model: ["Light", "Dark", "Follow system"]
+                            currentIndex: model.indexOf(manager.state.appearance)
+                            onActivated: manager.setAppearance(currentText)
+                        }
+                    }
+                    Action {
+                        text: "Refresh system appearance"
+                        visible: manager.state.appearance === "Follow system"
+                        onClicked: manager.resolveAppearance()
+                    }
+                    Repeater {
+                        model: [
+                            {title: "Device settings", detail: "Manage registered CloudStick devices.", page: "Devices"},
+                            {title: "Software updates", detail: "Choose how Manager checks for releases.", page: "Updates"},
+                            {title: "Privacy and support", detail: "Review diagnostic information before sharing it.", page: "Diagnostics"}
+                        ]
+                        delegate: Ui.SettingsRow {
+                            required property var modelData
+                            theme: design
+                            kind: modelData.page
+                            title: modelData.title
+                            description: modelData.detail
+                            Action { text: "Open"; Accessible.name: modelData.title; onClicked: win.selectedPage = modelData.page }
+                        }
+                    }
+                    Card {
+                        Layout.fillWidth: true
+                        implicitHeight: about.implicitHeight + 32
+                        ColumnLayout {
+                            id: about
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 8
+                            Copy { text: "About CloudStick Direct"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
+                            Copy { text: updates.state.installedProductVersion; color: win.muted; Layout.fillWidth: true }
+                            Ui.Details {
+                                theme: design
+                                title: "Technical details"
+                                Layout.fillWidth: true
+                                Copy { Layout.fillWidth: true; text: updates.state.advanced }
+                                Copy { Layout.fillWidth: true; text: updates.state.runtimeStatus; color: win.muted }
+                            }
                         }
                     }
                 }

@@ -9,24 +9,28 @@ ColumnLayout {
     required property var bridge
     readonly property var theme: shell.designTheme
     readonly property var state: bridge.state
-    spacing: 16
+    spacing: theme.gap
 
     component Copy: Ui.Body { theme: root.theme }
     component Action: Ui.Button { theme: root.theme }
     component Card: Ui.Card { theme: root.theme }
     component Icon: Ui.Icon { dark: root.shell.dark }
 
-    Action {
-        objectName: "addDevice"
-        text: "Add device"
-        emphasis: true
-        enabled: !root.state.busy
-        onClicked: root.bridge.openEnrollment()
+    RowLayout {
+        Layout.fillWidth: true
+        Ui.PageHeader { theme: root.theme; title: "My devices"; subtitle: "Check and manage your CloudStick devices." }
+        Action {
+            objectName: "addDevice"
+            text: "Add device"
+            emphasis: true
+            enabled: !root.state.busy
+            onClicked: root.bridge.openEnrollment()
+        }
     }
 
     GridLayout {
         id: grid
-        readonly property bool stacked: root.width < 560
+        readonly property bool stacked: root.width < 680
         Layout.fillWidth: true
         columns: stacked ? 1 : 2
         columnSpacing: 14
@@ -36,11 +40,11 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.preferredWidth: grid.stacked ? 1 : 280
             Layout.alignment: Qt.AlignTop
-            implicitHeight: saved.implicitHeight + 32
+            implicitHeight: saved.implicitHeight + 2 * root.theme.cardPadding
             ColumnLayout {
                 id: saved
                 anchors.fill: parent
-                anchors.margins: 16
+                anchors.margins: root.theme.cardPadding
                 spacing: 9
                 Copy {
                     text: "Saved devices"
@@ -70,18 +74,18 @@ ColumnLayout {
                         Accessible.checked: selected
                         background: Rectangle {
                             radius: 8
-                            color: row.selected ? root.theme.tint : row.hovered ? root.theme.subtle : root.theme.surface
-                            border.color: row.activeFocus ? root.theme.accent : root.theme.line
+                            color: row.selected ? root.theme.tint : row.hovered ? root.theme.subtle : "transparent"
+                            border.color: row.activeFocus ? root.theme.accent : "transparent"
                         }
                         contentItem: RowLayout {
                             id: contents
                             spacing: 9
-                            Icon { kind: "Devices" }
+                            Ui.IconBadge { theme: root.theme; kind: "Devices"; size: 36 }
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 2
                                 Copy { text: row.modelData.label; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                                Copy { text: row.modelData.receipt; color: root.theme.muted; Layout.fillWidth: true }
+                                Copy { text: row.modelData.receipt; font.pixelSize: root.theme.secondarySize; color: root.theme.muted; Layout.fillWidth: true }
                             }
                         }
                         onClicked: root.bridge.selectRow(modelData.name, (modifiers & Qt.ControlModifier) !== 0,
@@ -97,30 +101,64 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.preferredWidth: grid.stacked ? 1 : 525
             Layout.alignment: Qt.AlignTop
-            implicitHeight: selected.implicitHeight + 36
+            implicitHeight: selected.implicitHeight + 2 * root.theme.cardPadding
             ColumnLayout {
                 id: selected
                 anchors.fill: parent
-                anchors.margins: 18
-                spacing: 11
-                Copy {
-                    text: root.state.selectedLabel || "Select one device"
-                    font.pixelSize: root.theme.sectionSize
-                    font.weight: Font.DemiBold
+                anchors.margins: root.theme.cardPadding
+                spacing: 12
+                RowLayout {
                     Layout.fillWidth: true
+                    spacing: 12
+                    Ui.IconBadge { theme: root.theme; kind: "Devices" }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 4
+                        Copy {
+                            text: root.state.selectedLabel || "Select one device"
+                            font.pixelSize: root.theme.sectionSize
+                            font.weight: Font.DemiBold
+                            Layout.fillWidth: true
+                        }
+                        Copy {
+                            text: root.state.busy ? "Checking device…" : root.state.identityIssue ? "Registered device" :
+                                  root.state.deviceCheck || (root.state.selected ? "Connection check pending" :
+                                                                                "Choose a saved device to view its details.")
+                            color: root.theme.muted
+                            font.pixelSize: root.theme.secondarySize
+                            Layout.fillWidth: true
+                        }
+                    }
                 }
-                Copy {
-                    text: root.state.busy ? "Checking device…" :
-                          root.state.deviceCheck || (root.state.selected ? "Connection check pending" :
-                                                                                "Choose a saved device for its connection and settings.")
-                    color: root.state.identityIssue ? root.theme.danger : root.theme.muted
-                    Layout.fillWidth: true
-                }
-                Ui.Message {
-                    theme: root.theme
+                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.theme.line; visible: !!root.state.selected }
+                RowLayout {
                     visible: root.state.identityIssue
                     Layout.fillWidth: true
-                    text: "Verify the Pi’s identity before reconnecting."
+                    spacing: 10
+                    Icon { kind: "Diagnostics" }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 4
+                        Copy {
+                            Layout.fillWidth: true
+                            color: root.theme.warning
+                            font.weight: Font.DemiBold
+                            text: "Identity needs verification"
+                        }
+                        Copy {
+                            Layout.fillWidth: true
+                            color: root.theme.muted
+                            text: "Confirm this is your Raspberry Pi before reconnecting."
+                        }
+                    }
+                }
+                Action {
+                    objectName: "reviewDeviceIdentity"
+                    text: "Verify device identity"
+                    emphasis: true
+                    visible: root.state.identityIssue
+                    Layout.fillWidth: true
+                    onClicked: identity.open()
                 }
                 Flow {
                     Layout.fillWidth: true
@@ -128,20 +166,14 @@ ColumnLayout {
                     Action {
                         objectName: "testConnection"
                         text: "Check device"
-                        visible: !root.state.identityIssue
+                        visible: !!root.state.selected && !root.state.identityIssue
                         emphasis: true
                         enabled: root.state.canCheck
                         onClicked: root.bridge.check("connection")
                     }
                     Action {
-                        objectName: "reviewDeviceIdentity"
-                        text: "Review connection problem"
-                        emphasis: root.state.identityIssue
-                        visible: root.state.identityIssue
-                        onClicked: identity.open()
-                    }
-                    Action {
                         text: "Manage device"
+                        visible: !!root.state.selected
                         enabled: !!root.state.selected
                         onClicked: root.shell.selectedPage = "Overview"
                     }
@@ -154,6 +186,7 @@ ColumnLayout {
                     Action {
                         objectName: "renameDevice"
                         text: "Rename"
+                        visible: !!root.state.selected
                         enabled: root.state.canCheck
                         onClicked: {
                             rename.device = root.state.selected

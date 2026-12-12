@@ -67,7 +67,7 @@ Rectangle {
             ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             ColumnLayout {
                 id: accountControls; width: accountScroll.availableWidth; spacing: workspace.compact ? 5 : 9
-        Caption { text: workspace.setupGuide ? "Connect your accounts" : "Terminal"; font.pixelSize: workspace.compact ? 21 : 26; font.weight: Font.DemiBold }
+        Ui.PageHeader { theme: workspace.style; title: workspace.setupGuide ? "Connect your accounts" : "Terminal" }
         Caption {
             Layout.fillWidth: true; visible: !workspace.setupGuide
             text: "Interactive shell. Commands can change the device."
@@ -107,44 +107,28 @@ Rectangle {
                 }
             }
         }
-        Caption {
-            visible: workspace.setupGuide
-            text: "Remote access"
-            font.pixelSize: workspace.style.sectionSize
-            font.weight: Font.DemiBold
-        }
-        Flow {
-            Layout.fillWidth: true
-            spacing: 8
+        Ui.AccountCard {
+            theme: workspace.style
+            kind: "Devices"
+            title: "Tailscale"
+            description: "Secure remote access. Sign in in your laptop browser."
             Action {
-                objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
+                objectName: "terminalTailscaleSignIn"
+                text: "Connect Tailscale"
                 selected: workspace.setupGuide
                 enabled: workspace.allowAccountAction
                 onClicked: workspace.requestAccount("tailscale", false)
             }
+        }
+        Ui.AccountCard {
+            theme: workspace.style
+            kind: "Backup"
+            title: "Filen"
+            description: "Filen uses protected sign-in prompts. Review the private folder before approving uploads."
             Action {
-                objectName: "terminalPublicWebsite"; text: "Publish website…"
-                enabled: workspace.allowAccountAction
-                onClicked: workspace.requestAccount("public", false)
-            }
-        }
-        Caption {
-            visible: workspace.setupGuide
-            text: "Filen backup"
-            font.pixelSize: workspace.style.sectionSize
-            font.weight: Font.DemiBold
-        }
-        Caption {
-            Layout.fillWidth: true
-            visible: workspace.setupGuide && !workspace.guidedSession
-            text: "Sign in, confirm the private folder, then approve uploads. Filen uses its protected sign-in prompts."
-            color: workspace.shell.muted
-        }
-        Flow {
-            Layout.fillWidth: true
-            spacing: 8
-            Action {
-                objectName: "terminalFilenSignIn"; text: "Connect Filen"
+                objectName: "terminalFilenSignIn"
+                text: "Connect Filen"
+                selected: workspace.setupGuide
                 enabled: workspace.allowAccountAction
                 onClicked: workspace.requestAccount("filen", false)
             }
@@ -157,6 +141,17 @@ Rectangle {
                 objectName: "terminalFilenBackup"; text: "Enable backup…"
                 enabled: workspace.allowAccountAction
                 onClicked: workspace.requestAccount("filen", true)
+            }
+        }
+        Ui.AccountCard {
+            theme: workspace.style
+            kind: "Overview"
+            title: "Public website"
+            description: "Optional public HTTPS access requires separate approval."
+            Action {
+                objectName: "terminalPublicWebsite"; text: "Review public access"
+                enabled: workspace.allowAccountAction
+                onClicked: workspace.requestAccount("public", false)
             }
         }
         Caption { Layout.fillWidth: true; text: workspace.controller.state.message; visible: !workspace.setupGuide ? true : !text.startsWith("Interactive account shell."); color: workspace.shell.muted }

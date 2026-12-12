@@ -10,100 +10,123 @@ ColumnLayout {
     Layout.fillWidth: true
     spacing: 14
 
-    RowLayout {
+    Ui.Card {
+        theme: panel.theme
         Layout.fillWidth: true
-        spacing: 12
-        Rectangle {
-            implicitWidth: 44; implicitHeight: 44; radius: 10; color: panel.theme.tint
-            Ui.Icon { kind: "Updates"; dark: panel.theme.dark; anchors.centerIn: parent }
-        }
+        implicitHeight: release.implicitHeight + 2 * theme.cardPadding
         ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 3
-            Ui.Body {
-                theme: panel.theme
+            id: release
+            anchors.fill: parent
+            anchors.margins: panel.theme.cardPadding
+            spacing: 12
+            RowLayout {
                 Layout.fillWidth: true
-                font.pixelSize: panel.theme.sectionSize
-                font.weight: Font.DemiBold
-                text: panel.state.recovery ? "Review the last laptop update" :
-                      panel.state.busy ? "Checking CloudStick software…" :
-                      panel.state.updateAvailable ? "An update is available" : "Manager software"
+                spacing: 12
+                Ui.IconBadge { theme: panel.theme; kind: "Updates"; size: 48 }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 3
+                    Ui.Body {
+                        theme: panel.theme
+                        Layout.fillWidth: true
+                        font.pixelSize: panel.theme.sectionSize
+                        font.weight: Font.DemiBold
+                        text: panel.state.recovery ? "Review the last laptop update" :
+                              panel.state.busy ? "Checking CloudStick software…" :
+                              panel.state.updateAvailable ? "An update is available" : "Desktop Manager"
+                    }
+                    Ui.Body { theme: panel.theme; Layout.fillWidth: true; color: panel.theme.muted; text: panel.state.message }
+                }
             }
-            Ui.Body { theme: panel.theme; Layout.fillWidth: true; color: panel.theme.muted; text: panel.state.message }
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: 16
+                rowSpacing: 6
+                Ui.Body { theme: panel.theme; text: "Installed version" }
+                Ui.Body { theme: panel.theme; text: panel.state.installedProductVersion; color: panel.theme.muted; Layout.fillWidth: true }
+                Ui.Body { theme: panel.theme; text: "Latest on " + panel.state.channel + " channel" }
+                Ui.Body { theme: panel.theme; text: panel.state.availableVersion; color: panel.theme.muted; Layout.fillWidth: true }
+            }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+                Ui.Button {
+                    theme: panel.theme
+                    objectName: "checkProductRelease"
+                    text: panel.state.updateAvailable ? "Check again" : "Check for updates"
+                    visible: !panel.state.recovery && !panel.state.installing
+                    emphasis: !panel.state.updateAvailable
+                    enabled: panel.state.canCheck
+                    onClicked: updates.check()
+                }
+                Ui.Button {
+                    theme: panel.theme
+                    objectName: "downloadProductRelease"
+                    text: "Download update"
+                    emphasis: true
+                    visible: panel.state.updateAvailable && !panel.state.downloaded && !panel.state.recovery && !panel.state.installing
+                    enabled: panel.state.canDownload
+                    onClicked: updates.download()
+                }
+                Ui.Button {
+                    theme: panel.theme
+                    objectName: "approveLaptopUpdate"
+                    text: "Update this laptop…"
+                    emphasis: true
+                    visible: panel.state.canInstall
+                    onClicked: { approval.identity = panel.state.approvalIdentity; approval.version = panel.state.availableVersion; approval.open() }
+                }
+                Ui.Button { theme: panel.theme; text: "Verify update and restart"; emphasis: true; visible: panel.state.installing && !panel.state.busy; onClicked: updates.verifyAndRestart() }
+                Ui.Button { theme: panel.theme; text: "Review interrupted update"; emphasis: true; visible: panel.state.recovery && !panel.state.installing; enabled: !panel.state.busy; onClicked: updates.reviewRecovery() }
+                Ui.Button { theme: panel.theme; text: "Open recovery folder"; visible: panel.state.recovery && !panel.state.installing; onClicked: updates.openRecoveryFolder() }
+                BusyIndicator { running: panel.state.busy; visible: running; width: 32; height: 32 }
+            }
+
+            Ui.Details {
+                theme: panel.theme
+                title: "Release notes"
+                Layout.fillWidth: true
+                visible: !!panel.state.releaseNotes
+                Ui.Body { theme: panel.theme; Layout.fillWidth: true; text: panel.state.releaseNotes }
+            }
         }
-    }
-    GridLayout {
-        Layout.fillWidth: true
-        columns: 2
-        columnSpacing: 16
-        rowSpacing: 6
-        Ui.Body { theme: panel.theme; text: "Installed version" }
-        Ui.Body { theme: panel.theme; text: panel.state.installedProductVersion; color: panel.theme.muted; Layout.fillWidth: true }
-        Ui.Body { theme: panel.theme; text: "Latest on " + panel.state.channel + " channel" }
-        Ui.Body { theme: panel.theme; text: panel.state.availableVersion; color: panel.theme.muted; Layout.fillWidth: true }
-    }
-    Flow {
-        Layout.fillWidth: true
-        spacing: 8
-        Ui.Button {
-            theme: panel.theme
-            objectName: "checkProductRelease"
-            text: "Check for updates"
-            visible: !panel.state.recovery && !panel.state.installing
-            emphasis: !panel.state.updateAvailable
-            enabled: panel.state.canCheck
-            onClicked: updates.check()
-        }
-        Ui.Button {
-            theme: panel.theme
-            objectName: "downloadProductRelease"
-            text: "Download update"
-            emphasis: true
-            visible: panel.state.updateAvailable && !panel.state.downloaded && !panel.state.recovery && !panel.state.installing
-            enabled: panel.state.canDownload
-            onClicked: updates.download()
-        }
-        Ui.Button {
-            theme: panel.theme
-            objectName: "approveLaptopUpdate"
-            text: "Update this laptop…"
-            emphasis: true
-            visible: panel.state.canInstall
-            onClicked: { approval.identity = panel.state.approvalIdentity; approval.version = panel.state.availableVersion; approval.open() }
-        }
-        Ui.Button { theme: panel.theme; text: "Verify update and restart"; emphasis: true; visible: panel.state.installing && !panel.state.busy; onClicked: updates.verifyAndRestart() }
-        Ui.Button { theme: panel.theme; text: "Review interrupted update"; emphasis: true; visible: panel.state.recovery && !panel.state.installing; enabled: !panel.state.busy; onClicked: updates.reviewRecovery() }
-        Ui.Button { theme: panel.theme; text: "Open recovery folder"; visible: panel.state.recovery && !panel.state.installing; onClicked: updates.openRecoveryFolder() }
-        BusyIndicator { running: panel.state.busy; visible: running; width: 32; height: 32 }
     }
 
-    Ui.Details {
+    Ui.SettingsRow {
         theme: panel.theme
-        title: "Release notes"
-        Layout.fillWidth: true
-        visible: !!panel.state.releaseNotes
-        Ui.Body { theme: panel.theme; Layout.fillWidth: true; text: panel.state.releaseNotes }
+        kind: "Devices"
+        title: "Raspberry Pi software"
+        description: "In-place Pi updates are unavailable in this preview."
     }
-    Ui.Details {
+
+    Ui.Card {
         theme: panel.theme
-        objectName: "updatePreferences"
-        title: "Update preferences"
         Layout.fillWidth: true
-        Ui.Select {
+        implicitHeight: prefs.implicitHeight + 32
+        Ui.Details {
+            id: prefs
+            anchors.fill: parent
+            anchors.margins: 16
             theme: panel.theme
-            objectName: "productChannel"
+            objectName: "updatePreferences"
+            title: "Update preferences"
             Layout.fillWidth: true
-            Layout.maximumWidth: 340
-            model: ["Stable releases", "Preview releases"]
-            currentIndex: panel.state.channel === "preview" ? 1 : 0
-            enabled: !panel.state.busy && !panel.state.installing && !panel.state.recovery
-            Accessible.name: "CloudStick release channel"
-            onActivated: updates.setChannel(currentIndex === 1 ? "preview" : "stable")
+            Ui.Select {
+                theme: panel.theme
+                objectName: "productChannel"
+                Layout.fillWidth: true
+                Layout.maximumWidth: 340
+                model: ["Stable releases", "Preview releases"]
+                currentIndex: panel.state.channel === "preview" ? 1 : 0
+                enabled: !panel.state.busy && !panel.state.installing && !panel.state.recovery
+                Accessible.name: "CloudStick release channel"
+                onActivated: updates.setChannel(currentIndex === 1 ? "preview" : "stable")
+            }
+            Ui.Toggle { theme: panel.theme; objectName: "automaticProductChecks"; text: "Check for updates automatically"; checked: panel.state.automaticChecks; enabled: !panel.state.installing && !panel.state.recovery; onToggled: updates.setAutomaticChecks(checked) }
+            Ui.Toggle { theme: panel.theme; objectName: "automaticProductDownloads"; text: "Automatically download verified updates"; checked: panel.state.automaticDownloads; enabled: !panel.state.installing && !panel.state.recovery; onToggled: updates.setAutomaticDownloads(checked) }
         }
-        Ui.Toggle { theme: panel.theme; objectName: "automaticProductChecks"; text: "Check for updates automatically"; checked: panel.state.automaticChecks; enabled: !panel.state.installing && !panel.state.recovery; onToggled: updates.setAutomaticChecks(checked) }
-        Ui.Toggle { theme: panel.theme; objectName: "automaticProductDownloads"; text: "Automatically download verified updates"; checked: panel.state.automaticDownloads; enabled: !panel.state.installing && !panel.state.recovery; onToggled: updates.setAutomaticDownloads(checked) }
     }
-    Ui.Body { theme: panel.theme; Layout.fillWidth: true; color: panel.theme.muted; text: "This page updates Manager on your laptop. Pi software is managed separately." }
 
     Ui.Dialog { id: approval; theme: panel.theme; property string identity; property string version
         objectName: "laptopUpdateConsent"

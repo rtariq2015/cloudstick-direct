@@ -628,7 +628,7 @@ class FilesQML(unittest.TestCase):
         until(lambda: not self.controller.panes['remote']['loading'])
         for side in ('local', 'remote'):
             field = self.find(side + 'Filter')
-            self.assertEqual(field.property('placeholderText'), 'Filter filenames')
+            self.assertEqual(field.property('placeholderText'), 'Search filenames')
             field.forceActiveFocus()
             for char in 'zeta':
                 QTest.keyClick(self.window, char)

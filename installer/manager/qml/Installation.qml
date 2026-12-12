@@ -24,6 +24,21 @@ Rectangle {
         default: return "Review installation"
         }
     }
+    readonly property bool compact: root.height < 630
+    readonly property bool sdMethod: view.method === "sd-card"
+    readonly property int stage: sdMethod ? (view.step === 0 ? 0 : sdSection + 1) : view.step
+    readonly property bool finishedCard: view.sd.phase === "prepared-offline"
+    readonly property bool recovery: view.sd.phase === "review-required" || view.sd.phase === "outcome-unknown"
+    readonly property string title: !sdMethod ? (view.steps[view.step] || "Set up CloudStick") :
+        view.step === 0 ? (view.sd.locked ? "Review your previous installation" : "Set up a new CloudStick") :
+        sdSection === 0 ? "Insert your SD card" : sdSection === 1 ? "Personalize CloudStick" : sdHeading
+    readonly property string subtitle: !sdMethod ? "" :
+        view.step === 0 ? (view.sd.locked ? "" : "Prepare a new Raspberry Pi Zero 2 W with CloudStick.") :
+        sdSection === 0 ? "Insert a card with Raspberry Pi OS already installed." :
+        sdSection === 1 ? "Choose your website login and optional features." : ""
+    readonly property string stageIcon: recovery ? "Diagnostics" : finishedCard && view.sd.ejectStatus === "ejected" ?
+        "Devices" : sdMethod && sdSection === 1 && view.step > 0 ? "Settings" :
+        sdMethod && (sdSection === 0 && view.step > 0 || finishedCard) ? "Root disk" : "Installation"
     // Presentation only: controller still owns every readiness/write/consent gate.
     Ui.Theme { id: fallbackTheme; dark: root.shell.dark }
     readonly property var style: root.shell.designTheme || fallbackTheme
@@ -95,51 +110,82 @@ Rectangle {
         onActiveFocusChanged: if (activeFocus) root.reveal(this)
     }
     component Toggle: Ui.Toggle { theme: root.style; Layout.fillWidth: true }
+    Ui.Card {
+        id: frame
+        theme: root.style
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: root.compact ? 12 : 24
+        width: Math.min(root.width - 32, 720)
+        height: Math.min(root.height - 2 * y, body.contentHeight + (footer.visible ? footer.implicitHeight + 26 : 0))
+    }
     Flickable {
         id: body; objectName: "installationScroll"
-        anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-        anchors.bottom: footer.visible ? footer.top : parent.bottom
-        clip: true; contentHeight: content.implicitHeight + 40
+        anchors.left: frame.left; anchors.right: frame.right; anchors.top: frame.top
+        anchors.bottom: footer.visible ? footer.top : frame.bottom
+        clip: true; contentHeight: content.implicitHeight + 32
         boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: ScrollBar {
+            policy: body.contentHeight > body.height + 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+        }
         ColumnLayout {
             id: content
             x: Math.round((body.width - width) / 2)
-            y: 24
-            width: Math.min(body.width - 48, 720)
-            spacing: 16
+            y: 16
+            width: body.width - 40
+            spacing: root.compact ? 10 : 14
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 14
-                Rectangle {
-                    color: root.style.tint
-                    radius: 12
-                    implicitWidth: 48
-                    implicitHeight: 48
-                    Ui.Icon { anchors.centerIn: parent; dark: root.shell.dark; kind: "Installation"; width: 24; height: 24 }
+                Copy {
+                    text: "CloudStick setup"
+                    font.weight: Font.DemiBold
                 }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 2
-                    Copy { text: "Set up CloudStick"; font.pixelSize: 28; font.weight: Font.DemiBold }
-                    Copy {
-                        visible: root.view.step === 0 && !root.view.sd.locked
-                        text: "Create a CloudStick on a fresh Raspberry Pi Zero 2 W."
-                        color: root.style.muted
-                    }
+                Copy {
+                    objectName: "installStepTitle"
+                    Layout.fillWidth: false
+                    text: (root.stage + 1) + (root.sdMethod ? " of 5" : " of 6") + " · " + root.title
+                    Accessible.name: text
+                    color: root.style.muted
+                    font.pixelSize: root.style.secondarySize
+                }
+            }
+            Ui.StepProgress { theme: root.style; current: root.stage; count: root.sdMethod ? 5 : 6 }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: root.compact ? 0 : 12
+                Layout.bottomMargin: root.compact ? 0 : 8
+                spacing: 8
+                Ui.IconBadge {
+                    theme: root.style
+                    kind: root.stageIcon
+                    size: root.compact ? 48 : 82
+                    Layout.alignment: Qt.AlignHCenter
+                }
+                Copy {
+                    objectName: root.sdMethod && root.view.step > 0 && root.sdSection >= 2 ? "sdPhaseHeading" : "wizardHeading"
+                    text: root.title
+                    horizontalAlignment: Text.AlignHCenter
+                    font.pixelSize: root.style.titleSize
+                    font.weight: Font.DemiBold
+                    font.letterSpacing: -0.6
+                }
+                Copy {
+                    visible: !!root.subtitle
+                    text: root.subtitle
+                    horizontalAlignment: Text.AlignHCenter
+                    color: root.style.muted
                 }
             }
             Ui.Card {
                 visible: root.view.step === 0 && root.view.sd.locked
                 theme: root.style
+                color: root.style.subtle
                 Layout.fillWidth: true
-                implicitHeight: prior.implicitHeight + 38
+                implicitHeight: prior.implicitHeight + 32
                 ColumnLayout {
                     id: prior
                     anchors.fill: parent
                     anchors.margins: 19
                     spacing: 10
-                    Copy { text: "Review your previous installation"; font.pixelSize: 20; font.weight: Font.DemiBold }
                     Copy { text: "Manager saved a record of a previous card write. Review the record before touching the card."; color: root.style.muted }
                     Action { objectName: "reviewPreviousInstallation"; text: "Review previous installation"; emphasis: true; onClicked: previousInstall.open() }
                     Action { objectName: "resumeLockedPi"; text: "Check my Pi"; onClicked: root.finishOnPi() }
@@ -153,17 +199,6 @@ Rectangle {
                 enabled: !root.view.busy && !root.view.sd.locked
                 onActivated: root.controller.setMethod(currentIndex === 0 ? "sd-card" : "pi-console")
             }
-            Copy {
-                objectName: "installStepTitle"
-                visible: !root.view.sd.locked || root.view.step > 0
-                text: root.view.method === "sd-card" ?
-                      (root.view.step === 0 ? "1 of 5 · Welcome" : (root.sdSection + 2) + " of 5 · " +
-                       ["Select your SD card", "Personalize CloudStick", "Review and prepare", "Eject and start your Pi"][root.sdSection]) :
-                      (root.view.step + 1) + " of 6 · " + root.view.steps[root.view.step]
-                font.pixelSize: 20
-                font.weight: Font.DemiBold
-            }
-
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 12
@@ -175,15 +210,7 @@ Rectangle {
                     Ui.Message {
                         theme: root.style
                         Layout.fillWidth: true
-                        text: "Use an SD card with Raspberry Pi OS already installed. Manager will download and verify the setup files before you choose the card."
-                    }
-                    Action {
-                        objectName: "startSdSetup"
-                        text: updates.state.checkingForSetup ? "Checking setup files…" : "Start setup"
-                        emphasis: true
-                        visible: !root.view.verified
-                        enabled: updates.state.canCheck
-                        onClicked: updates.prepareForInstallation()
+                        text: "Have your Raspberry Pi OS card ready. Manager will choose and verify compatible software."
                     }
                     BusyIndicator { running: updates.state.checkingForSetup; visible: running }
                     Copy {
@@ -275,36 +302,25 @@ Rectangle {
                 Copy { text: "The protected installer will check the actual local device again. Stop if it is the working CloudStick, not fresh, unsupported, or USB is attached."; color: root.shell.muted }
             }
 
-            RowLayout {
-                Layout.fillWidth: true
-                visible: root.view.method === "sd-card" && root.view.step > 0
-                spacing: 6
-                Repeater {
-                    model: 5
-                    delegate: Rectangle {
-                        required property int index
-                        implicitHeight: 4
-                        Layout.fillWidth: true
-                        radius: 2
-                        color: index <= root.sdSection + 1 ? root.style.accent : root.style.line
-                    }
-                }
-            }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 0
-                Copy { text: "Shut down the fresh Pi and insert its SD card. Leave your working CloudStick card in place."; color: root.shell.muted }
-                Action { objectName: "sdScan"; text: "Find SD cards"; emphasis: root.view.sd.cards.length === 0; enabled: !root.view.busy && !root.view.sd.locked; onClicked: root.controller.scanCards() }
+                Copy { text: "Use the card from your powered-off test Pi. Leave any working CloudStick card in place."; color: root.shell.muted }
+                Ui.Message {
+                    theme: root.style
+                    Layout.fillWidth: true
+                    visible: !root.view.sd.cards.length
+                    text: "Setup software matched the release checksum."
+                }
                 Ui.Select { theme: root.style;
-                    objectName: "sdCards"; Layout.fillWidth: true; implicitHeight: 44
+                    objectName: "sdCards"; visible: root.view.sd.cards.length > 0; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.sd.cards.map(function(c) { return c.label + " · " + c.id })
                     currentIndex: root.view.sd.cards.findIndex(function(c) { return c.id === root.view.sd.targetId })
                     displayText: currentIndex < 0 ? "Choose a test card · model / capacity / identifier" : currentText
                     enabled: !root.view.busy && !root.view.sd.locked
                     onActivated: root.controller.selectCard(root.view.sd.cards[currentIndex].id)
                 }
-                Copy { objectName: "sdAdministratorAccess"; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
-                Action { objectName: "sdInspect"; text: "Check selected card"; emphasis: !!root.view.sd.targetId && !root.view.sd.inspected; enabled: root.view.sd.targetId !== "" && !root.view.busy && !root.view.sd.locked; onClicked: root.controller.inspectCard() }
+                Copy { objectName: "sdAdministratorAccess"; visible: root.view.sd.cards.length > 0; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
                 Ui.Message {
                     theme: root.style
                     visible: root.view.sd.inspected
@@ -323,14 +339,10 @@ Rectangle {
                 }
                 Copy { objectName: "sdBlockedHelp"; visible: root.view.sd.checks.length > 0 && !root.view.sd.inspected
                     text: "This card needs review before you can continue. Nothing was written. Do not erase existing CloudStick files or format the card to get past this check; use the check details above for recovery guidance." }
-                Action { objectName: "sdToSettings"; text: "Continue"; emphasis: root.view.sd.inspected
-                    enabled: root.view.sd.inspected && !root.view.busy && !root.view.sd.locked
-                    onClicked: root.showSdSection(1) }
             }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 1
-                Copy { text: "Create your website login"; font.pixelSize: 19; font.bold: true }
                 Copy { text: "Choose a website login and a different password for maintenance. Save both in your password manager; CloudStick cannot show them later. These are separate from your Pi and cloud accounts."; color: root.shell.muted }
                 Secret { id: sdUsername; objectName: "sdUsername"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "New website username"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
                 Secret { id: sdPassword; objectName: "sdPassword"; Layout.fillWidth: true; implicitHeight: 44; echoMode: TextInput.Password; placeholderText: "New website password"; enabled: !root.view.busy && !root.view.sd.locked; onTextEdited: root.controller.credentialsEdited() }
@@ -363,9 +375,7 @@ Rectangle {
                 Copy { visible: root.view.fields.enable_filen; text: "After boot, connect Filen and approve uploads for this private folder."; color: root.shell.muted }
             }
 
-            Action { objectName: "sdToReview"; text: "Continue to review"; emphasis: root.view.sd.credentialsReady
-                visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 1
-                enabled: root.view.sd.canPlan; onClicked: root.showSdSection(2) }
+
 
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: root.view.method === "pi-console" && root.view.step === 3
@@ -432,17 +442,18 @@ Rectangle {
             }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection >= 2
-                Copy { objectName: "sdPhaseHeading"; text: root.sdHeading; font.pixelSize: 20; font.weight: Font.DemiBold }
-                Copy { objectName: "sdCardReview"; text: "Selected card · " + root.selectedCardLabel; color: root.style.muted }
-                Action { objectName: "sdBuildPlan"; text: "Check preparation plan"; emphasis: !root.view.sd.planReady; visible: !root.view.sd.locked && !root.view.sd.planReady; enabled: root.view.sd.canPlan; onClicked: root.controller.buildSdPlan() }
+                Copy { objectName: "sdCardReview"; text: "Selected card · " + root.selectedCardLabel; font.weight: Font.DemiBold }
                 Copy {
                     objectName: "sdPreferencesReview"
                     visible: root.view.sd.planReady && !root.view.sd.locked
-                    text: "Virtual USB · new blank 16 GiB drive with folder " + root.view.fields.shared_folder +
-                          "\nWebsite login · ready to configure on first boot" +
-                          "\nFilen backup · " + (root.view.fields.enable_filen ? root.view.fields.filen_destination + " after sign-in" : "Not requested") +
-                          "\nTailscale · " + (root.view.fields.enable_tailscale ? "Connect after boot" : "Not requested")
+                    text: "New blank 16 GiB USB drive · " + root.view.fields.shared_folder + "\n" +
+                          (root.view.fields.enable_filen ? "Filen · " + root.view.fields.filen_destination + " after sign-in" : "Filen off") +
+                          "  ·  " + (root.view.fields.enable_tailscale ? "Connect Tailscale after boot" : "Tailscale off") +
+                          "\nWebsite login applied on first boot."
+                    color: root.style.muted
                 }
+                Toggle { objectName: "sdConfirmTarget"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "This is my fresh test card (" + root.selectedCardLabel + "). I approve staging setup files on it."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
+                Toggle { objectName: "sdConsentFirstboot"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "At first boot, install the verified software and dependencies, create the maintenance account and a new blank 16 GiB USB drive, then configure and test local services. Account sign-in, public access and uploads stay separate."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
                 Copy { objectName: "sdCardTechnicalId"; visible: technicalToggle.checked; text: "Card identifier · " + root.view.sd.targetId; color: root.style.muted }
                 Copy { objectName: "sdPiPackageVersion"; visible: technicalToggle.checked; text: "Pi software · 0.6.0+candidate3"; color: root.style.muted }
                 Copy { objectName: "sdPackageIdentity"; visible: technicalToggle.checked; text: "Expected Pi package: cloudstick-installer 0.6.0+candidate3 · 348340 bytes\nSHA256: cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791\nOnly these admitted Pi bytes can be prepared. The updated laptop Manager/helper has a separate reviewed identity. Exact existing candidate3 (157 files) is verified and reused unchanged; absent candidate3 is installed natively on Pi. Changed or partial installations stop for review."; color: root.shell.muted }
@@ -469,8 +480,6 @@ Rectangle {
                         text: root.view.sd.planText; color: root.shell.ink
                         background: Rectangle { color: root.shell.surface; radius: 7; border.color: root.shell.line } }
                 }
-                Toggle { objectName: "sdConfirmTarget"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "This is my fresh test card (" + root.selectedCardLabel + "). I approve staging setup files on it."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
-                Toggle { objectName: "sdConsentFirstboot"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "At first boot, install the verified software and dependencies, create the maintenance account and a new blank 16 GiB USB drive, then configure and test local services. Account sign-in, public access and uploads stay separate."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
                 BusyIndicator { objectName: "sdBusy"; running: root.view.busy; visible: running }
                 Copy {
                     objectName: "sdBootSteps"
@@ -479,37 +488,94 @@ Rectangle {
                           "Remove the card and insert it into the powered-off test Pi. Leave the USB data cable unplugged, connect power, then check the Pi from Manager." :
                           "Your card is prepared. Close any files on it and eject it here before removing it."
                 }
-                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi"; emphasis: true
-                    visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus === "ejected"
-                    enabled: root.view.sd.ejectStatus === "ejected"
-                    onClicked: root.finishOnPi() }
                 Toggle { objectName: "sdConfirmEject"; visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus !== "ejected"
                     text: "I have closed files on " + root.selectedCardLabel + ". Unmount this exact card so I can remove it."
                     checked: root.view.sd.ejectConfirmed; enabled: !root.view.busy && root.view.sd.ejectStatus === "idle"
                     onToggled: root.controller.confirmEject(checked) }
-                Action { objectName: "sdEject"; emphasis: true; visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus !== "ejected"
-                    text: root.view.sd.ejectStatus === "ejected" ? "Card ejected" : "Safely eject selected card"
-                    enabled: root.view.sd.canEject; onClicked: root.controller.ejectCard() }
                 Copy { objectName: "sdEjectStatus"; visible: root.view.sd.phase === "prepared-offline"
                     text: root.view.sd.ejectLabel; color: root.style.muted }
-                Copy { visible: root.view.sd.phase === "review-required" || root.view.sd.phase === "outcome-unknown"; text: "REVIEW REQUIRED · Do not retry. Preserve the receipt. Obtain reviewed recovery guidance before further card action." }
+                Copy { visible: root.view.sd.phase === "review-required" || root.view.sd.phase === "outcome-unknown"; text: "Keep the card and its operation record. Get recovery guidance before attempting another preparation." }
                 Repeater { model: technicalToggle.checked ? root.view.sd.pending : []
                     delegate: Copy { required property string modelData; text: "Pending · " + modelData; color: root.shell.muted } }
                 Copy { objectName: "sdReceipt"; visible: technicalToggle.checked && Object.keys(root.view.sd.receipt).length > 0; text: "Retained operation receipt\n" + JSON.stringify(root.view.sd.receipt, null, 2) }
             }
 
             Copy { objectName: "installStatus"; visible: root.advancedPackage || (root.view.step > 0 &&
+                (!root.view.sd.planReady || root.view.sd.locked || technicalToggle.checked) &&
                 (root.view.sd.phase !== "prepared-offline" || !["idle", "ejected"].includes(root.view.sd.ejectStatus))); text: root.view.message; color: root.shell.accent }
             Copy { visible: root.view.busy && root.view.method === "pi-console"; text: "Preparation operation pending. No device installation is running."; color: root.shell.muted }
         }
     }
+            Rectangle {
+                visible: footer.visible
+                x: footer.x
+                y: footer.y - 4
+                width: footer.width
+                height: 1
+                color: root.style.line
+            }
             RowLayout {
                 id: footer
-                anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom
-                anchors.bottomMargin: 12; width: content.width; height: implicitHeight; spacing: 12
-                visible: root.view.step > 0 || root.view.canNext
+                anchors.horizontalCenter: frame.horizontalCenter; anchors.bottom: frame.bottom
+                anchors.bottomMargin: 12; width: content.width; height: implicitHeight; spacing: 8
+                readonly property bool cardStep: root.sdMethod && root.view.step > 0 && root.sdSection === 0
+                visible: root.finishedCard || !root.view.sd.locked && (root.view.step > 0 || root.view.canNext || root.sdMethod)
                 Action { objectName: "installBack"; text: "Back"; visible: root.view.step > 0 && (root.view.method !== "sd-card" || !root.view.sd.locked); enabled: root.view.step > 0 && !root.view.busy; onClicked: { if (root.view.method === "sd-card" && root.sdSection > 0) root.showSdSection(root.sdSection - 1); else root.controller.previousStep() } }
+                Copy {
+                    visible: root.compact && body.contentHeight > body.height + 1 && !body.atYEnd
+                    text: "Scroll for more"
+                    color: root.style.muted
+                    font.pixelSize: root.style.secondarySize
+                }
                 Item { Layout.fillWidth: true }
+                Action {
+                    objectName: "startSdSetup"
+                    text: updates.state.checkingForSetup ? "Preparing setup…" : "Start setup"
+                    emphasis: true
+                    visible: root.sdMethod && root.view.step === 0 && !root.view.verified
+                    enabled: updates.state.canCheck
+                    onClicked: updates.prepareForInstallation()
+                }
+                Action {
+                    objectName: "sdScan"
+                    text: root.view.sd.cards.length ? "Scan again" : "Find SD cards"
+                    emphasis: !root.view.sd.cards.length
+                    visible: footer.cardStep && !root.view.sd.inspected
+                    enabled: !root.view.busy && !root.view.sd.locked
+                    onClicked: root.controller.scanCards()
+                }
+                Action {
+                    objectName: "sdInspect"
+                    text: "Check card"
+                    emphasis: true
+                    visible: footer.cardStep && root.view.sd.cards.length > 0 && !root.view.sd.inspected
+                    enabled: !!root.view.sd.targetId && !root.view.busy && !root.view.sd.locked
+                    onClicked: root.controller.inspectCard()
+                }
+                Action {
+                    objectName: "sdToSettings"
+                    text: "Continue"
+                    emphasis: true
+                    visible: footer.cardStep && root.view.sd.inspected
+                    enabled: root.view.sd.inspected && !root.view.busy && !root.view.sd.locked
+                    onClicked: root.showSdSection(1)
+                }
+                Action {
+                    objectName: "sdToReview"
+                    text: "Review installation"
+                    emphasis: true
+                    visible: root.sdMethod && root.view.step > 0 && root.sdSection === 1
+                    enabled: root.view.sd.canPlan
+                    onClicked: root.showSdSection(2)
+                }
+                Action { objectName: "sdBuildPlan"; text: "Check preparation plan"; emphasis: !root.view.sd.planReady; visible: root.sdMethod && root.view.step > 0 && root.sdSection === 2 && !root.view.sd.locked && !root.view.sd.planReady; enabled: root.view.sd.canPlan; onClicked: root.controller.buildSdPlan() }
+                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi"; emphasis: true
+                    visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus === "ejected"
+                    enabled: root.view.sd.ejectStatus === "ejected"
+                    onClicked: root.finishOnPi() }
+                Action { objectName: "sdEject"; emphasis: true; visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus !== "ejected"
+                    text: root.view.sd.ejectStatus === "ejecting" ? "Ejecting…" : "Safely eject card"
+                    enabled: root.view.sd.canEject; onClicked: root.controller.ejectCard() }
                 Action {
                     objectName: "sdPrepare"
                     text: "Prepare card"
@@ -518,7 +584,7 @@ Rectangle {
                     enabled: root.view.sd.canApply
                     onClicked: root.controller.prepareSdCard()
                 }
-                Action { objectName: "installNext"; text: "Continue"; emphasis: true; visible: root.view.method === "pi-console" ? root.view.step < 5 : root.view.step === 0; enabled: root.view.canNext; onClicked: root.controller.nextStep() }
+                Action { objectName: "installNext"; text: "Continue"; emphasis: true; visible: root.view.method === "pi-console" ? root.view.step < 5 : root.view.step === 0 && root.view.canNext; enabled: root.view.canNext; onClicked: root.controller.nextStep() }
             }
     Ui.Dialog {
         id: previousInstall
