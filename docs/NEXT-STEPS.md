@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T02:10:25.350443Z — Guarded restart command completed; postboot pending
+
+Owner approved exact R3 restart. One guarded test-Pi preflight passed: effective one-use startup unit and four bootstrap hashes, completed checkpoint/commissioning state, retained one-use claim and absence of native Filen operation verified. The normal reboot command returned0 and SSH closed. This proves the guarded command completed, not successful postboot functionality. Await owner confirmation of desktop/login return before the single read-only postcheck. No Filen retry, backup activation, second reboot or original-device action. Last verified publication820df69df1f0e38e487194c882cb9861f2deed40; prior Candidate6 tests/review unchanged, no fresh bot or full hardware acceptance.
+
 ## 2026-12-12T02:05:39.653357Z — Exact recovery check corrected; restart approval pending
 
 Owner approved the exact review-prescribed local recovery-check correction. Expected FIRSTBOOT_CLAIMED permission changed from0600 to0400, matching the existing bootstrap; all other preflight bytes and postcheck hash remain unchanged. Syntax and exact one-line delta verified without execution/import. No installed Pi file or safeguard changed, reboot or Filen retry occurred. R2 review was BLOCK for that single mismatch; no third review or R3 independent PASS claimed. Exact R3 one-reboot proposal is ready for separate owner approval.
