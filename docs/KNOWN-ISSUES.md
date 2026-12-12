@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T02:34:20.332215Z — Native activation consent rejected before changes
+
+Owner supplied exact native activation output confirms expected test source/destination and rejection of uppercase YES where lowercase yes is required. Source order shows rejection before service file creation and enable/start; this attempt did not enable backup. Native Filen sign-in remains completed. One exact activation retry with lowercase consent is prepared for owner approval, retaining prior invocation and all guards. No authentication replay, guard change, reboot or original-device action. Cloud transfer/integrity remain unverified. Last verified publication0018614c472671c6064e7325cb1e7e3dba87bf88; existing code/tests/review unchanged. Usability issue: exact lowercase consent produces a confusing traceback; defer source correction until hardware qualification.
+
 ## 2026-12-12T02:26:28.941195Z — Empty test cloud folder created; activation pending
 
 Owner authorized creation of a separate test cloud folder and backup activation. Existing authenticated Filen browser account matched the native sign-in account; the exact new test folder was created once and opened with Nothing here yet. Manager Enable Filen backup consent accepted for enrolled test Pi; fixed native activation session opened. Owner must privately enter Pi password and confirm only the approved test destination at native prompt. Activation outcome and cloud transfer remain unverified; no other cloud folder or original working device modified. Last verified publication7e9fa90446a56595753652766a5680e5ea3ba553; prior scoped tests/review unchanged, no new release or full hardware acceptance.

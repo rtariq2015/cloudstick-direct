@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T02:26:28.941195Z",
+  "updated_at": "2026-12-12T02:34:20.332215Z",
   "development": {
-    "milestone": "Empty Filen test folder created; backup activation prompt open",
-    "overall_status": "Owner authorized creation of a separate test cloud folder and backup activation. Existing authenticated Filen browser account matched the native sign-in account; the exact new test folder was created once and opened with Nothing here yet. Manager Enable Filen backup consent accepted for enrolled test Pi; fixed native activation session opened. Owner must privately enter Pi password and confirm only the approved test destination at native prompt. Activation outcome and cloud transfer remain unverified; no other cloud folder or original working device modified.",
+    "milestone": "Filen activation stopped at case-sensitive consent; one retry approval pending",
+    "overall_status": "Owner supplied exact native activation output confirms expected test source/destination and rejection of uppercase YES where lowercase yes is required. Source order shows rejection before service file creation and enable/start; this attempt did not enable backup. Native Filen sign-in remains completed. One exact activation retry with lowercase consent is prepared for owner approval, retaining prior invocation and all guards. No authentication replay, guard change, reboot or original-device action. Cloud transfer/integrity remain unverified.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Complete existing native activation only if displayed destination is /CloudStick-Fresh-Test, then verify actual independent cloud-copy download hash. No replay on failure."
+      "Approve one same native backup activation retry; type lowercase yes only for unchanged /CloudStick-Fresh-Test destination, then independently verify cloud test-file checksum."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Complete existing native activation only if displayed destination is /CloudStick-Fresh-Test, then verify actual independent cloud-copy download hash. No replay on failure.",
+      "remaining": "Approve one same native backup activation retry; type lowercase yes only for unchanged /CloudStick-Fresh-Test destination, then independently verify cloud test-file checksum.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6109,6 +6109,13 @@
         "activation_outcome": "unverified",
         "cloud_integrity": "unverified",
         "original_device_modified": false
+      },
+      "activation_first_result": {
+        "observed_utc": "2026-12-12T02:34:20.332215Z",
+        "evidence_class": "Owner native output plus reviewed source order",
+        "reason": "Uppercase YES rejected by exact lowercase yes comparison",
+        "service_enabled_by_attempt": false,
+        "retry": "prepared, not approved"
       }
     },
     "usb_state_diagnosis": {
