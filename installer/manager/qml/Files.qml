@@ -1,0 +1,268 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import "ui" as Ui
+
+Rectangle {
+    id: root
+    objectName: "filesWorkspace"
+    required property var shell
+    required property var controller
+    required property var names
+    Ui.Theme { id: fallbackTheme; dark: root.shell.dark }
+    readonly property var style: root.shell.designTheme || fallbackTheme
+    color: shell.bg
+    property string route: "local"
+    property string authentication: controller.state.authChoices[0]
+    property string conflict: "ask"
+    property string mutation: "mkdir"
+    readonly property var viewState: controller.state
+    function verificationText(value) {
+        switch (value) {
+        case "sha256-readback": return "Remote copy verified by SHA-256 readback"
+        case "sha256-local-reread": return "Local copy verified by SHA-256 reread"
+        case "unverified": return "Unverified"
+        case "pending": return "Verification pending"
+        case "not-applicable": return "Verification not applicable"
+        default: return "Unverified"
+        }
+    }
+    component Copy: Ui.Body { theme: root.style }
+    function reveal(item) {
+        var ancestor = item.parent
+        while (ancestor && ancestor !== body) ancestor = ancestor.parent
+        if (!ancestor) return
+        var point = item.mapToItem(body, 0, 0)
+        var target = body.contentY
+        if (point.y < 8) target += point.y - 8
+        else if (point.y + item.height > body.height - 8) target += point.y + item.height - body.height + 8
+        body.contentY = Math.max(0, Math.min(target, body.contentHeight - body.height))
+    }
+    component Action: Ui.Button { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this) }
+    component Pane: Rectangle {
+        id: pane
+        objectName: side + "Pane"
+        required property string side
+        readonly property var paneState: root.viewState[side]
+        color: root.shell.surface; border.color: root.shell.line; radius: 9
+        implicitHeight: 410
+        ColumnLayout {
+            anchors.fill: parent; anchors.margins: 10; spacing: 6
+            RowLayout {
+                Layout.fillWidth: true
+                Copy { text: pane.side === "local" ? "LOCAL · Laptop" : "REMOTE · " + (root.viewState.device || "Disconnected"); font.bold: true; Layout.fillWidth: true }
+                Copy { text: pane.paneState.selection.length + " selected"; color: root.shell.muted }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Action { text: "‹"; Accessible.name: pane.side + " Back"; enabled: pane.paneState.canBack && !pane.paneState.loading; onClicked: root.controller.history(pane.side, -1) }
+                Action { text: "›"; Accessible.name: pane.side + " Forward"; enabled: pane.paneState.canForward && !pane.paneState.loading; onClicked: root.controller.history(pane.side, 1) }
+                Action { text: "↑"; Accessible.name: pane.side + " Parent"; enabled: !pane.paneState.loading; onClicked: root.controller.parentDirectory(pane.side) }
+                Action { objectName: pane.side + "Refresh"; text: "Refresh"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, pane.paneState.path) }
+                Item { Layout.fillWidth: true }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: address; objectName: pane.side + "Address"; Layout.fillWidth: true; implicitHeight: 42; text: pane.paneState.path; selectByMouse: true; Accessible.name: pane.side + " directory address"; onAccepted: root.controller.navigate(pane.side, text) }
+                Action { objectName: pane.side + "Go"; text: "Go"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, address.text) }
+            }
+            Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; objectName: pane.side + "Filter"; Layout.fillWidth: true; implicitHeight: 42; placeholderText: "Filter filenames"; Accessible.name: pane.side + " filename filter"; onTextEdited: root.controller.setFilter(pane.side, text) }
+            RowLayout {
+                Layout.fillWidth: true
+                Ui.Select { theme: root.style;
+                    objectName: pane.side + "Sort"; Layout.fillWidth: true; implicitHeight: 42
+                    model: ["Name", "Size", "Date", "Type", "Permissions"]
+                    Accessible.name: pane.side + " sort column (choose again to reverse)"
+                    onActivated: root.controller.sort(pane.side, ["name", "size", "mtime", "type", "permissions"][currentIndex])
+                }
+                Action { text: pane.paneState.descending ? "↓" : "↑"; Accessible.name: pane.side + " reverse sort"; onClicked: root.controller.sort(pane.side, pane.paneState.sort) }
+                Action { text: "Clear"; Accessible.name: pane.side + " clear selection"; onClicked: root.controller.clearSelection(pane.side) }
+            }
+            ListView {
+                id: list
+                objectName: pane.side + "Entries"
+                Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 125
+                clip: true; model: pane.paneState.entries; spacing: 3
+                ScrollBar.vertical: ScrollBar { }
+                delegate: Rectangle {
+                    id: row
+                    required property var modelData
+                    required property int index
+                    width: list.width - 12; height: 76
+                    color: modelData.selected ? root.shell.tint : root.shell.subtle
+                    radius: 6
+                    RowLayout {
+                        anchors.fill: parent; anchors.margins: 4; spacing: 5
+                        CheckBox {
+                            objectName: pane.side + "Check" + row.index
+                            checked: row.modelData.selected; enabled: row.modelData.selectable
+                            Accessible.name: "Select " + row.modelData.name
+                            onClicked: root.controller.select(pane.side, row.modelData.path, true, false)
+                        }
+                        Item {
+                            Layout.fillWidth: true; Layout.fillHeight: true
+                            ColumnLayout {
+                                anchors.fill: parent; spacing: 2
+                                Copy { Layout.fillWidth: true; text: row.modelData.name; elide: Text.ElideRight; wrapMode: Text.NoWrap; font.bold: true }
+                                Copy { Layout.fillWidth: true; text: row.modelData.type + " · " + row.modelData.sizeText + " · " + row.modelData.permissionsText; color: root.shell.muted; font.pixelSize: 14 }
+                                Copy { Layout.fillWidth: true; text: row.modelData.dateText; color: root.shell.muted; font.pixelSize: 14 }
+                            }
+                            MouseArea {
+                                objectName: pane.side + "Entry" + row.index
+                                anchors.fill: parent
+                                onClicked: mouse => { list.currentIndex = row.index; list.forceActiveFocus(); root.controller.select(pane.side, row.modelData.path, !!(mouse.modifiers & Qt.ControlModifier), !!(mouse.modifiers & Qt.ShiftModifier)) }
+                                onDoubleClicked: if (row.modelData.type === "directory") root.controller.navigate(pane.side, row.modelData.path)
+                            }
+                        }
+                        Action { text: "Open"; visible: row.modelData.type === "directory"; onClicked: root.controller.navigate(pane.side, row.modelData.path) }
+                    }
+                }
+                Keys.onSpacePressed: event => { if (currentIndex >= 0 && currentIndex < count) root.controller.select(pane.side, pane.paneState.entries[currentIndex].path, true, !!(event.modifiers & Qt.ShiftModifier)); event.accepted = true }
+                Keys.onReturnPressed: if (currentIndex >= 0 && currentIndex < count && pane.paneState.entries[currentIndex].type === "directory") root.controller.navigate(pane.side, pane.paneState.entries[currentIndex].path)
+                Copy { anchors.centerIn: parent; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; visible: !list.count; color: root.shell.muted; text: pane.paneState.loading ? "Loading…" : pane.side === "remote" && !root.viewState.ready ? "Explicitly connect to browse remote files." : "No entries. Refresh or choose a directory." }
+            }
+            Copy { Layout.fillWidth: true; text: pane.side.toUpperCase() + " · " + (pane.paneState.path || "Start folder after Connect"); color: root.shell.muted; font.pixelSize: 14 }
+        }
+    }
+    Flickable {
+        id: body
+        objectName: "filesScroll"
+        anchors.fill: parent; anchors.margins: 12
+        contentWidth: width; contentHeight: content.implicitHeight
+        clip: true; boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { }
+        ColumnLayout {
+            id: content
+            width: body.width - 12; spacing: 9
+            Copy { text: "Files"; font.pixelSize: 24; font.bold: true }
+            Copy { Layout.fillWidth: true; text: "USB, images and application storage stay protected. Remote starts read-only. Transfers restart only on a fresh action; no resume or automatic retry."; color: root.shell.muted }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Ui.Select { theme: root.style; id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
+                Ui.Select { theme: root.style; objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; onActivated: root.route = currentText }
+                Ui.Select { theme: root.style; objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; onActivated: root.authentication = currentText }
+
+                Action { objectName: "filesDisconnect"; text: "Disconnect"; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
+            }
+            Copy { text: "Start folder"; font.bold: true }
+            Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this);
+                id: startFolder
+                objectName: "filesStartFolder"
+                property string folderDevice: ""
+                Layout.fillWidth: true; implicitHeight: 42
+                enabled: !root.viewState.locked
+                selectByMouse: true
+                placeholderText: "Full remote folder path"
+                placeholderTextColor: root.shell.muted
+                color: root.shell.ink
+                Accessible.name: "Start folder"
+                Accessible.description: "Enter the full remote folder path. Only this folder will be listed when you connect."
+                background: Rectangle { radius: 7; color: root.shell.surface; border.color: startFolder.activeFocus ? root.shell.accent : root.shell.line }
+            }
+            Copy { objectName: "filesStartFolderHelp"; Layout.fillWidth: true; text: "Enter the full remote folder path. Only this folder will be listed when you connect."; color: root.shell.muted }
+            Action { objectName: "filesConnect"; text: "Connect"; enabled: !root.viewState.locked && device.currentText !== "" && root.controller.validStartFolder(startFolder.text); onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication, startFolder.text) }
+            Copy { objectName: "filesStatus"; Layout.fillWidth: true; text: root.viewState.message; color: root.shell.accent }
+            Copy { Layout.fillWidth: true; visible: root.viewState.locked; text: "Bound session: " + root.viewState.device + " · " + root.viewState.route + " · " + root.viewState.authentication + " · " + root.viewState.connection }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Action { objectName: "filesAuthorize"; text: "Authorize private workspace…"; enabled: root.viewState.ready && !root.viewState.writable; onClicked: root.controller.propose("authorize", "", "ask") }
+                Action { text: "Open workspace"; enabled: root.viewState.ready && root.viewState.writable; onClicked: root.controller.navigate("remote", root.viewState.workspace) }
+                Copy { width: Math.min(400, content.width); text: root.viewState.writable ? "Write grant: " + root.viewState.workspace : "READ-ONLY · Fixed destination: " + (root.viewState.home ? root.viewState.home + "/CloudStick-Transfers" : "<server home>/CloudStick-Transfers") }
+            }
+            GridLayout {
+                Layout.fillWidth: true; columns: root.width < 850 ? 1 : 2; columnSpacing: 10; rowSpacing: 10
+                Pane { side: "local"; Layout.fillWidth: true; Layout.preferredHeight: root.width < 850 ? 410 : Math.max(410, root.height - 490) }
+                Pane { side: "remote"; Layout.fillWidth: true; Layout.preferredHeight: root.width < 850 ? 410 : Math.max(410, root.height - 490) }
+            }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Action { objectName: "filesUpload"; text: "Upload selected →"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.local.selection.length > 0; onClicked: root.controller.propose("upload", "", root.conflict) }
+                Action { objectName: "filesDownload"; text: "← Download selected"; enabled: root.viewState.ready && root.viewState.remote.selection.length > 0; onClicked: root.controller.propose("download", "", root.conflict) }
+                Ui.Select { theme: root.style; implicitHeight: 42; model: ["Ask on conflict", "Keep Both", "Skip", "Replace (confirm)"]; Accessible.name: "Transfer conflict policy"; onActivated: root.conflict = ["ask", "keep-both", "skip", "replace"][currentIndex] }
+                Action { objectName: "filesMkdir"; text: "New folder…"; enabled: root.viewState.ready && root.viewState.canWriteHere; onClicked: { root.mutation = "mkdir"; newName.text = ""; naming.open() } }
+                Action { objectName: "filesRename"; text: "Rename…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: { root.mutation = "rename"; newName.text = ""; naming.open() } }
+                Action { objectName: "filesDelete"; text: "Delete one entry…"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.remote.selection.length === 1; onClicked: root.controller.propose("delete", "", "ask") }
+            }
+            Copy { Layout.fillWidth: true; text: "Rename one file/folder; delete one file or empty folder per confirmation. Uploads and downloads support multiple selections. Recursive deletion, directory merge and permission editing are unavailable. Verification is reported per job."; color: root.shell.muted }
+            Copy { objectName: "filesQueueTitle"; text: "Transfer queue · " + root.viewState.jobs.length; font.bold: true; font.pixelSize: 15 }
+            Repeater {
+                model: root.viewState.jobs
+                delegate: Rectangle {
+                    required property var modelData
+                    objectName: "filesJob" + modelData.job_id
+                    Layout.fillWidth: true; implicitHeight: jobContent.implicitHeight + 16
+                    color: root.shell.surface; border.color: root.shell.line; radius: 7
+                    ColumnLayout {
+                        id: jobContent
+                        anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 8
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Copy { Layout.fillWidth: true; text: modelData.operation + " · " + modelData.name + " · " + modelData.state; font.bold: true }
+                            Action { objectName: "filesCancel" + modelData.job_id; text: "Cancel"; enabled: ["queued", "transferring", "verifying", "committing"].indexOf(modelData.state) >= 0; onClicked: root.controller.cancel(modelData.job_id) }
+                        }
+                        ProgressBar { Layout.fillWidth: true; from: 0; to: modelData.total > 0 ? modelData.total : 1; value: modelData.bytes; indeterminate: false }
+                        Copy { Layout.fillWidth: true; text: modelData.bytes + " / " + (modelData.total == null ? "unknown" : modelData.total) + " B · " + (modelData.speed_bps == null ? "unknown speed" : Math.round(modelData.speed_bps) + " B/s") + " · " + root.verificationText(modelData.verification) + "\n" + modelData.detail }
+                    }
+                }
+            }
+            Copy { visible: !root.viewState.jobs.length; text: "No transfers requested."; color: root.shell.muted }
+            Item { implicitHeight: 12 }
+        }
+    }
+    Ui.Dialog { theme: root.style;
+        id: naming; objectName: "filesNameDialog"
+        parent: Overlay.overlay; modal: true; title: root.mutation === "mkdir" ? "New remote folder" : "Rename remote selection"
+        width: Math.min(500, root.shell.width - 40); height: Math.min(280, root.shell.height - 40)
+        x: (parent.width - width) / 2; y: (parent.height - height) / 2
+        contentItem: Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: newName; selectByMouse: true; Accessible.name: "New remote name"; placeholderText: "Single filename or folder name" }
+        footer: DialogButtonBox {
+            Action { text: "Cancel"; DialogButtonBox.buttonRole: DialogButtonBox.RejectRole; onClicked: naming.close() }
+            Action { text: "Review exact plan"; DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole; enabled: newName.text.length > 0; onClicked: { naming.close(); root.controller.propose(root.mutation, newName.text, "ask") } }
+        }
+    }
+    Ui.Dialog { theme: root.style;
+        id: confirmation; objectName: "filesConfirmation"
+        parent: Overlay.overlay; modal: true; closePolicy: Popup.CloseOnEscape
+        title: "Confirm exact " + (root.viewState.plan.operation || "operation")
+        visible: !!root.viewState.plan.plan_id
+        width: Math.min(620, root.shell.width - 40); height: Math.min(510, root.shell.height - 40)
+        x: (parent.width - width) / 2; y: (parent.height - height) / 2
+        onClosed: replacement.checked = false
+        onRejected: {
+            root.controller.dismissPlan()
+            Qt.callLater(function() {
+                if (root.viewState.plan.plan_id) confirmation.open()
+            })
+        }
+        contentItem: Flickable {
+            id: confirmScroll; clip: true; contentWidth: width; contentHeight: confirmBody.implicitHeight
+            ScrollBar.vertical: ScrollBar { }
+            ColumnLayout {
+                id: confirmBody; width: confirmScroll.width - 12; spacing: 12
+                Copy { Layout.fillWidth: true; text: root.viewState.plan.summary || "" }
+                Copy { Layout.fillWidth: true; text: "Destination: " + (root.viewState.plan.destination || "") + "\nCount: " + (root.viewState.plan.item_count == null ? "unknown" : root.viewState.plan.item_count) + " · Bytes: " + (root.viewState.plan.total_bytes == null ? "unknown" : root.viewState.plan.total_bytes) }
+                Copy { Layout.fillWidth: true; visible: (root.viewState.plan.sources || []).length > 0; text: "Exact selected roots:\n" + (root.viewState.plan.sources || []).join("\n") }
+                Flow {
+                    Layout.fillWidth: true; spacing: 6; visible: (root.viewState.plan.conflicts || []).length > 0
+                    Action { text: "Keep Both"; onClicked: { replacement.checked = false; root.controller.chooseConflict("keep-both") } }
+                    Action { text: "Skip"; onClicked: { replacement.checked = false; root.controller.chooseConflict("skip") } }
+                    Action { text: "Review replacement"; onClicked: { replacement.checked = false; root.controller.chooseConflict("replace") } }
+                }
+                Copy { Layout.fillWidth: true; visible: root.viewState.plan.operation === "authorize"; text: "Grant writes only to this exact private CloudStick-Transfers workspace. This is separate from connecting. Protected storage stays read-only." }
+                Copy { Layout.fillWidth: true; visible: (root.viewState.plan.conflicts || []).length > 0; text: "Conflicting targets:\n" + (root.viewState.plan.conflicts || []).join("\n") }
+                Copy { Layout.fillWidth: true; visible: !!root.viewState.plan.requires_overwrite; text: "The listed existing targets will be replaced after verification. Another program may still change them. Choose Keep Both to avoid replacing them, or Skip to leave them unchanged."; color: root.shell.accent }
+                CheckBox {
+                    id: replacement; objectName: "filesOverwriteConsent"; Layout.fillWidth: true
+                    visible: !!root.viewState.plan.requires_overwrite
+                    contentItem: Copy { text: "I explicitly approve replacing the exact listed targets"; leftPadding: 40 }
+                    Accessible.name: "Explicitly approve listed replacements"
+                    onActiveFocusChanged: if (activeFocus) confirmScroll.contentY = Math.max(0, confirmScroll.contentHeight - confirmScroll.height)
+                }
+            }
+        }
+        footer: DialogButtonBox {
+            Action { objectName: "filesReject"; text: "Cancel"; DialogButtonBox.buttonRole: DialogButtonBox.ActionRole; onClicked: root.controller.dismissPlan() }
+            Action { objectName: "filesConfirm"; text: root.viewState.plan.operation === "authorize" ? "Grant exact workspace" : "Confirm operation"; DialogButtonBox.buttonRole: DialogButtonBox.ActionRole; enabled: !(root.viewState.plan.conflict === "ask" && (root.viewState.plan.conflicts || []).length > 0) && (!root.viewState.plan.requires_overwrite || replacement.checked); onClicked: root.controller.confirm(replacement.checked) }
+        }
+    }
+}

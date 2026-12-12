@@ -1,0 +1,12 @@
+{
+  "step": 137,
+  "baseline_commit": "8a206262e60d2bd48fd7f14b74581b33b9026938",
+  "new_tests": 9,
+  "root_controlled_policy_loader": true,
+  "systemd_worker_uses_independent_release_policy": true,
+  "local_ssh_host_identity_binding": true,
+  "production_policy_provisioned": false,
+  "privileged_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

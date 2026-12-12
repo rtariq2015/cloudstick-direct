@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "milestone": "Step 148A-Live",
+  "updated_at": "2026-12-10T02:04:48.669190Z",
+  "status": "ENROLLED_PRIVATE_ROUTE_QUALIFIED_LOCAL_ROUTE_UNAVAILABLE",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "verified_baseline": "6acf4aea50c3e9642e74a7b4f3e455b92fabf03f",
+  "application_baseline": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+  "scope": "Owner-authorized actual Pi registration and bounded read-only qualification. Latest explicit task-context refresh and add-Pi approval completed; no Pi changes requested.",
+  "local_readiness": {
+    "status": "ready_in_approved_task_context",
+    "existing_identity_count": 5,
+    "existing_agent_only": true,
+    "new_task_refresh_changed_global_or_persistent_configuration": false,
+    "earlier_saved_registration_recovery": "Historical owner-approved one-setting recovery retained below.",
+    "context_limit": "This task and the new refreshed-session GUI child only; no global inherited-shell repair claimed."
+  },
+  "existing_trust": {
+    "independently_existing_public_host_key_and_sha256_fingerprint_matched": true,
+    "unknown_key_automatically_trusted": false,
+    "strict_host_key_checking": true,
+    "batch_key_authentication": true,
+    "hostname_hardware_architecture_identity_checks": true,
+    "public_identifiers": "Omitted. Exact hostname, local/private endpoints, SSH username, public key and fingerprint remain private."
+  },
+  "registration": {
+    "started_at": "2026-12-10T01:46:30.578166+00:00",
+    "pi_connections_during_registration": 0,
+    "persistent_registry_backup_preserved": true,
+    "enrollment_used_existing_gui": true,
+    "already_registered": false,
+    "status": "ACTUAL_PI_REGISTERED",
+    "private_route_persisted": true,
+    "registry_permissions_verified": true,
+    "device_count": 1,
+    "finished_at": "2026-12-10T01:46:30.992528+00:00",
+    "display_alias": "CloudStick-Pi",
+    "registry": "Actual default laptop registry; no disposable fixture or direct database insertion.",
+    "gui_wizard_used": true,
+    "verified_local_and_private_routes_persisted": true,
+    "backup_preserved_privately": true,
+    "database_private_permissions": "0700 directory / 0600 database",
+    "plaintext_passwords_stored": false
+  },
+  "connection_tests": {
+    "current_requests": [
+      {
+        "phase": "identity",
+        "started_at": "2026-12-10T01:38:14.522880+00:00",
+        "finished_at": "2026-12-10T01:38:17.511224+00:00",
+        "ssh_exit": 0
+      },
+      {
+        "phase": "private_connection",
+        "started_at": "2026-12-10T01:49:00.038575+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:02.112173+00:00",
+        "ssh_exit": 0
+      },
+      {
+        "phase": "local_connection",
+        "started_at": "2026-12-10T01:49:02.233478+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:03.143269+00:00",
+        "ssh_exit": 255,
+        "classification": "CONNECTION_UNAVAILABLE"
+      },
+      {
+        "phase": "compatibility",
+        "started_at": "2026-12-10T01:49:03.233552+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:04.167138+00:00",
+        "ssh_exit": 0
+      },
+      {
+        "phase": "monitoring",
+        "started_at": "2026-12-10T01:49:04.321053+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:06.420680+00:00",
+        "ssh_exit": 0
+      },
+      {
+        "phase": "direct_comparison",
+        "started_at": "2026-12-10T01:49:06.489144+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:08.163686+00:00",
+        "ssh_exit": 0
+      },
+      {
+        "phase": "final_capture_monitor",
+        "started_at": "2026-12-10T01:53:02.509694+00:00",
+        "finished_at": "2026-12-10T01:53:04.685248+00:00",
+        "ssh_exit": 0
+      }
+    ],
+    "current_attempts": 7,
+    "current_successful_sessions": 6,
+    "current_failed_transport_attempts": 1,
+    "historical_failed_transport_attempts_retained": 2,
+    "cumulative_milestone_attempts": 9,
+    "cumulative_successful_sessions": 6,
+    "cumulative_failed_transports": 3,
+    "private_route": "CONNECTED with existing key authentication and pinned host identity.",
+    "local_route": "CONNECTION_UNAVAILABLE on one bounded explicit test; no identity/authentication failure established.",
+    "remaining_automatic_requests": 0,
+    "no_continuous_polling": true
+  },
+  "requested_qualification": {
+    "pi_identity_and_independent_trust_verification": "PASS",
+    "hostname_local_ip_private_ip_public_host_key_fingerprint": "Collected privately; no identifiers published.",
+    "manager_enrollment_and_route_registration": "PASS through existing actual GUI enrollment and persistent route APIs.",
+    "ssh_key_authentication": "PASS over private Tailscale.",
+    "local_wifi_route": "UNAVAILABLE; direct LAN transport failed, no repair attempted.",
+    "private_tailscale_route": "PASS",
+    "actual_devices_and_overview": "PASS with real backend subprocesses and validated real Pi data.",
+    "cpu_ram_storage_temperature_uptime_environment": "Collected; snapshots below.",
+    "website_usb_filen_refresh_guardian_maintenance_ssh_tailscale_status": "Eight ActiveStates collected and independently matched.",
+    "manager_vs_direct_measurement_accuracy": "UI and bars exact to validated report; stable totals/states match independent direct measurements, dynamic deltas disclosed.",
+    "light_and_dark_populated_live_screenshots": "Six actual privacy-reviewed renders."
+  },
+  "compatibility": {
+    "status": "EXISTING_INSTALLATION_REVIEW",
+    "checks": {
+      "supported_hardware": true,
+      "supported_architecture": true,
+      "supported_os_version": true,
+      "sufficient_storage": true,
+      "pi_account_matches": true,
+      "systemd_running": true,
+      "fresh_installation_candidate": false
+    },
+    "failed_checks": [
+      "fresh_installation_candidate"
+    ],
+    "usb_controller_available": true,
+    "installation_authorized": false,
+    "changes_performed": false
+  },
+  "measurements": {
+    "comparison_manager_snapshot": {
+      "request_window": {
+        "phase": "monitoring",
+        "started_at": "2026-12-10T01:49:04.321053+00:00",
+        "strict_trust_matches_independent_anchor": true,
+        "finished_at": "2026-12-10T01:49:06.420680+00:00",
+        "ssh_exit": 0
+      },
+      "data": {
+        "cpu_percent": 1.0,
+        "temperature_c": 40.2,
+        "memory_total": 435191808,
+        "memory_available": 201224192,
+        "storage_total": 62254190592,
+        "storage_available": 32929726464,
+        "uptime_seconds": 1629,
+        "boot_target": "graphical.target",
+        "services": {
+          "cloudstick-direct-ui.service": "active",
+          "cloudstick-filen-usb.service": "active",
+          "cloudstick-direct-refresh.timer": "active",
+          "cloudstick-guardian.timer": "active",
+          "cloudstick-maintenance.socket": "active",
+          "cloudstick-gadget.service": "active",
+          "tailscaled.service": "active",
+          "ssh.service": "active"
+        },
+        "memory_used_percent": 53.8,
+        "storage_used_percent": 47.1,
+        "status": "MONITORING_COMPLETE",
+        "changes_performed": false,
+        "connection_route": "tailscale",
+        "connection_attempts": [
+          {
+            "route": "tailscale",
+            "status": "MONITORING_COMPLETE"
+          }
+        ]
+      }
+    },
+    "direct_snapshot": {
+      "observed_started_at": "2026-12-10T01:49:07.452072+00:00",
+      "cpu_raw_before": [
+        649728,
+        605859
+      ],
+      "cpu_raw_after": [
+        649828,
+        605959
+      ],
+      "cpu_percent": 0.0,
+      "memory_total": 435191808,
+      "memory_available": 202350592,
+      "storage_total": 62254190592,
+      "storage_available": 32929726464,
+      "temperature_c": 41.318,
+      "uptime_seconds": 1632.2,
+      "boot_target": "graphical.target",
+      "services": {
+        "cloudstick-direct-ui.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "cloudstick-filen-usb.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "cloudstick-direct-refresh.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting"
+        },
+        "cloudstick-guardian.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting"
+        },
+        "cloudstick-maintenance.socket": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "listening"
+        },
+        "cloudstick-gadget.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "tailscaled.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "usb_controller_states": [
+        "configured"
+      ],
+      "observed_finished_at": "2026-12-10T01:49:08.118716+00:00"
+    },
+    "comparison": {
+      "ui_values_equal_validated_monitor_report": true,
+      "progress_bars_equal_percentages": true,
+      "memory_total_exact": true,
+      "storage_total_exact": true,
+      "available_memory_delta_bytes": 1126400,
+      "available_storage_delta_bytes": 0,
+      "temperature_delta_c": 1.118,
+      "cpu_sample_difference_percentage_points": -1.0,
+      "uptime_delta_seconds": 3.2,
+      "all_eight_unit_active_states_match": true,
+      "boot_target_matches": true,
+      "limits": "Separate observation windows: CPU, available memory, temperature and space may vary; not a same-instant calibration or application/service functional test."
+    },
+    "screenshot_manager_snapshot": {
+      "request_window": {
+        "phase": "final_capture_monitor",
+        "started_at": "2026-12-10T01:53:02.509694+00:00",
+        "finished_at": "2026-12-10T01:53:04.685248+00:00",
+        "ssh_exit": 0
+      },
+      "data": {
+        "cpu_percent": 1.0,
+        "temperature_c": 39.7,
+        "memory_total": 435191808,
+        "memory_available": 191250432,
+        "storage_total": 62254190592,
+        "storage_available": 32929722368,
+        "uptime_seconds": 1868,
+        "boot_target": "graphical.target",
+        "services": {
+          "cloudstick-direct-ui.service": "active",
+          "cloudstick-filen-usb.service": "active",
+          "cloudstick-direct-refresh.timer": "active",
+          "cloudstick-guardian.timer": "active",
+          "cloudstick-maintenance.socket": "active",
+          "cloudstick-gadget.service": "active",
+          "tailscaled.service": "active",
+          "ssh.service": "active"
+        },
+        "memory_used_percent": 56.1,
+        "storage_used_percent": 47.1,
+        "status": "MONITORING_COMPLETE",
+        "changes_performed": false,
+        "connection_route": "tailscale",
+        "connection_attempts": [
+          {
+            "route": "tailscale",
+            "status": "MONITORING_COMPLETE"
+          }
+        ]
+      }
+    },
+    "time_semantics": "Remote direct times and local request/receipt times are distinct; values are snapshots, not continuously current."
+  },
+  "validation": {
+    "real_backend_dispatch": true,
+    "mocked_network_or_fixtures": false,
+    "gui_enrollment_and_route_persistence_verified": true,
+    "ui_values_equal_validated_report": true,
+    "metric_bars_equal_validated_percentages": true,
+    "both_theme_switches_preserve_device_route_and_validated_values": true,
+    "current_application_tests_rerun": false,
+    "new_committed_tests": 0,
+    "reason": "No application, backend, resolver or test source changed. This step adds actual live qualification and reporting; existing full regression results remain historical.",
+    "historical_step148a": {
+      "commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+      "canonical_passed": 657,
+      "canonical_skipped": 1,
+      "new_tests": 38,
+      "additional_legacy_passed": 192,
+      "evidence": "MANAGER-DEVICE-INTEGRATION.json",
+      "scope": "Synthetic/local Step148A evidence only; not live qualification."
+    },
+    "source_hashes_unchanged_from_application_baseline": {
+      "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+      "installer/manager/compatibility.py": "043937aafdfe389bb4eb242ed636b22a68f4a1fa949b86f1d64ffb93c363e861",
+      "installer/manager/connection_routes.py": "8f0a591b17ce70682dd234fa543ce22eb609e24bf9d59ec75e79ae3eb2e00dac",
+      "installer/manager/dashboard.py": "e43d4f292afaceb87630a371dab2287a0ca1db34b72e25321074f6055834674a",
+      "installer/manager/dashboard_ui.py": "3e37cbb5211186e04663dae18f1accbd115596826c90ec5102f6fe1e12b24345",
+      "installer/manager/device_integration.py": "ee17947b664d3d14a9be2b86c470c99c89e8b7b083d5e0b0da3ce579f54d0839",
+      "installer/manager/device_registry.py": "917ee508e2acece89831a20128f06ff4739812154d572a87f494206ef82076a6",
+      "installer/manager/devices_ui.py": "410b5000c1156ed9fb4e73c74996a95cee0e3790cdb814439f76340ff532468a",
+      "installer/manager/discovery.py": "0b8a61fc7a053e165fbbaeef578d88e9e3d25e35915857d63afed153a7144426",
+      "installer/manager/icons.py": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab",
+      "installer/manager/package_receiver.py": "9850eca442f2a7a5da5c17835e067537cd68c1a4dfabcacad409bab3451cc82b",
+      "installer/manager/package_transfer.py": "017ea1e3953d0505ee7289bee4404f3738cf922c18c1236036a74f52ec96f589",
+      "installer/manager/remote_session.py": "e8fc038e31a0ea4c1c9557ff7e9422a2f92310e0fe6ead7fab805b7e73f6f79b",
+      "installer/manager/service_control.py": "60793519d67ca3334413682730e22ba1ab0111e038aa17d7bd8459f7ffc4e05a",
+      "installer/manager/session_cli.py": "f3eae5f589dddd4ad02f01508fd2ddc25193b467db84c3fc844073a6539639c5",
+      "installer/manager/ssh_connection.py": "3f0740d2e627e245824f71405e360d8a088eec212f0de0114a1844855a6c2223",
+      "installer/manager/system_monitor.py": "eaa4f163ff4da1f7cf5bec2d4075d6ddca43f1fd75861c8f432ed975f983ecc0",
+      "installer/manager/test_compatibility.py": "72bd683b51ddeedae403f06ccd8d3cf51d7fc5465f090c9b5791813de6cb0788",
+      "installer/manager/test_connection_routes.py": "aad2f68bca16b54b0c91addddfeee2447a816c2f667efb4a6ccdbd5809de3061",
+      "installer/manager/test_dashboard.py": "e6569b08281222ac230e543bd99eead7294e9608f5e996bfadd707e9be40a203",
+      "installer/manager/test_dashboard_layout.py": "b2bd853061c273e36fcc6e21e33714932fb4315b48f09dd3977c75f4cbc68299",
+      "installer/manager/test_dashboard_refinement.py": "3def889f946581ec648d49bf1a743d768760e66762c48b6c7fa877bb0bbe9d3d",
+      "installer/manager/test_device_integration.py": "14e4c30cf825efa09dcef4309f845358e74c6b7fcb0261ae713884be5a1ab5fc",
+      "installer/manager/test_device_registry.py": "245ad6562c5274d31e01ca42276599b8f18760d1f5b89706187465f9790b1a0f",
+      "installer/manager/test_discovery.py": "e94261eb2905b96bbefb9a049566bb75e4b0af60dd94c6a6a6a9063af153d92e",
+      "installer/manager/test_package_transfer.py": "7e46d381e17b20722a3ddd25cc07b41d758039f83c3a6c1ec226928825ea8642",
+      "installer/manager/test_remote_session.py": "98fc3af1f8ccca6b965d6b7f7239f824f3ab52da46975fe0bd5960a140792b64",
+      "installer/manager/test_service_control.py": "7661755a264ec6b6f3080fecf71ecb1503fe0b000d8ef7f13e3687dcaa23d582",
+      "installer/manager/test_ssh_connection.py": "9cdd2456413ffb44e6f85d2fdcb2939f49321e53f4512a99c0c2f95ea1ed5582",
+      "installer/manager/test_system_monitor.py": "011250621c80e6c14930740d304c1a9b8bd97e415580e105344c3487efd265ac",
+      "tools/ssh_context.py": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27"
+    },
+    "report_checks": "PASS: status renderer, exact current/historical receipts/counts, 15-path manifest, 31 unchanged source pins, staged whitespace/diff, private identity matching and six PNG metadata checks. Independent actual-live evidence/source boundary, actual visual and public privacy/report accuracy PASS.",
+    "capture_correction": {
+      "used": 1,
+      "limit": 2,
+      "scope": "Private capture annotation moved from header to footer; source and readings unchanged, one final monitor within six post-identity requests."
+    }
+  },
+  "issues": [
+    {
+      "id": "LIVE-LAN-01",
+      "status": "UNRESOLVED",
+      "finding": "The explicit direct LAN transport remains unavailable. Private Tailscale connectivity and authentication now work; the previous broad connectivity blocker is resolved for that route."
+    },
+    {
+      "id": "LIVE-UI-UNIT-01",
+      "status": "NONBLOCKING_PRESENTATION_LIMIT",
+      "finding": "UI maps active units to Running. Direct substates distinguish waiting timers, listening socket and exited oneshot; raw ActiveState is accurate."
+    }
+  ],
+  "corrections": [
+    {
+      "component": "Task-local laptop caller context",
+      "owner_approved": true,
+      "change": "Use the already-approved existing desktop agent in this task and GUI child only. No key add/unlock or global setting change."
+    }
+  ],
+  "independent_review": {
+    "status": "PASS",
+    "live_evidence_and_source_boundary": "PASS_WITH_SUPPLIED_EVIDENCE_LIMITS",
+    "actual_visual": "PASS_ALL_SIX_ACTUAL_PNGS_PERSONALLY_VIEWED",
+    "public_privacy_and_report_accuracy": "PASS",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "sandbox": "read-only",
+    "approval_policy": "never",
+    "isolated": true,
+    "web_apps_plugins_hooks_browser_computer_nested_agents": "disabled",
+    "started_at": "2026-12-10T02:00:37.398257+00:00",
+    "finished_at": "2026-12-10T02:03:36.898475+00:00",
+    "actual_exit_code": 0,
+    "reviewed_application_source": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+    "reviewed_candidate_manifest_sha256": "1f91ababebc4d438aea09fe78ea172513a10318fcf0849930595b1810c5c7a0c",
+    "public_paths_verified": 15,
+    "unchanged_source_pins_verified": 31,
+    "actual_images_viewed": 6,
+    "blocking_findings": [],
+    "required_corrections": [],
+    "attempt": 1,
+    "limits": "Reviewer inspected sanitized receipts, original-execution harness boundaries, source and actual PNGs; no independent new target observation or private trust-material inspection. No new cryptographic anchor, continuous-health, deployed-source, application-functional, broader hardware or release acceptance.",
+    "post_review_changes": "Review receipt, completed checks and final handoff fields only. Actual qualification facts, all six PNGs and 31 source pins unchanged; old review/correction counters preserved."
+  },
+  "screenshots": {
+    "actual_live_captures": 6,
+    "capture_environment": "Existing real Tk app, authenticated private Xvfb, actual SSH monitoring responses; no new dependencies.",
+    "redaction": "Display-only address, SSH username and host-key/fingerprint fields replaced. Metric values, unit states, timestamps and registered route unchanged.",
+    "items": [
+      {
+        "path": "docs/screenshots/step-148a-live/light-overview.png",
+        "sha256": "b85e67671c32ee94e210c2d0f4af7487e755d6fa8e5345c5e1da6862bb25cb39",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:05.048651+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      },
+      {
+        "path": "docs/screenshots/step-148a-live/light-services.png",
+        "sha256": "e1428eb3306685fa158e66f664e8b17703fb7606bb71c919f6fb44e75bd1acbe",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:05.259094+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      },
+      {
+        "path": "docs/screenshots/step-148a-live/light-devices.png",
+        "sha256": "5385326e7a8771da9ec8f1279f4c152b4f0477d8603a7bab1149fa76dc21fce5",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:05.477224+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      },
+      {
+        "path": "docs/screenshots/step-148a-live/dark-overview.png",
+        "sha256": "bd03648b55b74c32c64f293045c74ee7440aeae3ec883dd3d939f1c2af2d3f41",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:05.712055+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      },
+      {
+        "path": "docs/screenshots/step-148a-live/dark-services.png",
+        "sha256": "113fa04bc6b637759688d0a47fe2554a0212d70a632321c89b8351a4a69fb474",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:05.927288+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      },
+      {
+        "path": "docs/screenshots/step-148a-live/dark-devices.png",
+        "sha256": "28bb4d9e9e3931580948381beda7bb9013803252b1fa5bea023cae57866a446c",
+        "width": 1440,
+        "height": 1000,
+        "captured_at": "2026-12-10T01:53:06.144905+00:00",
+        "real_pi_data": true,
+        "redactions": "Display identifiers only; no metric/service values changed."
+      }
+    ],
+    "gallery": "screenshots/step-148a-live/README.md"
+  },
+  "scope_guards": {
+    "pi_connection_attempts": 9,
+    "pi_ssh_sessions_established": 6,
+    "pi_read_only_commands_executed": 6,
+    "pi_configuration_or_user_files_modified": false,
+    "pi_mutating_commands_requested": false,
+    "sudo_used": false,
+    "software_installed": false,
+    "services_restarted": false,
+    "keys_added_or_unlocked": false,
+    "new_task_ssh_auth_configuration_or_network_settings_changed": false,
+    "patient_qa_or_credential_contents_accessed": false,
+    "application_registry_changed": true,
+    "manager_source_changed": false,
+    "main_merged": false,
+    "step148b_started": false
+  },
+  "visible_desktop": {
+    "status": "VISIBLE_MANAGER_READY",
+    "registered_devices": 1,
+    "automatic_remote_requests": 0,
+    "pi_changes": false,
+    "started_at": "2026-12-10T01:57:09.837379+00:00"
+  },
+  "limitations": [
+    "Successful bounded read-only qualification over private Tailscale; the current direct LAN route is unavailable. Its Pi-side cause is unproven.",
+    "Measurements are dated snapshots. No continuous remote polling, background collector or current-health guarantee.",
+    "Separate direct comparison windows permit CPU, available RAM, storage, temperature and uptime variation; not a same-instant calibration.",
+    "System storage describes the root filesystem, not virtual USB capacity.",
+    "All eight ActiveState values matched direct systemctl measurements. Generic UI Running means active unit: timers were waiting, socket listening and USB oneshot exited.",
+    "Unit state is not functional verification of website, backup, scanner, USB transfer, guardian recovery or maintenance jobs.",
+    "Compatibility identifies an existing supported installation requiring review; it grants no installation or upgrade authority.",
+    "The Pi was not changed by requested commands. Ordinary SSH authentication/accounting may be recorded by the existing OS; read-only does not mean a bit-for-bit immutable disk.",
+    "No deployed application-source hashes were collected; successful device identity and readings do not prove deployed Git equivalence.",
+    "Screenshots are actual authenticated-Xvfb application renders with real Pi readings and display-only identifier redactions; no synthetic data or AI images.",
+    "The normal desktop window was reopened with the approved task-local existing-agent context and no automatic remote request. New unrelated sessions may require existing-agent readiness again."
+  ],
+  "next_action": "Step148A-Live complete with private-route qualification and LAN limitation. Use the refreshed-session Manager window, select CloudStick-Pi and tailscale, and explicitly Refresh status when needed. No Step148B or further automatic Pi requests.",
+  "launch_command": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py",
+  "launch_requirement": "Use an existing authenticated laptop desktop with a ready approved SSH-agent context. The refreshed-session window is already open with that task context; no password collection or bypass.",
+  "publication": {
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+    "identity_semantics": "Containing publication commit and exact-head check receipts are recorded in Git history and PR metadata after push; no self-referential commit required."
+  },
+  "historical_phases": [
+    {
+      "updated_at": "2026-12-09T22:36:49.682523Z",
+      "status": "BLOCKED_BEFORE_PI_CONNECTION",
+      "local_readiness": {
+        "command": "python3 -B tools/ssh_context.py --check",
+        "command_exit": 1,
+        "allowlisted_result": {
+          "status": "unavailable"
+        },
+        "resolver_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+        "inherited_agent_variable_present": false,
+        "existing_user_manager_registration_present": true,
+        "registered_socket_metadata": "Owned socket with private owned parent and directory ancestors; no symlink ancestor observed.",
+        "user_bus_local_connect": "succeeded",
+        "registered_agent_local_connect": {
+          "result": "ConnectionRefusedError",
+          "errno": 111,
+          "symbol": "ECONNREFUSED",
+          "protocol_data_sent": false
+        },
+        "interpretation": "The registered agent endpoint is not accepting connections. A socket file and historical successful SSH receipt do not establish current usable authentication.",
+        "loaded_identities": "not queried after context rejection",
+        "private_paths_or_identifiers_published": false,
+        "observation_time": "Collected during this run before report preparation; individual diagnostic UTC times were not instrumented. updated_at is report time, not a Pi measurement time."
+      },
+      "independent_review": {
+        "status": "PASS",
+        "scope": "Sanitized blocked-report accuracy and privacy only; no live, code, visual or hardware acceptance",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "sandbox": "read-only",
+        "approval_policy": "never",
+        "integrations_web_search_and_nested_agents": "disabled",
+        "actual_exit_code": 0,
+        "started_at": "2026-12-09T22:37:54.016774+00:00",
+        "finished_at": "2026-12-09T22:38:27.470400+00:00",
+        "reviewed_report_manifest_sha256": "3fc8ea5a7db1b234afb0899760369993068342960cf244173fd1e6cbf8c5e541",
+        "blocking_findings": [],
+        "required_corrections": [],
+        "post_review_reporting_changes": "Only this review receipt and an explicit non-instrumented observation-time qualifier were added; qualification facts unchanged."
+      }
+    },
+    {
+      "updated_at": "2026-12-09T22:58:51.613561Z",
+      "status": "BLOCKED_NETWORK_UNREACHABLE",
+      "scope": "Owner-authorized real-device enrollment and bounded read-only qualification. Laptop agent context recovered with explicit approval; two distinct transport failures prevented SSH sessions, enrollment and measurement. Further target calls stopped.",
+      "local_readiness": {
+        "command": "python3 -B tools/ssh_context.py --check",
+        "command_exit": 0,
+        "allowlisted_result": {
+          "identity_count": 5,
+          "source": "user_manager",
+          "status": "ready"
+        },
+        "verified_at": "2026-12-09T22:51:15.684619+00:00",
+        "resolver_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+        "recovery": "Owner explicitly approved switching the saved laptop context to its already-running standard desktop agent. Backed-up single user-manager SSH_AUTH_SOCK value updated and verified. No agent/service start or restart, key addition/unlock, SSH configuration change, password handling or Pi operation.",
+        "registration_backup_preserved_privately": true,
+        "private_paths_or_identifiers_published": false,
+        "qualification_limit": "Loaded local identities and ready context do not establish successful Pi authentication."
+      },
+      "connection_tests": [
+        {
+          "route": "private_tailscale",
+          "started_at": "2026-12-09T22:54:08.122950+00:00",
+          "finished_at": "2026-12-09T22:54:18.140327+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "connect_timeout",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false
+        },
+        {
+          "route": "previously_configured_local_address",
+          "started_at": "2026-12-09T22:56:27.945514+00:00",
+          "finished_at": "2026-12-09T22:56:31.016249+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "no_route_to_host",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false,
+          "interface_type_limit": "Current Pi Wi-Fi/Ethernet interface could not be verified."
+        }
+      ],
+      "independent_review": {
+        "status": "BLOCKED_BEFORE_COORDINATOR_COPY_CORRECTION",
+        "scope": "Updated report accuracy/privacy only; no code, live, actual visual or hardware acceptance.",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "sandbox": "read-only",
+        "approval_policy": "never",
+        "integrations_and_nested_agents": "disabled",
+        "started_at": "2026-12-09T22:59:39.528348+00:00",
+        "finished_at": "2026-12-09T23:00:07.469977+00:00",
+        "actual_exit_code": 0,
+        "reviewed_manifest_sha256": "ede999259245560967c2d7757a1a63e7b66589b6a5ffecfdb8ff3e0ac6a86b16",
+        "findings": [
+          "Current scope still said stopped at agent readiness.",
+          "Current screenshot reason still said before contact.",
+          "Current status deployed-equivalence sentence still said no target contact."
+        ],
+        "privacy_result": "No new-public private endpoint, identity, key/fingerprint, credential or socket path found; eight path/hash identities matched.",
+        "coordinator_resolution": {
+          "status": "THREE_EXACT_STALE_STATEMENTS_CORRECTED",
+          "corrective_attempt": 1,
+          "maximum_per_issue": 2,
+          "method": "Only the three identified current strings corrected to two failed transports, zero sessions/remote commands, and no deployed equivalence; dated original phase preserved. Review receipt recorded.",
+          "independent_reacceptance_claimed": false,
+          "further_review_launched": false
+        },
+        "publication_disposition": "Owner-authorized factual reporting update after exact nonfunctional copy corrections; formal BLOCKED verdict retained. Existing reporting-only rule does not require a repetitive review cycle. No final independent acceptance or live qualification claimed."
+      },
+      "issues": [
+        {
+          "id": "LIVE-AUTH-01",
+          "status": "RESOLVED_LOCAL_CONTEXT_ONLY",
+          "category": "Stale laptop agent registration",
+          "owner_approved_recovery": true,
+          "manager_defect_established": false
+        },
+        {
+          "id": "LIVE-NET-01",
+          "status": "BLOCKED",
+          "category": "Both authorized device routes unreachable before SSH authentication",
+          "manager_defect_established": false,
+          "remote_authentication_failure_established": false,
+          "connection_attempts": 2,
+          "attempt_budget_exhausted": true
+        }
+      ],
+      "next_action": "Owner checks that the Pi is powered and connected to its expected network. Stop target calls after the two distinct failed routes; do not restart services, change networking, unlock/add keys or repeat requests automatically. Resume requires a confirmed state change and a newly bounded attempt allowance; prior failures remain recorded."
+    },
+    {
+      "schema_version": 1,
+      "milestone": "148A-Live",
+      "updated_at": "2026-12-09T23:12:25.221023Z",
+      "status": "BLOCKED_TARGET_UNREACHABLE_DIAGNOSED",
+      "repository": "rtariq2015/cloudstick-direct",
+      "branch": "rtariq2015/cloudstick-direct-manager",
+      "verified_baseline": "8454e7bd2476fa9015e31ddef70a612770dc3dfa",
+      "scope": "One explicitly owner-authorized additional bounded connectivity investigation, performed before any repeated SSH command. Local readiness/trust/routes were checked and network path probes failed. No new viable endpoint or SSH session was obtained; original read-only enrollment and monitoring remain unperformed.",
+      "local_readiness": {
+        "command": "python3 -B tools/ssh_context.py --check",
+        "command_exit": 0,
+        "allowlisted_result": {
+          "identity_count": 5,
+          "source": "user_manager",
+          "status": "ready"
+        },
+        "verified_at": "2026-12-09T22:51:15.684619+00:00",
+        "resolver_sha256": "d4e1c2027d532ed192c79dde4679a8539fcf9b12358e13812c1f729bac78cd27",
+        "recovery": "Owner explicitly approved switching the saved laptop context to its already-running standard desktop agent. Backed-up single user-manager SSH_AUTH_SOCK value updated and verified. No agent/service start or restart, key addition/unlock, SSH configuration change, password handling or Pi operation.",
+        "registration_backup_preserved_privately": true,
+        "private_paths_or_identifiers_published": false,
+        "qualification_limit": "Loaded local identities and ready context do not establish successful Pi authentication.",
+        "latest_observation": {
+          "result": {
+            "status": "ready",
+            "source": "user_manager",
+            "identity_count": 5
+          },
+          "time_semantics": "Observed in this collection before network commands; individual readiness UTC not instrumented. Collection recorded at 2026-12-09T23:07:24.579241+00:00"
+        }
+      },
+      "requested_qualification": {
+        "pi_identity_and_independent_trust_verification": "Existing trust anchors verified locally; current remote identity not verified.",
+        "hostname_local_ip_private_ip_public_host_key_fingerprint": "NOT_COLLECTED",
+        "manager_enrollment_and_route_registration": "NOT_PERFORMED",
+        "ssh_key_authentication": "NOT_REACHED: agent ready, target network paths unavailable.",
+        "local_wifi_route": "Recorded address has valid laptop on-link route but FAILED neighbor resolution and no ICMP response; current Pi interface/address not verified.",
+        "private_tailscale_route": "Local client Running/online; recorded Pi peer offline with unchanged address; one Tailscale-level probe timed out.",
+        "actual_devices_and_overview": "NOT_QUALIFIED",
+        "cpu_ram_storage_temperature_uptime_environment": "NOT_MEASURED",
+        "website_usb_filen_refresh_guardian_maintenance_ssh_tailscale_status": "NOT_COLLECTED",
+        "manager_vs_direct_measurement_accuracy": "NOT_ASSESSED",
+        "light_and_dark_populated_live_screenshots": "NOT_CAPTURED"
+      },
+      "issues": [
+        {
+          "id": "LIVE-AUTH-01",
+          "status": "RESOLVED_LOCAL_CONTEXT_ONLY",
+          "manager_defect_established": false
+        },
+        {
+          "id": "LIVE-NET-01",
+          "status": "NETWORK_REACHABILITY_BLOCKER_CONFIRMED",
+          "manager_defect_established": false,
+          "pi_authentication_failure_established": false,
+          "previous_failed_ssh_attempts": 2,
+          "additional_ssh_attempts": 0,
+          "pi_side_root_cause": "UNPROVEN"
+        }
+      ],
+      "corrections": [
+        {
+          "component": "laptop session metadata only",
+          "owner_approved": true,
+          "change": "One backed-up user-manager agent registration value",
+          "result": "ready",
+          "manager_source_changed": false
+        }
+      ],
+      "validation": {
+        "current_application_tests_rerun": false,
+        "reason": "Reporting-only changes; application, resolver, tests and backend unchanged. No source defect established, no live measurement or new regression pass claimed.",
+        "historical_step148a": {
+          "commit": "b8f478b2581f6dccad0dfe4ea24ba78f22e2d0dd",
+          "canonical_passed": 657,
+          "canonical_skipped": 1,
+          "new_tests": 38,
+          "additional_legacy_passed": 192,
+          "evidence": "MANAGER-DEVICE-INTEGRATION.json",
+          "scope": "Synthetic/local Step148A evidence only; not live qualification."
+        },
+        "report_checks": "Renderer, exact current/historical observation consistency, eight-path manifest, whitespace and coordinator privacy checks passed. Initial diagnostic-causality/privacy review PASS; historical-copy finding corrected1/2. Confirmation incomplete due reviewer path transcription error; no independent reacceptance or additional loop claimed. No new application tests for unchanged source."
+      },
+      "independent_review": {
+        "diagnostic_evidence_causality": "PASS",
+        "privacy": "PASS",
+        "report_accuracy_before_correction": "BLOCKED",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox": "read-only",
+        "approval_policy": "never",
+        "integrations_and_nested_agents": "disabled",
+        "started_at": "2026-12-09T23:13:43.203972+00:00",
+        "finished_at": "2026-12-09T23:15:20.763861+00:00",
+        "actual_exit_code": 0,
+        "reviewed_manifest_sha256": "ab3e5d90dd89d1899202320616fbbbce9fb02d417d926830f1931c07236554f0",
+        "finding": "Historical22:58 phase acquired current23:07 latest_observation through shared draft data; remove only that historical field.",
+        "coordinator_correction": {
+          "attempt": 1,
+          "limit": 2,
+          "historical_field_removed": true,
+          "current_observation_retained": true,
+          "formal_original_verdict_retained": true
+        },
+        "confirmation": {
+          "status": "INCOMPLETE_REVIEWER_WRONG_EVIDENCE_PATH",
+          "formal_report_accuracy_verdict": "BLOCKED",
+          "formal_privacy_verdict": "BLOCKED_NOT_ASSESSABLE",
+          "model": "gpt-6-luna",
+          "effort": "low",
+          "sandbox": "read-only",
+          "approval_policy": "never",
+          "started_at": "2026-12-09T23:17:25.255496+00:00",
+          "finished_at": "2026-12-09T23:17:43.065261+00:00",
+          "actual_exit_code": 0,
+          "cause": "Reviewer omitted the date suffix from the supplied evidence-directory path and stopped on missing-directory error without inspecting the exact supplied manifests/report.",
+          "source_reporting_or_privacy_defect_established": false,
+          "independent_reacceptance_claimed": false,
+          "third_review_launched": false
+        },
+        "scope": "New authorized diagnostic evidence and sanitized report only; no code, hardware, actual visual or live dashboard acceptance.",
+        "coordinator_final_verification": {
+          "correct_supplied_evidence_directory_exists": true,
+          "eight_corrected_manifest_hashes_verified": true,
+          "historical_current_time_field_absent": true,
+          "current_observation_retained_and_matches_sanitized_evidence": true,
+          "source_tests_registry_unchanged": true,
+          "privacy_checked_against_private_endpoint_key_and_fingerprint_values": true,
+          "limits": "Initial causal/privacy PASS retains its reviewed scope. Initial report accuracy BLOCKED and incomplete confirmation remain disclosed; no final independent report acceptance or live qualification claimed."
+        }
+      },
+      "screenshots": {
+        "actual_live_captures": 0,
+        "reason": "No successful SSH session or populated live dashboard. No synthetic or AI-generated image substituted for actual device evidence."
+      },
+      "scope_guards": {
+        "pi_connection_attempts": 2,
+        "pi_ssh_sessions_established": 0,
+        "pi_commands_executed": 0,
+        "pi_configuration_or_user_files_modified": false,
+        "sudo_used": false,
+        "software_installed": false,
+        "services_restarted": false,
+        "keys_added_or_unlocked": false,
+        "ssh_keys_auth_configuration_or_network_settings_changed": false,
+        "owner_approved_laptop_agent_registration_changed": true,
+        "patient_qa_or_credential_contents_accessed": false,
+        "application_registry_changed": false,
+        "manager_source_changed": false,
+        "main_merged": false,
+        "step148b_started": false,
+        "additional_investigation_ssh_attempts": 0,
+        "current_target_network_probes": 2,
+        "current_auth_agent_or_configuration_changes": false
+      },
+      "next_action": "Obtain a current endpoint or Pi-local/router observation as described in recommended_correction. No further automatic probes against the unchanged unreachable routes. The one newly authorized initial SSH attempt was not consumed; existing identity verification remains mandatory. No Step148B.",
+      "publication": {
+        "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+        "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+        "identity_semantics": "Containing publication commit and exact-head check receipts are recorded in Git history and PR metadata after push; no self-referential commit required."
+      },
+      "connection_tests": [
+        {
+          "route": "private_tailscale",
+          "started_at": "2026-12-09T22:54:08.122950+00:00",
+          "finished_at": "2026-12-09T22:54:18.140327+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "connect_timeout",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false
+        },
+        {
+          "route": "previously_configured_local_address",
+          "started_at": "2026-12-09T22:56:27.945514+00:00",
+          "finished_at": "2026-12-09T22:56:31.016249+00:00",
+          "ssh_exit": 255,
+          "status": "CONNECTION_UNAVAILABLE",
+          "reason": "no_route_to_host",
+          "stdout_bytes": 0,
+          "ssh_session_established": false,
+          "remote_commands_executed": 0,
+          "automatic_retry": false,
+          "interface_type_limit": "Current Pi Wi-Fi/Ethernet interface could not be verified."
+        }
+      ],
+      "existing_trust": {
+        "same_ed25519_anchor_located_for_both_route_references": true,
+        "source": "Previously established local trusted SSH records; existing alias and separately configured local route. No scan or unknown-key acceptance.",
+        "current_server_host_key_collected_or_verified": false,
+        "reason": "Both requests failed before an SSH session."
+      },
+      "private_route_discovery": {
+        "method": "Existing local Tailscale daemon status only; no configuration change",
+        "matching_peer_records": 1,
+        "peer_reported_online": false,
+        "time_semantics": "Read during this run before the private-route attempt; individual daemon-query UTC time was not instrumented. This is not a current authenticated Pi measurement.",
+        "record_semantics": "Historical local daemon lookup before the prior private-route SSH attempt; fresh observations are in additional_connectivity_investigation.observations.tailscale_status."
+      },
+      "additional_connectivity_investigation": {
+        "owner_authorization": "Owner confirmed Pi power/normal network and explicitly authorized one additional read-only investigation after commit8454e7bd2476fa9015e31ddef70a612770dc3dfa.",
+        "authorization_time_semantics": "Owner chat authorization; recorded privately before diagnostic effects.",
+        "prior_failed_ssh_operations_preserved": 2,
+        "new_ssh_attempt_allowance": 1,
+        "new_ssh_attempts_used": 0,
+        "why_ssh_was_not_repeated": "Fresh specific-target network checks still failed and no replacement address was discovered. Repeating the same SSH commands would not test a newly viable route.",
+        "observations": {
+          "laptop_ssh_agent": {
+            "result": {
+              "status": "ready",
+              "source": "user_manager",
+              "identity_count": 5
+            },
+            "time_semantics": "Observed in this collection before network commands; individual readiness UTC not instrumented. Collection recorded at 2026-12-09T23:07:24.579241+00:00"
+          },
+          "trusted_ssh_configuration": {
+            "old_standard_client_reference_retained": true,
+            "private_and_local_records_match_existing_ed25519_anchor": true,
+            "unknown_host_auto_trust": false,
+            "identity_agent_override_in_user_config": false,
+            "current_server_key_verified": false,
+            "observation_window": {
+              "started_at": "2026-12-09T23:07:19.572431+00:00",
+              "finished_at": "2026-12-09T23:07:19.578498+00:00"
+            }
+          },
+          "tailscale_status": {
+            "observed_at": "2026-12-09T23:07:19.574217+00:00",
+            "backend_state": "Running",
+            "laptop_reported_online": true,
+            "matching_record_count": 1,
+            "recorded_pi_peer_reported_online": false,
+            "recorded_private_address_changed": false,
+            "peer_key_expiry_in_future": true,
+            "last_seen_age_greater_than_six_hours_at_query": true,
+            "limits": "Existing local daemon/network-map observation, not authenticated current Pi state. The peer address in this record is unchanged; another unknown device identity is not substituted."
+          },
+          "hostname_resolution": {
+            "bare_name_observed_at": "2026-12-09T23:07:19.575069+00:00",
+            "bare_name_resolves_to_same_private_record": true,
+            "specific_local_hostname_lookup": "No result within five-second bound via NSS; dedicated Avahi resolver also timed out.",
+            "local_avahi_daemon_active": true,
+            "dedicated_lookup_started_at": "2026-12-09T23:08:35.655726+00:00",
+            "dedicated_lookup_finished_at": "2026-12-09T23:08:40.661495+00:00",
+            "current_local_address_discovered": false,
+            "local_address_change_confirmed": false,
+            "limits": "Timeout does not prove absence of a hostname advertisement or establish a new address."
+          },
+          "local_route": {
+            "observed_at": "2026-12-09T23:07:19.570517+00:00",
+            "route_exists": true,
+            "route_is_on_link_without_gateway": true,
+            "recorded_lan_address_on_laptop_active_wireless_subnet": true,
+            "neighbor_state": "FAILED",
+            "neighbor_observed_at": "2026-12-09T23:07:19.572228+00:00",
+            "interpretation": "The laptop has an on-link route, but neighbor resolution for the recorded Pi address failed. This explains the earlier no-route-to-host transport error without establishing the Pi-side cause."
+          },
+          "private_route": {
+            "observed_at": "2026-12-09T23:07:19.572410+00:00",
+            "route_exists_via_tailscale_interface": true
+          },
+          "bounded_network_probes": {
+            "tailscale_tsmp": {
+              "started_at": "2026-12-09T23:08:35.655049+00:00",
+              "finished_at": "2026-12-09T23:08:38.669213+00:00",
+              "exit": 1,
+              "response_received": false,
+              "timeout": true,
+              "peer_offline_reported": false
+            },
+            "local_icmp": {
+              "started_at": "2026-12-09T23:08:35.655275+00:00",
+              "finished_at": "2026-12-09T23:08:37.659299+00:00",
+              "exit": 1,
+              "response_received": false,
+              "host_unreachable": false,
+              "packet_loss_reported": true
+            },
+            "limits": "One Tailscale-level probe and one ICMP probe; no SSH session, remote command, configuration change or continuous polling."
+          }
+        },
+        "proven_failure_layer": "Target reachability before SSH authentication: local neighbor resolution fails; private peer is reported offline and bounded Tailscale-level probe times out.",
+        "underlying_cause_limit": "Cannot distinguish a changed LAN address, network isolation, Pi wireless/link state, or Pi Tailscale client condition without a current router/Pi-local observation. Owner power/network confirmation is retained as owner-reported evidence; the diagnostics do not prove the Pi is powered off.",
+        "address_change_assessment": {
+          "existing_private_record_address_unchanged": true,
+          "hostname_still_resolves_same_private_record": true,
+          "new_local_address_found": false,
+          "lan_dhcp_address_change": "UNCONFIRMED"
+        },
+        "recommended_correction": "Obtain the current Pi LAN address from the existing router connected-device/DHCP list or a currently working phone SSH connection. Retain the existing host-key anchor when checking a new endpoint. If the recorded address is still current, obtain read-only Pi-local/router evidence about link availability and Tailscale state before proposing any network or service repair. No SSH key change, restart or installation is indicated by the current evidence.",
+        "network_changes": false,
+        "sudo": false,
+        "new_software": false,
+        "pi_remote_commands": 0,
+        "procedure_deviation": {
+          "planned_hostname_query_invocations": 2,
+          "actual_hostname_query_invocations": 3,
+          "details": "Bare-name NSS, local-name NSS and local-name dedicated Avahi queries were made for two target names. Each invocation was bounded to five seconds. The coordinator internal plan allowed two invocations; this count was exceeded by one. No further query, SSH request or configuration change followed. The owner authorized the bounded read-only investigation without a command-count specification.",
+          "further_probe_actions_stopped": true
+        }
+      },
+      "connection_tests_semantics": "The two SSH entries are retained prior failures from commit8454e7bd2476fa9015e31ddef70a612770dc3dfa. This additional investigation added network diagnostics only and used zero new SSH attempts."
+    }
+  ]
+}

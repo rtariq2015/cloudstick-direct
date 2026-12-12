@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "milestone": "147B",
+  "updated_at": "2026-12-09T20:34:46.266705Z",
+  "status": "REVIEWED_IMPLEMENTATION_CANDIDATE_REFERENCE_COMPARISON_PENDING",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "verified_baseline": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+  "previous_reviewed_ui_commit": "334b202f688fd78e8a2e1b01afa4124cd26cc431",
+  "initial_workspace": "Clean; local and GitHub branch both exactly matched verified baseline.",
+  "scope": "Presentation and local appearance preferences only. No backend capability or operational device change.",
+  "framework": {
+    "selected": "Existing Tkinter/ttk",
+    "reason": "Shared tokenized surfaces, native controls and vector icons provide both themes without replacing the tested controller.",
+    "pyside6": "Not installed or migrated; no additional dependency approved or needed for this candidate.",
+    "runtime_dependencies_added": []
+  },
+  "features": [
+    "Central Light/Dark tokens; Follow system checks existing GNOME preference at startup, selection and focus regain.",
+    "Atomic private appearance-only persistence in the manager registry directory; failed saves are visible.",
+    "In-place theme changes preserve device, route, valid readings, service rows, page and in-flight request.",
+    "Collapsible ten-section vector navigation with hover/focus tooltips, Tab/arrows and independently scrolling regions.",
+    "Responsive metric cards, accurate utilization bars, temperature, explicit root/system storage, device/route and local refresh receipt.",
+    "Managed-device, system-information and service panels use existing validated report/registry data; service text retains exact raw state plus human health label.",
+    "Clear secondary actions, larger supporting text, compact connection controls and proportioned lower panels.",
+    "Unsupported history/activity and future management actions remain explicit unavailable states."
+  ],
+  "validation": {
+    "results": {
+      "canonical": {
+        "cases": 620,
+        "passed": 619,
+        "skipped": 1,
+        "exit_code": 0,
+        "all_optional_groups_executed": true
+      },
+      "legacy": {
+        "modules": 22,
+        "cases": 192,
+        "all_exit_zero": true
+      },
+      "new_tests": 25,
+      "post_header_gui": {
+        "cases": 55,
+        "passed": 55,
+        "exit_code": 0
+      }
+    },
+    "baseline_existing_runtime_cases": 595,
+    "canonical_command": "CLOUDSTICK_REQUIRE_FULL=1 bash installer/setup/test_all.sh (child umask077)",
+    "count_semantics": "25 new tests are included in620 canonical cases, not added again. Final55-case actual Tk run confirms the subsequent full-header label/assertion change.",
+    "post_header_command": "xvfb-run -a -s \"-screen 0 1600x1200x24\" python3 -B -m unittest test_dashboard_refinement test_dashboard_layout test_dashboard -v (PYTHONPATH=installer/manager)",
+    "only_skip": "Expected root-only disposable provisioning fixture; no sudo used.",
+    "additional_legacy": "192 passes across22 modules; unchanged backend/legacy inputs retained after UI-only review fixes.",
+    "tooling": "Identical-source successful Step147 tooling evidence reused:16 distinct cases plus17 property subtests. No setup/download repeated.",
+    "shellcheck": "Zero findings in changed test runner.",
+    "bats": "Nine existing synthetic contracts passed.",
+    "ruff": "Three inherited controller findings(PERF102/BLE001 twice) plus one nonblocking C408 in popup color-map construction. No automatic third lint correction; original two-attempt budget retained.",
+    "bandit": "Two contextual LOW findings(B404/B603), fixed-argv read-only gsettings subprocess, no shell,0.5-second timeout; independent source review found no injection path. No scan errors.",
+    "graphical_matrix": {
+      "themes": [
+        "Light",
+        "Dark"
+      ],
+      "sidebar": [
+        "expanded",
+        "collapsed"
+      ],
+      "sizes_px": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          860
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          900,
+          700
+        ],
+        [
+          720,
+          900
+        ],
+        [
+          720,
+          600
+        ]
+      ],
+      "checks": "Bounds, scrolling, keyboard/tooltips, touch controls, persisted theme, exact service/raw text, contrast, bars and device/route/report/in-flight preservation."
+    },
+    "defects_reproduced_and_corrected": [
+      "Native cached popup remained white after Dark; actual before/after probe now matches Dark surface. Real native popup tests cover both transitions and Escape/Return.",
+      "Clam active/disabled combo/scrollbar inherited light colors; tokenized state maps, real-state tests and actual Dark Settings/dropdown PNGs verify correction.",
+      "Reloading state now retains raw value and displays Reloading with transition styling.",
+      "Secondary controls, supporting typography, panel wrapping/spacing and compact control density corrected following independent visual review."
+    ],
+    "early_failures_retained": [
+      "Fixed coding sandbox Xvfb could not bind sockets; coordinator used existing authorized isolated Xvfb, without changing sandbox permissions.",
+      "Initial actualTk51pass/1error was a Tcl_Obj contrast-fixture type; normalization corrected without lowering contrast assertions.",
+      "One launch refused because coordinator put progress text in approval status. Existing authorization record corrected; validation-only check passed; no child started on refused launch."
+    ],
+    "structural_trail": {
+      "freshness": {
+        "exit_code": 0,
+        "graph_fresh": true,
+        "nodes": 2320,
+        "prose_context_missing": true
+      },
+      "retrieval": {
+        "exit_code": 0,
+        "source_hits": [
+          "installer/manager/dashboard_ui.py:L222-L240",
+          "installer/manager/appearance.py:L77-L87",
+          "installer/manager/dashboard.py:L115-L132"
+        ]
+      },
+      "consistency": {
+        "exit_code": 0,
+        "findings": []
+      }
+    },
+    "contract_preservation": {
+      "base": "29244f87dd7f7c0ece27b723c6c16acd7b465fe2",
+      "unchanged_asts": {
+        "read_device": true,
+        "measurements": true,
+        "main": true,
+        "refresh": true,
+        "poll": true,
+        "close": true,
+        "selection_changed": true
+      },
+      "backend_and_payload_changed_paths": [],
+      "tooling_evidence_reused": {
+        "source_and_configuration_diff": [],
+        "prior_passed": 16,
+        "property_subtests": 17,
+        "limits": "Successful identical-source evidence from Step147; no new tooling setup or rerun."
+      }
+    },
+    "hardware_acceptance": false
+  },
+  "independent_review": {
+    "code": "PASS",
+    "actual_visual_quality": "PASS for intrinsic implementation quality after viewing all22 actual PNGs across six sizes",
+    "reference_comparison": "UNAVAILABLE; no matching claim, owner design acceptance reserved",
+    "summary": "Code PASS; intrinsic rendered visual quality PASS; cached-popup/light-state defects fixed, Reloading mapped. Reference comparison remains unavailable.",
+    "finished_at": "2026-12-09T20:34:04.738589+00:00",
+    "actual_exit_code": 0,
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "integrations_and_nested_agents": "disabled",
+    "reviewed_source_manifest_sha256": "f4ec0740275160e344b20056ec5ea6c9d7930b48a18e8016cdab9fc3a5eeba90",
+    "reviewed_screenshot_manifest_sha256": "5757f7f98575408a426b17896630330ecd0bb6399e4d1f1421f5f1a53936f11b",
+    "remaining_nonblocking": [
+      "Substantial scrolling at720x600",
+      "Modest native popup/scrollbar touch targets; no touch,HiDPI or screen-reader certification",
+      "C408 plus three baseline Ruff and two contextual Bandit findings"
+    ],
+    "review1": "Changes requested; corrected defects retained as history; no source/hardware/release approval inferred from reviewer process exit.",
+    "reviewed_source_sha256": {
+      "installer/manager/dashboard.py": "bba298c02965cec480f7c98bd64bf28724899e249c517742afcb66687e455283",
+      "installer/manager/dashboard_ui.py": "06a742773174a8f5ef14af9c71947b7c103e8fd21a4f015c3684f097f823f8f9",
+      "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+      "installer/manager/icons.py": "00371aff3163efa2919494a3994e001082cbe6cf82c785b50a5d0013abe45dc8",
+      "installer/manager/test_dashboard_refinement.py": "f6de6ae75b6a08fea0a8ad8dc778bd2a21f18b19bc3a4fb886eb526000c85378",
+      "installer/manager/test_dashboard_layout.py": "4f20dc21010349525e784407d74bf8e6f00306c6b5f42837c174208c38ae9f18",
+      "tests/capture_manager_refinement.py": "9a5b9c3c00c8185c124e4f106a5d99ab95b5f04d2d4795814043bfc98056993d",
+      "installer/setup/test_all.sh": "d6cac46213093df84dbf229103d8984ae0eb31a2672435671ae0d94e9a644da5"
+    }
+  },
+  "source_sha256": {
+    "installer/manager/dashboard.py": "bba298c02965cec480f7c98bd64bf28724899e249c517742afcb66687e455283",
+    "installer/manager/dashboard_ui.py": "06a742773174a8f5ef14af9c71947b7c103e8fd21a4f015c3684f097f823f8f9",
+    "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+    "installer/manager/icons.py": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab",
+    "installer/manager/test_dashboard_refinement.py": "f6de6ae75b6a08fea0a8ad8dc778bd2a21f18b19bc3a4fb886eb526000c85378",
+    "installer/manager/test_dashboard_layout.py": "4f20dc21010349525e784407d74bf8e6f00306c6b5f42837c174208c38ae9f18",
+    "tests/capture_manager_refinement.py": "9a5b9c3c00c8185c124e4f106a5d99ab95b5f04d2d4795814043bfc98056993d",
+    "installer/setup/test_all.sh": "d6cac46213093df84dbf229103d8984ae0eb31a2672435671ae0d94e9a644da5"
+  },
+  "screenshots": {
+    "renderer": "Actual Tk/Xvfb application pixels via Pillow ImageGrab",
+    "captured_at_utc": "2026-12-09T20:31:04.831519+00:00",
+    "network_calls": 0,
+    "ai_generated": false,
+    "normal_state": "Empty temporary registry; actual unavailable readings.",
+    "populated_state": "Helper-only disposable validated fixtures, visibly badged SYNTHETIC TEST DATA. No runtime demo feature.",
+    "images": [
+      {
+        "path": "docs/screenshots/step-147b/light-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "37224a4669627fe779e0bf27617f1fc57c8f640465e548b9ba3fa6831c75e759",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:30:59.876030+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-laptop.png",
+        "width": 1024,
+        "height": 768,
+        "sha256": "bf4878c30cc0c2df30292833797107b51fb3c1e0b20266edd747eeb98155cf09",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:00.107342+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-compact.png",
+        "width": 900,
+        "height": 700,
+        "sha256": "d910a3093e2045393d7c1c12dcb16a094d094491f1d3a1ede1ecc4cb0d86c42c",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:00.353656+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-portrait.png",
+        "width": 720,
+        "height": 900,
+        "sha256": "d3e0e7bfb6c1217fac43f7d664599bc2586307f5f3601bfa7e8ebd865eac199d",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:00.587605+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-reduced.png",
+        "width": 720,
+        "height": 600,
+        "sha256": "546b2334fbf31b0295bfa42e0d9b38b021e2e6a6546d20eb6f85ea51dbce462a",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:00.795485+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-settings.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "a0662169aa0856fc57f2b2d8bec46423a52b4bb7e584f112babe1871b8eb9c03",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:01.028084+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-collapsed.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "a1008c1851042455050f2f0e8afe1d83cf5a783feba2b17c42b1c160bd6a0bc6",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:01.275706+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-theme-popup.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "5843738874473b5345f94b6c0dfab316d3c7eb56a4b19d53af35835227d00607",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:01.497714+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "bfd7c15736cf5dc7169a2dd50a5d80da53f4ae257f828609fa7862dbbf067add",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:01.750514+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-laptop.png",
+        "width": 1024,
+        "height": 768,
+        "sha256": "3ba8b6b93aacef4986817ff617cf0abf91ee2420a878fa25b52921bc9152eb44",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:01.987226+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-compact.png",
+        "width": 900,
+        "height": 700,
+        "sha256": "894e638b3c6e6dc47c74201ed15b79763acc8ed74a5ecd3be287e904d25164be",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:02.231401+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-portrait.png",
+        "width": 720,
+        "height": 900,
+        "sha256": "dd45a8d861a0565dd23953d5a488f05c6ca9c42db595176d1315058bf87967f7",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:02.458774+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-reduced.png",
+        "width": 720,
+        "height": 600,
+        "sha256": "2ae6d0fe23bbdd727b607aa6d77f5949ff6d5d8533026b5da4671360067f1f55",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:02.672161+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-settings.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "2a1616d3423c5d1e38a2bda17e660be4efb2ac623748aaf97995190fb2745bc7",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:02.916041+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-collapsed.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "e978f58bef422d454112fe9c82ff9c4041cf3116a8df94ac67c7307715810246",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:03.163733+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-theme-popup.png",
+        "width": 1280,
+        "height": 860,
+        "sha256": "b2a87c1a7198db77b08f0d3ebde26b614c8503f2289a60ce03dbce2b20e00f5b",
+        "synthetic": false,
+        "captured_at_utc": "2026-12-09T20:31:03.382896+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-synthetic-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "29160cf1434b683fffa3f80fc81282f28f936b17480ce997473882fc64f5d6e7",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:03.656827+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-synthetic-services.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "4bd6bafd3c5f500996758b88406ef6ec4c288e0830d8624967d88432105d7fa9",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:03.889442+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/light-synthetic-panels.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "62b34e01989b4175a301d7e06bbf50a68518e4a430a2c3864497fb59dd1a25ee",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:04.117405+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-synthetic-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "b3ab04ec2bdbbeca34518daff2404bb7ea65a4368ed958d4cd0b2d55ee9c0444",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:04.366312+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-synthetic-services.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "772724be8a1465cf84ee0a57ccaf0fb0b9700166d85327fc2cf9ce6105411759",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:04.597798+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-147b/dark-synthetic-panels.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "d34a37c10bed0291ed9d05dd083ad5b8004da15117e55ee9a8fb5c1c362a586e",
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T20:31:04.824634+00:00"
+      }
+    ]
+  },
+  "references": {
+    "status": "Unavailable: owner text referred to two attached concepts, but no image blocks or task reference files arrived.",
+    "exact_comparison": "Not performed; no reference-match or pixel-equivalence claim.",
+    "owner_design_acceptance": "Pending comparison of actual screenshots with the owner concepts."
+  },
+  "remaining_limitations": [
+    "Owner concept comparison remains pending; actual rendered quality and exact reference matching are separate claims.",
+    "Follow system currently detects GNOME preference only, at startup/selection/focus regain; otherwise Light fallback.",
+    "Reduced windows require scrolling; live Android RDP, screen-reader and HiDPI qualification were not performed.",
+    "History/activity and non-Overview management sections remain unavailable; Settings controls appearance only.",
+    "One nonblocking C408 style finding and contextual scanner findings remain disclosed."
+  ],
+  "preservation": {
+    "pi_connections": 0,
+    "pi_modifications": 0,
+    "production_installation": false,
+    "original_payload_changes": false,
+    "usb_website_filen_tailscale_changes": false,
+    "security_relaxation": false,
+    "new_remote_capability": false,
+    "new_background_monitoring": false,
+    "new_dependencies": false,
+    "main_merge": false,
+    "step148_started": false
+  },
+  "publication": {
+    "authorized_branch_only": true,
+    "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+    "commit_identity": "The containing commit is resolved from Git history and PR head; exact remote publication/check receipts are added to PR metadata and private coordination state after push, avoiding self-referential commits."
+  },
+  "launch": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py",
+  "post_review_editorial_change": {
+    "path": "installer/manager/icons.py",
+    "change": "Remove only extra blank line at EOF found by staged git diff --check; no token or AST change.",
+    "reviewed_sha256": "00371aff3163efa2919494a3994e001082cbe6cf82c785b50a5d0013abe45dc8",
+    "published_sha256": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab",
+    "ast_identical": true,
+    "correction_attempt": 1,
+    "limit": 2
+  }
+}

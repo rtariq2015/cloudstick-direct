@@ -1,0 +1,14 @@
+{
+  "step": 144,
+  "baseline_commit": "3b1fd93714003824b2a9bfc735da90f1d386e119",
+  "new_tests": 10,
+  "correction": "R1 AST-based security assertion",
+  "correct_website_service_inventory": true,
+  "missing_and_masked_service_distinction": true,
+  "restricted_website_restart_transport": true,
+  "storage_and_network_monitor_only": true,
+  "live_restart_tested": false,
+  "systemd_authorization_configured": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

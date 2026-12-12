@@ -1,0 +1,11 @@
+{
+  "step": 138,
+  "baseline_commit": "f60fbe1ea2dec0a94db2ff41340cc9d085318df1",
+  "new_tests": 10,
+  "actual_disposable_ssh_signatures_verified": true,
+  "independent_policy_handoff_entrypoint": true,
+  "root_owned_nonce_consumption_implemented": false,
+  "privileged_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

@@ -1,0 +1,12 @@
+{
+  "step": 128,
+  "baseline_commit": "9807c5d9bf8f98ad618d2c80877974bb90c84096",
+  "focused_approval_tests": 15,
+  "actual_ed25519_tests": true,
+  "replay_and_concurrency_tests": true,
+  "package_and_preflight_regression": true,
+  "disposable_keys_only": true,
+  "production_trust_configured": false,
+  "privileged_execution_enabled": false,
+  "installation_performed": false
+}

@@ -1,0 +1,13 @@
+{
+  "step": 135,
+  "baseline_commit": "0608c2c303205dd827a51311c4a71d65f35c3fe7",
+  "new_tests": 10,
+  "reviewed_continuation_synthetic_handlers": true,
+  "completed_stages_reverified": true,
+  "retry_budget_preserved": true,
+  "generic_recovery_transition_blocked": true,
+  "actual_power_loss_qualified": false,
+  "production_handlers_connected": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

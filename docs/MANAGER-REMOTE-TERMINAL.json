@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "milestone": "Step 148B-1 \u2014 Functional Qt Remote Terminal",
+  "updated_utc": "2026-12-10T16:05:10.627811Z",
+  "status": "LOCAL_QUALIFICATION_COMPLETE_INDEPENDENTLY_ACCEPTED",
+  "baseline": "a661461c40a8918b552a14ab67984ff5288337c9",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "implementation": {
+    "renderer": "Pinned local xterm.js6.0.0/fit0.11.0 in sandbox-enabled Qt WebEngine Quick, off-the-record per-view profiles; no CDN or HTTP/WebSocket service",
+    "transport": "Existing OpenSSH builders, enrolled host identity, registry/routes and external ASKPASS reused; owned per-session PTY and bounded lifecycle",
+    "features": [
+      "Explicit local/private route and key/password selectors",
+      "Interactive input/output, Unicode paste, scrollback, resize, copy/paste and phone-friendly keys",
+      "Independent frozen device sessions/tabs; explicit disconnect/reconnect; no automatic command, fallback or reconnect",
+      "Strict pinned host key; forwarding/proxies/local commands disabled; SSH login passwords remain outside Qt/JS/terminal buffers",
+      "Owned SSH/helper/trust cleanup, sentinel isolation and bounded input/output with renderer consumption acknowledgements",
+      "Approved Light/Dark appearance and existing Overview/Devices preserved"
+    ],
+    "remote_exec_request_sent_on_connect": false,
+    "monitoring_engine_changed": false,
+    "custom_terminal_emulator": false,
+    "ssh_protocol_engine": "Existing OpenSSH; new thin owned-PTY/Qt bridge only"
+  },
+  "tests": {
+    "canonical": {
+      "total": 771,
+      "passed": 770,
+      "failed": 0,
+      "skipped": 1,
+      "skip_reason": "Existing root-only case; no sudo used",
+      "unittest_groups": 74,
+      "exit_code": 0,
+      "seconds": 102.75,
+      "all_optional_groups_executed": true,
+      "command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved Qt Python> bash installer/setup/test_all.sh"
+    },
+    "new_tests": {
+      "python_methods": 58,
+      "bats_methods": 2,
+      "total": 60
+    },
+    "actual_transport": {
+      "cases": 7,
+      "key_and_external_password": "PASS",
+      "wrong_password_and_host_rejection": "PASS",
+      "interruption_isolation_and_backpressure": "PASS",
+      "scope": "Synthetic loopback only"
+    },
+    "actual_applications": {
+      "cases": 2,
+      "programs": [
+        "Bash",
+        "less"
+      ],
+      "line_edit_unicode_resize_interrupt_cleanup": "PASS"
+    },
+    "actual_qt_renderer": {
+      "cases": 20,
+      "passed": 20,
+      "scope": "Actual xterm render/input/copy/paste/resize/resource rejection and contract tests"
+    },
+    "actual_gui_and_ssh": {
+      "methods": 7,
+      "passed": 7,
+      "scope": "Actual production Qt/xterm/OpenSSH; masked password helper in both themes, wrong/cancel/rejected key, keyboard/paste, Bash/less/resize, two sessions/themes, paste-confirmation cancel and cleanup"
+    },
+    "additional_legacy": {
+      "modules": 22,
+      "passed": 192,
+      "failed": 0
+    },
+    "shellcheck": {
+      "findings": 0
+    },
+    "bats": {
+      "total": 15,
+      "passed": 15,
+      "new": 2
+    },
+    "history": "Initial coordinator fixture umask failure, test-only native item traversal/focus/timing failures and the prior layout failure remain in private receipts. Final command passed unchanged security assertions; no failure was suppressed."
+  },
+  "scans": {
+    "ruff": {
+      "exit_code": 1,
+      "findings": 12,
+      "codes": {
+        "I001": 3,
+        "C408": 7,
+        "B023": 2
+      },
+      "by_file": {
+        "qt_dashboard.py": 6,
+        "qt_terminal.py": 3,
+        "test_qt_terminal.py": 1,
+        "test_qt_terminal_e2e.py": 2
+      }
+    },
+    "bandit": {
+      "exit_code": 1,
+      "findings": 20,
+      "errors": 0,
+      "severities": {
+        "LOW": 13,
+        "MEDIUM": 7
+      },
+      "codes": {
+        "B404": 6,
+        "B603": 7,
+        "B108": 7
+      }
+    },
+    "triage": "Ruff12:6 inherited Qt-dashboard style findings and6 new style/test closure findings. Synchronous test-loop predicates do not outlive their iteration. Bandit20:13LOW subprocess uses with fixed validated shell-free argv,7MEDIUM synthetic /tmp fixture constants; no HIGH findings or scanner errors. Scans are not clean and were independently reviewed as nonblocking within this scope."
+  },
+  "dependencies": {
+    "evidence": "MANAGER-TERMINAL-DEPENDENCIES.json",
+    "owner_approved": true,
+    "existing_private_runtime_backed_up": true,
+    "new_qt_packages": 2,
+    "pinned_local_javascript_assets": 2,
+    "system_or_pi_installation": false
+  },
+  "corrections": {
+    "limits_preserved": true,
+    "dialog_layout": "Original2/2 retained; explicit owner approved one additional exact patch. Attempt3 passed all20actual checks, new compact confirmation test and full canonical run.",
+    "test_harness": "Unsafe traversal of WebEngine internal items caused native test crash; bounded test-only traversal fix. Qt focus setup and waiting actual xterm consumption replaced missing focus/arbitrary sleep. Product transport was not altered to satisfy the tests.",
+    "sidebar_copy": "Global footer now accurately describes monitoring plus interactive terminal; layout and Overview read-only snapshot label unchanged."
+  },
+  "screenshots": {
+    "directory": "screenshots/step-148b-1/",
+    "manifest": "screenshots/step-148b-1/MANIFEST.json",
+    "count": 12,
+    "renderer": "Actual QQuickWindow.grabWindow with synthetic loopback SSH/Bash; no AI mockups",
+    "sizes": [
+      "1280x860",
+      "900x700",
+      "720x900",
+      "720x600"
+    ],
+    "themes": [
+      "Light",
+      "Dark"
+    ],
+    "includes": [
+      "Connected desktop/compact/portrait/reduced",
+      "Empty state",
+      "Actual multiline-paste confirmation at720x600"
+    ]
+  },
+  "independent_review": {
+    "reviewed_candidate_manifest_sha256": "b7ad003057336d1b77e1abf0f1093c22b4c8af0dd298f024a09d5469109e24e8",
+    "finished_utc": "2026-12-10T16:01:12.675177Z",
+    "actual_model": "gpt-6.1-sol",
+    "actual_effort": "high",
+    "sandbox": "read-only",
+    "approval_policy": "never",
+    "isolated": true,
+    "final_code_security": "PASS scoped",
+    "final_actual_visual": "PASS scoped",
+    "final_test_evidence_and_privacy": "PASS scoped",
+    "public_privacy": "PASS scoped",
+    "pins": {
+      "public_paths": 50,
+      "protected_originals": 35,
+      "private_proofs": 12,
+      "all_matched": true
+    },
+    "actual_images_personally_viewed_by_reviewer": 12,
+    "blocking_findings": 0,
+    "reporting_correction": "Corrected stale reporting-only and planning descriptions in current status; regenerated Markdown and labeled retained older counts historical. No application or image correction required.",
+    "limits": "Pinned Step148B-1 candidate only; supplied test receipts, not independent execution or whole-branch/hardware/real-overlay/physical-Android certification. Nonclean scans accepted with disclosed contextual triage.",
+    "prior_reassessment": "Pinned27source review found no additional blocking security defect and confirmed the layout/focus causes; historical diagnosis, superseded by this final scoped acceptance."
+  },
+  "remaining_limitations": [
+    "Authentication status remains unconfirmed: remote terminal text cannot promote a trusted app status.",
+    "One password-authenticated terminal at a time; key sessions can coexist, up to four tabs.",
+    "Password helper requires authenticated local X11/Xwayland.",
+    "Ordinary app coverage is Bash/less and terminal behaviors, not every interactive program or physical Android/IME qualification.",
+    "No actual Tailscale overlay or Pi terminal qualification in this milestone; existing route backend reused.",
+    "Qt WebEngineProfile constructor emits a nonblocking deprecation notice; no renderer API/lifecycle rewrite performed.",
+    "Disconnect cleans owned local SSH/helpers; deliberately detached remote jobs are outside that guarantee.",
+    "Text typed or pasted into remote interactive applications follows the normal terminal input path; the separate secret path is specifically SSH login authentication."
+  ],
+  "live_proposal": {
+    "document": "MANAGER-TERMINAL-LIVE-PROPOSAL.md",
+    "executed": false,
+    "requires_separate_explicit_approval": true
+  },
+  "boundaries": {
+    "pi_contact": false,
+    "pi_modified": false,
+    "actual_registry_or_user_credentials_used_in_tests": false,
+    "payload_modified": false,
+    "website_usb_filen_tailscale_changed": false,
+    "public_administration_endpoint": false,
+    "merge_release_deployment": false
+  },
+  "publication": {
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "pr": 12,
+    "merge": false,
+    "containing_commit": "Resolve from GitHub file history/PR head after authorized publication; no self-referential commit.",
+    "stage": "Accepted for ordinary authorized branch publication; exact containing commit and fresh-head checks are recorded in PR12 metadata after push."
+  },
+  "launch_command": "cd ~/orca/workspaces/cloudstick-direct/unified-installer\n/home/home/orca/projects/cloudstick-direct-coordination/qt-ui-comparison-20261210/runtime/bin/python -B installer/manager/dashboard.py",
+  "next_action": "Publish the independently accepted Step148B-1 package on the authorized branch, record fresh-head GitHub receipts, then stop. The separate live proposal remains unexecuted.",
+  "tooling": {
+    "structural_index": "Development worktree graph rebuilt locally; no deep summaries, upgrades, hooks, learning writes or deployed-source substitution. QML/runtime relations rely on actual tests, not a claim of graph completeness.",
+    "github": "Existing CLI used after connected GitHub metadata tool returned an internal error; no credentials or App settings changed."
+  },
+  "changed_files": [
+    "docs/CHANGELOG.md",
+    "docs/KNOWN-ISSUES.md",
+    "docs/MANAGER-REMOTE-TERMINAL.json",
+    "docs/MANAGER-REMOTE-TERMINAL.md",
+    "docs/MANAGER-TERMINAL-DEPENDENCIES.json",
+    "docs/MANAGER-TERMINAL-LIVE-PROPOSAL.md",
+    "docs/NEXT-STEPS.md",
+    "docs/PROJECT-STATUS.json",
+    "docs/PROJECT-STATUS.md",
+    "docs/ROADMAP.md",
+    "docs/screenshots/step-148b-1/MANIFEST.json",
+    "docs/screenshots/step-148b-1/README.md",
+    "docs/screenshots/step-148b-1/dark-1280x860.png",
+    "docs/screenshots/step-148b-1/dark-720x600.png",
+    "docs/screenshots/step-148b-1/dark-720x900.png",
+    "docs/screenshots/step-148b-1/dark-900x700.png",
+    "docs/screenshots/step-148b-1/dark-empty.png",
+    "docs/screenshots/step-148b-1/dark-paste-confirmation.png",
+    "docs/screenshots/step-148b-1/light-1280x860.png",
+    "docs/screenshots/step-148b-1/light-720x600.png",
+    "docs/screenshots/step-148b-1/light-720x900.png",
+    "docs/screenshots/step-148b-1/light-900x700.png",
+    "docs/screenshots/step-148b-1/light-empty.png",
+    "docs/screenshots/step-148b-1/light-paste-confirmation.png",
+    "installer/manager/qml/Main.qml",
+    "installer/manager/qml/Terminal.qml",
+    "installer/manager/qt_dashboard.py",
+    "installer/manager/qt_terminal.py",
+    "installer/manager/ssh_askpass.py",
+    "installer/manager/terminal_app_fixture.py",
+    "installer/manager/terminal_assets/ASSET-MANIFEST.json",
+    "installer/manager/terminal_assets/index.html",
+    "installer/manager/terminal_assets/terminal.css",
+    "installer/manager/terminal_assets/terminal.js",
+    "installer/manager/terminal_assets/vendor/addon-fit/LICENSE",
+    "installer/manager/terminal_assets/vendor/addon-fit/addon-fit.js",
+    "installer/manager/terminal_assets/vendor/xterm/LICENSE",
+    "installer/manager/terminal_assets/vendor/xterm/xterm.css",
+    "installer/manager/terminal_assets/vendor/xterm/xterm.js",
+    "installer/manager/terminal_session.py",
+    "installer/manager/terminal_test_fixture.py",
+    "installer/manager/test_qt_terminal.py",
+    "installer/manager/test_qt_terminal_e2e.py",
+    "installer/manager/test_terminal_apps.py",
+    "installer/manager/test_terminal_session.py",
+    "installer/manager/test_terminal_transport_e2e.py",
+    "installer/setup/PROGRESS.md",
+    "installer/setup/test_all.sh",
+    "tests/capture_manager_terminal.py",
+    "tests/shell/qt_runner.bats"
+  ]
+}

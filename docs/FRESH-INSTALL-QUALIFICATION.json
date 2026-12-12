@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-11T16:06:00.444033Z",
+  "milestone": "Fresh installation and real-world qualification",
+  "status": "PHYSICAL_BOOT_PREPARATION_STOPPED_REVIEW_REQUIRED",
+  "baseline_commit": "06e663faa97fdc70f72801f26f02b6384e567ad1",
+  "code_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+  "candidate2_actual_experience": {
+    "actual_qt_package_download": "Owner screenshot shows selected candidate2, expected manifest andSHA256 verified/staged; no installation authority",
+    "read_only_fresh_device_request": "Existing candidate backend called strict registered-device compatibility probe, explicit local route/password mode",
+    "result": "SSH_CLIENT_ERROR before transport; no password dialog",
+    "ssh_processes_started": 0,
+    "remote_commands": 0,
+    "cause": "Packaged existing manager/ssh_askpass.py0644; password_environment rejects non-executable helper",
+    "working_device_contacted": false
+  },
+  "defect": {
+    "id": "PKG-ASKPASS-MODE",
+    "classification": "essential installation blocker for password sign-in",
+    "source_cause": "Package stage and mode verifier treated helper as ordinary0644 code",
+    "correction_attempt": 1,
+    "maximum": 2,
+    "correction": "Exact0755 executable allowlist for existing ASKPASS helper and two existing launchers; other code0644 and payload modes unchanged",
+    "no_runtime_bypass": true,
+    "auth_host_privilege_implementation_unchanged": true
+  },
+  "corrected_package": {
+    "schema": 1,
+    "product": "cloudstick-installer",
+    "version": "0.6.0+candidate3",
+    "architecture": "all",
+    "filename": "cloudstick-installer_0.6.0+candidate3_all.deb",
+    "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+    "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "size": 348340
+  },
+  "qualification": {
+    "targeted_distinct_cases": 30,
+    "passed": 30,
+    "failed": 0,
+    "remaining_skips": 0,
+    "worker_run": {
+      "cases": 28,
+      "passed": 23,
+      "skipped": 5,
+      "reason": "Three actual package build and two existing Qt opt-ins disabled in worker sandbox"
+    },
+    "parent_capability_completion": {
+      "previously_skipped_cases_executed": 5,
+      "passed": 5,
+      "additional_distinct_cases": 0
+    },
+    "new_tracked_regression_methods": 2,
+    "negative_mode_subcases": 7,
+    "actual_composed_ssh_tk_cases": {
+      "total": 2,
+      "passed": 2,
+      "scope": "Real disposable loopback OpenSSH/Paramiko + masked packaged Tk dialog code loaded by synthetic driver wrapper; strict host mismatch before prompt and owned cleanup. The actual packaged helper executable and environment preflight independently checked. Synthetic credential only; no real Pi/password. Not native desktop input acceptance."
+    },
+    "actual_package_build": "PASS exact157-file current source inventory/root ownership/safe modes/inert controls;47original payloads preserved; no install",
+    "full_canonical": "Not repeated for this narrow mode-only correction. Historical candidate2 full1040:1038pass,1deferred Files assertion failure,1expected root-only skip remains non-green and does not qualify current entire branch.",
+    "ruff": {
+      "findings": 2,
+      "inherited": 2,
+      "clean": false
+    },
+    "bandit": {
+      "findings": 5,
+      "all_low": true,
+      "new": 0,
+      "clean": false
+    }
+  },
+  "gui_takeover": {
+    "owner_approved_laptop_helper_start": true,
+    "bounded_existing_helper_recovery": "Two attempts; stale desktop accessibility owner replaced with existing helper only; no install/global configuration file change",
+    "observed": "Actual Manager semantic window/control tree and Load releases action worked; native Wayland dropdown/key input unsupported",
+    "one_process_only_x11_fallback": "No accessibility registration; further environment troubleshooting stopped",
+    "remaining": "User-assisted unavoidable UI actions; no new graphical privileged dispatcher or optional redesign"
+  },
+  "independent_review": {
+    "status": "CODE/SECURITY PASS; SUPPLIED EVIDENCE/REPORT ACCURACY scoped PASS; PUBLIC PRIVACY PASS",
+    "review_attempt": 1,
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "manifest_sha256": "d416c4a55360ea3a0a71c3ce0729e2bb29cf8fac2036b4eb4791c2a408e0f034",
+    "file_pins": 268,
+    "blocking_findings": 0,
+    "reporting_consolidation": "Stale candidate2 owner prompt and zero-corrections wording corrected; no source or test change",
+    "limits": "Supplied local evidence/static source only; no reviewer execution/real Pi/direct release-helper execution or full-branch/hardware acceptance"
+  },
+  "publication": {
+    "status": "Published reviewed correction, public download verified, candidate2 advisory added",
+    "release": "v0.6.0+candidate3",
+    "release_id": 478336470,
+    "release_url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate3",
+    "branch": "rtariq2015/cloudstick-direct-manager",
+    "last_verified_commit": "07d5895be56841f795f6be780ecb6198fd884e77",
+    "source_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
+    "package_size": 348340,
+    "package_sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "public_cli_download": "Actual list/resolve/fetch-stage passed; fresh downloaded bytes equal built corrected package,0400 staging, not execution or publisher authentication",
+    "main_merge": false
+  },
+  "pi_configuration_changes": 1,
+  "pi_installations": 1,
+  "filen_cloud_operations": 0,
+  "private_key_changes": 0,
+  "next_action": "Owner read-only filtered section/USB-overlay/include excerpt of the already approved boot configuration; no sudo/edit/reboot/retry. Diagnose exact REVIEW_REQUIRED cause before any correction or changed execution package. Preserve two command attempts and all existing counters.",
+  "actual_fresh_readiness": {
+    "class": "Actual coordinator existing published-candidate backend over strict local SSH/password plus subsequent real Manager UI observations; not root installation",
+    "coordinator_observed_utc": "2026-12-11T14:47:45.272100Z",
+    "coordinator_result": "PRELIMINARY_COMPATIBLE",
+    "coordinator_ssh_processes": 1,
+    "coordinator_owned_process_released": true,
+    "coordinator_available_storage_bytes": 180576825344,
+    "coordinator_available_memory_bytes": 205299712,
+    "hardware": "Raspberry Pi Zero 2 W Rev 1.0",
+    "checks": {
+      "supported_hardware": true,
+      "supported_architecture": true,
+      "supported_os_version": true,
+      "sufficient_storage": true,
+      "pi_account_matches": true,
+      "systemd_running": true,
+      "fresh_installation_candidate": true
+    },
+    "usb_controller_available": false,
+    "manager_connection_result": {
+      "received_utc": "2026-12-11T14:53:20Z",
+      "state": "Last test succeeded, not live",
+      "class": "Actual accessible Manager window and owner screenshot; owner changed sign-in selection; coordinator did not re-run failed UI checks automatically"
+    },
+    "manager_compatibility_result": {
+      "received_utc": "2026-12-11T14:55:18Z",
+      "state": "Preliminary compatibility passed",
+      "available_storage_bytes": 180576825344,
+      "available_memory_bytes": 203935744,
+      "usb_controller_available": false,
+      "class": "Actual accessible Manager window; scoped snapshot, not current overall health"
+    },
+    "earlier_ui_failures": "Manager showed failed connection checks while SSH key sign-in was selected. Owner later selected password; successful GUI receipts retained separately. Exact total user-triggered transport count is not independently captured; not a one-connection total claim.",
+    "installed_cloudstick_version": "Unknown/uninstalled; no package transfer/bootstrap/core operation performed by coordinator",
+    "password_stored": false,
+    "pi_configuration_changes_requested": false,
+    "limitations": "SSH accounting/session logs may change normally; no whole-host unchanged/current-health claim. USB peripheral boot still requires protected configuration and reboot."
+  },
+  "actual_wizard_plan": {
+    "state": "Prepared through actual Qt button; no commands executed",
+    "selected_release": "v0.6.0+candidate3",
+    "device_label": "CloudStick-Test",
+    "capacity_gib": 16,
+    "shared_folder": "qualification",
+    "operating_mode": "desktop",
+    "tailscale_requested": true,
+    "filen_requested": true,
+    "filen_destination_proposed": "/CloudStick-Fresh-Test",
+    "account_cloud_and_public_funnel_approved": false,
+    "acknowledgements": "Owner advanced manual instruction acknowledgements. These do not execute or verify installation; do not treat them as completed bootstrap/boot/reboot stages."
+  },
+  "bootstrap_attempt": {
+    "class": "Actual coordinator private transfer helper using unchanged candidate3 SFTP backend; not Qt wizard execution",
+    "owner_approved": true,
+    "scope": "Exact three public files to fresh test-card private workspace, inert bootstrap, protected USB boot backup/update, manual reboot and one later readiness check; no core/image/services/accounts/cloud",
+    "copy_claims": 1,
+    "automatic_retries": 0,
+    "ssh_child_started": true,
+    "authenticated_session_established": "unknown",
+    "remote_copy_outcome": "Owner subsequently observed destination folder and both expected checksum entries OK. This supports delivered files, not recovery of missing helper events or complete cleanup proof.",
+    "reason": "Private transfer helper final receipt failed with ProcessLookupError: group check performed after owned SSH leader had been reaped. In-memory transfer events were not persisted. No copy success or failure inferred.",
+    "independent_cleanup_verification": "Incomplete; later local command-metadata scan found no enrolled SSH leader, but is not full group/trust proof",
+    "root_installer_commands_issued_by_coordinator": 0,
+    "boot_changes_issued_by_coordinator": 0,
+    "no_replay": true,
+    "product_defect_established": false,
+    "next": "Owner uses already-approved physical-console folder change and checksum check; observe output before privileged installation. Do not reuse current private helper."
+  },
+  "pi_installation_scope": "Owner-performed inert candidate3 installer package bootstrap; no CloudStick core installation or physical functional acceptance",
+  "pi_configuration_changes_scope": "One observed inert package/dpkg database installation on fresh test card; boot preparation remains pending",
+  "owner_physical_bootstrap": {
+    "evidence_class": "Owner-supplied physical tty3 photo; no coordinator remote command",
+    "version": "0.6.0+candidate3",
+    "observed": "dpkg selected previously unselected cloudstick-installer, unpacked/set up candidate3, processed triggers and returned prompt; no displayed final error",
+    "limits": "Package bootstrap only; no independent installed-file inventory, boot configuration, virtual image/core/service/account/cloud or full installation acceptance",
+    "next": "Existing approved physical-console configure-usb-boot, original backup, exact confirmation and successful output before one manual reboot"
+  },
+  "owner_boot_preparation": {
+    "evidence_class": "Two owner-supplied actual physical-console photos",
+    "command_attempts_observed": 2,
+    "first": "Expected physical safety confirmation accepted; existing configuration proposal refused with REVIEW_REQUIRED before boot write",
+    "second": "Boot-change phrase entered at earlier physical safety prompt; Confirmation missing before boot write",
+    "boot_file_writes_from_these_attempts": 0,
+    "boot_backup_created_by_these_attempts": false,
+    "reboot_observed": false,
+    "cause": "Unknown pending exact section/USB-overlay/include excerpt. Source can refuse ambiguous or unsupported existing configuration; no generic parser/product defect yet established.",
+    "guidance_limit": "Coordinator omitted the earlier physical safety prompt when describing the boot-change confirmation. Do not bypass or feed confirmations automatically.",
+    "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
+  }
+}

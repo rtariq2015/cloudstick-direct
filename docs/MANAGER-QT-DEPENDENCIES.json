@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Laptop Manager Qt graphical layer only",
+  "runtime": {
+    "python": "CPython 3.12 verified locally; wheel metadata supports >=3.10,<3.16",
+    "qt": "6.12.1",
+    "platform_verified": "Linux x86_64, glibc 2.39",
+    "renderers": "Software offscreen and authenticated private X11 qualification",
+    "environment": "Existing owner-approved isolated Qt environment reused; no new system or product environment installation"
+  },
+  "packages": [
+    {
+      "name": "PySide6-Essentials",
+      "version": "6.12.1",
+      "wheel": "pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 84588205,
+      "sha256": "a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2",
+      "requires_dist": [
+        "shiboken6==6.12.1"
+      ],
+      "license_expression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "console_entry_points": 24
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.12.1",
+      "wheel": "shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 296599,
+      "sha256": "d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03",
+      "requires_dist": [],
+      "license_expression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "console_entry_points": 0
+    }
+  ],
+  "integrity": {
+    "official_source": "PyPI metadata and files.pythonhosted.org",
+    "exact_size_and_sha256_verified": true,
+    "binary_wheels_only": true,
+    "source_builds": false,
+    "pth_hooks_found": 0,
+    "package_entry_points_executed": false,
+    "transitive_installations": false,
+    "module_imports_verified": [
+      "QtCore",
+      "QtGui",
+      "QtQml",
+      "QtQuick",
+      "QtQuickControls2"
+    ],
+    "installed_version_verified": true
+  },
+  "advisories": {
+    "observation_date_utc": "2026-12-10",
+    "sources": [
+      "Official PyPI version metadata",
+      "Official OSV exact-name/version query"
+    ],
+    "result": "No advisories returned in the retained exact-version observation; this is a dated package observation."
+  },
+  "preservation": {
+    "global_python_changed": false,
+    "system_packages_installed": false,
+    "pi_access": false,
+    "qt_wheels_redistributed_in_repository": false,
+    "backend_authentication_rewritten": false
+  },
+  "installation_policy": "The application does not download or install Qt. Use a separately approved Python environment containing the pinned dependencies. Existing system Python remains available for the explicit legacy Tk interface."
+}

@@ -1,0 +1,10 @@
+{
+  "step": 129,
+  "baseline_commit": "c333b83c3fcd2bebea4e866087dfbc26928eeb60",
+  "new_tests": 8,
+  "real_package_and_dual_signature_laptop_rejection": true,
+  "atomic_one_shot_handoff_tested_with_synthetic_ready_host": true,
+  "privileged_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

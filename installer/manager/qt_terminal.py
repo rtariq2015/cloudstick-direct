@@ -1,0 +1,498 @@
+"""Explicit terminal workspace, independent of monitoring; no remote commands.
+
+Only TerminalProxy is registered with each private WebChannel. Native controls own
+identity, clipboard and lifecycle. The renderer receives bytes, never trusted UI.
+"""
+import base64
+import binascii
+import importlib.util
+import sqlite3
+import os
+import secrets
+import shlex
+from pathlib import Path
+
+from PySide6.QtCore import (
+    QAbstractListModel, QByteArray, QBuffer, QIODevice, QModelIndex, QObject,
+    Property, Qt, QTimer, Signal, Slot,
+)
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtWebChannel import QWebChannel
+from PySide6.QtWebEngineCore import (
+    QWebEngineUrlRequestInterceptor, QWebEngineUrlRequestJob,
+    QWebEngineUrlScheme, QWebEngineUrlSchemeHandler,
+)
+from PySide6.QtWebEngineQuick import QQuickWebEngineProfile, QtWebEngineQuick
+
+from device_registry import fingerprint
+from ssh_auth import CHOICES, PASSWORD
+from terminal_session import CHUNK, TerminalSession
+
+ASSETS = Path(__file__).with_name('terminal_assets')
+ORIGIN = 'cloudstick-terminal://terminal'
+FILES = {
+    '/index.html': ('text/html', 'index.html'),
+    '/terminal.js': ('application/javascript', 'terminal.js'),
+    '/terminal.css': ('text/css', 'terminal.css'),
+    '/vendor/xterm/xterm.js': ('application/javascript', 'vendor/xterm/xterm.js'),
+    '/vendor/xterm/xterm.css': ('text/css', 'vendor/xterm/xterm.css'),
+    '/vendor/addon-fit/addon-fit.js': ('application/javascript', 'vendor/addon-fit/addon-fit.js'),
+    '/qwebchannel.js': ('application/javascript', None),
+}
+_PREPARED = False
+
+
+def prepare_renderer():
+    """Must be called before QGuiApplication; never weaken Chromium sandboxing."""
+    global _PREPARED
+    if _PREPARED:
+        return True
+    if QGuiApplication.instance() is not None:
+        return False
+    if not renderer_environment_safe():
+        return False
+    scheme = QWebEngineUrlScheme(b'cloudstick-terminal')
+    scheme.setSyntax(QWebEngineUrlScheme.Syntax.Host)
+    scheme.setFlags(QWebEngineUrlScheme.Flag.SecureScheme)
+    QWebEngineUrlScheme.registerScheme(scheme)
+    QtWebEngineQuick.initialize()
+    _PREPARED = True
+    return True
+
+
+def renderer_environment_safe():
+    try:
+        flags = shlex.split(os.environ.get('QTWEBENGINE_CHROMIUM_FLAGS', ''))
+    except ValueError:
+        return False
+    return (not os.environ.get('QTWEBENGINE_DISABLE_SANDBOX')
+            and not os.environ.get('QTWEBENGINE_REMOTE_DEBUGGING')
+            and all(flag == '--disable-gpu' for flag in flags))
+
+
+def existing_agent_context():
+    """Lazy native-only reuse of the existing readiness helper on explicit connect.
+
+    No call at startup; no private path or identity count goes to QML/WebChannel.
+    The transport invokes this again before spawn to revalidate frozen context.
+    """
+    path = Path(__file__).resolve().parents[2] / 'tools' / 'ssh_context.py'
+    spec = importlib.util.spec_from_file_location('cloudstick_terminal_ssh_context', path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError('Existing SSH context helper unavailable')
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except OSError:
+        raise RuntimeError('Existing SSH context helper unavailable') from None
+    try:
+        if module.check_context().get('status') != 'ready':
+            raise RuntimeError('Existing SSH context unavailable')
+        return module.resolve_context()
+    except (OSError, module.ContextError):
+        raise RuntimeError('Existing SSH context unavailable') from None
+
+
+def allowed_url(url):
+    return (url.scheme() == 'cloudstick-terminal' and url.host() == 'terminal'
+            and url.port() == -1 and not url.userInfo() and not url.hasQuery()
+            and not url.hasFragment() and url.path() in FILES)
+
+
+class AssetHandler(QWebEngineUrlSchemeHandler):
+    def requestStarted(self, job):
+        url = job.requestUrl()
+        if job.requestMethod() != b'GET' or not allowed_url(url):
+            job.fail(QWebEngineUrlRequestJob.Error.RequestDenied)
+            return
+        mime, relative = FILES[url.path()]
+        # qwebchannel.js is Qt's compiled resource, not an arbitrary file path.
+        if relative is None:
+            from PySide6.QtCore import QFile
+            resource = QFile(':/qtwebchannel/qwebchannel.js')
+            if not resource.open(QIODevice.OpenModeFlag.ReadOnly):
+                job.fail(QWebEngineUrlRequestJob.Error.UrlNotFound)
+                return
+            data = resource.readAll()
+            resource.close()
+        else:
+            data = QByteArray((ASSETS / relative).read_bytes())
+        buffer = QBuffer(job)
+        buffer.setData(data)
+        buffer.open(QIODevice.OpenModeFlag.ReadOnly)
+        job.reply(mime.encode('ascii'), buffer)
+
+
+class AssetInterceptor(QWebEngineUrlRequestInterceptor):
+    def interceptRequest(self, info):
+        info.block(not allowed_url(info.requestUrl()))
+
+
+class TerminalProxy(QObject):
+    """Only this narrow object is visible to one renderer; no session selector."""
+    frame = Signal(str, int, str)
+    command = Signal(str, str, str)
+
+    def __init__(self, pane):
+        super().__init__(pane)
+        self._pane = pane
+
+    @Property(str, constant=True)
+    def generation(self):
+        return self._pane.token
+
+    @Slot(str)
+    def ready(self, token):
+        if self._pane.valid(token):
+            if self._pane.ready:
+                self._pane.fail('Unexpected renderer reload. Session disconnected.')
+                return
+            self._pane.ready = True
+            self._pane.apply_theme()
+
+    @Slot(str, str)
+    def input(self, token, encoded):
+        pane = self._pane
+        if not pane.valid(token) or len(encoded) > 4 * ((CHUNK + 2) // 3):
+            return
+        try:
+            data = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            return
+        if not data or len(data) > CHUNK:
+            return
+        if not pane.session.send(data):
+            pane.fail('Input queue refused data. Session closed to avoid lost keystrokes.')
+
+    @Slot(str, int, int)
+    def resize(self, token, cols, rows):
+        if self._pane.valid(token) and 2 <= cols <= 1000 and 2 <= rows <= 1000:
+            self._pane.session.resize(cols, rows)
+
+    @Slot(str, int)
+    def acknowledge(self, token, sequence):
+        pane = self._pane
+        if (pane.valid(token) and pane.inflight == sequence
+                and pane.session.acknowledge(sequence)):
+            pane.inflight = None
+
+    @Slot(str, str, str)
+    def copySelection(self, token, nonce, text):
+        pane = self._pane
+        if (pane.valid(token) and nonce and nonce == pane.copy_nonce
+                and len(text.encode('utf-8')) <= 65536):
+            pane.copy_nonce = ''
+            QGuiApplication.clipboard().setText(text)
+
+
+class TerminalPane(QObject):
+    changed = Signal()
+
+    def __init__(self, owner, session):
+        super().__init__(owner)
+        if not renderer_environment_safe():
+            raise RuntimeError('Unapproved WebEngine runtime flags')
+        self.owner, self.session = owner, session
+        self.token = secrets.token_hex(24)
+        self.revoked, self.ready, self.inflight = False, False, None
+        self.copy_nonce, self.pending_paste = '', None
+        self.notice = ''
+        self.cleanup_done = False
+        self.view_alive, self.retiring = False, False
+        self._proxy = TerminalProxy(self)
+        self._channel = QWebChannel(self)
+        self._channel.registerObject('terminal', self._proxy)
+        self._profile = QQuickWebEngineProfile(self)
+        self._profile.setOffTheRecord(True)
+        self._handler = AssetHandler(self._profile)
+        self._interceptor = AssetInterceptor(self._profile)
+        self._profile.installUrlSchemeHandler(b'cloudstick-terminal', self._handler)
+        self._profile.setUrlRequestInterceptor(self._interceptor)
+        self._profile.downloadRequested.connect(lambda download: download.cancel())
+
+    @Property(QObject, constant=True)
+    def profile(self):
+        return self._profile
+
+    @Property(QObject, constant=True)
+    def channel(self):
+        return self._channel
+
+    @Property(QObject, constant=True)
+    def nativeProxy(self):
+        # QML adapts this narrow proxy to QQmlWebChannel; never publish the pane.
+        return self._proxy
+
+    @Property(str, constant=True)
+    def url(self):
+        return ORIGIN + '/index.html'
+
+    @Property('QVariantMap', notify=changed)
+    def state(self):
+        ctx, status = self.session.context, self.session.status()
+        endpoint = ctx.endpoint
+        return dict(name=ctx.name, route=ctx.mode, authentication=ctx.authentication,
+                    identity=f'{endpoint.username}@{endpoint.host}:{endpoint.port}',
+                    fingerprint=fingerprint(ctx.public_key),
+                    status=status.state, evidence=status.authentication,
+                    detail=self.notice or status.code or 'No authenticated-shell evidence.',
+                    revoked=self.revoked, canReconnect=self.session.wait(0),
+                    pastePending=self.pending_paste is not None)
+
+    @Slot(QObject)
+    def attachRenderer(self, view):
+        # Native QML seam only; this object is never on the WebChannel.
+        if not self.view_alive:
+            self.view_alive = True
+            view.destroyed.connect(self.rendererDestroyed)
+
+    @Slot()
+    def rendererDestroyed(self):
+        self.view_alive = False
+        self.disconnectSession()
+        if self.retiring:
+            self.deleteLater()
+
+    def valid(self, token):
+        return not self.revoked and secrets.compare_digest(self.token, token)
+
+    def apply_theme(self):
+        if self.ready and not self.revoked:
+            self._proxy.command.emit(self.token, 'theme', self.owner.theme)
+
+    def poll(self):
+        cleaned = self.session.wait(0)
+        if self.session.events() or cleaned != self.cleanup_done:
+            self.cleanup_done = cleaned
+            self.changed.emit()
+            self.owner.changed.emit()
+        if not self.ready or self.revoked or self.inflight is not None:
+            return
+        frame = self.session.output()
+        if frame is not None:
+            if len(frame.data) > CHUNK:
+                self.fail('Transport frame exceeds renderer bound.')
+                return
+            self.inflight = frame.sequence
+            self._proxy.frame.emit(self.token, frame.sequence,
+                                   base64.b64encode(frame.data).decode('ascii'))
+
+    @Slot()
+    def disconnectSession(self):
+        self.revoked = True
+        self.ready = False
+        self.pending_paste, self.copy_nonce = None, ''
+        self.session.close()
+        self.changed.emit()
+        self.owner.changed.emit()
+
+    def fail(self, reason):
+        self.notice = reason
+        self.disconnectSession()
+
+    @Slot()
+    def rendererFailed(self):
+        self.fail('Terminal renderer unavailable or stopped. Session disconnected.')
+
+    @Slot()
+    def copy(self):
+        if self.ready and not self.revoked:
+            self.copy_nonce = secrets.token_hex(16)
+            self._proxy.command.emit(self.token, 'copy', self.copy_nonce)
+
+    @Slot()
+    def paste(self):
+        if not self.ready or self.revoked:
+            return
+        text = QGuiApplication.clipboard().text()
+        if not text or len(text.encode('utf-8')) > 16000:
+            self.notice = 'Clipboard is empty or exceeds the 16 KB paste limit.'
+        elif any(ord(c) < 32 or ord(c) == 127 or 0x80 <= ord(c) < 0xa0
+                 or c in '\u2028\u2029' for c in text):
+            self.pending_paste = text
+        else:
+            self._proxy.command.emit(self.token, 'paste', text)
+        self.changed.emit()
+
+    @Slot(bool)
+    def confirmPaste(self, accepted):
+        text, self.pending_paste = self.pending_paste, None
+        if accepted and text is not None and self.ready and not self.revoked:
+            self._proxy.command.emit(self.token, 'paste', text)
+        self.changed.emit()
+
+    @Slot()
+    def clearScrollback(self):
+        if self.ready and not self.revoked:
+            self._proxy.command.emit(self.token, 'clear', '')
+
+    @Slot(str)
+    def touchKey(self, key):
+        # Renderer maps fixed user-directed keys using xterm's current modes.
+        if self.ready and not self.revoked and key in ('Esc', 'Tab', 'Ctrl+C', 'Up', 'Down', 'Left', 'Right'):
+            self._proxy.command.emit(self.token, 'key', key)
+
+
+class SessionModel(QAbstractListModel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.panes = []
+
+    def roleNames(self):
+        return {Qt.ItemDataRole.UserRole: b'modelData'}
+
+    def rowCount(self, parent=None):
+        return 0 if parent is not None and parent.isValid() else len(self.panes)
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if role == Qt.ItemDataRole.UserRole and index.isValid() and 0 <= index.row() < len(self.panes):
+            return self.panes[index.row()]
+        return None
+
+    def append(self, pane):
+        self.beginInsertRows(QModelIndex(), len(self.panes), len(self.panes))
+        self.panes.append(pane)
+        self.endInsertRows()
+
+    def remove(self, index):
+        self.beginRemoveRows(QModelIndex(), index, index)
+        self.panes.pop(index)
+        self.endRemoveRows()
+
+
+class TerminalController(QObject):
+    changed = Signal()
+
+    def __init__(self, routes, *, available=False, session_factory=None,
+                 agent_resolver=None, password_guard=lambda: False, parent=None):
+        super().__init__(parent)
+        self.routes, self.available = routes, available
+        self.factory = session_factory or TerminalSession.create
+        self.requires_agent_context = session_factory is None
+        self.agent_resolver, self.password_guard = agent_resolver, password_guard
+        self.theme = 'Light'
+        self._model = SessionModel(self)
+        self.panes = self._model.panes
+        self.message = ('Choose a registered device and explicitly connect.' if available else
+                        'Optional terminal renderer unavailable; Overview and Devices remain available.')
+        self.closed = False
+        self.timer = QTimer(self)
+        self.timer.setInterval(20)
+        self.timer.timeout.connect(self.poll)
+        self.timer.start()
+
+    @Property('QVariantMap', notify=changed)
+    def state(self):
+        return dict(available=self.available, message=self.message,
+                    authChoices=list(CHOICES), count=len(self.panes))
+
+    @Property(QObject, constant=True)
+    def model(self):
+        return self._model
+
+    @Property('QVariantList', notify=changed)
+    def sessions(self):
+        return list(self.panes)
+
+    def password_busy(self):
+        # Transport cannot yet confirm authentication: retain prompt exclusion
+        # conservatively until its password session has fully cleaned up.
+        return any(p.session.context.authentication == PASSWORD and not p.session.wait(0)
+                   for p in self.panes)
+
+    @Slot(str, str, str)
+    def connectDevice(self, name, route, authentication):
+        self._connect(name, route, authentication)
+
+    @Slot(str, str, str)
+    def connectFilen(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='filen-signin')
+
+    @Slot(str, str, str)
+    def enableFilenBackup(self, name, route, authentication):
+        self._connect(name, route, authentication, purpose='filen-backup')
+
+    def _connect(self, name, route, authentication, *, purpose='shell'):
+        if self.closed or not self.available:
+            return
+        if len(self.panes) >= 4:
+            self.message = 'Four sessions maximum. Close a cleaned-up tab first.'
+        elif authentication == CHOICES[0] and self.requires_agent_context and self.agent_resolver is None:
+            self.message = 'Existing SSH key context is unavailable from the launcher. No connection started.'
+        elif route not in ('local', 'tailscale') or authentication not in CHOICES:
+            self.message = 'Choose an explicit route and authentication.'
+        elif authentication == PASSWORD and (self.password_busy() or self.password_guard()):
+            self.message = 'Finish the existing password session or dashboard prompt first.'
+        else:
+            session = None
+            try:
+                options = dict(mode=route, authentication=authentication, approved=True,
+                               theme=self.theme, agent_resolver=self.agent_resolver)
+                if purpose != 'shell':
+                    options['purpose'] = purpose
+                session = self.factory(self.routes, name, **options)
+                pane = TerminalPane(self, session)
+                self._model.append(pane)
+                if not session.start():
+                    pane.fail('Transport refused session start.')
+                self.message = ('Filen sign-in: enter Pi administrator and Filen credentials only in this tab. '
+                                'Updated Pi helper required. Backup remains disabled; no success inferred from exit.'
+                                if purpose == 'filen-signin' else
+                                'Filen backup: verify the displayed source and destination before approving uploads. '
+                                'An active service does not prove a completed backup.'
+                                if purpose == 'filen-backup' else
+                                'Interactive account shell. Commands you type can change this device.')
+            except (OSError, ValueError, RuntimeError, sqlite3.Error):
+                if session is not None:
+                    session.close()
+                self.message = 'Session could not start safely. Verify route, identity and authentication.'
+        self.changed.emit()
+
+    @Slot(int)
+    def closeTab(self, index):
+        if 0 <= index < len(self.panes):
+            pane = self.panes[index]
+            pane.disconnectSession()
+            if pane.session.wait(0):
+                pane.retiring = True
+                self._model.remove(index)
+                self.changed.emit()
+                if not pane.view_alive:
+                    pane.deleteLater()
+            else:
+                self.message = 'Disconnecting. Close tab again after cleanup completes.'
+                self.changed.emit()
+
+    @Slot(int)
+    def reconnect(self, index):
+        if 0 <= index < len(self.panes):
+            pane = self.panes[index]
+            if not pane.revoked or not pane.session.wait(0):
+                self.message = 'Disconnect and wait for cleanup before an explicit reconnect.'
+                self.changed.emit()
+                return
+            ctx = pane.session.context
+            if getattr(ctx, 'purpose', 'shell') != 'shell':
+                self.message = 'Account action is not replayed. Check its outcome before starting another sign-in.'
+                self.changed.emit()
+                return
+            self.closeTab(index)
+            self.connectDevice(ctx.name, ctx.mode, ctx.authentication)
+
+    def set_theme(self, theme):
+        if theme != self.theme:
+            self.theme = theme
+            for pane in self.panes:
+                pane.apply_theme()
+
+    @Slot()
+    def poll(self):
+        for pane in self.panes:
+            pane.poll()
+
+    @Slot()
+    def close(self):
+        self.closed = True
+        self.timer.stop()
+        for pane in self.panes:
+            pane.disconnectSession()

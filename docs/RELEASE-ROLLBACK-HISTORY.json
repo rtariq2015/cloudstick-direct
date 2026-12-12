@@ -1,0 +1,14 @@
+{
+  "step": 145,
+  "baseline_commit": "69494c4313b5023b0bf07d2b28e99266a14a03d5",
+  "new_tests": 10,
+  "correction": "R1 explicit disposable Debian control permissions",
+  "authenticated_release_retention": true,
+  "actual_disposable_debian_packages_tested": true,
+  "atomic_previous_release_selection": true,
+  "live_component_update_enabled": false,
+  "live_rollback_enabled": false,
+  "usb_or_system_backup_performed": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

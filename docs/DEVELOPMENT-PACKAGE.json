@@ -1,0 +1,15 @@
+{
+  "step": 124,
+  "version": "0.5.0~dev1",
+  "filename": "cloudstick-installer_0.5.0~dev1_all.deb",
+  "bytes": 134792,
+  "sha256": "5f93039991d458261f12472287c7cb35cd9bc635af8dd23c05f11b59cc7816e0",
+  "baseline_commit": "f2d98be",
+  "package_verified": true,
+  "manager_modules_included": true,
+  "agent_modules_included": true,
+  "original_payload_verified": true,
+  "installation_performed": false,
+  "publisher_authenticated": false,
+  "production_qualified": false
+}
