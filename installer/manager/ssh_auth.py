@@ -5,6 +5,7 @@ Each ssh and its helper share an owned process group, killed even after ssh exit
 """
 import os
 import re
+import selectors
 import signal
 import subprocess
 import threading
@@ -47,6 +48,46 @@ def kill_group(process):
         pass
 
 
+class ProbeOutputLimit(ValueError):
+    """A fixed read-only probe exceeded its allowed output."""
+
+
+def bounded_probe_output(process, timeout, limit):
+    """Collect both pipes under one byte limit and deadline."""
+    deadline = time.monotonic() + timeout
+    streams = {process.stdout: bytearray(), process.stderr: bytearray()}
+    remaining = limit
+    with selectors.DefaultSelector() as selector:
+        for stream in streams:
+            selector.register(stream, selectors.EVENT_READ)
+        while selector.get_map():
+            left = deadline - time.monotonic()
+            if left <= 0:
+                raise subprocess.TimeoutExpired(process.args, timeout)
+            for key, _ in selector.select(left):
+                chunk = os.read(key.fd, min(8192, remaining + 1))
+                if not chunk:
+                    selector.unregister(key.fileobj)
+                    continue
+                remaining -= len(chunk)
+                if remaining < 0:
+                    raise ProbeOutputLimit("Diagnostic response exceeded its byte limit")
+                streams[key.fileobj].extend(chunk)
+        process.wait(timeout=max(0, deadline - time.monotonic()))
+    return (streams[process.stdout].decode("utf-8", "replace"),
+            streams[process.stderr].decode("utf-8", "replace"))
+
+
+def run_bounded_probe(arguments, *, timeout, output_limit):
+    with subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, start_new_session=True, shell=False) as process:
+        try:
+            stdout, stderr = bounded_probe_output(process, timeout, output_limit)
+            return subprocess.CompletedProcess(arguments, process.returncode, stdout, stderr)
+        finally:
+            kill_group(process)
+
+
 class PasswordSession:
     """One UI request; cancellation also prevents a later route from starting."""
     def __init__(self, theme="Light"):
@@ -62,7 +103,7 @@ class PasswordSession:
             if self.process is not None:
                 kill_group(self.process)
 
-    def run(self, arguments, *, timeout, **kwargs):
+    def run(self, arguments, *, timeout, output_limit=None, **kwargs):
         env = password_environment(self.theme)
         deadline = time.monotonic() + timeout + PROMPT_SECONDS
         with self.lock:
@@ -77,7 +118,11 @@ class PasswordSession:
                                        env=env, start_new_session=True, shell=False)
             self.process = process
         try:
-            stdout, stderr = process.communicate(timeout=max(0, deadline-time.monotonic()))
+            left = max(0, deadline - time.monotonic())
+            if output_limit is None:
+                stdout, stderr = process.communicate(timeout=left)
+            else:
+                stdout, stderr = bounded_probe_output(process, left, output_limit)
             if process.returncode < 0:
                 # Helper cancellation kills this owned ssh before it can send an
                 # empty response. Surface only a fixed authentication failure.

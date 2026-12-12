@@ -41,6 +41,53 @@ def installation_receipt(version):
     except (OSError, ValueError, TypeError):
         return 'unavailable'
 
+def first_boot_status(receipt):
+    unit = command(['/usr/bin/systemctl', 'show', '--no-pager',
+                    '--property=LoadState,ActiveState,Result', 'cloudstick-sd-finalize.service'])
+    fields = dict(line.split('=', 1) for line in unit.splitlines() if '=' in line)
+    loaded = fields.get('LoadState') == 'loaded'
+    active = loaded and fields.get('ActiveState') == 'activating'
+    if receipt == 'version-mismatch' or (loaded and (
+            fields.get('ActiveState') == 'failed' or fields.get('Result') not in (None, 'success'))):
+        return 'recovery-required'
+    path = Path('/var/lib/cs-direct-firstboot-status/status.json')
+    try:
+        for parent in reversed(path.parents):
+            info = parent.lstat()
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+                return 'unavailable'
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_gid != 0
+                    or info.st_nlink != 1 or stat.S_IMODE(info.st_mode) != 0o644 or info.st_size > 512):
+                return 'unavailable'
+            value = json.loads(stream.read(513))
+    except FileNotFoundError:
+        return 'waiting' if active else 'locally-installed' if receipt == 'recorded' else 'unavailable'
+    except (OSError, ValueError):
+        return 'unavailable'
+    phases = ('packages', 'commissioning', 'account-runtime', 'completed', 'recovery-required')
+    if (type(value) is not dict or set(value) != {'schema', 'phase', 'boot'}
+            or type(value['schema']) is not int or value['schema'] != 1
+            or value['phase'] not in phases or not isinstance(value['boot'], str)
+            or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', value['boot'])):
+        return 'unavailable'
+    phase = value['phase']
+    if phase == 'completed':
+        return 'locally-installed'
+    if phase == 'recovery-required':
+        return phase
+    try:
+        current_boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    except OSError:
+        return 'unavailable'
+    if current_boot != value['boot']:
+        return 'recovery-required'
+    if not loaded:
+        return 'unavailable'
+    return phase if active else 'recovery-required'
+
 def local_status(port, path):
     connection = http.client.HTTPConnection('127.0.0.1', port, timeout=2)
     try:
@@ -73,18 +120,28 @@ except (ValueError, TypeError, AttributeError):
 version = command(['/usr/bin/dpkg-query', '-W', '-f=${Version}', 'cloudstick-installer'])
 if not re.fullmatch(r'[0-9][A-Za-z0-9.+:~\-]{0,63}', version):
     version = ''
+receipt_state = installation_receipt(version)
 print(json.dumps({'system': result, 'website_http': local_status(8091, '/'),
                   'health_http': local_status(8092, '/health'), 'readonly_usb': readonly_usb,
                   'tailscale': tailscale, 'installer_version': version, 'public_origin': public_origin,
-                  'installation': installation_receipt(version)}))
+                  'installation': receipt_state, 'first_boot': first_boot_status(receipt_state)}))
 '''
 
 FIELDS = {'system', 'website_http', 'health_http', 'readonly_usb', 'tailscale', 'installer_version', 'public_origin', 'installation'}
 TAILSCALE = {'connected', 'logged-out', 'not-connected', 'unavailable'}
+FIRST_BOOT = {
+    'waiting': ('Pi starting setup', 'The setup service is starting. Run diagnostics again in a moment.'),
+    'packages': ('Installing CloudStick software', 'Keep the Pi powered on. Run diagnostics again to check progress.'),
+    'commissioning': ('Configuring storage and services', 'Keep the Pi powered on. Run diagnostics again to check progress.'),
+    'account-runtime': ('Finishing local setup', 'The Pi is preparing account setup. Run diagnostics again in a moment.'),
+    'locally-installed': ('Local installation completed', 'Review the current checks and continue to account setup. Website access, USB and backup still need functional verification.'),
+    'recovery-required': ('Setup needs review', 'Keep the card as it is. Save a support report before attempting recovery.'),
+    'unavailable': ('Setup status unavailable', 'Earlier setups may have no status record. Use the current device checks to see what is reachable.'),
+}
 
 
 def validate_report(data):
-    if not isinstance(data, dict) or set(data) != FIELDS:
+    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {'first_boot'}):
         raise ValueError('Invalid diagnostic response')
     system = system_monitor.validate_report(data['system'])
     for name in ('website_http', 'health_http'):
@@ -104,12 +161,26 @@ def validate_report(data):
     if (not isinstance(origin, str) or len(origin) > 261 or (origin and not re.fullmatch(
             r'https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.ts\.net', origin))):
         raise ValueError('Invalid configured website address')
-    return dict(data, system=system, status='DIAGNOSTICS_COMPLETE', changes_performed=False)
+    first_boot = data.get('first_boot', 'unavailable')
+    if not isinstance(first_boot, str) or first_boot not in FIRST_BOOT:
+        raise ValueError('Invalid first-boot status')
+    if data['installation'] == 'version-mismatch' and first_boot == 'locally-installed':
+        raise ValueError('Conflicting installation reports')
+    return dict(data, system=system, first_boot=first_boot, status='DIAGNOSTICS_COMPLETE',
+                changes_performed=False)
 
 
 def inspect_remote(device, known_hosts, *, password_session=None):
     return system_monitor.inspect_fixed_probe(device, known_hosts, PROBE, validate_report,
                                              password_session=password_session)
+
+
+def installation_stage(report):
+    if not report:
+        return {'title': 'Check your Pi after it starts', 'detail': 'Select the prepared Pi and run diagnostics.', 'canContinue': False}
+    phase = report['first_boot']
+    title, detail = FIRST_BOOT[phase]
+    return {'title': title, 'detail': detail, 'canContinue': phase == 'locally-installed'}
 
 
 def rows(report):
@@ -143,6 +214,7 @@ def rows(report):
 def support_document(report, received_at):
     # Revalidate the narrow wire schema; never serialize arbitrary backend fields.
     data = {key: report[key] for key in FIELDS}
+    data['first_boot'] = report.get('first_boot', 'unavailable')
     data['system'] = {key: report['system'][key] for key in system_monitor.FIELDS}
     checked = validate_report(data)
     # The receipt is created by this Manager, not by remote text or the terminal.
@@ -152,23 +224,30 @@ def support_document(report, received_at):
     return {'schema_version': 1, 'application': 'CloudStick Direct',
             'received_at_utc': received_at, 'evidence': 'explicit read-only diagnostic snapshot',
             'limitations': 'No cloud transfer, USB round trip, browser login or remote-access acceptance.',
-            'measurements': {key: checked[key] for key in FIELDS - {'public_origin'}},
+            'measurements': {key: checked[key] for key in (FIELDS - {'public_origin'}) | {'first_boot'}},
             'units': {'cpu_percent': 'percent', 'temperature_c': 'Celsius',
                       'memory_total': 'bytes', 'memory_available': 'bytes',
                       'storage_total': 'bytes', 'storage_available': 'bytes', 'uptime_seconds': 'seconds'},
             'checks': rows(checked)}
 
 
+def report_preview(report, received_at):
+    document = support_document(report, received_at)
+    title, _ = FIRST_BOOT[document['measurements']['first_boot']]
+    summary = ['Device checks received ' + document['received_at_utc'], title, document['limitations']]
+    summary.extend(f"{row['title']} · {row['state']}" for row in document['checks'])
+    return '\n'.join(summary), json.dumps(document, indent=2, sort_keys=True) + '\n'
+
+
 def export_report(directory, report, received_at):
     info = directory.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
         raise ValueError('Private report directory unavailable')
-    document = support_document(report, received_at)
+    _, text = report_preview(report, received_at)
     path = directory / ('cloudstick-support-' + datetime.now(UTC).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, 'w') as stream:
-        json.dump(document, stream, indent=2, sort_keys=True)
-        stream.write('\n')
+    with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+        stream.write(text)
         stream.flush()
         os.fsync(stream.fileno())
     return path

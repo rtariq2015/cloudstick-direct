@@ -6,6 +6,7 @@ import math
 import shlex
 import subprocess
 
+from ssh_auth import ProbeOutputLimit, probe_arguments, run_bounded_probe
 from ssh_connection import (
     ssh_arguments,
     classify_error,
@@ -373,22 +374,13 @@ def inspect_fixed_probe(device, known_hosts, probe, validator, *, password_sessi
     if password_session is None:
         arguments = ssh_arguments(device, known_hosts=known_hosts)
     else:
-        from ssh_auth import probe_arguments
         arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
-        result = (subprocess.run if password_session is None else password_session.run)(
-            arguments + [command],
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=90,
-            check=False,
-            shell=False,
-        )
-
+        run = run_bounded_probe if password_session is None else password_session.run
+        result = run(arguments + [command], timeout=90, output_limit=16384)
+    except ProbeOutputLimit:
+        return {"status": "INVALID_REMOTE_RESPONSE"}
     except subprocess.TimeoutExpired:
         return {"status": "CONNECTION_TIMEOUT"}
 
@@ -403,9 +395,6 @@ def inspect_fixed_probe(device, known_hosts, probe, validator, *, password_sessi
         }
 
     try:
-        if len(result.stdout) > 16384:
-            raise ValueError("Oversized report")
-
         return validator(
             json.loads(result.stdout)
         )

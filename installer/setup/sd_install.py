@@ -40,6 +40,7 @@ PACKAGE_PATH = STATE + "/candidate3.deb"
 PACKAGE_SHA = "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791"
 PACKAGE_SIZE = 348340
 UNIT_PATH = "etc/systemd/system/cloudstick-sd-finalize.service"
+FIRSTBOOT_STATUS = "var/lib/cs-direct-firstboot-status"
 LINK_PATH = "etc/systemd/system/multi-user.target.wants/cloudstick-sd-finalize.service"
 LINK_TARGET = "../cloudstick-sd-finalize.service"
 PENDING = ["Native Pi package/dependency readiness",
@@ -1011,6 +1012,7 @@ NATIVE_NEW_PATHS = frozenset({
     'var/lib/cloudstick-maintenance',
     'var/lib/cloudstick-guardian',
     'var/lib/cloudstick-public-status',
+    FIRSTBOOT_STATUS,
     'mnt/cloudstick_ro',
     'var/lib/cloudstick-public-probe',
     'piusb.img',

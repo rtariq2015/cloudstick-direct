@@ -63,6 +63,7 @@ class ManagerBridge(QObject):
         self.busy = False
         self.closed = False
         self.selection_epoch = 0
+        self.diagnostic_revision = 0
         self.password_session = None
         self.jobs = UIJobs(self)
         self.selection = []
@@ -134,6 +135,7 @@ class ManagerBridge(QObject):
                     rows=[dict(name=n, receipt=self.last_tests.get(n, "Registered · not tested")) for n in self.names],
                     data=self.snapshot(), hasReport=self.report is not None,
                     diagnosticRows=setup_diagnostics.rows(self.diagnostics),
+                    installationStage=setup_diagnostics.installation_stage(self.diagnostics),
                     diagnosticReceipt=self.diagnostic_receipt,
                     canExportDiagnostics=bool(self.diagnostics) and not self.busy,
                     diagnosticVersion=(self.diagnostics or {}).get('installer_version', ''),
@@ -156,6 +158,7 @@ class ManagerBridge(QObject):
 
     def invalidate(self):
         self.selection_epoch += 1
+        self.website_result = ""
         self.cancel_password()
         self.report = None
         self.report_receipt = ""
@@ -286,8 +289,9 @@ class ManagerBridge(QObject):
         if not approval or approval != self.website_approval():
             return
         context = self.context
+        epoch = self.selection_epoch
         self.website_restarting = True
-        self.website_result = "Restarting the website and checking that it responds."
+        self.website_result = f"Restarting the website on {context[0]}. CloudStick will then check that it responds."
         self.report = None
         self.report_receipt = ""
         self.diagnostics = None
@@ -304,10 +308,13 @@ class ManagerBridge(QObject):
             except LOCAL_ERRORS:
                 return {"status": "WEBSITE_TARGET_UNAVAILABLE"}
 
-        self.jobs.start(work, self.website_restart_finished)
+        self.jobs.start(work, lambda result: self.website_restart_finished(context, epoch, result))
 
-    def website_restart_finished(self, result):
+    def website_restart_finished(self, context, epoch, result):
         self.website_restarting = False
+        if epoch != self.selection_epoch or not self.context_matches(context):
+            self.website_result = ""
+            return
         self.website_result = {
             "WEBSITE_RESTART_VERIFIED": "Website restarted. Its password prompt responded.",
             "WEBSITE_NOT_AVAILABLE": "This CloudStick does not have the supported website service.",
@@ -373,6 +380,7 @@ class ManagerBridge(QObject):
                     ("CPU", "RAM", "Root disk", "Temperature"), measurements(report))))
                 lines.append("Last-read values, not live. View services on Overview.")
         elif kind == "diagnostics":
+            self.diagnostic_revision += 1
             self.diagnostics = report if report.get('status') == 'DIAGNOSTICS_COMPLETE' else None
             self.diagnostic_receipt = when if self.diagnostics else ''
             if self.diagnostics:
@@ -406,16 +414,35 @@ class ManagerBridge(QObject):
         self.result = "\n".join(lines)
         self.changed.emit()
 
-    @Slot()
-    def exportDiagnostics(self):
-        if self.closed or self.busy or not self.diagnostics:
-            return
+    @Slot(result="QVariantMap")
+    def previewDiagnostics(self):
+        if (self.closed or self.busy or not self.diagnostics or not self.context
+                or not self.context_matches(self.context)):
+            return {}
+        try:
+            summary, document = setup_diagnostics.report_preview(self.diagnostics, self.diagnostic_receipt)
+        except (ValueError, KeyError, TypeError):
+            return {}
+        token = hashlib.sha256(f"{self.selection_epoch}/{self.diagnostic_revision}/{document}".encode()).hexdigest()
+        return {"summary": summary, "document": document, "token": token}
+
+    @Slot(str, result=bool)
+    def exportDiagnostics(self, token):
+        preview = self.previewDiagnostics()
+        if not token or token != preview.get("token"):
+            self.status = 'The device or results changed. Open a new report preview.'
+            self.changed.emit()
+            return False
         try:
             path = setup_diagnostics.export_report(self.registry.directory, self.diagnostics, self.diagnostic_receipt)
-            self.status = 'Sanitized support report saved: ' + str(path)
         except (OSError, ValueError, KeyError, TypeError):
-            self.status = 'Support report could not be saved. Run device checks again and check private storage.'
+            self.status = 'Could not save the support report. Check your private application storage.'
+            self.changed.emit()
+            return False
+        self.diagnostic_revision += 1
+        self.status = 'Support report saved to ' + str(path)
         self.changed.emit()
+        return True
 
     @Slot()
     def openConfiguredWebsite(self):

@@ -16,6 +16,10 @@ ApplicationWindow {
         if (action && accountTerminal.item.device)
             accountTerminal.item.requestAccount(action, false)
     }
+    function openPreparedPiCheck() {
+        if (updateBlocked) { selectedPage = "Updates"; return }
+        selectedPage = manager.state.selected ? "Diagnostics" : "Devices"
+    }
     function checkAccountDevice(device, route, authentication) {
         if (updateBlocked || manager.state.busy || manager.state.names.indexOf(device) < 0) return
         manager.selectDevice(device)
@@ -347,6 +351,9 @@ ApplicationWindow {
                             Copy { Layout.fillWidth: true; text: "A running service is not proof of a completed backup. Verify a synthetic file in the intended cloud folder and compare the downloaded copy."; color: win.muted }
                         }
                         ColumnLayout { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; spacing: 12
+                            Copy { objectName: "installationStatusTitle"; text: manager.state.installationStage.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                            Copy { Layout.fillWidth: true; text: manager.state.installationStage.detail }
+                            Action { objectName: "continueVerifiedSetup"; text: "Continue to account setup"; visible: manager.state.installationStage.canContinue; enabled: manager.state.canCheck; onClicked: win.openAccountSetup() }
                             Copy { text: "Your setup results"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
                             Copy { Layout.fillWidth: true; text: manager.state.configuredWebsite ? "Configured website: " + manager.state.configuredWebsite + "\nUse the website login you chose during setup. Your Pi and cloud passwords are separate. External reachability has not been tested here." : "No public website address was verified in the last check. You can keep CloudStick private; use guided account setup if you want public access." }
                             Action { text: "Open configured website"; visible: !!manager.state.configuredWebsite; onClicked: manager.openConfiguredWebsite() }
@@ -365,7 +372,17 @@ ApplicationWindow {
                                 }
                             }
                             Copy { visible: !!manager.state.diagnosticVersion; Layout.fillWidth: true; text: "Installed Pi component: " + manager.state.diagnosticVersion }
-                            Action { objectName: "exportDiagnostics"; text: "Export sanitized support report"; enabled: manager.state.canExportDiagnostics; onClicked: manager.exportDiagnostics() }
+                            Action {
+                                objectName: "exportDiagnostics"
+                                text: "Preview support report"
+                                enabled: manager.state.canExportDiagnostics && !win.updateBlocked
+                                onClicked: {
+                                    supportReport.preview = manager.previewDiagnostics()
+                                    supportReport.showJson = false
+                                    supportReport.feedback = ""
+                                    supportReport.open()
+                                }
+                            }
                             Copy { Layout.fillWidth: true; text: "The support report includes check results and resource readings. It excludes names, addresses, files, passwords and logs."; color: win.muted }
                             Action { text: "Open detailed Overview"; onClicked: win.selectedPage = "Overview" }
                         }
@@ -542,6 +559,56 @@ ApplicationWindow {
                         }
                     }
                     Copy { Layout.fillWidth: true; text: "READ-ONLY MANAGER   ·   Snapshot receipt time is not measurement time"; color: win.muted; font.pixelSize: 14; horizontalAlignment: Text.AlignHCenter }
+                }
+            }
+        }
+    }
+    Ui.Dialog {
+        id: supportReport
+        objectName: "supportReportPreview"
+        theme: design
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        width: Math.min(650, win.width - 40)
+        height: Math.min(520, win.height - 40)
+        title: "Support report preview"
+        property var preview: ({})
+        property bool showJson: false
+        property string feedback: ""
+        onClosed: preview = ({})
+        contentItem: ScrollView {
+            id: reportScroll
+            clip: true
+            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            TextArea {
+                objectName: "supportReportText"
+                width: reportScroll.availableWidth
+                readOnly: true
+                selectByMouse: true
+                wrapMode: TextEdit.Wrap
+                textFormat: TextEdit.PlainText
+                color: win.ink
+                text: (supportReport.showJson ? supportReport.preview.document : supportReport.preview.summary)
+                      || "Run diagnostics again to prepare a report."
+            }
+        }
+        footer: ColumnLayout {
+            Copy { visible: !!text; Layout.fillWidth: true; text: supportReport.feedback }
+            RowLayout {
+                Layout.fillWidth: true
+                Action { text: supportReport.showJson ? "View summary" : "View JSON"; enabled: !!supportReport.preview.token; onClicked: supportReport.showJson = !supportReport.showJson }
+                Item { Layout.fillWidth: true }
+                Action { text: "Cancel"; onClicked: supportReport.close() }
+                Action {
+                    objectName: "saveReviewedDiagnostics"
+                    text: "Save report"
+                    emphasis: true
+                    enabled: !!supportReport.preview.token && manager.state.canExportDiagnostics && !win.updateBlocked
+                    onClicked: {
+                        if (manager.exportDiagnostics(supportReport.preview.token)) supportReport.close()
+                        else supportReport.feedback = manager.state.status
+                    }
                 }
             }
         }

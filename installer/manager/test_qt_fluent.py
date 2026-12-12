@@ -1,7 +1,8 @@
 """Actual Fluent QML with disposable registry/transport doubles only."""
 import unittest
+from unittest.mock import patch
 
-from PySide6.QtCore import QCoreApplication, Qt
+from PySide6.QtCore import QCoreApplication, QMetaObject, QObject, Qt
 from PySide6.QtGui import QGuiApplication, QColor
 from PySide6.QtQml import QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -85,22 +86,68 @@ class FluentTests(unittest.TestCase):
         self.assertFalse(self.f.bridge.busy)
         self.assertEqual(self.f.warnings, [])
 
-    def test_diagnostic_summary_export_and_selection_invalidation(self):
-        import setup_diagnostics
-        import test_setup_diagnostics
-        self.f.window.setProperty('selectedPage', 'Diagnostics')
-        self.f.bridge.deliver('diagnostics', self.f.bridge.name(), 'local',
-                              setup_diagnostics.validate_report(test_setup_diagnostics.fixture()))
-        QCoreApplication.processEvents()
-        state = self.f.bridge.state
-        self.assertNotIn('could not complete', self.f.bridge.result)
-        self.assertTrue(state['canExportDiagnostics'])
-        self.assertEqual(len(state['diagnosticRows']), 10)
-        self.f.bridge.exportDiagnostics()
-        self.assertEqual(len(list(self.f.bridge.registry.directory.glob('cloudstick-support-*.json'))), 1)
-        self.f.bridge.invalidate()
-        self.assertFalse(self.f.bridge.state['canExportDiagnostics'])
-        self.assertEqual(self.f.bridge.state['diagnosticRows'], [])
+    def test_resume_and_support_preview_use_actual_controls_and_freeze_results(self):
+        from device_registry import fingerprint
+        from ssh_connection import Device
+        from test_device_registry import synthetic_key
+        from setup_diagnostics import validate_report
+        from test_setup_diagnostics import fixture
+
+        bridge, window = self.f.bridge, self.f.window
+        window.resize(720, 600)
+        bridge.setAppearance("Dark")
+        key = synthetic_key()
+        bridge.registry.enroll("Test-Pi", Device("fixture.invalid"), key, fingerprint(key))
+        bridge.reload()
+        self.f.click("installResumeOnPi")
+        self.assertEqual(window.property("selectedPage"), "Diagnostics")
+        self.assertEqual(self.f.synthetic.calls, [])
+        self.assertFalse(bridge.busy)
+        directory = bridge.registry.directory
+
+        def observed(phase):
+            bridge.deliver('diagnostics', bridge.name(), 'local', validate_report(dict(fixture(), first_boot=phase)))
+            QCoreApplication.processEvents()
+
+        staged_report = validate_report(dict(fixture(), first_boot='commissioning'))
+        with patch.object(bridge.routes, 'inspect', return_value=staged_report) as inspect:
+            self.f.click('pageReadStatus')
+            legacy.wait(lambda: not bridge.busy)
+        self.assertEqual(inspect.call_args.args[0], "Test-Pi")
+        self.assertIn('Configuring storage', self.f.item('installationStatusTitle').property('text'))
+        self.assertFalse(self.f.item('continueVerifiedSetup').isVisible())
+        observed('locally-installed')
+        self.assertIn('installation completed', self.f.item('installationStatusTitle').property('text'))
+        self.assertTrue(self.f.item('continueVerifiedSetup').isVisible())
+        self.assertEqual(len(bridge.state['diagnosticRows']), 10)
+
+        self.f.click('exportDiagnostics')
+        dialog = window.findChild(QObject, 'supportReportPreview')
+        QTest.qWait(220)
+        self.assertTrue(dialog.property('visible'))
+        preview = bridge.previewDiagnostics()
+        self.assertIn('Website password protection', preview['summary'])
+        self.assertEqual(list(directory.glob('cloudstick-support-*.json')), [])
+        self.assertTrue(QMetaObject.invokeMethod(dialog, 'reject'))
+        self.assertEqual(list(directory.glob('cloudstick-support-*.json')), [])
+        self.f.click('exportDiagnostics')
+        QTest.qWait(220)
+        save = window.findChild(QObject, 'saveReviewedDiagnostics')
+        self.assertIsNotNone(save)
+        self.assertTrue(QMetaObject.invokeMethod(save, 'clicked'))
+        reports = list(directory.glob('cloudstick-support-*.json'))
+        self.assertEqual(len(reports), 1)
+        self.assertEqual(reports[0].read_text(encoding='utf-8'), preview['document'])
+        self.assertFalse(bridge.exportDiagnostics(preview['token']))
+        self.f.click('exportDiagnostics')
+        QTest.qWait(220)
+        observed('recovery-required')
+        self.assertTrue(QMetaObject.invokeMethod(save, 'clicked'))
+        self.assertIn('changed', dialog.property('feedback'))
+        self.assertEqual(len(list(directory.glob('cloudstick-support-*.json'))), 1)
+        bridge.selectDevice('')
+        self.assertFalse(bridge.state['canExportDiagnostics'])
+        self.assertEqual(bridge.state['diagnosticRows'], [])
         self.assertEqual(self.f.warnings, [])
 
 

@@ -38,7 +38,7 @@ Rectangle {
         body.contentY = Math.max(0, Math.min(target, body.contentHeight - body.height))
     }
     function showSdSection(section) { sdSection = section; body.contentY = 0 }
-    function finishOnPi() { root.shell.openAccountSetup() }
+    function finishOnPi() { root.shell.openPreparedPiCheck() }
     onViewChanged: {
         if (lastStep !== view.step) { body.contentY = 0; lastStep = view.step }
         if (view.sd.phase === "prepared-offline") sdSection = 3
@@ -100,7 +100,7 @@ Rectangle {
             id: content; x: 24; y: 20; width: body.width - 48; spacing: 14
             Copy { text: "Install CloudStick Direct"; font.pixelSize: 26; font.bold: true }
             Copy { visible: root.view.step === 0; text: "Prepare a fresh Raspberry Pi Zero 2 W. Your working CloudStick must not be reinstalled."; color: root.shell.muted }
-            Action { objectName: "installResumeOnPi"; visible: root.view.step === 0; text: "Card already prepared? Finish setup on my Pi"
+            Action { objectName: "installResumeOnPi"; visible: root.view.step === 0; text: "Card already prepared? Check my Pi"
                 enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
                 onClicked: root.finishOnPi() }
             Copy { visible: root.view.step === 0 && root.advancedPackage; text: "Installation method"; font.bold: true }
@@ -371,8 +371,8 @@ Rectangle {
                 Copy { visible: root.view.sd.phase === "applying"; text: "Administrator operation running · awaiting verified result. Keep Manager open and the card connected. Staging admitted inputs only; Pi installation has not started. No percentage or transfer speed is available." }
                 Copy { visible: root.view.sd.phase === "prepared-offline"; text: root.view.sd.ejectStatus === "ejected" ? "Card prepared; installation pending on Pi. Card ejected. Remove it and insert it into the powered-off test Pi, detach USB data, then boot. First-boot setup, hardware, website and account checks remain pending." : "Card prepared; installation pending on Pi. Safely eject it from the laptop, reinsert it into the powered-off test Pi, detach the USB data cable and boot to finish setup and checks. Running Pi, hardware, local USB and website success are not yet verified. Filen account sign-in, destination validation, activation and independent backup verification remain pending. Current Pi health is unknown." }
                 Copy { objectName: "sdBootSteps"; visible: root.view.sd.phase === "prepared-offline"
-                    text: "1. Safely eject below, then put the card in your powered-off test Pi.\n2. Connect power and Wi-Fi; keep the USB data cable disconnected during setup.\n3. Let the Pi finish its one-time installation. A desktop alone does not prove completion.\n4. Return here to connect accounts and check the installation from your laptop." }
-                Action { objectName: "sdFilenAfterBoot"; text: "Finish setup on my Pi · accounts and checks"
+                    text: "1. Safely eject below, then put the card in your powered-off test Pi.\n2. Connect power and Wi-Fi; keep the USB data cable disconnected during setup.\n3. Let the Pi finish its one-time installation. A desktop alone does not prove completion.\n4. From Manager, check the Pi before connecting your accounts." }
+                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi and finish setup"
                     visible: root.view.sd.phase === "prepared-offline"
                     enabled: root.view.sd.ejectStatus === "ejected"
                     onClicked: root.finishOnPi() }

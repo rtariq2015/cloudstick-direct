@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T16:56:56.947904Z — Remaining GUI-first qualification
+
+Live first-boot progress, real account workflows with the new helper and laptop deployment remain pending approval. Filen still requires its protected native authentication prompt. A standalone laptop runtime, supported remote settings changes and an independently qualified Pi update/recovery path remain open. Older cards without a status record can still use device diagnostics. A clean local installation receipt establishes local setup. Functional website access, USB and backup require separate observations. The earlier public Preview 2 and prior installed laptop build have their original evidence. [Current qualification](GUI-INTEGRATION.md)
+
 ## 2026-12-12T16:25:07.916348Z — GUI-first completion gaps
 
 Filen remains on its protected native prompts. New graphical Tailscale and public website setup are local test candidates. Actual Pi runtime, fresh boot progress, desktop runtime packaging and existing-device upgrades remain unqualified. See [evidence and remaining work](GUI-INTEGRATION.md).

@@ -201,9 +201,9 @@ class QtSDInstallationTests(unittest.TestCase):
         self.assertTrue(self.item("sdPrepare").isEnabled())
         self.assertNotIn("sd-apply", [a for a, _ in self.synthetic.calls])
 
-    def test_resume_account_setup_is_navigation_only_and_never_replays_card_writes(self):
+    def test_resume_without_registered_pi_opens_devices_without_replaying_card_writes(self):
         self.click("installResumeOnPi")
-        self.assertEqual(self.window.property("selectedPage"), "Account setup")
+        self.assertEqual(self.window.property("selectedPage"), "Devices")
         self.assertEqual(self.synthetic.calls, [])
         self.assertFalse(self.controller.apply_claimed)
 

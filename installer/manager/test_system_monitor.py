@@ -3,8 +3,9 @@ import subprocess
 import sys
 import unittest
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+import ssh_auth
 import system_monitor as monitor
 from ssh_connection import Device
 
@@ -162,8 +163,8 @@ class TestSystemMonitor(unittest.TestCase):
         )
 
         with patch.object(
-            monitor.subprocess,
-            "run",
+            monitor,
+            "run_bounded_probe",
             return_value=completed,
         ) as run:
 
@@ -178,14 +179,12 @@ class TestSystemMonitor(unittest.TestCase):
             "MONITORING_COMPLETE",
         )
 
-        self.assertFalse(
-            run.call_args.kwargs["shell"]
-        )
+        self.assertEqual(run.call_args.kwargs, {"timeout": 90, "output_limit": 16384})
 
     def test_timeout(self):
         with patch.object(
-            monitor.subprocess,
-            "run",
+            monitor,
+            "run_bounded_probe",
             side_effect=subprocess.TimeoutExpired(
                 "ssh", 35
             ),
@@ -200,6 +199,30 @@ class TestSystemMonitor(unittest.TestCase):
             result["status"],
             "CONNECTION_TIMEOUT",
         )
+
+    def test_oversized_output_on_either_pipe_stops_both_owned_capture_paths(self):
+        with patch.object(ssh_auth, "password_environment", return_value={"PATH": "/usr/bin:/bin"}):
+            for run in (ssh_auth.run_bounded_probe, ssh_auth.PasswordSession().run):
+                for stream in (1, 2):
+                    with self.subTest(stream=stream, run=run):
+                        command = [sys.executable, "-I", "-c",
+                                   f"import os; os.write({stream}, b'x' * 257)"]
+                        with self.assertRaises(ssh_auth.ProbeOutputLimit):
+                            run(command, timeout=2, output_limit=256)
+
+    def test_bounded_capture_drains_both_pipes(self):
+        command = [sys.executable, "-I", "-c", "import os; os.write(1,b'a'*128); os.write(2,b'b'*128)"]
+        result = ssh_auth.run_bounded_probe(command, timeout=2, output_limit=256)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual((result.stdout, result.stderr), ("a" * 128, "b" * 128))
+
+    def test_password_report_uses_same_bound_and_oversize_is_sanitized(self):
+        session = Mock()
+        session.run.side_effect = ssh_auth.ProbeOutputLimit("raw content must not appear")
+        report = monitor.inspect_remote(Device("test.local"), "/tmp/cloudstick-trust-test/known_hosts",
+                                        password_session=session)
+        self.assertEqual(report, {"status": "INVALID_REMOTE_RESPONSE"})
+        self.assertEqual(session.run.call_args.kwargs, {"timeout": 90, "output_limit": 16384})
 
     def test_actual_local_read_only_probe(self):
         result = subprocess.run(
@@ -250,7 +273,7 @@ class TestSystemMonitor(unittest.TestCase):
                     monitor.validate_report(data)
 
     def test_probe_unavailable_uptime(self):
-        from unittest.mock import patch
+        from unittest.mock import Mock, patch
 
         # Run the probe with only the uptime file
         # made unavailable. Other measurements

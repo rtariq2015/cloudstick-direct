@@ -1,6 +1,7 @@
 import json
 import ast
 import os
+import re
 import stat
 import tempfile
 import unittest
@@ -32,6 +33,65 @@ class DiagnosticTests(unittest.TestCase):
         namespace={'Path':lambda name:ReceiptPath(),'os':proxy,'stat':stat,'json':json}
         exec(compile(ast.Module(body=[function],type_ignores=[]),'<fixed-receipt-probe>','exec'),namespace)
         return namespace['installation_receipt']
+
+    def test_firstboot_progress_requires_protected_status_and_distinguishes_old_boot(self):
+        module = ast.parse(diagnostics.PROBE)
+        function = next(node for node in module.body if isinstance(node, ast.FunctionDef)
+                        and node.name == 'first_boot_status')
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'status.json'
+            boot = '12345678-1234-abcd-1234-123456789abc'
+            state = 'activating'
+            uid = 0
+
+            class StatusPath:
+                parents = [SimpleNamespace(lstat=lambda: SimpleNamespace(st_mode=stat.S_IFDIR | 0o755, st_uid=0))]
+
+                def __fspath__(self):
+                    return str(path)
+
+            def fstat(fd):
+                info = os.fstat(fd)
+                return SimpleNamespace(st_mode=info.st_mode, st_uid=uid, st_gid=0, st_size=info.st_size,
+                                       st_nlink=info.st_nlink)
+
+            def command(args):
+                self.assertEqual(args[-1], 'cloudstick-sd-finalize.service')
+                return f'LoadState=loaded\nActiveState={state}\nResult=success'
+
+            namespace = {'Path': lambda name: SimpleNamespace(read_text=lambda: boot)
+                         if name == '/proc/sys/kernel/random/boot_id' else StatusPath(),
+                         'os': SimpleNamespace(O_RDONLY=os.O_RDONLY, O_NOFOLLOW=os.O_NOFOLLOW,
+                                               O_NONBLOCK=os.O_NONBLOCK, open=os.open, fdopen=os.fdopen, fstat=fstat),
+                         'stat': stat, 're': re, 'json': json, 'command': command}
+            exec(compile(ast.Module(body=[function], type_ignores=[]), '<fixed-firstboot-probe>', 'exec'), namespace)
+            read_status = namespace['first_boot_status']
+
+            def write(phase, identity=boot):
+                path.write_text(json.dumps(dict(schema=1, phase=phase, boot=identity)))
+                path.chmod(0o644)
+
+            self.assertEqual(read_status('unavailable'), 'waiting')
+            write('packages')
+            self.assertEqual(read_status('unavailable'), 'packages')
+            write('commissioning', '10005678-1234-abcd-1234-123456789abc')
+            self.assertEqual(read_status('unavailable'), 'recovery-required')
+            write('account-runtime')
+            state = 'inactive'
+            self.assertEqual(read_status('unavailable'), 'recovery-required')
+            write('completed')
+            self.assertEqual(read_status('recorded'), 'locally-installed')
+            self.assertEqual(read_status('version-mismatch'), 'recovery-required')
+            uid = 1000
+            self.assertEqual(read_status('recorded'), 'unavailable')
+            uid = 0
+            write('raw-sensitive-diagnostic')
+            self.assertEqual(read_status('recorded'), 'unavailable')
+            path.unlink()
+            self.assertEqual(read_status('recorded'), 'locally-installed')
+            self.assertEqual(read_status('unavailable'), 'unavailable')
+            state = 'failed'
+            self.assertEqual(read_status('recorded'), 'recovery-required')
 
     def test_registered_password_route_dispatches_only_the_fixed_diagnostic_probe(self):
         from connection_routes import ConnectionRoutes
@@ -91,7 +151,7 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_remote_strings_and_invalid_types_cannot_enter_support_export(self):
         for key, value in [('website_http', True), ('readonly_usb', 1), ('tailscale', 'secret@example.invalid'),
-                           ('installer_version', 'password=secret'), ('extra_credentials', 'secret')]:
+                           ('installer_version', 'password=secret'), ('extra_credentials', 'secret'), ('first_boot', 'log=secret')]:
             data = fixture()
             data[key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):

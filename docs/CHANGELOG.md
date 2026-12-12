@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T16:56:56.947904Z — Pi setup resume and support report preview
+
+Manager can report first-boot progress and recovery status through the trusted device connection. The support report can be previewed before saving. Background diagnostic reads now share a 16 KiB output limit for key and password connections. Website restart results clear when the device or connection changes. The bounded architecture and delta source reviews exited successfully. 116 focused Python tests passed, 7 skipped and 70 subtests passed. Exact-package admission added 6 passing tests and 2 subtests. 22 Manager, 39 SD wizard and 5 Fluent Qt tests passed. The Fluent tests passed again at 150% scaling. The offline browser smoke passed at two sizes. [Package and screenshots](GUI-INTEGRATION.md)
+
 ## 2026-12-12T16:42:13.693095Z — GUI-first Manager opened on the laptop
 
 The approved `0.7.0~gui1` package replaced Candidate 7 after local authentication. All 213 installed files and both saved profiles matched. The live Fluent Home window opened and the desktop shortcut runtime check passed. Reviewed source `473cc78`. The later graphical-account package was not installed.

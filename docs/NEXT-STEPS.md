@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T16:56:56.947904Z — Qualified laptop preview ready
+
+The local Debian `0.7.0~gui3.1` package is ready for a separate laptop installation approval. Try **Installation → Check my Pi** and **Diagnostics → Preview support report**. A spare-card test is needed to qualify the new Pi boot stages. Live first-boot progress, real account workflows with the new helper and laptop deployment remain pending approval. Filen still requires its protected native authentication prompt. A standalone laptop runtime, supported remote settings changes and an independently qualified Pi update/recovery path remain open. [Evidence and workflow](GUI-INTEGRATION.md)
+
 ## 2026-12-12T16:42:13.693095Z — Installed Manager ready for usability testing
 
 The GUI-first laptop build is open. Start with Home, Installation and Account setup. Any later package deployment or real account/Pi operation requires its own approval.

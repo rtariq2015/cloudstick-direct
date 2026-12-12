@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import runpy
 import stat
 import subprocess
@@ -14,6 +15,7 @@ from pathlib import Path
 BOOTSTRAP_PATH = Path("/usr/lib/cloudstick-sd-bootstrap")
 FIXED_FILES = {"sd_firstboot.py", "sd_install.py", "sd_target.py", "sd_provision.py"}
 ENVIRONMENT = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"}
+STATUS_STAGES = ("packages", "commissioning", "account-runtime", "completed")
 
 
 def preimport_trust(base):
@@ -57,7 +59,7 @@ if __name__ == "__main__":
 
 from sd_target import Tree, canonical, collect_metadata, digest, require
 from sd_install import (APP, CAPACITY, STATE, BOOTSTRAP, PACKAGE_PATH, PACKAGE_SHA, PACKAGE_SIZE,
-                        UNIT_PATH, LINK_PATH, APT_SOURCES, apt_trust, dpkg_trust,
+                        UNIT_PATH, LINK_PATH, FIRSTBOOT_STATUS, APT_SOURCES, apt_trust, dpkg_trust,
                         native_package_guard, native_trigger_inventory, native_fresh_readiness, inert_installer, bootstrap_inventory,
                         bootstrap_bytes, journal, os_mount_bindings, sha, validate_plan,
                         verify_artifact, verify_enable_link)
@@ -425,6 +427,44 @@ def write_completion_receipt(root, plan, runtime):
     root.new('var/lib/cloudstick-public-status/installation.json', canonical(value), 0o644)
 
 
+class FirstbootStatus:
+    """Publish only a phase and boot identity, after the exclusive native claim."""
+
+    def __init__(self, root):
+        self.root = root
+        self.boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        require(re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", self.boot_id),
+                "Invalid boot identity")
+        root.mkdir(FIRSTBOOT_STATUS, 0o755)
+        self.previous = None
+        self.phase = None
+
+    def publish(self, phase):
+        require(self.phase not in ("completed", "recovery-required"),
+                "Final first-boot status cannot be replaced")
+        if phase != "recovery-required":
+            next_stage = 0 if self.phase is None else STATUS_STAGES.index(self.phase) + 1
+            require(next_stage < len(STATUS_STAGES) and phase == STATUS_STAGES[next_stage],
+                    "Unexpected first-boot progress phase")
+        name = FIRSTBOOT_STATUS + "/status.json"
+        raw = canonical({"schema": 1, "phase": phase, "boot": self.boot_id})
+        if self.previous is None:
+            self.root.absent(name)
+        else:
+            require(self.root.read(name, 512)[0] == self.previous, "First-boot status changed")
+        self.root.new(name + ".pending", raw, 0o644)
+        parent, leaf = self.root.parent(name)
+        try:
+            self.root.check()
+            os.replace(leaf + ".pending", leaf, src_dir_fd=parent, dst_dir_fd=parent)
+            os.fsync(parent)
+        finally:
+            os.close(parent)
+        require(self.root.read(name, 512)[0] == raw, "First-boot status did not persist")
+        self.previous = raw
+        self.phase = phase
+
+
 def run():
     require(os.geteuid() == 0 and sys.flags.isolated and platform.machine() == "aarch64"
             and Path(__file__).absolute() == BOOTSTRAP_PATH / "sd_firstboot.py")
@@ -454,7 +494,10 @@ def run():
         native_fresh_readiness(root, plan)
         require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
         claim_once(root, plan["digest"])
+        status = None
         try:
+            status = FirstbootStatus(root)
+            status.publish("packages")
             package_state = package_ready(root, plan)
             journal(root, "NATIVE_PACKAGE_READY", package_state=package_state)
             # Only exact hash-admitted candidate3 may provide sibling imports.
@@ -467,18 +510,24 @@ def run():
             p["detached"](allow_no_udc=True)
             require(not Path("/sys/module/g_mass_storage").exists())
             from sd_provision import provision_prepared
+            status.publish("commissioning")
             filen = provision_prepared(p, root, plan,
                                       lambda: required_dependencies(plan, root),
                                       lambda: prepare_filen(plan, root))
+            status.publish("account-runtime")
             runtime = install_account_runtime(root, plan)
             journal(root, "COMMISSIONED", plan_digest=plan["digest"], account_cloud_pending=True)
             write_completion_receipt(root, plan, runtime)
+            status.publish("completed")
             return {"status": "SD_LOCAL_COMMISSIONED", "boot_verified": True,
                     "commissioned": True, "account_cloud_pending": True,
                     "package_state": package_state, "filen": filen, "account_runtime": runtime}
         except BaseException:
             with contextlib.suppress(OSError, RuntimeError):
                 journal(root, "FIRSTBOOT_REVIEW_REQUIRED", plan_digest=plan["digest"])
+            if status is not None:
+                with contextlib.suppress(OSError, RuntimeError, ValueError):
+                    status.publish("recovery-required")
             return {"status": "SD_REVIEW_REQUIRED", "automatic_retry": False,
                     "commissioned": None, "account_cloud_pending": True}
     finally:

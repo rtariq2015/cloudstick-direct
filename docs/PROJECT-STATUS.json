@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T16:42:13.693095Z",
+  "updated_at": "2026-12-12T16:56:56.947904Z",
   "development": {
-    "milestone": "GUI-first laptop test build installed and opened",
-    "overall_status": "The owner-approved GUI-first laptop build is installed and open. The separately reviewed graphical Tailscale and public website package remains a local test candidate. Preview 2 is the public release.",
+    "milestone": "Read-only Pi setup resume and support report preview",
+    "overall_status": "The draft adds Pi setup progress, verified local completion and recovery guidance, and a local preview of the sanitized support report. The package passed focused local qualification. The previously approved GUI-first build remains installed, and Preview 2 remains the public release.",
     "source_version": {
       "git_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
-      "sha_semantics": "Published Preview 2 package source remains 5c75d28. The separately installed GUI-first laptop build corresponds to draft source 473cc78. Current reviewed graphical-account draft source is 59ab3ea. These source identities do not establish deployed Pi equivalence.",
+      "sha_semantics": "Preview 2 package source remains 5c75d28. The installed GUI-first laptop package corresponds to draft source 473cc78. The last verified draft head before this update was 5da4af6. The package record below identifies the newly built, unpublished artifact.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "59ab3ea4315b31202d17b3a230cda4d7da2e0215"
+      "last_verified_commit": "5da4af6fc0ec61d5682fafeedc4dcf270ffb1ac6"
     },
     "pull_requests": [
       {
@@ -23,9 +23,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "5c75d28abc619eb63ada75dc7a1c41d4cf7e463e",
-        "verified_at": "2026-12-12T15:19:26.540755Z",
-        "checks_at_verified_head": "0checkruns,0statuscontexts/combinedpending;0formalreviews. HistoricalCodeRabbitdraftskip fromDec9, no currenthead botapproval. Fixed independent source reviews qualified; Pullfrognotinvoked.",
+        "verified_head_sha": "5da4af6fc0ec61d5682fafeedc4dcf270ffb1ac6",
+        "verified_at": "2026-12-12T16:56:56.947904Z",
+        "checks_at_verified_head": "Before this update, the draft PR had zero check-rollup entries and no review decision. Historical bot skips do not establish approval. Independent review details are recorded below.",
         "scope": "Authorized cumulative Manager/installer branch; coherent preview2 prerelease published; remainsOPEN DRAFT to main, no merge."
       },
       {
@@ -106,7 +106,8 @@
       }
     ],
     "active_tasks": [
-      "Owner can test the installed GUI-first Manager. Separate graphical-account package deployment and actual test-Pi qualification remain pending."
+      "Owner usability testing of the installed GUI-first Manager. The new package can be evaluated after separate laptop approval.",
+      "Live first-boot progress, real account workflows with the new helper and laptop deployment remain pending approval. Filen still requires its protected native authentication prompt. A standalone laptop runtime, supported remote settings changes and an independently qualified Pi update/recovery path remain open."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -114,7 +115,8 @@
       "30targeted package/build/composed SSH/Tk cases passed; fixed independent code/security/evidence/privacy review passed scoped.",
       "Owner actual checksum output reports both checked files OK; physical tty3 photo shows inert candidate3 package unpacked and set up.",
       "Candidate7 laptop update: normal owner-approved administrator installation, exact164-file readback, private settings backup/preservation and Manager reopening verified.",
-      "Fluent A/B/C consolidated preview2 built, independently source-reviewed, published and downloaded through production compatibility/checksum client;213files/47unchangedpayloads; no new deployment."
+      "Fluent A/B/C consolidated preview2 built, independently source-reviewed, published and downloaded through production compatibility/checksum client;213files/47unchangedpayloads; no new deployment.",
+      "Added bounded first-boot status and private support-report preview to the draft. Corrected diagnostic output bounds and stale repair reporting."
     ],
     "component_status": [
       {
@@ -6699,6 +6701,25 @@
       "review": "Fixed Astra high read-only architecture review of 13 pins found the baseline password diagnostics blocker. Fixed Luna low read-only review passed the three final delta pins, including the correction and focus on the active account step. Both workers exited 0; no independent live test.",
       "scans": "40 Ruff, 28 LOW Bandit, zero MEDIUM/HIGH, selected production scope and non-clean.",
       "limitations": "Synthetic GUI, account and PTY tests. Actual Pi sudo, Tailscale, Funnel, Filen and Pi deployment are unverified. The earlier GUI-first laptop build is installed. The later gui2 package still needs separate deployment approval."
+    },
+    "boot_status_increment": {
+      "updated_at": "2026-12-12T16:56:56.947904Z",
+      "basis": "5da4af6fc0ec61d5682fafeedc4dcf270ffb1ac6",
+      "package": {
+        "version": "0.7.0~gui3.1",
+        "bytes": 415180,
+        "sha256": "e401c89bcfebf25266cbdcd66f854d98c3f07ff47086cf88491abce7f6fc5ccc",
+        "files": 215,
+        "unchanged_payloads": 47,
+        "installed": false,
+        "released": false
+      },
+      "tests": "116 focused Python tests passed, 7 skipped and 70 subtests passed. Exact-package admission added 6 passing tests and 2 subtests. 22 Manager, 39 SD wizard and 5 Fluent Qt tests passed. The Fluent tests passed again at 150% scaling. The offline browser smoke passed at two sizes.",
+      "review": "Background diagnostic reads now share a 16 KiB output limit for key and password connections. Website restart results clear when the device or connection changes. The bounded architecture and delta source reviews exited successfully.",
+      "scans": "Selected production source scan was non-clean, with 29 Ruff diagnostics and 12 Low Bandit results. No Medium or High Bandit results in that scope.",
+      "evidence": "Disposable SD, process and Qt fixtures. No new live device or account observations.",
+      "limitations": "Live first-boot progress, real account workflows with the new helper and laptop deployment remain pending approval. Filen still requires its protected native authentication prompt. A standalone laptop runtime, supported remote settings changes and an independently qualified Pi update/recovery path remain open.",
+      "documentation": "docs/GUI-INTEGRATION.md"
     }
   },
   "operational_health": {

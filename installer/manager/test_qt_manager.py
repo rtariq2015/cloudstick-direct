@@ -254,6 +254,46 @@ class QtManagerTests(unittest.TestCase):
         self.assertIn("password prompt responded", self.bridge.website_result)
         self.assertFalse(button.isEnabled())
 
+    def test_website_restart_result_is_invalidated_while_and_after_switching_devices(self):
+        self.enroll()
+        self.enroll(name="Different", value=2, host="different.invalid")
+        self.bridge.selectDevice("Synthetic")
+        self.bridge.setRoute("local")
+        self.bridge.service_agent_resolver = lambda: ("/synthetic-agent", "synthetic")
+        report = validate_report(fixture())
+        report["services"][qt.service_control.WEBSITE] = "active"
+        self.window.setProperty("selectedPage", "Services")
+        button = self.item("reviewWebsiteRestart")
+        started, release = threading.Event(), threading.Event()
+
+        def restart(*args, **kwargs):
+            started.set()
+            release.wait(2)
+            return {"status": "WEBSITE_RESTART_VERIFIED"}
+
+        with patch.object(qt.service_control, "restart_website", side_effect=restart):
+            self.bridge.deliver("monitoring", "Synthetic", "local", report)
+            button.clicked.emit()
+            dialog = self.window.findChild(QObject, "websiteRestartConsent")
+            dialog.accept()
+            self.assertTrue(started.wait(1))
+            self.bridge.selectDevice("Different")
+            self.assertEqual(self.bridge.website_result, "")
+            self.assertTrue(self.bridge.website_restarting)
+            release.set()
+            self.wait_job()
+            self.assertEqual(self.bridge.website_result, "")
+            self.assertFalse(self.bridge.website_restarting)
+
+            self.bridge.selectDevice("Synthetic")
+            self.bridge.deliver("monitoring", "Synthetic", "local", report)
+            button.clicked.emit()
+            dialog.accept()
+            self.wait_job()
+            self.assertIn("password prompt responded", self.bridge.website_result)
+            self.bridge.selectDevice("Different")
+            self.assertEqual(self.bridge.website_result, "")
+
     def test_unavailable_report_clears_values_without_fabrication(self):
         self.enroll()
         self.bridge.deliver("monitoring", "Synthetic", "local", validate_report(fixture()))

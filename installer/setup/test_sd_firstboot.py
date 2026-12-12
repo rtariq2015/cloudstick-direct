@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import sd_firstboot as first
-from sd_install import STATE
+from sd_install import FIRSTBOOT_STATUS, STATE
 from sd_target import SDRejected, Tree, targets
 from test_sd_target import metadata
 
@@ -29,6 +29,29 @@ class CompletionTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 first.claim_once(tree, "a"*64)
             self.assertEqual(record["plan_digest"], "a"*64)
+
+    def test_atomic_firstboot_status_preserves_recovery_and_refuses_replacement(self):
+        with tempfile.TemporaryDirectory() as td:
+            tree = Tree(td, lambda: None)
+            try:
+                status = first.FirstbootStatus(tree)
+                path = Path(td) / FIRSTBOOT_STATUS / "status.json"
+                with self.assertRaises(SDRejected):
+                    status.publish("completed")
+                status.publish("packages")
+                self.assertEqual(json.loads(path.read_bytes()),
+                                 {"schema": 1, "phase": "packages", "boot": status.boot_id})
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o644)
+                status.publish("commissioning")
+                status.publish("recovery-required")
+                self.assertEqual(json.loads(path.read_bytes())["phase"], "recovery-required")
+                self.assertFalse(path.with_suffix(".json.pending").exists())
+                with self.assertRaises(SDRejected):
+                    status.publish("account-runtime")
+                with self.assertRaises(FileExistsError):
+                    first.FirstbootStatus(tree)
+            finally:
+                tree.close()
 
     def pi_metadata(self):
         data = metadata()
