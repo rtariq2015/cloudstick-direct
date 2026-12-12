@@ -6,43 +6,19 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
-## Desktop design preview
+## Download CloudStick Direct preview
 
-The development branch now has shared Fluent controls, Light/Dark themes, an
-action-oriented Home and a clearer SD-card wizard. This is tested development
-source, not an automatic update or a new public Release. Guided account completion
-and unified release/update work continue in the approved next increments.
+[**CloudStick Direct 0.7.0-preview.1**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.1) combines the Fluent desktop Manager, guided accounts and compatible SD-card setup under one product version. This is a development prerelease for qualification, not a stable or unattended update.
 
-![Fluent Light preview — actual Qt with synthetic data](docs/screenshots/fluent-preview/light-1280-home.png)
+[Install and update](docs/PRODUCT-RELEASE.md) · [Qualification and limitations](docs/PRODUCT-CONSOLIDATION.md) · [Actual Light/Dark captures](docs/screenshots/product-preview-1/captures.json)
 
-[Dark preview](docs/screenshots/fluent-preview/dark-1280-home.png) · [Compact wizard](docs/screenshots/fluent-preview/dark-720-settings.png) · [UI attribution](docs/THIRD-PARTY.md)
+![CloudStick Light — actual Qt, synthetic preview](docs/screenshots/product-preview-1/light-1280-home.png)
 
-## Download the installer candidate
+[Dark preview](docs/screenshots/product-preview-1/dark-1280-home.png) · [Compact setup](docs/screenshots/product-preview-1/dark-720-settings.png) · [Attribution](docs/THIRD-PARTY.md)
 
-[**Download CloudStick Direct Manager/helper 0.6.0+candidate4**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4)
+The Manager selects compatible components automatically. The unchanged admitted Pi core remains internally candidate3; users do not choose individual candidates. The SD card receives verified packages and preferences; the Pi performs native installation after boot. Existing website, USB storage and independent Filen backup architecture are preserved. Administrator approval, verified device identity and separate account/public-access consent remain required.
 
-**Development update:** Candidate7 simplifies the SD-card wizard into five stages,
-adds a resume-after-boot entry point and guides laptop Filen setup with clear password
-and USB instructions. It is built, verified and installed on the qualification laptop; **no Candidate7 release
-asset is published and existing users are not updated automatically**. The Candidate4 download above
-is historical and may reject newer Pi OS keyring filenames; Candidate5 corrected
-that issue. [Current installation guide](docs/SD-CARD-INSTALLATION.md).
-
-Actual test-Pi evidence now includes USB/website file checks and independently
-checksum-verified synthetic Filen transfers after reboot and after Wi-Fi restoration.
-This is bounded qualification, not complete system acceptance. Offline queued-file,
-mount-loss, power-loss and large-data behavior remain unqualified.
-[Actual results](docs/SD-CARD-INSTALLATION.json).
-
-Candidate4 prepares an SD card with the unchanged verified candidate3 Pi package, preferences and a one-use native startup installer. The Pi performs dependency, storage and service setup after boot. [Graphical SD walkthrough](docs/SD-CARD-INSTALLATION.md). Additional physical qualification remains; do not use this candidate on an existing working CloudStick.
-
-Download these three assets for the laptop update: `.deb`, `release.manifest.json` and `SHA256SUMS`. In the SD preparation workflow, select the admitted **candidate3** Pi package; its identity is separate from the updated laptop helper. Guided Qt setup uses GitHub release metadata and SHA-256; normal users need no publisher key or signing passphrase. Native Pi Filen account/destination guidance and automatic backup remain independent of the website.
-
-**Test candidate:** local qualification does not establish a fresh physical installation. SD preparation requires desktop administrator/storage approval and explicit consent for the one-use native Pi setup. The legacy console path retains its physical-console protections. The laptop Manager needs an existing approved Qt runtime; dependencies are not installed automatically. Never reinstall the working CloudStick.
-
-![Guided Filen setup — actual Qt, synthetic fixture; no installation](docs/screenshots/simple-installer/checksum-dark-1280-step5-0.png)
-
-[Step-by-step setup](docs/INSTALLATION.md) · [Fresh-Pi buttons and commands](docs/FRESH-PI-WALKTHROUGH.md) · [Evidence and limits](docs/SIMPLE-INSTALLER.json)
+**Runtime limitation:** the preview is qualified with an existing Linux x86_64 Python3.12/PySide6 and Qt6.12.1 environment. It does not yet bundle or automatically install that runtime. Laptop and Pi deployment of this new preview require approval; source tests are not physical acceptance. Do not reprepare an existing working CloudStick.
 
 ## Desktop Manager
 

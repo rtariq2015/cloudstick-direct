@@ -1,0 +1,350 @@
+"""Foreground nonblocking product checks; explicit native package installation.
+
+Automatic checks/downloads never execute an update or contact a Pi. A durable
+claim prevents blind installation replay. Interrupted downloads use existing
+private atomic staging; an interrupted installation requires reviewed recovery.
+"""
+import json
+import os
+import queue
+import re
+import stat
+import subprocess
+import sys
+import threading
+import tempfile
+from pathlib import Path
+
+from PySide6 import __version__ as pyside_version
+from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot, qVersion
+from PySide6.QtGui import QDesktopServices
+
+import desktop_update
+from product_release import ProductReleases
+
+DEFAULTS = {'schema': 1, 'channel': 'preview', 'automatic_checks': True, 'automatic_downloads': False}
+
+
+class UpdateController(QObject):
+    changed = Signal()
+    restartReady = Signal()
+
+    def __init__(self, manager, *, client_factory=ProductReleases, version_reader=desktop_update.installed_version,
+                 compare=desktop_update.newer, compatibility_reader=desktop_update.compatible_components, parent=None):
+        super().__init__(parent)
+        self.manager, self.client_factory = manager, client_factory
+        self.version_reader, self.compare = version_reader, compare
+        self.compatibility_reader = compatibility_reader
+        self.runtime_supported = (sys.platform == 'linux' and os.uname().machine == 'x86_64'
+                                  and sys.version_info[:2] == (3,12)
+                                  and pyside_version == '6.12.1' and qVersion() == '6.12.1')
+        self.directory = manager.registry.directory
+        self.preferences = dict(DEFAULTS)
+        self.path = self.directory / 'updates.json'
+        self.claim = self.directory / 'desktop-update-claim.json'
+        self.closed = self.busy = self.installing = self.preparing_install = False
+        self.installed = ''
+        self.update_available = False
+        self.compatible = False
+        self.descriptor = self.staged = self.expected = None
+        self.notes = ''
+        self.message = 'Check for a complete CloudStick release. No Pi is updated by this page.'
+        self.results = queue.Queue()
+        try:
+            if self.path.exists():
+                info = self.path.lstat()
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                        or info.st_mode & 0o077 or info.st_nlink != 1 or info.st_size > 1024):
+                    raise ValueError('Unsafe update preferences')
+                value = json.loads(self.path.read_bytes())
+                if (type(value) is not dict or set(value) != set(DEFAULTS) or type(value['schema']) is not int
+                        or value['schema'] != 1 or value['channel'] not in ('stable', 'preview')
+                        or type(value['automatic_checks']) is not bool or type(value['automatic_downloads']) is not bool):
+                    raise ValueError('Invalid update preferences')
+                self.preferences = value
+        except (OSError, ValueError, KeyError, TypeError):
+            self.preferences['automatic_checks'] = False
+            self.preferences['automatic_downloads'] = False
+            self.message = 'Update preferences need review. Automatic checks and downloads are off for this session.'
+        self.recovery = os.path.lexists(self.claim)
+        if self.recovery:
+            self.message = 'A previous laptop update was started. Automatic replay is blocked. Preserve the private update record and packages for recovery review.'
+        self.timer = QTimer(self)
+        self.timer.setInterval(100)
+        self.timer.timeout.connect(self.poll)
+        self.timer.start()
+        self.auto = QTimer(self)
+        self.auto.setInterval(6 * 60 * 60 * 1000)
+        self.auto.timeout.connect(self.automaticCheck)
+
+    def operation_active(self):
+        m = self.manager
+        installation = getattr(m, 'installation_controller', None)
+        files = getattr(m, 'files_controller', None)
+        terminal = getattr(m, 'terminal_controller', None)
+        pending_card = (installation is not None and getattr(installation, 'sd_phase', '') == 'prepared-offline'
+                        and getattr(installation, 'eject_status', '') != 'ejected')
+        return (m.busy or (installation is not None and installation.busy) or pending_card
+                or (files is not None and files.state.get('locked', False))
+                or (terminal is not None and any(not pane.session.wait(0) for pane in terminal.panes)))
+
+    @Property('QVariantMap', notify=changed)
+    def state(self):
+        product = (self.descriptor or {}).get('product', {})
+        release = product.get('manager', {})
+        matching = bool(self.staged and self.installed and release.get('version') == self.installed)
+        active = self.operation_active()
+        public_version = re.sub(r'~rc([1-9][0-9]*)$', r'-preview.\1', self.installed)
+        if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-preview\.[1-9][0-9]*)?', public_version):
+            public_version = 'Legacy component: ' + self.installed if self.installed else 'Not detected / not checked'
+        return dict(busy=self.busy, installing=self.installing or self.preparing_install, recovery=self.recovery,
+                    message=self.message, installedVersion=self.installed or 'Not detected / not checked',
+                    installedProductVersion=public_version,
+                    availableVersion=product.get('version', 'Not checked'), channel=self.preferences['channel'],
+                    automaticChecks=self.preferences['automatic_checks'], automaticDownloads=self.preferences['automatic_downloads'],
+                    releaseNotes=self.notes, canCheck=not active and not self.busy and not self.installing and not self.recovery,
+                    canDownload=bool(self.descriptor) and not active and not self.busy and not self.installing and not self.recovery,
+                    canUse=matching and self.compatible and self.runtime_supported and not active and not self.busy and not self.installing and not self.recovery,
+                    runtimeStatus='Qualified desktop runtime' if self.runtime_supported else 'This runtime is not qualified; use the supported existing Qt environment',
+                    compatibility='Verified installed files match' if self.compatible else 'Download matching components and verify this laptop first',
+                    canInstall=bool(self.staged and self.installed and self.update_available and self.runtime_supported)
+                               and not active and not self.busy and not self.installing and not self.recovery,
+                    approvalIdentity=(self.descriptor or {}).get('manifest_sha256', ''),
+                    advanced=json.dumps({'installed_manager_component':self.installed or None,
+                                         'selected_release':product or None}, indent=2, sort_keys=True))
+
+    def save(self):
+        fd, temporary = tempfile.mkstemp(prefix='.updates-', dir=self.directory)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                json.dump(self.preferences, stream)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, self.path)
+            desktop_update.sync_directory(self.directory)
+        finally:
+            if os.path.lexists(temporary):
+                os.unlink(temporary)
+
+    @Slot(str)
+    def setChannel(self, value):
+        if value not in ('stable', 'preview') or self.busy or self.installing or self.recovery:
+            return
+        self.preferences['channel'] = value
+        self.descriptor = self.staged = None
+        self.update_available = False
+        self.compatible = False
+        self.notes = ''
+        self.persist()
+
+    def persist(self):
+        try:
+            self.save()
+        except OSError:
+            self.message = 'Preference was not saved. Check private storage before relying on automatic updates.'
+            self.preferences['automatic_checks'] = self.preferences['automatic_downloads'] = False
+        self.changed.emit()
+
+    @Slot(bool)
+    def setAutomaticChecks(self, value):
+        if not self.installing and not self.recovery:
+            self.preferences['automatic_checks'] = value is True
+            self.persist()
+
+    @Slot(bool)
+    def setAutomaticDownloads(self, value):
+        if not self.installing and not self.recovery:
+            self.preferences['automatic_downloads'] = value is True
+            self.persist()
+
+    def start_automatic(self):
+        # Called by the real entry point only, never by test/render constructors.
+        self.auto.start()
+        QTimer.singleShot(2000, self.automaticCheck)
+
+    @Slot()
+    def automaticCheck(self):
+        if self.preferences['automatic_checks'] and not self.recovery and not self.busy and not self.installing and not self.operation_active():
+            self.check()
+
+    def start(self, kind, work):
+        if self.closed or self.busy or self.installing or (self.recovery and kind != 'recovery') or self.operation_active():
+            self.message = 'Finish the current device, card, file or account operation before checking or updating.'
+            self.changed.emit()
+            return
+        self.busy = True
+        self.preparing_install = kind == 'install'
+        if kind == 'check':
+            self.descriptor = self.staged = None
+            self.compatible = self.update_available = False
+            self.notes = ''
+        elif kind == 'download':
+            self.staged = None
+            self.compatible = False
+        self.message = {'check':'Checking GitHub for a compatible CloudStick release…',
+                        'download':'Downloading and verifying compatible components…',
+                        'install':'Preparing verified recovery before opening the system package installer…',
+                        'recovery':'Checking retained packages, installed files and saved settings. No installation is retried…'}[kind]
+        self.changed.emit()
+        def worker():
+            try:
+                self.results.put((kind, work(), None))
+            except Exception:
+                self.results.put((kind, None, 'The operation did not complete. No automatic retry. Check connectivity, release compatibility and private storage.'))
+        threading.Thread(target=worker, name='cloudstick-product-' + kind, daemon=False).start()
+
+    @Slot()
+    def check(self):
+        channel = self.preferences['channel']
+        def work():
+            installed = self.version_reader()
+            client = self.client_factory()
+            releases = client.list_products(channel)
+            descriptor = client.resolve_product(releases[0]['id']) if releases else None
+            notes = ''
+            if descriptor:
+                body = client.metadata('/releases/' + str(descriptor['release_id'])).get('body')
+                notes = body[:8192] if isinstance(body, str) else ''
+            available = bool(descriptor and installed and self.compare(descriptor['product']['manager']['version'], installed))
+            return installed, descriptor, notes, available
+        self.start('check', work)
+
+    @Slot()
+    def download(self):
+        if not self.state['canDownload']:
+            return
+        descriptor = json.loads(json.dumps(self.descriptor))
+        def work():
+            staged = self.client_factory().stage_components(descriptor, self.directory / 'product-releases')
+            compatible = False
+            if staged['product']['manager']['version'] == self.installed:
+                compatible = self.compatibility_reader(staged) is True
+            return staged, compatible
+        self.start('download', work)
+
+    @Slot()
+    def useForInstallation(self):
+        if self.state['canUse'] and not self.operation_active():
+            self.manager.installation_controller.adoptProduct(self.staged)
+
+    @Slot(str)
+    def requestInstall(self, approved_identity):
+        # Called only after the GUI's explicit checksum/administrator/restart consent.
+        if not self.state['canInstall'] or not approved_identity or approved_identity != self.state['approvalIdentity']:
+            return
+        selected = json.loads(json.dumps(self.staged))
+        installed = self.installed
+        def work():
+            candidate = selected['product']['manager']
+            if self.version_reader() != installed or not self.compare(candidate['version'], installed):
+                raise RuntimeError('Downgrade or changed installed version')
+            expected = desktop_update.verify_download(selected['manager']['artifact']['path'], candidate)
+            # Require an independently downloaded, verified prior product package
+            # before any privileged handoff. No rollback is fabricated for legacy installs.
+            client = self.client_factory()
+            previous = None
+            for channel in ('stable', 'preview'):
+                for item in client.list_products(channel):
+                    descriptor = client.resolve_product(item['id'])
+                    if descriptor['product']['manager']['version'] == installed:
+                        previous = client.stage_manager(descriptor, self.directory / 'product-releases')
+                        prior = desktop_update.verify_download(previous['artifact']['path'], descriptor['product']['manager'])
+                        desktop_update.verify_installed(prior)
+                        break
+                if previous:
+                    break
+            if previous is None:
+                raise RuntimeError('Verified previous package unavailable; use reviewed manual deployment')
+            preserved = desktop_update.backup_preferences(self.directory, candidate['sha256'])
+            if self.version_reader() != installed:
+                raise RuntimeError('Installed version changed before handoff; no installation started')
+            fd = os.open(self.claim, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'w') as stream:
+                json.dump({'schema':1, 'previous':previous, 'selected':selected, 'preserved':preserved,
+                           'phase':'native-installer-handoff', 'automatic_retry':False}, stream)
+                stream.flush(); os.fsync(stream.fileno())
+            desktop_update.sync_directory(self.directory)
+            return expected, selected['manager']['artifact']['path'], preserved
+        self.start('install', work)
+
+    @Slot()
+    def verifyAndRestart(self):
+        if not self.installing or self.expected is None or self.operation_active():
+            return
+        try:
+            desktop_update.verify_installed(self.expected)
+            desktop_update.verify_preferences(self.directory, self.preserved)
+            import time
+            os.rename(self.claim, self.directory / ('desktop-update-completed-' + str(time.time_ns()) + '.json'))
+            desktop_update.sync_directory(self.directory)
+            desktop_update.restart_manager()
+        except (OSError, RuntimeError, ValueError):
+            self.message = 'The laptop update is not verified yet. Finish the system installer, then check again. Recovery packages and the private claim are retained; no Pi was updated.'
+        else:
+            self.installing = False
+            self.restartReady.emit()
+        self.changed.emit()
+
+    @Slot()
+    def reviewRecovery(self):
+        if self.recovery:
+            self.start('recovery', lambda: desktop_update.pending_update(self.directory, self.version_reader))
+
+    @Slot()
+    def openRecoveryFolder(self):
+        if self.recovery and not self.busy:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.directory)))
+
+    @Slot()
+    def poll(self):
+        if self.closed:
+            return
+        try:
+            kind, value, error = self.results.get_nowait()
+        except queue.Empty:
+            return
+        self.busy = False
+        self.preparing_install = False
+        if error:
+            self.recovery = os.path.lexists(self.claim)
+            self.message = error + (' Preserve the update claim and packages for recovery review.' if self.recovery else '')
+        elif kind == 'check':
+            self.installed, self.descriptor, self.notes, self.update_available = value
+            self.staged = None
+            self.compatible = False
+            self.message = ('Compatible product release found. Downloading does not install or restart anything.' if self.descriptor
+                            else 'No coherent release is published in this channel yet. Legacy candidates remain in Advanced installation.')
+        elif kind == 'download':
+            self.staged, self.compatible = value
+            self.message = ('Ready for SD setup. Choose Use for SD card installation, then Continue.' if self.compatible else
+                            'Components downloaded and checksum-verified. Update this laptop before using this release for SD setup. Installation requires explicit approval.')
+        elif kind == 'install':
+            self.expected, path, self.preserved = value
+            self.recovery = self.installing = True
+            try:
+                if self.operation_active():
+                    raise RuntimeError('Device operation started before native installer handoff')
+                desktop_update.open_native_installer(path)
+                self.message = 'Finish the system installer and laptop administrator approval. Then choose Verify update and restart. Recovery packages are retained. No connected Pi is updated.'
+            except (OSError, RuntimeError, subprocess.SubprocessError):
+                self.installing = False
+                self.message = 'The system package installer could not open. Preserve the private update claim and packages for recovery review. No automatic retry.'
+        elif kind == 'recovery':
+            classification, self.expected, self.preserved = value
+            self.installed = self.expected.release_identity['version']
+            if classification == 'new-verified':
+                self.installing = True
+                self.message = 'The new installed files and saved settings match. Choose Verify update and restart to finish; no installation will be retried.'
+            else:
+                import time
+                os.rename(self.claim, self.directory / ('desktop-update-previous-intact-' + str(time.time_ns()) + '.json'))
+                desktop_update.sync_directory(self.directory)
+                self.recovery = False
+                self.message = 'The previous installed version and settings are intact. No update was retried. You may check releases again and make a fresh explicit decision.'
+        self.changed.emit()
+        if kind == 'check' and not error and self.descriptor and self.update_available and self.preferences['automatic_downloads']:
+            self.download()
+
+    def close(self):
+        self.closed = True
+        self.timer.stop(); self.auto.stop()

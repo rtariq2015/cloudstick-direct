@@ -93,8 +93,9 @@ class FluentTests(unittest.TestCase):
                               setup_diagnostics.validate_report(test_setup_diagnostics.fixture()))
         QCoreApplication.processEvents()
         state = self.f.bridge.state
+        self.assertNotIn('could not complete', self.f.bridge.result)
         self.assertTrue(state['canExportDiagnostics'])
-        self.assertEqual(len(state['diagnosticRows']), 9)
+        self.assertEqual(len(state['diagnosticRows']), 10)
         self.f.bridge.exportDiagnostics()
         self.assertEqual(len(list(self.f.bridge.registry.directory.glob('cloudstick-support-*.json'))), 1)
         self.f.bridge.invalidate()

@@ -1,0 +1,207 @@
+"""Unprivileged update validation and native Debian installer handoff.
+
+No sudo, service action, Pi update, arbitrary command or privileged daemon.
+User settings stay outside the inert /usr package; recovery retains both debs.
+"""
+import hashlib
+import io
+import json
+import os
+import stat
+import sqlite3
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFERENCE_FILES = ('devices.sqlite3', 'appearance.json', 'updates.json', 'qt-runtime.json', 'sd-write-state.json')
+for name in ('agent', 'setup'):
+    if str(ROOT / name) not in sys.path:
+        sys.path.insert(0, str(ROOT / name))
+
+from sd_install import (ARCHIVE_CAP, deb_members, unpack_inert, helper_product,
+                        helper_artifact, Product, package_records)
+from sd_target import Tree
+
+
+def sync_directory(directory):
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def installed_version():
+    result = subprocess.run(['/usr/bin/dpkg-query', '-W', '-f=${Status}\\t${Version}', 'cloudstick-installer'],
+                            capture_output=True, text=True, check=False, timeout=15)
+    if result.returncode != 0 or not result.stdout.startswith('install ok installed\t'):
+        return ''
+    value = result.stdout.removeprefix('install ok installed\t').strip()
+    import re
+    return value if re.fullmatch(r'[0-9][A-Za-z0-9.+:~\-]{0,63}', value) else ''
+
+
+def newer(candidate, installed):
+    if not installed:
+        return False
+    result = subprocess.run(['/usr/bin/dpkg', '--compare-versions', candidate, 'gt', installed],
+                            stdin=subprocess.DEVNULL, capture_output=True, check=False, timeout=10)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('Version comparison unavailable')
+    return result.returncode == 0
+
+
+def verify_download(path, release):
+    """Inspect every package member and reject hooks, changed payloads or extras."""
+    path = Path(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
+                or info.st_mode & 0o077 or info.st_size != release['size'] or info.st_size > ARCHIVE_CAP):
+            raise RuntimeError('Unsafe private update package')
+        raw = stream.read(ARCHIVE_CAP + 1)
+    if hashlib.sha256(raw).hexdigest() != release['sha256']:
+        raise RuntimeError('Update checksum differs')
+    members, _, data = deb_members(raw)
+    expanded = unpack_inert(members[data], data)
+    admitted = []
+    with tarfile.open(fileobj=io.BytesIO(expanded), mode='r:') as archive:
+        for index, member in enumerate(archive):
+            if index >= 4096:
+                raise RuntimeError('Too many package entries')
+            if member.name.removeprefix('./') == 'usr/lib/cloudstick-installer/setup/sd-admission.json':
+                if not member.isfile() or member.size > 1048576:
+                    raise RuntimeError('Invalid package admission')
+                with archive.extractfile(member) as stream:
+                    admitted.append(stream.read(1048577))
+    if len(admitted) != 1:
+        raise RuntimeError('Unique package admission required')
+    product = helper_product(admitted[0], release)
+    helper_artifact(str(path.absolute()), release, product)
+    return product
+
+
+def verify_installed(expected):
+    installed = Product(Tree('/usr/lib/cloudstick-installer', lambda: None, owner=0))
+    try:
+        if installed.admission_bytes != expected.admission_bytes:
+            raise RuntimeError('Installed update inventory differs')
+        version = installed_version()
+        if version != expected.release_identity['version']:
+            raise RuntimeError('Installed package version differs')
+        root = Tree('/', lambda: None, owner=0)
+        try:
+            files = {'usr/lib/cloudstick-installer/' + n for n in installed.files}
+            files.add('usr/lib/cloudstick-installer/setup/sd-admission.json')
+            package_records(root, files | set(installed.external_files))
+        finally:
+            root.close()
+    finally:
+        installed.close()
+    return version
+
+
+def compatible_components(bundle):
+    expected = verify_download(bundle['manager']['artifact']['path'], bundle['product']['manager'])
+    verify_installed(expected)
+    return True
+
+
+def pending_update(directory, version_reader=installed_version):
+    """Read-only recovery classification; never retries installation."""
+    from product_release import validate_product
+    from release_auth import canonical, validate_manifest
+    fd = os.open(directory / 'desktop-update-claim.json', os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
+                or info.st_mode & 0o077 or info.st_size > 131072):
+            raise RuntimeError('Unsafe update recovery record')
+        record = json.load(stream)
+    if (type(record) is not dict or set(record) != {'schema','previous','selected','preserved','phase','automatic_retry'}
+            or record['schema'] != 1 or record['phase'] != 'native-installer-handoff' or record['automatic_retry'] is not False):
+        raise RuntimeError('Invalid update recovery record')
+    selected, previous, preserved = record['selected'], record['previous'], record['preserved']
+    validate_product(json.dumps(selected['product']).encode())
+    validate_manifest(canonical(previous['release']))
+    if (type(preserved) is not dict or set(preserved) - set(PREFERENCE_FILES)
+            or any(not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) for v in preserved.values())):
+        raise RuntimeError('Invalid preserved preference identity')
+    verify_preferences(directory, preserved)
+    current = version_reader()
+    if current == selected['product']['manager']['version']:
+        expected = verify_download(selected['manager']['artifact']['path'], selected['product']['manager'])
+        verify_installed(expected)
+        return 'new-verified', expected, preserved
+    if current == previous['release']['version']:
+        expected = verify_download(previous['artifact']['path'], previous['release'])
+        verify_installed(expected)
+        return 'previous-intact', expected, preserved
+    raise RuntimeError('Incomplete or unexpected package state; preserve recovery files for review')
+
+
+def open_native_installer(path):
+    """A visible OS installer owns administrator authentication and installation."""
+    if ROOT != Path('/usr/lib/cloudstick-installer') or os.geteuid() == 0:
+        raise RuntimeError('Use the installed Manager as your regular user')
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QDesktopServices
+    if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(Path(path).absolute()))):
+        raise RuntimeError('System package installer unavailable')
+
+
+def backup_preferences(directory, identity):
+    destination = directory / ('update-recovery-' + identity)
+    destination.mkdir(mode=0o700)
+    result = {}
+    for name in PREFERENCE_FILES:
+        path = directory / name
+        if not os.path.lexists(path):
+            continue
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077
+                    or info.st_nlink != 1 or info.st_size > 16 * 1024 * 1024):
+                raise RuntimeError('Unsafe existing preference file')
+            data = stream.read(16 * 1024 * 1024 + 1)
+        result[name] = hashlib.sha256(data).hexdigest()
+        output = destination / name
+        if name == 'devices.sqlite3':
+            fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            os.close(fd)
+            with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as source:
+                with sqlite3.connect(output) as target:
+                    source.backup(target)
+            with output.open('rb') as stream:
+                os.fsync(stream.fileno())
+        else:
+            fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(data); stream.flush(); os.fsync(stream.fileno())
+    sync_directory(destination)
+    sync_directory(directory)
+    return result
+
+
+def verify_preferences(directory, expected):
+    for name, checksum in expected.items():
+        fd = os.open(directory / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_size > 16 * 1024 * 1024:
+                raise RuntimeError('Preferences changed during update')
+            if hashlib.sha256(stream.read(16 * 1024 * 1024 + 1)).hexdigest() != checksum:
+                raise RuntimeError('Preferences changed during update; preserve recovery backup')
+
+
+def restart_manager():
+    if ROOT != Path('/usr/lib/cloudstick-installer') or os.geteuid() == 0:
+        raise RuntimeError('Installed Manager required')
+    process = subprocess.Popen([sys.executable, '-I', '-B', str(ROOT / 'manager_launcher.py')],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True)
+    return process.pid

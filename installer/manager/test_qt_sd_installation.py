@@ -72,6 +72,13 @@ class SyntheticSD:
                 firstboot_unit=SD_UNIT, firstboot_enable_link=SD_LINK,
                 boot=["config.txt", "config.txt.cloudstick-original", "config.txt.cloudstick-new"],
                 staging_only=True, native_pending=self.pending)
+            if 'helper' in request:
+                plan['schema'] = 3
+                plan['helper'] = dict(request['helper'], admission_sha256='9' * 64)
+                plan['writes'].update(helper_package=SD_STATE_DIRECTORY + '/manager-runtime.deb',
+                    helper_admission=SD_STATE_DIRECTORY + '/manager-admission.json',
+                    helper_completion_receipt='var/lib/cloudstick-public-status/installation.json',
+                    helper_native_action='Native dpkg upgrade to the admitted account runtime after core commissioning')
             plan["digest"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
             return dict(status="SD_PLAN_READY", plan=plan,
                         summary=["SYNTHETIC: stage exact candidate3 and separate bootstrap on the fixture card",
@@ -481,7 +488,7 @@ class QtSDInstallationTests(unittest.TestCase):
         self.assertIn("LAPTOP administrator password", access)
         self.assertIn("not the Pi or website password", access)
         consent = self.item("sdConsentFirstboot").property("text")
-        for value in ("once", "required software", "hardware", "local USB", "website", "candidate3", "maintenance account", "storage image", "services",
+        for value in ("once", "required software", "hardware", "local USB", "website", "accepted Pi core", "matching account runtime", "maintenance account", "storage image", "services",
                       "separate explicit approval"):
             self.assertIn(value, consent)
         self.assertEqual(self.item("sdBuildPlan").property("text"), "Review installation")

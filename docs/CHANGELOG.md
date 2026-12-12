@@ -1,5 +1,10 @@
 # Project changelog
 
+## 2026-12-12T14:54:48.755040Z — Fluent C local implementation
+
+Added single product manifest/selection, matched first-boot account helper, explicit native updater/recovery, compact keyboard/navigation fixes and truthful completion diagnostics. Current local tests and screenshots recorded in structured status; final package/review/publication pending.
+
+
 ## 2026-12-12T13:30:09.877831Z — Fluent product increment B
 
 Implemented fixed laptop-guided Tailscale connection, native private Filen folder creation/check and separately consented public HTTPS setup. Existing account/history preservation, pinned binary/SSH checks, USB detachment and one-use recovery gates remain. Corrected the source-proven local-only website-origin mismatch without weakening strict origin equality. Initial fixed architecture review found one P2 console bypass of incomplete origin recovery; correction1/2 now guards both console and SSH. Final fixed read-only review PASS on18pins, no important source-proven regression.

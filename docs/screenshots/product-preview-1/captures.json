@@ -1,0 +1,114 @@
+{
+  "evidence": "actual Qt rendering with synthetic backends; no device operations",
+  "style": "FluentWinUI3 asserted after every load",
+  "captures": [
+    {
+      "file": "light-1280-home.png",
+      "theme": "Light",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "ac09e613743a9a7bb3f857b69dd70b7f3e634ad85b7181f6ea877c346dd12394"
+    },
+    {
+      "file": "light-1280-installation.png",
+      "theme": "Light",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "60cabf808344969a04515439ce8506f403577381ac137fbc6a7078d7041880f1"
+    },
+    {
+      "file": "light-1280-settings.png",
+      "theme": "Light",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "db51e0a3c50fa9d40e54c00b5e92a4a5ca90c4886b01f655fa47c2160cb1d828"
+    },
+    {
+      "file": "light-1280-updates.png",
+      "theme": "Light",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "5f23456e890d90ea3033ed1fdcea50efc167467c50cbb03dca027b80530cc390"
+    },
+    {
+      "file": "light-1280-diagnostics.png",
+      "theme": "Light",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "689518c82aec972a5793aa6b6e33d66267b4677d74ce2cad18a2ac95d675d11a"
+    },
+    {
+      "file": "light-720-settings.png",
+      "theme": "Light",
+      "width": 720,
+      "height": 600,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "94cf93f47bb823cdd3fd12b91b2fcbce44b3ab565534322b6b57ef708aa97440"
+    },
+    {
+      "file": "dark-1280-home.png",
+      "theme": "Dark",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "5dae5287071a5d3830d605a74e5bffc60320c80f653da4441f607d6529ecfab9"
+    },
+    {
+      "file": "dark-1280-installation.png",
+      "theme": "Dark",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "1360fad77a283b3f835e3f446e898459a250faac8b9bc0629d0df7720c3191c4"
+    },
+    {
+      "file": "dark-1280-settings.png",
+      "theme": "Dark",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "a5afbce205f61adca5624c6ad3aa645c34e34fb3c56d9f84e3aeec3b1b9cfaa9"
+    },
+    {
+      "file": "dark-1280-updates.png",
+      "theme": "Dark",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "d6f2bc9a31b81daca1812513975978c3f4b0a3970da0f57446ceab98d8e25e40"
+    },
+    {
+      "file": "dark-1280-diagnostics.png",
+      "theme": "Dark",
+      "width": 1280,
+      "height": 900,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "445bdc3ad4b872e9d8a694c2ca235433882b894f6ee0d4d534d1450895ace445"
+    },
+    {
+      "file": "dark-720-settings.png",
+      "theme": "Dark",
+      "width": 720,
+      "height": 600,
+      "effective_style": "FluentWinUI3",
+      "synthetic": true,
+      "sha256": "037f9e9f4523c39222f789e2bee6b93d9a6a0eae2da4aad846854ae66118e0a4"
+    }
+  ]
+}

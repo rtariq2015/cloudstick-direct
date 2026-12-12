@@ -215,9 +215,17 @@ def admitted_sd_release(release):
 def valid_sd_writes(plan):
     """Check the schema2 presentation; root helper remains execution authority."""
     writes = plan.get("writes")
-    if not isinstance(writes, dict) or set(writes) != {
+    fields = {
             "package", "bootstrap", "bootstrap_admission", "records", "firstboot_unit",
-            "firstboot_enable_link", "boot", "staging_only", "native_pending"}:
+            "firstboot_enable_link", "boot", "staging_only", "native_pending"}
+    if plan.get('schema') == 3:
+        fields |= {'helper_package', 'helper_admission', 'helper_native_action', 'helper_completion_receipt'}
+    if not isinstance(writes, dict) or set(writes) != fields:
+        return False
+    if plan.get('schema') == 3 and (writes['helper_package'] != SD_STATE_DIRECTORY + '/manager-runtime.deb'
+            or writes['helper_admission'] != SD_STATE_DIRECTORY + '/manager-admission.json'
+            or writes['helper_completion_receipt'] != 'var/lib/cloudstick-public-status/installation.json'
+            or writes['helper_native_action'] != 'Native dpkg upgrade to the admitted account runtime after core commissioning'):
         return False
     bootstrap = writes["bootstrap"]
     if (not isinstance(bootstrap, dict) or set(bootstrap) != {
@@ -280,6 +288,7 @@ class InstallationController(QObject):
         self.release_state = "Not loaded. Load releases explicitly from " + REPOSITORY + "."
         self.trust_confirmed = False
         self.verified = self.recipe = self.local_status = None
+        self.product_bundle = None
         self.step = self.console_index = 0
         self.fresh_reviewed = False
         self.filen_sign_in = "unknown"
@@ -366,6 +375,7 @@ class InstallationController(QObject):
         self.filen_sign_in = "unknown"
         if release:
             self.verified = None
+            self.product_bundle = None
             self.trust_confirmed = False
 
     @Slot(str)
@@ -447,6 +457,8 @@ class InstallationController(QObject):
         self.changed.emit()
 
     def start(self, action, request):
+        if hasattr(self.manager, 'update_controller') and self.manager.update_controller.state['installing']:
+            return
         if self.closed or self.busy:
             return
         self.busy = True
@@ -699,7 +711,8 @@ class InstallationController(QObject):
             return ""
         reuse = self.sd_plan.get("snapshot", {}).get("inert_installer")
         if isinstance(reuse, dict) and reuse.get("version") == SD_PI_PACKAGE["version"]:
-            return "Selected card: exact existing candidate3 verified; all 157 product files and package records retained unchanged. Native boot rechecks before reuse; no upgrade or overwrite."
+            return ("Selected card: exact accepted core verified; all 157 product files and package records are preserved during card preparation. Native boot rechecks before reuse."
+                    + (" After core commissioning, the matching account runtime will be installed natively as reviewed below." if self.product_bundle else ""))
         return "Selected card: candidate3 absent. Its exact staged package will be installed natively on Pi; installation is pending."
 
     def sd_write_inventory(self):
@@ -712,7 +725,10 @@ class InstallationController(QObject):
                  "Root: " + writes["records"] + "/ — validated preferences, salted hashes and durable transaction records"]
                 + ["Root: " + path for path in sorted(writes["bootstrap"])]
                 + ["Root: " + writes[key] for key in ("bootstrap_admission", "firstboot_unit", "firstboot_enable_link")]
-                + ["Boot: " + path for path in writes["boot"]])
+                + ["Boot: " + path for path in writes["boot"]]
+                + (["Root: " + writes['helper_package'], "Root: " + writes['helper_admission'],
+                    writes['helper_native_action'], "After boot: " + writes['helper_completion_receipt']]
+                   if 'helper_package' in writes else []))
 
     def sd_plan_text(self):
         if not self.sd_plan:
@@ -845,9 +861,47 @@ class InstallationController(QObject):
             self.changed.emit()
             return
         self.invalidate_sd()
-        self.start("sd-plan", dict(target=copy.deepcopy(self.target), settings=self.sd_settings(),
+        request = dict(target=copy.deepcopy(self.target), settings=self.sd_settings(),
                    release=copy.deepcopy(release), artifact=self.verified["artifact"]["path"],
-                   credential_hashes=copy.deepcopy(self._credential_hashes), first_boot_completion=True))
+                   credential_hashes=copy.deepcopy(self._credential_hashes), first_boot_completion=True)
+        if self.product_bundle:
+            request['helper'] = dict(artifact=self.product_bundle['manager']['artifact']['path'],
+                                     release=copy.deepcopy(self.product_bundle['product']['manager']))
+        self.start('sd-plan', request)
+
+    def adoptProduct(self, bundle):
+        """Use only the controller's verified pair; root admission still decides writes."""
+        if self.closed or self.busy or self.apply_claimed:
+            return
+        try:
+            import sys
+            agent = str(ROOT / 'agent')
+            if agent not in sys.path:
+                sys.path.insert(0, agent)
+            from product_release import validate_product
+            validate_product(json.dumps(bundle['product']).encode())
+            core = bundle['pi_core']
+            for key, release in [('pi_core', bundle['product']['pi_core']['manifest']),
+                                 ('manager', bundle['product']['manager'])]:
+                value = bundle[key]
+                if (value.get('status') != 'CHECKSUM_PACKAGE_STAGED' or value.get('checksum_verified') is not True
+                        or value.get('release') != release or value.get('sha256') != release['sha256']
+                        or value.get('artifact', {}).get('sha256') != release['sha256']):
+                    raise ValueError('Unverified product component')
+            if not admitted_sd_release(core['release']):
+                raise ValueError('Unsupported Pi core')
+        except (ValueError, RuntimeError, KeyError, TypeError):
+            self.message = 'Compatible verified components are required. No card preparation started.'
+            self.changed.emit()
+            return
+        self.invalidate(release=True)
+        self.product_bundle = copy.deepcopy(bundle)
+        self.method = 'sd-card'
+        self.verified = copy.deepcopy(core)
+        self.mode = 'github-release'
+        self.step = 0
+        self.message = 'CloudStick ' + bundle['product']['version'] + ' is ready. Continue to choose your SD card.'
+        self.changed.emit()
 
     @Slot(bool)
     def confirmSdTarget(self, approved):
@@ -1010,7 +1064,14 @@ class InstallationController(QObject):
         elif action == "sd-plan":
             plan = value.get("plan")
             if (value.get("status") == "SD_PLAN_READY" and isinstance(plan, dict)
-                    and type(plan.get("schema")) is int and plan["schema"] == 2
+                    and type(plan.get("schema")) is int and plan["schema"] in (2, 3)
+                    and ((plan['schema'] == 2 and not self.product_bundle)
+                         or (plan['schema'] == 3 and self.product_bundle
+                             and isinstance(plan.get('helper'), dict)
+                             and set(plan['helper']) == {'artifact', 'release', 'admission_sha256'}
+                             and plan['helper']['artifact'] == self.product_bundle['manager']['artifact']['path']
+                             and plan['helper']['release'] == self.product_bundle['product']['manager']
+                             and hex_digest(plan['helper']['admission_sha256'])))
                     and admitted_sd_release(plan.get("release"))
                     and isinstance(plan.get("snapshot"), dict) and "inert_installer" in plan["snapshot"]
                     and plan.get("target") == self.target and plan.get("settings") == self.bound_sd_settings()

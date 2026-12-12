@@ -509,11 +509,49 @@ def inert_tar(raw, expected):
     return contents
 
 
-def inspect_archive(raw, product, release):
-    """Data-only ar/tar verification of selected bytes against installed trust."""
-    require(len(raw) <= ARCHIVE_CAP and len(raw) == release["size"]
-            and sha(raw) == release["sha256"] and release_identity(release) == product.release_identity,
-            "Archive identity mismatch")
+def standard_tar(raw, expected):
+    """Use Python's GNU/PAX support without extracting or executing anything."""
+    require(len(raw) <= TAR_CAP, 'Expanded archive too large')
+    result, seen = {}, set()
+    directories = {'.'}
+    for name in expected:
+        directories.update(str(parent) for parent in Path(name).parents)
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+        for index, member in enumerate(archive):
+            require(index < ENTRY_CAP and member.uid == member.gid == 0,
+                    'Archive ownership/count rejected')
+            require(member.uname in ('', 'root') and member.gname in ('', 'root')
+                    and not member.sparse
+                    and not set(member.pax_headers) - {'path', 'mtime', 'atime', 'ctime'},
+                    'Unsupported archive extension metadata')
+            name = member.name
+            while name.startswith('./'):
+                name = name[2:]
+            name = name.rstrip('/') or '.'
+            require(not Path(name).is_absolute() and '..' not in Path(name).parts
+                    and name not in seen and not member.mode & 0o7022,
+                    'Unsafe or duplicate archive path/mode')
+            seen.add(name)
+            if member.isdir():
+                require(name in directories and member.mode == 0o755, 'Unexpected archive directory')
+                continue
+            require(member.type in (tarfile.REGTYPE, tarfile.AREGTYPE)
+                    and name in expected and member.size <= MEMBER_CAP,
+                    'Unexpected file/link/device in archive')
+            require(member.mode == expected[name]['mode'], 'Archive mode differs')
+            stream = archive.extractfile(member)
+            require(stream is not None)
+            with stream:
+                value = stream.read(MEMBER_CAP + 1)
+            require(len(value) == member.size and sha(value) == expected[name]['sha256'],
+                    'Archive member checksum differs')
+            result[name] = value
+    require(set(result) == set(expected), 'Archive inventory differs')
+    return result
+
+
+def deb_members(raw):
+    require(len(raw) <= ARCHIVE_CAP, 'Debian archive too large')
     require(raw[:8] == b"!<arch>\n", "Not a Debian archive")
     offset, members = 8, {}
     while offset < len(raw):
@@ -541,7 +579,16 @@ def inspect_archive(raw, product, release):
     control = [n for n in members if n.startswith("control.tar")]
     data = [n for n in members if n.startswith("data.tar")]
     require(len(control) == len(data) == 1 and list(members) == ["debian-binary", control[0], data[0]])
-    control_raw = unpack_inert(members[control[0]], control[0])
+    return members, control[0], data[0]
+
+
+def inspect_archive(raw, product, release, *, standard=False):
+    """Data-only ar/tar verification of selected bytes against installed trust."""
+    require(len(raw) <= ARCHIVE_CAP and len(raw) == release["size"]
+            and sha(raw) == release["sha256"] and release_identity(release) == product.release_identity,
+            "Archive identity mismatch")
+    members, control, data = deb_members(raw)
+    control_raw = unpack_inert(members[control], control)
     # Discover only the control file's hash; structural inspection still admits
     # precisely one regular member. Scripts, md5sums, hooks and triggers stop.
     require(len(control_raw) <= 1024 * 1024, "Oversized Debian control")
@@ -559,7 +606,8 @@ def inspect_archive(raw, product, release):
             controls.append(control_raw[pos + 512:pos + 512 + size])
         pos += 512 + ((size + 511) // 512) * 512
     require(len(controls) == 1)
-    control_bytes = inert_tar(control_raw, {"control": {"sha256": sha(controls[0]), "mode": 0o644}})["control"]
+    control_bytes = (standard_tar if standard else inert_tar)(
+        control_raw, {"control": {"sha256": sha(controls[0]), "mode": 0o644}})["control"]
     fields = {}
     previous = None
     for line in control_bytes.decode("utf-8").splitlines():
@@ -575,12 +623,63 @@ def inspect_archive(raw, product, release):
     require(all(fields.get(k) == release[v] for k, v in
                 (("Package", "product"), ("Version", "version"), ("Architecture", "architecture"))),
             "Wrong Debian control identity")
+    if standard:
+        require(fields.get('Depends') == 'python3, openssh-client', 'Unexpected helper dependencies')
     expected = {"usr/lib/cloudstick-installer/" + n: r for n, r in product.files.items()}
     expected["usr/lib/cloudstick-installer/setup/sd-admission.json"] = {
         "sha256": sha(product.admission_bytes), "mode": 0o644}
     expected.update(product.external_files)
-    contents = inert_tar(unpack_inert(members[data[0]], data[0]), expected)
+    contents = (standard_tar if standard else inert_tar)(unpack_inert(members[data], data), expected)
     return {name: contents[name] for name in product.external_files}
+
+
+def helper_artifact(path, release, product):
+    """Admit an exact newer helper against the installed laptop file inventory.
+
+    This cannot extend or replace the immutable candidate3 core admission.
+    The native package manager performs the helper upgrade only after core
+    commissioning; the laptop never executes target installation code.
+    """
+    require(type(path) is str and Path(path).is_absolute())
+    release_identity(release)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                and info.st_size == release['size'] <= ARCHIVE_CAP, 'Unsafe helper archive')
+        raw = stream.read(ARCHIVE_CAP + 1)
+        inspect_archive(raw, product, release, standard=True)
+        now = os.fstat(stream.fileno())
+        require((info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns) ==
+                (now.st_dev, now.st_ino, now.st_size, now.st_ctime_ns), 'Helper archive changed')
+    return raw
+
+
+def helper_product(raw, release):
+    """Reconstruct data-only inventory from the approved root-owned staging record."""
+    from types import SimpleNamespace
+    admission = json.loads(raw)
+    require(type(admission) is dict and set(admission) == {'schema', 'identity', 'files', 'external_files'}
+            and type(admission['schema']) is int and admission['schema'] == 2
+            and admission['identity'] == release_identity(release))
+    files, external = admission['files'], admission['external_files']
+    require(type(files) is dict and 50 <= len(files) <= 1024
+            and type(external) is dict and 1 <= len(external) <= 128)
+    for name, record in files.items():
+        inventory_record(name, record)
+        require(name != 'setup/sd-admission.json')
+    for name, record in external.items():
+        inventory_record(name, record)
+        require(not name.startswith('usr/lib/cloudstick-installer/'))
+    require(set(external) == {n for n in CANDIDATE3_FILES if not n.startswith('usr/lib/cloudstick-installer/')},
+            'Unexpected helper system files')
+    # Helper compatibility never admits changed or additional original payloads.
+    original = {n.removeprefix('usr/lib/cloudstick-installer/'): r for n, r in CANDIDATE3_FILES.items()
+                if n.startswith('usr/lib/cloudstick-installer/payload/')}
+    require({n: r for n, r in files.items() if n.startswith('payload/')} == original,
+            'Helper changes original payload')
+    return SimpleNamespace(release_identity=admission['identity'], files=files,
+                           external_files=external, admission_bytes=raw)
 
 
 def verify_artifact(path, release, product=None):
@@ -1019,6 +1118,43 @@ def native_package_guard(root):
     return dpkg_trust(root)
 
 
+def package_records(root, expected_files):
+    """Admit only inert package records and the exact paths dpkg may replace.
+
+    A forged old .list could otherwise cause upgrade cleanup outside the product.
+    Maintainer hooks, triggers, conffiles and foreign multiarch records stop.
+    """
+    parent, _ = root.parent('var/lib/dpkg/info/unused')
+    try:
+        names = {n for n in os.listdir(parent) if n.startswith(('cloudstick-installer.', 'cloudstick-installer:'))}
+    finally:
+        os.close(parent)
+    require('cloudstick-installer.list' in names
+            and names <= {'cloudstick-installer.list', 'cloudstick-installer.md5sums'},
+            'Unexpected installed package hook or record')
+    expected = set(expected_files)
+    directories = {str(p) for n in expected for p in Path(n).parents if str(p) != '.'}
+    wanted = {'/.'} | {'/' + n for n in expected | directories}
+    raw, info = root.read('var/lib/dpkg/info/cloudstick-installer.list')
+    require(stat.S_IMODE(info.st_mode) == 0o644 and b'\0' not in raw)
+    lines = raw.decode('utf-8').splitlines()
+    require(len(lines) == len(wanted) and set(lines) == wanted, 'Installed package path list differs')
+    if 'cloudstick-installer.md5sums' in names:
+        raw, info = root.read('var/lib/dpkg/info/cloudstick-installer.md5sums')
+        require(stat.S_IMODE(info.st_mode) == 0o644)
+        seen = set()
+        for line in raw.decode('ascii').splitlines():
+            require(re.fullmatch(r'[a-f0-9]{32}  [A-Za-z0-9_./+@~-]+', line), 'Invalid package checksum record')
+            checksum, name = line.split('  ', 1)
+            require(name in expected and name not in seen, 'Unknown package checksum path')
+            seen.add(name)
+            data = root.read(name, MEMBER_CAP)[0]
+            require(hashlib.md5(data, usedforsecurity=False).hexdigest() == checksum,
+                    'Installed package checksum record differs')
+        require(seen == expected, 'Incomplete package checksum record')
+    return True
+
+
 def tailscale_fresh(root, packages):
     if "tailscale" not in missing_packages(packages):
         return
@@ -1241,18 +1377,24 @@ def inspect(request):
         boot.close()
 
 
-def writes(product):
+def writes(product, helper=False):
     admission, _ = bootstrap_bytes(product)
-    return {"package": PACKAGE_PATH, "bootstrap": {BOOTSTRAP + "/" + n: r for n, r in admission["files"].items()},
+    result = {"package": PACKAGE_PATH, "bootstrap": {BOOTSTRAP + "/" + n: r for n, r in admission["files"].items()},
             "bootstrap_admission": BOOTSTRAP + "/admission.json",
             "records": STATE, "firstboot_unit": UNIT_PATH, "firstboot_enable_link": LINK_PATH,
             "boot": ["config.txt", "config.txt.cloudstick-original", "config.txt.cloudstick-new"],
             "staging_only": True, "native_pending": PENDING}
+    if helper:
+        result.update(helper_package=STATE + '/manager-runtime.deb',
+                      helper_admission=STATE + '/manager-admission.json',
+                      helper_completion_receipt='var/lib/cloudstick-public-status/installation.json',
+                      helper_native_action='Native dpkg upgrade to the admitted account runtime after core commissioning')
+    return result
 
 
 def make_plan(request, product, root, boot):
-    require(type(request) is dict and set(request) == {"target", "settings", "release", "artifact",
-                                                      "credential_hashes", "first_boot_completion"})
+    fields = {"target", "settings", "release", "artifact", "credential_hashes", "first_boot_completion"}
+    require(type(request) is dict and set(request) in (fields, fields | {'helper'}))
     require(request["first_boot_completion"] is True, "Explicit native preparation consent required")
     settings = settings_value(request["settings"])
     pinned_release(request["release"])
@@ -1265,12 +1407,22 @@ def make_plan(request, product, root, boot):
                          "artifact": request["artifact"]},
             "credential_hashes": validate_hashes(request["credential_hashes"]),
             "first_boot_completion": True, "writes": writes(product)}
+    if 'helper' in request:
+        helper = request['helper']
+        require(type(helper) is dict and set(helper) == {'artifact', 'release'})
+        helper_artifact(helper['artifact'], helper['release'], product)
+        require(helper['release']['version'] != '0.6.0+candidate3', 'New account runtime required')
+        plan['schema'] = 3
+        plan['helper'] = {**helper, 'admission_sha256': sha(product.admission_bytes)}
+        plan['writes'] = writes(product, helper=True)
     plan["digest"] = digest(plan)
     return {"status": "SD_PLAN_READY", "plan": plan,
             "summary": ["Stage exact candidate3 package and separately admitted native bootstrap",
                         "Stage preferences and salted credential hashes; preserve OS accounts and product files",
                         "Back up scoped boot configuration; arm one-use native Pi completion",
-                        "USB image, accounts and application configuration remain pending native boot"],
+                        "USB image, accounts and application configuration remain pending native boot"]
+                       + (["After core commissioning: native matching account-runtime upgrade and nonsecret completion receipt"]
+                          if plan['schema']==3 else []),
             "pending": PENDING, "message": "Review staging writes and consented native Pi effects.",
             "installation_performed": False}
 
@@ -1290,14 +1442,24 @@ def plan_request(request):
 
 
 def validate_plan(plan, product):
-    require(type(plan) is dict and set(plan) == PLAN_KEYS and type(plan["schema"]) is int
-            and plan["schema"] == 2 and plan["first_boot_completion"] is True, "Old/invalid plan rejected")
+    require(type(plan) is dict and type(plan.get('schema')) is int
+            and ((plan['schema'] == 2 and set(plan) == PLAN_KEYS)
+                 or (plan['schema'] == 3 and set(plan) == PLAN_KEYS | {'helper'}))
+            and plan["first_boot_completion"] is True, "Old/invalid plan rejected")
     require(plan["digest"] == digest({k: v for k, v in plan.items() if k != "digest"}), "Plan changed")
     pinned_release(plan["release"])
     admission, _ = bootstrap_bytes(product)
-    require(plan["product_digest"] == digest(admission) and plan["writes"] == writes(product), "Bootstrap changed")
+    require(plan["product_digest"] == digest(admission)
+            and plan["writes"] == writes(product, helper=plan['schema'] == 3), "Bootstrap changed")
     require(settings_value(plan["settings"]) == plan["settings"] and plan["settings"]["release_sha256"] == PACKAGE_SHA)
     validate_hashes(plan["credential_hashes"])
+    if plan['schema'] == 3:
+        helper = plan['helper']
+        require(type(helper) is dict and set(helper) == {'artifact', 'release', 'admission_sha256'}
+                and type(helper['artifact']) is str and Path(helper['artifact']).is_absolute()
+                and type(helper['admission_sha256']) is str
+                and re.fullmatch(r'[a-f0-9]{64}', helper['admission_sha256']))
+        release_identity(helper['release'])
     require(type(plan["snapshot"]) is dict and type(plan["snapshot"].get("artifact")) is str
             and Path(plan["snapshot"]["artifact"]).is_absolute())
 
@@ -1320,6 +1482,10 @@ def verify_enable_link(root):
 def apply_transaction(plan, product, root, boot):
     validate_plan(plan, product)
     package = verify_artifact(plan["snapshot"]["artifact"], plan["release"])
+    helper = None
+    if plan['schema'] == 3:
+        require(plan['helper']['admission_sha256'] == sha(product.admission_bytes), 'Helper admission changed')
+        helper = helper_artifact(plan['helper']['artifact'], plan['helper']['release'], product)
     admission, files = bootstrap_bytes(product)
     require(inspect_tree(root, boot, product.manifest, plan["target"]) ==
             {k: v for k, v in plan["snapshot"].items() if k != "artifact"}, "Target changed")
@@ -1329,6 +1495,11 @@ def apply_transaction(plan, product, root, boot):
     try:
         root.new(PACKAGE_PATH, package, 0o400)
         require(sha(root.read(PACKAGE_PATH, PACKAGE_SIZE)[0]) == PACKAGE_SHA)
+        if helper is not None:
+            root.new(STATE + '/manager-runtime.deb', helper, 0o400)
+            root.new(STATE + '/manager-admission.json', product.admission_bytes, 0o400)
+            require(sha(root.read(STATE + '/manager-runtime.deb', ARCHIVE_CAP)[0]) == plan['helper']['release']['sha256'])
+            require(sha(root.read(STATE + '/manager-admission.json')[0]) == plan['helper']['admission_sha256'])
         root.mkdir(BOOTSTRAP, 0o755)
         for name, raw in files.items():
             root.new(BOOTSTRAP + "/" + name, raw, 0o644)

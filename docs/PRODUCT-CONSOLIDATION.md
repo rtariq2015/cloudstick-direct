@@ -1,17 +1,21 @@
 # Bounded product consolidation
 
-One integration assessment for the approved Fluent product task. Existing accepted tests and source paths are reused; this is not new live device evidence.
+One assessment of the approved Fluent product task, using existing source, accepted evidence and disposable workflows. No new live device evidence was collected.
 
-| Area | Evidence / action | Remaining boundary |
+| Area | Confirmed result | Remaining boundary |
 |---|---|---|
-| Qt frontend and navigation | Shared Fluent controls; actual Light/Dark and compact Qt captures; focused keyboard/dialog tests | Complete update page in C |
-| Backend, authentication, terminal | Existing pinned SSH transport and fixed account helpers; no arbitrary executor or terminal-output success parsing | Compatible helper deployment and separately approved live operation |
-| SD provisioning / first boot | Existing protected one-use staging and original candidate3 admission preserved | Product manifest must bind compatible account helper before final release |
-| Website / Tailscale | Confirmed local-only placeholder prevented strict Funnel activation; consented backed-up origin preparation now preserves equality checks | Public exposure is optional, separately approved; no live test in B |
-| USB / virtual storage | Original payload unchanged; protected source/mount checks reused | Prior physical acceptance is dated; no new image or USB changes |
-| Filen | Existing native authentication and independent service retained; fixed private folder action; pinned binary verified | Service active is not account/folder/byte proof; no live operation in B |
-| Files / configuration | Existing scoped file operations, registry and appearance persistence retained | Historical chooser/history limitations deferred |
-| Diagnostics / services | Explicit selected-device fixed probe and allowlisted support export; no generic repair | Functional tests stay not-tested until actual evidence |
-| Updates / dependencies | Existing GitHub/checksum/staging and Debian packaging retained | C must unify versions, compatible components and explicit privileged update/recovery |
+| Qt frontend/navigation | Shared typography/controls/themes; all existing pages retained; actual Fluent captures; compact sticky navigation and keyboard reveal corrected | Native runtime is existing qualified Linux Qt6.12.1, not bundled |
+| SSH/backend/accounts | Existing pinned transport; fixed Tailscale/Filen/public actions; preserve accounts/history; native protected prompts | New helper deployment and account effects require separate approval |
+| SD/first boot | Existing hybrid architecture retained; exact core pins; schema3 matched helper installed natively after core commissioning | New-preview actual SD/boot qualification pending; no reprepare performed |
+| Archive/package safety | Standard GNU/PAX data-only admission; fixed inventory, modes, ownership, SHA; reject hooks and unrelated dpkg cleanup paths | Disposable native dpkg mocked; real package readback/installed Candidate7 metadata inspected read-only |
+| Website/Tailscale | Source-confirmed local-only origin mismatch fixed through separately consented backed-up migration; recovery guard shared by console and SSH | Public exposure optional; no live Funnel change |
+| USB/storage/Filen |47original payloads unchanged; independent native backup and strict mount/image checks reused | Prior physical tests dated; no new image/USB/cloud changes |
+| Files/configuration | Existing scoped operations/registry/preferences; update snapshots with private settings preservation | Historical chooser/history limitations deferred |
+| Diagnostics/services | Fixed selected-device readings; healthy/failed/unavailable/not-tested; allowlisted sanitized export; historical completion receipt | Service status/receipt never proves file transfer, live integrity or full acceptance; no generic repair |
+| Versions/updates | One public preview identity, strict compatible manifest, actual installed version, background checks/optional downloads, explicit native OS update/recovery | No unattended privileged updates, bundled runtime or qualified live update recovery |
 
-Independent review found one important interrupted-origin recovery bypass in the console route. Both console and SSH now stop at the same recovery guard; two regression subcases pass. First correction used; maximum two retained. Root guards, account preservation, original47payloads, explicit consents and unknown-effect no-replay behavior remain. Optional timer activation, cosmetic perfection and unrelated rewrites are deferred.
+Important corrections include the interrupted-origin console bypass (B correction1/2), native package control archive admission (C1/2), standard systemd @ filenames in dpkg metadata (C1/2), atomic preference recovery (C1/2), real compact focus/navigation (C1/2), and native Fluent dialog sizing (C1/2). Earlier exhausted counters remain preserved. No stable payload rewrite or new framework was introduced.
+
+Focused evidence is in [structured status](PROJECT-STATUS.json), [release instructions](PRODUCT-RELEASE.md) and [actual captures](screenshots/product-preview-1/captures.json). Final canonical package and comprehensive independent review remain pending at this source preparation. Local current Python scans are nonclean (49Ruff,21LOWBandit, no MEDIUM/HIGH in selected scope), not a security certification.
+
+Existing physical results cover synthetic USB/website and independent Filen downloads after reboot and Wi-Fi restoration. Queued-offline files, mount loss, power loss, large data, new-preview physical provisioning and privileged update recovery are not accepted. Optional cosmetics, generic repairs, runtime hot-switching and unrelated rewrites are deferred. Original working CloudStick and current laptop installation remain unchanged by this task.

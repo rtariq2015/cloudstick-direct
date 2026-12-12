@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
-from PySide6.QtGui import QFont, QGuiApplication
+from PySide6.QtGui import QFont, QGuiApplication, QDesktopServices
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuickControls2 import QQuickStyle
 
@@ -129,6 +129,7 @@ class ManagerBridge(QObject):
                     diagnosticReceipt=self.diagnostic_receipt,
                     canExportDiagnostics=bool(self.diagnostics) and not self.busy,
                     diagnosticVersion=(self.diagnostics or {}).get('installer_version', ''),
+                    configuredWebsite=(self.diagnostics or {}).get('public_origin', ''),
                     serviceColors=dict(active=theme["success"], inactive=theme["muted"],
                                        failed=theme["danger"], transition=theme["transition"],
                                        **{"not-installed": theme["warning"]},
@@ -259,6 +260,8 @@ class ManagerBridge(QObject):
 
     @Slot(str)
     def check(self, kind):
+        if hasattr(self, 'update_controller') and self.update_controller.state['installing']:
+            return
         if self.closed or self.busy or not self.name() or kind not in ("monitoring", "connection", "compatibility", "diagnostics"):
             return
         name, mode, epoch, auth = self.name(), self.mode, self.selection_epoch, self.authentication
@@ -354,6 +357,11 @@ class ManagerBridge(QObject):
         except (OSError, ValueError, KeyError, TypeError):
             self.status = 'Support report could not be saved. Run device checks again and check private storage.'
         self.changed.emit()
+
+    @Slot()
+    def openConfiguredWebsite(self):
+        if self.diagnostics and self.diagnostics.get('public_origin') and not self.busy:
+            QDesktopServices.openUrl(QUrl(self.diagnostics['public_origin']))
 
     @Slot(str)
     def savePrivateAddress(self, address):
@@ -499,6 +507,8 @@ class ManagerBridge(QObject):
             self.files_controller.close()
         if hasattr(self, "installation_controller"):
             self.installation_controller.close()
+        if hasattr(self, 'update_controller'):
+            self.update_controller.close()
         self.cancel_password()
         self.wizard = False
         self.wizard_epoch += 1
@@ -511,6 +521,12 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
         from qt_installation import InstallationController
         installation_controller = InstallationController(bridge, parent=bridge)
     bridge.installation_controller = installation_controller
+    from qt_updates import UpdateController
+    bridge.update_controller = UpdateController(bridge, parent=bridge)
+    bridge.changed.connect(bridge.update_controller.changed.emit)
+    installation_controller.changed.connect(bridge.update_controller.changed.emit)
+    engine.rootContext().setContextProperty('updates', bridge.update_controller)
+    bridge.update_controller.restartReady.connect(QGuiApplication.quit)
     engine.rootContext().setContextProperty("installationController", installation_controller)
     available = qt_terminal is not None and qt_terminal._PREPARED
     if terminal_controller is None and qt_terminal is not None:
@@ -520,11 +536,13 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
     if files_controller is None:
         files_controller = FilesController(bridge.routes, agent_resolver=agent_resolver, parent=bridge)
     bridge.files_controller = files_controller
+    files_controller.changed.connect(bridge.update_controller.changed.emit)
     original_files_guard = files_controller.password_guard
     files_controller.password_guard = lambda: (original_files_guard() or bridge.busy or
         bridge.password_session is not None or
         (terminal_controller is not None and terminal_controller.password_busy()))
     if terminal_controller is not None:
+        terminal_controller.changed.connect(bridge.update_controller.changed.emit)
         original_guard = terminal_controller.password_guard
         terminal_controller.password_guard = lambda: (original_guard() or bridge.busy or
             bridge.password_session is not None or files_controller.password_busy())
@@ -539,6 +557,8 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
     engine.rootContext().setContextProperty("terminalController", terminal_controller)
     engine.rootContext().setContextProperty("manager", bridge)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("qml") / "Main.qml")))
+    if engine.rootObjects() and bridge.update_controller.recovery:
+        engine.rootObjects()[0].setProperty('selectedPage', 'Updates')
     return engine.rootObjects()[0] if engine.rootObjects() else None
 
 
@@ -558,11 +578,17 @@ def main():
     engine = QQmlApplicationEngine()
     window = load_window(engine, bridge, agent_resolver=(
         qt_terminal.existing_agent_context if qt_terminal is not None else None))
+    try:
+        from runtime_preferences import remember_runtime
+        remember_runtime(bridge.registry.directory)
+    except (OSError, ValueError):
+        pass
     if window is None:
         bridge.close()
         print("Qt Manager QML could not load.", file=sys.stderr)
         return 2
     app.aboutToQuit.connect(bridge.close)
+    bridge.update_controller.start_automatic()
     result = app.exec()
     bridge.close()
     return result

@@ -1,5 +1,10 @@
 # Next steps and priorities
 
+## 2026-12-12T14:54:48.755040Z — C implemented; final preview qualification
+
+Complete final canonical rc1 build and fixed comprehensive security/integration review, then authorized coherent preview publication. New privileged installation/live qualification remains separately gated. Existing Candidate7 laptop and both Pis unchanged.
+
+
 ## 2026-12-12T13:30:09.877831Z — Fluent product increment B
 
 Implemented fixed laptop-guided Tailscale connection, native private Filen folder creation/check and separately consented public HTTPS setup. Existing account/history preservation, pinned binary/SSH checks, USB detachment and one-use recovery gates remain. Corrected the source-proven local-only website-origin mismatch without weakening strict origin equality. Initial fixed architecture review found one P2 console bypass of incomplete origin recovery; correction1/2 now guards both console and SSH. Final fixed read-only review PASS on18pins, no important source-proven regression.

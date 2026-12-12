@@ -1,9 +1,12 @@
 import json
+import ast
 import os
+import stat
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 
 import setup_diagnostics as diagnostics
 import test_system_monitor
@@ -11,14 +14,43 @@ import test_system_monitor
 
 def fixture():
     return dict(system=test_system_monitor.fixture(), website_http=401, health_http=200,
-                readonly_usb=True, tailscale='connected', installer_version='0.6.0+candidate6')
+                readonly_usb=True, tailscale='connected', installer_version='0.6.0+candidate6', public_origin='', installation='recorded')
 
 
 class DiagnosticTests(unittest.TestCase):
+    def receipt_probe(self, path, *, owner=0, links=1):
+        tree=ast.parse(diagnostics.PROBE)
+        function=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='installation_receipt')
+        class ReceiptPath:
+            parents=[SimpleNamespace(lstat=lambda:SimpleNamespace(st_mode=stat.S_IFDIR|0o755,st_uid=owner))]
+            def __fspath__(self):return str(path)
+        def fstat(fd):
+            value=os.fstat(fd)
+            return SimpleNamespace(st_mode=value.st_mode,st_uid=owner,st_nlink=links,st_size=value.st_size)
+        proxy=SimpleNamespace(O_RDONLY=os.O_RDONLY,O_NOFOLLOW=os.O_NOFOLLOW,O_NONBLOCK=os.O_NONBLOCK,
+                              open=os.open,fdopen=os.fdopen,fstat=fstat)
+        namespace={'Path':lambda name:ReceiptPath(),'os':proxy,'stat':stat,'json':json}
+        exec(compile(ast.Module(body=[function],type_ignores=[]),'<fixed-receipt-probe>','exec'),namespace)
+        return namespace['installation_receipt']
+
+    def test_root_receipt_history_is_distinct_from_actual_functional_verification(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'receipt.json'
+            path.write_text(json.dumps(dict(schema=1,state='LOCAL_COMMISSIONED',
+                core_sha256='cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791',
+                account_runtime_version='0.7.0~rc1',functional_tests='pending')))
+            path.chmod(0o644)
+            self.assertEqual(self.receipt_probe(path)('0.7.0~rc1'),'recorded')
+            self.assertEqual(self.receipt_probe(path)('0.7.0~rc2'),'version-mismatch')
+            self.assertEqual(self.receipt_probe(path,owner=1000)('0.7.0~rc1'),'unavailable')
+            self.assertEqual(self.receipt_probe(path,links=2)('0.7.0~rc1'),'unavailable')
+            link=Path(temporary)/'link.json';link.symlink_to(path)
+            self.assertEqual(self.receipt_probe(link)('0.7.0~rc1'),'unavailable')
+
     def test_success_does_not_claim_functional_backup_or_full_installation(self):
         report = diagnostics.validate_report(fixture())
         rows = diagnostics.rows(report)
-        self.assertEqual([r['state'] for r in rows].count('healthy'), 5)
+        self.assertEqual([r['state'] for r in rows].count('healthy'), 6)
         self.assertEqual([r['state'] for r in rows].count('not-tested'), 4)
         self.assertFalse(report['changes_performed'])
 
@@ -26,7 +58,7 @@ class DiagnosticTests(unittest.TestCase):
         data = fixture()
         data.update(website_http=200, health_http=None, readonly_usb=None, tailscale='logged-out')
         rows = diagnostics.rows(diagnostics.validate_report(data))
-        self.assertEqual([r['state'] for r in rows[:4]], ['failed', 'unavailable', 'unavailable', 'failed'])
+        self.assertEqual([r['state'] for r in rows[1:5]], ['failed', 'unavailable', 'unavailable', 'failed'])
 
     def test_remote_strings_and_invalid_types_cannot_enter_support_export(self):
         for key, value in [('website_http', True), ('readonly_usb', 1), ('tailscale', 'secret@example.invalid'),
@@ -39,11 +71,12 @@ class DiagnosticTests(unittest.TestCase):
     def test_export_uses_allowlist_and_private_exclusive_file(self):
         data = diagnostics.validate_report(fixture())
         data.update(host='private.invalid', token='DO-NOT-EXPORT', raw_logs='confidential')
+        data['public_origin'] = 'https://private-device.example.ts.net'
         with tempfile.TemporaryDirectory() as directory:
             path = diagnostics.export_report(Path(directory), data, '2026-12-12 13:00:00 UTC')
             text = path.read_text()
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
-            for forbidden in ('DO-NOT-EXPORT', 'confidential', 'private.invalid'):
+            for forbidden in ('DO-NOT-EXPORT', 'confidential', 'private.invalid', 'private-device'):
                 self.assertNotIn(forbidden, text)
             document = json.loads(text)
             self.assertEqual(document['units']['storage_total'], 'bytes')

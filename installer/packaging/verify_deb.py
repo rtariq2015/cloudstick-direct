@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.6.0+candidate4'
+VERSION = json.loads((ROOT / 'installer/product.json').read_text())['debian_version']
 APP = Path('usr/lib/cloudstick-installer')
 SD_ADMISSION = APP / 'setup/sd-admission.json'
 SD_BOOTSTRAP_ADMISSION = APP / 'setup/sd-bootstrap-admission.json'
@@ -46,7 +46,7 @@ def source_inventory(root=ROOT):
     New Python modules and QML/terminal assets are included dynamically. Symlinks
     are rejected; private/unknown files outside these classes stay excluded.
     """
-    paths = {Path('installer') / name for name in ('install.py', 'provision.py', 'manifest.json')}
+    paths = {Path('installer') / name for name in ('install.py', 'provision.py', 'manifest.json', 'product.json')}
     manifest = json.loads((root / 'installer/manifest.json').read_text())
     paths.update(Path('installer/payload') / name for name in manifest)
     paths.update(Path('tools') / name for name in ('ssh_context.py', 'launch_manager.py'))

@@ -35,8 +35,22 @@ ApplicationWindow {
     readonly property color accent: design.accent
     readonly property color tint: design.tint
     readonly property bool narrow: width - sidebar.width < 800
-    onClosing: manager.close()
+    onClosing: close => { if (updates.state.installing) close.accepted = false; else manager.close() }
     onActiveChanged: if (active) manager.resolveAppearance()
+    function revealMainFocus() {
+        var item = win.activeFocusItem
+        if (!item || !scroll.visible) return
+        var ancestor = item
+        while (ancestor && ancestor !== scroll.contentItem) ancestor = ancestor.parent
+        if (!ancestor) return
+        var point = item.mapToItem(scroll, 0, 0)
+        var target = scroll.contentY
+        if (point.y < 12) target += point.y - 12
+        else if (point.y + item.height > scroll.height - 12) target += point.y + item.height - scroll.height + 12
+        scroll.contentY = Math.max(0, Math.min(target, scroll.contentHeight - scroll.height))
+    }
+    onActiveFocusItemChanged: Qt.callLater(revealMainFocus)
+    onSelectedPageChanged: scroll.contentY = 0
     palette.window: bg
     palette.windowText: ink
     palette.base: surface
@@ -151,6 +165,7 @@ ApplicationWindow {
                     visible: ["Services", "Terminal"].indexOf(modelData) < 0 || win.advancedOpen || win.selectedPage === modelData
                     objectName: "nav" + modelData
                     Accessible.name: modelData
+                    enabled: !updates.state.installing && !updates.state.recovery
                     onClicked: win.selectedPage = modelData
                     ToolTip.visible: hovered && win.collapsed
                     ToolTip.text: modelData
@@ -166,7 +181,7 @@ ApplicationWindow {
                 }
             }
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
-            Copy { visible: !win.collapsed; text: "CloudStick Direct · Preview"; color: win.muted; font.pixelSize: 14; lineHeight: 1.6; Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 0 : 8 }
+            Copy { visible: !win.collapsed; text: "CloudStick Direct"; color: win.muted; font.pixelSize: 14; lineHeight: 1.6; Layout.topMargin: win.height < 720 ? 0 : 10; Layout.bottomMargin: win.height < 720 ? 0 : 8 }
             Button {
                 id: collapseControl
                 objectName: "collapseButton"; Layout.fillWidth: true; implicitHeight: 36
@@ -185,6 +200,7 @@ ApplicationWindow {
         anchors.left: sidebar.right; anchors.right: parent.right; anchors.top: parent.top; anchors.bottom: parent.bottom
         Rectangle {
             id: header
+            enabled: !updates.state.installing && !updates.state.recovery
             width: parent.width; height: 80; color: win.surface
             Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: win.line }
             RowLayout {
@@ -253,7 +269,7 @@ ApplicationWindow {
                     ColumnLayout {
                         Layout.fillWidth: true; spacing: 5
                         Copy { text: win.selectedPage; font.pixelSize: 28; font.weight: Font.DemiBold; font.letterSpacing: -0.7 }
-                        Copy { text: win.selectedPage === "Overview" ? "A clear view of your device and managed units." : win.selectedPage === "Devices" ? "Manage independently verified identities and explicit read-only checks." : win.selectedPage === "Settings" ? "Appearance preferences for this laptop." : win.selectedPage === "Backup" ? "Protect your files with independent cloud backup." : win.selectedPage === "Diagnostics" ? "Understand what works and what needs attention." : win.selectedPage === "Services" ? "Advanced read-only service information." : "Software update controls are not available in this preview."; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
+                        Copy { text: win.selectedPage === "Overview" ? "A clear view of your device and managed units." : win.selectedPage === "Devices" ? "Manage independently verified identities and explicit read-only checks." : win.selectedPage === "Settings" ? "Appearance preferences for this laptop." : win.selectedPage === "Backup" ? "Protect your files with independent cloud backup." : win.selectedPage === "Diagnostics" ? "Understand what works and what needs attention." : win.selectedPage === "Services" ? "Advanced read-only service information." : "Check compatible releases and update this laptop. Device updates require separate approval."; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
                     }
                     Copy { text: manager.state.busy ? "CHECKING" : "NOT LIVE"; color: win.muted; font.pixelSize: 14; font.letterSpacing: 1.2 }
                 }
@@ -267,7 +283,7 @@ ApplicationWindow {
                             {title:"Manage my devices", detail:"Connect and check your CloudStick", page:"Devices"},
                             {title:"Configure backup", detail:"Connect Filen and protect your files", page:"Backup"},
                             {title:"Run diagnostics", detail:"Read device checks and next steps", page:"Diagnostics"},
-                            {title:"Software updates", detail:"Update checks are not available in this preview", page:"Updates"}]
+                            {title:"Software updates", detail:"Check compatible releases and update this laptop", page:"Updates"}]
                             delegate: Card { required property var modelData; Layout.fillWidth: true; implicitHeight: homeItem.implicitHeight + 32
                                 ColumnLayout { id: homeItem; anchors.fill: parent; anchors.margins: 16; spacing: 8
                                     Copy { text: modelData.title; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
@@ -280,12 +296,8 @@ ApplicationWindow {
                 }
                 Card {
                     visible: win.selectedPage === "Updates"
-                    Layout.fillWidth: true; implicitHeight: unsupported.implicitHeight + 48
-                    ColumnLayout { id: unsupported; anchors.fill: parent; anchors.margins: 24
-                        Copy { text: "Not supported yet"; font.pixelSize: 17 }
-                        Copy { Layout.fillWidth: true; text: "No installation, file transfer, terminal, service changes, backup or update action is available here."; color: win.muted }
-                        Action { text: "Unavailable"; enabled: false }
-                    }
+                    Layout.fillWidth: true; implicitHeight: updatePanel.implicitHeight + 48
+                    ProductRelease { id: updatePanel; theme: design; anchors.fill: parent; anchors.margins: 24 }
                 }
                 Card {
                     visible: ["Backup", "Diagnostics", "Services"].indexOf(win.selectedPage) >= 0
@@ -307,6 +319,8 @@ ApplicationWindow {
                         }
                         ColumnLayout { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; spacing: 12
                             Copy { text: "Your setup results"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                            Copy { Layout.fillWidth: true; text: manager.state.configuredWebsite ? "Configured website: " + manager.state.configuredWebsite + "\nUse the website login you chose during setup. Your Pi and cloud passwords are separate. External reachability has not been tested here." : "No public website address was verified in the last check. You can keep CloudStick private; use guided account setup if you want public access." }
+                            Action { text: "Open configured website"; visible: !!manager.state.configuredWebsite; onClicked: manager.openConfiguredWebsite() }
                             Copy { Layout.fillWidth: true; text: manager.state.diagnosticReceipt ? "Last received: " + manager.state.diagnosticReceipt + ". This is a snapshot, not live monitoring." : "Run device checks to read this CloudStick. No changes or repairs are made."; color: win.muted }
                             Repeater { model: manager.state.diagnosticRows || []
                                 delegate: ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 4

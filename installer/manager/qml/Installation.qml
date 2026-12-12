@@ -28,6 +28,7 @@ Rectangle {
     readonly property var style: root.shell.designTheme || fallbackTheme
     property int sdSection: 0
     property int lastStep: 0
+    property bool advancedPackage: false
     function reveal(item) {
         var point = item.mapToItem(body, 0, 0)
         var target = body.contentY
@@ -49,6 +50,13 @@ Rectangle {
     }
     Connections {
         target: root.shell
+        function onActiveFocusItemChanged() {
+            var item = root.shell.activeFocusItem
+            if (!item) return
+            var ancestor = item
+            while (ancestor && ancestor !== body.contentItem) ancestor = ancestor.parent
+            if (ancestor) Qt.callLater(function() { root.reveal(item) })
+        }
         function onSelectedPageChanged() {
             if ((root.view.sd.phase === "applying" || root.view.sd.ejectStatus === "ejecting") && root.shell.selectedPage !== "Installation")
                 root.shell.selectedPage = "Installation"
@@ -82,7 +90,9 @@ Rectangle {
     component Toggle: Ui.Toggle { theme: root.style; Layout.fillWidth: true }
     Flickable {
         id: body; objectName: "installationScroll"
-        anchors.fill: parent; clip: true; contentHeight: content.implicitHeight + 40
+        anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
+        anchors.bottom: footer.visible ? footer.top : parent.bottom
+        clip: true; contentHeight: content.implicitHeight + 40
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
         ColumnLayout {
@@ -92,9 +102,9 @@ Rectangle {
             Action { objectName: "installResumeOnPi"; visible: root.view.step === 0; text: "Card already prepared? Finish setup on my Pi"
                 enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
                 onClicked: root.finishOnPi() }
-            Copy { visible: root.view.step === 0; text: "Installation method"; font.bold: true }
+            Copy { visible: root.view.step === 0 && root.advancedPackage; text: "Installation method"; font.bold: true }
             Ui.Select { theme: root.style;
-                objectName: "installMethod"; visible: root.view.step === 0; Layout.fillWidth: true; implicitHeight: 46
+                objectName: "installMethod"; visible: root.view.step === 0 && root.advancedPackage; Layout.fillWidth: true; implicitHeight: 46
                 model: ["SD card on this laptop (recommended)", "Existing Pi physical-console method"]
                 currentIndex: root.view.method === "sd-card" ? 0 : 1
                 enabled: !root.view.busy && !root.view.sd.locked
@@ -104,6 +114,9 @@ Rectangle {
 
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12; visible: root.view.step === 0
+                ProductRelease { theme: root.style; installation: true }
+                Action { text: root.advancedPackage ? "Hide advanced installation options" : "Advanced installation options"; onClicked: root.advancedPackage = !root.advancedPackage }
+                ColumnLayout { Layout.fillWidth: true; spacing: 12; visible: root.advancedPackage
                 Copy { text: "Package source" }
                 Ui.Select { theme: root.style;
                     objectName: "installPackageMode"; Layout.fillWidth: true; implicitHeight: 44
@@ -157,6 +170,7 @@ Rectangle {
                 Action { objectName: "installVerifyRelease"; text: root.view.mode === "github-release" ? "Download and verify" : root.view.mode === "local-candidate" ? "Verify SHA256 and stage" : "Authenticate and stage package"; enabled: root.view.canVerify; onClicked: root.controller.verifyRelease() }
                 Copy { visible: root.view.mode !== "publisher-signature"; text: "SHA256 checks package integrity against the selected manifest. It does not independently authenticate the publisher. A staged package grants no installation authority."; color: root.shell.muted }
                 Copy { visible: root.view.verified; text: "Verified local artifact: " + root.view.verifiedArtifact; color: root.shell.muted }
+                }
             }
 
             ColumnLayout {
@@ -350,7 +364,7 @@ Rectangle {
                         background: Rectangle { color: root.shell.surface; radius: 7; border.color: root.shell.line } }
                 }
                 Toggle { objectName: "sdConfirmTarget"; text: "I confirm the selected TEST card " + root.selectedCardLabel + " (identifier: " + root.view.sd.targetId + ") for the reviewed offline staging writes. This is not my working card; image and account creation happen on Pi boot."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
-                Toggle { objectName: "sdConsentFirstboot"; text: "When this card first boots, I allow the reviewed bootstrap once to verify/reuse exact candidate3 or natively install it if absent, install required software dependencies, create the maintenance account and NEW blank 16 GiB storage image, configure services and check hardware, local USB and website. This does not allow account sign-in, cloud transfers or public website exposure (Funnel); those need separate explicit approval."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
+                Toggle { objectName: "sdConsentFirstboot"; text: "When this card first boots, I allow the reviewed bootstrap once to verify/reuse the accepted Pi core or natively install it if absent, install required software dependencies, create the maintenance account and NEW blank 16 GiB storage image, configure services and check hardware, local USB and website. If included in this reviewed plan, then install the matching account runtime using Debian's package manager. This does not allow account sign-in, cloud transfers or public website exposure (Funnel); those need separate explicit approval."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
                 Action { objectName: "sdPrepare"; text: "Prepare card for Pi installation"; enabled: root.view.sd.canApply; onClicked: root.controller.prepareSdCard() }
                 BusyIndicator { objectName: "sdBusy"; running: root.view.busy; visible: running }
                 Copy { visible: root.view.sd.phase === "applying"; text: "Administrator operation running · awaiting verified result. Keep Manager open and the card connected. Staging admitted inputs only; Pi installation has not started. No percentage or transfer speed is available." }
@@ -378,12 +392,14 @@ Rectangle {
 
             Copy { objectName: "installStatus"; text: root.view.message; color: root.shell.accent }
             Copy { visible: root.view.busy && root.view.method === "pi-console"; text: "Preparation operation pending. No device installation is running."; color: root.shell.muted }
-            RowLayout {
-                Layout.fillWidth: true; spacing: 12
-                Action { objectName: "installBack"; text: "Back"; visible: root.view.method !== "sd-card" || !root.view.sd.locked; enabled: root.view.step > 0 && !root.view.busy; onClicked: { if (root.view.method === "sd-card" && root.sdSection > 0) root.showSdSection(root.sdSection - 1); else root.controller.previousStep() } }
-                Item { Layout.fillWidth: true }
-                Action { objectName: "installNext"; text: "Continue"; visible: root.view.method === "pi-console" ? root.view.step < 5 : root.view.step === 0; enabled: root.view.canNext; onClicked: root.controller.nextStep() }
-            }
         }
     }
+            RowLayout {
+                id: footer
+                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
+                anchors.margins: 24; height: implicitHeight; spacing: 12
+                Action { objectName: "installBack"; text: "Back"; visible: root.view.method !== "sd-card" || !root.view.sd.locked; enabled: root.view.step > 0 && !root.view.busy; onClicked: { if (root.view.method === "sd-card" && root.sdSection > 0) root.showSdSection(root.sdSection - 1); else root.controller.previousStep() } }
+                Item { Layout.fillWidth: true }
+                Action { objectName: "installNext"; text: "Continue"; emphasis: true; visible: root.view.method === "pi-console" ? root.view.step < 5 : root.view.step === 0; enabled: root.view.canNext; onClicked: root.controller.nextStep() }
+            }
 }

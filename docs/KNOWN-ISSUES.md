@@ -1,5 +1,10 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T14:54:48.755040Z — Preview deployment boundaries
+
+Current new UI/account/update source has not been installed or physically qualified. Existing Qt runtime is required and remembered after successful launch; fresh-laptop runtime deployment is not yet qualified. Explicit OS installer/administrator interaction remains. Historical queued-offline/mount-loss/power-loss/large-data and optional Files limitations remain. No unattended privileged updater or complete hardware acceptance is claimed.
+
+
 ## 2026-12-12T13:30:09.877831Z — Consolidation limits after B
 
 Unified product compatibility/update integration remains C work: current SD core pin is still exact candidate3, while new account helpers need a qualified component deployment. The new interface is not installed. Public-origin recovery bypass identified by independent review is fixed in source (attempt1/2); no live qualification. Diagnostics deliberately leave cloud transfer, USB roundtrip and remote/browser checks not tested. Existing historical physical limitations remain.

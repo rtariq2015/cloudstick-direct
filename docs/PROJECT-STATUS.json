@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T13:30:09.877831Z",
+  "updated_at": "2026-12-12T14:54:48.755040Z",
   "development": {
-    "milestone": "Fluent increment B implemented and independently reviewed; continuing C release integration",
-    "overall_status": "Guided laptop account actions and selected-device diagnostics implemented. Fixed independent security review found one interrupted-origin recovery bypass, corrected and regression-tested; final source review PASS. Disposable tests only; installed Candidate7 and both Pis unchanged. Unified release/update compatibility remains in C.",
+    "milestone": "Fluent product A/B complete; C implemented, final package and comprehensive review pending",
+    "overall_status": "One product identity, compatible component selection, explicit native-package updates/recovery and integrated SD/account/diagnostic workflows implemented. Current disposable tests pass; final package and fixed independent comprehensive review pending. Candidate7 remains installed; no new Pi/card/account/privileged change.",
     "source_version": {
       "git_sha": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
-      "sha_semantics": "Published Candidate7 usability source verified on origin development branch before this reporting commit; fixed review covers six product/test pins, not the whole historical branch.",
+      "sha_semantics": "Latest published increment B verified before C local source/report preparation; final review/publication pending.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "2db303a2be9d0921957c6d18ecc0018151c66830",
-      "last_verified_commit": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66"
+      "last_verified_commit": "ea788c81a0bd9141d39989eeec9a860d120c1cdf"
     },
     "pull_requests": [
       {
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Continue increment B:guided Tailscale, separately consented Funnel, Filen private-folder handling and truthful final summary."
+      "Complete final rc1 package validation, bounded independent comprehensive review and authorized preview publication."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -193,9 +193,9 @@
       }
     ],
     "remaining_work": [
-      "Guided graphical Tailscale/Funnel setup, cloud-folder creation and final diagnostic-summary automation remain pending.",
-      "Physical qualification is bounded to recorded tests; no queued-offline, mount-loss, power-loss or large-data acceptance.",
-      "Previously deferred Files dialog and broad fixture-ancestor regression limitations remain; this update does not reopen them."
+      "Final package/review/publication of 0.7.0-preview.1.",
+      "Separate approval for new privileged laptop/test-device deployment; no reprepare or original Pi action.",
+      "Fresh-laptop runtime deployment, actual new-preview physical/update qualification and previously deferred recovery limits remain."
     ],
     "new_audit_findings": [
       {
@@ -978,8 +978,8 @@
     "required_owner_approvals": [
       "None remaining for the completed laptop-only Candidate7 update. Further privileged installs, Pi/account/cloud/network/service/storage/public-exposure operations retain their exact approval boundaries."
     ],
-    "next_action": "Continue automatically through approved local B development/tests/review, then C release compatibility/update workflow. Stop only at genuine live/privilege/account boundaries.",
-    "suggested_owner_prompt": "No new development approval needed; continue B and C within approved scope.",
+    "next_action": "Finish current C validation and fixed independent review, publish coherent preview with evidence; request only exact deployment approval afterward.",
+    "suggested_owner_prompt": "No new local development or publication approval needed. Continue final qualification and preview publication.",
     "pi_modified": true,
     "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -6555,7 +6555,48 @@
           "No unrestricted repair, automatic account retry or physical acceptance."
         ]
       },
-      "increment_c": "authorized;afterB"
+      "increment_c": {
+        "updated_at": "2026-12-12T14:54:48.755040Z",
+        "status": "Implemented; final package/review pending",
+        "public_version": "0.7.0-preview.1",
+        "debian_component": "0.7.0~rc1",
+        "core_admission": "Original candidate3 SHA-256 and157-file admission unchanged;47originalpayloads unchanged",
+        "changes": [
+          "Strict compatible product manifest and single public release selection",
+          "Explicit native OS package update with private preference snapshot, prior-package recovery and no-replay interruption review",
+          "SD schema3 stages matched account helper for native Pi installation after unchanged core commissioning",
+          "Standard GNU/PAX data-only archive validation; no hooks, links, traversal, foreign dpkg cleanup records or fabricated package records",
+          "Read-only selected-device diagnostics and nonsecret historical commissioning receipt",
+          "Sticky wizard navigation and keyboard-focus reveal on compact screens"
+        ],
+        "tests": {
+          "qt_updates": 12,
+          "qt_product_flow": 4,
+          "qt_manager": 20,
+          "wizard": 62,
+          "fluent": 5,
+          "fluent_hidpi_same_cases": 5,
+          "native_account_sd": "89passed,1root/native-controlskip,54subtests; synthetic native installation",
+          "product_transport": "30passed+17subtests",
+          "desktop_diagnostics": "31passed+13subtests",
+          "browser": "2sandboxedofflineviewports, cachedexistingbrowser"
+        },
+        "scans": {
+          "ruff": 49,
+          "bandit_low": 21,
+          "bandit_medium_high": 0,
+          "scope": "12currentproductionPythonfiles; nonclean, not comparable with broader B scan"
+        },
+        "captures": "docs/screenshots/product-preview-1/captures.json;actualQt Light/Dark1280x900 and720x600, syntheticfixtures; effectiveFluentWinUI3 asserted after every load. Earlier A/B captures did not assert effective native style.",
+        "limits": [
+          "Qualified existingLinuxx86_64 Python3.12/PySide6Qt6.12.1runtime, notbundled/freshdeploymentqualified",
+          "No actual new-preview SD/boot/packageupdate/account qualification",
+          "Checksums are not independent publisher authentication; no unattended privileged updates",
+          "Historical physical tests not repeated; queuedoffline/mountloss/powerloss/largedata remainunqualified"
+        ],
+        "deployed": false,
+        "published": false
+      }
     }
   },
   "operational_health": {

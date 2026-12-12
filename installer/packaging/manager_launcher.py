@@ -96,7 +96,18 @@ def main(argv=None):
     parser.add_argument('--installation', action='store_true',
                         help='Open the Installation page in the existing Qt Manager.')
     args = parser.parse_args(argv)
+    if os.getuid() == 0 or os.geteuid() == 0:
+        print('Run CloudStick Manager as your regular user.', file=sys.stderr)
+        return 1
+    root = Path(__file__).resolve().parent
+    sys.path.insert(0, str(root / 'manager'))
     selected = os.environ.get('CLOUDSTICK_MANAGER_PYTHON')
+    if not selected and not os.environ.get('CLOUDSTICK_RUNTIME_REEXEC'):
+        try:
+            from runtime_preferences import saved_runtime
+            selected = saved_runtime(Path.home() / '.cloudstick-manager')
+        except (OSError, ValueError, TypeError):
+            selected = None
     if selected:
         runtime = Path(selected)
         if not runtime.is_absolute() or not runtime.is_file() or not os.access(runtime, os.X_OK):
@@ -105,12 +116,12 @@ def main(argv=None):
             return 2
         if os.path.abspath(selected) != os.path.abspath(sys.executable):
             try:
+                os.environ['CLOUDSTICK_RUNTIME_REEXEC'] = '1'
                 os.execv(str(runtime), [str(runtime), '-I', '-B', str(Path(__file__).resolve()),
                                        *(sys.argv[1:] if argv is None else argv)])
             except OSError:
                 print('Selected Manager Python could not start.', file=sys.stderr)
                 return 2
-    root = Path(__file__).resolve().parent
     for relative in ('.', 'setup', 'agent', 'manager', 'tools'):
         sys.path.insert(0, str(root / relative))
     try:

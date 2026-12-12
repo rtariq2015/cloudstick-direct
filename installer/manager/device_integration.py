@@ -110,6 +110,7 @@ MESSAGES = {
     "INVENTORY_REVIEW_REQUIRED": "Some installation paths could not be checked. Review is required; installation is not authorized.",
     "COMPATIBILITY_REVIEW_REQUIRED": "Some compatibility checks need review. Installation is not authorized.",
     "MONITORING_COMPLETE": "Monitoring snapshot received. Services are shown on Overview.",
+    "DIAGNOSTICS_COMPLETE": "Read-only diagnostic snapshot received. Functional tests remain separate.",
     "DISCOVERY_TOOL_MISSING": "Local SSH discovery is unavailable because the existing discovery tool is missing. Enter an address manually.",
     "DISCOVERY_TIMEOUT": "Local SSH discovery timed out. Enter an address manually or explicitly try again.",
     "DISCOVERY_ERROR": "Local SSH discovery could not run. Enter an address manually.",

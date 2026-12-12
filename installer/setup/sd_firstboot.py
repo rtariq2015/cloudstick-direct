@@ -61,6 +61,7 @@ from sd_install import (APP, CAPACITY, STATE, BOOTSTRAP, PACKAGE_PATH, PACKAGE_S
                         native_package_guard, native_trigger_inventory, native_fresh_readiness, inert_installer, bootstrap_inventory,
                         bootstrap_bytes, journal, os_mount_bindings, sha, validate_plan,
                         verify_artifact, verify_enable_link)
+from sd_install import ARCHIVE_CAP, helper_artifact, helper_product, Product, package_records, CANDIDATE3_FILES
 
 UNIT = b"""[Unit]
 Description=CloudStick prepared card one-use native provisioning
@@ -179,8 +180,15 @@ def verify_saved(root, boot, product, plan, receipt):
         require(sha(root.read("etc/" + name)[0]) == plan["snapshot"][name], "OS accounts changed")
     parent, _ = root.parent(STATE + "/unused")
     try:
-        require(set(os.listdir(parent)) == {"plan.json", "receipt.json", "candidate3.deb",
-                "CLAIMED.json", "OFFLINE_PREPARED.json"}, "Unexpected staging artifact")
+        expected = {"plan.json", "receipt.json", "candidate3.deb", "CLAIMED.json", "OFFLINE_PREPARED.json"}
+        if plan['schema'] == 3:
+            expected.update({'manager-runtime.deb', 'manager-admission.json'})
+            raw, info = root.read(STATE + '/manager-admission.json')
+            require(stat.S_IMODE(info.st_mode) == 0o400 and sha(raw) == plan['helper']['admission_sha256'])
+            artifact, info = root.read(STATE + '/manager-runtime.deb', ARCHIVE_CAP)
+            require(stat.S_IMODE(info.st_mode) == 0o400
+                    and sha(artifact) == plan['helper']['release']['sha256'])
+        require(set(os.listdir(parent)) == expected, "Unexpected staging artifact")
     finally:
         os.close(parent)
     require(json.loads(root.read(STATE + "/CLAIMED.json")[0]) ==
@@ -374,6 +382,49 @@ def native_detached():
         require(not path.read_text().strip(), "Another USB gadget is bound")
 
 
+def install_account_runtime(root, plan):
+    """Native inert Debian upgrade; never changes original deployed payloads."""
+    if plan['schema'] != 3:
+        return None
+    spec = plan['helper']
+    raw, info = root.read(STATE + '/manager-admission.json')
+    require(stat.S_IMODE(info.st_mode) == 0o400 and sha(raw) == spec['admission_sha256'])
+    expected = helper_product(raw, spec['release'])
+    helper_artifact('/' + STATE + '/manager-runtime.deb', spec['release'], expected)
+    root.check()
+    native_package_guard(root)
+    package_records(root, CANDIDATE3_FILES)
+    journal(root, 'ACCOUNT_RUNTIME_CLAIMED', release_sha256=spec['release']['sha256'])
+    subprocess.run(['/usr/bin/dpkg', '--install', '/' + STATE + '/manager-runtime.deb'],
+                   env=ENVIRONMENT, check=True, stdin=subprocess.DEVNULL,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    installed = Product(Tree(str(APP), lambda: None, owner=0))
+    try:
+        require(installed.admission_bytes == raw, 'Installed account runtime differs')
+        files = {'usr/lib/cloudstick-installer/' + n for n in installed.files}
+        files.add('usr/lib/cloudstick-installer/setup/sd-admission.json')
+        package_records(root, files | set(installed.external_files))
+    finally:
+        installed.close()
+    result = subprocess.run(['/usr/bin/dpkg-query', '-W', '-f=${Status}\\t${Version}', 'cloudstick-installer'],
+                            env=ENVIRONMENT, check=True, capture_output=True, timeout=30)
+    require(result.stdout.decode().strip() == 'install ok installed\t' + spec['release']['version'],
+            'Account runtime package status differs')
+    native_package_guard(root)
+    journal(root, 'ACCOUNT_RUNTIME_VERIFIED', version=spec['release']['version'])
+    return spec['release']['version']
+
+
+def write_completion_receipt(root, plan, runtime):
+    """Nonsecret root-protected receipt; never a substitute for functional tests."""
+    if plan['schema'] != 3:
+        return
+    require(runtime == plan['helper']['release']['version'])
+    value = {'schema':1, 'state':'LOCAL_COMMISSIONED', 'core_sha256':PACKAGE_SHA,
+             'account_runtime_version':runtime, 'functional_tests':'pending'}
+    root.new('var/lib/cloudstick-public-status/installation.json', canonical(value), 0o644)
+
+
 def run():
     require(os.geteuid() == 0 and sys.flags.isolated and platform.machine() == "aarch64"
             and Path(__file__).absolute() == BOOTSTRAP_PATH / "sd_firstboot.py")
@@ -419,10 +470,12 @@ def run():
             filen = provision_prepared(p, root, plan,
                                       lambda: required_dependencies(plan, root),
                                       lambda: prepare_filen(plan, root))
+            runtime = install_account_runtime(root, plan)
             journal(root, "COMMISSIONED", plan_digest=plan["digest"], account_cloud_pending=True)
+            write_completion_receipt(root, plan, runtime)
             return {"status": "SD_LOCAL_COMMISSIONED", "boot_verified": True,
                     "commissioned": True, "account_cloud_pending": True,
-                    "package_state": package_state, "filen": filen}
+                    "package_state": package_state, "filen": filen, "account_runtime": runtime}
         except BaseException:
             with contextlib.suppress(OSError, RuntimeError):
                 journal(root, "FIRSTBOOT_REVIEW_REQUIRED", plan_digest=plan["digest"])
