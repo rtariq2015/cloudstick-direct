@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T19:03:12.236121Z — Preview 4 installed on the laptop
+
+The approved native package update finished successfully. Exact readback matched all 230 installed files and both saved Manager profiles. The installed Qt Manager opened on Home. [Preview 4 evidence](REFERENCE-OVERHAUL.md)
+
 ## 2026-12-12T18:32:49.460239Z — Published Manager Preview 4
 
 Updated the Qt interface from the supplied reference pack. The compact consent layout was corrected after visual review. The verified Manager package contains 230 files and retains 47 Pi payload files. All six uploaded asset sizes and digests matched. The production release client found Preview 4 and verified both exact downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4) · [Captures and qualification](REFERENCE-OVERHAUL.md)

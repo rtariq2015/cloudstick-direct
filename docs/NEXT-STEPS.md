@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T19:03:12.236121Z — Test Preview 4 on the laptop
+
+Preview 4 is open on Home. Try **Overview**, **Devices**, and **Installation**. Use a separately approved spare card for physical setup. [Screenshots and notes](REFERENCE-OVERHAUL.md)
+
 ## 2026-12-12T18:32:49.460239Z — Preview 4 ready for laptop usability testing
 
 Review the updated screens, then separately approve a laptop-only update to Preview 4 if desired. Start with **Overview**, **Devices**, and **Installation**. A fresh SD-card preparation or live Pi and account test requires separate approval. [Captures](REFERENCE-OVERHAUL.md) · [Update instructions](PRODUCT-RELEASE.md)
