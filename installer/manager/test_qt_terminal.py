@@ -135,6 +135,63 @@ class TerminalContracts(unittest.TestCase):
         self.proxy = self.pane._proxy
         self.proxy.ready(self.pane.token)
 
+    def test_tailscale_browser_action_is_fixed_to_complete_official_auth_prompt(self):
+        controller = terminal.TerminalController(None, available=True, session_factory=factory)
+        self.addCleanup(controller.close)
+        controller.connectTailscale('Synthetic', 'local', KEY)
+        pane = controller.panes[0]
+        pane.ready = True
+        official = b'https://login.tailscale.com/a/SyntheticToken123'
+        output = [official + b'\r\n',
+                  b'To authenticate, visit:\r\n  ' + official + b'?next=fixture\r\n',
+                  b'prefix To authenticate, visit:\n' + official + b'\n',
+                  b'To authenticate, visit:\n' + b'X' * 512 + official + b'\n',
+                  b'To authenticate, visit:\r\n\r\n\t  https://login.tail',
+                  b'scale.com/a/SyntheticToken123\r\n']
+        with patch.object(terminal, 'QDesktopServices') as browser:
+            browser.openUrl.return_value = True
+            for sequence, data in enumerate(output, 1):
+                pane.session.frames.append(Output(sequence, data))
+                pane.poll()
+                pane.nativeProxy.acknowledge(pane.token, sequence)
+                if sequence < len(output):
+                    self.assertFalse(pane.state['browserSignIn'])
+            browser.openUrl.assert_not_called()
+            self.assertTrue(pane.state['browserSignIn'])
+            self.assertNotIn(official.decode(), str(pane.state))
+            self.assertEqual(pane.session.sent, [])
+            pane.openBrowserSignIn()
+            browser.openUrl.assert_called_once()
+            self.assertEqual(browser.openUrl.call_args.args[0].toString(), official.decode())
+            self.assertFalse(pane.state['browserSignIn'])
+            pane.openBrowserSignIn()
+            browser.openUrl.assert_called_once()
+            pane.observe_browser_prompt(b'To authenticate, visit:\n' + official + b'\n')
+            pane.session.cleaned = True
+            pane.poll()
+            self.assertIsNone(pane.browser_login)
+            pane.openBrowserSignIn()
+            browser.openUrl.assert_called_once()
+
+    def test_guided_verification_requires_cleanup_and_original_target(self):
+        controller = terminal.TerminalController(SimpleNamespace(registry=None), available=True, session_factory=factory)
+        self.addCleanup(controller.close)
+        controller.connectTailscale('Synthetic', 'local', KEY)
+        pane = controller.panes[0]
+        pane.session.context.identity = ('original',)
+        verify = Mock()
+        controller.verifyRequested.connect(verify)
+        with patch.object(terminal, 'identity_context', return_value=('replacement',)) as context:
+            controller.verifyGuidedSetup(0)
+            context.assert_not_called()
+            pane.session.cleaned = True
+            controller.verifyGuidedSetup(0)
+            verify.assert_not_called()
+            self.assertIn('saved device changed', controller.message)
+            context.return_value = ('original',)
+            controller.verifyGuidedSetup(0)
+        verify.assert_called_once_with('Synthetic', 'local', KEY)
+
     def test_input_unicode_binary_bounds_resize_and_stale_revocation(self):
         data = 'é漢🙂\x03'.encode()
         self.proxy.input(self.pane.token, base64.b64encode(data).decode())
@@ -466,7 +523,7 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
                     expression = QQmlExpression(QQmlEngine.contextForObject(window), window, 'openAccountSetup()')
                     expression.evaluate()
                     self.assertFalse(expression.hasError(), expression.error().toString())
-                    self.until(lambda: window.property('selectedPage') == 'Terminal')
+                    self.until(lambda: window.property('selectedPage') == 'Account setup')
                 workspace = self.find_visual(window.contentItem(), 'terminalWorkspace')
                 self.assertTrue(workspace.property('setupGuide'))
                 self.assertEqual(workspace.property('device'), 'Second')
@@ -522,6 +579,28 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
         self.assertEqual(len(self.controller.panes), before + 1)
         self.assertEqual(self.controller.panes[-1].session.context.name, 'Second')
         self.assertEqual(self.controller.panes[-1].session.sent, [])
+        self.assertEqual(self.warnings, [])
+
+    def test_guided_tailscale_button_opens_official_browser_only_after_click(self):
+        workspace = self.find_visual(self.window.contentItem(), 'terminalWorkspace')
+        expression = QQmlExpression(QQmlEngine.contextForObject(workspace), workspace,
+                                   'openSetup("Synthetic", "SSH key")')
+        expression.evaluate()
+        self.find_visual(self.window.contentItem(), 'terminalTailscaleSignIn').clicked.emit()
+        self.window.findChild(QObject, 'filenSignInConsent').accept()
+        pane = self.controller.panes[-1]
+        self.until(lambda: pane.ready)
+        pane.session.frames.append(Output(1, b'To authenticate, visit:\r\n\t'
+                                          b'https://login.tailscale.com/a/SyntheticToken123\r\n'))
+        button = self.find_visual(self.window.contentItem(), 'openTailscaleBrowser')
+        with patch.object(terminal, 'QDesktopServices') as browser:
+            browser.openUrl.return_value = True
+            self.until(lambda: button.isVisible())
+            browser.openUrl.assert_not_called()
+            button.clicked.emit()
+            browser.openUrl.assert_called_once()
+            self.assertFalse(button.isVisible())
+        self.assertEqual(pane.session.sent, [])
         self.assertEqual(self.warnings, [])
 
     def test_filen_dialog_requires_consent_and_keeps_selected_target(self):
@@ -584,6 +663,8 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
                 self.assertEqual(self.controller.panes[-1].session.context.name, target)
                 self.assertEqual(self.controller.panes[-1].session.context.purpose, purpose)
                 self.assertEqual(self.controller.panes[-1].session.sent, [])
+                self.controller.panes[-1].session.cleaned = True
+                self.controller.poll()
         self.assertEqual(self.warnings, [])
 
     def test_real_output_unicode_alt_screen_escapes_osc52_and_private_channel(self):

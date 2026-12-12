@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T15:29:37.403704Z — GUI-first limits
+
+Native Filen password and MFA prompts still run inside Manager. Only the guarded website restart has a direct service control. Unknown storage and operation outcomes require review. The GUI-first source update has synthetic validation and needs separate live qualification.
+
 ## 2026-12-12T15:19:26.540755Z — Preview2 qualification limits
 
 Coherent0.7.0-preview.2 published at5c75d28 with213verifiedfiles/47unchangedpayloads. Actual productionclient independently downloaded/verified bothpackages and6publicassetdigests matched. Comprehensive/delta reviews and bounded corrections recorded in [qualification](PRODUCT-QUALIFICATION.md). No current-head bot approval; no attestations/immutability or new hardware acceptance. Candidate7 and bothPis unchanged. Exact laptop-only administrator installation needs owner approval; no SD/Pi/account change included.

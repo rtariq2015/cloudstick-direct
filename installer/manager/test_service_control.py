@@ -87,6 +87,23 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(argv.elts[1].value.id, "args")
             self.assertFalse(run.call_args.kwargs["shell"])
 
+    def test_approved_manager_context_and_agent_are_required_without_fallback(self):
+        context = control.identity_context(self.routes.registry, self.routes, "Test", "local")
+        with patch("service_control.subprocess.run") as run:
+            with self.assertRaises(ConnectionBlocked):
+                control.restart_website(self.routes, "Test", mode="local", approved=True, context=context)
+            with self.assertRaises(ConnectionBlocked):
+                control.restart_website(self.routes, "Test", mode="local", approved=True,
+                                        context=(*context[:-1], "changed.invalid"), agent="/synthetic-agent")
+            run.assert_not_called()
+            run.return_value = subprocess.CompletedProcess(
+                [], 0, '{"status":"WEBSITE_RESTART_VERIFIED","restart_requested":true}', "")
+            result = control.restart_website(self.routes, "Test", mode="local", approved=True,
+                                             context=context, agent="/synthetic-agent")
+            self.assertEqual(result["status"], "WEBSITE_RESTART_VERIFIED")
+            self.assertIn("IdentityAgent=/synthetic-agent", run.call_args.args[0])
+            self.assertIn("IdentityFile=none", run.call_args.args[0])
+
     def test_permission_failure_not_retried(self):
         response={"status":"RESTART_NOT_CONFIRMED","restart_requested":True}
         with patch("service_control.subprocess.run",return_value=subprocess.CompletedProcess(

@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T15:29:37.403704Z — GUI-first account and service controls
+
+Added Account setup, a click-to-open Tailscale browser action, original-device diagnostic follow-through, and explicitly approved website restart with verification. Existing native prompts and protected operations remain. The independent source review passed. Synthetic desktop workflows and the internal 213-file package passed. This is a draft source update.
+
 ## 2026-12-12T15:19:26.540755Z — Fluent product preview2 completed and published
 
 Coherent0.7.0-preview.2 published at5c75d28 with213verifiedfiles/47unchangedpayloads. Actual productionclient independently downloaded/verified bothpackages and6publicassetdigests matched. Comprehensive/delta reviews and bounded corrections recorded in [qualification](PRODUCT-QUALIFICATION.md). No current-head bot approval; no attestations/immutability or new hardware acceptance. Candidate7 and bothPis unchanged. Exact laptop-only administrator installation needs owner approval; no SD/Pi/account change included.

@@ -33,6 +33,13 @@ class DiagnosticTests(unittest.TestCase):
         exec(compile(ast.Module(body=[function],type_ignores=[]),'<fixed-receipt-probe>','exec'),namespace)
         return namespace['installation_receipt']
 
+    def test_review_action_is_only_available_for_confirmed_tailscale_signout(self):
+        for state in ('connected', 'logged-out', 'not-connected', 'unavailable'):
+            with self.subTest(state=state):
+                report = diagnostics.validate_report(dict(fixture(), tailscale=state))
+                actions = [row['action'] for row in diagnostics.rows(report) if row.get('action')]
+                self.assertEqual(actions, ['tailscale-signin'] if state == 'logged-out' else [])
+
     def test_root_receipt_history_is_distinct_from_actual_functional_verification(self):
         with tempfile.TemporaryDirectory() as temporary:
             path=Path(temporary)/'receipt.json'

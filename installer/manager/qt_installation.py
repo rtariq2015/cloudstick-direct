@@ -459,7 +459,7 @@ class InstallationController(QObject):
     def start(self, action, request):
         if hasattr(self.manager, 'update_controller') and (self.manager.update_controller.state['installing'] or self.manager.update_controller.state['recovery']):
             return
-        if self.closed or self.busy:
+        if self.closed or self.busy or getattr(self.manager, "website_restarting", False):
             return
         self.busy = True
         self.epoch += 1

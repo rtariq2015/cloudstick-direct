@@ -179,3 +179,22 @@ has executed installation. A broader graphical privilege/console integration nee
 its own explicit approval. No GitHub Release is published merely by committing
 source. Preserve the existing v1 encrypted publisher key and backup; the proposed
 v2 replacement remains unapproved and is not a normal-install prerequisite.
+
+
+## GUI-first product operations
+
+Make supported routine operations available through real Manager buttons.
+Use the existing protected helpers for discovery, installation, account setup,
+backup, website configuration, diagnostics, repairs, settings, updates, recovery
+and report export. Keep slow work off the GUI thread. Bind approval to the exact
+action and device, show meaningful progress, support safe cancellation, then
+verify the outcome independently of process exit. Keep commands and detailed
+output in Advanced details. Require the standard administrator prompt and retain
+host trust, storage safeguards, and separate account or public exposure approval.
+
+Use the provider's browser flow or protected graphical authentication where
+supported. Keep necessary native password and MFA prompts inside the Manager.
+Never record credentials or submit them based on guessed terminal prompts.
+Offer repair only for a diagnosed issue with an established bounded correction.
+Every visible action must work, navigate to the intended page, or explicitly
+explain its unavailability. Verify ordinary workflows without manual commands.

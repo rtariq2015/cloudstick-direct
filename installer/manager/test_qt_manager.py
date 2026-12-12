@@ -223,6 +223,37 @@ class QtManagerTests(unittest.TestCase):
         self.assertEqual(self.item("metric_Root disk").property("value"), "25.0%")
         self.assertEqual(self.item("metric_Temperature").property("value"), "43.0 °C")
 
+    def test_website_restart_requires_review_and_checks_the_approved_device(self):
+        self.enroll()
+        self.bridge.setRoute("local")
+        self.bridge.service_agent_resolver = lambda: ("/synthetic-agent", "synthetic")
+        report = validate_report(fixture())
+        report["services"][qt.service_control.WEBSITE] = "active"
+        self.window.setProperty("selectedPage", "Services")
+        self.bridge.deliver("monitoring", "Synthetic", "local", report)
+        button = self.item("reviewWebsiteRestart")
+        self.assertTrue(button.isEnabled())
+        context = self.bridge.context
+        with patch.object(qt.service_control, "restart_website", return_value={"status": "WEBSITE_RESTART_VERIFIED"}) as restart:
+            button.clicked.emit()
+            dialog = self.window.findChild(QObject, "websiteRestartConsent")
+            self.assertTrue(dialog.property("visible"))
+            dialog.reject()
+            restart.assert_not_called()
+            button.clicked.emit()
+            self.bridge.setRoute("automatic")
+            dialog.accept()
+            restart.assert_not_called()
+            self.bridge.setRoute("local")
+            self.bridge.deliver("monitoring", "Synthetic", "local", report)
+            button.clicked.emit()
+            dialog.accept()
+            self.wait_job()
+            restart.assert_called_once_with(self.bridge.routes, "Synthetic", mode="local",
+                                            approved=True, context=context, agent="/synthetic-agent")
+        self.assertIn("password prompt responded", self.bridge.website_result)
+        self.assertFalse(button.isEnabled())
+
     def test_unavailable_report_clears_values_without_fabrication(self):
         self.enroll()
         self.bridge.deliver("monitoring", "Synthetic", "local", validate_report(fixture()))

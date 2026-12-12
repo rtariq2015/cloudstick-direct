@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T15:29:37.403704Z — GUI-first qualification
+
+The independent source review passed on 14 pinned files. The existing draft PR #12 is the destination for the reviewed source update. Laptop installation and live device/account tests remain separate approval boundaries.
+
 ## 2026-12-12T15:19:26.540755Z — Preview2 published; laptop-only installation approval next
 
 Coherent0.7.0-preview.2 published at5c75d28 with213verifiedfiles/47unchangedpayloads. Actual productionclient independently downloaded/verified bothpackages and6publicassetdigests matched. Comprehensive/delta reviews and bounded corrections recorded in [qualification](PRODUCT-QUALIFICATION.md). No current-head bot approval; no attestations/immutability or new hardware acceptance. Candidate7 and bothPis unchanged. Exact laptop-only administrator installation needs owner approval; no SD/Pi/account change included.

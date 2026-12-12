@@ -1,8 +1,10 @@
-"""Qt presentation of the existing explicitly invoked, read-only Manager backends.
+"""Qt presentation for explicitly invoked Manager operations.
 
 The queue timer delivers local worker results only; it never schedules probes.
 No credential value enters this module or QML. PasswordSession owns ASKPASS.
 """
+import hashlib
+import json
 import os
 import queue
 import sys
@@ -16,6 +18,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 import compatibility
 import discovery
 import setup_diagnostics
+import service_control
 from appearance import DARK, LIGHT, Appearance, service_presentation, system_theme
 from connection_routes import ConnectionRoutes, MODES, validate_tailscale_address
 from dashboard import SERVICE_LABELS, measurements, read_device
@@ -67,6 +70,8 @@ class ManagerBridge(QObject):
         self.authentication = KEY
         self.report = None
         self.report_receipt = ""
+        self.website_restarting = False
+        self.website_result = ""
         self.diagnostics = None
         self.diagnostic_receipt = ""
         self.last_tests = {}
@@ -121,6 +126,9 @@ class ManagerBridge(QObject):
         return dict(names=self.names, selection=self.selection, selected=self.name(), mode=self.mode,
                     authentication=self.authentication, authChoices=list(CHOICES), busy=self.busy,
                     canCheck=bool(self.name()) and not self.busy, theme=self.theme,
+                    canCancel=self.busy and not self.website_restarting,
+                    websiteRestarting=self.website_restarting, websiteResult=self.website_result,
+                    websiteApproval=self.website_approval(),
                     appearance=self.appearance.choice, status=self.status, result=self.result,
                     details=self.details, privateAddress=self.private_address,
                     rows=[dict(name=n, receipt=self.last_tests.get(n, "Registered · not tested")) for n in self.names],
@@ -248,6 +256,8 @@ class ManagerBridge(QObject):
 
     @Slot()
     def cancel(self):
+        if self.website_restarting:
+            return
         self.invalidate()
         self.status = "Check cancelled. Waiting for the bounded worker to finish." if self.busy else "No active check."
         self.changed.emit()
@@ -257,6 +267,55 @@ class ManagerBridge(QObject):
             return context == identity_context(self.registry, self.routes, context[0], context[1])
         except LOCAL_ERRORS:
             return False
+
+    def website_approval(self):
+        if (self.closed or self.busy or not self.context or self.mode not in ("local", "tailscale")
+                or self.authentication != KEY or getattr(self, "service_agent_resolver", None) is None):
+            return ""
+        updates = getattr(self, 'update_controller', None)
+        if updates is not None and (updates.operationsBlocked or updates.operation_active()):
+            return ""
+        services = (self.report or {}).get("services", {})
+        if services.get(service_control.WEBSITE) != "active":
+            return ""
+        data = json.dumps([self.context, self.selection_epoch, self.report_receipt]).encode()
+        return hashlib.sha256(data).hexdigest()
+
+    @Slot(str)
+    def restartWebsite(self, approval):
+        if not approval or approval != self.website_approval():
+            return
+        context = self.context
+        self.website_restarting = True
+        self.website_result = "Restarting the website and checking that it responds."
+        self.report = None
+        self.report_receipt = ""
+        self.diagnostics = None
+        self.diagnostic_receipt = ""
+
+        def work():
+            try:
+                agent, _ = self.service_agent_resolver()
+            except LOCAL_ERRORS + (RuntimeError,):
+                return {"status": "WEBSITE_KEY_UNAVAILABLE"}
+            try:
+                return service_control.restart_website(self.routes, context[0], mode=context[1],
+                                                       approved=True, context=context, agent=agent)
+            except LOCAL_ERRORS:
+                return {"status": "WEBSITE_TARGET_UNAVAILABLE"}
+
+        self.jobs.start(work, self.website_restart_finished)
+
+    def website_restart_finished(self, result):
+        self.website_restarting = False
+        self.website_result = {
+            "WEBSITE_RESTART_VERIFIED": "Website restarted. Its password prompt responded.",
+            "WEBSITE_NOT_AVAILABLE": "This CloudStick does not have the supported website service.",
+            "WEBSITE_REVIEW_REQUIRED": "The website was inactive. Run diagnostics before proceeding.",
+            "RESTART_NOT_CONFIRMED": "The device did not confirm the restart. Run diagnostics before trying again.",
+            "WEBSITE_KEY_UNAVAILABLE": "The existing SSH key is unavailable. Check your connection in Devices.",
+            "WEBSITE_TARGET_UNAVAILABLE": "The device changed or could not be verified. Check it in Devices.",
+        }.get(result.get("status"), "The restart outcome is unknown. Run diagnostics before trying again.")
 
     @Slot(str)
     def check(self, kind):
@@ -521,6 +580,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
         from qt_installation import InstallationController
         installation_controller = InstallationController(bridge, parent=bridge)
     bridge.installation_controller = installation_controller
+    bridge.service_agent_resolver = agent_resolver
     from qt_updates import UpdateController
     bridge.update_controller = UpdateController(bridge, parent=bridge)
     bridge.changed.connect(bridge.update_controller.changed.emit)
@@ -535,7 +595,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
             password_guard=lambda: bridge.busy or bridge.password_session is not None, parent=bridge)
     if files_controller is None:
         files_controller = FilesController(bridge.routes, agent_resolver=agent_resolver, parent=bridge)
-    files_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked
+    files_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked or bridge.website_restarting
     bridge.files_controller = files_controller
     files_controller.changed.connect(bridge.update_controller.changed.emit)
     original_files_guard = files_controller.password_guard
@@ -543,7 +603,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
         bridge.password_session is not None or
         (terminal_controller is not None and terminal_controller.password_busy()))
     if terminal_controller is not None:
-        terminal_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked
+        terminal_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked or bridge.website_restarting
         terminal_controller.changed.connect(bridge.update_controller.changed.emit)
         original_guard = terminal_controller.password_guard
         terminal_controller.password_guard = lambda: (original_guard() or bridge.busy or

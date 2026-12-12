@@ -7,6 +7,8 @@ after dispatch is ambiguous and is never automatically retried.
 """
 import shlex
 import subprocess
+from device_integration import identity_context
+from device_registry import fingerprint
 from ssh_connection import ssh_arguments, ConnectionBlocked, classify_error
 
 WEBSITE = "cloudstick-direct-ui.service"
@@ -81,11 +83,16 @@ def validate_action(unit, action):
         raise ConnectionBlocked("Service is monitor-only or action unsupported")
 
 
-def restart_website(routes, name, *, mode, approved):
+def restart_website(routes, name, *, mode, approved, context=None, agent=None):
     if approved is not True:
         raise ConnectionBlocked("Explicit website interruption approval required")
     if mode not in ("local", "tailscale"):
         raise ConnectionBlocked("Explicit connection route required")
+    if context is not None and identity_context(routes.registry, routes, name, mode) != context:
+        raise ConnectionBlocked("Website restart target changed")
+    if context is not None and (agent is None or not agent.startswith("/")
+                                or any(ord(char) < 32 for char in agent)):
+        raise ConnectionBlocked("Existing SSH agent required")
     candidates = routes.candidates(name, mode)
     if len(candidates) != 1 or candidates[0][0] != mode:
         raise ConnectionBlocked("Ambiguous service route")
@@ -95,6 +102,17 @@ def restart_website(routes, name, *, mode, approved):
         if known_hosts is None:
             raise ConnectionBlocked("Enrolled host identity required")
         args = ssh_arguments(device, known_hosts=known_hosts)
+        if context is not None:
+            line = known_hosts.read_text(encoding="ascii").strip()
+            prefix = "cloudstick-enrolled "
+            route = routes.candidates(name, mode)
+            if (not line.startswith(prefix) or fingerprint(line.removeprefix(prefix)) != context[2]
+                    or len(route) != 1 or route[0] != (mode, device)
+                    or identity_context(routes.registry, routes, name, mode) != context):
+                raise ConnectionBlocked("Website restart target changed")
+            index = args.index("--")
+            args[index:index] = ["-o", "IdentityFile=none", "-o", "IdentityAgent=" + agent,
+                                 "-o", "PubkeyAuthentication=yes", "-o", "PreferredAuthentications=publickey"]
         command = "/usr/bin/python3 -I -B -c " + shlex.quote(REMOTE)
         try:
             result = subprocess.run(

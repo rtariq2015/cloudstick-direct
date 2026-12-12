@@ -8,11 +8,21 @@ ApplicationWindow {
     objectName: "managerWindow"
     readonly property bool updateBlocked: updates.operationsBlocked
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
-    function openAccountSetup() {
+    function openAccountSetup(action) {
         if (updateBlocked) { selectedPage = "Updates"; return }
-        if (!terminalAvailable || !accountTerminal.item) { selectedPage = "Terminal"; return }
+        selectedPage = "Account setup"
+        if (!terminalAvailable || !accountTerminal.item) return
         accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication)
-        selectedPage = "Terminal"
+        if (action && accountTerminal.item.device)
+            accountTerminal.item.requestAccount(action, false)
+    }
+    function checkAccountDevice(device, route, authentication) {
+        if (updateBlocked || manager.state.busy || manager.state.names.indexOf(device) < 0) return
+        manager.selectDevice(device)
+        manager.setRoute(route)
+        manager.setAuthentication(authentication)
+        selectedPage = "Diagnostics"
+        manager.check("diagnostics")
     }
     visible: true
     width: 1280
@@ -38,7 +48,7 @@ ApplicationWindow {
     readonly property color accent: design.accent
     readonly property color tint: design.tint
     readonly property bool narrow: width - sidebar.width < 800
-    onClosing: close => { if (updates.state.installing) close.accepted = false; else manager.close() }
+    onClosing: close => { if (updates.state.installing || manager.state.websiteRestarting) close.accepted = false; else manager.close() }
     onActiveChanged: if (active) manager.resolveAppearance()
     function revealMainFocus() {
         var item = win.activeFocusItem
@@ -172,7 +182,10 @@ ApplicationWindow {
                     objectName: "nav" + modelData
                     Accessible.name: modelData
                     enabled: !updates.state.installing && !updates.state.recovery
-                    onClicked: win.selectedPage = modelData
+                    onClicked: {
+                        if (modelData === "Terminal" && accountTerminal.item) accountTerminal.item.setupGuide = false
+                        win.selectedPage = modelData
+                    }
                     ToolTip.visible: hovered && win.collapsed
                     ToolTip.text: modelData
                     background: Rectangle { radius: 8; color: win.selectedPage === nav.modelData ? win.tint : nav.hovered ? win.surface : "transparent"; border.color: nav.activeFocus ? "#77baff" : "transparent" }
@@ -224,9 +237,15 @@ ApplicationWindow {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
             id: accountTerminal
-            visible: win.selectedPage === "Terminal"
+            visible: win.selectedPage === "Terminal" || win.selectedPage === "Account setup"
             active: terminalAvailable
             Component.onCompleted: if (terminalAvailable) setSource("Terminal.qml", {shell: win, controller: terminalController, names: Qt.binding(() => manager.state.names)})
+        }
+        Connections {
+            target: terminalController
+            function onVerifyRequested(device, route, authentication) {
+                win.checkAccountDevice(device, route, authentication)
+            }
         }
         Loader {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
@@ -243,12 +262,15 @@ ApplicationWindow {
         Copy {
             anchors.top: header.bottom; anchors.left: parent.left; anchors.right: parent.right
             anchors.margins: 26
-            visible: win.selectedPage === "Terminal" && !terminalAvailable
-            text: "Optional terminal renderer unavailable. Restart with the approved Qt WebEngine runtime; Overview and Devices remain available."
+            visible: (win.selectedPage === "Terminal" || win.selectedPage === "Account setup") && !terminalAvailable
+            text: win.selectedPage === "Account setup"
+                ? "Guided account setup is unavailable because Qt WebEngine is missing. You can still run device diagnostics."
+                : "The terminal is unavailable because Qt WebEngine is missing."
+            wrapMode: Text.Wrap
         }
         Flickable {
             id: scroll
-            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
+            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Account setup" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
             objectName: "overviewScroll"
             anchors.top: header.bottom; anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right
             contentWidth: width; contentHeight: page.implicitHeight + 48
@@ -312,9 +334,10 @@ ApplicationWindow {
                         Choice { caption: "Your CloudStick"; Layout.fillWidth: true; model: manager.state.names; currentIndex: model.indexOf(manager.state.selected); onChosen: value => manager.selectDevice(value) }
                         Ui.Message { theme: design; Layout.fillWidth: true; text: manager.state.hasReport ? "Last-read results only. Run a new check after reconnecting or changing the device." : "No check has run for this selection. Nothing connects automatically." }
                         Flow { Layout.fillWidth: true; spacing: 10
-                            Action { objectName: "pageReadStatus"; text: win.selectedPage === "Diagnostics" ? "Run device checks" : "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check(win.selectedPage === "Diagnostics" ? "diagnostics" : "monitoring") }
+                            Action { objectName: "pageReadStatus"; text: win.selectedPage === "Diagnostics" ? "Run diagnostics" : "Read device status"; emphasis: true; enabled: manager.state.canCheck; onClicked: manager.check(win.selectedPage === "Diagnostics" ? "diagnostics" : "monitoring") }
                             Action { text: "Connection settings"; onClicked: win.selectedPage = "Devices" }
-                            Action { visible: manager.state.busy; text: "Cancel check"; onClicked: manager.cancel() }
+                            BusyIndicator { visible: manager.state.busy; running: visible; width: 32; height: 32 }
+                            Action { visible: manager.state.canCancel; text: "Cancel check"; onClicked: manager.cancel() }
                         }
                         Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted }
                         ColumnLayout { visible: win.selectedPage === "Backup"; Layout.fillWidth: true; spacing: 12
@@ -327,21 +350,37 @@ ApplicationWindow {
                             Copy { text: "Your setup results"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
                             Copy { Layout.fillWidth: true; text: manager.state.configuredWebsite ? "Configured website: " + manager.state.configuredWebsite + "\nUse the website login you chose during setup. Your Pi and cloud passwords are separate. External reachability has not been tested here." : "No public website address was verified in the last check. You can keep CloudStick private; use guided account setup if you want public access." }
                             Action { text: "Open configured website"; visible: !!manager.state.configuredWebsite; onClicked: manager.openConfiguredWebsite() }
-                            Copy { Layout.fillWidth: true; text: manager.state.diagnosticReceipt ? "Last received: " + manager.state.diagnosticReceipt + ". This is a snapshot, not live monitoring." : "Run device checks to read this CloudStick. No changes or repairs are made."; color: win.muted }
+                            Copy { Layout.fillWidth: true; text: manager.state.diagnosticReceipt ? "Last received: " + manager.state.diagnosticReceipt + ". This is a snapshot, not live monitoring." : "Run diagnostics to check this CloudStick."; color: win.muted }
                             Repeater { model: manager.state.diagnosticRows || []
                                 delegate: ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 4
                                     Copy { Layout.fillWidth: true; text: modelData.title + " · " + modelData.state; font.weight: Font.DemiBold }
                                     Copy { Layout.fillWidth: true; text: modelData.detail; color: win.muted }
+                                    Action {
+                                        objectName: "diagnosticReviewTailscale"
+                                        visible: (modelData.action || "") === "tailscale-signin"
+                                        enabled: terminalAvailable && manager.state.canCheck
+                                        text: terminalAvailable ? "Review and connect Tailscale" : "Tailscale setup unavailable"
+                                        onClicked: win.openAccountSetup("tailscale")
+                                    }
                                 }
                             }
                             Copy { visible: !!manager.state.diagnosticVersion; Layout.fillWidth: true; text: "Installed Pi component: " + manager.state.diagnosticVersion }
                             Action { objectName: "exportDiagnostics"; text: "Export sanitized support report"; enabled: manager.state.canExportDiagnostics; onClicked: manager.exportDiagnostics() }
-                            Copy { Layout.fillWidth: true; text: "The report includes fixed check results and resource measurements. It excludes device names, addresses, file contents, credentials and logs. No unrestricted automatic repairs are offered."; color: win.muted }
+                            Copy { Layout.fillWidth: true; text: "The support report includes check results and resource readings. It excludes names, addresses, files, passwords and logs."; color: win.muted }
                             Action { text: "Open detailed Overview"; onClicked: win.selectedPage = "Overview" }
                         }
                         ColumnLayout { visible: win.selectedPage === "Services"; Layout.fillWidth: true; spacing: 12
                             Copy { text: "Service readings"; font.pixelSize: 19; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                            Copy { Layout.fillWidth: true; text: "Read-only status. This page does not start, stop or repair services."; color: win.muted }
+                            Copy { Layout.fillWidth: true; text: "Read the device status to check its services. To restart an active website, select Local or Tailscale and use your existing SSH key in Devices."; color: win.muted }
+                            Action { objectName: "reviewWebsiteRestart"; text: "Review website restart"; enabled: !!manager.state.websiteApproval
+                                onClicked: {
+                                    websiteRestart.approval = manager.state.websiteApproval
+                                    websiteRestart.device = manager.state.selected
+                                    websiteRestart.open()
+                                }
+                            }
+                            Copy { Layout.fillWidth: true; text: manager.state.websiteResult; visible: !!text }
+                            Action { text: "Open account setup"; onClicked: win.openAccountSetup() }
                             Repeater { model: win.data.services || []
                                 delegate: RowLayout { required property var modelData; Layout.fillWidth: true
                                     Copy { text: modelData.label; Layout.fillWidth: true }
@@ -400,7 +439,7 @@ ApplicationWindow {
                             Action { objectName: "testCompatibility"; text: "Check compatibility"; enabled: manager.state.canCheck; onClicked: manager.check("compatibility") }
                             Action { text: "Read status"; enabled: manager.state.canCheck; onClicked: manager.check("monitoring") }
                             Action { text: "View Overview"; onClicked: win.selectedPage = "Overview" }
-                            Action { text: "Cancel check"; visible: manager.state.busy; onClicked: manager.cancel() }
+                            Action { text: "Cancel check"; visible: manager.state.canCancel; onClicked: manager.cancel() }
                         }
                         Copy { text: "Optional private Tailscale address"; font.pixelSize: 14; color: win.muted }
                         TextField { id: privateAddress; objectName: "privateAddress"; Layout.fillWidth: true; text: manager.state.privateAddress; enabled: manager.state.canCheck; maximumLength: 256; Accessible.name: "Optional private Tailscale address" }
@@ -423,7 +462,7 @@ ApplicationWindow {
                             Choice { Layout.fillWidth: true; caption: "AUTHENTICATION"; controlName: "authChoice"; model: manager.state.authChoices; currentIndex: model.indexOf(manager.state.authentication); onChosen: value => manager.setAuthentication(value) }
                             Action { objectName: "refreshStatus"; Layout.columnSpan: 1; Layout.fillWidth: win.narrow; Layout.alignment: Qt.AlignBottom; implicitHeight: 38; enabled: manager.state.canCheck; text: "Refresh status"; onClicked: manager.check("monitoring") }
                             Copy { Layout.columnSpan: win.narrow ? 1 : 2; Layout.fillWidth: true; text: "Explicit read-only checks · no automatic connection · password uses the existing masked helper"; color: win.muted; font.pixelSize: 14 }
-                            Action { visible: manager.state.busy; text: "Cancel check"; onClicked: manager.cancel() }
+                            Action { visible: manager.state.canCancel; text: "Cancel check"; onClicked: manager.cancel() }
 
                         }
                     }
@@ -507,6 +546,29 @@ ApplicationWindow {
             }
         }
     }
+    Ui.Dialog {
+        id: websiteRestart
+        objectName: "websiteRestartConsent"
+        theme: design
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        width: Math.min(480, win.width - 36)
+        contentWidth: width - leftPadding - rightPadding
+        property string approval: ""
+        property string device: ""
+        title: "Restart website on " + device
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        contentItem: Item {
+            implicitHeight: restartText.implicitHeight
+            Copy {
+                id: restartText
+                width: websiteRestart.contentWidth
+                text: "The website will briefly be unavailable. CloudStick will check that the password prompt responds after the restart."
+            }
+        }
+        onAccepted: manager.restartWebsite(approval)
+    }
     Dialog {
         id: enrollment
         objectName: "enrollmentDialog"
@@ -537,7 +599,7 @@ ApplicationWindow {
                 ColumnLayout {
                     visible: manager.state.step === 0; Layout.fillWidth: true; spacing: 12
                     Copy { Layout.fillWidth: true; text: "Registration is offline. Enter an address and SSH account. Choose sign-in on Overview or Devices before an explicit check."; font.pixelSize: 14 }
-                    Action { objectName: "discoverButton"; text: "Find local SSH services"; enabled: !manager.state.busy; onClicked: manager.discover() }
+                    Action { objectName: "discoverButton"; text: "Find devices on my network"; enabled: !manager.state.busy; onClicked: manager.discover() }
                     Copy { Layout.fillWidth: true; text: "Discovery candidates are untrusted SSH services, not confirmed Raspberry Pis. Manual entry is always available."; color: win.muted; font.pixelSize: 14 }
                     ComboBox { id: candidate; objectName: "candidateChoice"; Layout.fillWidth: true; model: manager.state.candidates; currentIndex: -1; Accessible.name: "Untrusted SSH service candidates" }
                     Action { text: "Use selected candidate"; enabled: !manager.state.busy && candidate.currentIndex >= 0; onClicked: manager.useCandidate(candidate.currentIndex) }

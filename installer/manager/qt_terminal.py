@@ -8,15 +8,16 @@ import binascii
 import importlib.util
 import sqlite3
 import os
+import re
 import secrets
 import shlex
 from pathlib import Path
 
 from PySide6.QtCore import (
     QAbstractListModel, QByteArray, QBuffer, QIODevice, QModelIndex, QObject,
-    Property, Qt, QTimer, Signal, Slot,
+    Property, Qt, QTimer, QUrl, Signal, Slot,
 )
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QDesktopServices, QGuiApplication
 from PySide6.QtWebChannel import QWebChannel
 from PySide6.QtWebEngineCore import (
     QWebEngineUrlRequestInterceptor, QWebEngineUrlRequestJob,
@@ -24,12 +25,15 @@ from PySide6.QtWebEngineCore import (
 )
 from PySide6.QtWebEngineQuick import QQuickWebEngineProfile, QtWebEngineQuick
 
+from device_integration import LOCAL_ERRORS, identity_context
 from device_registry import fingerprint
 from ssh_auth import CHOICES, PASSWORD
 from terminal_session import CHUNK, TerminalSession
 
 ASSETS = Path(__file__).with_name('terminal_assets')
 ORIGIN = 'cloudstick-terminal://terminal'
+TAILSCALE_LOGIN_LINE = re.compile(rb'https://login\.tailscale\.com/a/[A-Za-z0-9]{8,128}')
+TAILSCALE_LOGIN_PROMPT = b'To authenticate, visit:'
 FILES = {
     '/index.html': ('text/html', 'index.html'),
     '/terminal.js': ('application/javascript', 'terminal.js'),
@@ -197,6 +201,11 @@ class TerminalPane(QObject):
         self.revoked, self.ready, self.inflight = False, False, None
         self.copy_nonce, self.pending_paste = '', None
         self.notice = ''
+        self.browser_login = None
+        self.browser_opened = False
+        self.login_line = bytearray()
+        self.skip_login_line = False
+        self.expect_login_link = False
         self.cleanup_done = False
         self.view_alive, self.retiring = False, False
         self._proxy = TerminalProxy(self)
@@ -237,7 +246,11 @@ class TerminalPane(QObject):
                     status=status.state, evidence=status.authentication,
                     detail=self.notice or status.code or 'No authenticated-shell evidence.',
                     revoked=self.revoked, canReconnect=self.session.wait(0),
-                    pastePending=self.pending_paste is not None)
+                    pastePending=self.pending_paste is not None,
+                    guided=getattr(ctx, 'purpose', 'shell') != 'shell',
+                    browserOpened=self.browser_opened,
+                    browserSignIn=self.browser_login is not None and not self.revoked
+                    and status.state == 'unconfirmed')
 
     @Slot(QObject)
     def attachRenderer(self, view):
@@ -260,10 +273,52 @@ class TerminalPane(QObject):
         if self.ready and not self.revoked:
             self._proxy.command.emit(self.token, 'theme', self.owner.theme)
 
+    def observe_browser_prompt(self, data):
+        if getattr(self.session.context, 'purpose', None) != 'tailscale-signin':
+            return
+        # Accept only a complete, bounded line following the upstream CLI's
+        # browser prompt. Never open a URL or transmit input on receipt.
+        for index, part in enumerate(data.split(b'\n')):
+            if index:
+                if not self.skip_login_line:
+                    line = bytes(self.login_line).strip(b' \t\r')
+                    if self.expect_login_link and TAILSCALE_LOGIN_LINE.fullmatch(line):
+                        self.browser_login = line.decode('ascii')
+                        self.browser_opened = False
+                        self.expect_login_link = False
+                        self.changed.emit()
+                    elif line:
+                        self.expect_login_link = line == TAILSCALE_LOGIN_PROMPT
+                self.login_line.clear()
+                self.skip_login_line = False
+            if not self.skip_login_line:
+                if len(self.login_line) + len(part) <= 256:
+                    self.login_line.extend(part)
+                else:
+                    self.login_line.clear()
+                    self.skip_login_line = True
+                    self.expect_login_link = False
+
+    @Slot()
+    def openBrowserSignIn(self):
+        guard = getattr(self.owner, 'operation_guard', lambda: False)
+        if (guard() or not self.browser_login or self.revoked
+                or self.session.status().state != 'unconfirmed' or self.session.wait(0)):
+            return
+        if QDesktopServices.openUrl(QUrl(self.browser_login)):
+            self.browser_login = None
+            self.browser_opened = True
+            self.notice = 'Finish signing in in your browser. Then return here to check the result.'
+        else:
+            self.notice = 'The browser did not open. You can try the browser button again.'
+        self.changed.emit()
+
     def poll(self):
         cleaned = self.session.wait(0)
         if self.session.events() or cleaned != self.cleanup_done:
             self.cleanup_done = cleaned
+            if cleaned:
+                self.clear_browser_prompt()
             self.changed.emit()
             self.owner.changed.emit()
         if not self.ready or self.revoked or self.inflight is not None:
@@ -273,14 +328,24 @@ class TerminalPane(QObject):
             if len(frame.data) > CHUNK:
                 self.fail('Transport frame exceeds renderer bound.')
                 return
+            if not cleaned:
+                self.observe_browser_prompt(frame.data)
             self.inflight = frame.sequence
             self._proxy.frame.emit(self.token, frame.sequence,
                                    base64.b64encode(frame.data).decode('ascii'))
+
+    def clear_browser_prompt(self):
+        self.browser_login = None
+        self.browser_opened = False
+        self.login_line.clear()
+        self.skip_login_line = False
+        self.expect_login_link = False
 
     @Slot()
     def disconnectSession(self):
         self.revoked = True
         self.ready = False
+        self.clear_browser_prompt()
         self.pending_paste, self.copy_nonce = None, ''
         self.session.close()
         self.changed.emit()
@@ -362,6 +427,7 @@ class SessionModel(QAbstractListModel):
 
 class TerminalController(QObject):
     changed = Signal()
+    verifyRequested = Signal(str, str, str)
 
     def __init__(self, routes, *, available=False, session_factory=None,
                  agent_resolver=None, password_guard=lambda: False, parent=None):
@@ -384,7 +450,9 @@ class TerminalController(QObject):
     @Property('QVariantMap', notify=changed)
     def state(self):
         return dict(available=self.available, message=self.message,
-                    authChoices=list(CHOICES), count=len(self.panes))
+                    authChoices=list(CHOICES), count=len(self.panes),
+                    accountBusy=any(getattr(pane.session.context, 'purpose', 'shell') != 'shell'
+                                    and not pane.session.wait(0) for pane in self.panes))
 
     @Property(QObject, constant=True)
     def model(self):
@@ -457,7 +525,7 @@ class TerminalController(QObject):
                                 'Filen backup: verify the displayed source and destination before approving uploads. '
                                 'An active service does not prove a completed backup.'
                                 if purpose == 'filen-backup' else
-                                'Tailscale: open the private official login link in your laptop browser. Existing connected accounts are preserved. Public access remains separate.'
+                                'Tailscale setup started. Follow the device prompts until the browser sign-in button appears.'
                                 if purpose == 'tailscale-signin' else
                                 'Filen folder: check the intended account and installed destination in the private session. No upload is enabled.'
                                 if purpose == 'filen-folder' else
@@ -469,6 +537,23 @@ class TerminalController(QObject):
                     session.close()
                 self.message = 'Session could not start safely. Verify route, identity and authentication.'
         self.changed.emit()
+
+    @Slot(int)
+    def verifyGuidedSetup(self, index):
+        if not 0 <= index < len(self.panes) or getattr(self, 'operation_guard', lambda: False)():
+            return
+        pane = self.panes[index]
+        context = pane.session.context
+        if getattr(context, 'purpose', 'shell') == 'shell' or not pane.session.wait(0):
+            return
+        try:
+            if identity_context(self.routes.registry, self.routes, context.name, context.mode) != context.identity:
+                raise ValueError('Device identity changed')
+        except LOCAL_ERRORS + (AttributeError, KeyError):
+            self.message = 'This saved device changed. Check its identity in Devices before running diagnostics.'
+            self.changed.emit()
+            return
+        self.verifyRequested.emit(context.name, context.mode, context.authentication)
 
     @Slot(int)
     def closeTab(self, index):

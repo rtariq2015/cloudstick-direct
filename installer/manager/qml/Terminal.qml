@@ -16,8 +16,13 @@ Rectangle {
     readonly property var style: workspace.shell.designTheme || fallbackTheme
     color: shell.bg
     property bool setupGuide: false
+    property bool showSessionDetails: false
+    readonly property bool guidedSession: current !== null && current.state.guided
+    readonly property bool operationOpen: guidedSession && !current.state.canReconnect && !current.state.revoked
+    readonly property bool allowAccountAction: device !== "" && controller.state.available && !controller.state.accountBusy
     function openSetup(name, authentication) {
         setupGuide = true
+        showSessionDetails = false
         // An unknown target must not silently choose the first registered Pi.
         deviceChoice.currentIndex = workspace.names.indexOf(name)
         if (workspace.controller.state.authChoices.indexOf(authentication) >= 0)
@@ -30,6 +35,7 @@ Rectangle {
     readonly property var panes: controller.sessions
     readonly property var current: activeSession >= 0 && activeSession < panes.length ? panes[activeSession] : null
     function requestAccount(kind, backup) {
+        if (!allowAccountAction) return
         filenConsent.device = workspace.device
         filenConsent.route = workspace.route
         filenConsent.authentication = workspace.authentication
@@ -39,7 +45,7 @@ Rectangle {
     }
     function focusTerminal() {
         const item = views.itemAt(activeSession)
-        if (item && visible) item.focusTerminal()
+        if (item && visible && (!setupGuide || operationOpen)) item.focusTerminal()
     }
     onActiveSessionChanged: focusTerminal()
     onPanesChanged: if (activeSession >= panes.length) activeSession = Math.max(0, panes.length - 1)
@@ -56,18 +62,15 @@ Rectangle {
                 id: accountControls; width: accountScroll.availableWidth; spacing: workspace.compact ? 5 : 9
         Caption { visible: !workspace.compact; text: workspace.setupGuide ? "Finish CloudStick setup" : "Terminal"; font.pixelSize: 25; font.weight: Font.DemiBold }
         Caption {
-            Layout.fillWidth: true
-            text: workspace.setupGuide ? "Guided account setup · choose each action and confirm before it starts." : workspace.compact ? "Interactive account shell · your commands can change the device." : "Interactive account shell · commands you type can change the device. Separate from the read-only dashboard."
+            Layout.fillWidth: true; visible: !workspace.setupGuide
+            text: "Interactive shell. Commands can change the device."
             color: workspace.shell.muted
         }
-        Caption { objectName: "accountSetupGuide"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Choose your verified test Pi. Connect Tailscale, then Filen. Confirm the private backup folder before enabling uploads. Each action opens guided prompts on your laptop; no Linux commands are needed. Existing connections should be preserved, not signed in again." }
-        Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.panes.length; text: "Find / verify my Pi in Devices"; onClicked: workspace.shell.selectedPage = "Devices" }
-        Action { visible: workspace.setupGuide; text: "Review setup results"; onClicked: workspace.shell.selectedPage = "Diagnostics" }
-        Caption { objectName: "accountPasswordHelp"; Layout.fillWidth: true; visible: workspace.setupGuide
-            text: workspace.panes.length ? "Enter passwords in the session below. SSH / sudo = Pi password; Filen = cloud account. Type lowercase yes when asked." : "SSH password and [sudo] password: your Pi login password. Email/password/MFA: your Filen account. Password typing may show no characters. Sign-in does not enable uploads. At a yes prompt, type lowercase yes. If a session fails, stop and read the result; do not keep retrying." }
-        Caption { objectName: "accountUsbHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Before account setup, safely eject the virtual USB drive on your laptop, disconnect only the Pi USB DATA cable, and keep the Pi powered separately with Wi-Fi connected. If the safety check still blocks setup, stop for diagnosis. Do not bypass it." }
+        Caption { objectName: "accountSetupGuide"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
+            text: "Choose this CloudStick, then select an action. Review the private folder before turning on Filen backup." }
+        Action { objectName: "accountSetupDevices"; visible: workspace.setupGuide && !workspace.guidedSession; text: "Find and verify my device"; onClicked: workspace.shell.selectedPage = "Devices" }
+        Caption { objectName: "accountUsbHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.guidedSession
+            text: "Safely eject the USB drive and unplug the Pi’s USB data cable. Leave the Pi powered and connected to your network." }
         RowLayout {
             Layout.fillWidth: true; spacing: 7
             Ui.Select { theme: workspace.style;
@@ -99,50 +102,30 @@ Rectangle {
         }
         Action {
             objectName: "terminalTailscaleSignIn"; text: "Connect Tailscale"
-            enabled: workspace.device !== "" && workspace.controller.state.available
+            enabled: workspace.allowAccountAction
             onClicked: workspace.requestAccount("tailscale", false)
         }
         Action {
             objectName: "terminalFilenSignIn"; text: "Connect Filen"
-            enabled: workspace.device !== "" && workspace.controller.state.available
-            onClicked: {
-                filenConsent.device = workspace.device
-                filenConsent.route = workspace.route
-                filenConsent.authentication = workspace.authentication
-                filenConsent.kind = "filen"
-                filenConsent.backup = false
-                filenConsent.open()
-            }
+            enabled: workspace.allowAccountAction
+            onClicked: workspace.requestAccount("filen", false)
         }
         Action {
             objectName: "terminalFilenBackup"; text: "Enable Filen backup"
-            enabled: workspace.device !== "" && workspace.controller.state.available
-            onClicked: {
-                filenConsent.device = workspace.device
-                filenConsent.route = workspace.route
-                filenConsent.authentication = workspace.authentication
-                filenConsent.kind = "filen"
-                filenConsent.backup = true
-                filenConsent.open()
-            }
+            enabled: workspace.allowAccountAction
+            onClicked: workspace.requestAccount("filen", true)
         }
         Action {
             objectName: "terminalFilenFolder"; text: "Create / check private backup folder"
-            enabled: workspace.device !== "" && workspace.controller.state.available
+            enabled: workspace.allowAccountAction
             onClicked: workspace.requestAccount("folder", false)
         }
         Action {
             objectName: "terminalPublicWebsite"; text: "Optional · publish password-protected website"
-            enabled: workspace.device !== "" && workspace.controller.state.available
+            enabled: workspace.allowAccountAction
             onClicked: workspace.requestAccount("public", false)
         }
-        Caption { objectName: "accountRemoteAccessHelp"; Layout.fillWidth: true; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Use the laptop browser for the Tailscale sign-in link. Public website access is optional and separately approved; the maintenance port is never published. For Filen, choose the destination during SD preparation, confirm the private folder here, then enable backup. Existing account credentials and synchronization history are preserved. Updated compatible Pi helpers are required; an unsupported-helper error must not be bypassed." }
-        Action { objectName: "accountSetupOverview"; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Open Overview · select the same Pi to check it"; onClicked: workspace.shell.selectedPage = "Overview" }
-        Action { objectName: "accountAdvancedTerminal"; visible: workspace.setupGuide && !workspace.panes.length
-            text: "Advanced · show regular terminal"; onClicked: workspace.setupGuide = false }
-        Caption { Layout.fillWidth: true; visible: !workspace.panes.length || !workspace.controller.state.message.startsWith("Interactive account shell."); text: workspace.controller.state.message; color: workspace.shell.muted }
+        Caption { Layout.fillWidth: true; text: workspace.controller.state.message; visible: !workspace.setupGuide ? true : !text.startsWith("Interactive account shell."); color: workspace.shell.muted }
             }
         }
         ScrollView {
@@ -165,7 +148,7 @@ Rectangle {
             }
         }
         Caption {
-            Layout.fillWidth: true; visible: workspace.current !== null
+            Layout.fillWidth: true; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
             text: workspace.current ? workspace.current.state.name + " · " + workspace.current.state.identity + " · " + workspace.current.state.route + " · " + workspace.current.state.authentication : ""
             font.weight: Font.DemiBold
             Accessible.description: workspace.current ? "Pinned host fingerprint " + workspace.current.state.fingerprint : ""
@@ -174,12 +157,45 @@ Rectangle {
             HoverHandler { id: identityHover }
         }
         Caption {
-            Layout.fillWidth: true; visible: workspace.current !== null
+            Layout.fillWidth: true; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
             text: workspace.current ? workspace.current.state.status.toUpperCase() + " · authentication " + workspace.current.state.evidence + " · " + workspace.current.state.detail : ""
             color: workspace.current && workspace.current.state.status === "error" ? (workspace.shell.dark ? "#ff9b9b" : "#a32635") : workspace.shell.muted
         }
+        Caption {
+            Layout.fillWidth: true; visible: workspace.setupGuide && workspace.guidedSession
+            text: !workspace.guidedSession ? ""
+                : workspace.current.state.browserSignIn ? "Tailscale is waiting for you to sign in."
+                : workspace.current.state.browserOpened ? "Finish signing in in your browser, then return here."
+                : workspace.operationOpen ? "Follow the device prompts here. For administrator approval, use the Pi password."
+                : "The session ended. Run diagnostics to check this CloudStick."
+        }
         Flow {
-            Layout.fillWidth: true; spacing: 6; visible: workspace.current !== null
+            Layout.fillWidth: true; spacing: 6; visible: workspace.setupGuide && workspace.guidedSession
+            Action {
+                objectName: "openTailscaleBrowser"; text: "Open Tailscale sign-in"; emphasis: true
+                visible: workspace.guidedSession && workspace.current.state.browserSignIn
+                onClicked: workspace.current.openBrowserSignIn()
+            }
+            Action {
+                text: "Cancel session"; visible: workspace.operationOpen
+                onClicked: workspace.current.disconnectSession()
+            }
+            Action {
+                objectName: "verifyGuidedSetup"; text: "Run diagnostics"
+                visible: workspace.guidedSession && workspace.current.state.canReconnect
+                onClicked: workspace.controller.verifyGuidedSetup(workspace.activeSession)
+            }
+            Action {
+                text: workspace.showSessionDetails ? "Hide advanced details" : "Advanced details"
+                onClicked: workspace.showSessionDetails = !workspace.showSessionDetails
+            }
+            Action {
+                text: "Close session"; visible: !workspace.operationOpen
+                onClicked: workspace.controller.closeTab(workspace.activeSession)
+            }
+        }
+        Flow {
+            Layout.fillWidth: true; spacing: 6; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
             Action { text: "Disconnect"; enabled: workspace.current && !workspace.current.state.revoked; onClicked: workspace.current.disconnectSession() }
             Action { text: "Reconnect"; enabled: workspace.current && workspace.current.state.revoked && workspace.current.state.canReconnect; onClicked: workspace.controller.reconnect(workspace.activeSession) }
             Action { text: "Close tab"; onClicked: workspace.controller.closeTab(workspace.activeSession) }
@@ -189,6 +205,8 @@ Rectangle {
         }
         Rectangle {
             Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 100
+            visible: !workspace.setupGuide || workspace.showSessionDetails
+                || (workspace.operationOpen && !workspace.current.state.browserSignIn && !workspace.current.state.browserOpened)
             color: workspace.shell.surface; border.color: workspace.shell.line; radius: 8
             Caption {
                 anchors.centerIn: parent; width: parent.width - 48
@@ -265,7 +283,7 @@ Rectangle {
             }
         }
         Flow {
-            Layout.fillWidth: true; spacing: 5; visible: workspace.current !== null
+            Layout.fillWidth: true; spacing: 5; visible: workspace.current !== null && (!workspace.setupGuide || workspace.showSessionDetails)
             Repeater {
                 model: ["Esc", "Tab", "Ctrl+C", "Up", "Down", "Left", "Right"]
                 delegate: Action {
@@ -310,12 +328,14 @@ Rectangle {
             }
         }
         onAccepted: {
+            if (workspace.controller.state.accountBusy) return
             if (kind === "tailscale") workspace.controller.connectTailscale(device, route, authentication)
             else if (kind === "folder") workspace.controller.prepareFilenFolder(device, route, authentication)
             else if (kind === "public") workspace.controller.enablePublicWebsite(device, route, authentication)
             else if (backup) workspace.controller.enableFilenBackup(device, route, authentication)
             else workspace.controller.connectFilen(device, route, authentication)
             workspace.activeSession = Math.max(0, workspace.panes.length - 1)
+            workspace.showSessionDetails = false
             workspace.focusTerminal()
         }
     }

@@ -128,7 +128,9 @@ def rows(report):
                     'Checks the read-only FAT mount. Writing and reading a USB file is a separate test.'),
               dict(title='Tailscale account connection',
                    state='healthy' if report['tailscale'] == 'connected' else 'unavailable' if report['tailscale'] == 'unavailable' else 'failed',
-                   detail='Connected locally; remote reachability and public access require separate verification.')]
+                   detail=('Tailscale sign-in is needed to use private remote access.' if report['tailscale'] == 'logged-out'
+                           else 'Remote reachability and public access require separate checks.'),
+                   action='tailscale-signin' if report['tailscale'] == 'logged-out' else '')]
     backup = report['system']['services']['cloudstick-filen-usb.service']
     result.append(dict(title='Automatic backup service', state='healthy' if backup == 'active' else 'unavailable' if backup == 'unknown' else 'failed',
                        detail='Service only. This does not prove account identity, destination or uploaded bytes.'))
