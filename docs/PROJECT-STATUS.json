@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T02:14:43.998989Z",
+  "updated_at": "2026-12-12T02:19:13.232093Z",
   "development": {
-    "milestone": "Postboot SSH connection closed; read-only reconnection approval pending",
-    "overall_status": "The one approved postboot read-only SSH connection closed with return255 before any measurement JSON returned. Cause is unknown; no password-error diagnosis or remote postcheck success claimed. Prior guarded reboot command completed0 and owner reported desktop returned, but changed boot ID, USB state, website and file integrity remain unmeasured. No second reboot or Filen retry. Exact unchanged read-only reconnection R4 is prepared for owner approval; prior counters retained.",
+    "milestone": "Postboot USB safety checks passed; laptop Filen sign-in open",
+    "overall_status": "Actual approved postboot read-only reconnection succeeded. Changed boot ID confirmed; USB controller reports not attached with no configfs bindings, vfat source is read-only, local website challenge401 and maintenance200 returned, Candidate6 remains installed, and the58byte synthetic file matches. These are dated narrow observations, not full hardware acceptance. One conditional fixed native Filen sign-in session is now open in laptop Manager; credentials/account success and cloud transfer remain unverified. No backup activation or second reboot. Original working device untouched.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes."
+      "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
+      "remaining": "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6102,7 +6102,7 @@
       "cause": "unknown",
       "changes": false,
       "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
-      "next": "Approve one unchanged pinned read-only postboot SSH reconnection; no reboot or configuration changes.",
+      "next": "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks.",
       "recovery_correction": {
         "observed_utc": "2026-12-12T02:05:39.653357Z",
         "owner_approved": true,
@@ -6125,6 +6125,19 @@
         "measurement_returned": false,
         "error": "Connection closed by host",
         "cause": "unknown"
+      },
+      "successful_postboot": {
+        "observed_utc": "2026-12-12T02:17:41.698362Z",
+        "ssh_returncode": 0,
+        "changed_boot_id": true,
+        "udc_state": "not attached",
+        "configfs_bindings_empty": true,
+        "storage_view": "vfat read-only",
+        "http_challenge": 401,
+        "maintenance_http": 200,
+        "synthetic_file_intact": true,
+        "installer_version": "0.6.0+candidate6",
+        "limits": "Narrow dated observations, no complete functionality or cloud acceptance"
       }
     }
   },

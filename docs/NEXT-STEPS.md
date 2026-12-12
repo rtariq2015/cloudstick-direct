@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T02:19:13.232093Z — Postboot safety passed; laptop Filen sign-in open
+
+Actual approved postboot read-only reconnection succeeded. Changed boot ID confirmed; USB controller reports not attached with no configfs bindings, vfat source is read-only, local website challenge401 and maintenance200 returned, Candidate6 remains installed, and the58byte synthetic file matches. These are dated narrow observations, not full hardware acceptance. One conditional fixed native Filen sign-in session is now open in laptop Manager; credentials/account success and cloud transfer remain unverified. No backup activation or second reboot. Original working device untouched. Last verified publication3e02971b969e0f3b7ad6402dc55635c19ea6bc37; prior scoped implementation review/tests unchanged. No fresh bot approval or release publication.
+
 ## 2026-12-12T02:14:43.998989Z — Postboot connection closed before measurement
 
 The one approved postboot read-only SSH connection closed with return255 before any measurement JSON returned. Cause is unknown; no password-error diagnosis or remote postcheck success claimed. Prior guarded reboot command completed0 and owner reported desktop returned, but changed boot ID, USB state, website and file integrity remain unmeasured. No second reboot or Filen retry. Exact unchanged read-only reconnection R4 is prepared for owner approval; prior counters retained. Last verified publicationf1f01a1af56588d6fd91aecc35079a5d30b314fc; prior implementation/tests/review unchanged. Original working device untouched.
