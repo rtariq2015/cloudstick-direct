@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T11:31:12.328215Z — Owner Wi-Fi cycle complete; fresh transfer pending
+
+Owner reports completion of the instructed30second testPi Wi-Fi off/on cycle with working OTG controls retained. One fixed-target reachability probe received a reply after restoration. Exact outage duration and kernel transition were not instrumented; owner observation and reachability are separate evidence classes. No coordinator Wi-Fi/service commands or additional reboot performed. Fresh post-reconnection upload is still pending, so backup recovery is not yet accepted. The laptop does not currently see the known test volume while owner OTG adapter remains attached. Original working CloudStick untouched.
+
+Next: After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery. Last verified publication0b44d268a547374844e4bb4a12fc1495c887b420; unchanged Candidate6 implementation/tests, no new release or general outage-recovery acceptance.
+
 ## 2026-12-12T11:25:15.755255Z — Owner input test passed after boot with OTG adapter
 
 Owner reports the testPi returned after the approved normal restart with OTG keyboard/mouse attached, and both controls now work. This is actual owner physical input-use evidence for one boot-with-adapter case. No USB driver program, boot configuration or USB-mode change was installed; normal restart only. Earlier no-HID hotplug observation remains historical and unexplained; automatic adapter switching without reboot is not qualified. No fresh postboot HID enumeration or backup-health collection from this restart has occurred. Original working CloudStick untouched.
