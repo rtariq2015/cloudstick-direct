@@ -260,7 +260,7 @@ class ManagerBridge(QObject):
 
     @Slot(str)
     def check(self, kind):
-        if hasattr(self, 'update_controller') and self.update_controller.state['installing']:
+        if hasattr(self, 'update_controller') and (self.update_controller.state['installing'] or self.update_controller.state['recovery']):
             return
         if self.closed or self.busy or not self.name() or kind not in ("monitoring", "connection", "compatibility", "diagnostics"):
             return
@@ -535,6 +535,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
             password_guard=lambda: bridge.busy or bridge.password_session is not None, parent=bridge)
     if files_controller is None:
         files_controller = FilesController(bridge.routes, agent_resolver=agent_resolver, parent=bridge)
+    files_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked
     bridge.files_controller = files_controller
     files_controller.changed.connect(bridge.update_controller.changed.emit)
     original_files_guard = files_controller.password_guard
@@ -542,6 +543,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
         bridge.password_session is not None or
         (terminal_controller is not None and terminal_controller.password_busy()))
     if terminal_controller is not None:
+        terminal_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked
         terminal_controller.changed.connect(bridge.update_controller.changed.emit)
         original_guard = terminal_controller.password_guard
         terminal_controller.password_guard = lambda: (original_guard() or bridge.busy or

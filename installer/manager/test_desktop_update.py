@@ -1,4 +1,5 @@
 import hashlib
+import importlib.util
 import json
 import os
 import sqlite3
@@ -42,6 +43,20 @@ print(json.dumps({'preferences':c.preferences,'recovery':c.recovery,'calls':call
             observed=json.loads(result.stdout)
             self.assertEqual(observed,dict(preferences=prefs,recovery=True,calls=[]))
 
+    def test_setup_launcher_keeps_interrupted_update_page_precedence(self):
+        spec=importlib.util.spec_from_file_location('reviewed_manager_launcher',Path(update.__file__).parents[1]/'packaging/manager_launcher.py')
+        launcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(launcher)
+        for blocked in (False,True):
+            with self.subTest(blocked=blocked):
+                from unittest.mock import Mock
+                window=Mock();window.property.return_value=blocked
+                dashboard=SimpleNamespace(ManagerBridge=type('Bridge',(),{}),load_window=Mock(return_value=window),
+                                          Slot=lambda *args:lambda method:method)
+                dashboard.main=lambda:dashboard.load_window()
+                self.assertIs(launcher.run_dashboard(dashboard,installation=True),window)
+                if blocked:window.setProperty.assert_not_called()
+                else:window.setProperty.assert_called_once_with('selectedPage','Installation')
+
     def test_private_sqlite_preferences_backup_and_change_detection(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
@@ -51,8 +66,13 @@ print(json.dumps({'preferences':c.preferences,'recovery':c.recovery,'calls':call
                 connection.execute('create table synthetic (value text)')
                 connection.execute("insert into synthetic values ('fixture')")
             prefs=root/'appearance.json';prefs.write_text('{"appearance":"Dark"}');prefs.chmod(0o600)
-            hashes=update.backup_preferences(root,'a'*64)
-            backup=root/('update-recovery-'+'a'*64)
+            hashes, name=update.backup_preferences(root,'a'*64)
+            backup=root/name
+            second, second_name=update.backup_preferences(root,'a'*64)
+            self.assertEqual(hashes,second)
+            self.assertNotEqual(name,second_name)
+            self.assertTrue(backup.is_dir())
+            self.assertTrue((root/second_name).is_dir())
             with sqlite3.connect(backup/'devices.sqlite3') as connection:
                 self.assertEqual(connection.execute('select value from synthetic').fetchone()[0],'fixture')
             self.assertEqual((backup/'devices.sqlite3').stat().st_mode & 0o777,0o600)

@@ -12,6 +12,8 @@ import sqlite3
 import subprocess
 import sys
 import tarfile
+import tempfile
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,7 +123,7 @@ def pending_update(directory, version_reader=installed_version):
                 or info.st_mode & 0o077 or info.st_size > 131072):
             raise RuntimeError('Unsafe update recovery record')
         record = json.load(stream)
-    if (type(record) is not dict or set(record) != {'schema','previous','selected','preserved','phase','automatic_retry'}
+    if (type(record) is not dict or set(record) != {'schema','previous','selected','preserved','backup','phase','automatic_retry'}
             or record['schema'] != 1 or record['phase'] != 'native-installer-handoff' or record['automatic_retry'] is not False):
         raise RuntimeError('Invalid update recovery record')
     selected, previous, preserved = record['selected'], record['previous'], record['preserved']
@@ -130,6 +132,13 @@ def pending_update(directory, version_reader=installed_version):
     if (type(preserved) is not dict or set(preserved) - set(PREFERENCE_FILES)
             or any(not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) for v in preserved.values())):
         raise RuntimeError('Invalid preserved preference identity')
+    backup = record['backup']
+    prefix = 'update-recovery-' + selected['product']['manager']['sha256'] + '-'
+    if not isinstance(backup, str) or not re.fullmatch(re.escape(prefix) + r'[A-Za-z0-9_-]{6,32}', backup):
+        raise RuntimeError('Invalid update backup identity')
+    info = (directory / backup).lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise RuntimeError('Unsafe update backup directory')
     verify_preferences(directory, preserved)
     current = version_reader()
     if current == selected['product']['manager']['version']:
@@ -154,8 +163,7 @@ def open_native_installer(path):
 
 
 def backup_preferences(directory, identity):
-    destination = directory / ('update-recovery-' + identity)
-    destination.mkdir(mode=0o700)
+    destination = Path(tempfile.mkdtemp(prefix='update-recovery-' + identity + '-', dir=directory))
     result = {}
     for name in PREFERENCE_FILES:
         path = directory / name
@@ -184,7 +192,7 @@ def backup_preferences(directory, identity):
                 stream.write(data); stream.flush(); os.fsync(stream.fileno())
     sync_directory(destination)
     sync_directory(directory)
-    return result
+    return result, destination.name
 
 
 def verify_preferences(directory, expected):

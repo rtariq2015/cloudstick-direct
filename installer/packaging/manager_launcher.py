@@ -59,6 +59,8 @@ def run_dashboard(dashboard, *, installation=False):
         @dashboard.Slot(str)
         def check(self, kind):
             # Match the original no-op guard before resolving any local context.
+            if hasattr(self, 'update_controller') and self.update_controller.operationsBlocked:
+                return
             if (self.closed or self.busy or not self.name()
                     or kind not in ('monitoring', 'connection', 'compatibility', 'diagnostics')):
                 return
@@ -76,7 +78,7 @@ def run_dashboard(dashboard, *, installation=False):
     def load_window(*args, **kwargs):
         kwargs['agent_resolver'] = registered_agent_context
         window = original(*args, **kwargs)
-        if installation and window is not None:
+        if installation and window is not None and not window.property('updateBlocked'):
             window.setProperty('selectedPage', 'Installation')
         return window
 

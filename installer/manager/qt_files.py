@@ -131,6 +131,10 @@ class FilesController(QObject):
 
     @Slot(str, str, str, str)
     def connectDevice(self, name, route, authentication, initial_path):
+        if getattr(self, "operation_guard", lambda: False)():
+            self.message = "Review the interrupted laptop update before connecting a device."
+            self.changed.emit()
+            return
         if self.closed or self.owner is not None or self.creating:
             return
         if not name or route not in ('local', 'tailscale') or authentication not in CHOICES:
@@ -194,6 +198,10 @@ class FilesController(QObject):
         self.changed.emit()
 
     def _request(self, action, **payload):
+        if getattr(self, "operation_guard", lambda: False)():
+            self.message = "Review the interrupted laptop update before file operations."
+            self.changed.emit()
+            return
         if self.owner is None or self.connection != 'ready':
             return None
         request = self.owner.request(action, **payload)

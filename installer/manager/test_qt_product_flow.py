@@ -76,6 +76,30 @@ class ProductFlowTests(unittest.TestCase):
             start.assert_called_once()
         self.assertEqual(self.f.warnings,[])
 
+    def test_pending_laptop_recovery_overrides_setup_and_blocks_device_dispatch(self):
+        self.updates.recovery=True;self.updates.changed.emit();QCoreApplication.processEvents()
+        self.assertTrue(self.f.window.property('updateBlocked'))
+        self.f.window.setProperty('selectedPage','Installation');QCoreApplication.processEvents()
+        self.assertEqual(self.f.window.property('selectedPage'),'Updates')
+        self.assertFalse(self.f.item('installationWorkspace').isEnabled())
+        before=list(self.f.synthetic.calls)
+        self.f.controller.start('sd-discover',{})
+        self.assertFalse(self.f.controller.busy)
+        self.assertEqual(self.f.synthetic.calls,before)
+        terminal=self.f.bridge.terminal_controller
+        with patch.object(terminal,'factory') as factory:
+            terminal.connectTailscale('synthetic','local',self.f.bridge.authentication)
+            factory.assert_not_called()
+        files=self.f.bridge.files_controller
+        with patch.object(files,'factory') as factory:
+            files.connectDevice('synthetic','local',self.f.bridge.authentication,'/synthetic')
+            factory.assert_not_called()
+        self.updates.recovery=False;self.updates.changed.emit()
+        self.f.window.setProperty('selectedPage','Installation');QCoreApplication.processEvents()
+        self.assertEqual(self.f.window.property('selectedPage'),'Installation')
+        self.assertTrue(self.f.item('installationWorkspace').isEnabled())
+        self.assertEqual(self.f.warnings,[])
+
     def test_compact_keyboard_focus_reveals_update_preferences(self):
         self.f.window.resize(720,600)
         self.f.window.setProperty('selectedPage','Updates');QCoreApplication.processEvents()

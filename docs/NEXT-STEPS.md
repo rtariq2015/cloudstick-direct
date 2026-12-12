@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T15:09:27.820041Z — Recovery review corrections
+
+Comprehensive review found two P2 laptop update recovery defects. Exclusive per-attempt backup records and recovery operation exclusion now pass focused regressions; final rebuilt package/delta review is pending. Current33Files tests pass after bounded popup-lookup harness correction. No privileged/live change or publication yet.
+
 ## 2026-12-12T14:54:48.755040Z — C implemented; final preview qualification
 
 Complete final canonical rc1 build and fixed comprehensive security/integration review, then authorized coherent preview publication. New privileged installation/live qualification remains separately gated. Existing Candidate7 laptop and both Pis unchanged.

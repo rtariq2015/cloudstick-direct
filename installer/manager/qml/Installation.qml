@@ -6,6 +6,7 @@ import "ui" as Ui
 Rectangle {
     id: root
     objectName: "installationWorkspace"
+    enabled: !root.shell.updateBlocked
     required property var shell
     required property var controller
     required property var managerBridge

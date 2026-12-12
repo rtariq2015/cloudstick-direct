@@ -6,7 +6,10 @@ import "ui" as Ui
 ApplicationWindow {
     id: win
     objectName: "managerWindow"
+    readonly property bool updateBlocked: updates.operationsBlocked
+    onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
     function openAccountSetup() {
+        if (updateBlocked) { selectedPage = "Updates"; return }
         if (!terminalAvailable || !accountTerminal.item) { selectedPage = "Terminal"; return }
         accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication)
         selectedPage = "Terminal"
@@ -50,7 +53,10 @@ ApplicationWindow {
         scroll.contentY = Math.max(0, Math.min(target, scroll.contentHeight - scroll.height))
     }
     onActiveFocusItemChanged: Qt.callLater(revealMainFocus)
-    onSelectedPageChanged: scroll.contentY = 0
+    onSelectedPageChanged: {
+        if (updateBlocked && selectedPage !== "Updates") selectedPage = "Updates"
+        scroll.contentY = 0
+    }
     palette.window: bg
     palette.windowText: ink
     palette.base: surface

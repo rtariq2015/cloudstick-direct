@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T14:54:48.755040Z",
+  "updated_at": "2026-12-12T15:09:27.820041Z",
   "development": {
-    "milestone": "Fluent product A/B complete; C implemented, final package and comprehensive review pending",
+    "milestone": "Fluent product C recovery corrections tested; final rebuilt package/delta review pending",
     "overall_status": "One product identity, compatible component selection, explicit native-package updates/recovery and integrated SD/account/diagnostic workflows implemented. Current disposable tests pass; final package and fixed independent comprehensive review pending. Candidate7 remains installed; no new Pi/card/account/privileged change.",
     "source_version": {
       "git_sha": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
@@ -6557,7 +6557,7 @@
       },
       "increment_c": {
         "updated_at": "2026-12-12T14:54:48.755040Z",
-        "status": "Implemented; final package/review pending",
+        "status": "Final comprehensive review found two P2 recovery defects; corrected and regression-tested, delta review pending",
         "public_version": "0.7.0-preview.1",
         "debian_component": "0.7.0~rc1",
         "core_admission": "Original candidate3 SHA-256 and157-file admission unchanged;47originalpayloads unchanged",
@@ -6570,8 +6570,8 @@
           "Sticky wizard navigation and keyboard-focus reveal on compact screens"
         ],
         "tests": {
-          "qt_updates": 12,
-          "qt_product_flow": 4,
+          "qt_updates": 13,
+          "qt_product_flow": 5,
           "qt_manager": 20,
           "wizard": 62,
           "fluent": 5,
@@ -6579,13 +6579,15 @@
           "native_account_sd": "89passed,1root/native-controlskip,54subtests; synthetic native installation",
           "product_transport": "30passed+17subtests",
           "desktop_diagnostics": "31passed+13subtests",
-          "browser": "2sandboxedofflineviewports, cachedexistingbrowser"
+          "browser": "2sandboxedofflineviewports, cachedexistingbrowser",
+          "desktop_recovery": "7passed+2subtests",
+          "files_current": 33
         },
         "scans": {
-          "ruff": 49,
+          "ruff": 60,
           "bandit_low": 21,
           "bandit_medium_high": 0,
-          "scope": "12currentproductionPythonfiles; nonclean, not comparable with broader B scan"
+          "scope": "14productionPythonfiles; nonclean/notsecuritycertification"
         },
         "captures": "docs/screenshots/product-preview-1/captures.json;actualQt Light/Dark1280x900 and720x600, syntheticfixtures; effectiveFluentWinUI3 asserted after every load. Earlier A/B captures did not assert effective native style.",
         "limits": [
@@ -6595,7 +6597,13 @@
           "Historical physical tests not repeated; queuedoffline/mountloss/powerloss/largedata remainunqualified"
         ],
         "deployed": false,
-        "published": false
+        "published": false,
+        "reviews": {
+          "comprehensive": "Astra high/read-only/approval never/exit0,40of40pins and exact213file package; BLOCKED two P2 recovery issues, no other critical/important finding",
+          "corrections": "Exclusive per-attempt backup identity retained in claim; recovery precedence and backend operation exclusion; source correction1/2 each",
+          "final_delta": "Pending"
+        },
+        "test_harness_correction": "Two native crashes reproduced during whole-window visual traversal of transient popups; QObject popup lookup plus stable Files-content delegate lookup correction2/2 passes all33; file-transfer implementation unchanged apart from update exclusion."
       }
     }
   },

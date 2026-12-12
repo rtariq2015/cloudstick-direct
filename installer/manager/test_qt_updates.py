@@ -188,6 +188,28 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(self.controller.claim.exists())
         self.assertFalse(self.controller.recovery)
 
+    def test_cancelled_handoff_recovery_allows_new_explicit_attempt_and_retains_backups(self):
+        self.downloaded()
+        def verified(path, release):
+            return SimpleNamespace(release_identity=release,admission_bytes=b'synthetic')
+        with (patch.object(desktop_update,'verify_download',side_effect=verified),
+              patch.object(desktop_update,'verify_installed'),
+              patch.object(desktop_update,'open_native_installer',side_effect=RuntimeError('cancelled'))):
+            self.controller.requestInstall(self.controller.state['approvalIdentity']);self.wait()
+            first=set(self.directory.glob('update-recovery-*'))
+            self.assertEqual(len(first),1)
+            record=json.loads(self.controller.claim.read_text())
+            self.assertEqual(self.directory/record['backup'],next(iter(first)))
+            self.controller.reviewRecovery();self.wait()
+            self.assertFalse(self.controller.claim.exists(),self.controller.message)
+            self.assertFalse(self.controller.recovery)
+            self.controller.requestInstall(self.controller.state['approvalIdentity']);self.wait()
+            second=set(self.directory.glob('update-recovery-*'))
+            self.assertEqual(len(second),2)
+            self.assertTrue(first < second)
+            self.assertTrue(self.controller.claim.exists())
+            self.assertNotEqual(json.loads(self.controller.claim.read_text())['backup'],record['backup'])
+
     def test_older_release_never_enables_update(self):
         self.controller.compare=lambda a,b:False
         self.downloaded()

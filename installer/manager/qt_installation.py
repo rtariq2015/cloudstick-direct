@@ -457,7 +457,7 @@ class InstallationController(QObject):
         self.changed.emit()
 
     def start(self, action, request):
-        if hasattr(self.manager, 'update_controller') and self.manager.update_controller.state['installing']:
+        if hasattr(self.manager, 'update_controller') and (self.manager.update_controller.state['installing'] or self.manager.update_controller.state['recovery']):
             return
         if self.closed or self.busy:
             return

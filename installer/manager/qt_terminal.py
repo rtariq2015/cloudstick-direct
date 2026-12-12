@@ -425,6 +425,10 @@ class TerminalController(QObject):
         self._connect(name, route, authentication, purpose='public-website')
 
     def _connect(self, name, route, authentication, *, purpose='shell'):
+        if getattr(self, 'operation_guard', lambda: False)():
+            self.message = 'Review the interrupted laptop update before connecting a device.'
+            self.changed.emit()
+            return
         if self.closed or not self.available:
             return
         if len(self.panes) >= 4:

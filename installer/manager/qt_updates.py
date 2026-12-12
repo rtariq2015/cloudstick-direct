@@ -88,6 +88,10 @@ class UpdateController(QObject):
                 or (files is not None and files.state.get('locked', False))
                 or (terminal is not None and any(not pane.session.wait(0) for pane in terminal.panes)))
 
+    @Property(bool, notify=changed)
+    def operationsBlocked(self):
+        return self.installing or self.preparing_install or self.recovery
+
     @Property('QVariantMap', notify=changed)
     def state(self):
         product = (self.descriptor or {}).get('product', {})
@@ -255,12 +259,12 @@ class UpdateController(QObject):
                     break
             if previous is None:
                 raise RuntimeError('Verified previous package unavailable; use reviewed manual deployment')
-            preserved = desktop_update.backup_preferences(self.directory, candidate['sha256'])
+            preserved, backup = desktop_update.backup_preferences(self.directory, candidate['sha256'])
             if self.version_reader() != installed:
                 raise RuntimeError('Installed version changed before handoff; no installation started')
             fd = os.open(self.claim, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             with os.fdopen(fd, 'w') as stream:
-                json.dump({'schema':1, 'previous':previous, 'selected':selected, 'preserved':preserved,
+                json.dump({'schema':1, 'previous':previous, 'selected':selected, 'preserved':preserved, 'backup':backup,
                            'phase':'native-installer-handoff', 'automatic_retry':False}, stream)
                 stream.flush(); os.fsync(stream.fileno())
             desktop_update.sync_directory(self.directory)

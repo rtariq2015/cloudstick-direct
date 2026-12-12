@@ -208,7 +208,12 @@ class FilesQML(unittest.TestCase):
         self.assertEqual(self.warnings, [])
 
     def find(self, name):
-        item = next((i for i in visual_items(self.window.contentItem()) if i.objectName() == name), None)
+        # QObject ownership finds popup controls without traversing transient
+        # overlay items. List/repeater delegates use the stable Files content.
+        item = next(iter(self.window.findChildren(QObject, name)), None)
+        if item is None:
+            content = self.window.findChild(QObject, 'filesScroll')
+            item = next((i for i in visual_items(content) if i.objectName() == name), None)
         self.assertIsNotNone(item, name)
         return item
 
