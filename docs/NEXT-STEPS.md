@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-12T11:46:04.447924Z — Post-reconnection cloud download integrity passed
+
+The owner-designated independent Filen download of CloudStick-Offline-Test.txt matches the original synthetic file: 58 bytes, SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Fresh upload after Wi-Fi restoration and downloaded byte integrity are verified. This file was created after reconnection; offline queued-file recovery remains unqualified. No Pi changes or service restart were performed. Candidate6 product code is unchanged; no new release. Last verified publication: 87ff268b458bf677b774fe02ff9ac965f19477c0.
+
+Next: Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.
+
 ## 2026-12-12T11:40:35.738012Z — Actual fresh upload after Wi-Fi restoration observed
 
 After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.

@@ -3,8 +3,8 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-12T11:40:35.738012Z (UTC). **Milestone:** Fresh backup upload observed after temporary reconnection; final download hashes pending.
-**Overall status:** After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.
+**Updated:** 2026-12-12T11:46:04.447924Z (UTC). **Milestone:** Post-reconnection backup download integrity passed; reboot-file checksum pending.
+**Overall status:** Independent downloaded post-reconnection synthetic file matches the original 58 bytes and SHA-256. Fresh backup transfer after owner-reported Wi-Fi interruption is verified without manual backup restart. The file was created after reconnection; offline queued-file recovery remains unqualified. Fresh reboot-file download integrity is still pending. Original working CloudStick untouched.
 
 | Status field | Evidence at this update |
 |---|---|
@@ -19,8 +19,8 @@
 | Outstanding defects and blockers | USB peripheral controller not enabled on fresh OS; protected boot configuration/reboot required.; Administrator/system/storage/account changes not authorized by successful compatibility or plan acknowledgements.; Native Wayland dropdown input automation unavailable; necessary human inputs remain, no further desktop plumbing loops.; Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred. |
 | Raspberry Pi modified? | **Yes** |
 | Required owner approvals | CS-TEST-PI-FILEN-QUALIFY-R1: one existing protected account authentication and new-service activation/test upload to separate empty test cloud folder; independent download verification required.; Remote website exposure, website pause, interruption/reboot and optional timer activation remain separate exact boundaries. |
-| Exact recommended next action | Approve CS-TEST-PI-FILEN-QUALIFY-R1: reuse staged client/profile/service, authenticate existing Filen account at protected Pi console, activate only fresh testPi backup to dedicated empty /CloudStick-Fresh-Test, verify cloud copy of58byte synthetic file. No original-device/cloud-folder changes. |
-| Suggested owner prompt | Approve Filen sign-in and synthetic automatic-backup qualification on the test Pi using the separate empty test folder; preserve the working Pi backup. |
+| Exact recommended next action | Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending. |
+| Suggested owner prompt | Download CloudStick-Reboot-Test.txt from Filen and attach the saved file. |
 | Attempt budgets | Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset. |
 
 **Development status and device health are separate.**

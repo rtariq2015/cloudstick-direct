@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
+    "remaining": "Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -590,8 +590,18 @@
       "created_after_reconnection": true,
       "queued_while_offline": false,
       "manual_backup_restart_or_new_signin": false,
-      "download_checksum": "pending",
-      "optional_resource_status": "SSH255 no measurement, not retried"
+      "download_checksum": "PASS: independent owner-designated download matches original 58 bytes and SHA-256",
+      "optional_resource_status": "SSH255 no measurement, not retried",
+      "download_verification": {
+        "observed_utc": "2026-12-12T11:46:04.447924Z",
+        "evidence_class": "Owner-designated independent cloud download; actual local byte comparison",
+        "bytes": 58,
+        "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "result": "PASS",
+        "scope": "Fresh upload created after Wi-Fi reconnection; not offline-queued-file recovery",
+        "pi_changes": false
+      }
     }
-  }
+  },
+  "updated_at": "2026-12-12T11:46:04.447924Z"
 }

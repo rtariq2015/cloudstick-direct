@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T11:40:35.738012Z",
+  "updated_at": "2026-12-12T11:46:04.447924Z",
   "development": {
-    "milestone": "Fresh backup upload observed after temporary reconnection; final download hashes pending",
-    "overall_status": "After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.",
+    "milestone": "Post-reconnection backup download integrity passed; reboot-file checksum pending",
+    "overall_status": "Independent downloaded post-reconnection synthetic file matches the original 58 bytes and SHA-256. Fresh backup transfer after owner-reported Wi-Fi interruption is verified without manual backup restart. The file was created after reconnection; offline queued-file recovery remains unqualified. Fresh reboot-file download integrity is still pending. Original working CloudStick untouched.",
     "source_version": {
       "git_sha": "4b3069decda3dd3728cade14d33187963bd0f9e6",
       "sha_semantics": "Reviewed implementation and candidate4 release target; verified on origin development branch before this reporting commit. The report publication SHA resolves from history.",
@@ -979,8 +979,8 @@
       "CS-TEST-PI-FILEN-QUALIFY-R1: one existing protected account authentication and new-service activation/test upload to separate empty test cloud folder; independent download verification required.",
       "Remote website exposure, website pause, interruption/reboot and optional timer activation remain separate exact boundaries."
     ],
-    "next_action": "Approve CS-TEST-PI-FILEN-QUALIFY-R1: reuse staged client/profile/service, authenticate existing Filen account at protected Pi console, activate only fresh testPi backup to dedicated empty /CloudStick-Fresh-Test, verify cloud copy of58byte synthetic file. No original-device/cloud-folder changes.",
-    "suggested_owner_prompt": "Approve Filen sign-in and synthetic automatic-backup qualification on the test Pi using the separate empty test folder; preserve the working Pi backup.",
+    "next_action": "Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.",
+    "suggested_owner_prompt": "Download CloudStick-Reboot-Test.txt from Filen and attach the saved file.",
     "pi_modified": true,
     "pi_activity": "Owner completed approved first boot and Tailscale sign-in on fresh test card. Coordinator performed bounded Tailscale/ICMP probes and normal host-side synthetic USB write/readback/safe unmount. No agent-initiated SSH, protected image access, service/network reset, cloud transfer or original-device change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
@@ -6049,7 +6049,7 @@
         "hardware_or_cloud_acceptance": false,
         "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
       },
-      "remaining": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
+      "remaining": "Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.",
       "actual_laptop_update": {
         "observed_utc": "2026-12-11T22:46:55.160302Z",
         "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -6242,8 +6242,17 @@
         "created_after_reconnection": true,
         "queued_while_offline": false,
         "manual_backup_restart_or_new_signin": false,
-        "download_checksum": "pending",
-        "optional_resource_status": "SSH255 no measurement, not retried"
+        "download_checksum": "PASS: independent owner-designated download matches original 58 bytes and SHA-256",
+        "optional_resource_status": "SSH255 no measurement, not retried",
+        "download_verification": {
+          "observed_utc": "2026-12-12T11:46:04.447924Z",
+          "evidence_class": "Owner-designated independent cloud download; actual local byte comparison",
+          "bytes": 58,
+          "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+          "result": "PASS",
+          "scope": "Fresh upload created after Wi-Fi reconnection; not offline-queued-file recovery",
+          "pi_changes": false
+        }
       }
     },
     "usb_state_diagnosis": {
