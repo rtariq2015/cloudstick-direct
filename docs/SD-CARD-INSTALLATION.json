@@ -342,7 +342,7 @@
       "hardware_or_cloud_acceptance": false,
       "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
     },
-    "remaining": "Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.",
+    "remaining": "Consolidate actual installation lessons into essential Manager/SD-installer usability improvements within approved scope; prioritize clear progress, account setup, folder selection, plain-English errors and final verified summary. Preserve existing security and explicit live-action approvals. No further duplicate backup tests are needed for the completed cases.",
     "actual_laptop_update": {
       "observed_utc": "2026-12-11T22:46:55.160302Z",
       "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
@@ -509,8 +509,17 @@
       "bytes": 58,
       "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
       "new_cloud_file_observed": true,
-      "download_checksum": "pending; two automatic browser methods produced no saved file, owner Save required",
-      "forced_service_restart_or_rescan": false
+      "download_checksum": "PASS: independent download matches original 58 bytes and SHA-256",
+      "forced_service_restart_or_rescan": false,
+      "download_verification": {
+        "observed_utc": "2026-12-12T11:48:00.681996Z",
+        "evidence_class": "Owner-designated independent cloud download; actual local byte comparison",
+        "bytes": 58,
+        "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "result": "PASS",
+        "scope": "Fresh synthetic backup upload after approved test-Pi reboot",
+        "pi_changes": false
+      }
     },
     "interruption_test_preparation": {
       "automated_r1_review": "BLOCK6material procedure findings; no execution",
@@ -601,7 +610,12 @@
         "scope": "Fresh upload created after Wi-Fi reconnection; not offline-queued-file recovery",
         "pi_changes": false
       }
+    },
+    "bounded_backup_qualification": {
+      "observed_utc": "2026-12-12T11:48:00.681996Z",
+      "result": "PASS for fresh synthetic transfers after reboot and after reconnection",
+      "limits": "No queued-offline, arbitrary outage, live mount-loss, power-loss or large-data acceptance; current device health is not inferred from dated snapshots."
     }
   },
-  "updated_at": "2026-12-12T11:46:04.447924Z"
+  "updated_at": "2026-12-12T11:48:00.681996Z"
 }

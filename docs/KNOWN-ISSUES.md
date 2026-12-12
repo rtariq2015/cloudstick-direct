@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T11:48:00.681996Z — Reboot backup download integrity passed
+
+Both fresh synthetic backup files uploaded after the tested reboot and after Wi-Fi restoration independently download with the original 58 bytes and exact SHA-256. Bounded backup qualification is complete for these cases. Reconnection file was created after restoration: offline queued-file recovery, live mount-loss, power loss and large-data behavior remain unqualified. Original working CloudStick untouched. The reboot-file download matches SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Candidate6 product code unchanged; no new release. Last verified publication: 8099c824072278a8cce5bd59b88a83d4cff024c8.
+
+Next: Consolidate actual installation lessons into essential Manager/SD-installer usability improvements within approved scope; prioritize clear progress, account setup, folder selection, plain-English errors and final verified summary. Preserve existing security and explicit live-action approvals. No further duplicate backup tests are needed for the completed cases.
+
 ## 2026-12-12T11:46:04.447924Z — Post-reconnection cloud download integrity passed
 
 The owner-designated independent Filen download of CloudStick-Offline-Test.txt matches the original synthetic file: 58 bytes, SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Fresh upload after Wi-Fi restoration and downloaded byte integrity are verified. This file was created after reconnection; offline queued-file recovery remains unqualified. No Pi changes or service restart were performed. Candidate6 product code is unchanged; no new release. Last verified publication: 87ff268b458bf677b774fe02ff9ac965f19477c0.
