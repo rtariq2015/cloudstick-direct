@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-12T19:42:48.026267Z — Preview 5 qualification limits
+
+Local discovery reads recent neighbors. A Pi absent from the neighbor cache may still be reachable by manual address entry. Active service-advertisement testing and physical touchscreen testing remain open. Fully graphical Filen sign-in, remote configuration changes, in-place Pi updates and rollback, and standalone desktop runtime packaging are separate work. [Scope and evidence](UI-STABILIZATION.md)
+
 ## 2026-12-12T18:32:49.460239Z — Preview 4 remaining qualification
 
 A fully graphical Filen sign-in, remote settings changes, in-place Pi software update and rollback, and standalone Manager runtime packaging remain open. The available backup status cannot independently confirm a transfer. Fresh-card and account verification on actual hardware remain separate. [Release evidence](REFERENCE-OVERHAUL.md)

@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T19:42:48.026267Z — Published Manager Preview 5
+
+Corrected shared dropdown rendering, split account actions from Terminal, and added read-only local and Tailscale candidate lookup. The package verified 230 files, retained 47 original Pi payload files, and passed production discovery and both public downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.5) · [Actual captures and results](UI-STABILIZATION.md)
+
 ## 2026-12-12T19:03:12.236121Z — Preview 4 installed on the laptop
 
 The approved native package update finished successfully. Exact readback matched all 230 installed files and both saved Manager profiles. The installed Qt Manager opened on Home. [Preview 4 evidence](REFERENCE-OVERHAUL.md)

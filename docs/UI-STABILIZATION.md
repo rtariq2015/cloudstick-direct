@@ -37,6 +37,10 @@ The menu gallery uses the real Qt application and synthetic device data. Both be
 - **Tests.** 178 focused Qt, WebEngine and installer cases, plus 56 discovery and device integration cases. Six Fluent cases repeated at 150% scaling. An initial legacy fixture still mocked the old subprocess entry point. The two affected read-only checks failed against synthetic targets. The fixture now intercepts the bounded probe transport, and all 38 device integration cases passed. The test-only address was absent from the local Tailscale peer list. The existing two-size browser smoke passed.
 - **Independent review.** The reviewer checked 16 source pins and seven actual captures. The scoped review accepted readability, positioning, ordinary Terminal separation, local discovery limits and retained enrollment controls. The reviewer used source and visual captures. Automated tests were run separately.
 
+## Release verification
+
+The verified Debian package contains 230 files and preserves 47 original Pi payload files. An extracted-package launch opened the Dark authentication dropdown successfully. The exact-package and release suite passed 18 tests and 13 subtests, with one optional case skipped. All six published asset sizes and digests matched. The production client discovered the preview and downloaded both verified packages. [Preview 5 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.5)
+
 ## Next qualification
 
 Preview 5 is a laptop preview. Installation on the laptop needs a separate approval. Active network discovery qualification and physical touchscreen verification remain open. Filen still uses its protected native sign-in prompts. Safe remote settings changes, Pi upgrades and rollback, and a standalone desktop runtime remain on the backend roadmap.
