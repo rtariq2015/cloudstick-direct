@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-12T21:11:27Z — Verified Manager Preview 6 on the laptop
+
+All 230 files and both saved profiles matched. Manager opened to Devices. The installed enrollment fixture saved and closed after identity verification. [Laptop qualification](UI-STABILIZATION.md#preview-6-installed-laptop-check)
+
 ## 2026-12-12T20:59:40Z — Published Manager Preview 6
 
 The identity screen saves and closes in one click after verification. Tailscale discovery preserves the local address, and errors stay visible beside Save. Both public package components verified. [Preview 6 qualification](UI-STABILIZATION.md#preview-6-device-enrollment)

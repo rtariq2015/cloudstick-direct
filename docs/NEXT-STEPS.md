@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T21:11:27Z — Preview 6 is ready to try
+
+Open **CloudStick Direct Manager** from the app menu. Use **Devices → Add device** for a new registration, or select the saved Pi to connect. The wizard now saves and closes from its identity screen. [Installed qualification](UI-STABILIZATION.md#preview-6-installed-laptop-check)
+
 ## 2026-12-12T19:53:20Z — Continue the approved graphical Filen work
 
 Preview 5 is installed and open. For device registration, use **Devices → Add device → Find Tailscale devices** or enter the Pi’s known address. Verify the device’s public host key independently. The pinned Filen CLI showed its first three native prompts in an isolated private terminal. The next step is to connect them to bounded graphical controls and verify each result. [Filen prompt feasibility](GUI-INTEGRATION.md#native-filen-prompt-feasibility) [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T20:59:40Z",
+  "updated_at": "2026-12-12T21:11:27Z",
   "development": {
-    "milestone": "Preview 6 enrollment simplification published",
-    "overall_status": "Preview 6 has a single Save device action after identity verification, clearer errors and separate Tailscale fields. The release downloads passed. The laptop upgrade was started and is awaiting administrator authentication as of this report.",
+    "milestone": "Preview 6 installed and verified on the laptop",
+    "overall_status": "Preview 6 is installed and open to Devices. Both Manager profiles were preserved. An installed-package test verified that Save device keeps validation errors visible and closes after saving a verified device.",
     "source_version": {
       "git_sha": "0e715fa5036b4ee53be95cb186834f0c34e91b83",
-      "sha_semantics": "Exact published Preview 6 source. Preview 5 was still installed at the report’s laptop check.",
+      "sha_semantics": "Exact published Preview 6 source, matching the package verified on the laptop.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
@@ -106,7 +106,6 @@
       }
     ],
     "active_tasks": [
-      "Complete the owner-requested Preview 6 laptop upgrade after local administrator authentication.",
       "The pinned Filen CLI’s export consent, email and password prompts were observed on a private terminal inside an isolated environment. Graphical prompt handling and independent authentication verification are the next backend work."
     ],
     "completed_work": [
@@ -124,7 +123,8 @@
       "Installed the owner-approved Preview 4 laptop Manager with the native administrator installer. Verified all 230 files, preserved both saved profiles and observed the installed Home window active.",
       "Published Preview 5 with shared theme-matched dropdowns, recent local and Tailscale candidates, and account actions separated from Terminal. Checked 74 Qt captures and verified the two public component downloads.",
       "Exact Preview 5 laptop-only installation and readback, both Manager profiles preserved, installed Wayland popup verification and read-only discovery with one bounded local address check.",
-      "Published Preview 6 with a two-step enrollment, private-route picker correction and visible validation messages. Exact package and public downloads verified."
+      "Published Preview 6 with a two-step enrollment, private-route picker correction and visible validation messages. Exact package and public downloads verified.",
+      "Verified the owner-approved Preview 6 laptop installation, preserved both Manager profiles and recovery records, and opened Devices. The installed wizard passed a save-and-close fixture."
     ],
     "component_status": [
       {
@@ -243,6 +243,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Installed Preview 6 enrollment at 720×600 and 150% scaling",
+        "total": 1,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
       {
         "scope": "Preview 6 Qt Manager and device integration",
         "total": 62,
@@ -1067,14 +1074,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 5 laptop installation and bounded discovery qualification completed under owner approval. Additional Pi or account operations require explicit scope.",
+      "Preview 6 laptop installation completed under owner approval. Separate approval remains required for Pi or account operations.",
       "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "After local administrator authentication, confirm the installed Preview 6 file inventory, preserve device settings and open Manager.",
-    "suggested_owner_prompt": "I entered the laptop password. Verify Preview 6 and open Manager so I can test it.",
+    "next_action": "Use Preview 6 on the laptop and continue the authorized graphical Filen backend work in disposable environments.",
+    "suggested_owner_prompt": "Continue the approved Filen graphical setup work using synthetic credentials.",
     "pi_modified": false,
-    "pi_activity": "Laptop package validation, read-only local and Tailscale listing, and a single probe to the known test address. Pi configuration and accounts were unchanged.",
+    "pi_activity": "Preview 6 installation, verification and enrollment fixture ran on the laptop. The fixture used synthetic device data.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -6954,7 +6961,17 @@
         "verified_files": 230,
         "preserved_payload_files": 47,
         "public_client_components_verified": 2,
-        "laptop_installation": "Administrator authentication pending at report preparation"
+        "laptop_installation": {
+          "verified_at": "2026-12-12T21:11:27Z",
+          "verified_package_version": "0.7.0~rc6",
+          "verified_files": 230,
+          "preserved_manager_profiles": 2,
+          "open_page": "Devices",
+          "qt_theme": "FluentWinUI3",
+          "installation_exit_status": 0,
+          "installed_enrollment_fixture_passed": true,
+          "remote_operations_performed": false
+        }
       }
     }
   },

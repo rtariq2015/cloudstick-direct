@@ -62,3 +62,7 @@ Preview 6 moves **Save device** onto the identity verification step. The connect
 All 24 Qt Manager and 38 device integration cases passed. Two focused Manager cases and the rendered wizard passed at 150% scaling. The exact Debian package verified 230 files, safe root ownership and modes, inert control files, and 47 unchanged Pi payload files. The public client downloaded and verified both release components. The focused release and desktop update suite passed 11 tests with two optional skips. A separate older packaging suite reproduced the same five fixture failures on the Preview 5 baseline. The exact package inventory fixture passed independently.
 
 The independent review accepted the scoped application and visual changes at commit `0e715fa5036b4ee53be95cb186834f0c34e91b83`. It matched all seven supplied hashes and inspected the inert package filesystem. Full inventory and package controls were verified separately. The normal administrator prompt is required for the personally requested laptop upgrade. No Pi or account changes were performed.
+
+### Preview 6 installed laptop check
+
+After local administrator authentication, all 230 installed package files matched the reviewed preview. Both existing Manager profiles and their recovery records were preserved. The actual application opened to Devices. A disposable fixture using the installed Fluent QML rejected an incomplete identity and saved and closed after confirmation. The fixture used synthetic device data at 720×600 with 150% scaling.
