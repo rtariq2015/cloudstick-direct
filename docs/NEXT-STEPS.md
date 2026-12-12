@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-12T23:18:01Z — Preview 7 is installed and ready to try
+
+Open **CloudStick Direct Manager** from the app menu. Use **Devices → Add device** to try **Connect and save**. An existing verified device can reuse its saved identity. [Installed laptop check](UI-STABILIZATION.md#preview-7-installed-laptop-check)
+
 ## 2026-12-12T21:29:45Z — Preview 7 ready for laptop qualification
 
 The published Preview 7 build uses **Connect and save** and reuses existing device entries. Preview 6 remains installed on the laptop until a separate Preview 7 installation is approved. [Preview 7 qualification](UI-STABILIZATION.md#preview-7-connect-and-save)

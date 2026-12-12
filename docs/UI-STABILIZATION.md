@@ -74,3 +74,7 @@ Enter the Pi’s local address, optional Tailscale address and SSH username, the
 Validation covered 26 Qt Manager cases, six Fluent cases, 36 focused enrollment, routing and password cases, and four extracted-package Qt cases at 150% scaling. In a disposable real SSH fixture, the new flow read the host key, performed one password authentication, ran the fixed identity check and saved the verified device. The installed-package validator matched 230 files and 47 unchanged Pi payload files. Both public download components verified.
 
 The independent review accepted the trust boundary and interaction, then cleared a reported saved-route concern after schema inspection and an extracted-package fixture. The fixture confirmed the existing device stayed registered once and used its saved Tailscale route. The laptop remains on Preview 6. Preview 7 local deployment and real-device testing of the revised enrollment await separate authorization. [Preview 7 release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.7)
+
+### Preview 7 installed laptop check
+
+After local administrator authentication, all 230 files matched the published package and both saved Manager profiles and their recovery records were preserved. Manager opened to Add device with Connect and save visible. Four checks against the installed Qt code passed for independent identity verification, reuse of existing records, cancellation and the Tailscale picker. Those tests used disposable device data at 150% scaling.

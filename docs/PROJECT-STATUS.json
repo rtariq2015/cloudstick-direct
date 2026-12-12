@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T21:29:45Z",
+  "updated_at": "2026-12-12T23:18:01Z",
   "development": {
-    "milestone": "Preview 7 Connect and save published",
-    "overall_status": "Preview 7 combines connection and registration after verified SSH sign-in. Local and Tailscale entry, the native password prompt and existing device reuse passed disposal and package checks. Preview 6 remains installed on the laptop.",
+    "milestone": "Preview 7 installed and verified on the laptop",
+    "overall_status": "Preview 7 is installed and opened to Add device. Both existing Manager profiles and recovery records were preserved. Four installed-package Qt checks passed using disposable device data.",
     "source_version": {
       "git_sha": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "sha_semantics": "Published Preview 7 source. The laptop is still on the verified Preview 6 package.",
+      "sha_semantics": "Exact published Preview 7 source, matching the package verified on the laptop.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
@@ -125,7 +125,8 @@
       "Exact Preview 5 laptop-only installation and readback, both Manager profiles preserved, installed Wayland popup verification and read-only discovery with one bounded local address check.",
       "Published Preview 6 with a two-step enrollment, private-route picker correction and visible validation messages. Exact package and public downloads verified.",
       "Verified the owner-approved Preview 6 laptop installation, preserved both Manager profiles and recovery records, and opened Devices. The installed wizard passed a save-and-close fixture.",
-      "Published Preview 7 Add device rework with Connect and save, independently verified first connection, and reuse of an existing saved device. Public downloads passed."
+      "Published Preview 7 Add device rework with Connect and save, independently verified first connection, and reuse of an existing saved device. Public downloads passed.",
+      "Verified owner-approved Preview 7 laptop installation and opened Add device. Both Manager profiles were preserved and installed-package enrollment checks passed."
     ],
     "component_status": [
       {
@@ -244,6 +245,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Installed Preview 7 enrollment at 150% scaling",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0
+      },
       {
         "scope": "Preview 7 Qt Manager and independently run Fluent cases",
         "total": 32,
@@ -1101,14 +1109,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 7 laptop deployment and real-device enrollment require separate explicit authorization. Preview 6 laptop deployment is complete.",
+      "Preview 7 laptop deployment completed under owner approval. Real Pi and account operations are separately scoped.",
       "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
       "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
     ],
-    "next_action": "Verify the published Preview 7 experience on the laptop after separate installation authorization.",
-    "suggested_owner_prompt": "I approve installing the reviewed Preview 7 on my laptop and opening Manager so I can test Add device.",
+    "next_action": "Use Preview 7 to test Add device on the laptop. Keep any live device sign-in explicit.",
+    "suggested_owner_prompt": "I tested Preview 7 Add device and can share what Manager displayed.",
     "pi_modified": false,
-    "pi_activity": "Preview 7 ran synthetic enrollment and disposable loopback SSH tests. No Raspberry Pi settings or accounts were changed.",
+    "pi_activity": "The Preview 7 upgrade and verification ran on the laptop only. Installed tests used temporary device data.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -7013,7 +7021,17 @@
         "public_client_components_verified": 2,
         "real_ssh_disposable_fixture": true,
         "existing_saved_route_extracted_fixture": true,
-        "laptop_installation": "Preview 6 still installed"
+        "laptop_installation": {
+          "verified_at": "2026-12-12T23:18:01Z",
+          "verified_package_version": "0.7.0~rc7",
+          "verified_files": 230,
+          "preserved_manager_profiles": 2,
+          "device_enrollment_dialog_opened": true,
+          "qt_theme": "FluentWinUI3",
+          "installation_exit_status": 0,
+          "installed_enrollment_fixtures_passed": 4,
+          "remote_operations_performed": false
+        }
       }
     }
   },
