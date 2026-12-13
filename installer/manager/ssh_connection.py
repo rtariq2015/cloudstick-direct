@@ -10,6 +10,7 @@ import ipaddress
 import json
 import re
 import subprocess
+from ssh_auth import ProbeOutputLimit, run_bounded_probe
 import time
 from dataclasses import dataclass
 
@@ -209,7 +210,7 @@ def validate_identity(data):
     }
 
 
-def inspect_device(device, known_hosts=None, *, password_session=None):
+def inspect_device(device, known_hosts=None, *, password_session=None, agent=None):
     if password_session is None:
         arguments = ssh_arguments(device, known_hosts=known_hosts)
     else:
@@ -217,17 +218,13 @@ def inspect_device(device, known_hosts=None, *, password_session=None):
         arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
-        result = (subprocess.run if password_session is None else password_session.run)(
-            arguments + [IDENTITY_COMMAND],
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=25,
-            check=False,
-            shell=False,
-        )
+        command = arguments + [IDENTITY_COMMAND]
+        if password_session is None:
+            result = run_bounded_probe(command, timeout=25, output_limit=8192, agent=agent)
+        else:
+            result = password_session.run(command, timeout=25, output_limit=8192)
+    except ProbeOutputLimit:
+        return {"status": "INVALID_REMOTE_RESPONSE", "connected": False}
 
     except subprocess.TimeoutExpired:
         return {
@@ -263,7 +260,7 @@ def inspect_device(device, known_hosts=None, *, password_session=None):
             json.loads(result.stdout)
         )
 
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError):
         return {
             "connected": False,
             "status": "INVALID_REMOTE_RESPONSE",

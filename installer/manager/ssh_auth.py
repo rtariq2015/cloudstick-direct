@@ -49,7 +49,7 @@ def kill_group(process):
 
 
 class ProbeOutputLimit(ValueError):
-    """A fixed read-only probe exceeded its allowed output."""
+    """A fixed SSH command exceeded its allowed output."""
 
 
 def bounded_probe_output(process, timeout, limit):
@@ -78,8 +78,14 @@ def bounded_probe_output(process, timeout, limit):
             streams[process.stderr].decode("utf-8", "replace"))
 
 
-def run_bounded_probe(arguments, *, timeout, output_limit):
-    with subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+def run_bounded_probe(arguments, *, timeout, output_limit, stdin=subprocess.DEVNULL, agent=None):
+    """Stream an optional open package descriptor. Never buffer the input."""
+    env = None
+    if agent is not None:
+        if not isinstance(agent, str) or not agent.startswith('/') or not agent.isprintable():
+            raise ValueError("Invalid SSH agent")
+        env = {"SSH_AUTH_SOCK": agent, "PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"}
+    with subprocess.Popen(arguments, stdin=stdin, stdout=subprocess.PIPE, env=env,
                           stderr=subprocess.PIPE, start_new_session=True, shell=False) as process:
         try:
             stdout, stderr = bounded_probe_output(process, timeout, output_limit)
@@ -103,7 +109,7 @@ class PasswordSession:
             if self.process is not None:
                 kill_group(self.process)
 
-    def run(self, arguments, *, timeout, output_limit=None, **kwargs):
+    def run(self, arguments, *, timeout, output_limit=16384):
         env = password_environment(self.theme)
         deadline = time.monotonic() + timeout + PROMPT_SECONDS
         with self.lock:
@@ -119,10 +125,7 @@ class PasswordSession:
             self.process = process
         try:
             left = max(0, deadline - time.monotonic())
-            if output_limit is None:
-                stdout, stderr = process.communicate(timeout=left)
-            else:
-                stdout, stderr = bounded_probe_output(process, left, output_limit)
+            stdout, stderr = bounded_probe_output(process, left, output_limit)
             if process.returncode < 0:
                 # Helper cancellation kills this owned ssh before it can send an
                 # empty response. Surface only a fixed authentication failure.

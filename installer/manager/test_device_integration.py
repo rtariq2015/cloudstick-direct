@@ -214,7 +214,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
         return subprocess.CompletedProcess(argv, 0, json.dumps(data), "")
 
     def test_connection_uses_temporary_pinned_file_deleted_after(self):
-        with patch("subprocess.run", side_effect=self.response):
+        with patch("ssh_connection.run_bounded_probe", side_effect=self.response):
             report = self.routes.inspect("Synthetic", inspect_device)
         self.assertTrue(report["connected"])
         trust = Path(next(a.split("=", 1)[1] for a in self.commands[0] if a.startswith("UserKnownHostsFile=")))
@@ -222,7 +222,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
 
     def test_real_compatibility_and_monitor_dispatch(self):
         from dashboard import read_device
-        with (patch("subprocess.run", side_effect=self.response),
+        with (patch("compatibility.run_bounded_probe", side_effect=self.response),
               patch("system_monitor.run_bounded_probe", side_effect=self.response)):
             report = self.routes.inspect("Synthetic", compatibility.inspect_remote)
             monitor = read_device(self.routes, "Synthetic", "tailscale")
@@ -235,7 +235,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
     def test_auth_and_identity_never_fallback(self):
         for stderr, status in (("Permission denied", "AUTHENTICATION_REQUIRED"),
                                ("Host key verification failed", "HOST_IDENTITY_REJECTED")):
-            with self.subTest(status=status), patch("subprocess.run", return_value=subprocess.CompletedProcess([], 255, "", stderr)) as run:
+            with self.subTest(status=status), patch("ssh_connection.run_bounded_probe", return_value=subprocess.CompletedProcess([], 255, "", stderr)) as run:
                 result = self.routes.inspect("Synthetic", inspect_device)
                 self.assertEqual(result["status"], status)
                 run.assert_called_once()
@@ -246,7 +246,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
                 self.response(argv, **kwargs)  # also verify local pin
                 return subprocess.CompletedProcess(argv, 255, "", "Connection refused")
             return self.response(argv, **kwargs)
-        with patch("subprocess.run", side_effect=dispatch):
+        with patch("ssh_connection.run_bounded_probe", side_effect=dispatch):
             result = self.routes.inspect("Synthetic", inspect_device)
         self.assertEqual(result["connection_route"], "tailscale")
         self.assertEqual(len(result["connection_attempts"]), 2)
@@ -255,7 +255,7 @@ class BackendIntegrationTests(StorageFixture, unittest.TestCase):
         for state, status in (("UNKNOWN", "INVENTORY_REVIEW_REQUIRED"), ("PRESENT", "EXISTING_INSTALLATION_REVIEW")):
             data = compatibility_fixture()
             data["installation_paths"][0] = state
-            with self.subTest(state=state), patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, json.dumps(data), "")):
+            with self.subTest(state=state), patch("compatibility.run_bounded_probe", return_value=subprocess.CompletedProcess([], 0, json.dumps(data), "")):
                 result = self.routes.inspect("Synthetic", compatibility.inspect_remote)
             self.assertEqual(result["status"], status)
             self.assertFalse(result["installation_authorized"])
@@ -442,13 +442,13 @@ class DevicesTkTests(StorageFixture, unittest.TestCase):
     def test_real_pinned_connection_and_compatibility_rendered(self):
         self.enroll()
         self.select()
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, json.dumps(IDENTITY), "")):
+        with patch("ssh_connection.run_bounded_probe", return_value=subprocess.CompletedProcess([], 0, json.dumps(IDENTITY), "")):
             self.page.buttons[0].invoke()
             self.pump()
         self.assertIn("Raspberry Pi Zero 2 W", self.page.result.get())
         self.assertIn("manager receipt", self.page.result.get())
         self.assertIn("not live", self.page.tree.item("Synthetic", "values")[1])
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, json.dumps(compatibility_fixture()), "")):
+        with patch("compatibility.run_bounded_probe", return_value=subprocess.CompletedProcess([], 0, json.dumps(compatibility_fixture()), "")):
             self.page.buttons[1].invoke()
             self.pump()
         text = self.page.result.get()
@@ -591,7 +591,7 @@ class DevicesTkTests(StorageFixture, unittest.TestCase):
         self.app.close()
         self.assertNotIn(poll, self.root.tk.call("after", "info"))
         # The queued bounded worker may finish after closure; no Tk delivery.
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, json.dumps(IDENTITY), "")):
+        with patch("ssh_connection.run_bounded_probe", return_value=subprocess.CompletedProcess([], 0, json.dumps(IDENTITY), "")):
             run()
         self.app.poll()
         self.assertTrue(self.app.closed)

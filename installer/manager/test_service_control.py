@@ -42,7 +42,7 @@ class ServiceTests(unittest.TestCase):
                 control.validate_action(control.WEBSITE,action)
 
     def test_explicit_approval(self):
-        with patch("service_control.subprocess.run") as run:
+        with patch("service_control.run_bounded_probe") as run:
             with self.assertRaises(ConnectionBlocked):
                 self.restart(approved=False)
             run.assert_not_called()
@@ -53,7 +53,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_verified_website_result(self):
         response={"status":"WEBSITE_RESTART_VERIFIED","restart_requested":True}
-        with patch("service_control.subprocess.run",return_value=subprocess.CompletedProcess(
+        with patch("service_control.run_bounded_probe",return_value=subprocess.CompletedProcess(
             [],0,json.dumps(response),"")) as run:
             self.assertEqual(self.restart(),response)
             args=run.call_args.args[0]
@@ -85,11 +85,11 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(len(argv.elts), 2)
             self.assertIsInstance(argv.elts[1], ast.Starred)
             self.assertEqual(argv.elts[1].value.id, "args")
-            self.assertFalse(run.call_args.kwargs["shell"])
+            self.assertEqual(run.call_args.kwargs["output_limit"], 2048)
 
     def test_approved_manager_context_and_agent_are_required_without_fallback(self):
         context = control.identity_context(self.routes.registry, self.routes, "Test", "local")
-        with patch("service_control.subprocess.run") as run:
+        with patch("service_control.run_bounded_probe") as run:
             with self.assertRaises(ConnectionBlocked):
                 control.restart_website(self.routes, "Test", mode="local", approved=True, context=context)
             with self.assertRaises(ConnectionBlocked):
@@ -106,19 +106,19 @@ class ServiceTests(unittest.TestCase):
 
     def test_permission_failure_not_retried(self):
         response={"status":"RESTART_NOT_CONFIRMED","restart_requested":True}
-        with patch("service_control.subprocess.run",return_value=subprocess.CompletedProcess(
+        with patch("service_control.run_bounded_probe",return_value=subprocess.CompletedProcess(
             [],0,json.dumps(response),"")) as run:
             self.assertEqual(self.restart(),response)
             run.assert_called_once()
 
     def test_disconnect_ambiguous_no_retry(self):
-        with patch("service_control.subprocess.run",side_effect=subprocess.TimeoutExpired(
+        with patch("service_control.run_bounded_probe",side_effect=subprocess.TimeoutExpired(
             "ssh",210)) as run:
             self.assertEqual(self.restart()["status"],"RESTART_OUTCOME_UNKNOWN")
             run.assert_called_once()
 
     def test_invalid_remote_result(self):
-        with patch("service_control.subprocess.run",return_value=subprocess.CompletedProcess(
+        with patch("service_control.run_bounded_probe",return_value=subprocess.CompletedProcess(
             [],0,'{"status":"WEBSITE_RESTART_VERIFIED","restart_requested":false}',"")):
             self.assertEqual(self.restart()["status"],"RESTART_OUTCOME_UNKNOWN")
 

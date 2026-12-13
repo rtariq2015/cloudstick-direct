@@ -150,7 +150,7 @@ class TestCompatibility(unittest.TestCase):
 
     def test_trust_required(self):
         with patch.object(
-            compat.subprocess, "run"
+            compat, "run_bounded_probe"
         ) as run:
             with self.assertRaises(ValueError):
                 compat.inspect_remote(
@@ -169,8 +169,7 @@ class TestCompatibility(unittest.TestCase):
         )
 
         with patch.object(
-            compat.subprocess,
-            "run",
+            compat, "run_bounded_probe",
             return_value=response,
         ) as run:
             result = compat.inspect_remote(
@@ -184,9 +183,7 @@ class TestCompatibility(unittest.TestCase):
             "PRELIMINARY_COMPATIBLE",
         )
 
-        self.assertFalse(
-            run.call_args.kwargs["shell"]
-        )
+        self.assertEqual(run.call_args.kwargs["output_limit"], 16384)
 
         self.assertFalse(
             result["changes_performed"]
@@ -194,8 +191,7 @@ class TestCompatibility(unittest.TestCase):
 
     def test_remote_timeout(self):
         with patch.object(
-            compat.subprocess,
-            "run",
+            compat, "run_bounded_probe",
             side_effect=subprocess.TimeoutExpired(
                 "ssh", 30
             ),

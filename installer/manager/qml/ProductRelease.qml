@@ -78,7 +78,7 @@ ColumnLayout {
                     onClicked: { approval.identity = panel.state.approvalIdentity; approval.version = panel.state.availableVersion; approval.open() }
                 }
                 Ui.Button { theme: panel.theme; text: "Verify update and restart"; emphasis: true; visible: panel.state.installing && !panel.state.busy; onClicked: updates.verifyAndRestart() }
-                Ui.Button { theme: panel.theme; text: "Retry launch"; emphasis: true; visible: panel.state.relaunchPending; onClicked: updates.verifyAndRestart() }
+                Ui.Button { objectName: "retryVerifiedLaunch"; theme: panel.theme; text: "Retry launch"; emphasis: true; visible: panel.state.relaunchPending; onClicked: updates.verifyAndRestart() }
                 Ui.Button { theme: panel.theme; text: "Check current update status"; emphasis: true; visible: panel.state.recovery && !panel.state.installing && !panel.state.relaunchPending; enabled: !panel.state.busy; onClicked: updates.reviewRecovery() }
                 Ui.Button { theme: panel.theme; text: "Open recovery folder"; visible: panel.state.recovery && !panel.state.installing; onClicked: updates.openRecoveryFolder() }
                 BusyIndicator { running: panel.state.busy; visible: running; width: 32; height: 32 }

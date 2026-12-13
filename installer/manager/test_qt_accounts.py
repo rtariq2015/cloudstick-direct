@@ -384,6 +384,55 @@ class AccountTests(base.unittest.TestCase):
         self.enroll('Other', 2, 'second.invalid')
         self.assertFalse(self.a.website)
 
+    def test_deadline_with_queued_noise_and_late_result(self):
+        self.start()
+        self.feed('filen-destination','/Saved')
+        self.feed('filen-review', TOKEN + ' pause-offline')
+        self.a.submit('approve')
+        with patch('qt_accounts.time.monotonic', return_value=self.a.deadline):
+            for data in (b'noise', b'noise', event('filen-result','paused')):
+                self.session.data = SimpleNamespace(data=data, sequence=1)
+                self.a.poll()
+                self.assertEqual(self.a.phase, 'error')
+                self.assertIn('outcome is unknown', self.a.message)
+                self.assertIsNone(self.session.data)
+                self.assertTrue(self.session.done)
+            self.a.poll()
+        self.assertFalse(self.a.busy)
+        self.assertFalse(self.a.state['result'])
+
+    def test_deadline_at_prompt_blocks_late_approval(self):
+        self.start()
+        self.feed('filen-login', TOKEN + ' expired')
+        with patch('qt_accounts.time.monotonic', return_value=self.a.deadline + 1):
+            self.a.submit('approve')
+        self.assertFalse(self.session.sent)
+        self.assertTrue(self.session.done)
+        self.assertIn('timed out', self.a.message)
+        self.assertNotIn('outcome is unknown', self.a.message)
+
+    def test_preparation_timeout_cancel_and_late_worker_isolation(self):
+        with patch('qt_accounts.threading.Thread') as worker:
+            self.a.start('guide-filen')
+            old = self.a.pending
+            old_work = worker.call_args.kwargs['target']
+            with patch('qt_accounts.time.monotonic', return_value=self.a.deadline):
+                self.a.poll()
+            self.assertFalse(self.a.busy)
+            self.assertTrue(self.a.route_plan.cancelled.is_set())
+            self.a.start('guide-check')
+            old_work()
+            self.assertFalse(old.empty())
+            self.a.poll()
+            self.assertTrue(self.a.busy)
+            self.assertIsNone(self.a.session)
+            self.a.cancel()
+            self.assertFalse(self.a.busy)
+            self.assertTrue(self.a.route_plan.cancelled.is_set())
+            worker.call_args.kwargs['target']()
+            self.a.poll()
+            self.assertIsNone(self.a.session)
+
     def test_interruption_and_late_prompt(self):
         self.start()
         self.feed('filen-login', TOKEN + ' new')

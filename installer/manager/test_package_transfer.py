@@ -364,8 +364,7 @@ class TestPackageTransfer(unittest.TestCase):
         )
 
         with patch.object(
-            transfer.subprocess,
-            "run",
+            transfer, "run_bounded_probe",
             return_value=fake_result,
         ) as run:
 
@@ -395,9 +394,7 @@ class TestPackageTransfer(unittest.TestCase):
             arguments,
         )
 
-        self.assertFalse(
-            run.call_args.kwargs["shell"]
-        )
+        self.assertEqual(run.call_args.kwargs["output_limit"], 8192)
 
         self.assertEqual(
             result["status"],

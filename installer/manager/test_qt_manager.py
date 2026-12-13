@@ -772,6 +772,28 @@ class QtManagerTests(unittest.TestCase):
         self.assertIsNone(self.bridge.report)
         self.assertEqual(self.bridge.private_address, "100.64.0.9")
 
+    def test_verified_launch_failure_can_retry_and_close_window(self):
+        import desktop_update
+        c = self.bridge.update_controller
+        c.installing = c.recovery = True
+        c.expected, c.preserved = object(), {}
+        c.claim.write_bytes(b'synthetic')
+        c.changed.emit()
+        QTest.qWait(50)
+        self.assertEqual(self.window.property('selectedPage'), 'Updates')
+        self.assertFalse(self.window.close())
+        with (patch.object(desktop_update, 'verify_installed'),
+              patch.object(desktop_update, 'restart_manager', side_effect=OSError()) as launch):
+            c.verifyAndRestart()
+            QTest.qWait(50)
+            retry = self.item('retryVerifiedLaunch')
+            self.assertTrue(retry.isVisible() and retry.isEnabled())
+            retry.forceActiveFocus()
+            QTest.keyClick(self.window, Qt.Key_Space)
+            self.assertEqual(launch.call_count, 2)
+        self.assertTrue(self.window.close())
+        self.assertEqual(c.completed_claim.read_bytes(), b'synthetic')
+
     def test_close_cancels_session_and_drops_completion(self):
         self.enroll()
         self.bridge.setAuthentication(PASSWORD)

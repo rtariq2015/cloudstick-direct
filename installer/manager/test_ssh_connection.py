@@ -90,8 +90,7 @@ class TestSSHConnection(unittest.TestCase):
         }
 
         with patch.object(
-            ssh.subprocess,
-            "run",
+            ssh, "run_bounded_probe",
             return_value=self.result(
                 0, json.dumps(identity)
             ),
@@ -109,9 +108,7 @@ class TestSSHConnection(unittest.TestCase):
         self.assertFalse(
             report["changes_performed"]
         )
-        self.assertFalse(
-            run.call_args.kwargs["shell"]
-        )
+        self.assertEqual(run.call_args.kwargs["output_limit"], 8192)
 
     def test_wrong_hardware(self):
         data = {
@@ -128,8 +125,7 @@ class TestSSHConnection(unittest.TestCase):
 
     def test_invalid_response(self):
         with patch.object(
-            ssh.subprocess,
-            "run",
+            ssh, "run_bounded_probe",
             return_value=self.result(
                 0, "invalid JSON"
             ),
@@ -146,8 +142,7 @@ class TestSSHConnection(unittest.TestCase):
 
     def test_connection_timeout(self):
         with patch.object(
-            ssh.subprocess,
-            "run",
+            ssh, "run_bounded_probe",
             side_effect=subprocess.TimeoutExpired(
                 "ssh", 25
             ),
@@ -163,8 +158,7 @@ class TestSSHConnection(unittest.TestCase):
 
     def test_authentication_error(self):
         with patch.object(
-            ssh.subprocess,
-            "run",
+            ssh, "run_bounded_probe",
             return_value=self.result(
                 255,
                 stderr="Permission denied",
@@ -181,8 +175,7 @@ class TestSSHConnection(unittest.TestCase):
 
     def test_changed_host_key(self):
         with patch.object(
-            ssh.subprocess,
-            "run",
+            ssh, "run_bounded_probe",
             return_value=self.result(
                 255,
                 stderr=(

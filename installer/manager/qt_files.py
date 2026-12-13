@@ -223,9 +223,23 @@ class FilesController(QObject):
 
             def create():
                 try:
-                    resolved = plan.resolve() if plan else route
+                    resolver = self.agent_resolver
+                    if plan and authentication == KEY and resolver:
+                        agent = resolver()
+                        if not agent:
+                            raise RuntimeError('Saved sign-in key unavailable')
+                        resolved = plan.resolve(agent)
+                        # The session revalidates this exact selection before connecting.
+                        first = [agent]
+
+                        def frozen_resolver():
+                            return first.pop() if first else self.agent_resolver()
+
+                        resolver = frozen_resolver
+                    else:
+                        resolved = plan.resolve() if plan else route
                     owner = self.factory(self.routes, name, mode=resolved, authentication=authentication,
-                                         approved=True, agent_resolver=self.agent_resolver, theme=theme)
+                                         approved=True, agent_resolver=resolver, theme=theme)
                     with self.creation_lock:
                         closed = self.closed
                         if not closed:

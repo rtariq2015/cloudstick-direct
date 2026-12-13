@@ -177,7 +177,7 @@ class Accounts(QObject):
         self.name = self.message = self.identity = self.destination = self.challenge = ''
         self.url = self.website = self.expected_site = self.result = self.action = ''
         self.admin_sent = False
-        self.running_checked = self.repair_paused = False
+        self.running_checked = self.repair_paused = self.change_requested = False
         self.options = []
         self.buffer = bytearray()
         self.skip = False
@@ -239,7 +239,7 @@ class Accounts(QObject):
             try:
                 local = discovery.discover_tailscale()['status'] if action == 'guide-private' else ''
                 agent = resolver() if resolver else None
-                route = plan.resolve() if agent or plan.password else ''
+                route = plan.resolve(agent) if agent or plan.password else ''
                 pending.put((True, local, agent, route))
             except Exception:
                 pending.put((False, '', None, ''))
@@ -249,10 +249,6 @@ class Accounts(QObject):
     def begin(self, ready, local, agent, route):
         if local:
             self.local = LOCAL.get(local, 'Cannot check Tailscale here. Open it and check your sign-in.')
-        if self.phase == 'error':
-            self.busy = False
-            self.changed.emit()
-            return
         if not ready:
             self.fail('Could not verify a connection. Check the saved device, network and sign-in in Devices.')
             return
@@ -272,11 +268,23 @@ class Accounts(QObject):
             self.session = self.factory(self.manager.routes, self.name, mode=self.mode, approved=True,
                 authentication=self.auth, theme=self.manager.theme, purpose=self.action,
                 agent_resolver=revalidate if agent else None)
+            if self.expired():
+                return
             if not self.same_device() or not self.session.start():
                 self.fail(ERRORS['unknown'])
         except LOCAL_ERRORS + (RuntimeError,):
             self.fail(ERRORS['unknown'])
         self.changed.emit()
+
+    def expired(self):
+        if self.busy and self.phase != 'error' and time.monotonic() >= self.deadline:
+            message = 'This check timed out. Check the current settings to continue.'
+            if self.change_requested:
+                message = ('Setup timed out. The outcome is unknown. '
+                           'Check the current settings before making another change.')
+            self.fail(message)
+            return True
+        return False
 
     def fail(self, message):
         self.url = self.challenge = self.website = self.result = ''
@@ -289,6 +297,8 @@ class Accounts(QObject):
         elif self.repair_paused:
             message += ' Backup was paused at the last check. Check its status before continuing.'
         self.phase, self.message = 'error', message
+        if self.route_plan:
+            self.route_plan.cancel()
         if self.session:
             self.session.close()
         else:
@@ -297,12 +307,10 @@ class Accounts(QObject):
 
     @Slot()
     def cancel(self):
-        if not self.busy:
+        if not self.busy or self.phase == 'error':
             return
         if self.session is None:
-            self.route_plan.cancel()
-            self.phase, self.message = 'error', 'Connection check cancelled.'
-            self.changed.emit()
+            self.fail('Connection check cancelled.')
             return
         self.fail('Stopped waiting. A change may already have happened. Check the current settings to continue.')
 
@@ -403,7 +411,7 @@ class Accounts(QObject):
 
     @Slot(str)
     def submit(self, value):
-        if not self.session or not self.challenge or self.session.wait(0):
+        if self.expired() or not self.session or not self.challenge or self.session.wait(0):
             return
         if not self.same_device():
             self.fail(ERRORS['changed'])
@@ -429,13 +437,15 @@ class Accounts(QObject):
         self.phase = transitions[phase]
         if phase == 'administrator':
             self.admin_sent = True
+        elif phase not in FIELDS:
+            self.change_requested = True
         if not self.session.send(token.encode() + b' ' + value.encode() + b'\n'):
             self.fail(ERRORS['unknown'])
         self.changed.emit()
 
     @Slot()
     def openLogin(self):
-        if self.url and self.phase == 'browser' and self.same_device() and not self.session.wait(0):
+        if not self.expired() and self.url and self.phase == 'browser' and self.same_device() and not self.session.wait(0):
             if QDesktopServices.openUrl(QUrl(self.url)):
                 self.url = ''
                 self.message = 'Finish signing in in your browser. Manager will check the CloudStick automatically.'
@@ -486,6 +496,10 @@ class Accounts(QObject):
             self.changed.emit()
         if not self.busy:
             return
+        # Enforce the total deadline before preparation, queued data or exit.
+        # Keep draining and acknowledging a closing session without accepting events.
+        if self.expired() and self.session is None:
+            return
         if self.session is None:
             try:
                 self.begin(*self.pending.get_nowait())
@@ -526,5 +540,3 @@ class Accounts(QObject):
                 self.changed.emit()
             else:
                 self.fail(ERRORS['unknown'])
-        elif time.monotonic() > self.deadline and self.phase != 'error':
-            self.fail(ERRORS['timeout'])

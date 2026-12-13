@@ -7,6 +7,7 @@ after dispatch is ambiguous and is never automatically retried.
 """
 import shlex
 import subprocess
+from ssh_auth import run_bounded_probe
 from device_integration import identity_context
 from device_registry import fingerprint
 from ssh_connection import ssh_arguments, ConnectionBlocked, classify_error
@@ -115,11 +116,7 @@ def restart_website(routes, name, *, mode, approved, context=None, agent=None):
                                  "-o", "PubkeyAuthentication=yes", "-o", "PreferredAuthentications=publickey"]
         command = "/usr/bin/python3 -I -B -c " + shlex.quote(REMOTE)
         try:
-            result = subprocess.run(
-                args + [command], stdin=subprocess.DEVNULL,
-                capture_output=True, text=True, timeout=210,
-                shell=False, check=False,
-            )
+            result = run_bounded_probe(args + [command], timeout=210, output_limit=2048)
             if result.returncode != 0:
                 return {"status":"RESTART_OUTCOME_UNKNOWN",
                         "transport_status":classify_error(result.stderr)}
@@ -139,7 +136,7 @@ def restart_website(routes, name, *, mode, approved, context=None, agent=None):
                     or data["restart_requested"] is not expected[data["status"]]):
                 raise ValueError()
             return data
-        except (OSError, subprocess.TimeoutExpired, ValueError, TypeError):
+        except (OSError, subprocess.TimeoutExpired, ValueError, TypeError, RecursionError):
             return {"status":"RESTART_OUTCOME_UNKNOWN"}
 
     return routes.registry.inspect_with_endpoint(

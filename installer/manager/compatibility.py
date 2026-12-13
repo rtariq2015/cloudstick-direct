@@ -8,6 +8,7 @@ Never authorizes installation.
 import json
 import shlex
 import subprocess
+from ssh_auth import ProbeOutputLimit, run_bounded_probe
 
 from ssh_connection import ssh_arguments, classify_error
 
@@ -275,17 +276,10 @@ def inspect_remote(device, known_hosts, *, password_session=None):
         arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
-        result = (subprocess.run if password_session is None else password_session.run)(
-            arguments + [command],
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=30,
-            check=False,
-            shell=False,
-        )
+        run = run_bounded_probe if password_session is None else password_session.run
+        result = run(arguments + [command], timeout=30, output_limit=16384)
+    except ProbeOutputLimit:
+        return {"status": "INVALID_REMOTE_RESPONSE", "installation_authorized": False}
 
     except subprocess.TimeoutExpired:
         return {
@@ -317,7 +311,7 @@ def inspect_remote(device, known_hosts, *, password_session=None):
             json.loads(result.stdout)
         )
 
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError):
         return {
             "status": "INVALID_REMOTE_RESPONSE",
             "installation_authorized": False,

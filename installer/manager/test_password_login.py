@@ -123,6 +123,7 @@ class PasswordContracts(unittest.TestCase):
                 self.assertIn("PreferredAuthentications=password", args)
                 self.assertIn("/usr/bin/python3 -I -B -c", args[-1])
                 self.assertEqual(session.run.call_args.kwargs["timeout"], timeout)
+                self.assertEqual(session.run.call_args.kwargs["output_limit"], 8192 if timeout == 25 else 16384)
 
     def test_timeout_wrong_password_host_failure_no_error_echo(self):
         for outcome, status in ((subprocess.TimeoutExpired("synthetic", 1), "CONNECTION_TIMEOUT"),
@@ -152,7 +153,7 @@ class PasswordContracts(unittest.TestCase):
 
     def test_killed_password_ssh_is_auth_failure_not_route_fallback(self):
         process = Mock(pid=1234, returncode=-9)
-        process.communicate.return_value = ("", "")
+        self.enterContext(patch.object(auth, "bounded_probe_output", return_value=("", "")))
         with patch.object(auth, "password_environment", return_value={}), patch.object(auth.subprocess, "Popen", return_value=process), patch.object(auth.os, "killpg"):
             report = ssh.inspect_device(ssh.Device("synthetic.invalid"), TRUST, password_session=auth.PasswordSession())
         self.assertEqual(report["status"], "AUTHENTICATION_REQUIRED")
@@ -193,10 +194,11 @@ class PasswordContracts(unittest.TestCase):
     def test_cleanup_success_failure_timeout_and_cancel(self):
         for outcome in (("bounded-output", ""), subprocess.TimeoutExpired("ssh", 1)):
             process = Mock(pid=1234, returncode=0)
+            collect = self.enterContext(patch.object(auth, "bounded_probe_output"))
             if isinstance(outcome, Exception):
-                process.communicate.side_effect = outcome
+                collect.side_effect = outcome
             else:
-                process.communicate.return_value = outcome
+                collect.return_value = outcome
             with patch.object(auth, "password_environment", return_value={"DISPLAY": ":1"}), patch.object(auth.subprocess, "Popen", return_value=process) as popen, patch.object(auth.os, "killpg") as kill:
                 session = auth.PasswordSession()
                 if isinstance(outcome, Exception):
@@ -207,7 +209,7 @@ class PasswordContracts(unittest.TestCase):
                     self.assertEqual(result.stdout, "bounded-output")
                 self.assertTrue(popen.call_args.kwargs["start_new_session"])
                 self.assertFalse(popen.call_args.kwargs["shell"])
-                self.assertGreater(process.communicate.call_args.kwargs["timeout"], 84)
+                self.assertGreater(collect.call_args.args[1], 84)
                 kill.assert_called_once_with(1234, signal.SIGKILL)
                 process.wait.assert_called_once()
                 process.stdout.close.assert_called_once()
@@ -220,7 +222,7 @@ class PasswordContracts(unittest.TestCase):
 
     def test_bounded_route_process_count(self):
         process = Mock(pid=1234, returncode=255)
-        process.communicate.return_value = ("", "Connection refused")
+        self.enterContext(patch.object(auth, "bounded_probe_output", return_value=("", "Connection refused")))
         with patch.object(auth, "password_environment", return_value={}), patch.object(auth.subprocess, "Popen", return_value=process) as popen, patch.object(auth.os, "killpg"):
             session = auth.PasswordSession()
             session.run(["unused"], timeout=1)

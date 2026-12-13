@@ -3,6 +3,7 @@
 Device operations remain in the existing registry, route and probe modules.
 Workers put data on a queue; only the caller's Tk poll may deliver callbacks.
 """
+from functools import partial
 import hmac
 import os
 import stat
@@ -215,13 +216,14 @@ class SessionRoute:
         except LOCAL_ERRORS:
             return False
 
-    def resolve(self):
+    def resolve(self, agent=None):
         if not self.current():
             raise EnrollmentBlocked("Device changed")
         candidates = self.routes.candidates(self.name, self.mode)
         if len(candidates) == 1:
             return candidates[0][0]
-        report = self.routes.inspect(self.name, inspect_device, mode=self.mode,
+        probe = partial(inspect_device, agent=agent[0]) if agent and not self.password else inspect_device
+        report = self.routes.inspect(self.name, probe, mode=self.mode,
                                      authentication=self.auth, password_session=self.password)
         if (report.get("status") != "CONNECTED" or report.get("connected") is not True
                 or report.get("connection_route") not in dict(candidates) or not self.current()):
@@ -230,6 +232,7 @@ class SessionRoute:
 
 
 MESSAGES = {
+    "TRANSFER_OUTCOME_UNKNOWN": "Package delivery could not be confirmed. Check the CloudStick before sending again.",
     "CONNECTED": "Connection test succeeded. This is a past test, not a live connection.",
     "AUTHENTICATION_REQUIRED": "SSH authentication failed, was cancelled or the prompt expired. Check the selected method and account. Password needs an authenticated local graphical display; key mode uses your existing login key. Authentication failure stops route fallback.",
     "HOST_IDENTITY_REJECTED": "Server identity was rejected. Stop and verify the host key through your trusted administrator or local console.",

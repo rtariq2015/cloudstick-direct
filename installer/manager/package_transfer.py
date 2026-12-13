@@ -15,6 +15,7 @@ import subprocess
 
 from pathlib import Path
 
+from ssh_auth import ProbeOutputLimit, run_bounded_probe
 from ssh_connection import (
     ssh_arguments,
     classify_error,
@@ -160,26 +161,14 @@ def transfer_package(
             known_hosts=known_hosts,
         )
 
+        unknown = {"status": "TRANSFER_OUTCOME_UNKNOWN", "installation_authorized": False}
         try:
-            result = subprocess.run(
-                arguments + [
-                    receiver_command(
-                        checksum,
-                        size,
-                    )
-                ],
-                stdin=source,
-                capture_output=True,
-                timeout=900,
-                check=False,
-                shell=False,
+            result = run_bounded_probe(
+                arguments + [receiver_command(checksum, size)],
+                stdin=source, timeout=900, output_limit=8192,
             )
-
-        except subprocess.TimeoutExpired:
-            return {
-                "status": "CONNECTION_TIMEOUT",
-                "installation_authorized": False,
-            }
+        except (OSError, subprocess.TimeoutExpired, ProbeOutputLimit):
+            return unknown
 
         after = os.fstat(
             source.fileno()
@@ -196,43 +185,14 @@ def transfer_package(
                 "LOCAL_PACKAGE_CHANGED"
             )
 
-    if result.returncode == 255:
-        return {
-            "status": classify_error(
-                result.stderr.decode(
-                    "utf-8",
-                    errors="replace",
-                )
-            ),
-            "installation_authorized": False,
-        }
-
     if result.returncode != 0:
-        raise TransferRejected(
-            "REMOTE_TRANSFER_REJECTED"
-        )
-
+        return {**unknown, "transport_status": classify_error(result.stderr)}
     if len(result.stdout) > 8192:
-        raise TransferRejected(
-            "OVERSIZED_TRANSFER_RESPONSE"
-        )
-
+        return unknown
     try:
-        data = json.loads(
-            result.stdout
-        )
-
-    except (
-        ValueError,
-        UnicodeError,
-    ):
-        raise TransferRejected(
-            "INVALID_TRANSFER_RESPONSE"
-        ) from None
-
-    return validate_response(
-        data, checksum, size
-    )
+        return validate_response(json.loads(result.stdout), checksum, size)
+    except (ValueError, TypeError, TransferRejected, RecursionError):
+        return unknown
 
 
 def transfer_registered(
