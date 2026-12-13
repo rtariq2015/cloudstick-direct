@@ -148,6 +148,34 @@ class AccountTests(base.unittest.TestCase):
             write.assert_not_called()
             reopened.close()
 
+    def test_failed_save_after_usb_write_never_verifies_previous_sample(self):
+        import qt_accounts
+        previous = '2' * 32
+        self.a.test_token = previous
+        store = self.a.test_settings
+        store.setValue(self.a.test_key + 'sample', previous)
+        persist = store.setValue
+        with (patch.object(qt_accounts, 'write_sample'),
+              patch.object(qt_accounts.secrets, 'token_hex', return_value=TOKEN),
+              patch.object(store, 'setValue', side_effect=lambda key, value:
+                           False if key.endswith('/sample') else persist(key, value))):
+            self.a.createSample(QUrl.fromLocalFile(str(self.directory)), self.a.test_key)
+            for _ in range(40):
+                QTest.qWait(10)
+                if not self.a.writing:
+                    break
+        self.assertFalse(self.a.writing)
+        self.assertEqual(store.value(self.a.test_key + 'sample'), previous)
+        self.assertEqual(self.a.test_token, TOKEN)
+        reopened = qt_accounts.Accounts(self.bridge, None)
+        self.assertEqual(reopened.test_token, TOKEN)
+        reopened.close()
+        self.start('guide-sample')
+        self.feed('backup-state', 'running')
+        challenge = '3' * 32
+        self.feed('sample-token', challenge)
+        self.assertEqual(self.session.sent, [(challenge + ' ' + TOKEN + '\n').encode()])
+
     def test_sample_held_file_and_verification_reopen(self):
         import qt_accounts
         with patch.object(qt_accounts, 'usb_volume', return_value=False), self.assertRaises(ValueError):

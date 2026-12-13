@@ -148,6 +148,9 @@ class Accounts(QObject):
             self.sample_message = 'Could not save test progress. Check application storage before writing a sample.'
             self.changed.emit()
             return
+        # From this point on, even an uncertain write must never fall back to
+        # checking an older sample. Reopening uses the same pending identifier.
+        self.test_token = token
         self.writing = True
         self.sample_message = 'Saving a small test file to the selected USB drive…'
         self.changed.emit()
@@ -450,16 +453,13 @@ class Accounts(QObject):
     def poll(self):
         if self.writing and not self.writes.empty():
             key, message, token = self.writes.get_nowait()
-            if not token:
-                self.test_settings.setValue(key + 'pending', None)
-                if key == self.test_key:
-                    self.test_token = self.test_settings.value(key + 'sample', '', type=str)
-            elif self.test_settings.setValue(key + 'sample', token):
-                self.test_settings.setValue(key + 'pending', None)
+            if token:
                 if key == self.test_key:
                     self.test_token = token
-            else:
-                message = 'Sample saved, but Manager could not save the result. Check local storage.'
+                if self.test_settings.setValue(key + 'sample', token):
+                    self.test_settings.setValue(key + 'pending', None)
+                else:
+                    message = 'Sample saved. Verify this sample after safe eject. Check storage on this computer.'
             self.writing = False
             if key == self.test_key:
                 self.sample_message = message
