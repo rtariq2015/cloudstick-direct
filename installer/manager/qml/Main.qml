@@ -573,7 +573,7 @@ ApplicationWindow {
                             Action { objectName: "discoverTailscaleButton"; text: "Find Tailscale devices"; enabled: !manager.state.busy; onClicked: manager.discoverTailscale() }
                             Action { objectName: "cancelDiscovery"; text: "Cancel search"; visible: manager.state.discovering; onClicked: manager.cancelDiscovery() }
                         }
-                        Copy { Layout.fillWidth: true; text: "On the same Wi-Fi or wired network, look for CloudStick services and recent addresses. For private access, sign in to Tailscale on this computer. You can also enter a known address."; color: win.muted; font.pixelSize: design.secondarySize }
+                        Copy { Layout.fillWidth: true; text: "Search may ask all connected local networks for CloudStick services. Results and recent addresses are limited to your main local connection. For private access, sign in to Tailscale on this computer. You can also enter a known address."; color: win.muted; font.pixelSize: design.secondarySize }
                         Ui.Select {
                             theme: design
                             id: candidate

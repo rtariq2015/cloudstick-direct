@@ -245,7 +245,7 @@ def neighbor_candidates(records, networks, interface):
 def advertised(interface, networks):
     """One bounded service browse. Never scan ports or infer trust from a name."""
     try:
-        report = run_bounded_probe([AVAHI, '--resolve', '--parsable', '--terminate', '_cloudstick._tcp'],
+        report = run_bounded_probe([AVAHI, '--domain=local', '--resolve', '--parsable', '--terminate', '_cloudstick._tcp'],
                                    timeout=4, output_limit=MAX_OUTPUT)
         if report.returncode:
             return None
@@ -273,7 +273,7 @@ def advertised(interface, networks):
 
 
 def discover():
-    """Search CloudStick services and recent neighbors on the selected local link."""
+    """Browse local services, then restrict results and neighbors to the selected link."""
     try:
         interface = local_interface(read_json(IP, "-j", "-4", "route", "show", "default"))
         if not interface:

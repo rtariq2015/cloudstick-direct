@@ -52,5 +52,6 @@ class PairingTests(unittest.TestCase):
         self.assertEqual(len(candidates),1)
         self.assertFalse(candidates[0].verified)
         self.assertEqual(discovery.select_candidate(candidates[0]).host,'192.168.2.20')
+        self.assertIn('--domain=local', probe.call_args.args[0])
         self.assertEqual(probe.call_args.args[0][-1], '_cloudstick._tcp')
         self.assertEqual(probe.call_args.kwargs['timeout'],4)

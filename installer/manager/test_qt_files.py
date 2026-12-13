@@ -179,6 +179,7 @@ class FilesQML(unittest.TestCase):
         self.registry = Registry(self.directory / 'registry')
         self.bridge = ManagerBridge(self.registry)
         self.bridge.names = ['Synthetic A', 'Synthetic B']
+        self.bridge.selection = ['Synthetic A']
         def factory(routes, name, **kwargs):
             self.threads.append(threading.get_ident())
             session = Session(name, kwargs['authentication'])
