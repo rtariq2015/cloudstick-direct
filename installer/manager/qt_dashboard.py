@@ -886,6 +886,9 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
     bridge.accounts = Accounts(bridge, agent_resolver)
     bridge.accounts.changed.connect(bridge.update_controller.changed.emit)
     engine.rootContext().setContextProperty("accounts", bridge.accounts)
+    from qt_checklist import Checklist
+    bridge.checklist = Checklist(bridge)
+    engine.rootContext().setContextProperty("checklist", bridge.checklist)
     original_files_guard = files_controller.password_guard
     files_controller.password_guard = lambda: (original_files_guard() or bridge.accounts.password_busy() or bridge.busy or
         bridge.password_session is not None or

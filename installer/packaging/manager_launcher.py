@@ -1,7 +1,7 @@
 """Installed Manager entry: local preferences first, SSH only on explicit action.
 
-Invoke with an existing Qt Python, or set CLOUDSTICK_MANAGER_PYTHON to its absolute
-executable path. No runtime discovery, installation, or SSH readiness probe occurs.
+Reuse the selected Qt runtime or offer the supported graphical setup on Linux.
+No automatic download, installation or SSH readiness probe occurs.
 """
 import argparse
 import importlib
@@ -126,12 +126,31 @@ def main(argv=None):
                 return 2
     for relative in ('.', 'setup', 'agent', 'manager', 'tools'):
         sys.path.insert(0, str(root / relative))
+    import desktop_runtime
+    folder = Path.home() / '.cloudstick-desktop'
+    system = Path(sys.executable) in (Path('/usr/bin/python3'), Path('/usr/bin/python3.12'))
+    if system and not desktop_runtime.load_existing(folder):
+        try:
+            importlib.import_module('PySide6.QtQuickControls2')
+            if (importlib.import_module('PySide6').__version__ != '6.12.1'
+                    or importlib.import_module('paramiko').__version__ != '5.1.0'):
+                raise ImportError
+        except (ImportError, OSError):
+            if args.check_runtime:
+                return 2
+            try:
+                if not desktop_runtime.graphical_setup(folder):
+                    return 2
+            except (ImportError, OSError):
+                print('Use the Linux desktop installer to finish setup.', file=sys.stderr)
+                return 2
+            # Start clean, without a partially imported distribution library.
+            os.execv('/usr/bin/python3', ['/usr/bin/python3', '-I', '-B', str(Path(__file__).resolve()),
+                                         *(sys.argv[1:] if argv is None else argv)])
     try:
         dashboard = importlib.import_module('qt_dashboard')
     except (ImportError, OSError):
-        print('CloudStick Manager requires an existing Python environment with PySide6 Qt Quick. '
-              'Select it with CLOUDSTICK_MANAGER_PYTHON or invoke manager_launcher.py with it. '
-              'Core headless installation remains available via cloudstick-setup --help.', file=sys.stderr)
+        print('Manager could not start. Check your Linux desktop installation.', file=sys.stderr)
         return 2
     if args.check_runtime:
         print('PASS: Installed Manager imports; no GUI or connection started')

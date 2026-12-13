@@ -84,7 +84,7 @@ class UpdateController(QObject):
         terminal = getattr(m, 'terminal_controller', None)
         pending_card = (installation is not None and getattr(installation, 'sd_phase', '') == 'prepared-offline'
                         and getattr(installation, 'eject_status', '') != 'ejected')
-        return (m.busy or (hasattr(m, 'accounts') and m.accounts.busy) or (installation is not None and installation.busy) or pending_card
+        return (m.busy or (hasattr(m, 'accounts') and (m.accounts.busy or m.accounts.writing)) or (installation is not None and installation.busy) or pending_card
                 or (files is not None and files.state.get('locked', False))
                 or (terminal is not None and any(not pane.session.wait(0) for pane in terminal.panes)))
 

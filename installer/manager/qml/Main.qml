@@ -52,7 +52,7 @@ ApplicationWindow {
     readonly property color accent: design.accent
     readonly property color tint: design.tint
     readonly property bool narrow: width - sidebar.width < 800
-    onClosing: close => { if (updates.state.installing || manager.state.websiteRestarting) close.accepted = false; else manager.close() }
+    onClosing: close => { if (updates.state.installing || manager.state.websiteRestarting || accounts.state.writing) close.accepted = false; else manager.close() }
     onActiveChanged: if (active) manager.resolveAppearance()
     function revealMainFocus() {
         var item = win.activeFocusItem
@@ -208,7 +208,8 @@ ApplicationWindow {
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 26; anchors.rightMargin: 26; spacing: 10
                 Copy {
-                    text: "CloudStick Direct Manager"
+                    text: manager.state.selectedLabel || "CloudStick Direct Manager"
+                    elide: Text.ElideRight
                     font.pixelSize: design.secondarySize
                     color: win.muted
                     Layout.fillWidth: true
@@ -234,6 +235,7 @@ ApplicationWindow {
         Loader {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
+            id: filesPage
             visible: win.selectedPage === "Files"
             Component.onCompleted: setSource("Files.qml", {shell: win, controller: filesController, selectionBridge: manager, names: Qt.binding(() => manager.state.names)})
         }
@@ -291,43 +293,91 @@ ApplicationWindow {
                     visible: win.selectedPage === "Home"
                     Layout.fillWidth: true
                     spacing: design.gap
-                    Ui.PageHeader { theme: design; title: "Welcome to CloudStick" }
+                    id: home
+                    readonly property var progress: checklist.state
+                    readonly property var sd: installationController.state.sd
+                    readonly property bool paired: !!manager.state.selected
+                    property bool reviewing: false
+                    Ui.PageHeader { theme: design; title: home.paired ? manager.state.selectedLabel : "Welcome to CloudStick" }
                     Ui.ActionCard {
-                        theme: design
-                        kind: "Installation"
-                        title: "Install a new CloudStick"
-                        description: "Prepare an SD card and set up your Raspberry Pi."
+                        visible: !home.paired && manager.state.names.length === 0 && !home.sd.locked
+                        theme: design; kind: "Installation"; primary: true
+                        title: "Set up a new CloudStick"
+                        description: "Start with a spare card and Raspberry Pi OS. Existing CloudSticks can connect without reinstalling."
                         actionText: "Get started"
-                        primary: true
                         onActivated: win.selectedPage = "Installation"
                     }
-                    Action {
-                        text: "Resume CloudStick setup"
-                        visible: installationController.state.sd.locked || manager.state.installationStage.canContinue
-                        onClicked: {
-                            if (installationController.state.sd.locked) win.selectedPage = "Installation"
-                            else win.openAccountSetup()
+                    Ui.ActionCard {
+                        visible: !home.paired
+                        theme: design; kind: "Devices"; primary: manager.state.names.length > 0 || home.sd.locked
+                        title: manager.state.names.length ? "Choose a saved CloudStick" : "Connect to an existing CloudStick"
+                        description: "Find your device and verify its identity using a trusted pairing file."
+                        actionText: "Connect"
+                        onActivated: { win.selectedPage = "Devices"; if (!manager.state.names.length) manager.openEnrollment() }
+                    }
+                    Ui.ActionCard {
+                        visible: home.paired
+                        theme: design; kind: "Files"; primary: true
+                        title: manager.state.identityIssue ? "Check device identity" : "Open USB files"
+                        description: manager.state.identityIssue ? "The device could not be verified. Review the saved identity before reconnecting." :
+                            filesController.state.locked ? "Files is connected or connecting to " + filesController.state.device + ". Close that session to switch." : "Find files and save verified copies on this computer."
+                        actionText: manager.state.identityIssue ? "Review device" : "Open files"
+                        onActivated: {
+                            if (manager.state.identityIssue) { win.selectedPage = "Devices"; return }
+                            win.selectedPage = "Files"
+                            if (!filesController.state.locked && filesPage.item) {
+                                filesPage.item.advancedTools = false
+                                filesPage.item.syncSelection()
+                                filesController.openUsb(manager.state.selected, filesPage.item.route, filesPage.item.authentication)
+                            }
                         }
                     }
-                    GridLayout {
-                        Layout.fillWidth: true
-                        columns: width < 500 ? 1 : 2
-                        columnSpacing: 12
-                        rowSpacing: 12
+                    Flow {
+                        visible: home.paired; Layout.fillWidth: true; spacing: 8
+                        Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
+                        Action { text: manager.state.configuredWebsite || accounts.state.website ? "Open website" : "Check website"; enabled: manager.state.canCheck; onClicked: {
+                            if (accounts.state.website) accounts.websiteAction(false)
+                            else if (manager.state.configuredWebsite) manager.openConfiguredWebsite()
+                            else { win.selectedPage = "Diagnostics"; manager.check("diagnostics") }
+                        } }
+                        Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
+                        Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
+                    }
+                    Action {
+                        visible: home.sd.locked
+                        text: home.sd.ejectStatus === "ejected" ? "Review startup instructions" : "Review previous card preparation"
+                        onClicked: win.selectedPage = "Installation"
+                    }
+                    Copy { Layout.fillWidth: true; visible: home.progress.ready; text: "Setup checks completed · " + home.progress.checked + ". Check again for current status." }
+                    Action { visible: home.progress.ready; text: "Review checklist"; onClicked: home.reviewing = !home.reviewing }
+                    ColumnLayout {
+                        visible: !home.progress.ready || home.reviewing
+                        Layout.fillWidth: true; spacing: 10
+                        Copy { text: home.paired ? "Continue setup" : "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
                         Repeater {
                             model: [
-                                {title:"My devices", detail:"Connect and check your CloudStick.", page:"Devices"},
-                                {title:"Cloud backup", detail:"Connect Filen and choose a backup folder.", page:"Backup"},
-                                {title:"Diagnostics", detail:"Check your device and review any problems.", page:"Diagnostics"},
-                                {title:"Software updates", detail:"Check for a compatible Manager update.", page:"Updates"}]
-                            delegate: Ui.ActionCard {
-                                required property var modelData
-                                theme: design
-                                kind: modelData.page
-                                title: modelData.title
-                                description: modelData.detail
-                                onActivated: win.selectedPage = modelData.page
+                                ["1. Prepare Raspberry Pi OS", home.paired ? "Existing device" : home.sd.inspected || home.sd.phase === "prepared-offline" ? "Card checked" : "Use Raspberry Pi Imager for a new card"],
+                                ["2. Prepare CloudStick software", home.progress.installed ? "Installation detected" : home.paired ? "Check on device" : home.sd.phase === "prepared-offline" ? "Card prepared" : home.sd.locked ? "Review saved card record" : "New cards only"],
+                                ["3. Safely eject and start", home.paired ? "Existing device" : home.sd.ejectStatus === "ejected" ? "Ejected · start with USB data unplugged" : "Keep power separate from USB data"],
+                                ["4. Find and pair", home.paired ? "Saved · " + manager.state.selectedLabel : "Use Devices and trusted media"],
+                                ["5. Private remote access", home.progress.remote || "Optional"],
+                                ["6. Filen backup", home.progress.backup || "Optional"],
+                                ["7. Functional checks", (home.progress.checked || "Run device checks") + (home.progress.sample ? " · USB sample matched" : home.progress.backup === "enabled" ? " · Test USB backup" : "")],
+                                ["8. Ready for normal use", home.progress.ready ? "Selected checks passed previously" : "Checks remaining"]]
+                            delegate: Copy { required property var modelData; Layout.fillWidth: true; text: modelData[0] + " · " + modelData[1] }
+                        }
+                        Flow {
+                            visible: home.paired; Layout.fillWidth: true; spacing: 8
+                            Action { objectName: "setupNext"; emphasis: true; enabled: manager.state.canCheck && !accounts.state.busy
+                                text: !home.progress.installed ? "Check existing installation" : !home.progress.remote ? "Set up private access" : !home.progress.backup ? "Set up cloud backup" : home.progress.backup === "enabled" && !home.progress.sample ? "Test USB backup" : "Run device checks"
+                                onClicked: {
+                                    if (home.progress.installed && !home.progress.remote) win.openAccountSetup("tailscale")
+                                    else if (home.progress.installed && !home.progress.backup) win.openAccountSetup("filen")
+                                    else if (home.progress.installed && home.progress.backup === "enabled" && !home.progress.sample) win.selectedPage = "Backup"
+                                    else { win.selectedPage = "Diagnostics"; manager.check("diagnostics") }
+                                }
                             }
+                            Action { visible: home.progress.installed && (!home.progress.remote || !home.progress.backup); text: !home.progress.remote ? "Skip private access" : "Skip cloud backup"; onClicked: checklist.skip(!home.progress.remote ? "remote" : "backup") }
                         }
                     }
                 }

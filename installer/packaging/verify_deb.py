@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import stat
@@ -92,18 +93,24 @@ def installed_path(relative):
                   if relative.is_relative_to('installer') else relative)
 
 
-def generated_files(version):
+DESKTOP_DEPS = ('python3 (>= 3.12), python3 (<< 3.13), python3-tk, openssh-client, ca-certificates, '
+                'libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-keysyms1, '
+                'libxcb-shape0, libxcb-xinerama0, libxcb-render-util0, libxcb-randr0, libxcb-sync1, '
+                'libxcb-xfixes0, libfontconfig1, libdbus-1-3, libx11-xcb1, udisks2')
+
+
+def generated_files(version, desktop=False):
     return {
         Path('DEBIAN/control'): f'''Package: cloudstick-installer
 Version: {version}
 Section: utils
 Priority: optional
-Architecture: all
-Depends: python3, openssh-client
+Architecture: {'amd64' if desktop else 'all'}
+Depends: {DESKTOP_DEPS if desktop else 'python3, openssh-client'}
 Maintainer: CloudStick Direct Project
 Description: CloudStick Direct unified installer candidate
- Inert original payload, setup and Manager sources. Manager requires an
- existing PySide6 Qt Quick Python runtime; core installation does not.
+ Inert original payload, setup and Manager sources. The Linux desktop
+ edition offers graphical setup of verified components on first launch.
  No automatic activation. Production use and hardware remain unqualified.
 ''',
         Path('usr/bin/cloudstick-setup'): '''#!/bin/sh
@@ -195,7 +202,7 @@ def sd_admission(version, source_commit=None):
                       ensure_ascii=True, allow_nan=False)
 
 
-def stage(destination, version=VERSION):
+def stage(destination, version=VERSION, *, desktop=False):
     validate_version(version)
     destination = Path(destination)
     require(not destination.exists(), 'Stage must be a new directory')
@@ -208,7 +215,7 @@ def stage(destination, version=VERSION):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-    for relative, content in generated_files(version).items():
+    for relative, content in generated_files(version, desktop).items():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         require(not target.exists(), 'Generated file collides with source: ' + str(relative))
@@ -239,12 +246,12 @@ def verify_modes(extracted, manifest):
         require(mode == wanted, 'Unexpected mode: ' + str(relative))
 
 
-def verify(package, version=VERSION, qt_python=None):
+def verify(package, version=VERSION, qt_python=None, *, desktop=False):
     validate_version(version)
     package = Path(package).resolve()
     require(package.is_file(), 'Package unavailable')
     for field, expected in {'Package': 'cloudstick-installer', 'Version': version,
-                            'Architecture': 'all', 'Depends': 'python3, openssh-client'}.items():
+                            'Architecture': 'amd64' if desktop else 'all', 'Depends': DESKTOP_DEPS if desktop else 'python3, openssh-client'}.items():
         require(command('dpkg-deb', '-f', str(package), field) == expected,
                 'Unexpected package metadata: ' + field)
     # Inspect archive ownership before extraction (extraction uses the caller UID).
@@ -269,7 +276,7 @@ def verify(package, version=VERSION, qt_python=None):
         inventory = source_inventory()
         expected = {installed_path(relative): ROOT / relative for relative in inventory}
         expected.update(extra_sources())
-        generated = generated_files(version)
+        generated = generated_files(version, desktop)
         expected_paths = set(expected) | (set(generated) - {Path('DEBIAN/control')}) | {
             SD_ADMISSION, SD_BOOTSTRAP_ADMISSION}
         actual = {path.relative_to(extracted) for path in extracted.rglob('*') if path.is_file()}
@@ -312,20 +319,36 @@ def verify(package, version=VERSION, qt_python=None):
     print('SUCCESS: Candidate verified; no package installed or connection made')
 
 
+def build_desktop(output, version=VERSION):
+    """Build the desktop variant only. Pi admission stays architecture-independent."""
+    output = Path(output).absolute()
+    require(not os.path.lexists(output), 'Existing package output')
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        staging, deb = Path(tmp) / 'stage', Path(tmp) / 'desktop.deb'
+        stage(staging, version, desktop=True)
+        command('/usr/bin/dpkg-deb', '--root-owner-group', '-Zxz', '--build', str(staging), str(deb))
+        verify(deb, version, desktop=True)
+        os.link(deb, output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('package', nargs='?')
     parser.add_argument('--version', default=VERSION)
     parser.add_argument('--print-version', action='store_true')
+    parser.add_argument('--build-desktop', metavar='OUTPUT')
+    parser.add_argument('--desktop', action='store_true')
     parser.add_argument('--stage')
     parser.add_argument('--qt-python', help='Existing Qt Python for import-only verification')
     args = parser.parse_args()
     if args.print_version:
         print(VERSION)
+    elif args.build_desktop:
+        build_desktop(args.build_desktop, args.version)
     elif args.stage:
-        stage(args.stage, args.version)
+        stage(args.stage, args.version, desktop=args.desktop)
     elif args.package:
-        verify(args.package, args.version, args.qt_python)
+        verify(args.package, args.version, args.qt_python, desktop=args.desktop)
     else:
         parser.error('package or --stage required')
 

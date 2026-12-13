@@ -122,6 +122,7 @@ class FilesFixture:
             if self.window is None:
                 raise AssertionError('Production window did not load')
             self.window.setProperty('selectedPage', 'Files')
+            self.find('filesWorkspace').setProperty('advancedTools', True)
             self.window.setWidth(1280)
             self.window.setHeight(900)
             self.controller.navigate('local', str(self.local))

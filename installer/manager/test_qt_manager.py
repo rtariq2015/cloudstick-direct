@@ -108,6 +108,25 @@ class QtManagerTests(unittest.TestCase):
             QTest.qWait(10)
         self.assertFalse(self.bridge.busy)
 
+    def test_device_checklist_is_scoped_and_retained_without_replay(self):
+        from qt_checklist import Checklist
+        from setup_diagnostics import validate_report
+        from test_setup_diagnostics import fixture
+        self.enroll()
+        self.window.setProperty('selectedPage', 'Home')
+        self.bridge.deliver('diagnostics', self.bridge.name(), 'local',
+                            validate_report(dict(fixture(), first_boot='locally-installed')))
+        self.bridge.changed.emit()
+        checklist = self.bridge.checklist
+        self.assertFalse(checklist.state['ready'])
+        checklist.skip('backup')
+        self.assertTrue(checklist.state['ready'])
+        restored = Checklist(self.bridge)
+        self.assertTrue(restored.state['ready'])
+        self.bridge.selectDevice('')
+        self.assertFalse(restored.state['ready'])
+        self.assertFalse(self.bridge.busy)
+
     def test_startup_empty_no_dispatch_and_disabled_controls(self):
         self.assertEqual(self.bridge.names, [])
         self.assertFalse(self.bridge.state["canCheck"])

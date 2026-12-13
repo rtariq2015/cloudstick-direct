@@ -210,7 +210,13 @@ Rectangle {
                     Ui.Message {
                         theme: root.style
                         Layout.fillWidth: true
-                        text: "Have your Raspberry Pi OS card ready. Manager will choose and verify compatible software."
+                        text: "Use a spare card with Raspberry Pi OS 13 (64-bit) and an existing user named pi. Manager checks the card and compatible software before preparation. It cannot install the operating system."
+                    }
+                    Ui.Details {
+                        theme: root.style; Layout.fillWidth: true; title: "Prepare Raspberry Pi OS"
+                        Copy { text: "In Raspberry Pi Imager select Zero 2 W, Raspberry Pi OS 64-bit (Trixie) and the spare card. Writing erases that card. Set the user to pi, choose a password, configure Wi-Fi and enable remote login (SSH) with password authentication. Never choose your working CloudStick." }
+                        Copy { text: "If the account has not yet been created, start the Pi with its separate power supply and USB data unplugged. Let initial setup finish and shut down safely before returning the card to this computer." }
+                        Action { text: "Open Raspberry Pi Imager website"; onClicked: Qt.openUrlExternally("https://www.raspberrypi.com/software/") }
                     }
                     BusyIndicator { running: updates.state.checkingForSetup; visible: running }
                     Copy {

@@ -1,0 +1,69 @@
+"""Display-only milestones. Stored progress never authorizes an operation."""
+from PySide6.QtCore import QObject, Property, QSettings, Signal, Slot
+
+
+class Checklist(QObject):
+    changed = Signal()
+
+    def __init__(self, manager):
+        super().__init__(manager)
+        self.manager = manager
+        self.storage = QSettings(str(manager.registry.directory / 'setup-progress.ini'), QSettings.IniFormat)
+        self.key = ''
+        self.last_account = self.last_diagnostics = None
+        manager.changed.connect(self.refresh)
+        manager.accounts.changed.connect(self.refresh)
+        self.refresh()
+
+    def refresh(self):
+        account = self.manager.accounts
+        if account.test_key != self.key:
+            self.key = account.test_key
+            self.last_account = self.last_diagnostics = None
+        if self.key:
+            report = self.manager.diagnostics
+            if report and report is not self.last_diagnostics:
+                self.last_diagnostics = report
+                installed = (report.get('first_boot') == 'locally-installed'
+                             or report.get('installation') == 'recorded')
+                healthy = (installed and report.get('readonly_usb') is True and report.get('health_http') == 200
+                           and report.get('website_http') == 401)
+                self.storage.setValue(self.key + 'installed', installed)
+                self.storage.setValue(self.key + 'checked', self.manager.diagnostic_receipt if healthy else '')
+                if report.get('tailscale') == 'connected':
+                    self.storage.setValue(self.key + 'remote', 'connected')
+                elif report.get('tailscale') == 'logged-out' and self.value('remote') == 'connected':
+                    self.storage.setValue(self.key + 'remote', '')
+            if account.phase == 'done' and account.context and account.context != self.last_account:
+                self.last_account = account.context
+                if account.result == 'private':
+                    self.storage.setValue(self.key + 'remote', 'connected')
+                if account.backup_state:
+                    self.storage.setValue(self.key + 'backup',
+                        'enabled' if account.backup_state == 'running' and account.result in
+                        ('sample', 'running', 'cloud', 'waiting') else '')
+                    self.storage.setValue(self.key + 'sample', account.result == 'sample')
+            elif account.phase != 'done':
+                self.last_account = None
+        self.changed.emit()
+
+    def value(self, key):
+        return self.storage.value(self.key + key, '', type=str) if self.key else ''
+
+    @Slot(str)
+    def skip(self, step):
+        if self.key and step in ('remote', 'backup') and not self.value(step):
+            self.storage.setValue(self.key + step, 'skipped')
+            self.storage.sync()
+            self.changed.emit()
+
+    @Property('QVariantMap', notify=changed)
+    def state(self):
+        installed = bool(self.key and self.storage.value(self.key + 'installed', False, type=bool))
+        remote, backup = self.value('remote'), self.value('backup')
+        checked = self.value('checked')
+        sample = bool(self.key and self.storage.value(self.key + 'sample', False, type=bool))
+        ready = bool(installed and checked and remote in ('connected', 'skipped') and
+                     (backup == 'skipped' or (backup == 'enabled' and sample)))
+        return dict(installed=installed, remote=remote, backup=backup, checked=checked,
+                    sample=sample, ready=ready)
