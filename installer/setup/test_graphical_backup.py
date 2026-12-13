@@ -99,14 +99,31 @@ class JourneyTests(unittest.TestCase):
     def test_expired_active_sign_in_requires_pause_and_same_account(self):
         gui.bind_account(self.email)
         self.service.side_effect = ['running','running','paused','paused','paused','running']
-        self.probe.side_effect = [gui.Stop('expired')] + [(self.email, self.dest)] * 3
+        self.probe.side_effect = [gui.Stop('expired')] + [(self.email, self.dest)] * 4
         gui.journey()
         self.assertEqual(self.approve.call_args_list,
             [call('review','pause-expired'), call('login','expired'), call('review','resume')])
         self.assertIn(call('login', self.dest, gui.digest(self.email)), self.probe.call_args_list)
 
+    def test_local_running_report_precedes_cloud_failure(self):
+        self.service.side_effect = ['absent', 'absent', 'running']
+        self.probe.side_effect = [(self.email, self.dest)] * 4 + [gui.Stop('network')]
+        with self.assertRaises(SystemExit):
+            gui.setup()
+        self.assertEqual(self.send.call_args_list[-2:],
+                         [call('filen-running', 'checked'), call('account-error', 'network')])
+
+    def test_running_service_can_pause_during_outage(self):
+        self.service.side_effect = ['running', 'running', 'paused']
+        self.probe.side_effect = gui.Stop('network')
+        gui.journey()
+        self.approve.assert_called_once_with('review', 'pause-offline')
+        self.command.assert_called_once_with('/usr/bin/systemctl', 'disable', '--now', gui.activation.UNIT)
+        self.assertEqual(self.probe.call_count, 1)
+        self.send.assert_called_with('filen-result', 'paused')
+
     def test_unbound_expired_account_protected(self):
-        self.service.return_value = 'running'
+        self.service.return_value = 'paused'
         self.probe.side_effect = gui.Stop('expired')
         with self.assertRaisesRegex(gui.Stop, 'profile'):
             gui.journey()

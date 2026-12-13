@@ -24,6 +24,7 @@ ColumnLayout {
         enable: "Turn on automatic backup? Existing USB files may upload immediately. This is a one-way backup. Do not rely on it for version history or recovery after deletion.",
         pause: "Automatic backup is enabled and running. Pause it to stop uploads and automatic startup.",
         resume: "Backup is paused. Resuming enables automatic startup and can upload existing USB files immediately.",
+        "pause-offline": "Backup is running, but the saved account or folder could not be verified. You can still pause uploads on this CloudStick.",
         "pause-expired": "Filen sign-in expired. Pause automatic backup before renewing the saved sign-in.",
         connect: "Connect this CloudStick to your Tailscale account for private access? This does not publish a website.",
         browser: "Open the official Tailscale page in your browser to sign in this CloudStick.",
@@ -31,6 +32,7 @@ ColumnLayout {
         publishing: "Setting up the website and checking that it requires a password…",
         connecting: "Waiting for Tailscale to provide a sign-in page…",
         selecting: "Checking access to the selected Filen folder…",
+        "checking-cloud": "Automatic backup was enabled and running at the last check. Checking cloud access again…",
         enabling: "Checking settings and automatic startup…",
         pausing: "Pausing uploads and checking that they stopped…",
         verifying: "Checking the connection on this CloudStick…",
@@ -38,7 +40,7 @@ ColumnLayout {
     })
     readonly property var actions: ({
         new: "Sign in to Filen", expired: "Sign in again", enable: "Turn on automatic backup",
-        pause: "Pause backup", resume: "Resume backup", "pause-expired": "Pause and sign in again",
+        "pause-offline": "Pause backup", pause: "Pause backup", resume: "Resume backup", "pause-expired": "Pause and sign in again",
         connect: "Connect this CloudStick", public: "Publish password-protected website"
     })
     onPhaseChanged: {
@@ -129,7 +131,14 @@ ColumnLayout {
         Action { visible: view.busy && !["publishing", "enabling", "pausing", "pausing-expired", "finishing", "error"].includes(phase); text: "Cancel"; onClicked: root.controller.cancel() }
         Action { visible: view.website; text: "Open website"; emphasis: true; onClicked: root.controller.websiteAction(false) }
         Action { visible: view.website; text: "Copy link"; onClicked: root.controller.websiteAction(true) }
-        Action { visible: view.result === "private"; text: "Check private connection"; onClicked: root.shell.checkAccountDevice(device, "tailscale", root.bridge.state.authentication) }
+        Action {
+            visible: view.result === "private"
+            text: root.bridge.state.privateAddress ? "Check private connection" : "Set up private address"
+            onClicked: {
+                if (root.bridge.state.privateAddress) root.shell.checkAccountDevice(device, "tailscale", root.bridge.state.authentication)
+                else root.shell.selectedPage = "Devices"
+            }
+        }
     }
     Ui.Details {
         visible: view.result === "running"

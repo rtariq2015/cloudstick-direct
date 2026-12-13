@@ -268,11 +268,14 @@ def bind_account(email):
         raise Stop('changed')
 
 
-def change_service(state, content, destination, email=None):
+def change_service(state, content, destination, email=None, *, offline=False):
     action = 'pause' if state == 'running' else 'resume'
-    approve('review', action if email else 'pause-expired')
-    if email:
+    if action == 'resume' and not email:
+        raise Stop('profile')
+    approve('review', 'pause-offline' if offline else action if email else 'pause-expired')
+    if action == 'resume':
         probe('check', destination, digest(email))
+    if email:
         bind_account(email)
     require_context()
     if activation.verified_service_configuration() != (destination, content) or service(content) != state:
@@ -289,8 +292,14 @@ def journey():
     state = service(content)
     expected = BINDING.read_text() if BINDING.exists() else ''
     try:
-        email, _ = probe('inspect', destination, expected)
+        email, _ = probe('check' if state != 'absent' else 'inspect', destination, expected)
     except Stop as exc:
+        if state == 'running' and not (str(exc) == 'expired' and expected):
+            # Pausing the exact installed unit never needs a working cloud account.
+            send('filen-destination', destination)
+            change_service(state, content, destination, offline=True)
+            send('filen-result', 'paused')
+            return
         if str(exc) not in ('new', 'expired'):
             raise
         if not expected and (str(exc) == 'expired' or state != 'absent'):
@@ -304,11 +313,15 @@ def journey():
             raise Stop('changed') from None
         email, _ = probe('login', destination, expected)
         bind_account(email)
+        if state != 'absent':
+            probe('check', destination, digest(email))
     if state != 'absent':
-        probe('check', destination, digest(email))
         send('filen-identity', email)
         send('filen-destination', destination)
         change_service(state, content, destination, email)
+        if state == 'paused':
+            send('filen-running', 'checked')
+            probe('check', destination, digest(email))
         send('filen-result', 'paused' if state == 'running' else 'running')
         return
 
@@ -348,6 +361,7 @@ def journey():
     activation.activate_filen_backup(via_ssh=True, graphical_review=review)
     if service(render_service(chosen)) != 'running':
         raise Stop('service')
+    send('filen-running', 'checked')
     probe('check', chosen, digest(email))
     send('filen-result', 'running')
 

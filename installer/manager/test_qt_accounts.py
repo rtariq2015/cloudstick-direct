@@ -112,6 +112,7 @@ class AccountTests(base.unittest.TestCase):
         self.capture('review')
         self.assertEqual(self.a.phase, 'enable')
         self.click('accountApprove')
+        self.feed('filen-running', 'checked')
         self.feed('filen-result', 'running')
         self.assertFalse(self.a.state['result'])
         self.session.done = True
@@ -123,6 +124,18 @@ class AccountTests(base.unittest.TestCase):
         for file in self.directory.rglob('*'):
             if file.is_file():
                 self.assertNotIn(b'123456\n', file.read_bytes())
+
+    def test_failed_cloud_check_preserves_local_running_warning(self):
+        self.start()
+        self.feed('filen-identity', 'fixture@example.invalid')
+        self.feed('filen-destination', '/Fixture')
+        self.feed('filen-review', TOKEN + ' resume')
+        self.a.submit('approve')
+        self.feed('filen-running', 'checked')
+        self.feed('account-error', 'network')
+        self.a.poll()
+        self.assertIn('Uploads may continue', self.a.message)
+        self.assertFalse(self.a.state['result'])
 
     def test_tailscale_browser_is_not_success(self):
         self.start('guide-private')
@@ -146,6 +159,32 @@ class AccountTests(base.unittest.TestCase):
         self.feed('helper-finished', 'public-configured')
         self.feed('website-verified', 'https://other.example.ts.net')
         self.assertEqual(self.a.phase, 'error')
+        self.assertFalse(self.a.website)
+
+    def test_offline_pause_no_account_or_upload_prompt(self):
+        self.start()
+        self.feed('filen-destination', '/Synthetic')
+        self.feed('filen-review', TOKEN + ' pause-offline')
+        self.assertEqual(self.a.phase, 'pause-offline')
+        self.assertFalse(self.a.identity)
+        self.a.submit('approve')
+        self.feed('filen-result', 'paused')
+        self.session.done = True
+        self.a.poll()
+        self.assertEqual(self.a.state['result'], 'paused')
+
+    def test_existing_site_link_only_after_successful_readback(self):
+        self.start('guide-website')
+        origin = 'https://fixture.example.ts.net'
+        self.feed('website-verified', origin)
+        self.assertFalse(self.a.website)
+        self.session.done = True
+        self.a.poll()
+        self.assertEqual(self.a.website, origin)
+        with patch('qt_accounts.QDesktopServices.openUrl', return_value=True) as opened:
+            self.a.websiteAction(False)
+            self.assertEqual(opened.call_args.args[0].toString(), origin)
+        self.enroll('Other', 2, 'second.invalid')
         self.assertFalse(self.a.website)
 
     def test_interruption_and_late_prompt(self):

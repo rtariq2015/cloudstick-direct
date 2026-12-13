@@ -45,7 +45,7 @@ LOCAL = {
 FIELDS = {'administrator', 'email', 'password', 'mfa'}
 RESULTS = {
     'running': 'Automatic backup is enabled and running. A file transfer still needs verification.',
-    'paused': 'Automatic backup is paused. The saved account and history remain on the CloudStick.',
+    'paused': 'Automatic backup is paused. No account or backup history was removed.',
     'private': 'This CloudStick is online in Tailscale. Use Devices to check a private connection from this computer.',
     'website': 'The configured website requested a password. Open it to sign in and check access.',
 }
@@ -72,6 +72,7 @@ class Accounts(QObject):
         self.name = self.message = self.identity = self.destination = self.challenge = ''
         self.url = self.website = self.expected_site = self.result = self.action = ''
         self.admin_sent = False
+        self.running_checked = False
         self.options = []
         self.buffer = bytearray()
         self.skip = False
@@ -162,6 +163,12 @@ class Accounts(QObject):
 
     def fail(self, message):
         self.url = self.challenge = self.website = self.result = ''
+        if self.running_checked:
+            message = ('Automatic backup was enabled and running at the last device check. '
+                       'The final cloud check was interrupted or failed. Uploads may continue. '
+                       'Check backup settings to pause them.')
+        elif self.phase in ('publishing', 'enabling', 'pausing', 'pausing-expired'):
+            message += ' The change may already have taken effect. Check the current settings.'
         self.phase, self.message = 'error', message
         if self.session:
             self.session.close()
@@ -240,10 +247,12 @@ class Accounts(QObject):
             self.phase, self.challenge = 'folder', value
         elif code == 'filen-review' and phase in ('destination', 'selected'):
             token, action = value.split()
-            if (action == 'enable') != (phase == 'selected') or (action == 'pause-expired') == bool(self.identity):
+            if (action == 'enable') != (phase == 'selected') or (action in ('pause-expired', 'pause-offline')) == bool(self.identity):
                 raise ValueError
             self.phase, self.challenge = action, token
-        elif code == 'filen-result' and (phase, value) in (('enabling', 'running'), ('pausing', 'paused')):
+        elif code == 'filen-running' and phase == 'enabling':
+            self.phase, self.running_checked = 'checking-cloud', True
+        elif code == 'filen-result' and (phase, value) in (('checking-cloud', 'running'), ('pausing', 'paused')):
             self.phase, self.result = 'finishing', value
         else:
             raise ValueError
@@ -258,7 +267,7 @@ class Accounts(QObject):
         phase = self.phase
         transitions = {'administrator': 'starting', 'new': 'await-email', 'expired': 'await-email',
             'email': 'await-password', 'password': 'await-mfa', 'mfa': 'signing', 'folder': 'selecting',
-            'enable': 'enabling', 'resume': 'enabling', 'pause': 'pausing', 'pause-expired': 'pausing-expired',
+            'enable': 'enabling', 'resume': 'enabling', 'pause': 'pausing', 'pause-offline': 'pausing', 'pause-expired': 'pausing-expired',
             'connect': 'connecting', 'public': 'publishing'}
         if phase not in transitions:
             return
