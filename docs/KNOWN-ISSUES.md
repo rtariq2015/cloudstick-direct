@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
+
+No desktop install or live service recovery tested. A dual-route password check can prompt again for the actual connection. Starting a replacement process does not verify that its window opened. [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:39:10Z — Phase 5 · Supported settings and maintenance
 
 The latest published release remains Preview 7. The draft is source-only. Existing profiles retain their account and destination. Backup uses the supported fixed continuous schedule. New cards use Imager for Wi-Fi. No qualified remote Wi-Fi switch, active Pi update or Windows build exists. Existing sites retain older labels. A successful sample check cannot certify other files. [Source ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
+
+Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines. Suggested prompt — “Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines.” [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:39:10Z — Beginner workflow
 
 Qualify the exact reviewed desktop build on a designated clean Zorin OS 18 test system under separate installation approval. Keep Pi, media and account tests separate. Suggested prompt — “Prepare a bounded clean-desktop qualification plan for the reviewed Linux installer. Do not install or connect to hardware.” [Source ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
