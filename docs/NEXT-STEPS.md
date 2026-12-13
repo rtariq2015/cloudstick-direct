@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T13:35:32Z — Preview 10 · USB sample matched on phone, graphical verification blocked
+
+Collect usability feedback on the setup and verification screens. With separate permission, check current USB readiness and compare the same sample with a fresh cloud download. Preserve the sample and saved settings.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:17:10Z — Preview 10 · pairing, local installation and guided accounts verified
 
 Prepare the separately authorized USB test using one synthetic sample, the actual host drive, safe eject, protected source observation and comparison with a fresh cloud download. Keep the original media separate. Do not use private files.
