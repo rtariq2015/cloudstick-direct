@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T01:16:20Z — Audit b8f25df · Bounded SSH and Accounts deadlines (F7–F8)
+
+Prepare clean Linux desktop qualification for this exact source, including update recovery and route changes. Separately plan designated-device tests for Filen recovery, real USB transfer and a qualified Guardian core. Keep live actions separately authorized. Suggested prompt — “Prepare clean Linux desktop qualification for this exact source, including update recovery and route changes. Separately plan designated-device tests for Filen recovery, real USB transfer and a qualified Guardian core. Keep live actions separately authorized.” [Source 5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393113e32873b88772804c247c972fc23903) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:11:49Z — Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)
 
 Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data. Suggested prompt — “Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data.” [Source 39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b72305d52c5d147c635c8a30fa3f4c8c52f) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
