@@ -39,7 +39,7 @@ Rectangle {
         view.step === 0 ? (view.sd.locked ? "Review your previous installation" : "Set up a new CloudStick") :
         sdSection === 0 ? "Insert your SD card" : sdSection === 1 ? "Personalize CloudStick" : sdHeading
     readonly property string subtitle: !sdMethod ? "" :
-        view.step === 0 ? (view.sd.locked ? "" : "Prepare a new Raspberry Pi Zero 2 W with CloudStick.") :
+        view.step === 0 ? (view.sd.locked ? "" : "First, get your Raspberry Pi Zero 2 W and a spare SD card.") :
         sdSection === 0 ? "Insert a card with Raspberry Pi OS already installed." :
         sdSection === 1 ? "Choose your website login and optional features." : ""
     readonly property string stageIcon: recovery ? "Diagnostics" : finishedCard && view.sd.ejectStatus === "ejected" ?
@@ -142,19 +142,26 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Copy {
-                    text: "CloudStick setup"
+                    objectName: "setupJourneyStage"
+                    text: root.sdMethod ? "Step 1 of 8 · SD card" : "CloudStick setup"
                     font.weight: Font.DemiBold
                 }
                 Copy {
                     objectName: "installStepTitle"
                     Layout.fillWidth: false
-                    text: (root.stage + 1) + (root.sdMethod ? " of 5" : " of 6") + " · " + root.title
+                    text: root.sdMethod ? "Card task " + (root.stage + 1) + " of 5 · " + root.title :
+                          (root.stage + 1) + " of 6 · " + root.title
                     Accessible.name: text
                     color: root.style.muted
                     font.pixelSize: root.style.secondarySize
                 }
             }
-            Ui.StepProgress { theme: root.style; current: root.stage; count: root.sdMethod ? 5 : 6 }
+            Ui.StepProgress {
+                objectName: "installProgress"
+                theme: root.style
+                current: root.sdMethod ? 0 : root.stage
+                count: root.sdMethod ? 8 : 6
+            }
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: root.compact ? 0 : 12
@@ -216,22 +223,27 @@ Rectangle {
                     Ui.Message {
                         theme: root.style
                         Layout.fillWidth: true
-                        text: "Use a spare card with Raspberry Pi OS 13 (64-bit) and an existing user named pi. Manager checks the card and compatible software before preparation. It cannot install the operating system."
+                        text: "Your card needs Raspberry Pi OS 13 (64-bit) and a user named pi. Use Raspberry Pi Imager to put the system on the card first."
                     }
                     Ui.Details {
-                        theme: root.style; Layout.fillWidth: true; title: "Prepare Raspberry Pi OS"
-                        Copy { text: "In Raspberry Pi Imager select Zero 2 W, Raspberry Pi OS 64-bit (Trixie) and the spare card. Writing erases that card. Set the user to pi, choose a password, configure Wi-Fi and enable remote login (SSH) with password authentication. Never choose your working CloudStick." }
-                        Copy { text: "Start a newly imaged card once in the Pi with its separate power supply and USB data unplugged. Let initial setup finish and shut down safely before returning the card to this computer." }
+                        theme: root.style; Layout.fillWidth: true; title: "how to prepare the card"
+                        Copy { text: "Use only a spare card. Imager erases everything on the card you choose."; font.bold: true }
+                        Copy { text: "1. In Raspberry Pi Imager, choose Zero 2 W, Raspberry Pi OS 64-bit (Trixie) and the spare card." }
+                        Copy { text: "2. Set the username to pi. Choose a Pi password and add your home Wi-Fi." }
+                        Copy { text: "3. Turn on SSH so Manager can connect. Choose password authentication. Write the card and safely eject it." }
+                        Copy { text: "4. Put the card in the Pi while it is off. Connect a screen and keyboard. Plug power into PWR IN. Leave USB empty." }
+                        Copy { text: "5. Finish setup on the Pi. Choose Shut Down. Wait until it is off before you unplug power and return the card to this computer." }
                         Action { text: "Open Raspberry Pi Imager website"; onClicked: Qt.openUrlExternally("https://www.raspberrypi.com/software/") }
                     }
                     Copy {
-                        text: "If you received a setup folder with Manager, select it here. Manager will check both pieces of Pi software before you choose a card."
+                        text: "Have a CloudStick setup folder? Choose it below. Otherwise, check online for the setup files."
                         visible: !root.view.verified
                         color: root.style.muted
                     }
                     Action {
                         objectName: "chooseSetupKit"
                         text: "Choose setup folder…"
+                        emphasis: true
                         visible: !root.view.verified
                         enabled: updates.state.canCheck && !root.view.busy
                         onClicked: setupFolder.open()
@@ -327,7 +339,7 @@ Rectangle {
                 Action { objectName: "installOpenDevices"; text: "Open Devices"; onClicked: root.shell.selectedPage = "Devices" }
                 Copy { text: "Selected device: " + (root.managerBridge.state.selected || "None") }
                 Action { objectName: "installCheckDevice"; text: "Check selected device"; enabled: !root.managerBridge.state.busy && root.managerBridge.state.selection.length === 1; onClicked: root.managerBridge.check("compatibility") }
-                Copy { objectName: "installDeviceResult"; text: root.managerBridge.state.result; color: root.shell.muted; font.pixelSize: 14 }
+                Copy { objectName: "installDeviceResult"; text: root.managerBridge.state.result; color: root.shell.muted; font.pixelSize: root.style.secondarySize }
                 Toggle { objectName: "installFreshReviewed"; text: "I reviewed the selected device and compatibility result for this fresh Pi. This acknowledgement is not a passed check or installation approval."; checked: root.view.freshReviewed; enabled: !root.view.busy && !root.view.sd.locked; onToggled: root.controller.reviewFreshDevice(checked) }
                 Copy { text: "The protected installer will check the actual local device again. Stop if it is the working CloudStick, not fresh, unsupported, or USB is attached."; color: root.shell.muted }
             }
@@ -340,13 +352,13 @@ Rectangle {
                     theme: root.style
                     Layout.fillWidth: true
                     visible: !root.view.sd.cards.length
-                    text: "In Files, open both volumes of the new card, then choose Find SD cards."
+                    text: "Open Files. Click each of the two drives on your new SD card. Then choose Find SD cards here."
                 }
                 Ui.Select { theme: root.style;
                     objectName: "sdCards"; visible: root.view.sd.cards.length > 0; Layout.fillWidth: true; implicitHeight: 44
                     model: root.view.sd.cards.map(function(c) { return c.label + " · " + c.id })
                     currentIndex: root.view.sd.cards.findIndex(function(c) { return c.id === root.view.sd.targetId })
-                    displayText: currentIndex < 0 ? "Choose a test card · model / capacity / identifier" : currentText
+                    displayText: currentIndex < 0 ? "Choose your SD card by name and size" : currentText
                     enabled: !root.view.busy && !root.view.sd.locked
                     onActivated: root.controller.selectCard(root.view.sd.cards[currentIndex].id)
                 }
@@ -354,7 +366,7 @@ Rectangle {
                     theme: root.style
                     visible: root.view.sd.needsFirstStart
                     Layout.fillWidth: true
-                    text: "The system partition is too small. CloudStick needs 26.25 GiB free. For a new card, safely eject both volumes, start Raspberry Pi OS once and shut down from its desktop before checking again. If it stays small, stop and check available space."
+                    text: "The card needs more space. If it is new, safely eject both drives. Start the Pi once and choose Shut Down on its desktop. When it is off, return the card here and check again. CloudStick needs 26.25 GiB free."
                 }
                 Copy { objectName: "sdAdministratorAccess"; visible: !root.view.sd.needsFirstStart && root.view.sd.cards.length > 0; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
                 Ui.Message {
@@ -566,8 +578,7 @@ Rectangle {
                 Item { Layout.fillWidth: true }
                 Action {
                     objectName: "startSdSetup"
-                    text: updates.state.checkingForSetup ? "Preparing setup…" : "Start setup"
-                    emphasis: true
+                    text: updates.state.checkingForSetup ? "Checking online…" : "Check online"
                     visible: root.sdMethod && root.view.step === 0 && !root.view.verified
                     enabled: updates.state.canCheck && !root.view.busy
                     onClicked: updates.prepareForInstallation()

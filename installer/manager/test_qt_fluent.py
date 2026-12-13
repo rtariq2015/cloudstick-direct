@@ -99,7 +99,10 @@ class FluentTests(unittest.TestCase):
 
     def test_stepper_has_one_numbering_scheme_and_current_stage(self):
         self.f.inspected()
-        self.assertIn('3 of 5', self.f.item('installStepTitle').property('text'))
+        self.assertIn('Step 1 of 8', self.f.item('setupJourneyStage').property('text'))
+        self.assertEqual(self.f.item('installProgress').property('count'), 8)
+        self.assertEqual(self.f.item('installProgress').property('current'), 0)
+        self.assertIn('Card task 3 of 5', self.f.item('installStepTitle').property('text'))
         self.assertIn('Personalize CloudStick', self.f.item('installStepTitle').property('text'))
         self.assertTrue(self.f.item('installBack').isVisible())
 
