@@ -354,6 +354,7 @@ ApplicationWindow {
                         visible: !home.progress.ready || home.reviewing
                         Layout.fillWidth: true; spacing: 10
                         Copy { text: home.paired ? "Continue setup" : "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
+                        Copy { Layout.fillWidth: true; visible: home.progress.recovery; color: design.warning; text: "Setup needs recovery. Keep the card as it is. Open diagnostics to check again and save a support report." }
                         Repeater {
                             model: [
                                 ["1. Prepare Raspberry Pi OS", home.paired ? "Existing device" : home.sd.inspected || home.sd.phase === "prepared-offline" ? "Card checked" : "Use Raspberry Pi Imager for a new card"],
@@ -369,7 +370,7 @@ ApplicationWindow {
                         Flow {
                             visible: home.paired; Layout.fillWidth: true; spacing: 8
                             Action { objectName: "setupNext"; emphasis: true; enabled: manager.state.canCheck && !accounts.state.busy
-                                text: !home.progress.installed ? "Check existing installation" : !home.progress.remote ? "Set up private access" : !home.progress.backup ? "Set up cloud backup" : home.progress.backup === "enabled" && !home.progress.sample ? "Test USB backup" : "Run device checks"
+                                text: home.progress.recovery ? "Check recovery status" : !home.progress.installed ? "Check existing installation" : !home.progress.remote ? "Set up private access" : !home.progress.backup ? "Set up cloud backup" : home.progress.backup === "enabled" && !home.progress.sample ? "Test USB backup" : "Run device checks"
                                 onClicked: {
                                     if (home.progress.installed && !home.progress.remote) win.openAccountSetup("tailscale")
                                     else if (home.progress.installed && !home.progress.backup) win.openAccountSetup("filen")

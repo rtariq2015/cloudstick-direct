@@ -163,6 +163,23 @@ class AccountTests(base.unittest.TestCase):
         self.session.done = True
         self.a.poll()
         self.assertTrue(self.a.state['verified'])
+        self.assertTrue(self.bridge.checklist.state['sample'])
+        self.session = Session()
+        self.start('guide-check')
+        self.feed('backup-state','running')
+        self.feed('filen-destination','/Test')
+        self.feed('backup-result','cloud')
+        self.session.done = True
+        self.a.poll()
+        self.assertTrue(self.bridge.checklist.state['sample'])
+        self.session = Session()
+        self.start('guide-check')
+        self.feed('backup-state','running')
+        self.feed('filen-destination','/Changed')
+        self.feed('backup-result','cloud')
+        self.session.done = True
+        self.a.poll()
+        self.assertFalse(self.bridge.checklist.state['sample'])
         reopened = qt_accounts.Accounts(self.bridge, None)
         self.assertEqual(reopened.state['verified'], self.a.state['verified'])
         self.bridge.selectDevice('')

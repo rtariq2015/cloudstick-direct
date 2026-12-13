@@ -123,6 +123,13 @@ class QtManagerTests(unittest.TestCase):
         self.assertTrue(checklist.state['ready'])
         restored = Checklist(self.bridge)
         self.assertTrue(restored.state['ready'])
+        for phase in ('commissioning', 'recovery-required'):
+            self.bridge.deliver('diagnostics', self.bridge.name(), 'local',
+                                validate_report(dict(fixture(), first_boot=phase)))
+            self.bridge.changed.emit()
+            self.assertFalse(restored.state['ready'])
+            self.assertFalse(restored.state['installed'])
+            self.assertEqual(restored.state['recovery'], phase == 'recovery-required')
         self.bridge.selectDevice('')
         self.assertFalse(restored.state['ready'])
         self.assertFalse(self.bridge.busy)

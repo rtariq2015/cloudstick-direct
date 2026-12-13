@@ -1,4 +1,6 @@
 """Display-only milestones. Stored progress never authorizes an operation."""
+import hashlib
+
 from PySide6.QtCore import QObject, Property, QSettings, Signal, Slot
 
 
@@ -24,8 +26,10 @@ class Checklist(QObject):
             report = self.manager.diagnostics
             if report and report is not self.last_diagnostics:
                 self.last_diagnostics = report
-                installed = (report.get('first_boot') == 'locally-installed'
-                             or report.get('installation') == 'recorded')
+                phase = report.get('first_boot', 'unavailable')
+                installed = (phase == 'locally-installed' or
+                             (phase == 'unavailable' and report.get('installation') == 'recorded'))
+                self.storage.setValue(self.key + 'recovery', phase == 'recovery-required')
                 healthy = (installed and report.get('readonly_usb') is True and report.get('health_http') == 200
                            and report.get('website_http') == 401)
                 self.storage.setValue(self.key + 'installed', installed)
@@ -42,7 +46,12 @@ class Checklist(QObject):
                     self.storage.setValue(self.key + 'backup',
                         'enabled' if account.backup_state == 'running' and account.result in
                         ('sample', 'running', 'cloud', 'waiting') else '')
-                    self.storage.setValue(self.key + 'sample', account.result == 'sample')
+                    folder = hashlib.sha256(account.destination.encode()).hexdigest()
+                    if account.result == 'sample':
+                        self.storage.setValue(self.key + 'verifiedFolder', folder)
+                    elif (account.result in ('mismatch', 'missing', 'new') or
+                          (account.destination and self.value('verifiedFolder') != folder)):
+                        self.storage.remove(self.key + 'verifiedFolder')
             elif account.phase != 'done':
                 self.last_account = None
         self.changed.emit()
@@ -62,8 +71,9 @@ class Checklist(QObject):
         installed = bool(self.key and self.storage.value(self.key + 'installed', False, type=bool))
         remote, backup = self.value('remote'), self.value('backup')
         checked = self.value('checked')
-        sample = bool(self.key and self.storage.value(self.key + 'sample', False, type=bool))
-        ready = bool(installed and checked and remote in ('connected', 'skipped') and
+        sample = bool(self.value('verifiedFolder'))
+        recovery = bool(self.key and self.storage.value(self.key + 'recovery', False, type=bool))
+        ready = bool(not recovery and installed and checked and remote in ('connected', 'skipped') and
                      (backup == 'skipped' or (backup == 'enabled' and sample)))
-        return dict(installed=installed, remote=remote, backup=backup, checked=checked,
+        return dict(recovery=recovery, installed=installed, remote=remote, backup=backup, checked=checked,
                     sample=sample, ready=ready)
