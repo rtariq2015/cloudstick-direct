@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
+
+Use Preview 9 on the approved test desktop to review the matching fresh kit and revalidate the designated card under separate authorization. Stop at the exact proposed changes for owner approval before any media write or native boot.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
 
 Confirm the authorized desktop environment for Preview 9. Use the graphical installer and select the verified setup folder. Recheck the same card and stop at the exact plan before write approval. Preserve previous records and require an independent identity match on later connection.

@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
+
+This was an existing desktop upgrade through Zorin Software. Clean installation, fresh runtime setup and production in-app updating remain unqualified. The cause of the earlier desktop session crash is unresolved. The installed launcher process was observed but automation did not expose the main Wayland window. Only the isolated graphical session verified folder selection. No SD write or native boot qualification.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
 
 The protected card inspection supports planning only. Preview 8 lacks the local setup folder action. Preview 9 still needs a graphical installation test, a full device-bound review, and separate permission before any card write. Clean Zorin acceptance requires the disposable guest, snapshot and isolated network. The production update case still needs a genuine published release pair.

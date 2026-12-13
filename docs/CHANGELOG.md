@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
+
+Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test.
+
+The graphical installer used cloudstick-installer_0.7.0~rc9_amd64.deb with SHA-256 a24772c47a45d87f8c5a0d01fc89ff7c79cd9d360ee018c296357ff9b8f5dee2. A desktop session crash interrupted package viewing before installation. Reconciliation confirmed an intact prior installation and saved backups. The package page was reopened after sign-in. PackageKit and dpkg confirmed one completed installation. The original installer and recovery copies remain available.
+
+Local archive and inventory verification, dpkg --audit, dpkg -V and cloudstick-manager --check-runtime passed. Desktop entry validation produced category hints. One installed Qt integration path used a disposable profile and X11 display. The test clicked Installation and Choose setup folder, selected a copy of the actual kit through the graphical picker and verified the matching account software and fresh1 core. It stopped at Find SD cards without selecting media. A coordinate error in the first test harness was corrected on attempt two. Session bus and shutdown binding warnings were observed. Prior 185 passes and one native skip remain separate.
+
+Draft PR #12 at 3ea87e5 had no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. The earlier independent source review covered fabcb92..372feed only. This is a reporting update with no application changes, merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
 
 Two owner-approved read-only checks completed at 2026-12-13T11:22:29Z. The public pairing file passed local validation and the installed Preview 8 protected inspection returned SD_TARGET_READY. No enrollment, installation, card preparation, Pi boot or login was performed by the coordinator.
