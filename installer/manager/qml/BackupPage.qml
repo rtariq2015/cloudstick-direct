@@ -101,6 +101,8 @@ ColumnLayout {
 
     Copy { Layout.fillWidth: true; visible: !!root.check.checked; text: root.check.checked + " · " + root.check.message }
     Copy { Layout.fillWidth: true; text: "Last scan, current upload activity and last successful upload are unavailable from this client. A running service does not confirm a transfer." }
+    Copy { Layout.fillWidth: true; text: "When enabled, backup watches for changes and scans every five minutes. The schedule is fixed. The website’s device recovery copies are separate from Filen." }
+    Copy { Layout.fillWidth: true; text: "Active profiles keep their account and folder to protect backup history. Pause here before seeking help with a change of account or destination." }
     Copy { Layout.fillWidth: true; text: "Cloud access test · Safely eject and disconnect USB data first. Keep power connected. This checks the Filen account and folder without uploading." }
     Action { text: "Check cloud access"; enabled: root.canConfigure && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("cloud") }
     Copy { Layout.fillWidth: true; text: "USB backup test"; font.weight: Font.DemiBold; font.pixelSize: root.theme.sectionSize }

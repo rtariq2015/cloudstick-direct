@@ -98,6 +98,24 @@ def open_source(name, expected):
         raise
 
 
+def website_labels(template):
+    """Label only the admitted website during its existing first public setup."""
+    if digest(template) != '3f019348f60be3c313a4322866dba88c1cdca3d9b0603ccede7e43958dd2a823':
+        return template
+    for old, new in (
+        (b'Backup & Recovery', b'Device recovery copies'),
+        (b'Compressed backups', b'Compressed recovery copies'),
+        (b'Backup inventory unavailable.', b'Recovery inventory unavailable.'),
+        (b'Backup creation requires physical console access.',
+         b'These are historical device archives. Use CloudStick Direct Manager for Filen cloud backup.'),
+        (b'Restoration remains disabled.', b'Creating or restoring recovery copies is unavailable here.'),
+    ):
+        if template.count(old) != 1:
+            raise OriginChangeBlocked('Unexpected recovery panel')
+        template = template.replace(old, new)
+    return template
+
+
 def configure_origin(origin):
     from account_setup import require_context
     require_context()
@@ -134,7 +152,8 @@ def configure_origin(origin):
         for name, (parent_fd, target, metadata, old_data) in zip(FILES, opened):
             if b'https://cloudstick.invalid' not in old_data:
                 raise OriginChangeBlocked('Expected local-only website template missing')
-            data = old_data.replace(b'https://cloudstick.invalid', origin.encode('ascii'))
+            template = website_labels(old_data) if name == FILES[0] else old_data
+            data = template.replace(b'https://cloudstick.invalid', origin.encode('ascii'))
             compile(data, str(target), 'exec')
             plan['new_hashes'][name] = digest(data)
             temporary = '.cloudstick-origin-new'

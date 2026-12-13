@@ -138,6 +138,16 @@ class AccountTests(base.unittest.TestCase):
         QTest.qWait(50)
         self.capture('backup')
 
+    def test_interrupted_sample_checks_original_without_rewriting(self):
+        import qt_accounts
+        self.a.test_settings.setValue(self.a.test_key + 'pending', TOKEN)
+        with patch.object(qt_accounts, 'write_sample') as write:
+            reopened = qt_accounts.Accounts(self.bridge, None)
+            self.assertEqual(reopened.test_token, TOKEN)
+            self.assertIn('interrupted', reopened.sample_message)
+            write.assert_not_called()
+            reopened.close()
+
     def test_sample_held_file_and_verification_reopen(self):
         import qt_accounts
         with patch.object(qt_accounts, 'usb_volume', return_value=False), self.assertRaises(ValueError):

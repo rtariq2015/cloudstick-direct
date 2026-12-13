@@ -17,7 +17,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFERENCE_FILES = ('devices.sqlite3', 'appearance.json', 'updates.json', 'qt-runtime.json', 'sd-write-state.json')
+PREFERENCE_FILES = ('devices.sqlite3', 'appearance.json', 'updates.json', 'qt-runtime.json', 'sd-write-state.json',
+                    'files.ini', 'backup-check.ini', 'setup-progress.ini')
 for name in ('agent', 'setup'):
     if str(ROOT / name) not in sys.path:
         sys.path.insert(0, str(ROOT / name))

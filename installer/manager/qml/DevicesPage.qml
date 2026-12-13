@@ -16,6 +16,13 @@ ColumnLayout {
     component Card: Ui.Card { theme: root.theme }
     component Icon: Ui.Icon { dark: root.shell.dark }
 
+    function renameSelected() {
+        rename.device = root.state.selected
+        label.text = root.state.selectedLabel
+        rename.error = ""
+        rename.open()
+    }
+
     RowLayout {
         Layout.fillWidth: true
         Ui.PageHeader { theme: root.theme; title: "My devices"; subtitle: "Check and manage your CloudStick devices." }
@@ -188,12 +195,7 @@ ColumnLayout {
                         text: "Rename"
                         visible: !!root.state.selected
                         enabled: root.state.canCheck
-                        onClicked: {
-                            rename.device = root.state.selected
-                            label.text = root.state.selectedLabel
-                            rename.error = ""
-                            rename.open()
-                        }
+                        onClicked: root.renameSelected()
                     }
                     Action { visible: root.state.identityIssue; text: "Retry with saved identity"; enabled: root.state.canCheck; onClicked: root.bridge.check("connection") }
                     Action { text: "Cancel check"; visible: root.state.canCancel; onClicked: root.bridge.cancel() }
@@ -285,7 +287,7 @@ ColumnLayout {
         width: Math.min(440, parent.width - 40)
         property string device
         property string error
-        title: "Rename display label"
+        title: "Name in Manager"
         onOpened: label.forceActiveFocus()
         contentItem: ColumnLayout {
             spacing: 10

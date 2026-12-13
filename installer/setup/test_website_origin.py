@@ -82,6 +82,19 @@ class WebsiteOriginTests(unittest.TestCase):
         self.mocks[10].assert_called_once()
         self.assertEqual(self.mocks[10].call_args.args[0], ['/usr/bin/systemctl', 'restart', 'cloudstick-direct-ui.service'])
 
+    def test_origin_includes_recovery_labels_only_for_the_pinned_source(self):
+        original = (Path(__file__).parents[1] / 'payload/home/pi/cloudstick-direct-v2/server.py').read_bytes()
+        self.paths[0].write_bytes(original)
+        self.data['installed_hashes'][self.names[0]] = origin.digest(original)
+        self.record.write_text(json.dumps(self.data))
+        self.configure()
+        updated = self.paths[0].read_bytes()
+        self.assertIn(b'Device recovery copies', updated)
+        self.assertIn(b'Filen cloud backup', updated)
+        self.assertNotIn(b'Backup & Recovery', updated)
+        self.assertEqual((self.directory / '0.original.py').read_bytes(), original)
+        self.assertEqual(origin.website_labels(original + b' '), original + b' ')
+
     def test_restart_failure_keeps_backups_without_success_marker_and_blocks_replay(self):
         self.mocks[10].side_effect = RuntimeError('synthetic restart failure')
         with self.assertRaises(RuntimeError):

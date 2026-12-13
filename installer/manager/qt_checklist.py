@@ -1,7 +1,9 @@
 """Display-only milestones. Stored progress never authorizes an operation."""
 import hashlib
 
-from PySide6.QtCore import QObject, Property, QSettings, Signal, Slot
+from PySide6.QtCore import QObject, Property, Signal, Slot
+
+from qt_preferences import PrivateSettings
 
 
 class Checklist(QObject):
@@ -10,7 +12,7 @@ class Checklist(QObject):
     def __init__(self, manager):
         super().__init__(manager)
         self.manager = manager
-        self.storage = QSettings(str(manager.registry.directory / 'setup-progress.ini'), QSettings.IniFormat)
+        self.storage = PrivateSettings(manager.registry.directory / 'setup-progress.ini')
         self.key = ''
         self.last_account = self.last_diagnostics = None
         manager.changed.connect(self.refresh)
@@ -51,7 +53,7 @@ class Checklist(QObject):
                         self.storage.setValue(self.key + 'verifiedFolder', folder)
                     elif (account.result in ('mismatch', 'missing', 'new') or
                           (account.destination and self.value('verifiedFolder') != folder)):
-                        self.storage.remove(self.key + 'verifiedFolder')
+                        self.storage.setValue(self.key + 'verifiedFolder', None)
             elif account.phase != 'done':
                 self.last_account = None
         self.changed.emit()
@@ -73,7 +75,7 @@ class Checklist(QObject):
         checked = self.value('checked')
         sample = bool(self.value('verifiedFolder'))
         recovery = bool(self.key and self.storage.value(self.key + 'recovery', False, type=bool))
-        ready = bool(not recovery and installed and checked and remote in ('connected', 'skipped') and
+        ready = bool(not self.storage.failed and not recovery and installed and checked and remote in ('connected', 'skipped') and
                      (backup == 'skipped' or (backup == 'enabled' and sample)))
-        return dict(recovery=recovery, installed=installed, remote=remote, backup=backup, checked=checked,
+        return dict(saveFailed=self.storage.failed, recovery=recovery, installed=installed, remote=remote, backup=backup, checked=checked,
                     sample=sample, ready=ready)

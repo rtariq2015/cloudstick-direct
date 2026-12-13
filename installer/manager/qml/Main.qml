@@ -340,6 +340,7 @@ ApplicationWindow {
                             else if (manager.state.configuredWebsite) manager.openConfiguredWebsite()
                             else { win.selectedPage = "Diagnostics"; manager.check("diagnostics") }
                         } }
+                        Action { text: "Copy link"; visible: !!manager.state.configuredWebsite || accounts.state.website; enabled: manager.state.canCheck; onClicked: accounts.state.website ? accounts.websiteAction(true) : manager.copyConfiguredWebsite() }
                         Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
                         Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
                     }
@@ -354,6 +355,7 @@ ApplicationWindow {
                         visible: !home.progress.ready || home.reviewing
                         Layout.fillWidth: true; spacing: 10
                         Copy { text: home.paired ? "Continue setup" : "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
+                        Copy { Layout.fillWidth: true; visible: home.progress.saveFailed; text: "Could not save this checklist. Check storage on this computer." }
                         Copy { Layout.fillWidth: true; visible: home.progress.recovery; color: design.warning; text: "Setup needs recovery. Keep the card as it is. Open diagnostics to check again and save a support report." }
                         Repeater {
                             model: [
@@ -446,25 +448,59 @@ ApplicationWindow {
                             onActivated: manager.setAppearance(currentText)
                         }
                     }
+                    Dialogs.FolderDialog {
+                        id: downloadChoice
+                        title: "Choose the download folder"
+                        onAccepted: filesController.chooseDownloads(selectedFolder)
+                    }
+                    Ui.SettingsRow {
+                        theme: design; kind: "Files"; title: "Download folder"
+                        description: filesController.state.folderError ? "Could not save your choice. Check application storage." : filesController.state.folderLabel || "Choose a folder on this computer."
+                        Action { objectName: "chooseDownloads"; text: "Choose…"; onClicked: { downloadChoice.currentFolder = filesController.state.downloadFolder; downloadChoice.open() } }
+                    }
                     Action {
                         text: "Refresh system appearance"
                         visible: manager.state.appearance === "Follow system"
                         onClicked: manager.resolveAppearance()
                     }
-                    Repeater {
-                        model: [
-                            {title: "Device settings", detail: "Manage registered CloudStick devices.", page: "Devices"},
-                            {title: "Software updates", detail: "Choose how Manager checks for releases.", page: "Updates"},
-                            {title: "Privacy and support", detail: "Review diagnostic information before sharing it.", page: "Diagnostics"}
-                        ]
-                        delegate: Ui.SettingsRow {
-                            required property var modelData
-                            theme: design
-                            kind: modelData.page
-                            title: modelData.title
-                            description: modelData.detail
-                            Action { text: "Open"; Accessible.name: modelData.title; onClicked: win.selectedPage = modelData.page }
+                    Copy { Layout.fillWidth: true; text: manager.state.selectedLabel || "Choose a CloudStick to manage device settings."; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
+                    Action { text: "Choose a CloudStick"; visible: !manager.state.selected; onClicked: win.selectedPage = "Devices" }
+                    ColumnLayout {
+                        visible: !!manager.state.selected
+                        Layout.fillWidth: true; spacing: 12
+                        Ui.SettingsRow {
+                            theme: design; kind: "Devices"; title: "Name in Manager"; description: "Only changes the name shown on this computer."
+                            Action { objectName: "settingsRename"; text: "Rename"; enabled: manager.state.canCheck; onClicked: devicesPage.renameSelected() }
                         }
+                        Ui.SettingsRow {
+                            theme: design; kind: "Devices"; title: "Network and sign-in"
+                            description: "Review local and private connections. Set Wi-Fi in Raspberry Pi Imager on a new card. Remote Wi-Fi changes are unavailable because they could disconnect this CloudStick."
+                            Action { text: "Connections"; onClicked: win.selectedPage = "Devices" }
+                        }
+                        Ui.SettingsRow {
+                            theme: design; kind: "Backup"; title: "Filen cloud backup"
+                            description: "Review account and folder, turn backup on, pause or resume. The supported schedule is continuous with a five-minute scan interval."
+                            Action { objectName: "settingsBackup"; text: "Manage"; onClicked: win.selectedPage = "Backup" }
+                        }
+                        Copy { Layout.fillWidth: true; text: "Before account or website checks, safely eject the USB drive and disconnect its data cable. Keep separate power connected." }
+                        Ui.SettingsRow {
+                            theme: design; kind: "Devices"; title: "Private remote access"
+                            description: "Connect your own devices through Tailscale."
+                            Action { text: "Review"; enabled: manager.state.canCheck && !accounts.state.busy; onClicked: win.openAccountSetup("tailscale") }
+                        }
+                        Ui.SettingsRow {
+                            theme: design; kind: "Overview"; title: "Public website · optional"
+                            description: "A password-protected link for any browser. Publication requires separate approval."
+                            Action { text: "Review"; enabled: manager.state.canCheck && !accounts.state.busy; onClicked: win.openAccountSetup("public") }
+                        }
+                    }
+                    Ui.SettingsRow {
+                        theme: design; kind: "Updates"; title: "Manager updates"; description: "Choose an update channel and download preferences for this computer."
+                        Action { text: "Open"; onClicked: win.selectedPage = "Updates" }
+                    }
+                    Ui.SettingsRow {
+                        theme: design; kind: "Diagnostics"; title: "Privacy and support"; description: "Check the current device and preview information before sharing it."
+                        Action { text: "Open"; onClicked: win.selectedPage = "Diagnostics" }
                     }
                     Card {
                         Layout.fillWidth: true
@@ -488,7 +524,7 @@ ApplicationWindow {
                 }
                 BackupPage { account: accounts; visible: win.selectedPage === "Backup"; Layout.fillWidth: true; shell: win; bridge: manager }
                 DiagnosticsPage { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; shell: win; bridge: manager; reportDialog: supportReport }
-                DevicesPage { visible: win.selectedPage === "Devices"; Layout.fillWidth: true; shell: win; bridge: manager }
+                DevicesPage { id: devicesPage; visible: win.selectedPage === "Devices"; Layout.fillWidth: true; shell: win; bridge: manager }
                 OverviewPage { visible: win.selectedPage === "Overview"; Layout.fillWidth: true; shell: win; bridge: manager }
             }
         }

@@ -28,7 +28,7 @@ ColumnLayout {
         "pause-expired": "Filen sign-in expired. Pause automatic backup before renewing the saved sign-in.",
         connect: "Connect this CloudStick to your Tailscale account for private access? This does not publish a website.",
         browser: "Open the official Tailscale page in your browser to sign in this CloudStick.",
-        public: "Publish " + view.origin + " on the internet? Anyone can reach the sign-in page. A website password is required. The website may restart and stay public after reboot.",
+        public: "Publish " + view.origin + " on the internet? Anyone can reach the sign-in page. A website password is required. Setup may update the website address and recovery labels, restart the website and keep it public after reboot.",
         publishing: "Setting up the website and checking that it requires a password…",
         connecting: "Waiting for Tailscale to provide a sign-in page…",
         selecting: "Checking access to the selected Filen folder…",

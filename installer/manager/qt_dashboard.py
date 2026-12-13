@@ -538,8 +538,15 @@ class ManagerBridge(QObject):
         return True
 
     @Slot()
+    def copyConfiguredWebsite(self):
+        if self.context and self.diagnostics and self.diagnostics.get('public_origin') and not self.busy and self.context_matches(self.context):
+            QGuiApplication.clipboard().setText(self.diagnostics['public_origin'])
+            self.status = 'Website link copied.'
+            self.changed.emit()
+
+    @Slot()
     def openConfiguredWebsite(self):
-        if self.diagnostics and self.diagnostics.get('public_origin') and not self.busy:
+        if self.context and self.diagnostics and self.diagnostics.get('public_origin') and not self.busy and self.context_matches(self.context):
             QDesktopServices.openUrl(QUrl(self.diagnostics['public_origin']))
 
     @Slot(str)

@@ -10,7 +10,9 @@ import sys
 import threading
 import time
 
-from PySide6.QtCore import QObject, Property, QSettings, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
+
+from qt_preferences import PrivateSettings
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 import discovery
@@ -103,7 +105,7 @@ class Accounts(QObject):
         super().__init__(manager)
         self.manager, self.resolver, self.factory = manager, resolver, factory
         self.pending = queue.Queue()
-        self.test_settings = QSettings(str(manager.registry.directory / 'backup-check.ini'), QSettings.IniFormat)
+        self.test_settings = PrivateSettings(manager.registry.directory / 'backup-check.ini')
         self.writes = queue.Queue()
         self.writing = False
         self.test_key = self.test_token = self.verified = self.sample_message = ''
@@ -130,6 +132,10 @@ class Accounts(QObject):
             self.test_token = self.test_settings.value(key + 'sample', '', type=str) if key else ''
             self.verified = self.test_settings.value(key + 'verified', '', type=str) if key else ''
             self.sample_message = ''
+            pending = self.test_settings.value(key + 'pending', '', type=str) if key else ''
+            if re.fullmatch('[0-9a-f]{32}', pending):
+                self.test_token = pending
+                self.sample_message = 'A sample write was interrupted. Safely eject and unplug USB data, then verify the sample before starting a new test.'
             self.changed.emit()
 
     @Slot(QUrl, str)
@@ -138,21 +144,24 @@ class Accounts(QObject):
                 or not url.isLocalFile() or url.host()):
             return
         token, folder = secrets.token_hex(16), url.toLocalFile()
-        self.test_settings.setValue(key + 'sample', token)
-        self.test_settings.sync()
-        self.test_token = token
+        if not self.test_settings.setValue(key + 'pending', token):
+            self.sample_message = 'Could not save test progress. Check application storage before writing a sample.'
+            self.changed.emit()
+            return
         self.writing = True
         self.sample_message = 'Saving a small test file to the selected USB drive…'
         self.changed.emit()
 
         def write():
+            saved = False
             try:
                 write_sample(folder, token)
             except Exception:
                 message = 'Could not confirm the write. Select the CloudStick USB drive itself, not a folder inside it. Check for a partial sample before starting again.'
             else:
+                saved = True
                 message = 'Sample saved. Safely eject and unplug USB data. Leave power connected. Allow up to five minutes for a scan.'
-            self.writes.put((key, message))
+            self.writes.put((key, message, token if saved else ''))
 
         threading.Thread(target=write, daemon=False).start()
 
@@ -440,7 +449,17 @@ class Accounts(QObject):
 
     def poll(self):
         if self.writing and not self.writes.empty():
-            key, message = self.writes.get_nowait()
+            key, message, token = self.writes.get_nowait()
+            if not token:
+                self.test_settings.setValue(key + 'pending', None)
+                if key == self.test_key:
+                    self.test_token = self.test_settings.value(key + 'sample', '', type=str)
+            elif self.test_settings.setValue(key + 'sample', token):
+                self.test_settings.setValue(key + 'pending', None)
+                if key == self.test_key:
+                    self.test_token = token
+            else:
+                message = 'Sample saved, but Manager could not save the result. Check local storage.'
             self.writing = False
             if key == self.test_key:
                 self.sample_message = message
@@ -477,8 +496,11 @@ class Accounts(QObject):
                         self.backup_state = self.result
                     if self.result == 'sample':
                         self.verified = self.checked
-                        self.test_settings.setValue(self.test_key + 'verified', self.checked)
-                        self.test_settings.sync()
+                        if self.test_settings.setValue(self.test_key + 'sample', self.test_token):
+                            self.test_settings.setValue(self.test_key + 'pending', None)
+                            self.sample_message = ''
+                        if not self.test_settings.setValue(self.test_key + 'verified', self.checked):
+                            self.message += ' Manager could not save this check for next time.'
                 if self.result == 'website':
                     self.website = self.expected_site
                 self.changed.emit()

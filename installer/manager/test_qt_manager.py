@@ -615,6 +615,29 @@ class QtManagerTests(unittest.TestCase):
         self.assertEqual(expression.evaluate(), (True, False))
         self.assertIn("<b>untrusted text</b>", result.property("text"))
 
+    def test_settings_rename_copy_link_and_backup_navigation(self):
+        from setup_diagnostics import validate_report
+        from test_setup_diagnostics import fixture
+        self.enroll()
+        self.window.setProperty('selectedPage', 'Settings')
+        self.assertTrue(QMetaObject.invokeMethod(self.item('settingsRename'), 'clicked'))
+        dialog = self.window.findChild(QObject, 'renameDeviceDialog')
+        self.assertTrue(dialog.property('visible'))
+        self.window.findChild(QObject, 'newDeviceLabel').setProperty('text', 'Test Office')
+        QMetaObject.invokeMethod(self.window.findChild(QObject, 'saveDeviceLabel'), 'clicked')
+        self.assertEqual(self.bridge.state['selectedLabel'], 'Test Office')
+        origin = 'https://test.fixture.ts.net'
+        self.bridge.deliver('diagnostics', self.bridge.name(), 'local', validate_report(dict(fixture(), public_origin=origin)))
+        with patch.object(qt.QGuiApplication, 'clipboard') as clipboard:
+            self.bridge.copyConfiguredWebsite()
+            clipboard.return_value.setText.assert_called_once_with(origin)
+            self.bridge.selectDevice('')
+            self.bridge.copyConfiguredWebsite()
+            clipboard.return_value.setText.assert_called_once()
+        self.bridge.selectDevice('Synthetic')
+        QMetaObject.invokeMethod(self.item('settingsBackup'), 'clicked')
+        self.assertEqual(self.window.property('selectedPage'), 'Backup')
+
     def test_rename_and_rejected_identity_keep_the_registered_key(self):
         self.enroll()
         self.window.setProperty("selectedPage", "Devices")

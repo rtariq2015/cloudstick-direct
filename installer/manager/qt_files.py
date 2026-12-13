@@ -10,7 +10,9 @@ import threading
 from copy import deepcopy
 from datetime import datetime
 
-from PySide6.QtCore import QObject, Property, QSettings, QStandardPaths, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, Property, QStandardPaths, QTimer, QUrl, Signal, Slot
+
+from qt_preferences import PrivateSettings
 from PySide6.QtGui import QDesktopServices
 
 from ssh_auth import CHOICES, KEY, PASSWORD
@@ -62,7 +64,7 @@ class FilesController(QObject):
         self.local_reader = local_reader or _local_listing
         self.agent_resolver, self.password_guard = agent_resolver, password_guard
         self.theme = 'Light'
-        self.preferences = QSettings(str(routes.registry.directory / 'files.ini'), QSettings.IniFormat)
+        self.preferences = PrivateSettings(routes.registry.directory / 'files.ini')
         self.download_folder = self.preferences.value('downloads', QStandardPaths.writableLocation(
             QStandardPaths.DownloadLocation) or os.path.expanduser('~'), type=str)
         self.last_download = ''
@@ -116,7 +118,7 @@ class FilesController(QObject):
 
     @Property('QVariantMap', notify=changed)
     def state(self):
-        return dict(downloadFolder=QUrl.fromLocalFile(self.download_folder),
+        return dict(folderError=self.preferences.failed, downloadFolder=QUrl.fromLocalFile(self.download_folder),
                     folderLabel=os.path.basename(self.download_folder), downloaded=bool(self.last_download),
                     atRoot=self.panes['remote']['path'] in ('', USB_ROOT), usb=self.usb,
                     local=self._pane('local'), remote=self._pane('remote'),
@@ -125,6 +127,12 @@ class FilesController(QObject):
                     workspace=self.workspace, home=self.home, device=self.device, route=self.route,
                     authentication=self.auth, authChoices=list(CHOICES), message=self.message,
                     plan=self.plan, jobs=list(self.jobs.values()), creating=self.creating)
+
+    def connection_failure(self):
+        if self.usb:
+            return ('Could not open USB files. Check power and your network, then use Devices to check '
+                    'the saved connection and sign-in method.')
+        return CONNECTION_ERROR
 
     def password_busy(self):
         return (self.creating and self.auth == PASSWORD) or bool(
@@ -140,15 +148,18 @@ class FilesController(QObject):
 
     @Slot(str, str, str)
     def openUsb(self, name, route, authentication):
+        if not self.creating and self.owner is None:
+            self.usb = True
         self.connectDevice(name, route, authentication, USB_ROOT, usb=True)
 
     @Slot(QUrl)
     def chooseDownloads(self, url):
         folder = url.toLocalFile()
         if url.isLocalFile() and not url.host() and self.validStartFolder(folder):
-            self.download_folder = folder
-            self.preferences.setValue('downloads', folder)
-            self.preferences.sync()
+            if self.preferences.setValue('downloads', folder):
+                self.download_folder = folder
+            else:
+                self.message = 'Could not save the download location. Check application storage.'
         else:
             self.message = 'Choose a folder on this computer.'
         self.changed.emit()
@@ -174,7 +185,7 @@ class FilesController(QObject):
         elif authentication == PASSWORD and self.password_guard():
             self.message = 'Finish the existing monitoring, Terminal or Files password session first.'
         elif authentication == KEY and self.factory is _backend_create and self.agent_resolver is None:
-            self.message = 'Existing SSH agent context is unavailable. No connection started.'
+            self.message = 'Your saved key is unavailable. Choose password sign-in in Devices.'
         else:
             self.epoch += 1
             epoch = self.epoch
@@ -196,7 +207,7 @@ class FilesController(QObject):
             self.panes['remote'].update(path='', entries=[], selection=[], anchor='',
                                         history=[], cursor=-1, loading=False)
             self.panes['local'].update(selection=[], anchor='')
-            self.message = f'Connecting to {name} · {route} · {authentication}'
+            self.message = f'Opening USB files on {name}…' if usb else f'Connecting to {name} · {route} · {authentication}'
             theme = self.theme
 
             def create():
@@ -426,12 +437,12 @@ class FilesController(QObject):
                     if not result.start():
                         self.connection = 'error'
                         self.connection_error = True
-                        self.message = CONNECTION_ERROR
+                        self.message = self.connection_failure()
             elif kind == 'create-error':
                 self.creating = False
                 self.connection = 'error' if token == self.epoch else 'disconnected'
                 self.connection_error = True
-                self.message = CONNECTION_ERROR
+                self.message = self.connection_failure()
         if self.owner is not None:
             for event in self.owner.events():
                 if event.get('generation') != self.owner.generation:
@@ -449,7 +460,7 @@ class FilesController(QObject):
                     self.workspace, self.home = event.get('workspace', ''), event.get('home', '')
                     if self.connection == 'error':
                         self.connection_error = True
-                        self.message = CONNECTION_ERROR
+                        self.message = self.connection_failure()
                     elif not (self.connection_error and self.connection in ('closing', 'disconnected')):
                         self.message = f'{self.device} · {self.route} · {self.connection}'
                     if first and self.initial_list_pending:

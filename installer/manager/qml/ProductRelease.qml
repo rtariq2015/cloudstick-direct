@@ -32,8 +32,8 @@ ColumnLayout {
                         font.pixelSize: panel.theme.sectionSize
                         font.weight: Font.DemiBold
                         text: panel.state.recovery ? "Review the last laptop update" :
-                              panel.state.busy ? "Checking CloudStick software…" :
-                              panel.state.updateAvailable ? "An update is available" : "Desktop Manager"
+                              panel.state.busy ? "Checking Manager on this computer…" :
+                              panel.state.updateAvailable ? "An update is available" : "Manager on this computer"
                     }
                     Ui.Body { theme: panel.theme; Layout.fillWidth: true; color: panel.theme.muted; text: panel.state.message }
                 }
@@ -78,7 +78,7 @@ ColumnLayout {
                     onClicked: { approval.identity = panel.state.approvalIdentity; approval.version = panel.state.availableVersion; approval.open() }
                 }
                 Ui.Button { theme: panel.theme; text: "Verify update and restart"; emphasis: true; visible: panel.state.installing && !panel.state.busy; onClicked: updates.verifyAndRestart() }
-                Ui.Button { theme: panel.theme; text: "Review interrupted update"; emphasis: true; visible: panel.state.recovery && !panel.state.installing; enabled: !panel.state.busy; onClicked: updates.reviewRecovery() }
+                Ui.Button { theme: panel.theme; text: "Check current update status"; emphasis: true; visible: panel.state.recovery && !panel.state.installing; enabled: !panel.state.busy; onClicked: updates.reviewRecovery() }
                 Ui.Button { theme: panel.theme; text: "Open recovery folder"; visible: panel.state.recovery && !panel.state.installing; onClicked: updates.openRecoveryFolder() }
                 BusyIndicator { running: panel.state.busy; visible: running; width: 32; height: 32 }
             }
@@ -96,8 +96,8 @@ ColumnLayout {
     Ui.SettingsRow {
         theme: panel.theme
         kind: "Devices"
-        title: "Raspberry Pi software"
-        description: "In-place Pi updates are unavailable in this preview."
+        title: "CloudStick software · " + (manager.state.selectedLabel || "Choose a device")
+        description: "In-place updates are unavailable. Use Diagnostics to check this CloudStick. Preparing a new card cannot update an existing installation."
     }
 
     Ui.Card {

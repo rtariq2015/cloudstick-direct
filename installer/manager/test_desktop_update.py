@@ -57,6 +57,25 @@ print(json.dumps({'preferences':c.preferences,'recovery':c.recovery,'calls':call
                 if blocked:window.setProperty.assert_not_called()
                 else:window.setProperty.assert_called_once_with('selectedPage','Installation')
 
+    def test_private_setup_preferences_included_in_recovery_under_shared_umask(self):
+        from qt_preferences import PrivateSettings
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            previous = os.umask(0o002)
+            try:
+                for name in ['files.ini', 'backup-check.ini', 'setup-progress.ini']:
+                    self.assertTrue(PrivateSettings(root / name).setValue('value', 'synthetic'))
+                    self.assertEqual((root / name).stat().st_mode & 0o777, 0o600)
+            finally:
+                os.umask(previous)
+            hashes, recovery = update.backup_preferences(root, 'b'*64)
+            self.assertEqual(len(hashes), 3)
+            update.verify_preferences(root / recovery, hashes)
+            link = root / 'linked.ini'
+            link.symlink_to(root / 'files.ini')
+            self.assertFalse(PrivateSettings(link).setValue('value', 'different'))
+            update.verify_preferences(root, hashes)
+
     def test_private_sqlite_preferences_backup_and_change_detection(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
