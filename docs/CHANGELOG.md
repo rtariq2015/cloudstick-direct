@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T18:14:44Z — Preview 13 · stopped backup comparison traced to Manager
+
+A read-only check run by the owner showed that the test Pi runs the cloudstick-installer 0.7.0~rc10 helper. Its sample-check event sequence matches what Preview 13 Manager expects, and its sample path cannot send the "prompt" error. The stopped comparison was therefore a local Manager rejection, and its message is misleading.
+
+The owner ran a coordinator-prepared script in their own terminal with password SSH, pinned to the stored host key and with no sudo. It returned helper hashes, the installed package version and the system log. filen_graphical.py and account_events.py match the local rc10 package (8ffcbc2); privileged_helper.py matches Preview 13. Between rc10 and rc13, only the USB account-error codes differ. The unprivileged log query returned no lines. In qt_accounts.py, any ValueError raised while Manager handles an event (an event out of order, a failed device or route consistency check at the sample-token step, or a closed session) shows the Filen prompt message. The saved sample identifier is valid and bound to CloudStick-Test.
+
+Draft #12 at edecc4d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites; this was read-only analysis.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
 
 Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result.

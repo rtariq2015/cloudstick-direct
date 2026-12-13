@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T18:09:20Z",
+  "updated_at": "2026-12-13T18:14:44Z",
   "development": {
-    "milestone": "Preview 13 · website sign-in passed, backup comparison stopped",
-    "overall_status": "Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result.",
+    "milestone": "Preview 13 · stopped backup comparison traced to Manager",
+    "overall_status": "A read-only check run by the owner showed that the test Pi runs the cloudstick-installer 0.7.0~rc10 helper. Its sample-check event sequence matches what Preview 13 Manager expects, and its sample path cannot send the \"prompt\" error. The stopped comparison was therefore a local Manager rejection, and its message is misleading.",
     "source_version": {
-      "git_sha": "517c71fb5289a20422aaa6823c2b333b31c911aa",
-      "sha_semantics": "Verified 517c71f on draft #12 before reporting. Installed desktop package source is 65b1a00. Pi version is not inferred.",
+      "git_sha": "edecc4d1e19f2dd5a0e0a3b38ba3ea4e5b4d519f",
+      "sha_semantics": "Verified edecc4d on draft #12 before reporting. Laptop Manager 0.7.0~rc13 from 65b1a00; the test Pi reports cloudstick-installer 0.7.0~rc10 (owner-run read, 2026-12-13).",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "517c71fb5289a20422aaa6823c2b333b31c911aa"
+      "last_verified_commit": "edecc4d1e19f2dd5a0e0a3b38ba3ea4e5b4d519f"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "517c71fb5289a20422aaa6823c2b333b31c911aa",
-        "verified_at": "2026-12-13T18:09:20Z",
-        "checks_at_verified_head": "Draft #12 at 517c71f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for these observations.",
-        "scope": "Preview 13 · website sign-in passed, backup comparison stopped. Unmerged draft."
+        "verified_head_sha": "edecc4d1e19f2dd5a0e0a3b38ba3ea4e5b4d519f",
+        "verified_at": "2026-12-13T18:14:44Z",
+        "checks_at_verified_head": "Draft #12 at edecc4d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites; this was read-only analysis.",
+        "scope": "Preview 13 · stopped backup comparison traced to Manager. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used)."
+      "Owner decision: approve a bounded Manager fix that reports the actual rejected step instead of the Filen prompt message, before the second comparison attempt (1 of 2 remaining)."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -158,7 +158,8 @@
       "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.",
       "The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.",
       "The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.",
-      "Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result."
+      "Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result.",
+      "A read-only check run by the owner showed that the test Pi runs the cloudstick-installer 0.7.0~rc10 helper. Its sample-check event sequence matches what Preview 13 Manager expects, and its sample path cannot send the \"prompt\" error. The stopped comparison was therefore a local Manager rejection, and its message is misleading."
     ],
     "component_status": [
       {
@@ -238,7 +239,7 @@
       }
     ],
     "remaining_work": [
-      "With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used).",
+      "Owner decision: approve a bounded Manager fix that reports the actual rejected step instead of the Filen prompt message, before the second comparison attempt (1 of 2 remaining).",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -1351,6 +1352,7 @@
       }
     ],
     "defects_and_blockers": [
+      "The exact rejected step in the 2026-12-13T18:00Z sample check is unknown. The candidates are the device or route consistency check at sample-token, a closed session, or an out-of-order event. Manager reports every local event rejection as \"Filen asked an unfamiliar question\", which is misleading. The Pi system log was unreadable without elevated access. Backup comparison 1/2 used; it remains unverified.",
       "The backup comparison is unverified. The Pi-to-Manager sample-check event sequence did not match the installed Manager, and the exact event is unknown. Diagnosing it needs read-only Pi helper version and log evidence under separate approval. The generic error text is misleading. Website sign-in rests on the owner's report from 2026-12-13 on this computer only; remote and Tailscale browsing were not tested.",
       "This is an observation at 17:57:44Z, not current device health. The four unavailable or untested diagnostics, website sign-in, file transfer, private-route browsing and a downloaded backup comparison remain unverified. Manager was already showing a local website link during the check; its use was not verified.",
       "This was an existing desktop upgrade only. Manager was not launched after the upgrade. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate. Graphical Zorin Software authorization timed out twice at five minutes.",
@@ -1379,12 +1381,12 @@
     "required_owner_approvals": [
       "Separate approval is needed for website sign-in, backup comparison, card writes, accounts, public exposure, merge or release."
     ],
-    "next_action": "With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used).",
-    "suggested_owner_prompt": "With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used).",
+    "next_action": "Owner decision: approve a bounded Manager fix that reports the actual rejected step instead of the Filen prompt message, before the second comparison attempt (1 of 2 remaining).",
+    "suggested_owner_prompt": "Owner decision: approve a bounded Manager fix that reports the actual rejected step instead of the Filen prompt message, before the second comparison attempt (1 of 2 remaining).",
     "pi_modified": false,
-    "pi_activity": "One local website session and one read-only sample check started through Manager. No Pi, SD card, account or public service change.",
+    "pi_activity": "One owner-run read-only SSH inspection: file hashes, package version and an unprivileged log query. No sudo and no change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Backup sample comparison 1/2 used, stopped by a protocol mismatch; no replay. Website sign-in 1 attempt, passed. One Preview 13 Home check observed. No replay. Two graphical requests timed out for Preview 13. The owner completed one terminal installation. No replay. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "One owner-run read-only Pi inspection; no replay. Backup sample comparison 1/2 used, stopped by a protocol mismatch; no replay. Website sign-in 1 attempt, passed. One Preview 13 Home check observed. No replay. Two graphical requests timed out for Preview 13. The owner completed one terminal installation. No replay. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -5997,7 +5999,7 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "No Pi change. Read-only website and sample checks only.",
+    "pi_modified_scope": "No Pi change. One owner-run read-only SSH inspection.",
     "sd_offline_installation": {
       "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
@@ -7485,6 +7487,16 @@
         "attempts": "1/2"
       },
       "limits": "The backup comparison is unverified. The Pi-to-Manager sample-check event sequence did not match the installed Manager, and the exact event is unknown. Diagnosing it needs read-only Pi helper version and log evidence under separate approval. The generic error text is misleading. Website sign-in rests on the owner's report from 2026-12-13 on this computer only; remote and Tailscale browsing were not tested."
+    },
+    "preview13_sample_diagnosis": {
+      "reported_at": "2026-12-13T18:14:44Z",
+      "pi_package": "0.7.0~rc10",
+      "evidence_class": "owner-run read-only SSH plus local source analysis",
+      "evidence": [
+        "A read-only check run by the owner showed that the test Pi runs the cloudstick-installer 0.7.0~rc10 helper. Its sample-check event sequence matches what Preview 13 Manager expects, and its sample path cannot send the \"prompt\" error. The stopped comparison was therefore a local Manager rejection, and its message is misleading.",
+        "The owner ran a coordinator-prepared script in their own terminal with password SSH, pinned to the stored host key and with no sudo. It returned helper hashes, the installed package version and the system log. filen_graphical.py and account_events.py match the local rc10 package (8ffcbc2); privileged_helper.py matches Preview 13. Between rc10 and rc13, only the USB account-error codes differ. The unprivileged log query returned no lines. In qt_accounts.py, any ValueError raised while Manager handles an event (an event out of order, a failed device or route consistency check at the sample-token step, or a closed session) shows the Filen prompt message. The saved sample identifier is valid and bound to CloudStick-Test."
+      ],
+      "limits": "The exact rejected step in the 2026-12-13T18:00Z sample check is unknown. The candidates are the device or route consistency check at sample-token, a closed session, or an out-of-order event. Manager reports every local event rejection as \"Filen asked an unfamiliar question\", which is misleading. The Pi system log was unreadable without elevated access. Backup comparison 1/2 used; it remains unverified."
     }
   },
   "operational_health": {

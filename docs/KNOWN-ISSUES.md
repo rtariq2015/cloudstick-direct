@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T18:14:44Z — Preview 13 · stopped backup comparison traced to Manager
+
+The exact rejected step in the 2026-12-13T18:00Z sample check is unknown. The candidates are the device or route consistency check at sample-token, a closed session, or an out-of-order event. Manager reports every local event rejection as "Filen asked an unfamiliar question", which is misleading. The Pi system log was unreadable without elevated access. Backup comparison 1/2 used; it remains unverified.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
 
 The backup comparison is unverified. The Pi-to-Manager sample-check event sequence did not match the installed Manager, and the exact event is unknown. Diagnosing it needs read-only Pi helper version and log evidence under separate approval. The generic error text is misleading. Website sign-in rests on the owner's report from 2026-12-13 on this computer only; remote and Tailscale browsing were not tested.

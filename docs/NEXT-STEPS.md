@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T18:14:44Z — Preview 13 · stopped backup comparison traced to Manager
+
+Owner decision: approve a bounded Manager fix that reports the actual rejected step instead of the Filen prompt message, before the second comparison attempt (1 of 2 remaining).
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
 
 With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used).
