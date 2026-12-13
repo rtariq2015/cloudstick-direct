@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
+
+The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained.
+
+At 03:42 UTC the single graphical administrator handoff completed successfully. The package SHA-256 was 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. The package solver proposed only this upgrade. dpkg-query, dpkg --audit, dpkg -V, independent file content and mode checks, desktop-file-validate, both menu lookups and cloudstick-manager --check-runtime passed. The installed Manager opened and closed at 100% and reopened and closed at 150% in Xvfb with a disposable profile. Desktop validation reported a menu category hint. Theme notifications were unavailable in the isolated session.
+
+Independent review covered ed2f463. Draft #12 had no reported checks or formal reviews at ef196fc. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
 
 Owner accepted all eight audit fixes. Built cloudstick-installer_0.7.0~rc8_amd64.deb from ed2f4637519a73d12457167fee74d7fa7c16a369 for 0.7.0-preview.8. The unreleased archive has 451,252 bytes and SHA-256 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. Verified 238 files, 47 unchanged original templates, exact control fields and 20 distinct dependency names. A disposable Zorin OS 18.2 Core VM booted to the welcome screen with networking disabled and was shut down.

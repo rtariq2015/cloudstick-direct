@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T03:28:23Z",
+  "updated_at": "2026-12-13T03:43:12Z",
   "development": {
-    "milestone": "Z18-Q2 · Preview 8 desktop qualification preparation",
-    "overall_status": "Owner accepted all eight audit fixes. Built cloudstick-installer_0.7.0~rc8_amd64.deb from ed2f4637519a73d12457167fee74d7fa7c16a369 for 0.7.0-preview.8. The unreleased archive has 451,252 bytes and SHA-256 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. Verified 238 files, 47 unchanged original templates, exact control fields and 20 distinct dependency names. A disposable Zorin OS 18.2 Core VM booted to the welcome screen with networking disabled and was shut down.",
+    "milestone": "Preview 8 · existing Zorin laptop upgrade verified",
+    "overall_status": "The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained.",
     "source_version": {
-      "git_sha": "cdd560b54f66490e95c4cbea47a6f7a1f54872a0",
-      "sha_semantics": "cdd560b at report preparation. The package embeds ed2f463. Only a test fixture changed afterward. Preview 7 remains the published release.",
+      "git_sha": "ef196fcedcb17971236597f0127eeaf594340848",
+      "sha_semantics": "Reporting baseline ef196fc. Installed Preview 8 embeds reviewed source ed2f463. The subsequent test-only correction and reporting commits did not change the package.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "cdd560b54f66490e95c4cbea47a6f7a1f54872a0"
+      "last_verified_commit": "ef196fcedcb17971236597f0127eeaf594340848"
     },
     "pull_requests": [
       {
@@ -23,8 +23,8 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "cdd560b54f66490e95c4cbea47a6f7a1f54872a0",
-        "verified_at": "2026-12-13T03:28:23Z",
+        "verified_head_sha": "ef196fcedcb17971236597f0127eeaf594340848",
+        "verified_at": "2026-12-13T03:43:12Z",
         "checks_at_verified_head": "No checks or formal reviews reported. CodeRabbit skipped draft review. Pullfrog was not invoked.",
         "scope": "Preview 8 desktop compatibility and qualification preparation. Unmerged draft."
       },
@@ -137,7 +137,8 @@
       "All eight audit findings are repaired in source. SSH responses now share a streaming limit across both output channels. Website restart and package handoff report uncertain effects without replay. Accounts times out during preparation or queued output and rejects late approvals. Automatic key checks use the selected agent. Offscreen Manager can retry a failed verified launch and close normally.",
       "Z18-Q1 A01 passed for the offline desktop archive. The clean checkout at 5db0393113e32873b88772804c247c972fc23903 produced cloudstick-installer_0.7.0~rc7_amd64.deb (449996 bytes, SHA-256 562e4fd27c0289b0a22096846d264724e0083dc9522b8ac0dfdeea9de24c99a3). The native control fields declare amd64 and desktop dependencies. The shared helper inventory retains its all designation. The desktop verifier and independent archive readback matched the source identity, 238 files and 47 frozen templates. The previous 2ba8efa1 archive was confirmed to be the all package.",
       "The authorized manual upgrade to cloudstick-installer 0.7.0~rc7+local.5db0393 (all) completed once. All 238 installed files matched the package. Saved preferences and recovery directories passed verification in both profiles. The installed Manager opened, closed and reopened in an isolated graphical session.",
-      "Z18-Q2 Preview 8 desktop and all helper built and verified. Updated the local 31-case plan and checklist. Isolated VM boot and read-only candidate media confirmed."
+      "Z18-Q2 Preview 8 desktop and all helper built and verified. Updated the local 31-case plan and checklist. Isolated VM boot and read-only candidate media confirmed.",
+      "The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained."
     ],
     "component_status": [
       {
@@ -256,6 +257,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Installed Preview 8 launcher and normal close on isolated display at 100% and 150% with existing runtime",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Z18-Q2 distinct isolated package, admission, recovery, runtime and layout methods across focused runs, including the corrected negative fixture",
         "total": 77,
@@ -1257,14 +1265,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Guest execution and restricted guest internet remain separate from preparation. No working desktop, Pi, media, accounts, merge or release changes."
+      "Existing laptop Preview 8 upgrade complete. Guest execution, restricted guest internet, Pi, accounts, merge and release remain separate."
     ],
     "next_action": "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
     "suggested_owner_prompt": "Prepare and snapshot the clean Zorin guest only. Confirm network isolation before running the native Preview 8 checks. Preserve the working laptop and Pi.",
     "pi_modified": false,
-    "pi_activity": "Source, offline simulation and disposable guest preparation only. No Pi or account operation, host installation, media write or public release.",
+    "pi_activity": "Only the desktop Manager was upgraded. No Pi, media, account or release action.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",

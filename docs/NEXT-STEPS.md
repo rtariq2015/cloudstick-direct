@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
+
+Existing laptop update complete. No repeat installation is needed. Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
 
 Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged. The private Preview 8 package and checksum were verified on the guest data disc. Keep production update cases blocked until the required public artifacts exist.

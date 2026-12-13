@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
+
+This manual upgrade used an existing runtime and local package. Clean guest installation, first-run setup and a public in-app update remain unqualified. Z18-Q2 case results are unchanged. Preview 7 is still the latest published release.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
 
 Z18-Q2 has six passes (A01 and F01–F05), 21 unrun cases, three blocked public update cases and one inapplicable same-version test. Clean C0, C1 and C2 snapshots and native acceptance are outstanding. The offline guest needs isolated internet for OS dependencies and first-run components. U01–U03 require a genuine prior installed release and a newer public pair. The local development installation cannot stand in for a public release. Pi and Guardian qualification remain separate. The live image lacks python3-tk and libxcb-cursor0. Its removal list includes libxcb-xinerama0. Confirm graphical dependency resolution in the guest.
