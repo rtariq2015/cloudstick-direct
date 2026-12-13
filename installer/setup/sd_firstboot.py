@@ -1,4 +1,5 @@
 """One-use isolated native Pi runner for an authenticated prepared card."""
+import base64
 import contextlib
 import hashlib
 import json
@@ -465,6 +466,22 @@ class FirstbootStatus:
         self.phase = phase
 
 
+def publish_pairing(root, boot):
+    """Carry only the OS-generated host public key on personally held boot media."""
+    try:
+        raw, _ = root.read("etc/ssh/ssh_host_ed25519_key.pub", 512)
+    except FileNotFoundError:
+        return False
+    match = re.fullmatch(rb"ssh-ed25519 ([A-Za-z0-9+/]{68})(?: [ -~]+)?\n?", raw)
+    if not match:
+        return False
+    payload = base64.b64decode(match[1], validate=True)
+    if not payload.startswith(b"\x00\x00\x00\x0bssh-ed25519\x00\x00\x00\x20") or len(payload) != 51:
+        return False
+    boot.new("CloudStick-pairing.pub", b"ssh-ed25519 " + match[1] + b"\n")
+    return True
+
+
 def run():
     require(os.geteuid() == 0 and sys.flags.isolated and platform.machine() == "aarch64"
             and Path(__file__).absolute() == BOOTSTRAP_PATH / "sd_firstboot.py")
@@ -482,6 +499,7 @@ def run():
         root.recheck = boot.recheck = recheck
         recheck()
         verify_saved(root, boot, product, plan, receipt)
+        boot.absent("CloudStick-pairing.pub")
         root.absent("piusb.img")
         root.absent("var/lib/cloudstick-provision")
         root.absent("var/lib/cs-direct-installer-state")
@@ -517,6 +535,7 @@ def run():
             status.publish("account-runtime")
             runtime = install_account_runtime(root, plan)
             journal(root, "COMMISSIONED", plan_digest=plan["digest"], account_cloud_pending=True)
+            publish_pairing(root, boot)
             write_completion_receipt(root, plan, runtime)
             status.publish("completed")
             return {"status": "SD_LOCAL_COMMISSIONED", "boot_verified": True,

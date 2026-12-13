@@ -1328,7 +1328,7 @@ def inspect_tree(root, boot, manifest, target):
     mapping = os_mount_bindings(root, boot, target)
     config = boot.read("config.txt")[0]
     proposed = offline_boot_config(config.decode("utf-8")).encode("utf-8")
-    for name in ("config.txt.cloudstick-original", "config.txt.cloudstick-new"):
+    for name in ("config.txt.cloudstick-original", "config.txt.cloudstick-new", "CloudStick-pairing.pub"):
         boot.absent(name)
     for name in ACCOUNT_FILES:
         root.absent("etc/" + name + ".cloudstick-original")

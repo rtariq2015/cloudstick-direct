@@ -214,10 +214,10 @@ class TestReadOnlyDiscovery(unittest.TestCase):
                 ("100.64.0.1", ["REACHABLE"], "wlan0"),
             )
         ]
-        with patch.object(discovery, "local_interface", return_value="wlan0"), \
+        with patch.object(discovery, "advertised", return_value=[]), patch.object(discovery, "local_interface", return_value="wlan0"), \
              patch.object(discovery, "read_json", side_effect=[[], [link], records]) as command:
             report = discovery.discover()
-        self.assertEqual(report, {"status": "COMPLETED", "candidates": [
+        self.assertEqual(report, {"status": "COMPLETED", "interface": "wlan0", "service_search": True, "candidates": [
             discovery.Candidate("192.168.40.11", "192.168.40.11", 22, source="neighbor"),
         ]})
         self.assertEqual(command.mock_calls, [

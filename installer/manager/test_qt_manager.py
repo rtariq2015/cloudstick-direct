@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PySide6.QtCore import Q_ARG, QMetaObject, QObject, QPointF, Qt
+from PySide6.QtCore import Q_ARG, QMetaObject, QObject, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -282,18 +282,10 @@ class QtManagerTests(unittest.TestCase):
         self.assertFalse(self.bridge.form["acknowledged"])
         self.bridge.setField("name", "Test-Pi")
         self.click("advanceEnrollment")
-        self.assertEqual(self.bridge.step, 0)
-        feedback = self.item("enrollmentFeedback")
-        self.assertIn("valid IPv4 address", feedback.property("text"))
-        self.assertTrue(feedback.isVisible())
-        scroll = self.item("enrollmentScroll")
-        self.assertGreaterEqual(
-            feedback.mapToScene(QPointF()).y(),
-            scroll.mapToScene(QPointF(0, scroll.height())).y(),
-        )
-        self.assertLessEqual(
-            feedback.mapToScene(QPointF(0, feedback.height())).y(), self.window.height()
-        )
+        self.assertEqual(self.bridge.step, 1)
+        self.assertTrue(self.item("importPairing").isVisible())
+        self.bridge.previousEnrollment()
+        QTest.qWait(20)
         self.bridge.setField("host", "192.0.2.7")
         self.bridge.setField("port", "2200")
         self.assertTrue(QMetaObject.invokeMethod(self.item("candidateChoice"), "activated", Q_ARG(int, 0)))
@@ -301,8 +293,41 @@ class QtManagerTests(unittest.TestCase):
         self.assertEqual(self.bridge.form["port"], "2200")
         self.click("advanceEnrollment")
         self.assertEqual(self.bridge.step, 1)
-        self.assertFalse(feedback.isVisible())
+        self.assertFalse(self.item("enrollmentFeedback").isVisible())
         self.assertEqual(self.registry.names(), [])
+
+    def test_import_pairing_and_remember_selected_device(self):
+        self.enroll()
+        self.bridge.openEnrollment()
+        self.bridge.setField('tailscale', '100.64.0.9')
+        self.bridge.advanceEnrollment()
+        file = self.directory / 'CloudStick-pairing.pub'
+        key = synthetic_key(3)
+        file.write_text(key + '\n')
+        self.bridge.importPairing(qt.QUrl.fromLocalFile(str(file)))
+        self.wait_job()
+        self.assertEqual(self.bridge.form['expected'], fingerprint(key))
+        self.assertFalse(self.bridge.form['acknowledged'])
+        self.bridge.acknowledge(True)
+        answer = dict(status='CONNECTED', connected=True, connection_route='tailscale',
+                      enrollment_key=key, identity=dict(hostname='Remote'))
+        with patch.object(qt, 'check_enrollment', return_value=answer) as check:
+            self.bridge.advanceEnrollment()
+            self.wait_job()
+        self.assertEqual(check.call_args.args[2], key)
+        self.assertEqual(self.bridge.name(), 'Remote')
+        self.assertEqual(self.bridge.mode, 'tailscale')
+        self.window.setProperty('selectedPage', 'Files')
+        QTest.qWait(30)
+        self.assertEqual(self.item('filesDevice').property('currentText'), 'Remote')
+        self.assertEqual(self.item('filesWorkspace').property('authentication'), PASSWORD)
+        reopened = qt.ManagerBridge(self.registry, system_theme_resolver=lambda: 'Light')
+        self.addCleanup(reopened.close)
+        self.assertEqual((reopened.name(),reopened.mode,reopened.authentication), ('Remote','tailscale',PASSWORD))
+        reopened.openEnrollment()
+        reopened.savedAddresses()
+        reopened.useCandidate(next(i for i,c in enumerate(reopened.candidates) if c.hostname == 'Remote'))
+        self.assertEqual(reopened.form['tailscale'], '100.64.0.9')
 
     def test_actual_refresh_dispatch_once_metrics_and_service_mapping(self):
         self.enroll()

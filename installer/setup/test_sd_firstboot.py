@@ -403,3 +403,27 @@ class NativePreclaimTests(unittest.TestCase):
 
 
 if __name__ == "__main__": unittest.main()
+
+
+class PublicPairingTests(unittest.TestCase):
+    def test_os_identity_is_copied_without_comment_and_never_overwritten(self):
+        import base64
+        from unittest.mock import Mock
+        key = b'ssh-ed25519 ' + base64.b64encode(b'\0\0\0\x0bssh-ed25519\0\0\0\x20'+bytes(range(32)))
+        root = Mock()
+        root.read.return_value = (key + b' comment\n', None)
+        with tempfile.TemporaryDirectory() as tmp:
+            volume = Tree(tmp, lambda: None, fat=True)
+            self.addCleanup(volume.close)
+            self.assertTrue(first.publish_pairing(root, volume))
+            self.assertEqual(volume.read('CloudStick-pairing.pub')[0], key + b'\n')
+            with self.assertRaises(FileExistsError):
+                first.publish_pairing(root, volume)
+            root.read.assert_called_with('etc/ssh/ssh_host_ed25519_key.pub', 512)
+
+    def test_no_substitute_when_os_key_missing(self):
+        from unittest.mock import Mock
+        root, boot = Mock(), Mock()
+        root.read.side_effect = FileNotFoundError()
+        self.assertFalse(first.publish_pairing(root, boot))
+        boot.new.assert_not_called()

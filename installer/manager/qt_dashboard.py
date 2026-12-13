@@ -25,7 +25,7 @@ from dashboard import SERVICE_LABELS, measurements, read_device
 from device_integration import (
     LOCAL_ERRORS, Completion, FormError, UIJobs, check_enrollment, confirmed_fingerprint,
     enrollment_connection, finish_enrollment, identity_context, message, prepare_enrollment,
-    receipt, save_enrollment,
+    receipt, save_enrollment, trusted_pairing_file,
 )
 from device_registry import EnrollmentBlocked, Registry, fingerprint, validate_public_key
 from qt_files import FilesController
@@ -100,6 +100,14 @@ class ManagerBridge(QObject):
         self.candidates = []
         self.discovering = False
         self.reload()
+        try:
+            previous = self.registry.connection_preferences()
+            if previous and previous[0] in self.names:
+                self.selectDevice(previous[0])
+                self.restore_preferences()
+                self.show_details()
+        except LOCAL_ERRORS:
+            self.status = "Check your connection settings in Devices."
         self.timer = QTimer(self)
         self.timer.setInterval(50)
         self.timer.timeout.connect(self.poll)
@@ -140,6 +148,7 @@ class ManagerBridge(QObject):
                     websiteApproval=self.website_approval(),
                     appearance=self.appearance.choice, status=self.status, result=self.result,
                     details=self.details, privateAddress=self.private_address,
+                    privateOnly=bool(self.context and self.context[3] == self.private_address),
                     selectedLabel=self.labels.get(self.name(), self.name()),
                     identityIssue=self.identity_issue, deviceCheck=self.device_check,
                     rows=[dict(name=n, label=self.labels.get(n, n),
@@ -211,6 +220,9 @@ class ManagerBridge(QObject):
             self.private_address = self.routes.get_tailscale(self.name()) or ""
             self.context = identity_context(self.registry, self.routes, self.name(), self.mode)
             private_result = self.private_tests.get((self.name(), self.private_address), "unverified")
+            if record["host"] == self.private_address:
+                self.details = f"{self.name()} · Private access only · {self.private_address} · {private_result}"
+                return
             self.details = (f"{self.name()} · registered, not a live connection\n"
                             f"Local: {record['username']}@{record['host']} · SSH port {record['port']}\n"
                             f"Pinned host fingerprint: {record['fingerprint']}\n"
@@ -251,12 +263,35 @@ class ManagerBridge(QObject):
         self.changed.emit()
         return True
 
+    def restore_preferences(self):
+        if not self.name():
+            return
+        self.mode, self.authentication = 'automatic', KEY
+        try:
+            saved = self.registry.connection_preferences(self.name())
+            if saved and saved[1] in MODES and saved[2] in CHOICES:
+                self.mode, self.authentication = saved[1:]
+            elif self.registry.get(self.name())['host'] == self.routes.get_tailscale(self.name()):
+                self.mode = 'tailscale'
+        except LOCAL_ERRORS:
+            self.status = "Could not read saved connection choices."
+
+    def save_preferences(self):
+        if self.name() and self.context:
+            try:
+                self.registry.remember_connection(self.name(), self.context[2], self.mode, self.authentication)
+            except LOCAL_ERRORS:
+                self.status = "Could not save the connection choices."
+                self.changed.emit()
+
     @Slot(str)
     def selectDevice(self, name):
         selection = [name] if name in self.names else []
         if selection != self.selection:
             self.selection = selection
+            self.restore_preferences()
             self.invalidate()
+            self.save_preferences()
 
     @Slot(str, bool, bool)
     def selectRow(self, name, additive, range_select):
@@ -271,19 +306,23 @@ class ManagerBridge(QObject):
             selected = [name]
         if selected != self.selection:
             self.selection = selected
+            self.restore_preferences()
             self.invalidate()
+            self.save_preferences()
 
     @Slot(str)
     def setRoute(self, mode):
         if mode in MODES and mode != self.mode:
             self.mode = mode
             self.invalidate()
+            self.save_preferences()
 
     @Slot(str)
     def setAuthentication(self, authentication):
         if authentication in CHOICES and authentication != self.authentication:
             self.authentication = authentication
             self.invalidate()
+            self.save_preferences()
 
     @Slot(str)
     def setAppearance(self, choice):
@@ -560,6 +599,26 @@ class ManagerBridge(QObject):
         if self.wizard and not self.busy:
             self.form["acknowledged"] = value
 
+    @Slot(QUrl)
+    def importPairing(self, url):
+        if not self.wizard or self.busy or self.step != 1 or not url.isLocalFile() or url.host():
+            return
+        epoch = self.wizard_epoch
+        self.form.update(expected="", public_key="", acknowledged=False)
+        self.feedback = "Checking the selected public pairing file…"
+        path = url.toLocalFile()
+
+        def deliver(result):
+            if not result.get("public_key"):
+                self.feedback = "Choose a valid CloudStick public pairing file from trusted media."
+            else:
+                self.form.update(result)
+                self.feedback = "Pairing file read. Confirm its source before connecting."
+            self.changed.emit()
+
+        self.jobs.start(lambda: trusted_pairing_file(path), deliver,
+                        lambda: self.wizard and epoch == self.wizard_epoch and self.step == 1)
+
     @Slot()
     def previewFingerprint(self):
         try:
@@ -651,6 +710,7 @@ class ManagerBridge(QObject):
         self.selectDevice(name)
         self.setRoute(connection.route)
         self.setAuthentication(auth)
+        self.save_preferences()
         self.deliver("connection", name, connection.route, report)
         self.closeEnrollment()
 
@@ -679,8 +739,28 @@ class ManagerBridge(QObject):
         self.changed.emit()
 
     @Slot()
+    def savedAddresses(self):
+        if self.busy or not self.wizard or self.step:
+            return
+        rows = []
+        try:
+            for name in self.names[:32]:
+                record = self.registry.get(name)
+                private = self.routes.get_tailscale(name)
+                if record["host"] != private:
+                    rows.append(discovery.Candidate(name, record["host"], record["port"], source="saved"))
+                if private:
+                    rows.append(discovery.Candidate(name, private, record["port"], source="saved-private"))
+        except LOCAL_ERRORS:
+            self.feedback = "Review the saved device details before connecting."
+        else:
+            self.candidates = rows
+            self.feedback = "Choose a saved connection. Manager will check the saved identity."
+        self.changed.emit()
+
+    @Slot()
     def discover(self):
-        self.start_discovery(discovery.discover, "Reading recently seen addresses on the local network…")
+        self.start_discovery(discovery.discover, "Looking for CloudSticks and recent devices on your local network…")
 
     @Slot()
     def discoverTailscale(self):
@@ -707,8 +787,11 @@ class ManagerBridge(QObject):
     def discovery_result(self, report):
         self.candidates = report.get("candidates", []) if report.get("status") == "COMPLETED" else []
         if report.get("status") == "COMPLETED":
-            self.feedback = ("Select a candidate or add the device manually. Verify its identity before saving."
-                             if self.candidates else "No devices were found in this list. Add the device manually or try another discovery option.")
+            self.feedback = ("Choose a device or enter an address. Its identity still needs verification."
+                             if self.candidates else "No matches. The device may still be online. Check for guest network isolation or enter its address.")
+            if report.get("interface"):
+                detail = "Service search unavailable. " if not report.get("service_search") else ""
+                self.feedback = f"Network {report['interface']} · " + detail + self.feedback
         else:
             self.feedback = message(report)
         self.changed.emit()
@@ -719,13 +802,24 @@ class ManagerBridge(QObject):
             return
         try:
             candidate = self.candidates[index]
-            device = discovery.select_candidate(candidate, self.form["username"])
+            if candidate.source.startswith("saved"):
+                record = self.registry.get(candidate.hostname)
+                current = record["host"] if candidate.source == "saved" else self.routes.get_tailscale(candidate.hostname)
+                if candidate.address != current or record["port"] != candidate.port:
+                    raise ValueError("Changed saved address")
+            else:
+                device = discovery.select_candidate(candidate, self.form["username"])
         except LOCAL_ERRORS:
             self.feedback = "Candidate or username invalid. Enter connection details manually."
         else:
-            if candidate.source == "tailscale":
+            if candidate.source in ("saved", "saved-private"):
+                self.form.update(name=record["name"], host=candidate.address if candidate.source == "saved" else "",
+                                 tailscale=candidate.address if candidate.source == "saved-private" else "",
+                                 username=record["username"], port=str(candidate.port))
+                self.feedback = "Saved address selected."
+            elif candidate.source == "tailscale":
                 self.form["tailscale"] = device.host
-                self.feedback = "Tailscale address filled. Enter or check your Pi’s local address."
+                self.feedback = "Private address selected. A local address is optional."
             else:
                 self.form.update(host=device.host, port=str(device.port), tailscale="")
                 self.feedback = "Candidate copied · untrusted. Verify its identity independently before saving."

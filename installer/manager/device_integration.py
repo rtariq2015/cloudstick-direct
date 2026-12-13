@@ -4,6 +4,8 @@ Device operations remain in the existing registry, route and probe modules.
 Workers put data on a queue; only the caller's Tk poll may deliver callbacks.
 """
 import hmac
+import os
+import stat
 import re
 import sqlite3
 import subprocess
@@ -109,8 +111,17 @@ def save_enrollment(registry, routes, draft):
 
 def enrollment_connection(name, host, username, port, tailscale):
     name = name.strip()
+    private_only = not host.strip() and bool(tailscale.strip())
+    if private_only:
+        host = tailscale
+        tailscale = ''
     _, device, private = connection_details(name or "CloudStick", host.strip().lower(),
                                              username.strip(), port.strip(), tailscale.strip())
+    if private_only:
+        try:
+            private = validate_tailscale_address(device.host)
+        except EnrollmentBlocked:
+            raise FormError("Use a Tailscale address from your private network.") from None
     return EnrollmentConnection(name, device, private)
 
 
@@ -172,7 +183,8 @@ def finish_enrollment(registry, routes, connection, existing, expected, report):
         name = re.sub(r"[^A-Za-z0-9_-]", "-", hostname)[:64] or "CloudStick"
         if name in registry.names():
             name = name[:54] + "-" + re.sub(r"[^A-Za-z0-9]", "", expected[7:])[:8]
-    registry.enroll(name, connection.device, key, expected, private_address=connection.tailscale)
+    registry.enroll(name, connection.device, key, expected, private_address=connection.tailscale,
+                    private_only=connection.device.host == connection.tailscale)
     return name
 
 
@@ -260,3 +272,25 @@ class UIJobs:
             deliver(completion.report)
         if not self.app.closed:
             self.app.update_job_controls()
+
+def trusted_pairing_file(path):
+    """Fetch one user-selected public key from separately trusted physical media."""
+    try:
+        path = os.fspath(path)
+        if not os.path.isabs(path) or not path.endswith('.pub'):
+            raise ValueError
+        fd = os.open(path, os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= 512:
+                raise ValueError
+            data = stream.read(513)
+            if len(data) != info.st_size:
+                raise ValueError
+        line = data.decode('ascii').removesuffix('\n')
+        if not line.isprintable() or not line.startswith('ssh-ed25519 '):
+            raise ValueError
+        key = validate_public_key(' '.join(line.split()[:2]))
+        return {'public_key': key, 'expected': fingerprint(key)}
+    except LOCAL_ERRORS:
+        return {}

@@ -165,7 +165,29 @@ class Registry:
                     label TEXT NOT NULL UNIQUE COLLATE NOCASE
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS connection_preferences (
+                    fingerprint TEXT PRIMARY KEY, route TEXT NOT NULL, method TEXT NOT NULL,
+                    selected INTEGER NOT NULL
+                )
+            """)
             db.commit()
+
+    def remember_connection(self, name, expected, route, method):
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT fingerprint FROM devices WHERE name=?", (name,)).fetchone() != (expected,):
+                raise EnrollmentBlocked("Device changed")
+            db.execute("UPDATE connection_preferences SET selected=0 WHERE selected=1")
+            db.execute("INSERT OR REPLACE INTO connection_preferences VALUES (?, ?, ?, 1)",
+                       (expected, route, method))
+
+    def connection_preferences(self, name=None):
+        with closing(self.connect()) as db:
+            return db.execute("""
+                SELECT name, route, method FROM devices JOIN connection_preferences USING (fingerprint)
+                WHERE (name=? OR (? IS NULL AND selected=1))
+            """, (name, name)).fetchone()
 
     def display_labels(self):
         with closing(self.connect()) as db:
@@ -225,6 +247,7 @@ class Registry:
         expected_fingerprint,
         *,
         private_address="",
+        private_only=False,
     ):
         validate_name(name)
 
@@ -255,11 +278,13 @@ class Registry:
                 "Host fingerprint mismatch"
             )
 
+        if private_only and not private_address:
+            raise EnrollmentBlocked("Missing private address")
         if private_address:
             from connection_routes import validate_tailscale_address
 
             private_address = validate_tailscale_address(private_address)
-            if device.host.lower() == private_address:
+            if (device.host.lower() == private_address) != private_only:
                 raise EnrollmentBlocked("Duplicate connection address")
 
         try:

@@ -242,8 +242,38 @@ def neighbor_candidates(records, networks, interface):
     return [accepted[ip] for ip in sorted(accepted, key=ipaddress.IPv4Address)[:MAX_CANDIDATES]]
 
 
+def advertised(interface, networks):
+    """One bounded service browse. Never scan ports or infer trust from a name."""
+    try:
+        report = run_bounded_probe([AVAHI, '--resolve', '--parsable', '--terminate', '_cloudstick._tcp'],
+                                   timeout=4, output_limit=MAX_OUTPUT)
+        if report.returncode:
+            return None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    rows = {}
+    for line in report.stdout.splitlines():
+        parts = line.split(';')
+        if (len(parts) < 9 or parts[:3] != ['=', interface, 'IPv4']
+                or parts[4:6] != ['_cloudstick._tcp', 'local'] or parts[8] != '22'):
+            continue
+        try:
+            host = parts[6].rstrip('.').lower()
+            if not host.endswith('.local'):
+                continue
+            Device(host)
+            address = ipaddress.IPv4Address(parts[7])
+        except (ValueError, ConnectionBlocked):
+            continue
+        if any(address in net and address not in (net.network_address, net.broadcast_address) for net in networks):
+            rows[str(address)] = Candidate(host, str(address), 22, source='cloudstick')
+            if len(rows) == MAX_CANDIDATES:
+                break
+    return list(rows.values())
+
+
 def discover():
-    """Use the kernel's existing neighbor cache. This issues no probes or discovery traffic."""
+    """Search CloudStick services and recent neighbors on the selected local link."""
     try:
         interface = local_interface(read_json(IP, "-j", "-4", "route", "show", "default"))
         if not interface:
@@ -252,7 +282,13 @@ def discover():
         if not networks:
             return {"status": "DISCOVERY_NO_LOCAL_LINK", "candidates": []}
         peers = read_json(IP, "-j", "-4", "neigh", "show", "dev", interface)
-        return {"status": "COMPLETED", "candidates": neighbor_candidates(peers, networks, interface)}
+        nearby = neighbor_candidates(peers, networks, interface)
+        services = advertised(interface, networks)
+        candidates = {row.address: row for row in (services or [])}
+        for row in nearby:
+            candidates.setdefault(row.address, row)
+        return {"status": "COMPLETED", "candidates": list(candidates.values())[:MAX_CANDIDATES],
+                "interface": interface, "service_search": services is not None}
     except FileNotFoundError:
         return {"status": "DISCOVERY_TOOL_MISSING", "candidates": []}
     except subprocess.TimeoutExpired:
@@ -320,7 +356,7 @@ def select_candidate(candidate, username="pi"):
     # Returns a connection target only.
     # SSH host-key verification remains mandatory.
     return Device(
-        host=candidate.address if candidate.source == "tailscale" else candidate.hostname,
+        host=candidate.address if candidate.source in ("tailscale", "cloudstick") else candidate.hostname,
         username=username,
         port=candidate.port,
     )

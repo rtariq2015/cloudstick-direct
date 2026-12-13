@@ -105,7 +105,7 @@ class ConnectionRoutes:
             address
         )
 
-        if address == record["host"]:
+        if address == record["host"] or self.get_tailscale(name) == record["host"]:
             raise EnrollmentBlocked(
                 "Duplicate connection address"
             )
@@ -183,6 +183,9 @@ class ConnectionRoutes:
         name, = names[0]
         record = self.registry.get(name)
         saved = self.get_tailscale(name)
+        if (address and address == device.host and address == saved and
+                (device.username, device.port) == (record["username"], record["port"])):
+            return record, saved
         if (record["host"].lower(), record["username"], record["port"]) != (
                 device.host.lower(), device.username, device.port):
             raise EnrollmentBlocked("This address already belongs to a saved device. Use its saved connection details.")
@@ -211,10 +214,13 @@ class ConnectionRoutes:
             record["port"],
         )
 
+        address = self.get_tailscale(name)
+        if address == record["host"]:
+            if mode == "local":
+                raise EnrollmentBlocked("Only private access is saved for this device")
+            return [("tailscale", local)]
         if mode == "local":
             return [("local", local)]
-
-        address = self.get_tailscale(name)
 
         if address is None:
 

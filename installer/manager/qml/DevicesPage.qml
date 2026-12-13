@@ -210,7 +210,7 @@ ColumnLayout {
                         caption: "Connection route"
                         Layout.fillWidth: true
                         Layout.maximumWidth: 340
-                        model: ["automatic", "local", "tailscale"]
+                        model: root.state.privateOnly ? ["automatic", "tailscale"] : ["automatic", "local", "tailscale"]
                         currentIndex: model.indexOf(root.state.mode)
                         onChosen: index => root.bridge.setRoute(model[index])
                     }

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs as Dialogs
 import QtQuick.Layouts
 import "ui" as Ui
 
@@ -234,7 +235,7 @@ ApplicationWindow {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
             visible: win.selectedPage === "Files"
-            Component.onCompleted: setSource("Files.qml", {shell: win, controller: filesController, names: Qt.binding(() => manager.state.names)})
+            Component.onCompleted: setSource("Files.qml", {shell: win, controller: filesController, selectionBridge: manager, names: Qt.binding(() => manager.state.names)})
         }
         Loader {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
@@ -514,6 +515,12 @@ ApplicationWindow {
         }
         onAccepted: manager.restartWebsite(approval)
     }
+    Dialogs.FileDialog {
+        id: pairingFile
+        title: "Choose a trusted CloudStick pairing file"
+        nameFilters: ["Public pairing files (*.pub)"]
+        onAccepted: manager.importPairing(selectedFile)
+    }
     Dialog {
         id: enrollment
         objectName: "enrollmentDialog"
@@ -543,9 +550,9 @@ ApplicationWindow {
                 width: wizardScroll.width - 12; spacing: 14
                 ColumnLayout {
                     visible: manager.state.step === 0; Layout.fillWidth: true; spacing: 12
-                    Field { id: localAddress; caption: "Local IP address or hostname"; fieldKey: "host" }
+                    Field { id: localAddress; caption: "Local address (optional for private access)"; fieldKey: "host" }
                     Field { caption: "Tailscale address (optional)"; fieldKey: "tailscale" }
-                    Field { caption: "SSH username"; fieldKey: "username" }
+                    Field { caption: "Device username"; fieldKey: "username" }
                     Copy {
                         Layout.fillWidth: true
                         text: manager.state.enrollmentAuth === "SSH key"
@@ -561,11 +568,12 @@ ApplicationWindow {
                         Flow {
                             Layout.fillWidth: true
                             spacing: 8
+                            Action { visible: manager.state.names.length > 0; text: "Saved addresses"; enabled: !manager.state.busy; onClicked: manager.savedAddresses() }
                             Action { objectName: "discoverButton"; text: "Find on local network"; enabled: !manager.state.busy; onClicked: manager.discover() }
                             Action { objectName: "discoverTailscaleButton"; text: "Find Tailscale devices"; enabled: !manager.state.busy; onClicked: manager.discoverTailscale() }
                             Action { objectName: "cancelDiscovery"; text: "Cancel search"; visible: manager.state.discovering; onClicked: manager.cancelDiscovery() }
                         }
-                        Copy { Layout.fillWidth: true; text: "Local results show recently seen addresses. Select one to fill the address."; color: win.muted; font.pixelSize: design.secondarySize }
+                        Copy { Layout.fillWidth: true; text: "On the same Wi-Fi or wired network, look for CloudStick services and recent addresses. For private access, sign in to Tailscale on this computer. You can also enter a known address."; color: win.muted; font.pixelSize: design.secondarySize }
                         Ui.Select {
                             theme: design
                             id: candidate
@@ -612,40 +620,60 @@ ApplicationWindow {
                         font.pixelSize: 14
                         color: win.muted
                     }
-                    Copy { Layout.fillWidth: true; text: "Run this on the Pi’s own terminal, or ask a trusted administrator for the fingerprint. Manager matches it before asking you to sign in."; font.pixelSize: 14 }
-                    TextEdit {
-                        id: hostKeyCommands
-                        objectName: "hostKeyConsoleCommands"
+                    Copy {
                         Layout.fillWidth: true
-                        readOnly: true
-                        selectByMouse: true
-                        textFormat: TextEdit.PlainText
-                        wrapMode: TextEdit.WrapAnywhere
-                        color: win.ink
-                        font.family: "monospace"
-                        font.pixelSize: 13
-                        text: "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
+                        text: "Use the pairing file from this CloudStick’s own card after first startup, or a public key file supplied in person by your administrator. Never use a file sent by an unverified device."
                     }
                     Action {
-                        objectName: "copyHostKeyConsoleCommands"
-                        property bool copied: false
-                        text: copied ? "Command copied" : "Copy fingerprint command"
-                        onVisibleChanged: if (!visible) copied = false
-                        onClicked: {
-                            hostKeyCommands.selectAll()
-                            hostKeyCommands.copy()
-                            hostKeyCommands.deselect()
-                            copied = true
-                        }
-                        onActiveFocusChanged: if (activeFocus) enrollment.reveal(this)
+                        objectName: "importPairing"
+                        text: "Choose pairing file…"
+                        emphasis: true
+                        enabled: !manager.state.busy
+                        onClicked: pairingFile.open()
                     }
-                    Field { caption: "Independently confirmed SHA256 fingerprint"; fieldKey: "expected" }
-                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; enabled: !manager.state.busy; text: "I checked the fingerprint independently"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
+                    Copy {
+                        Layout.fillWidth: true
+                        text: "For a newly prepared card, shut down the CloudStick safely before moving its card. Copy CloudStick-pairing.pub from the boot volume, then return the card and restart the CloudStick. If missing, ask for the public identity file."
+                        color: win.muted
+                    }
+                    Copy {
+                        Layout.fillWidth: true
+                        text: manager.state.form.expected ? "Identity  " + manager.state.form.expected : "Alternatively, enter an independently supplied fingerprint under Advanced."
+                        wrapMode: Text.WrapAnywhere
+                    }
+                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; enabled: !manager.state.busy; text: "I got this identity from a trusted source"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
                     Ui.Details {
                         objectName: "enrollmentManualIdentity"
                         theme: design
                         title: "advanced identity options"
                         Layout.fillWidth: true
+                        Field { caption: "Independently confirmed SHA256 fingerprint"; fieldKey: "expected" }
+                        TextEdit {
+                            id: hostKeyCommands
+                            objectName: "hostKeyConsoleCommands"
+                            Layout.fillWidth: true
+                            readOnly: true
+                            selectByMouse: true
+                            textFormat: TextEdit.PlainText
+                            wrapMode: TextEdit.WrapAnywhere
+                            color: win.ink
+                            font.family: "monospace"
+                            font.pixelSize: 13
+                            text: "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
+                        }
+                        Action {
+                            objectName: "copyHostKeyConsoleCommands"
+                            property bool copied: false
+                            text: copied ? "Command copied" : "Copy fingerprint command"
+                            onVisibleChanged: if (!visible) copied = false
+                            onClicked: {
+                                hostKeyCommands.selectAll()
+                                hostKeyCommands.copy()
+                                hostKeyCommands.deselect()
+                                copied = true
+                            }
+                            onActiveFocusChanged: if (activeFocus) enrollment.reveal(this)
+                        }
                         Field { caption: "Public Ed25519 host key (optional for Connect)"; fieldKey: "public_key" }
                         TextEdit {
                             id: publicKeyCommand
