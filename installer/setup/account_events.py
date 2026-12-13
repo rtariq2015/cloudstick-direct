@@ -16,6 +16,9 @@ CODES = {
     "filen-folder": CHALLENGE,
     "filen-destination": re.compile(r"(?:/[A-Za-z0-9_-]{1,64}){1,8}"),
     "filen-review": re.compile(CHALLENGE.pattern + " (enable|pause|resume|pause-expired|pause-offline)"),
+    "sample-token": CHALLENGE,
+    "backup-state": re.compile("running|paused|absent"),
+    "backup-result": re.compile("cloud|sample|missing|waiting|mismatch|new|expired|network|folder"),
     "filen-running": re.compile("checked"),
     "filen-result": re.compile("running|paused"),
     "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|guard|version|attempt|service|changed|unknown|pending|expired|offline"),
@@ -54,3 +57,8 @@ def parse(line):
         raise ValueError("Invalid account event fields")
     event(data["code"], data["value"])
     return data["code"], data["value"]
+
+def sample_file(token):
+    if not CHALLENGE.fullmatch(token):
+        raise ValueError('Invalid test identifier')
+    return 'CloudStick-test-' + token + '.txt', 'CloudStick backup check ' + token + '\n'

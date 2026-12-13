@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QUrl
 from PySide6.QtTest import QTest
 
 import test_qt_manager as base
@@ -124,6 +124,50 @@ class AccountTests(base.unittest.TestCase):
         for file in self.directory.rglob('*'):
             if file.is_file():
                 self.assertNotIn(b'123456\n', file.read_bytes())
+
+    def test_cloud_only_never_records_verified_backup(self):
+        self.start('guide-check')
+        self.feed('backup-state','running')
+        self.feed('filen-destination','/Test')
+        self.feed('backup-result','cloud')
+        self.session.done = True
+        self.a.poll()
+        self.assertTrue(self.a.state['checked'])
+        self.assertFalse(self.a.state['verified'])
+        self.window.setProperty('selectedPage', 'Backup')
+        QTest.qWait(50)
+        self.capture('backup')
+
+    def test_sample_held_file_and_verification_reopen(self):
+        import qt_accounts
+        with patch.object(qt_accounts, 'usb_volume', return_value=False), self.assertRaises(ValueError):
+            qt_accounts.write_sample(self.directory, TOKEN)
+        with patch.object(qt_accounts, 'usb_volume', return_value=True):
+            self.a.createSample(QUrl.fromLocalFile(str(self.directory)), self.a.test_key)
+            for _ in range(40):
+                QTest.qWait(10)
+                if not self.a.writing:
+                    break
+            token = self.a.test_token
+            name, text = qt_accounts.sample_file(token)
+            self.assertEqual((self.directory / name).read_text(), text)
+            with self.assertRaises(FileExistsError):
+                qt_accounts.write_sample(self.directory, token)
+        self.start('guide-sample')
+        self.feed('backup-state','running')
+        self.feed('sample-token')
+        self.assertEqual(self.session.sent[-1], (TOKEN + ' ' + token + '\n').encode())
+        self.feed('filen-destination','/Test')
+        self.feed('backup-result','sample')
+        self.assertFalse(self.a.state['verified'])
+        self.session.done = True
+        self.a.poll()
+        self.assertTrue(self.a.state['verified'])
+        reopened = qt_accounts.Accounts(self.bridge, None)
+        self.assertEqual(reopened.state['verified'], self.a.state['verified'])
+        self.bridge.selectDevice('')
+        self.assertFalse(reopened.state['verified'])
+        reopened.close()
 
     def test_failed_cloud_check_preserves_local_running_warning(self):
         self.start()

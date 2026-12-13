@@ -140,12 +140,10 @@ ColumnLayout {
             }
         }
     }
-    Ui.Details {
-        visible: view.result === "running"
-        theme: root.theme
-        title: "Check a USB backup"
-        Layout.fillWidth: true
-        Copy { text: "1. Reconnect USB data to a test computer. Copy a harmless sample onto the CloudStick drive.\n2. Safely eject it and allow time for a scan.\n3. In Filen, download that sample from the chosen folder and compare it with the original. Folder access alone does not verify a USB backup." }
+    Action {
+        visible: !!view.checked
+        text: view.result === "running" ? "Check a USB backup" : "View backup status"
+        onClicked: root.shell.selectedPage = "Backup"
     }
     ColumnLayout {
         visible: !view.busy && !!device

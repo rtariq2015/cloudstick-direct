@@ -517,12 +517,22 @@ class Sessions(unittest.TestCase):
         self.assertFalse((self.home / 'CloudStick-Transfers/file').exists())
 
     def test_virtual_usb_download_and_source_revalidation(self):
+        mounts = self.wire.path('/proc/self/mountinfo')
+        mounts.parent.mkdir(parents=True)
+        mounts.write_bytes(b'32 1 7:0 / /mnt/cloudstick_ro ro,nodev - vfat /dev/loop0 ro\n')
         tree = self.wire.path('/mnt/cloudstick_ro')
         tree.mkdir(parents=True)
         (tree / 'file').write_bytes(b'synthetic USB')
         output = private_local_data(self) / 'out'
         output.mkdir()
         args = {'sources': ['/mnt/cloudstick_ro/file'], 'destination': str(output)}
+        plan = self.plan('download', **args)
+        original = mounts.read_bytes()
+        mounts.write_bytes(original.replace(b'ro,nodev', b'rw,nodev'))
+        with self.assertRaises(Refused):
+            self.confirm(plan)
+        self.assertFalse((output / 'file').exists())
+        mounts.write_bytes(original)
         self.confirm(self.plan('download', **args))
         self.assertEqual((output / 'file').read_bytes(), b'synthetic USB')
         (output / 'file').unlink()

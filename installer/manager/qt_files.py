@@ -10,10 +10,11 @@ import threading
 from copy import deepcopy
 from datetime import datetime
 
-from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, Property, QSettings, QStandardPaths, QTimer, QUrl, Signal, Slot
+from PySide6.QtGui import QDesktopServices
 
 from ssh_auth import CHOICES, KEY, PASSWORD
-from sftp_policy import absolute
+from sftp_policy import USB_ROOT, absolute
 
 
 CONNECTION_ERROR = ('SSH/SFTP connection or sign-in failed or is unavailable. '
@@ -61,6 +62,11 @@ class FilesController(QObject):
         self.local_reader = local_reader or _local_listing
         self.agent_resolver, self.password_guard = agent_resolver, password_guard
         self.theme = 'Light'
+        self.preferences = QSettings(str(routes.registry.directory / 'files.ini'), QSettings.IniFormat)
+        self.download_folder = self.preferences.value('downloads', QStandardPaths.writableLocation(
+            QStandardPaths.DownloadLocation) or os.path.expanduser('~'), type=str)
+        self.last_download = ''
+        self.usb = False
         self.closed = False
         self.creation_lock = threading.Lock()
         self.epoch = 0
@@ -110,7 +116,10 @@ class FilesController(QObject):
 
     @Property('QVariantMap', notify=changed)
     def state(self):
-        return dict(local=self._pane('local'), remote=self._pane('remote'),
+        return dict(downloadFolder=QUrl.fromLocalFile(self.download_folder),
+                    folderLabel=os.path.basename(self.download_folder), downloaded=bool(self.last_download),
+                    atRoot=self.panes['remote']['path'] in ('', USB_ROOT), usb=self.usb,
+                    local=self._pane('local'), remote=self._pane('remote'),
                     connection=self.connection, locked=self.creating or self.owner is not None,
                     ready=self.connection == 'ready', writable=self.writable, canWriteHere=self.can_write_here(),
                     workspace=self.workspace, home=self.home, device=self.device, route=self.route,
@@ -129,8 +138,29 @@ class FilesController(QObject):
             return False
         return True
 
+    @Slot(str, str, str)
+    def openUsb(self, name, route, authentication):
+        self.connectDevice(name, route, authentication, USB_ROOT, usb=True)
+
+    @Slot(QUrl)
+    def chooseDownloads(self, url):
+        folder = url.toLocalFile()
+        if url.isLocalFile() and not url.host() and self.validStartFolder(folder):
+            self.download_folder = folder
+            self.preferences.setValue('downloads', folder)
+            self.preferences.sync()
+        else:
+            self.message = 'Choose a folder on this computer.'
+        self.changed.emit()
+
+    @Slot()
+    def openDownloaded(self):
+        if self.last_download and not QDesktopServices.openUrl(QUrl.fromLocalFile(self.last_download)):
+            self.message = 'Could not open the download folder. Check your file manager.'
+            self.changed.emit()
+
     @Slot(str, str, str, str)
-    def connectDevice(self, name, route, authentication, initial_path):
+    def connectDevice(self, name, route, authentication, initial_path, *, usb=False):
         if getattr(self, "operation_guard", lambda: False)():
             self.message = "Review the interrupted laptop update before connecting a device."
             self.changed.emit()
@@ -148,6 +178,9 @@ class FilesController(QObject):
         else:
             self.epoch += 1
             epoch = self.epoch
+            self.usb = usb
+            self.last_download = ''
+            self.panes['remote']['filter'] = ''
             self.initial_attempt = (epoch, name, route, authentication, initial_path)
             self.initial_list_pending = True
             self.device, self.route, self.auth = name, route, authentication
@@ -217,6 +250,8 @@ class FilesController(QObject):
         if pane['loading']:
             return
         if side == 'remote':
+            if self.usb and not (path == USB_ROOT or path.startswith(USB_ROOT + '/')):
+                return
             request = self._request('list', path=path)
             if request:
                 self.pending[request] = ('list', path)
@@ -293,6 +328,9 @@ class FilesController(QObject):
 
     @Slot(str, str, str)
     def propose(self, operation, name='', conflict='ask'):
+        if self.usb and (operation != 'download' or not self.panes['remote']['selection']
+                         or self.panes['remote']['loading'] or not self.owner):
+            return
         if self.plan_request or self.plan or operation not in ('authorize', 'upload', 'download', 'mkdir', 'rename', 'delete'):
             return
         if operation in ('upload', 'mkdir', 'rename', 'delete') and not self.can_write_here():
@@ -306,6 +344,9 @@ class FilesController(QObject):
             self.changed.emit()
             return
         destination = self.panes['local' if operation == 'download' else 'remote']['path']
+        if self.usb:
+            destination = self.download_folder
+            self.message = 'Checking the selected files and download folder…'
         self.plan_payload = dict(operation=operation, sources=sources,
                                  destination=destination, name=name, conflict=conflict)
         self.plan_request = self._request('plan', **self.plan_payload)
@@ -418,6 +459,8 @@ class FilesController(QObject):
                 elif kind == 'listing' and event.get('request_id') in self.pending:
                     self.pending.pop(event['request_id'])
                     self._listing('remote', event)
+                    if self.usb:
+                        self.message = 'USB files are read-only. Select files to save a copy.'
                 elif kind == 'plan' and event.get('request_id') == self.plan_request:
                     self.plan_request = None
                     self.plan = dict(event, sources=list(self.plan_payload.get('sources', [])),
@@ -426,6 +469,11 @@ class FilesController(QObject):
                         self.dismissPlan()
                     self.plan_abandoned = False
                 elif kind == 'job':
+                    if (event.get('operation') == 'download' and event.get('state') == 'complete'
+                            and event.get('verification') == 'sha256-local-reread'):
+                        batch = self.jobs.get(event.get('batch_id'), {})
+                        self.last_download = batch.get('plan', {}).get('destination', '')
+                        self.message = 'Downloaded and verified. See Transfers for each file.'
                     self.jobs[event['job_id']] = dict(self.jobs.get(event['job_id'], {}), **event)
                 elif kind == 'error':
                     self.message = event.get('message', 'SFTP request failed.')
@@ -434,6 +482,8 @@ class FilesController(QObject):
                         self.plan_request = None
                         self.plan_abandoned = False
                     if request in self.pending:
+                        if self.usb:
+                            self.message = 'USB files unavailable. Check that the drive is ready on the CloudStick, then reopen it.'
                         self.pending.pop(request)
                         self.panes['remote']['loading'] = False
             if self.owner.wait(0):

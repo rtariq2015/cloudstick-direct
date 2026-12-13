@@ -55,7 +55,7 @@ GRAPHICAL_ACCOUNT_COMMAND = (
     '/usr/bin/sudo -A -- /usr/bin/python3 -I -B '
     '/usr/lib/cloudstick-installer/setup/privileged_helper.py '
 )
-ACCOUNT_ACTIONS = ('guide-filen', 'guide-private', 'guide-website')
+ACCOUNT_ACTIONS = ('guide-filen', 'guide-check', 'guide-sample', 'guide-private', 'guide-website')
 GRAPHICAL_PURPOSES = frozenset({'tailscale-graphical', 'public-graphical', *ACCOUNT_ACTIONS})
 GUIDED_COMMANDS = {**{name: GRAPHICAL_ACCOUNT_COMMAND + name for name in ACCOUNT_ACTIONS},
                    'tailscale-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'authenticate-tailscale-gui-ssh',

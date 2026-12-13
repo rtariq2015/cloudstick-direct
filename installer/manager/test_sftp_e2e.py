@@ -131,6 +131,9 @@ class ActualSFTP(unittest.TestCase):
 
     def test_virtual_usb_readonly_download_no_remote_writes(self):
         fixture = self.rig()
+        mounts = fixture.server_root / 'proc/self/mountinfo'
+        mounts.parent.mkdir(parents=True)
+        mounts.write_bytes(b'32 1 7:0 / /mnt/cloudstick_ro ro,nodev - vfat /dev/loop0 ro\n')
         tree = fixture.server_root / 'mnt/cloudstick_ro/tree'
         (tree / 'empty').mkdir(parents=True)
         (tree / 'file ☃').write_bytes(b'synthetic read tree' * 4096)
@@ -149,7 +152,7 @@ class ActualSFTP(unittest.TestCase):
                 message = Message(raw)
                 opened.append((message.get_text(), message.get_int()))
         self.assertTrue(opened)
-        self.assertTrue(all(path.startswith('/mnt/cloudstick_ro/') and flags == 1 for path, flags in opened))
+        self.assertTrue(all((path.startswith('/mnt/cloudstick_ro/') or path == '/proc/self/mountinfo') and flags == 1 for path, flags in opened))
         self.assertFalse(any(label in ('write', 'mkdir', 'remove', 'rmdir', 'rename', 'extended')
                              for label, _ in fixture.requests))
         self.assertFalse(owner.status()['writable'])

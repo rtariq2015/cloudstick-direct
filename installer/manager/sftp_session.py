@@ -21,6 +21,7 @@ from device_integration import identity_context
 from paramiko import SSHException
 from sftp_policy import (
     MAX_ITEMS,
+    USB_ROOT,
     Refused,
     WorkspacePolicy,
     absolute,
@@ -44,6 +45,7 @@ from sftp_policy import (
 )
 from sftp_transfer import (
     CheckedClient,
+    Handle,
     Interrupted,
     PipeStream,
     UnknownCommit,
@@ -59,6 +61,26 @@ EVENT_LIMIT = 64
 # Process-wide serialization across owners bound to the same identity/workspace.
 _MUTATIONS = threading.Lock()
 _ACTIVE = set()
+
+
+def check_usb_mount(client):
+    """Observe Linux mount metadata only. Never retain or display the raw records."""
+    raw = bytearray()
+    with Handle(client, '/proc/self/mountinfo') as stream:
+        while block := stream.read():
+            raw.extend(block)
+            if len(raw) > 262144:
+                raise Refused('USB storage could not be checked.')
+    matches = []
+    for line in raw.splitlines():
+        left, _, right = line.partition(b' - ')
+        fields = left.split()
+        if len(fields) >= 6 and fields[4] == USB_ROOT.encode():
+            matches.append(fields[3] == b'/' and b'ro' in fields[5].split(b',') and right.startswith(b'vfat '))
+        elif len(fields) >= 5 and fields[4].startswith(USB_ROOT.encode() + b'/'):
+            raise Refused('Unexpected drive inside USB storage.')
+    if matches != [True]:
+        raise Refused('The read-only USB drive is unavailable. Check device storage.')
 
 
 def safe_error(error):
@@ -398,6 +420,9 @@ class FileSession:
 
     def _list(self, request_id, path):
         path = absolute(path or self._home)
+        if path == USB_ROOT or path.startswith(USB_ROOT + '/'):
+            remote_read_source(path)
+            check_usb_mount(self._client)
         remote_chain(self._client, path)
         entries = [entry(posixpath.join(path, a.filename), a) for a in self._client.directory(path)]
         if len({e['name'] for e in entries}) != len(entries):
@@ -431,6 +456,8 @@ class FileSession:
         if operation not in ('authorize', 'upload', 'download', 'mkdir', 'rename', 'delete') or conflict not in ('ask', 'skip', 'keep-both', 'replace'):
             raise Refused('Invalid operation or conflict choice')
         sources = sources or []
+        if operation == 'download' and any(path.startswith(USB_ROOT + '/') for path in sources):
+            check_usb_mount(self._client)
         items, total, targets, observations, conflicts, chains = (), 0, [], [], [], []
         local_chains = {}
         if operation == 'authorize':
@@ -656,6 +683,8 @@ class FileSession:
 
     def _execute(self, request_id, plan):
         client = self._client
+        if plan.operation == 'download' and any(path.startswith(USB_ROOT + '/') for path in plan.sources):
+            check_usb_mount(client)
         count = 0
         job_id, start = request_id, time.monotonic()
         with self._lock:

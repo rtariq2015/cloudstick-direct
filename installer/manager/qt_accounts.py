@@ -1,12 +1,16 @@
 """One account operation on one saved device. No WebEngine, transcript or replay."""
+from datetime import datetime
+import hashlib
+import os
 from pathlib import Path
+import secrets
 import queue
 import re
 import sys
 import threading
 import time
 
-from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, Property, QSettings, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 import discovery
@@ -17,7 +21,7 @@ from terminal_session import ACCOUNT_ACTIONS, TerminalSession
 setup_modules = str(Path(__file__).resolve().parents[1] / 'setup')
 if setup_modules not in sys.path:
     sys.path.insert(0, setup_modules)
-from account_events import LINE_LIMIT, PREFIX, parse
+from account_events import LINE_LIMIT, PREFIX, parse, sample_file
 
 ERRORS = {
     'prompt': 'Filen asked an unfamiliar question. Sign-in stopped without answering it. Check the device software version.',
@@ -44,11 +48,52 @@ LOCAL = {
 }
 FIELDS = {'administrator', 'email', 'password', 'mfa'}
 RESULTS = {
+    'sample': 'USB backup verified. The test file on the CloudStick and a fresh download from Filen both match the original.',
+    'cloud': 'Filen sign-in and folder access verified. No file transfer was tested.',
+    'missing': 'The test file is not visible on this CloudStick yet. Check the USB drive and safely eject before checking again.',
+    'waiting': 'The CloudStick sees your sample. It was not found in Filen yet. Check again after the next scan.',
+    'mismatch': 'The sample does not match. Keep your original files and check the device and folder.',
+    'network': ERRORS['network'],
+    'folder': 'Cannot verify this folder. Review the selected backup folder.',
+    'new': 'No account is connected. Choose Set up cloud backup.',
+    'expired': 'Your Filen sign-in expired. Choose Check backup settings to sign in again.',
     'running': 'Automatic backup is enabled and running. A file transfer still needs verification.',
     'paused': 'Automatic backup is paused. No account or backup history was removed.',
     'private': 'This CloudStick is online in Tailscale. Use Devices to check a private connection from this computer.',
     'website': 'The configured website requested a password. Open it to sign in and check access.',
 }
+
+
+def usb_volume(fd):
+    # A held mount root on the USB bus. The user still confirms the physical drive.
+    info = os.fstat(fd)
+    number = f'{os.major(info.st_dev)}:{os.minor(info.st_dev)}'
+    device = (Path('/sys/dev/block') / number).resolve(strict=True)
+    if not any(re.fullmatch('usb[0-9]+', parent.name) for parent in device.parents):
+        return False
+    mount_id = next(line.split()[1] for line in Path(f'/proc/self/fdinfo/{fd}').read_text().splitlines()
+                    if line.startswith('mnt_id:'))
+    for row in Path('/proc/self/mountinfo').read_text().splitlines():
+        fields = row.split()
+        if (fields[0] == mount_id and fields[2] == number and fields[3] == '/'
+                and 'rw' in fields[5].split(',') and row.partition(' - ')[2].startswith('vfat ')):
+            return info.st_ino == 1  # Linux FAT root inode
+    return False
+
+
+def write_sample(folder, token):
+    name, content = sample_file(token)
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        if not usb_volume(fd):
+            raise ValueError('Unsupported test drive')
+        target = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=fd)
+        with os.fdopen(target, 'wb') as stream:
+            stream.write(content.encode())
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        os.close(fd)
 
 
 class Accounts(QObject):
@@ -58,6 +103,12 @@ class Accounts(QObject):
         super().__init__(manager)
         self.manager, self.resolver, self.factory = manager, resolver, factory
         self.pending = queue.Queue()
+        self.test_settings = QSettings(str(manager.registry.directory / 'backup-check.ini'), QSettings.IniFormat)
+        self.writes = queue.Queue()
+        self.writing = False
+        self.test_key = self.test_token = self.verified = self.sample_message = ''
+        self.manager.changed.connect(self.refresh_test)
+        self.refresh_test()
         self.session = None
         self.busy = False
         self.local = 'Private access needs Tailscale installed and signed in on this computer.'
@@ -67,7 +118,47 @@ class Accounts(QObject):
         self.timer.timeout.connect(self.poll)
         self.timer.start()
 
+    def refresh_test(self):
+        try:
+            name = self.manager.name()
+            fingerprint = self.manager.registry.get(name)['fingerprint'] if name else ''
+        except LOCAL_ERRORS:
+            fingerprint = ''
+        key = hashlib.sha256(fingerprint.encode()).hexdigest() + '/' if fingerprint else ''
+        if self.test_key != key:
+            self.test_key = key
+            self.test_token = self.test_settings.value(key + 'sample', '', type=str) if key else ''
+            self.verified = self.test_settings.value(key + 'verified', '', type=str) if key else ''
+            self.sample_message = ''
+            self.changed.emit()
+
+    @Slot(QUrl, str)
+    def createSample(self, url, key):
+        if (not key or self.writing or self.busy or key != self.test_key or self.manager.update_controller.operationsBlocked
+                or not url.isLocalFile() or url.host()):
+            return
+        token, folder = secrets.token_hex(16), url.toLocalFile()
+        self.test_settings.setValue(key + 'sample', token)
+        self.test_settings.sync()
+        self.test_token = token
+        self.writing = True
+        self.sample_message = 'Saving a small test file to the selected USB drive…'
+        self.changed.emit()
+
+        def write():
+            try:
+                write_sample(folder, token)
+            except Exception:
+                message = 'Could not confirm the write. Select the CloudStick USB drive itself, not a folder inside it. Check for a partial sample before starting again.'
+            else:
+                message = 'Sample saved. Safely eject and unplug USB data. Leave power connected. Allow up to five minutes for a scan.'
+            self.writes.put((key, message))
+
+        threading.Thread(target=write, daemon=False).start()
+
     def reset(self):
+        self.backup_state = self.checked = ''
+
         self.phase = 'idle'
         self.name = self.message = self.identity = self.destination = self.challenge = ''
         self.url = self.website = self.expected_site = self.result = self.action = ''
@@ -80,7 +171,9 @@ class Accounts(QObject):
 
     @Property('QVariantMap', notify=changed)
     def state(self):
-        return dict(phase=self.phase, device=self.name, busy=self.busy, message=self.message,
+        return dict(checked=self.checked, backupState=self.backup_state if self.checked else '',
+                    verified=self.verified, testKey=self.test_key, hasSample=bool(self.test_token),
+                    writing=self.writing, sampleMessage=self.sample_message, phase=self.phase, device=self.name, busy=self.busy, message=self.message,
                     origin=self.expected_site if self.phase == 'public' else self.website, local=self.local, identity=self.identity, destination=self.destination,
                     options=self.options, browser=bool(self.url), website=bool(self.website),
                     result=self.result if self.phase == 'done' else '', action=self.action)
@@ -100,7 +193,9 @@ class Accounts(QObject):
     @Slot(str)
     def start(self, action):
         m = self.manager
-        if self.busy or action not in ACCOUNT_ACTIONS or m.closed:
+        if self.busy or self.writing or action not in ACCOUNT_ACTIONS or m.closed:
+            return
+        if action == 'guide-sample' and not self.test_token:
             return
         self.reset()
         self.name, self.auth, self.epoch = m.name(), m.authentication, m.selection_epoch
@@ -199,6 +294,24 @@ class Accounts(QObject):
             return
         if phase == 'starting' and code == 'administrator' and not self.admin_sent:
             self.phase, self.challenge = code, value
+        elif self.action in ('guide-check', 'guide-sample'):
+            sample = self.action == 'guide-sample'
+            if code == 'backup-state' and phase == 'starting':
+                self.backup_state = value
+                self.phase = 'sample-id' if sample else 'inspecting'
+            elif code == 'sample-token' and phase == 'sample-id' and self.same_device():
+                sample_file(self.test_token)
+                if not self.session.send((value + ' ' + self.test_token + '\n').encode()):
+                    raise ValueError
+                self.phase = 'inspecting'
+            elif code == 'filen-destination' and phase == 'inspecting':
+                self.destination, self.phase = value, 'observed'
+            elif code == 'backup-result' and phase == 'observed':
+                if (sample and value == 'cloud') or (not sample and value in ('sample','missing','waiting','mismatch')):
+                    raise ValueError
+                self.phase, self.result = 'finishing', value
+            else:
+                raise ValueError
         elif self.action == 'guide-filen':
             self.filen(code, value)
         elif self.action == 'guide-private':
@@ -326,6 +439,12 @@ class Accounts(QObject):
                     self.buffer.clear()
 
     def poll(self):
+        if self.writing and not self.writes.empty():
+            key, message = self.writes.get_nowait()
+            self.writing = False
+            if key == self.test_key:
+                self.sample_message = message
+            self.changed.emit()
         if not self.busy:
             return
         if self.session is None:
@@ -352,6 +471,14 @@ class Accounts(QObject):
             elif (self.phase == 'finishing' and status.returncode == 0 and not status.output_incomplete
                   and not self.buffer.startswith(PREFIX) and self.same_device()):
                 self.phase, self.message = 'done', RESULTS[self.result]
+                if self.action in ('guide-check', 'guide-sample', 'guide-filen'):
+                    self.checked = datetime.now().astimezone().isoformat(timespec='seconds')
+                    if self.action == 'guide-filen':
+                        self.backup_state = self.result
+                    if self.result == 'sample':
+                        self.verified = self.checked
+                        self.test_settings.setValue(self.test_key + 'verified', self.checked)
+                        self.test_settings.sync()
                 if self.result == 'website':
                     self.website = self.expected_site
                 self.changed.emit()

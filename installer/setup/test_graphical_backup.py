@@ -71,6 +71,35 @@ class JourneyTests(unittest.TestCase):
         self.activate = self.enterContext(patch.object(gui.activation, 'activate_filen_backup',
             side_effect=lambda **kw: kw['graphical_review'](self.dest)))
 
+    def test_check_reports_observed_cloud_state_and_no_changes(self):
+        self.service.return_value = 'paused'
+        gui.check_backup()
+        self.send.assert_has_calls([call('backup-state','paused'), call('filen-destination', self.dest),
+                                    call('backup-result','cloud')])
+        self.probe.side_effect = gui.Stop('expired')
+        gui.check_backup()
+        self.send.assert_called_with('backup-result', 'expired')
+        self.command.assert_not_called()
+        self.claim.assert_not_called()
+        self.activate.assert_not_called()
+
+    def test_usb_sample_remote_absent_mismatch_and_match(self):
+        token = '1' * 32
+        name, text = gui.sample_file(token)
+        with self.assertRaisesRegex(gui.Stop, 'missing'):
+            gui.compare_sample(token, self.dest, self.folder)
+        (self.folder / name).write_text(text)
+        row = dict(type='file', name=name, size=len(text))
+        with patch.object(gui, 'native', side_effect=[[], [row], {'text':'different'}, [row], {'text':text}]) as cli:
+            for outcome in ['waiting', 'mismatch']:
+                with self.assertRaisesRegex(gui.Stop, outcome):
+                    gui.compare_sample(token, self.dest, self.folder)
+            gui.compare_sample(token, self.dest, self.folder)
+            cli.assert_called_with(gui.AUTH_FILE, 'cat', self.dest + '/' + name)
+        (self.folder / name).write_text('different')
+        with self.assertRaisesRegex(gui.Stop, 'mismatch'):
+            gui.compare_sample(token, self.dest, self.folder)
+
     def test_first_sign_in_separate_folder_and_upload_approval(self):
         self.service.side_effect = ['absent', 'absent', 'absent', 'running']
         self.probe.side_effect = [gui.Stop('new')] + [(self.email, self.dest)] * 5

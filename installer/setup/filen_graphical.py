@@ -14,7 +14,7 @@ import tempfile
 import termios
 
 import filen_activate as activation
-from account_events import event, unique_fields
+from account_events import event, sample_file, unique_fields
 from account_setup import require_context, STATE, claim
 from filen_auth import authentication_environment, verify_auth_file
 from filen_profile import check_private_directory, DIRECTORIES
@@ -40,7 +40,7 @@ def ask(kind, subject=''):
         termios.tcsetattr(0, termios.TCSAFLUSH, hidden)
         if termios.tcgetattr(0)[3] & (termios.ECHO | termios.ECHONL):
             raise Stop('guard')
-        send('filen-' + kind, token + (' ' + subject if subject else ''))
+        send('sample-token' if kind == 'sample' else 'filen-' + kind, token + (' ' + subject if subject else ''))
         if not select.select([0], [], [], 120)[0]:
             raise Stop('timeout')
         reply = os.read(0, 512)
@@ -161,6 +161,25 @@ def login(expected):
         verify_auth_file(AUTH_FILE, 1000)
 
 
+def compare_sample(token, path, source=Path('/mnt/cloudstick_ro')):
+    """Read the one synthetic sample as pi and independently download it with Filen."""
+    filename, text = sample_file(token)
+    try:
+        fd = os.open(source / filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        raise Stop('missing') from None
+    with os.fdopen(fd, 'rb') as stream:
+        if not stat.S_ISREG(os.fstat(fd).st_mode) or stream.read(len(text) + 1) != text.encode():
+            raise Stop('mismatch')
+    matches = [row for row in folders(AUTH_FILE, path) if row['name'] == filename]
+    if not matches:
+        raise Stop('waiting')
+    if len(matches) != 1 or matches[0]['type'] != 'file' or matches[0].get('size') != len(text):
+        raise Stop('mismatch')
+    if native(AUTH_FILE, 'cat', path + '/' + filename) != {'text': text}:
+        raise Stop('mismatch')
+
+
 def profile_action(action, path, expected):
     if os.getuid() != 1000 or os.geteuid() != 1000:
         raise Stop('profile')
@@ -174,6 +193,9 @@ def profile_action(action, path, expected):
     email = account(AUTH_FILE)
     if expected and digest(email) != expected:
         raise Stop('changed')
+    if action.startswith('sample-'):
+        compare_sample(action[7:], path)
+        return [email, path]
     if action == 'choose':
         choices = [row['name'] for row in folders(AUTH_FILE, '/') if row['type'] == 'directory'
                    and re.fullmatch('[A-Za-z0-9_-]{1,64}', row['name'])]
@@ -366,11 +388,36 @@ def journey():
     send('filen-result', 'running')
 
 
-def setup():
+def check_backup(*, sample=False):
+    require_context()
+    destination, content = activation.verified_service_configuration()
+    state = service(content)
+    send('backup-state', state)
+    expected = BINDING.read_text() if BINDING.exists() else ''
+    action = 'check'
+    if sample:
+        token = ask('sample')  # Only the fixed, locally generated test identifier.
+        sample_file(token)
+        action = 'sample-' + token
+    try:
+        probe(action, destination, expected)
+        outcome = 'sample' if sample else 'cloud'
+    except Stop as exc:
+        if str(exc) not in ('missing', 'waiting', 'mismatch', 'new', 'expired', 'network', 'folder'):
+            raise
+        outcome = str(exc)
+    require_context()
+    if activation.verified_service_configuration() != (destination, content) or service(content) != state:
+        raise Stop('changed')
+    send('filen-destination', destination)
+    send('backup-result', outcome)
+
+
+def setup(operation=journey):
     from filen_install import FilenInstallationBlocked
     from account_events import CODES
     try:
-        journey()
+        operation()
         return
     except Stop as exc:
         code = str(exc) if CODES['account-error'].fullmatch(str(exc)) else 'unknown'

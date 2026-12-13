@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs as Dialogs
 import "ui" as Ui
 
 Rectangle {
@@ -12,6 +13,12 @@ Rectangle {
     Ui.Theme { id: fallbackTheme; dark: root.shell.dark }
     readonly property var style: root.shell.designTheme || fallbackTheme
     color: shell.bg
+    property bool advancedTools: false
+    Dialogs.FolderDialog {
+        id: downloads
+        title: "Save downloaded files in"
+        onAccepted: root.controller.chooseDownloads(selectedFolder)
+    }
     property var selectionBridge: null
     readonly property var saved: selectionBridge ? selectionBridge.state : null
     property string route: saved && saved.mode === "tailscale" ? "tailscale" : "local"
@@ -71,12 +78,13 @@ Rectangle {
             }
             RowLayout {
                 Layout.fillWidth: true
+                Copy { visible: !root.advancedTools; Layout.fillWidth: true; text: root.viewState.atRoot ? "USB drive" : pane.paneState.path.split("/").pop(); elide: Text.ElideRight; wrapMode: Text.NoWrap }
                 Action { text: "‹"; Accessible.name: pane.side + " Back"; enabled: pane.paneState.canBack && !pane.paneState.loading; onClicked: root.controller.history(pane.side, -1) }
                 Action { text: "›"; Accessible.name: pane.side + " Forward"; enabled: pane.paneState.canForward && !pane.paneState.loading; onClicked: root.controller.history(pane.side, 1) }
-                Action { text: "↑"; Accessible.name: pane.side + " Parent"; enabled: !pane.paneState.loading; onClicked: root.controller.parentDirectory(pane.side) }
-                Action { objectName: pane.side + "Refresh"; text: "↻"; Accessible.name: pane.side + " Refresh folder"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, pane.paneState.path) }
-                Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: address; objectName: pane.side + "Address"; Layout.fillWidth: true; implicitHeight: 42; text: pane.paneState.path; selectByMouse: true; Accessible.name: pane.side + " directory address"; onAccepted: root.controller.navigate(pane.side, text) }
-                Action { objectName: pane.side + "Go"; text: "Go"; enabled: !pane.paneState.loading && (pane.side === "local" || root.viewState.ready); onClicked: root.controller.navigate(pane.side, address.text) }
+                Action { visible: root.advancedTools || !root.viewState.atRoot; text: "↑"; Accessible.name: pane.side + " Parent"; enabled: !pane.paneState.loading; onClicked: root.controller.parentDirectory(pane.side) }
+                Action { objectName: pane.side + "Refresh"; text: "↻"; Accessible.name: pane.side + " Refresh folder"; enabled: !pane.paneState.loading && (pane.side === "local" || (root.viewState.ready && !!pane.paneState.path)); onClicked: root.controller.navigate(pane.side, pane.paneState.path) }
+                Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; id: address; visible: root.advancedTools; objectName: pane.side + "Address"; Layout.fillWidth: true; implicitHeight: 42; text: pane.paneState.path; selectByMouse: true; Accessible.name: pane.side + " directory address"; onAccepted: root.controller.navigate(pane.side, text) }
+                Action { visible: root.advancedTools; objectName: pane.side + "Go"; text: "Go"; enabled: !pane.paneState.loading && (pane.side === "local" || (root.viewState.ready && !!pane.paneState.path)); onClicked: root.controller.navigate(pane.side, address.text) }
             }
             Ui.Input { theme: root.style; onActiveFocusChanged: if (activeFocus) root.reveal(this); placeholderTextColor: root.shell.muted; objectName: pane.side + "Filter"; Layout.fillWidth: true; implicitHeight: 42; placeholderText: "Search filenames"; Accessible.name: pane.side + " filename filter"; onTextEdited: root.controller.setFilter(pane.side, text) }
             RowLayout {
@@ -148,8 +156,20 @@ Rectangle {
         ColumnLayout {
             id: content
             width: Math.min(body.width - 10, 1140); x: Math.round((body.width - width) / 2); spacing: 12
-            Ui.PageHeader { theme: root.style; title: "Files"; subtitle: "Browse and transfer files securely." }
+            Ui.PageHeader { theme: root.style; title: "Files"; subtitle: root.advancedTools ? "Advanced file tools" : (root.viewState.locked ? root.viewState.device : root.saved?.selected || "Select a CloudStick in Devices") }
             Flow {
+                Layout.fillWidth: true; spacing: 8
+                Action {
+                    objectName: "openUsb"; visible: !root.advancedTools && !root.viewState.locked
+                    text: "Open USB files"; emphasis: true; enabled: !!root.saved?.selected
+                    onClicked: { root.syncSelection(); root.controller.openUsb(root.saved.selected, root.route, root.authentication) }
+                }
+                Action { visible: !root.advancedTools && root.viewState.locked; text: "Close USB files"; onClicked: root.controller.disconnectSession() }
+                Action { objectName: "fileMode"; visible: !root.viewState.locked; text: root.advancedTools ? "Back to USB files" : "Advanced file tools"; onClicked: root.advancedTools = !root.advancedTools }
+            }
+            Copy { Layout.fillWidth: true; visible: !root.advancedTools && !root.viewState.locked && !root.viewState.usb; text: "Wait for the USB host to finish writing before you save copies." }
+            Flow {
+                visible: root.advancedTools
                 Layout.fillWidth: true
                 spacing: 8
                 Ui.Select { theme: root.style; id: device; objectName: "filesDevice"; width: 170; implicitHeight: 42; model: root.viewState.locked ? [root.viewState.device] : root.names; enabled: !root.viewState.locked; Accessible.name: "Files device"; onActivated: if (root.selectionBridge) root.selectionBridge.selectDevice(currentText); onCurrentTextChanged: { if (!root.viewState.locked && startFolder.folderDevice !== currentText) { startFolder.clear(); startFolder.folderDevice = currentText } } }
@@ -171,27 +191,36 @@ Rectangle {
                 Action { objectName: "filesConnect"; text: "Connect"; emphasis: true; visible: !root.viewState.locked; enabled: !root.viewState.locked && device.currentText !== "" && root.controller.validStartFolder(startFolder.text); onClicked: root.controller.connectDevice(device.currentText, root.route, root.authentication, startFolder.text) }
                 Action { objectName: "filesDisconnect"; text: "Disconnect"; visible: root.viewState.locked; enabled: root.viewState.locked; onClicked: root.controller.disconnectSession() }
             }
-            Copy { objectName: "filesStatus"; Layout.fillWidth: true; text: root.viewState.message; color: root.shell.accent }
-            Copy { Layout.fillWidth: true; visible: root.viewState.locked; text: root.viewState.device + " · " + root.viewState.connection }
+            Copy { objectName: "filesStatus"; visible: root.advancedTools || root.viewState.usb || root.viewState.connection === "error"; Layout.fillWidth: true; text: root.viewState.message; color: root.shell.accent }
+            Copy { Layout.fillWidth: true; visible: root.advancedTools && root.viewState.locked; text: root.viewState.device + " · " + root.viewState.connection }
             Flow {
-                Layout.fillWidth: true; spacing: 6; visible: root.viewState.ready
+                Layout.fillWidth: true; spacing: 6; visible: root.advancedTools && root.viewState.ready
                 Action { objectName: "filesAuthorize"; text: "Authorize private workspace…"; enabled: root.viewState.ready && !root.viewState.writable; onClicked: root.controller.propose("authorize", "", "ask") }
                 Action { text: "Open workspace"; enabled: root.viewState.ready && root.viewState.writable; onClicked: root.controller.navigate("remote", root.viewState.workspace) }
                 Copy { width: Math.min(400, content.width); text: root.viewState.writable ? "Write grant: " + root.viewState.workspace : "READ-ONLY · Fixed destination: " + (root.viewState.home ? root.viewState.home + "/CloudStick-Transfers" : "<server home>/CloudStick-Transfers") }
             }
             Flow {
                 Layout.fillWidth: true; spacing: 6
+                visible: root.advancedTools
                 Action { objectName: "filesUpload"; text: "Upload selected →"; enabled: root.viewState.ready && root.viewState.canWriteHere && root.viewState.local.selection.length > 0; onClicked: root.controller.propose("upload", "", root.conflict) }
                 Action { objectName: "filesDownload"; text: "← Download selected"; enabled: root.viewState.ready && root.viewState.remote.selection.length > 0; onClicked: root.controller.propose("download", "", root.conflict) }
                 Action { objectName: "filesMkdir"; text: "New folder…"; visible: root.viewState.canWriteHere; enabled: root.viewState.ready && root.viewState.canWriteHere; onClicked: { root.mutation = "mkdir"; newName.text = ""; naming.open() } }
             }
+            Flow {
+                visible: !root.advancedTools
+                Layout.fillWidth: true; spacing: 8
+                Action { text: "Choose download folder…"; onClicked: { downloads.currentFolder = root.viewState.downloadFolder; downloads.open() } }
+                Action { objectName: "saveUsb"; text: "Save to this computer"; emphasis: true; visible: root.viewState.ready; enabled: root.viewState.remote.selection.length > 0 && !root.viewState.remote.loading; onClicked: root.controller.propose("download", "", "ask") }
+                Action { text: "Open downloaded folder"; visible: root.viewState.downloaded; onClicked: root.controller.openDownloaded() }
+            }
+            Copy { visible: !root.advancedTools; Layout.fillWidth: true; text: "Download folder · " + root.viewState.folderLabel }
             Ui.Details {
                 theme: root.style
                 Layout.fillWidth: true
                 objectName: "filesQueueTitle"
                 visible: root.viewState.jobs.length > 0
                 title: "Transfers · " + root.viewState.jobs.length
-                expanded: root.viewState.jobs.some(job => ["queued", "transferring", "verifying", "committing"].includes(job.state))
+                expanded: !root.advancedTools || root.viewState.jobs.some(job => ["queued", "transferring", "verifying", "committing"].includes(job.state))
                 ScrollView {
                     id: transferScroll
                     Layout.fillWidth: true
@@ -226,19 +255,19 @@ Rectangle {
                 }
             }
             RowLayout {
-                visible: root.narrow
+                visible: root.advancedTools && root.narrow
                 spacing: 8
                 Action { text: "Laptop"; emphasis: root.narrowPane === "local"; onClicked: root.narrowPane = "local" }
                 Action { text: "CloudStick"; emphasis: root.narrowPane === "remote"; onClicked: root.narrowPane = "remote" }
             }
             GridLayout {
-                Layout.fillWidth: true; columns: root.narrow ? 1 : 2; columnSpacing: 12; rowSpacing: 12
-                Pane { side: "local"; visible: !root.narrow || root.narrowPane === side; Layout.fillWidth: true; Layout.preferredHeight: Math.max(340, root.height - 398) }
-                Pane { side: "remote"; visible: !root.narrow || root.narrowPane === side; Layout.fillWidth: true; Layout.preferredHeight: Math.max(340, root.height - 398) }
+                Layout.fillWidth: true; columns: root.narrow || !root.advancedTools ? 1 : 2; columnSpacing: 12; rowSpacing: 12
+                Pane { side: "local"; visible: root.advancedTools && (!root.narrow || root.narrowPane === side); Layout.fillWidth: true; Layout.preferredHeight: Math.max(340, root.height - 398) }
+                Pane { side: "remote"; visible: root.advancedTools ? !root.narrow || root.narrowPane === side : root.viewState.ready && !!root.viewState.remote.path; Layout.fillWidth: true; Layout.preferredHeight: Math.max(340, root.height - 398) }
             }
             Ui.Details {
                 theme: root.style
-                objectName: "filesConnectionDetails"
+                visible: root.advancedTools; objectName: "filesConnectionDetails"
                 title: "Advanced connection settings"
                 Layout.fillWidth: true
                 Flow {
@@ -251,7 +280,7 @@ Rectangle {
             }
             Ui.Details {
                 theme: root.style
-                objectName: "filesTransferDetails"
+                visible: root.advancedTools; objectName: "filesTransferDetails"
                 title: "File and transfer options"
                 Layout.fillWidth: true
                 Flow {
@@ -296,7 +325,7 @@ Rectangle {
                 id: confirmBody; width: confirmScroll.width - 12; spacing: 12
                 Copy { Layout.fillWidth: true; text: root.viewState.plan.summary || "" }
                 Copy { Layout.fillWidth: true; text: "Destination: " + (root.viewState.plan.destination || "") + "\nCount: " + (root.viewState.plan.item_count == null ? "unknown" : root.viewState.plan.item_count) + " · Bytes: " + (root.viewState.plan.total_bytes == null ? "unknown" : root.viewState.plan.total_bytes) }
-                Copy { Layout.fillWidth: true; visible: (root.viewState.plan.sources || []).length > 0; text: "Exact selected roots:\n" + (root.viewState.plan.sources || []).join("\n") }
+                Copy { Layout.fillWidth: true; visible: (root.viewState.plan.sources || []).length > 0; text: "Selected files and folders\n" + (root.viewState.plan.sources || []).map(path => root.advancedTools ? path : path.split("/").pop()).join("\n") }
                 Flow {
                     Layout.fillWidth: true; spacing: 6; visible: (root.viewState.plan.conflicts || []).length > 0
                     Action { text: "Keep Both"; onClicked: { replacement.checked = false; root.controller.chooseConflict("keep-both") } }

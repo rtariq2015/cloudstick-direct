@@ -1,12 +1,22 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs as Dialogs
 import "ui" as Ui
 
 ColumnLayout {
     id: root
     required property var shell
     required property var bridge
+    required property var account
+    readonly property var check: account.state
+    readonly property bool accessible: ["running", "cloud", "sample", "waiting"].includes(check.result)
+    Dialogs.FolderDialog {
+        id: drive
+        property string deviceKey: ""
+        title: "Select the CloudStick USB drive to write one sample"
+        onAccepted: root.account.createSample(selectedFolder, deviceKey)
+    }
     readonly property var theme: shell.designTheme
     readonly property var state: bridge.state
     readonly property var service: state.data.services.find(row => row.label === "Filen backup service")
@@ -55,27 +65,28 @@ ColumnLayout {
                     theme: root.theme
                     title: "Backup service"
                     kind: "Services"
-                    statusText: root.state.hasReport && root.service ? root.service.health + " · last check" : "Check pending"
-                    active: root.state.hasReport && root.service?.state === "active"
+                    statusText: root.check.backupState === "running" ? "Enabled and running" : root.check.backupState === "paused" ? "Paused" : root.check.backupState === "absent" ? "Not enabled" : root.state.hasReport && root.service ? root.service.health + " · " + root.state.data.last_refreshed : "Check pending"
+                    active: root.check.backupState ? root.check.backupState === "running" : root.state.hasReport && root.service?.state === "active"
                 }
                 Ui.FeatureStatusTile {
                     theme: root.theme
                     title: "Account and folder"
                     kind: "Files"
-                    statusText: "Review in account setup"
+                    statusText: root.accessible ? "Connected · folder accessible" : root.check.result === "expired" ? "Sign in again" : root.check.result === "new" ? "Not connected" : "Access not confirmed"
+                    active: root.accessible
                 }
                 Ui.FeatureStatusTile {
                     theme: root.theme
-                    title: "Last verified transfer"
+                    title: "Last verified USB sample"
                     kind: "Diagnostics"
-                    statusText: "Unverified"
+                    statusText: root.check.verified || "No saved result"
                 }
             }
             Flow {
                 Layout.fillWidth: true
                 spacing: 8
-                Action { text: "Set up cloud backup"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
-                Action { text: "Check backup status"; enabled: root.state.canCheck; onClicked: root.bridge.check("monitoring") }
+                Action { text: root.check.backupState === "running" ? "Review or pause backup" : root.check.backupState === "paused" ? "Review or resume backup" : "Set up cloud backup"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
+                Action { text: "Check service"; enabled: root.state.canCheck; onClicked: root.bridge.check("monitoring") }
                 Action { text: "Choose a device"; visible: !root.state.selected; onClicked: root.shell.selectedPage = "Devices" }
                 Action { text: "Cancel check"; visible: root.state.canCancel; onClicked: root.bridge.cancel() }
             }
@@ -88,12 +99,15 @@ ColumnLayout {
         }
     }
 
-    Ui.Details {
-        theme: root.theme
-        title: "How to verify a backup"
-        Layout.fillWidth: true
-        Layout.maximumWidth: 760
-        Copy { Layout.fillWidth: true; text: "After enabling backup, save a small test file to the virtual USB drive. Check the chosen folder in Filen and compare the downloaded file with your original." }
-        Copy { Layout.fillWidth: true; text: "Backup runs independently of the CloudStick website." ; color: root.theme.muted }
-    }
+    Copy { Layout.fillWidth: true; visible: !!root.check.checked; text: root.check.checked + " · " + root.check.message }
+    Copy { Layout.fillWidth: true; text: "Last scan, current upload activity and last successful upload are unavailable from this client. A running service does not confirm a transfer." }
+    Copy { Layout.fillWidth: true; text: "Cloud access test · Safely eject and disconnect USB data first. Keep power connected. This checks the Filen account and folder without uploading." }
+    Action { text: "Check cloud access"; enabled: root.canConfigure && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("cloud") }
+    Copy { Layout.fillWidth: true; text: "USB backup test"; font.weight: Font.DemiBold; font.pixelSize: root.theme.sectionSize }
+    Copy { Layout.fillWidth: true; text: "1. With automatic backup on, connect the designated test CloudStick to this computer using USB data. Choose its drive below. Manager will add one small text file. It may upload to Filen and will remain in both places." }
+    Action { text: root.check.hasSample ? "Write a new test file…" : "Choose USB drive and write sample…"; enabled: !!root.check.testKey && !root.check.busy && !root.check.writing; onClicked: { drive.deviceKey = root.check.testKey; drive.open() } }
+    Copy { Layout.fillWidth: true; visible: !!root.check.sampleMessage; text: root.check.sampleMessage; color: root.theme.accent }
+    Copy { Layout.fillWidth: true; text: "2. Safely eject and disconnect USB data. Keep power connected. Allow five minutes, then compare the original with the read-only USB source and a new download from Filen." }
+    Action { text: "Verify USB backup"; enabled: root.canConfigure && root.check.hasSample && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("sample") }
+    Copy { Layout.fillWidth: true; text: "Backup runs on the CloudStick independently of Manager and the website. Sample checks only verify the tested file." ; color: root.theme.muted }
 }

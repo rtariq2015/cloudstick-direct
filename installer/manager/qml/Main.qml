@@ -14,7 +14,7 @@ ApplicationWindow {
         if (updateBlocked) { selectedPage = "Updates"; return }
         selectedPage = "Account setup"
         if (action && manager.state.selected && !accounts.state.busy)
-            accounts.start(action === "tailscale" ? "guide-private" : action === "public" ? "guide-website" : "guide-filen")
+            accounts.start(action === "cloud" ? "guide-check" : action === "sample" ? "guide-sample" : action === "tailscale" ? "guide-private" : action === "public" ? "guide-website" : "guide-filen")
     }
     function openPreparedPiCheck() {
         if (updateBlocked) { selectedPage = "Updates"; return }
@@ -435,7 +435,7 @@ ApplicationWindow {
                         }
                     }
                 }
-                BackupPage { visible: win.selectedPage === "Backup"; Layout.fillWidth: true; shell: win; bridge: manager }
+                BackupPage { account: accounts; visible: win.selectedPage === "Backup"; Layout.fillWidth: true; shell: win; bridge: manager }
                 DiagnosticsPage { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; shell: win; bridge: manager; reportDialog: supportReport }
                 DevicesPage { visible: win.selectedPage === "Devices"; Layout.fillWidth: true; shell: win; bridge: manager }
                 OverviewPage { visible: win.selectedPage === "Overview"; Layout.fillWidth: true; shell: win; bridge: manager }

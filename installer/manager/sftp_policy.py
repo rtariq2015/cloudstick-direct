@@ -136,10 +136,12 @@ def recheck_local_write(path, held):
     os.close(fd)
 
 
+USB_ROOT = '/mnt/cloudstick_ro'
+
 def remote_read_source(path):
     """Allow only the fixed USB read tree; this proves no mount/snapshot state."""
     absolute(path)
-    root = '/mnt/cloudstick_ro'
+    root = USB_ROOT
     if path == root or path.startswith(root + '/'):
         # Reuse every protected component/name rule without the system-root ban.
         safe_content('/read-source/' + path[len('/mnt/'):])

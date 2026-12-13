@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from PySide6.QtCore import QCoreApplication, QEvent, QObject, QPointF, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, QPointF, Qt, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlEngine, QQmlExpression
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -195,6 +195,7 @@ class FilesQML(unittest.TestCase):
         self.window = load_window(self.engine, self.bridge, files_controller=self.controller)
         self.assertIsNotNone(self.window, self.warnings)
         self.window.setProperty('selectedPage', 'Files')
+        self.find('filesWorkspace').setProperty('advancedTools', True)
         QTest.qWait(30)
         self.window.requestActivate()
         self.assertTrue(QTest.qWaitForWindowActive(self.window), 'Native window activation required for keyboard tests')
@@ -252,6 +253,31 @@ class FilesQML(unittest.TestCase):
         self.controller.propose('download', '', 'ask')
         until(lambda: bool(self.controller.plan))
         return deepcopy(self.controller.plan)
+
+    def test_usb_selected_device_download_and_reopen(self):
+        self.find('filesWorkspace').setProperty('advancedTools', False)
+        QTest.qWait(60)
+        self.click('openUsb')
+        until(lambda: bool(self.controller.panes['remote']['entries']))
+        self.assertEqual(self.controller.device, 'Synthetic A')
+        self.assertEqual(self.sessions[0].requests, [('list', {'path':'/mnt/cloudstick_ro'})])
+        self.controller.parentDirectory('remote')
+        self.assertEqual(len(self.sessions[0].requests), 1)
+        self.assertFalse(self.find('remoteAddress').isVisible())
+        self.controller.chooseDownloads(QUrl.fromLocalFile(str(self.directory)))
+        reopened = FilesController(self.bridge.routes)
+        self.assertEqual(reopened.download_folder, str(self.directory))
+        reopened.close()
+        self.controller.setFilter('remote', 'zeta')
+        self.controller.select('remote', self.controller.state['remote']['entries'][0]['path'], False, False)
+        self.click('saveUsb')
+        until(lambda: bool(self.controller.plan))
+        self.assertEqual(self.controller.plan['destination'], str(self.directory))
+        self.controller.confirm(False)
+        batch = next(iter(self.controller.jobs))
+        self.sessions[0].job(batch, batch + '-file', 'complete', verification='sha256-local-reread')
+        self.controller.poll()
+        self.assertEqual(self.controller.last_download, str(self.directory))
 
     def test_safe_permission_message_reaches_actual_qml(self):
         from sftp_session import safe_error

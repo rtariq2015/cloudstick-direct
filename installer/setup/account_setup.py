@@ -251,3 +251,13 @@ def guided_website():
 def guided_filen():
     from filen_graphical import setup
     setup()
+
+
+def check_cloud():
+    from filen_graphical import setup, check_backup
+    setup(check_backup)
+
+
+def check_sample():
+    from filen_graphical import setup, check_backup
+    setup(lambda: check_backup(sample=True))
