@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T01:07:37Z",
+  "updated_at": "2026-12-13T01:11:49Z",
   "development": {
-    "milestone": "Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)",
-    "overall_status": "A trusted failed backup can be paused and checked before bound sign-in renewal and a separate restart decision. Dual-route Automatic runs a pinned read-only preflight for Accounts and Files, including Home. After a verified update, a failed launch can be retried or Manager closed without repeating installation or archiving twice.",
+    "milestone": "Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)",
+    "overall_status": "Guardian development source matches escaped saved Wi-Fi names and runs observation only unless recovery is explicitly enabled. The Manager package still carries all 47 original inert payloads from the admitted core. The Filen plan, service and graphical events now support the same eight-component destination through 520 characters.",
     "source_version": {
-      "git_sha": "c9981ebc9edbca799e462c88654ad05b1579cf26",
+      "git_sha": "39471b72305d52c5d147c635c8a30fa3f4c8c52f",
       "sha_semantics": "Manager source at report preparation. Published Preview 7 remains at c5e40a2.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "c9981ebc9edbca799e462c88654ad05b1579cf26"
+      "last_verified_commit": "39471b72305d52c5d147c635c8a30fa3f4c8c52f"
     },
     "pull_requests": [
       {
@@ -24,7 +24,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "b8f25df0f48ec044ae44a425223176ea943832ad",
-        "verified_at": "2026-12-13T01:07:37Z",
+        "verified_at": "2026-12-13T01:11:49Z",
         "checks_at_verified_head": "No checks or formal reviews reported. CodeRabbit skipped draft review. Pullfrog was not invoked.",
         "scope": "Post-Preview 7 Manager source, desktop installer and protected account helpers. No installation, merge or release."
       },
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines."
+      "Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -132,7 +132,8 @@
       "Open USB files checks the read-only FAT mount and uses the existing verified download engine with a remembered folder picker. Advanced file tools remain available. Backup distinguishes service and cloud checks from a host-written sample compared against both the protected source and a fresh Filen download.",
       "Home now separates preparation from existing-device connection, prioritizes everyday actions and retains device-specific checklist evidence. The desktop Debian build offers graphical, opt-in setup of pinned Qt and transfer components. Existing Pi card checks and recovery guards remain in force.",
       "Settings links the selected CloudStick to its friendly name, connection preferences, Filen controls, private access, optional website and download folder. Manager update recovery preserves checklist and test progress. First-time public website configuration distinguishes device recovery archives from native Filen cloud backup on the exact admitted template.",
-      "A trusted failed backup can be paused and checked before bound sign-in renewal and a separate restart decision. Dual-route Automatic runs a pinned read-only preflight for Accounts and Files, including Home. After a verified update, a failed launch can be retried or Manager closed without repeating installation or archiving twice."
+      "A trusted failed backup can be paused and checked before bound sign-in renewal and a separate restart decision. Dual-route Automatic runs a pinned read-only preflight for Accounts and Files, including Home. After a verified update, a failed launch can be retried or Manager closed without repeating installation or archiving twice.",
+      "Guardian development source matches escaped saved Wi-Fi names and runs observation only unless recovery is explicitly enabled. The Manager package still carries all 47 original inert payloads from the admitted core. The Filen plan, service and graphical events now support the same eight-component destination through 520 characters."
     ],
     "component_status": [
       {
@@ -213,7 +214,7 @@
     ],
     "remaining_work": [
       "Test the matching device helper on designated hardware under separate approval. Qualify Filen authentication, USB-to-cloud transfer and public access independently.",
-      "Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines.",
+      "Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
     "new_audit_findings": [
@@ -251,6 +252,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Isolated unittest test_wifi_selection test_wifi_budget test_provenance test_installer_stage test_sd_installer_package test_unified_package test_simple_installer_package (56 passed, 5 opt-in skips) and test_installation_plan test_graphical_backup test_qt_accounts (60 passed)",
+        "total": 121,
+        "passed": 116,
+        "failed": 0,
+        "skipped": 5
+      },
       {
         "scope": "Isolated unittest test_graphical_backup test_qt_accounts test_connection_routes (57), test_qt_files (34), test_qt_updates (17), Qt offscreen 150%",
         "total": 108,
@@ -1018,6 +1026,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6) independent review",
+        "reviewed_sha": "39471b72305d52c5d147c635c8a30fa3f4c8c52f",
+        "result": "Sol high read-only review accepted 39471b7 for F4–F6 including the pinned packaging boundary. Static only."
+      },
+      {
         "reviewer": "Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3) independent review",
         "reviewed_sha": "c9981ebc9edbca799e462c88654ad05b1579cf26",
         "result": "Sol high read-only review accepted c9981eb for F1–F3. Static review only."
@@ -1179,6 +1192,7 @@
       }
     ],
     "defects_and_blockers": [
+      "The revised Guardian needs a separately qualified Pi core and deployment before it can change a running device. Tests used synthetic nmcli responses. Candidate package build and Qt runtime checks remain separate.",
       "No desktop install or live service recovery tested. A dual-route password check can prompt again for the actual connection. Starting a replacement process does not verify that its window opened.",
       "The latest published release remains Preview 7. The draft is source-only. Existing profiles retain their account and destination. Backup uses the supported fixed continuous schedule. New cards use Imager for Wi-Fi. No qualified remote Wi-Fi switch, active Pi update or Windows build exists. Existing sites retain older labels. A successful sample check cannot certify other files.",
       "The desktop package targets Zorin OS 18 x86-64. Its first-run network download, native package installation, menu launch and hardware acceptance remain unverified. The basic runtime omits the optional terminal renderer. Windows packaging is unavailable. Raspberry Pi OS must already be on the card.",
@@ -1195,12 +1209,12 @@
     "required_owner_approvals": [
       "Owner authorized audit repairs, phased source implementation, testing, fixed review and draft PR. No live actions, deployment, release or merge."
     ],
-    "next_action": "Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines.",
-    "suggested_owner_prompt": "Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines.",
+    "next_action": "Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data.",
+    "suggested_owner_prompt": "Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data.",
     "pi_modified": false,
     "pi_activity": "Source and disposable fixtures only. No hardware, real sign-in, deployment, publication of a release or change to installed Preview 7.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",

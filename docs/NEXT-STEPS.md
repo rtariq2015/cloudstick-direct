@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T01:11:49Z — Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)
+
+Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data. Suggested prompt — “Bound identity, compatibility, website and package SSH output and enforce the Accounts deadline while preparing or receiving data.” [Source 39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b72305d52c5d147c635c8a30fa3f4c8c52f) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
 
 Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines. Suggested prompt — “Complete audit F4–F6 in source and isolated fixtures, preserving the pinned Pi core. Then bound SSH output and Accounts deadlines.” [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

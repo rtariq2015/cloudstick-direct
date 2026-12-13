@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-13T01:11:49Z — Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)
+
+Guardian development source matches escaped saved Wi-Fi names and runs observation only unless recovery is explicitly enabled. The Manager package still carries all 47 original inert payloads from the admitted core. The Filen plan, service and graphical events now support the same eight-component destination through 520 characters. Isolated unittest test_wifi_selection test_wifi_budget test_provenance test_installer_stage test_sd_installer_package test_unified_package test_simple_installer_package (56 passed, 5 opt-in skips) and test_installation_plan test_graphical_backup test_qt_accounts (60 passed). Updated three stale package fixtures. No live network or account. Sol high read-only review accepted 39471b7 for F4–F6 including the pinned packaging boundary. Static only. [Source 39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b72305d52c5d147c635c8a30fa3f4c8c52f) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
 
 A trusted failed backup can be paused and checked before bound sign-in renewal and a separate restart decision. Dual-route Automatic runs a pinned read-only preflight for Accounts and Files, including Home. After a verified update, a failed launch can be retried or Manager closed without repeating installation or archiving twice. Isolated unittest test_graphical_backup test_qt_accounts test_connection_routes (57), test_qt_files (34), test_qt_updates (17), Qt offscreen 150%. All 108 passed after fixture corrections. Sol high read-only review accepted c9981eb for F1–F3. Static review only. [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

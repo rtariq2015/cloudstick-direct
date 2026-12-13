@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T01:11:49Z — Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)
+
+The revised Guardian needs a separately qualified Pi core and deployment before it can change a running device. Tests used synthetic nmcli responses. Candidate package build and Qt runtime checks remain separate. [Source 39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b72305d52c5d147c635c8a30fa3f4c8c52f) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
 
 No desktop install or live service recovery tested. A dual-route password check can prompt again for the actual connection. Starting a replacement process does not verify that its window opened. [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
