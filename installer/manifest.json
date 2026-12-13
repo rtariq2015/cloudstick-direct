@@ -80,7 +80,7 @@
     "mode": 420
   },
   "opt/cloudstick-guardian/guardian.py": {
-    "sha256": "bb4f106e29da2fb09b98f9f3aa6ac07c53db4abb70b170160829db01f7472ed4",
+    "sha256": "00352ba684515c93f4681d61ad2838fb0e4c7f8e3120272918add9255c181ca9",
     "mode": 420
   },
   "opt/cloudstick-guardian/storage_manager.py": {
@@ -92,7 +92,7 @@
     "mode": 420
   },
   "opt/cloudstick-guardian/wifi_controller.py": {
-    "sha256": "68a9f2cad6193c1137bba0fb53a411ede4176e33569fd76cff834f4a4a61fb83",
+    "sha256": "c71c9c992dc7e2069d8f49cadec07d5e7817b5ca88d2c4d98f180809b9ed40e9",
     "mode": 420
   },
   "opt/cloudstick-guardian/wifi_decision.py": {
@@ -100,7 +100,7 @@
     "mode": 420
   },
   "opt/cloudstick-guardian/wifi_selection.py": {
-    "sha256": "c2cba97b814cc94b3b81b5478d8fc23c22939d16b7ee3ed8098998bec24aa923",
+    "sha256": "53568d4143c6d3f24875b2a7a899adcd2f38d3e05ddf035f9e9cc7c0378192e4",
     "mode": 420
   },
   "opt/cloudstick-maintenance/server.py": {

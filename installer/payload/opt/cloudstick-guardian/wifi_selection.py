@@ -5,13 +5,15 @@ import json
 def run(*args):
     return subprocess.check_output(
         args, text=True, timeout=20
-    ).strip()
+    ).removesuffix("\n")
 
 def split_nmcli(line):
     fields = [""]
     escaped = False
     for ch in line:
         if escaped:
+            if ch not in (":", "\\"):
+                return []
             fields[-1] += ch
             escaped = False
         elif ch == "\\":
@@ -20,7 +22,7 @@ def split_nmcli(line):
             fields.append("")
         else:
             fields[-1] += ch
-    return fields
+    return [] if escaped else fields
 
 def main():
     profiles = {}
@@ -50,8 +52,11 @@ def main():
             "connection", "show", uuid
         )
 
-        if ssid and auto == "yes":
-            profiles.setdefault(ssid, []).append(uuid)
+        decoded = split_nmcli(ssid)
+        if len(decoded) != 1 or not decoded[0] or "\n" in ssid or "\r" in ssid:
+            continue
+        if auto == "yes":
+            profiles.setdefault(decoded[0], []).append(uuid)
 
     scan = run(
         "nmcli", "-t", "-f", "IN-USE,SSID,SIGNAL",

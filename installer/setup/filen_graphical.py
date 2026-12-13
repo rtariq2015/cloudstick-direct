@@ -19,7 +19,7 @@ from account_setup import require_context, STATE, claim
 from filen_auth import authentication_environment, verify_auth_file
 from filen_profile import check_private_directory, DIRECTORIES
 from filen_prompts import export, Stop
-from filen_service import AUTH, BINARY, PROFILE, validate_destination, render_service
+from filen_service import InvalidDestination, AUTH, BINARY, PROFILE, validate_destination, render_service
 
 AUTH_FILE = Path(AUTH)
 BINDING = STATE / 'filen-account-sha256'
@@ -456,6 +456,8 @@ def setup(operation=journey):
         return
     except Stop as exc:
         code = str(exc) if CODES['account-error'].fullmatch(str(exc)) else 'unknown'
+    except InvalidDestination:
+        code = 'destination'
     except FilenInstallationBlocked:
         code = 'version'
     except FileExistsError:

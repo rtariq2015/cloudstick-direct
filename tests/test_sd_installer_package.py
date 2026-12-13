@@ -43,13 +43,25 @@ class SDAdmissionPackagingTests(unittest.TestCase):
         self.assertNotIn('sha256', value['identity'])
         self.assertNotIn('size', value['identity'])
         self.assertNotIn('setup/sd-admission.json', value['files'])
-        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        manifest = BUILDER.package_manifest()
         self.assertEqual({p for p in value['files'] if p.startswith('payload/')},
                          {'payload/' + p for p in manifest})
         for path, record in manifest.items():
             self.assertEqual(value['files']['payload/' + path], record)
         self.assertEqual(raw, json.dumps(value, sort_keys=True, separators=(',', ':'),
                                          ensure_ascii=True, allow_nan=False))
+
+    def test_guardian_edits_do_not_change_any_admitted_core_template(self):
+        import runpy
+        import sys
+        from unittest.mock import patch
+        with patch.object(sys, 'path', [str(ROOT / 'installer/setup'), *sys.path]):
+            pins = runpy.run_path(str(ROOT / 'installer/setup/sd_install.py'))['CANDIDATE3_FILES']
+        admitted = json.loads(BUILDER.sd_admission('0.6.0+candidate4', 'a' * 40))['files']
+        payload = {str(BUILDER.APP / path): record for path, record in admitted.items()
+                   if path.startswith('payload/') or path == 'manifest.json'}
+        self.assertEqual(len(payload), 48)
+        self.assertEqual(payload, {path: pins[path] for path in payload})
 
     def test_synthetic_capture_and_tests_are_not_product_members(self):
         inventory = BUILDER.source_inventory()

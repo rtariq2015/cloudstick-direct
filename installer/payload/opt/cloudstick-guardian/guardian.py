@@ -1,6 +1,7 @@
 
 #!/usr/bin/env python3
 
+import os
 import subprocess
 import json
 from pathlib import Path
@@ -24,10 +25,12 @@ def report(message):
     print(message, flush=True)
 
 def main():
+    # Match the exact enabled value reported by website diagnostics.
+    flags = ("--apply",) if os.environ.get("GUARDIAN_RECOVERY") == "1" else ()
     rc, output = run(
         "/usr/bin/python3", "-I",
         "/opt/cloudstick-guardian/wifi_controller.py",
-        "--apply", timeout=150
+        *flags, timeout=150
     )
 
     report("Wi-Fi controller: " + output[:500])

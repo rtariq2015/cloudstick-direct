@@ -32,6 +32,7 @@ ERRORS = {
     'timeout': 'The sign-in window expired. Check the current settings to continue.',
     'input': 'The response was invalid or cancelled. Check your entries and start a new check.',
     'profile': 'The saved account cannot be matched safely. Keep its files and ask the device administrator for help.',
+    'destination': 'The saved backup folder is invalid. Use up to eight folders of 1–64 letters, digits, hyphens or underscores each.',
     'folder': 'Use an empty, dedicated Filen folder. Check that you can open it in Filen.',
     'guard': 'Keep the CloudStick powered, safely eject and unplug USB data. Check that the device software and read-only USB storage are ready.',
     'version': 'This device has an unsupported Filen version. Check device software before signing in.',

@@ -73,12 +73,14 @@ class PackageTests(unittest.TestCase):
                              or '__pycache__' in str(path) for path in inventory
                              if not path.is_relative_to('installer/payload')))
         for path in inventory:
-            self.assertEqual((ROOT / path).read_bytes(), (self.extracted / packaging.installed_path(path)).read_bytes())
+            installed = packaging.installed_path(path)
+            expected = packaging.original_templates().get(installed, (ROOT / path).read_bytes())
+            self.assertEqual(expected, (self.extracted / installed).read_bytes())
 
     def test_future_source_collected_private_state_excluded(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ('installer/install.py', 'installer/provision.py',
+            for name in ('installer/install.py', 'installer/provision.py', 'installer/product.json',
                          'tools/ssh_context.py', 'tools/launch_manager.py', 'installer/setup/new_product.py',
                          'installer/setup/subpackage/__init__.py',
                          'installer/manager/qml/Installation.qml',
@@ -103,7 +105,7 @@ class PackageTests(unittest.TestCase):
                 packaging.source_inventory(root)
 
     def test_payload_original_bytes_and_modes(self):
-        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        manifest = packaging.package_manifest()
         for name, record in manifest.items():
             path = self.app / 'payload' / name
             self.assertEqual(packaging.digest(path), record['sha256'])
@@ -260,6 +262,7 @@ launcher.run_dashboard(dashboard)
         self.assertIn('Exec=/usr/bin/cloudstick-manager --installation\n', desktop)
         dashboard = fake_dashboard()
         original, bridge_type = dashboard.load_window, dashboard.ManagerBridge
+        dashboard.load_window.return_value.property.return_value = False
         dashboard.main = lambda: dashboard.load_window('engine', dashboard.ManagerBridge())
         with patch.object(launcher, 'registered_agent_context') as resolver:
             window = launcher.run_dashboard(dashboard, installation=True)

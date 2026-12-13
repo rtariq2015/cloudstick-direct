@@ -98,6 +98,43 @@ class JourneyTests(unittest.TestCase):
         self.activate = self.enterContext(patch.object(gui.activation, 'activate_filen_backup',
             side_effect=lambda **kw: kw['graphical_review'](self.dest)))
 
+    def test_destination_plan_service_wire_and_existing_backup(self):
+        from account_events import event, parse, LINE_LIMIT
+        import sys
+        with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1] / 'agent'), *sys.path]):
+            from installation_plan import InstallationPlan, OperationBlocked
+        from filen_service import validate_destination
+        for depth in (5, 8):
+            path = ('/' + 'x' * 64) * depth
+            plan = InstallationPlan('a' * 64, enable_filen=True, filen_destination=path)
+            self.assertEqual(validate_destination(plan.filen_destination), path)
+            wire = event('filen-destination', path).replace(b'\n', b'\r\n')
+            self.assertLessEqual(len(wire), LINE_LIMIT)
+            self.assertEqual(parse(wire), ('filen-destination', path))
+            self.config.return_value = (path, gui.render_service(path))
+            self.service.return_value = 'paused'
+            gui.check_backup()
+            self.send.assert_any_call('filen-destination', path)
+        for invalid in (path + 'x', path + '/x', '/a//b'):
+            with self.assertRaises(OperationBlocked):
+                InstallationPlan('a'*64, enable_filen=True, filen_destination=invalid)
+            with self.assertRaises(ValueError):
+                validate_destination(invalid)
+            with self.assertRaises(ValueError):
+                event('filen-destination', invalid)
+        with self.assertRaises(ValueError):
+            parse(wire + b' ' * LINE_LIMIT)
+        self.command.assert_not_called()
+
+    def test_invalid_saved_destination_stops_before_probe(self):
+        from filen_service import InvalidDestination
+        self.config.side_effect = InvalidDestination()
+        with self.assertRaises(SystemExit):
+            gui.setup()
+        self.send.assert_called_once_with('account-error', 'destination')
+        self.probe.assert_not_called()
+        self.command.assert_not_called()
+
     def test_check_reports_observed_cloud_state_and_no_changes(self):
         self.service.return_value = 'paused'
         gui.check_backup()

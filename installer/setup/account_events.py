@@ -3,8 +3,11 @@
 import json
 import re
 
+from filen_destination import DESTINATION, DESTINATION_LIMIT
+
 PREFIX = b"CS-ACCOUNT-1 "
-LINE_LIMIT = 512
+# Include JSON, prefix, CRLF from a terminal and room for the longest saved path.
+LINE_LIMIT = DESTINATION_LIMIT + 96
 CHALLENGE = re.compile(r"[0-9a-f]{32}")
 BROWSER = re.compile(r"https://login\.tailscale\.com/a/[A-Za-z0-9]{8,128}")
 ORIGIN = r"https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+ts\.net"
@@ -14,7 +17,7 @@ CODES = {
     "filen-identity": re.compile(r"[^@\s\x00-\x1f]{1,128}@[^@\s\x00-\x1f]{1,128}"),
     "filen-option": re.compile(r"[A-Za-z0-9_-]{1,64}"),
     "filen-folder": CHALLENGE,
-    "filen-destination": re.compile(r"(?:/[A-Za-z0-9_-]{1,64}){1,8}"),
+    "filen-destination": DESTINATION,
     "filen-review": re.compile(CHALLENGE.pattern + " (enable|pause|resume|pause-expired|pause-offline|pause-repair|restart)"),
     "sample-token": CHALLENGE,
     "backup-state": re.compile("running|paused|absent|starting|failed|failed-disabled|stopped"),
@@ -22,7 +25,7 @@ CODES = {
     "filen-paused": re.compile("checked"),
     "filen-running": re.compile("checked"),
     "filen-result": re.compile("running|paused"),
-    "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|guard|version|attempt|starting|service|changed|unknown|pending|expired|offline"),
+    "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|destination|guard|version|attempt|starting|service|changed|unknown|pending|expired|offline"),
     "private-verified": re.compile("online"),
     "website-verified": re.compile(ORIGIN),
     "administrator": CHALLENGE,
@@ -45,9 +48,12 @@ def unique_fields(pairs):
 def event(code, value):
     if not isinstance(code, str) or code not in CODES or not isinstance(value, str):
         raise ValueError("Invalid account event")
-    if len(value) > 320 or not CODES[code].fullmatch(value):
+    if len(value) > DESTINATION_LIMIT or not CODES[code].fullmatch(value):
         raise ValueError("Invalid account event value")
-    return PREFIX + json.dumps({"code": code, "value": value}).encode("ascii") + b"\n"
+    frame = PREFIX + json.dumps({"code": code, "value": value}).encode("ascii") + b"\n"
+    if len(frame) + 1 > LINE_LIMIT:
+        raise ValueError("Account event too large")
+    return frame
 
 
 def parse(line):

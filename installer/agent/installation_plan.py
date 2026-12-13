@@ -7,11 +7,18 @@ Does not authorize or perform installation.
 import hashlib
 import json
 import re
+import runpy
+from pathlib import Path
 
 from dataclasses import asdict, dataclass
 
 from operation_store import OperationBlocked
 from operating_mode import validate_mode
+
+# The standalone agent deliberately does not add setup to its import path.
+DESTINATION = runpy.run_path(
+    str(Path(__file__).resolve().parents[1] / "setup" / "filen_destination.py")
+)["DESTINATION"]
 
 
 @dataclass(frozen=True)
@@ -77,14 +84,10 @@ class InstallationPlan:
                 not isinstance(
                     self.filen_destination, str
                 )
-                or not re.fullmatch(
-                    r"/[A-Za-z0-9_-]{1,64}"
-                    r"(?:/[A-Za-z0-9_-]{1,64}){0,7}",
-                    self.filen_destination,
-                )
+                or not DESTINATION.fullmatch(self.filen_destination)
             ):
                 raise OperationBlocked(
-                    "Invalid Filen destination"
+                    "Invalid Filen destination. Use 1–8 folders of 1–64 letters, digits, hyphens or underscores."
                 )
 
         elif self.filen_destination != "":

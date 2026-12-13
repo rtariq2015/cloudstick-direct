@@ -209,6 +209,20 @@ class AccountTests(base.unittest.TestCase):
         self.a.poll()
         self.assertEqual(self.a.state['backupState'], 'running')
 
+    def test_long_saved_folder_fragmented_terminal_frame(self):
+        self.start('guide-check')
+        self.feed('backup-state','failed-disabled')
+        path = ('/' + 'a' * 64) * 8
+        wire = event('filen-destination', path).replace(b'\n', b'\r\n')
+        for index in range(0, len(wire), 32):
+            self.a.consume(wire[index:index+32])
+        self.feed('backup-result','expired')
+        self.session.done = True
+        self.a.poll()
+        self.assertEqual(self.a.state['destination'], path)
+        self.assertEqual(self.a.state['backupState'], 'failed-disabled')
+        self.assertEqual(self.a.state['result'], 'expired')
+
     def test_cloud_only_never_records_verified_backup(self):
         self.start('guide-check')
         self.feed('backup-state','running')

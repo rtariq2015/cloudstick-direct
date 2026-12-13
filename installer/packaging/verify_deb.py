@@ -1,6 +1,7 @@
 """Assemble/verify inert candidate files; never install or activate a package."""
 import argparse
 import hashlib
+from functools import lru_cache
 import io
 import json
 import os
@@ -40,6 +41,32 @@ def command(*arguments):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def original_templates():
+    """Manager upgrades must carry the unchanged candidate3 inert payload.
+
+    The three Guardian development sources diverge from the admitted core.
+    Read only the original public templates and manifest from the pinned
+    archive. Never install it, extract paths or run any archive member.
+    """
+    package = ROOT / 'tests/fixtures/cloudstick-installer_0.6.0+candidate3_all.deb'
+    require(package.is_file() and not package.is_symlink() and package.stat().st_size == 348340,
+            'Original public package required')
+    raw = package.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == 'cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791',
+            'Original package checksum mismatch')
+    data = subprocess.run(['/usr/bin/dpkg-deb', '--fsys-tarfile', '-'], input=raw,
+                          stdout=subprocess.PIPE, check=True, timeout=30).stdout
+    paths = ['manifest.json'] + ['payload/opt/cloudstick-guardian/' + name
+                                for name in ('guardian.py', 'wifi_controller.py', 'wifi_selection.py')]
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:') as archive:
+        return {APP / path: archive.extractfile('./' + str(APP / path)).read() for path in paths}
+
+
+def package_manifest():
+    return json.loads(original_templates()[APP / 'manifest.json'])
 
 
 def source_inventory(root=ROOT):
@@ -166,13 +193,15 @@ def sd_admission(version, source_commit=None):
     """
     source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
     require(re.fullmatch(r'[a-f0-9]{40}', source_commit), 'Invalid source identity')
-    manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+    manifest = package_manifest()
 
     def record(source, installed):
         mode = 0o755 if installed in EXECUTABLE_FILES else 0o644
         if installed.is_relative_to(APP / 'payload'):
             mode = manifest[installed.relative_to(APP / 'payload').as_posix()]['mode']
-        return {'sha256': digest(source), 'mode': mode}
+        original = original_templates().get(installed)
+        checksum = digest(source) if original is None else hashlib.sha256(original).hexdigest()
+        return {'sha256': checksum, 'mode': mode}
 
     files = {}
     for source in source_inventory():
@@ -210,7 +239,11 @@ def stage(destination, version=VERSION, *, desktop=False):
     for relative in source_inventory():
         target = destination / installed_path(relative)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / relative, target)
+        original = original_templates().get(installed_path(relative))
+        if original is None:
+            shutil.copyfile(ROOT / relative, target)
+        else:
+            target.write_bytes(original)
     for relative, source in extra_sources().items():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -222,7 +255,7 @@ def stage(destination, version=VERSION, *, desktop=False):
         target.write_text(content)
     (destination / SD_BOOTSTRAP_ADMISSION).write_text(sd_bootstrap_admission(), encoding='ascii')
     (destination / SD_ADMISSION).write_text(sd_admission(version), encoding='ascii')
-    manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+    manifest = package_manifest()
     for path in destination.rglob('*'):
         path.chmod(0o755 if path.is_dir() else 0o644)
     destination.chmod(0o755)
@@ -281,10 +314,12 @@ def verify(package, version=VERSION, qt_python=None, *, desktop=False):
             SD_ADMISSION, SD_BOOTSTRAP_ADMISSION}
         actual = {path.relative_to(extracted) for path in extracted.rglob('*') if path.is_file()}
         require(actual == expected_paths, 'Exact package inventory mismatch')
-        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        manifest = package_manifest()
         for relative, source in expected.items():
             target = extracted / relative
-            require(digest(target) == digest(source), 'Source checksum mismatch: ' + str(relative))
+            original = original_templates().get(relative)
+            expected_hash = digest(source) if original is None else hashlib.sha256(original).hexdigest()
+            require(digest(target) == expected_hash, 'Source checksum mismatch: ' + str(relative))
             if target.suffix == '.py':
                 compile(target.read_bytes(), str(target), 'exec')
         for relative, content in generated.items():

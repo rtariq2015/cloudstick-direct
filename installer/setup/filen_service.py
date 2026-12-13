@@ -2,7 +2,7 @@
 """Native Filen systemd service configuration generator."""
 
 import argparse
-import re
+from filen_destination import DESTINATION
 import tempfile
 import subprocess
 from pathlib import Path
@@ -13,16 +13,16 @@ PROFILE = "/home/pi/cloudstick-filen/usb-backup"
 AUTH = "/home/pi/cloudstick-filen/config/filen-cli-auth-config.txt"
 
 
+class InvalidDestination(ValueError):
+    """An invalid saved destination blocks account and service operations."""
+
+
 def validate_destination(destination):
     if not isinstance(destination, str):
-        raise ValueError("Invalid cloud destination")
+        raise InvalidDestination("Invalid cloud destination")
 
-    if not re.fullmatch(
-        r"/[A-Za-z0-9_-]{1,64}"
-        r"(?:/[A-Za-z0-9_-]{1,64}){0,7}",
-        destination,
-    ):
-        raise ValueError("Unsafe cloud destination")
+    if not DESTINATION.fullmatch(destination):
+        raise InvalidDestination("Use up to eight folders with 1–64 letters, digits, hyphens or underscores each")
 
     return destination
 

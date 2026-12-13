@@ -73,9 +73,45 @@ class WifiSelection(unittest.TestCase):
         ], ':Synthetic-Wired:99\n:Synthetic-Disabled:98\n:Synthetic-Unique:55')
         self.assertEqual(result['eligible_networks'], [{'ssid': 'Synthetic-Unique', 'signal': 55}])
 
+    def test_escaped_saved_ssid_to_controller(self):
+        source = SELECTOR.with_name('wifi_controller.py')
+        controller = types.ModuleType('synthetic_controller')
+        exec(compile(source.read_bytes(), str(source), 'exec'), controller.__dict__)
+        for name, wire in [('Lab','Lab'), ('Lab:East',r'Lab\:East'), (r'Lab\Room',r'Lab\\Room'),
+                           (' Lab:East\\A ',r' Lab\:East\\A ')]:
+            observed = self.observe([('id','wifi',wire+'\n','yes')], ':'+wire+':65\n')
+            candidate = observed['strongest_candidate']['ssid']
+            self.assertEqual(candidate, name)
+            with patch.object(controller.subprocess, 'run', side_effect=[
+                    types.SimpleNamespace(returncode=0, stdout=line+'\n')
+                    for line in ['id:wifi', wire, 'yes']]):
+                self.assertEqual(controller.candidate_uuid(candidate), 'id')
+
+    def test_malformed_escapes_and_multiple_fields(self):
+        for wire in ['Lab\\',r'La\b','Lab:Other','Lab\nOther']:
+            result = self.observe([('id','wifi',wire,'yes')], ':Lab:70')
+            self.assertIsNone(result['strongest_candidate'])
+        self.assertIsNone(self.observe([('id','wifi','Lab','yes')],r':La\b:70')['strongest_candidate'])
+
+    def test_guardian_recovery_dispatch_exact_enabled_value(self):
+        source = SELECTOR.with_name('guardian.py')
+        guardian = types.ModuleType('synthetic_guardian')
+        exec(compile(source.read_bytes(), str(source), 'exec'), guardian.__dict__)
+        for value in [None, '0', 'yes', ' 1', '10', '1']:
+            env = {} if value is None else {'GUARDIAN_RECOVERY': value}
+            with (patch.dict(guardian.os.environ, env, clear=True),
+                  patch.object(guardian, 'run', return_value=(0,'observed')) as run,
+                  patch.object(guardian, 'report') as report):
+                guardian.main()
+                args = run.call_args_list[0].args
+                self.assertIn('/opt/cloudstick-guardian/wifi_controller.py', args)
+                self.assertEqual('--apply' in args, value == '1')
+                report.assert_any_call('Wi-Fi controller: observed')
+                self.assertEqual(run.call_args_list[1].args[0], 'curl')
+
     def test_repeated_aps_ranking_and_escaped_ssid(self):
         result = self.observe([
-            ('synthetic-a', 'wifi', 'Synthetic:Lab\\Room', 'yes'),
+            ('synthetic-a', 'wifi', r'Synthetic\:Lab\\Room', 'yes'),
             ('synthetic-b', 'wifi', 'Synthetic-Other', 'yes'),
         ], r':Synthetic\:Lab\\Room:20' + '\n:Synthetic-Other:50\n' +
            r'*:Synthetic\:Lab\\Room:75' + '\n' + r':Synthetic\:Lab\\Room:30')

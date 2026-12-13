@@ -68,7 +68,9 @@ class SimpleInstallerPackageTests(unittest.TestCase):
             if source.is_relative_to('installer/payload'):
                 continue
             installed = self.layout / LAYOUT.installed_path(source)
-            if installed != helper:
+            if installed == self.app / 'setup/account_askpass.py':
+                self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o755)
+            elif installed != helper:
                 self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o644, str(source))
         spec = importlib.util.spec_from_file_location(
             'packaged_ssh_auth', self.app / 'manager/ssh_auth.py')
@@ -84,7 +86,7 @@ class SimpleInstallerPackageTests(unittest.TestCase):
         self.assertEqual(env['XAUTHORITY'], '/synthetic/display-authority')
 
     def test_exact_mode_verifier_rejects_missing_helper_execute_and_unsafe_modes(self):
-        manifest = json.loads((ROOT / 'installer/manifest.json').read_text())
+        manifest = LAYOUT.package_manifest()
         LAYOUT.verify_modes(self.layout, manifest)
         cases = [('manager/ssh_askpass.py', mode) for mode in
                  (0o644, 0o775, 0o757, 0o4755, 0o2755)]
