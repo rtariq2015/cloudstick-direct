@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T12:18:17Z",
+  "updated_at": "2026-12-13T12:41:57Z",
   "development": {
-    "milestone": "Preview 9 · graphical desktop upgrade verified",
-    "overall_status": "Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test.",
+    "milestone": "Preview 10 · prepare another card after a completed setup",
+    "overall_status": "Preview 9 blocked a fresh setup when the profile contained a successful card preparation. Preview 10 adds Set up another card after explicit confirmation that the earlier card is safely separate. Opening the new workflow preserves the previous record. New card inspection and both approvals are still required. Preview 9 remains installed.",
     "source_version": {
-      "git_sha": "3ea87e57b090fb9da219f90b77608834342a0dda",
-      "sha_semantics": "3ea87e5 verified at reporting time. Installed Preview 9 embeds 372feed. Following commits changed an isolated fixture and reporting only.",
+      "git_sha": "8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5",
+      "sha_semantics": "8ffcbc2 verified at report preparation and embedded in both candidate packages. The installed Preview 9 embeds 372feed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "3ea87e57b090fb9da219f90b77608834342a0dda"
+      "last_verified_commit": "8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "3ea87e57b090fb9da219f90b77608834342a0dda",
-        "verified_at": "2026-12-13T12:18:17Z",
-        "checks_at_verified_head": "Draft PR #12 at 3ea87e5 had no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. The earlier independent source review covered fabcb92..372feed only. This is a reporting update with no application changes, merge or release.",
-        "scope": "Preview 9 graphical upgrade and fresh setup kit validation. Unmerged draft."
+        "verified_head_sha": "8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5",
+        "verified_at": "2026-12-13T12:41:57Z",
+        "checks_at_verified_head": "Fixed read-only independent review 1/2 accepted b7b66f3..8ffcbc2 for safe additional-card setup, concurrency, history, QML and tests. The reviewer did not run tests. Draft #12 showed no checks or formal reviews at 8ffcbc2. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.",
+        "scope": "Additional fresh card after completed preparation. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Use Preview 9 on the approved test desktop to review the matching fresh kit and revalidate the designated card under separate authorization. Stop at the exact proposed changes for owner approval before any media write or native boot."
+      "Obtain separate approval for one graphical Preview 9 to Preview 10 laptop upgrade, preserving profiles and recovery evidence. Verify the installed files and choose the matching setup folder. Stop at Find SD cards. Media verification, write and first boot remain separate."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -141,7 +141,8 @@
       "The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained.",
       "Verified desktop and helper archives, 238 desktop files, 20 dependency names and exact core bytes. The extracted desktop with a temporary dpkg database accepted the kit and rejected altered path lists, launchers, application files and architecture. All files on a separate qualification ISO matched the local folder on readback. The offline guest launcher was syntax checked only. The guest was not launched.",
       "Two owner-approved read-only checks completed at 2026-12-13T11:22:29Z. The public pairing file passed local validation and the installed Preview 8 protected inspection returned SD_TARGET_READY. No enrollment, installation, card preparation, Pi boot or login was performed by the coordinator.",
-      "Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test."
+      "Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test.",
+      "Preview 9 blocked a fresh setup when the profile contained a successful card preparation. Preview 10 adds Set up another card after explicit confirmation that the earlier card is safely separate. Opening the new workflow preserves the previous record. New card inspection and both approvals are still required. Preview 9 remains installed."
     ],
     "component_status": [
       {
@@ -221,7 +222,7 @@
       }
     ],
     "remaining_work": [
-      "Use Preview 9 on the approved test desktop to review the matching fresh kit and revalidate the designated card under separate authorization. Stop at the exact proposed changes for owner approval before any media write or native boot.",
+      "Obtain separate approval for one graphical Preview 9 to Preview 10 laptop upgrade, preserving profiles and recovery evidence. Verify the installed files and choose the matching setup folder. Stop at Find SD cards. Media verification, write and first boot remain separate.",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -260,6 +261,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Preview 10 additional card, Qt, recovery, package compatibility and properties. Isolated methods including the corrected preflight fixture run.",
+        "total": 71,
+        "passed": 71,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Preview 9 fresh setup kit. Distinct isolated methods across focused runs including the corrected release fixture.",
         "total": 186,
@@ -1083,6 +1091,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Additional card independent static review",
+        "reviewed_sha": "8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5",
+        "result": "Fixed read-only independent review 1/2 accepted b7b66f3..8ffcbc2 for safe additional-card setup, concurrency, history, QML and tests. The reviewer did not run tests. Draft #12 showed no checks or formal reviews at 8ffcbc2. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release."
+      },
+      {
         "reviewer": "Fresh kit independent static review",
         "reviewed_sha": "372feede98ef7255195f002eebcedfb088b2d798",
         "result": "Fixed read-only independent review 1/2 accepted fabcb92..372feed for kit admission, boot readback, existing installations, consent and replay protection. The later test-only fixture correction was outside review. No hardware acceptance."
@@ -1264,7 +1277,7 @@
       }
     ],
     "defects_and_blockers": [
-      "This was an existing desktop upgrade through Zorin Software. Clean installation, fresh runtime setup and production in-app updating remain unqualified. The cause of the earlier desktop session crash is unresolved. The installed launcher process was observed but automation did not expose the main Wayland window. Only the isolated graphical session verified folder selection. No SD write or native boot qualification.",
+      "Preview 10 is a local candidate. The regular desktop upgrade and previous-record workflow still need approval and observation. A receipt cannot prove physical card identity after remount. Confirm separation and use the protected inspection. History stops at 128 records. The 20 declared dependencies had local package candidates. Three may need downloading on a clean guest. Clean desktop, production updater, actual media, Pi boot and account workflows remain unqualified. Ruff reported 52 findings against 42 earlier, with ten additional dictionary style hints. Bandit retained four prior findings.",
       "Z18-Q2 has six passes (A01 and F01–F05), 21 unrun cases, three blocked public update cases and one inapplicable same-version test. Clean C0, C1 and C2 snapshots and native acceptance are outstanding. The offline guest needs isolated internet for OS dependencies and first-run components. U01–U03 require a genuine prior installed release and a newer public pair. The local development installation cannot stand in for a public release. Pi and Guardian qualification remain separate.",
       "Source and isolated fixtures only. Guardian development changes are excluded from the frozen inert Pi payload. A qualified new core and separately authorized installation are needed for live Wi-Fi changes. Desktop relaunch confirms process creation only. The combined read-only scans over 36 changed Python files reported 101 Ruff findings and 85 Bandit findings (69 low, 16 medium, zero high, zero scan errors). Medium findings concern temporary paths and execution of test fixture code. Scans are not clean.",
       "No desktop install or live service recovery tested. A dual-route password check can prompt again for the actual connection. Starting a replacement process does not verify that its window opened.",
@@ -1281,14 +1294,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 9 desktop upgrade authorization consumed. Guest execution, card preparation, Pi operations, accounts, uploads, network changes, merge and release remain separate."
+      "The Preview 9 permission was consumed. A new graphical upgrade requires explicit approval. Media, Pi, guest, cloud, merge and release actions remain separate."
     ],
-    "next_action": "Use Preview 9 on the approved test desktop to review the matching fresh kit and revalidate the designated card under separate authorization. Stop at the exact proposed changes for owner approval before any media write or native boot.",
-    "suggested_owner_prompt": "Review the fresh setup plan in Preview 9 without writing the card. Keep the original card separate and preserve all prior recovery records.",
+    "next_action": "Obtain separate approval for one graphical Preview 9 to Preview 10 laptop upgrade, preserving profiles and recovery evidence. Verify the installed files and choose the matching setup folder. Stop at Find SD cards. Media verification, write and first boot remain separate.",
+    "suggested_owner_prompt": "Approve the one-time graphical Preview 10 desktop upgrade and folder check only. Stop before card discovery.",
     "pi_modified": false,
-    "pi_activity": "No Pi contact, media preparation, account access or backup activity in this increment.",
+    "pi_activity": "No Pi, account or media operation in this repair.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -5901,7 +5914,7 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "Desktop upgrade and isolated graphical test only.",
+    "pi_modified_scope": "Source, isolated tests and local packaging only.",
     "sd_offline_installation": {
       "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",

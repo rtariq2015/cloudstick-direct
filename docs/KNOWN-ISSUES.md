@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
+
+Preview 10 is a local candidate. The regular desktop upgrade and previous-record workflow still need approval and observation. A receipt cannot prove physical card identity after remount. Confirm separation and use the protected inspection. History stops at 128 records. The 20 declared dependencies had local package candidates. Three may need downloading on a clean guest. Clean desktop, production updater, actual media, Pi boot and account workflows remain unqualified. Ruff reported 52 findings against 42 earlier, with ten additional dictionary style hints. Bandit retained four prior findings.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
 
 This was an existing desktop upgrade through Zorin Software. Clean installation, fresh runtime setup and production in-app updating remain unqualified. The cause of the earlier desktop session crash is unresolved. The installed launcher process was observed but automation did not expose the main Wayland window. Only the isolated graphical session verified folder selection. No SD write or native boot qualification.

@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
+
+Preview 9 blocked a fresh setup when the profile contained a successful card preparation. Preview 10 adds Set up another card after explicit confirmation that the earlier card is safely separate. Opening the new workflow preserves the previous record. New card inspection and both approvals are still required. Preview 9 remains installed.
+
+Local cloudstick-installer_0.7.0~rc10_amd64.deb SHA-256 e9e44d797ffaee7b4c3d374894f4d440deb0bcacb3c00c075d179b259e184c3a and matching all helper ac4d2d89de95ed5a303456f05021f6580cbaaa88d8db9434e636d7cf9be15ed6 embed 8ffcbc2. The separate fresh1 core remains pinned to 9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b. The desktop payload remains frozen. A bounded history keeps earlier records in the same protected preference file. Locked readback prevents a second window from replacing a changed claim. Invalid, incomplete and uncertain records remain blocked.
+
+python -m unittest across test_qt_sd_installation, test_qt_product_flow, test_desktop_update, test_sd_fresh_kit, test_sd_product_bundle, test_desktop_pair and test_sd_properties passed 71 distinct selected methods. One initial preflight lacked its package fixture and passed on its only rerun after the build. verify_deb.py --build-desktop, build_deb.sh, build_product_release.py and sha256sum -c passed. Extracted-file simulation checked 238 files, 47 frozen payload files, both packages, the fresh folder and rejection of four inventory alterations. Offline browser smoke passed at two widths. Extracted Qt in a disposable X11 session at 720 × 600 logical pixels and 150% scale passed mouse, Escape, keyboard, confirmation reset and unchanged history through availability of the folder picker. Session bus and shutdown binding warnings were observed.
+
+Fixed read-only independent review 1/2 accepted b7b66f3..8ffcbc2 for safe additional-card setup, concurrency, history, QML and tests. The reviewer did not run tests. Draft #12 showed no checks or formal reviews at 8ffcbc2. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
 
 Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test.
