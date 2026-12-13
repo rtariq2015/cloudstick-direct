@@ -1,0 +1,12 @@
+{
+  "step": 136,
+  "baseline_commit": "4a84c3f7753ac035474b418c3a7e6b8d003cd4f5",
+  "new_tests": 11,
+  "local_execution_postconditions_wired": true,
+  "disposable_file_checks_tested": true,
+  "checkpoint_failure_path_tested": true,
+  "live_privileged_postconditions_tested": false,
+  "remote_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

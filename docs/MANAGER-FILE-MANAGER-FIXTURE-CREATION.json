@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "milestone": "Step148B-2-Live — approved synthetic fixture creation only",
+  "updated_utc": "2026-12-10T21:44:38.516606Z",
+  "status": "CREATED_AND_READBACK_MATCHED",
+  "source_commit": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
+  "authorization": "Owner explicitly approved only CD-MANAGER-FILES-SYNTHETIC-CREATE-R1-20261210; later read-only SFTP remains unapproved.",
+  "observed_utc": "2026-12-10T21:35:26.328208+00:00",
+  "evidence_class": "Actual Qt Terminal + existing trusted key/private Tailscale, remote exact approved Python command stdout receipt and normal SSH exit; not a mock/local fixture.",
+  "connection_attempts": 1,
+  "session_seconds": 3.83,
+  "limit_seconds": 30,
+  "command_body_sha256": "2b328cdb636843fced657ff9bd95d5f5b6850f8a7f957a2b48ba6b2888c7bd88",
+  "exact_command_sha256": "34dd2d64ab32aaaa2732dc86709b3ccac6fb9ab6a4e423ca05a7638bbeb86caf",
+  "receipt": {
+    "status": "CREATED_AND_READBACK_MATCHED",
+    "files": [
+      {
+        "file": "01-note.txt",
+        "bytes": 52,
+        "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be",
+        "mode": "0600"
+      },
+      {
+        "file": "nested/02 space ☃.bin",
+        "bytes": 262144,
+        "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
+        "mode": "0600"
+      },
+      {
+        "file": "03-empty.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0600"
+      }
+    ],
+    "total_bytes": 262196
+  },
+  "checksum_provenance": "Expected hashes fixed from deterministic bytes before connection; remote approved command reread its own open files after fsync and matched those expectations. This receipt is independent of future SFTP downloads.",
+  "directory_binding": "Exact private package; no real account, address, key or fingerprint published. New private root and nested directory created with0700 arguments; three regular files observed0600 in approved readback.",
+  "normal_exit": true,
+  "ssh_exit_code": 0,
+  "owned_process_worker_trust_cleanup": true,
+  "registry_unchanged": true,
+  "qml_warnings": 0,
+  "effects": {
+    "pi_synthetic_files_created": 3,
+    "pi_created_file_bytes": 262196,
+    "configuration_or_existing_data_changes_requested": false,
+    "usb_image_mount_scanner_changes": false,
+    "filen_website_tailscale_credential_ssh_key_service_changes": false,
+    "automatic_retry": false,
+    "sftp_qualification_connections": 0,
+    "screenshots": 0
+  },
+  "limits": [
+    "Single approved creation receipt, not future file-existence/current-health or full-system unchanged proof. No service/configuration inventory collected.",
+    "Ordinary SSH accounting/shell history/access times may occur.",
+    "No SFTP browsing/download/progress/integrity/screenshot qualification performed yet."
+  ],
+  "independent_review": {
+    "status": "PASS scoped",
+    "evidence_execution_boundary_report_accuracy": "PASS scoped",
+    "public_privacy": "PASS scoped",
+    "reviewer": "Fixed isolated gpt-6-luna low, read-only, approval never",
+    "recorded_utc": "2026-12-10T21:44:38.516606Z",
+    "receipt_id": "20261210T213948Z-readonly-check-d2f13814",
+    "scope": "All 28 permitted artifact pins matched. Supplied source/receipt and sanitized reporting reviewed; no independent target reobservation or new connection.",
+    "issues": [],
+    "limits": "Approved synthetic creation only. No SFTP qualification, current-health, whole-system unchanged, source, hardware, merge or publication acceptance."
+  },
+  "publication": "Included with the separately owner-approved actual SFTP outcome reporting. Creation receipt remains distinct from partial SFTP qualification.",
+  "next_action": "Creation complete. Bounded read-only SFTP qualification subsequently passed in the owner-approved additional attempt; see live qualification report."
+}

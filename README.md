@@ -6,11 +6,42 @@ CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB s
 
 [Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
 
+## Download CloudStick Direct preview
+
+[**CloudStick Direct 0.7.0-preview.7**](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.7) combines the Fluent desktop Manager, guided accounts and compatible SD-card setup under one product version. This development prerelease predates the [graphical account changes on the Manager branch](docs/GUI-INTEGRATION.md#manager-account-setup). Those require matching device software.
+
+[Install and update](docs/PRODUCT-RELEASE.md) · [Qualification and limitations](docs/PRODUCT-QUALIFICATION.md) · [Actual Light/Dark captures](docs/screenshots/product-preview-1/captures.json)
+
+![CloudStick Light — actual Qt, synthetic preview](docs/screenshots/product-preview-1/light-1280-home.png)
+
+[Dark preview](docs/screenshots/product-preview-1/dark-1280-home.png) · [Compact setup](docs/screenshots/product-preview-1/dark-720-settings.png) · [Attribution](docs/THIRD-PARTY.md)
+
+The Manager selects compatible components automatically. The unchanged admitted Pi core remains internally candidate3; users do not choose individual candidates. The SD card receives verified packages and preferences; the Pi performs native installation after boot. Existing website, USB storage and independent Filen backup architecture are preserved. Administrator approval, verified device identity and separate account/public-access consent remain required.
+
+**Runtime limitation:** the preview is qualified with an existing Linux x86_64 Python3.12/PySide6 and Qt6.12.1 environment. It does not yet bundle or automatically install that runtime. Laptop and Pi deployment of this new preview require approval; source tests are not physical acceptance. Do not reprepare an existing working CloudStick.
+
+[Beginner setup on the unreleased Manager branch](docs/GUI-INTEGRATION.md#first-launch-on-the-manager-branch) covers graphical first launch, pairing, USB files and backup verification.
+
+## Desktop Manager
+
+The laptop Manager uses the owner-approved **PySide6 + Qt Quick** interface, with Light/Dark/Follow system themes, device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.
+
+[Qt launch guide](docs/MANAGER-QT.md) · [Migration evidence](docs/MANAGER-QT-MIGRATION.json) · [Light screenshot](docs/screenshots/qt-manager-migration/light-overview-standard.png) · [Dark screenshot](docs/screenshots/qt-manager-migration/dark-overview-standard.png) · [Sign-in instructions](docs/MANAGER-PASSWORD-LOGIN.md)
+
+```sh
+cd ~/orca/workspaces/cloudstick-direct/unified-installer
+"$QT_PYTHON" -B installer/manager/dashboard.py
+```
+
+Set `QT_PYTHON` to the Python executable in the existing approved Qt environment; see the launch guide. The app never installs dependencies automatically. Use `python3 -B installer/manager/dashboard.py --legacy-tk` for the explicit original Tk interface.
+
+Password login must already be permitted on the device. This update is tested with disposable local fixtures; it does not reconfigure or live-test the working Pi's password authentication. Existing key login remains available.
+
 [Verified readiness](docs/VERIFIED-READINESS.md): the bounded device baseline,
 ShellCheck/Bats configuration and existing-agent SSH recovery are documented with
 their limits. Actual Orca-restart local recovery passed; Decision Gate's idle-turn
-button-only continuation remains unsupported. The existing spare-SD installer is
-the next proposed development scope, with no production deployment implied.
+button-only continuation remains unsupported. See current status for the active
+development scope; historical readiness does not authorize production deployment.
 
 > The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
 

@@ -1,0 +1,12 @@
+{
+  "step": 143,
+  "baseline_commit": "4aaa6838f961beb03b3b3fc8eea3d686fab96904",
+  "new_tests": 9,
+  "pinned_interactive_ssh_arguments": true,
+  "pinned_sftp_arguments": true,
+  "explicit_route_and_approval": true,
+  "live_ssh_sftp_session_tested": false,
+  "graphical_file_manager_completed": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

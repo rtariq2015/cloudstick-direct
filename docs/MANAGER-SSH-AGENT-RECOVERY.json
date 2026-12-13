@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-10T17:01:32.387966Z",
+  "status": "RECOVERED_EXISTING_DESKTOP_AGENT",
+  "owner_authorized": true,
+  "historical_reference_commit": "8454e7bd2476fa9015e31ddef70a612770dc3dfa",
+  "diagnosis": {
+    "observed_utc": "2026-12-10T16:48:39.186832+00:00",
+    "inherited": {
+      "present": true,
+      "validated_and_connectable": false,
+      "exists": true,
+      "socket_type": true,
+      "owned": true,
+      "private_parent": true,
+      "connect_errno": 111
+    },
+    "saved": {
+      "present": true,
+      "validated_and_connectable": true
+    },
+    "same_inherited_and_saved": false,
+    "saved_matches_previously_approved_desktop_agent": false,
+    "inherited_matches_previously_approved_desktop_agent": false,
+    "existing_desktop_service_and_socket_active": true,
+    "existing_agent_process_owner_and_executable_verified": true,
+    "desktop_agent": {
+      "present": true,
+      "validated_and_connectable": true
+    },
+    "loaded_public_identities": 5,
+    "independently_matching_existing_public_files": 5,
+    "all_loaded_keys_match_existing_public_files": true,
+    "changes": 0,
+    "remote_connections": 0
+  },
+  "interpretation": "The explicit inherited socket is owned/private but refuses connections (errno111). The saved user-manager socket responds but differs from the previously approved desktop GCR agent. The resolver intentionally prioritizes explicit inherited context and fails closed, so a valid saved value cannot repair a stale inherited value in an already-running process.",
+  "independent_local_agent_verification": "Existing GCR service/socket already active; process UID/executable and socket path matched standard desktop unit and prior approved reference. All five loaded public keys match owned existing laptop public-key files; no private key read or published.",
+  "minimum_correction": "Backed up original saved and caller references privately, then changed only user-manager SSH_AUTH_SOCK to the verified existing desktop agent and explicitly supplied that same reference to the actual Qt child process. Both registered and task readiness report ready with five existing identities.",
+  "actual_result": {
+    "started_utc": "2026-12-10T16:49:53.100533+00:00",
+    "backup_preserved": true,
+    "saved_reference_changed": true,
+    "task_environment_corrected": true,
+    "keys_added_removed_unlocked": false,
+    "services_started_restarted": false,
+    "pi_connections": 0,
+    "registered_readiness": {
+      "identity_count": 5,
+      "source": "user_manager",
+      "status": "ready"
+    },
+    "task_readiness": {
+      "identity_count": 5,
+      "source": "inherited",
+      "status": "ready"
+    },
+    "status": "RECOVERED",
+    "finished_utc": "2026-12-10T16:49:53.191777+00:00"
+  },
+  "attempts": {
+    "correction_used": 1,
+    "maximum": 2,
+    "previous_authorizations_and_counters_preserved": true
+  },
+  "persistent_scope_limit": "A user-manager environment setting is session-scoped; it does not rewrite existing process environments or establish reboot/login persistence. No broader launcher/config/source change implemented.",
+  "independent_causality_review": {
+    "status": "Causality/minimal recovery supported within supplied evidence",
+    "actual_model": "gpt-6.1-sol",
+    "effort": "high",
+    "read_only": true,
+    "finished_utc": "2026-12-10T16:51:04Z",
+    "untriggered_private_helper_finding": "Consumed one-shot recovery helper records mutation success only after readback. A timeout/readback failure could leave uncertain mutation/rollback bookkeeping. That path was not taken: successful write, exact readback and both readiness checks are recorded. Do not reuse it; any future helper must record attempted mutation before effect and stop honestly on uncertain readback. No replay/correction was executed."
+  },
+  "recurrence_prevention": {
+    "proposal": "MANAGER-SSH-AGENT-LAUNCH-PROPOSAL.md",
+    "implemented": false,
+    "separate_approval_required": true
+  },
+  "boundaries": {
+    "new_keys": false,
+    "removed_or_unlocked_keys": false,
+    "service_start_restart": false,
+    "ssh_server_or_global_ssh_config_change": false,
+    "network_change": false,
+    "manager_source_change": false,
+    "pi_change": false
+  },
+  "privacy": "No socket paths, public/private key material, fingerprints, usernames or actual endpoints published.",
+  "final_review": {
+    "status": "THREE_SCOPED_PASS_VERDICTS",
+    "live_evidence_execution_boundary": "PASS scoped",
+    "actual_screenshot_visual_privacy": "PASS scoped",
+    "report_accuracy_public_privacy": "PASS scoped",
+    "finished_utc": "2026-12-10T17:00:05.454020+00:00",
+    "actual_model": "gpt-6.1-sol",
+    "actual_effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "isolated": true,
+    "reviewed_manifest_sha256": "ba00b3ab2204ec3e0c9720a710506e0f1725cd6a8656b5dff98d69466b0cc383",
+    "verified_pins": {
+      "public_paths": 14,
+      "protected_source": 55,
+      "proof_files": 7
+    },
+    "actual_images_personally_viewed": 2,
+    "blocking_findings": 0,
+    "required_corrections": 0,
+    "limits": "Supplied evidence and actual post-exit captures only; reviewer did not reconnect or independently inspect raw private trust/agent material. No broader deployment, compact-layout, permanent-launch, production-security or next-milestone approval."
+  }
+}

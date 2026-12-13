@@ -1,0 +1,4 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; }
+#terminal { box-sizing: border-box; width: 100%; height: 100%; padding: 10px; }
+.xterm { height: 100%; }
+.xterm-viewport { scrollbar-width: thin; }

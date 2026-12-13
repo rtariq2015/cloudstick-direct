@@ -55,7 +55,7 @@ def run(*args, timeout=20, budget=None, rollback=False, minimum_timeout=0):
             args, capture_output=True,
             text=True, timeout=timeout
         )
-        return p.returncode, p.stdout.strip()
+        return p.returncode, p.stdout.removesuffix("\n")
     except (OSError, subprocess.TimeoutExpired):
         return 1, ""
 
@@ -97,6 +97,11 @@ def candidate_uuid(ssid, budget=None):
     if rc:
         return None
 
+    # nmcli -g emits one escaped field. Compare its canonical wire form
+    # without trimming significant spaces or accepting extra fields/rows.
+    if not ssid or "\n" in ssid or "\r" in ssid:
+        return None
+    escaped_ssid = ssid.replace("\\", "\\\\").replace(":", "\\:")
     matches = []
 
     for line in output.splitlines():
@@ -122,7 +127,7 @@ def candidate_uuid(ssid, budget=None):
             "connection", "show", uuid, budget=budget
         )
 
-        if rc1 == rc2 == 0 and name == ssid and auto == "yes":
+        if rc1 == rc2 == 0 and name == escaped_ssid and auto == "yes":
             matches.append(uuid)
 
     return matches[0] if len(matches) == 1 else None

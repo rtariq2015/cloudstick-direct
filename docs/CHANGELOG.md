@@ -1,5 +1,1203 @@
 # Project changelog
 
+## 2026-12-13T18:14:44Z — Preview 13 · stopped backup comparison traced to Manager
+
+A read-only check run by the owner showed that the test Pi runs the cloudstick-installer 0.7.0~rc10 helper. Its sample-check event sequence matches what Preview 13 Manager expects, and its sample path cannot send the "prompt" error. The stopped comparison was therefore a local Manager rejection, and its message is misleading.
+
+The owner ran a coordinator-prepared script in their own terminal with password SSH, pinned to the stored host key and with no sudo. It returned helper hashes, the installed package version and the system log. filen_graphical.py and account_events.py match the local rc10 package (8ffcbc2); privileged_helper.py matches Preview 13. Between rc10 and rc13, only the USB account-error codes differ. The unprivileged log query returned no lines. In qt_accounts.py, any ValueError raised while Manager handles an event (an event out of order, a failed device or route consistency check at the sample-token step, or a closed session) shows the Filen prompt message. The saved sample identifier is valid and bound to CloudStick-Test.
+
+Draft #12 at edecc4d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites; this was read-only analysis.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
+
+Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result.
+
+The coordinator started Verify USB backup once at 17:59:55Z, using the saved sample with USB data unplugged. After the owner entered the Pi administrator password in Manager, Manager showed "Filen asked an unfamiliar question. Sign-in stopped without answering it." In qt_accounts.py, that message appears for any helper event Manager rejects or cannot parse, so the wording does not establish a Filen prompt. No local log identifies the event. The saved sample remains. Website evidence: the coordinator pressed Open website in My website links; Brave contents were not machine-readable, so sign-in rests on the owner's report.
+
+Draft #12 at 517c71f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for these observations.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
+
+The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.
+
+The coordinator launched Manager from its desktop entry and opened Home. The owner was using Manager at the same time and started the check. The coordinator press found no available button and sent nothing, so one check was recorded. Home listed Installation, Website lock, Pi health, USB storage, Tailscale sign-in and Backup service as passed. Diagnostics reported All available checks passed and listed four unavailable or untested checks.
+
+Draft #12 at e5a100f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for this observation.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
+
+The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.
+
+Package cloudstick-installer_0.7.0~rc13_amd64.deb, SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. The owner checked the SHA256 before installing. Package manager reported 0.7.0~rc11 unpacked and 0.7.0~rc13 configured at 2026-12-13T17:53:40Z.
+
+dpkg-query reports install ok installed 0.7.0~rc13 and dpkg --verify reports no differences. The coordinator verifier matched all 241 installed files to the reviewed archive, with root ownership and modes. Eight desktop files changed from Preview 11, and the Pi payload was unchanged. Both saved profiles matched their pre-upgrade hashes, and the recovery directories were retained.
+
+Draft #12 at b90f06d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. The prior independent source review closed at 65b1a00. There were no source changes or additional automated suites for this desktop operation.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T17:12:29Z — Preview 13 · graphical desktop upgrade cancelled by installer
+
+The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.
+
+Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer. The first request was cancelled after five minutes before authentication completed. Package state, file inventory and saved preferences were unchanged and no package operation was pending before a second presentation.
+
+The second graphical request also cancelled after five minutes. Zorin displayed Preview 13 package details. The package database, audit and 241 installed files confirmed Preview 11, with both saved profiles unchanged. No pending package transaction. Preserved the original package and both backups. No further automatic attempts.
+
+Draft #12 at a120f44 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
+
+The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.
+
+Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer.
+
+The installer showed Preparing and the system package service requested local installation authorization. No additional installation or rollback attempt. Profile backups and previous package retained.
+
+Draft #12 at 6f8ceb2 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
+
+Home now shows six timestamped results from one read-only request. Backup, Overview and Diagnostics reuse that reading. Six everyday navigation entries remain. Advanced tools holds the detailed pages and an Updates shortcut. Settings also opens Updates.
+
+The actual Qt controls with a synthetic transport dispatched one request across Home and the detailed views. Cancellation discards late replies. A failed sign-in clears the previous reading. Identity rejection shows Review device even with More options closed. The Pi health fix from Preview 12 is included.
+
+109 distinct tests passed on the final candidate. The 70 interface and account cases used offscreen Qt at 150% with keyboard, small windows and both themes. The combined run emitted existing Qt style initialization warnings. Another 39 covered product pairing, the fresh kit, software updates and recovery. Offline browser smoke passed at two sizes. No new Ruff or Bandit findings.
+
+Ran python -B -m unittest with test_qt_journey, test_qt_fluent, test_qt_manager and test_qt_accounts. Package cases used test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair, test_qt_product_flow and test_qt_updates.
+
+Unpublished cloudstick-installer_0.7.0~rc13_amd64.deb from 65b1a0069676a52ce87a9de935316c17a3bae716, 464000 bytes, SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64. Companion cloudstick-installer_0.7.0~rc13_all.deb SHA256 3ce15465099c55fd38423998c9def52de69875a7912749d2bc51afde94fe4c26. Archive and simulated installed inventory verified 241 files. Eight files differ from Preview 11, with the 47-file Pi payload unchanged. The desktop upgrade simulation added no packages. Private update verification correctly rejected a non-private build output during preparation and passed on the protected copy.
+
+Read-only review of f3bdcf9..9587a92 questioned the identity warning. A rendered test confirmed the existing recovery action. The wording and test were strengthened. Focused follow-up on 9587a92..65b1a00 accepted the change. Draft #12 had no checks or formal reviews at 65b1a00. No CodeRabbit or Pullfrog approval inferred.
+
+Preview 11 remains installed. No new live device or account action.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
+
+Manager now requests the built-in health report instead of opening a USB file named health. Only a successful, bounded JSON reply with the expected integer readings passes. Website password protection, backup activity and file integrity remain separate checks.
+
+The GET handler from the retained fresh setup archive matched the bundled source by SHA256. In an isolated fixture, the earlier request returned 503 with no such file and 200 with a synthetic file. The health query returned its JSON report in both cases. Removing the test share still produced a failure. No Pi software change is required for this correction.
+
+87 focused unittest methods passed. The diagnostics and monitor suites passed 34 cases. Qt journey, checklist, missing report and support preview tests passed 14 at 150% scale. Package pairing, fresh kit, product flow and updater tests passed 39. Combined Qt emitted existing style reinitialization warnings. Offline browser smoke passed at two sizes. Ruff and Bandit added no findings relative to ae2a340.
+
+Ran test_setup_diagnostics and test_system_monitor, test_qt_journey plus selected test_qt_manager and test_qt_fluent cases, then test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair, test_qt_product_flow and test_qt_updates with isolated profiles.
+
+Unpublished cloudstick-installer_0.7.0~rc12_amd64.deb from 325b5b19e91c25d7ce095cb9f721dcb04f0a4252, 462936 bytes, SHA256 9b4f7d72c5508691c9be16c4db2c4d03b0d468ec15c782e0a62bb088a37135af. Companion cloudstick-installer_0.7.0~rc12_all.deb SHA256 00bc1100e4a803026acc065f0031cc37580bc88e06d6fce57dea75c4236419a2. Archive and synthetic installed inventory checks verified 241 files and the unchanged 47-file payload. Desktop simulation selected one package upgrade only.
+
+Independent read-only review accepted ae2a340..325b5b1 for the request, response bounds, handler regression and version bump. Reviewer ran no tests. Draft #12 showed no checks or formal reviews at 325b5b1. No CodeRabbit or Pullfrog approval inferred.
+
+The verified Preview 12 desktop package is ready for a graphical upgrade. Preview 11 remains installed as of report preparation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/325b5b19e91c25d7ce095cb9f721dcb04f0a4252) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
+
+Zorin Software upgraded Manager from Preview 10 to Preview 11 once at 2026-12-13T15:22:03Z. The running Manager window exposed the updated setup guide and website controls. All 241 installed files matched the reviewed package. Saved settings, device records and recovery folders were preserved.
+
+Installed cloudstick-installer_0.7.0~rc11_amd64.deb on an existing Zorin OS 18.2 desktop. SHA256 d8ad6d8d373ae0a880ff09d0ca2f16a4cf81d0bfc81750af332affb87b64b487, source 933071b9e2397f15fda824631c7d528c218fa195. The local package passed archive, ownership, mode and inventory checks. dpkg recorded one upgrade. Both dpkg --audit and dpkg -V for the package were clean. The installed runtime check and both menu launchers passed. Desktop entry validation flagged possible duplicate menu categories.
+
+Verified both profile backups before the update. The primary registry file hash changed after installation. SQLite integrity and full schema and data comparisons matched the pre-upgrade backup in both profiles. Other tracked preferences matched byte for byte. The desktop window exposed My website links, More options and the new step counter. No new automated suite run for this installation report.
+
+Draft #12 at 169c878 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Earlier focused independent reviews accepted 7a9816c and 933071b. No application change or new independent review for this installation report.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
+
+Built an updated Preview 11 candidate from 933071b. Setup uses eight steps with card tasks grouped under step one. Larger text, clearer password prompts and a simpler Home screen lead to USB files, backup and website links. No installation or live Pi test.
+
+Home and setup share My website links. Open website checks the selected device and its password prompt over a temporary local connection. The computer-only link closes on device change, exit or expiry. Private and public access remain separate. The new button does not enable public access. The sign-in prompt identifies the Pi password and keeps the existing timeout, masking and cancellation behavior.
+
+Across this increment 223 distinct focused methods passed after targeted corrections. The first 186 Qt cases included one missing shortcut. All 11 journey tests passed after restoring it. All 8 prompt tests passed. All 7 website methods passed across runs, including 4 real OpenSSH client cases against an isolated loopback fixture with synthetic identities. The card UI follow-up passed 58 tests. The final package run passed 22 tests. Overlapping methods counted once. Offline browser smoke passed at two sizes. Changed Python files added no Ruff or Bandit findings against 9bc4e4d.
+
+Isolated unittest modules included test_qt_journey, test_qt_fluent, test_qt_manager, test_qt_sd_installation, test_qt_accounts, test_qt_updates, test_qt_files and test_qt_installation with offscreen software rendering at 150%. Prompt cases ran on disposable Xvfb. Website cases used test_local_website. Final pair used test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair and test_qt_product_flow. These runs overlap and do not constitute one full rerun on the final commit.
+
+The shortcut correction retained the prior acceptance assertion. After the first successful website run, a test-only path change triggered the dedicated trust check. A disposable directory with the required prefix passed that unit case again. Trust checks remained intact. Combined Qt suites logged style reinitialization warnings.
+
+Unpublished 0.7.0~rc11 build. cloudstick-installer_0.7.0~rc11_amd64.deb is 462668 bytes, SHA256 d8ad6d8d373ae0a880ff09d0ca2f16a4cf81d0bfc81750af332affb87b64b487. Companion cloudstick-installer_0.7.0~rc11_all.deb SHA256 58b3681720ba642780f8d209a1867974493c63fab708d6ff5cf050150fa61591. Checks confirmed source manifests, permissions, 241 files, unchanged 47-file payload, synthetic fresh-kit pairing and rejection of altered inventory, launcher, app and architecture. Cached metadata covered 20 desktop dependencies. Zorin may require python3-tk, libxcb-cursor0 and libxcb-xinerama0 from its repositories.
+
+Independent read-only reviews accepted 9bc4e4d..7a9816c for website isolation, lifecycle and accessibility and 7a9816c..933071b for card instructions, progress and the regression test. Reviewers ran no tests. Draft #12 had no reported checks or formal reviews at 933071b. No CodeRabbit or Pullfrog approval claimed.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
+
+Built 0.7.0-preview.11 (0.7.0~rc11) from bbcf31d. Manager can continue in the installation window through startup, pairing, optional accounts, USB verification and an access summary. Home offers device-specific progress, website links and optional quiet checks with key sign-in. Candidate only. No live installation or device changes.
+
+Qt Installation, Home, enrollment, Accounts, Backup and the checklist now share the selected device. The card helper can retain the OS public identity and local name with a verified preparation. The name only suggests an address. Sign-in checks the pinned key. The optional existing-key test saves the choice after successful authentication. Automatic status stops after two consecutive misses. Private and public addresses are distinguished and expire. The new Pi account helper distinguishes unconfirmed USB disconnection from unavailable protected storage. All storage guards remain in force.
+
+At bbcf31d, 103/103 focused methods passed with the paired build and synthetic Qt at 150% scaling. Earlier 7fd1f7c regression run passed 160/161 with one root-only native test skipped. Additional focused coverage passed 64/64 plus 2/2 SD properties. Across these overlapping runs, 252 distinct methods passed and one was skipped. Offline browser smoke passed two viewport sizes. No new Ruff or Bandit findings in the comparison after test cleanup. These results do not qualify a real desktop, account, card, update or Pi.
+
+Isolated Qt runtime with temporary profiles, offscreen software rendering, disposable package roots and QT_SCALE_FACTOR=1.5. Final command `python -B -m unittest -v test_qt_journey test_qt_fluent test_qt_accounts test_graphical_backup test_qt_product_flow test_sd_product_bundle test_sd_fresh_kit test_desktop_pair test_qt_updates`. Earlier runs also covered test_qt_manager, test_qt_sd_installation, test_sd_install, test_sd_firstboot, test_filen_activate, test_ssh_connection, test_setup_diagnostics, TerminalPromptTests and test_sd_properties.
+
+The initial run exposed an absent optional key directory, a Qt signal emission error, a legacy navigation regression and incorrect offscreen pixel scaling in the test. All were corrected. Combined test classes still log repeated Qt style initialization warnings. The first installed-tree fixture was correctly rejected for group-writable directories. A private fixture passed on the second attempt without changing verification rules.
+
+The candidate desktop package cloudstick-installer_0.7.0~rc11_amd64.deb is 459848 bytes, SHA256 83317469c2d318f63cb4f6c652a50d4872946c4a21417eea9867fec4d1428f2b. Companion cloudstick-installer_0.7.0~rc11_all.deb SHA256 1a3ee2854351adc3991d0709a585ddb579315e5cb997fbd38b86c1127537a117. Packaging verified the 240-file inventory, permissions and unchanged 47-file payload. Simulated installed-tree checks admitted the matching fresh kit and rejected altered package records, launcher, app and architecture. Checked 20 desktop dependencies against cached metadata. The Zorin image may need python3-tk, libxcb-cursor0 and libxcb-xinerama0 from its repositories.
+
+Read-only independent review accepted 6cc0c89..7fd1f7c and then 7fd1f7c..bbcf31d. Reviewers ran no tests. Draft #12 showed no checks or formal reviews at bbcf31d. CodeRabbit previously skipped this draft. Pullfrog was not invoked.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/bbcf31d70ad39598fb2a942066e45851565ba2ec) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T13:44:30Z — Preview 11 proposal · one setup window and website links
+
+Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.
+
+Planning only. Read the installation, checklist, discovery, authentication, dashboard and website controls at a81b07a. No new application tests or independent review. Draft #12 had no checks or formal reviews at that head. CodeRabbit previously skipped the draft. Pullfrog was not invoked.
+
+[Planning baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a81b07a9ed6c442b8f0b92af53de11457f39ede6) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T13:35:32Z — Preview 10 · USB sample matched on phone, graphical verification blocked
+
+One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.
+
+On 2026-12-13 Manager created one 57-byte sample through the mounted 16 GiB USB gadget, using the Backup page and the native folder picker. The host readback matched the generated bytes at 13:27 UTC. Zorin Files ejected the drive and the mount disappeared at 13:28 UTC. The laptop observed disconnection at 13:29 UTC. No direct write to the protected Pi source or manual cloud upload was used. The guided check initiated at 13:31 UTC returned a general prerequisite warning despite confirmed host ejection and disconnection. Earlier diagnostics predate this test. No additional write or automatic retry followed.
+
+Documentation only. The application review covered 8ffcbc2. No new automated tests. Draft #12 at f0bf5ae showed no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T13:17:10Z — Preview 10 · pairing, local installation and guided accounts verified
+
+Manager paired the new installation with the public key previously obtained from the designated physical card. A separate local device was saved after successful sign-in. A private profile backup was verified and the previous saved identities were preserved. The graphical diagnostic snapshot at 2026-12-13T13:07:10Z recorded local installation completion and the expected 0.7.0~rc10 runtime.
+
+One explicitly approved graphical connection and one built-in read-only diagnostic check. The protected setup receipt, website authentication challenge and protected read-only USB mount passed. The service for automatic uploads was absent and Tailscale required sign-in at that observation. The website returned HTTP 401 as expected. No website login, USB file transfer, cloud copy verification or remote route acceptance was inferred. No repeated connection for a completed boot. No new code or automated tests.
+
+At 13:12 UTC the approved private workflow reported Tailscale running on the computer and confirmed the selected Pi online after the official browser handoff. This is a later result than the initial diagnostic snapshot. A private-route connection from the laptop remains untested. The workflow did not enable public access.
+
+At 13:16 UTC the guided sign-in with MFA reached account and folder review on the selected test Pi. The coordinator stopped at the enable control. The owner proceeded in Manager. The subsequent result confirmed automatic startup and service operation with a final account and folder check. No file transfer was tested.
+
+No code change. Independent source review covered 8ffcbc2. Draft #12 at 058c355 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T13:02:35Z — Preview 10 · first power-on reported, verification pending
+
+The owner reported starting the test Pi with the prepared card. Manager previously confirmed offline preparation and safe unmount. Startup and local installation remain unverified. The public identity saved from the physical card is available for the proposed pairing.
+
+Keep the original device identity intact. A power-on report cannot establish that setup completed. No remote check, restart, enrollment or account action was performed in this preparation step.
+
+No source change or new tests. Independent review of the application covered 8ffcbc2. Draft #12 showed no checks or formal reviews at 3f88bd3. CodeRabbit previously skipped draft review. Pullfrog was not invoked.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
+
+At 12:57 UTC on 2026-12-13 the installed Manager showed step 5 with a successful offline preparation receipt for the designated fresh test card. The subsequent graphical result confirmed verified unmount. The user completed the flow on the laptop. The coordinator observed the results without invoking the write or eject actions.
+
+The retained Qt receipt matched the reviewed fresh1 release checksum, the designated card selection and the newest saved plan digest. The earlier completed record matched its recovery copy. Both records remain in the same history. Manager first displayed Awaiting your confirmation and then Verified unmounted. This was a physical desktop observation. No raw device information was exported. No code changes or new automated tests.
+
+Draft #12 at 7700552 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. Independent review of b7b66f3..8ffcbc2 covered the source change only. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
+
+At 12:54 UTC on 2026-12-13 the installed Preview 10 Manager was already on Personalize CloudStick. Its selected target matched the previously designated test card and current disk and partition metadata. The readiness result passed. No repeat inspection or preparation was started.
+
+Read-only observation with owner consent. A prior administrator inspection was authorized at 12:52:56 UTC. The application showed successful readiness and two first-boot dependencies. The coordinator verified the installed package with dpkg -V, checked the retained Qt result and compared the selected target using the existing sd_target metadata reader. No credentials collected. No new application tests or source edits.
+
+Draft #12 at 2bcfef1 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. The independent review accepted b7b66f3..8ffcbc2 for the application change only. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
+
+Zorin Software upgraded Preview 9 to Preview 10 once at 2026-12-13T12:49:20Z. All 238 installed files and both saved profiles verified. The installed Manager accepted the matching fresh setup folder on the regular desktop and reached Find SD cards. Card discovery was not started by the coordinator.
+
+The installed cloudstick-installer_0.7.0~rc10_amd64.deb has archive SHA-256 e9e44d797ffaee7b4c3d374894f4d440deb0bcacb3c00c075d179b259e184c3a and source 8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5. PackageKit reported a successful local installation. The installed version, inventory, hashes, permissions, recovery directories and saved profiles were checked. The previous card record remained byte-for-byte identical after folder selection.
+
+dpkg --audit, dpkg -V cloudstick-installer and cloudstick-manager --check-runtime passed. The graphical picker opened the matching local folder. The running Manager displayed the verification result and enabled Find SD cards at step 2. The earlier 71 isolated passes remain separate. No application code changed.
+
+Draft #12 showed no checks or formal reviews at c4ba11f. CodeRabbit previously skipped the draft. Pullfrog was not invoked. The independent review accepted b7b66f3..8ffcbc2 for the application change. This report does not extend that review to hardware. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
+
+Preview 9 blocked a fresh setup when the profile contained a successful card preparation. Preview 10 adds Set up another card after explicit confirmation that the earlier card is safely separate. Opening the new workflow preserves the previous record. New card inspection and both approvals are still required. Preview 9 remains installed.
+
+Local cloudstick-installer_0.7.0~rc10_amd64.deb SHA-256 e9e44d797ffaee7b4c3d374894f4d440deb0bcacb3c00c075d179b259e184c3a and matching all helper ac4d2d89de95ed5a303456f05021f6580cbaaa88d8db9434e636d7cf9be15ed6 embed 8ffcbc2. The separate fresh1 core remains pinned to 9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b. The desktop payload remains frozen. A bounded history keeps earlier records in the same protected preference file. Locked readback prevents a second window from replacing a changed claim. Invalid, incomplete and uncertain records remain blocked.
+
+python -m unittest across test_qt_sd_installation, test_qt_product_flow, test_desktop_update, test_sd_fresh_kit, test_sd_product_bundle, test_desktop_pair and test_sd_properties passed 71 distinct selected methods. One initial preflight lacked its package fixture and passed on its only rerun after the build. verify_deb.py --build-desktop, build_deb.sh, build_product_release.py and sha256sum -c passed. Extracted-file simulation checked 238 files, 47 frozen payload files, both packages, the fresh folder and rejection of four inventory alterations. Offline browser smoke passed at two widths. Extracted Qt in a disposable X11 session at 720 × 600 logical pixels and 150% scale passed mouse, Escape, keyboard, confirmation reset and unchanged history through availability of the folder picker. Session bus and shutdown binding warnings were observed.
+
+Fixed read-only independent review 1/2 accepted b7b66f3..8ffcbc2 for safe additional-card setup, concurrency, history, QML and tests. The reviewer did not run tests. Draft #12 showed no checks or formal reviews at 8ffcbc2. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T12:18:17Z — Preview 9 · graphical desktop upgrade verified
+
+Zorin Software completed one authorized upgrade from Preview 8 to 0.7.0~rc9 amd64 at 2026-12-13T12:14:49Z. The installed inventory matched all 238 files from 372feed. Both saved profiles and their recovery directories verified. The installed Manager accepted the fresh setup folder in an isolated graphical test.
+
+The graphical installer used cloudstick-installer_0.7.0~rc9_amd64.deb with SHA-256 a24772c47a45d87f8c5a0d01fc89ff7c79cd9d360ee018c296357ff9b8f5dee2. A desktop session crash interrupted package viewing before installation. Reconciliation confirmed an intact prior installation and saved backups. The package page was reopened after sign-in. PackageKit and dpkg confirmed one completed installation. The original installer and recovery copies remain available.
+
+Local archive and inventory verification, dpkg --audit, dpkg -V and cloudstick-manager --check-runtime passed. Desktop entry validation produced category hints. One installed Qt integration path used a disposable profile and X11 display. The test clicked Installation and Choose setup folder, selected a copy of the actual kit through the graphical picker and verified the matching account software and fresh1 core. It stopped at Find SD cards without selecting media. A coordinate error in the first test harness was corrected on attempt two. Session bus and shutdown binding warnings were observed. Prior 185 passes and one native skip remain separate.
+
+Draft PR #12 at 3ea87e5 had no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. The earlier independent source review covered fabcb92..372feed only. This is a reporting update with no application changes, merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
+
+Two owner-approved read-only checks completed at 2026-12-13T11:22:29Z. The public pairing file passed local validation and the installed Preview 8 protected inspection returned SD_TARGET_READY. No enrollment, installation, card preparation, Pi boot or login was performed by the coordinator.
+
+The checks used Manager’s physical-media identity validation and the installed sd-inspect handler with graphical administrator authentication. The full setup screens and Preview 9 installation remain untested on physical hardware. Pending packages require a working network during native first boot. Existing trust records were preserved. There is no network identity or service health verdict from these offline checks.
+
+Rechecked the local qualification kit with sha256sum, verified all 238 installed desktop files and both desktop archives with their distinct inventories, and simulated a single package upgrade using apt-get -s. No package was installed. No source change or additional test suite. Prior evidence at 372feed with the test fixture correction in 7ff0806 remains 185 passes and one native skip.
+
+At 9455ff7 draft PR #12 showed no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. Independent static review covered fabcb92..372feed only. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
+
+Built cloudstick-installer_0.7.0~rc9_amd64.deb from 372feede98ef7255195f002eebcedfb088b2d798 with SHA-256 a24772c47a45d87f8c5a0d01fc89ff7c79cd9d360ee018c296357ff9b8f5dee2. Choose setup folder verifies a matching account package and a separately pinned repaired Pi core. An undersized card gets first-start guidance before administrator inspection. The working desktop remains on Preview 8. All 15 physical cases remain unqualified.
+
+The companion cloudstick-installer_0.7.0~rc9_all.deb has SHA-256 e0e58ffc7d3bd492408bfb4a6a0b143a72a7d295d0ca095985f5a352d6842d83. The separate fresh-only core 0.6.0+candidate3.fresh1 has SHA-256 9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b. Its 157 files match 2db303a except the payload manifest and three Guardian and Wi-Fi files from 39471b7. The ordinary online release and helper template inventory retain the old core. The protected plan requires a fresh destination, paired account software, the two consents and saved one-use records. Native installation must still establish active-file integrity after account runtime handoff.
+
+Verified desktop and helper archives, 238 desktop files, 20 dependency names and exact core bytes. The extracted desktop with a temporary dpkg database accepted the kit and rejected altered path lists, launchers, application files and architecture. All files on a separate qualification ISO matched the local folder on readback. The offline guest launcher was syntax checked only. The guest was not launched.
+
+185 of 186 distinct isolated methods passed across focused runs. One native root and ARM test stayed skipped. The first release fixture omitted its required newline. Only that fixture changed in 7ff0806 and the affected method passed on attempt two. Qt offscreen used 150% scaling and logged a shared-process style warning. Browser smoke passed at 1440 and 390 pixels after selecting the existing matching browser cache on the second launch. Ruff reported 47 findings and Bandit reported 21 low findings with no scan errors across the changed Python paths at 372feed.
+
+Local commands used build_fresh_core.py, verify_deb.py --build-desktop, build_deb.sh, build_product_release.py, sha256sum -c, isoinfo and python -m unittest. Coverage comprised SD staging, first boot, target and image guards, pairing, diagnostics, admission, Qt installation, product flow, fresh kit, desktop pair, update and relaunch recovery, selected accounts, routes, Wi-Fi, Guardian, transfers, layout, and SD properties. The local test list, sample files and 15-case checklist remain separate from the repository.
+
+Fixed read-only independent review 1/2 accepted fabcb92..372feed for kit admission, boot readback, existing installations, consent and replay protection. The later test-only fixture correction was outside review. No hardware acceptance. At 7ff0806 draft #12 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Fixture](https://github.com/rtariq2015/cloudstick-direct/commit/7ff0806d12629a7be305afd2738face63fd6c864) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
+
+The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained.
+
+At 03:42 UTC the single graphical administrator handoff completed successfully. The package SHA-256 was 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. The package solver proposed only this upgrade. dpkg-query, dpkg --audit, dpkg -V, independent file content and mode checks, desktop-file-validate, both menu lookups and cloudstick-manager --check-runtime passed. The installed Manager opened and closed at 100% and reopened and closed at 150% in Xvfb with a disposable profile. Desktop validation reported a menu category hint. Theme notifications were unavailable in the isolated session.
+
+Independent review covered ed2f463. Draft #12 had no reported checks or formal reviews at ef196fc. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
+
+Owner accepted all eight audit fixes. Built cloudstick-installer_0.7.0~rc8_amd64.deb from ed2f4637519a73d12457167fee74d7fa7c16a369 for 0.7.0-preview.8. The unreleased archive has 451,252 bytes and SHA-256 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. Verified 238 files, 47 unchanged original templates, exact control fields and 20 distinct dependency names. A disposable Zorin OS 18.2 Core VM booted to the welcome screen with networking disabled and was shut down.
+
+The legacy product manifest retains the all helper and pinned Pi core. The new client also requires desktop.manifest.json for releases after Preview 7. It binds both identities to approval, requires a matching source and version, checks desktop controls separately and verifies the prior package against the installed architecture, inventory and launchers. Signed and Pi admission remain all-only. An existing Preview 7 client still selects the legacy component. No package was installed in this work.
+
+Offline product resolution and private staging used the two actual archives. A temporary user-owned extracted tree, generated dpkg database and real dpkg-query passed verification. The checks rejected changes to the path list, app files, launcher and architecture. Archive tests rejected changed controls and hooks. apt-get --simulate with an empty status file resolved the desktop dependencies. Native installed-file verification remains an I02 gate.
+
+77 distinct unittest methods passed across focused runs. Package and admission suites passed 39 of 40 initially. The invalid postinst fixture needed an executable mode to reach the verifier. That method passed on its second attempt at the corrected test source. All 31 update and recovery checks and six runtime and layout checks passed, including the 14 requested recovery methods within the 31. Qt offscreen used 150% and reported a shared-process style warning. Read-only Ruff reported 41 findings including new style suggestions. Bandit reported 12 low subprocess/import findings and no scan errors.
+
+Local validation used verify_deb.py --build-desktop, build_deb.sh, build_product_release.py, sha256sum -c and python -m unittest with test_desktop_pair, test_product_release, test_release_checksum, test_release_auth, test_sd_installer_package, test_desktop_update, test_qt_updates, test_qt_product_flow, test_desktop_runtime and four selected test_qt_manager methods. The artifacts and detailed checklist stay local.
+
+Fixed read-only Sol high review 1/2 accepted dc3771b..ed2f463 for package selection, manifest and archive verification, prior and new identity, recovery and separation from signed/Pi actions. The later one-line test fixture mode correction was outside this review. At cdd560b draft PR #12 reported no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Fixture correction](https://github.com/rtariq2015/cloudstick-direct/commit/cdd560b54f66490e95c4cbea47a6f7a1f54872a0) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
+
+The authorized manual upgrade to cloudstick-installer 0.7.0~rc7+local.5db0393 (all) completed once. All 238 installed files matched the package. Saved preferences and recovery directories passed verification in both profiles. The installed Manager opened, closed and reopened in an isolated graphical session.
+
+At 03:04 UTC on 2026-12-13, package verification checked the embedded source, content, ownership and modes against SHA-256 53e64fe9d9b3b5e222612aa5cc6cf719383b07075cf5145f0dbf7a89e2700137. The previous 230-file Preview 7 archive remains available. The frozen Pi payload matched. Checks included dpkg-query, dpkg --audit, dpkg -V, desktop-file-validate and cloudstick-manager --check-runtime. The desktop validator suggested simplifying menu categories. Five installed-code Qt tests passed with a synthetic profile at 150%. Qt reported a style initialization warning when combining the test suites.
+
+At 03:07 UTC, GIO resolved Manager and Setup to their expected commands without a terminal. The Manager command produced a visible 1280 × 900 window at 100% and reopened at 1920 × 1350 at 150% in Xvfb. Both windows handled normal close requests and exited successfully. The temporary profile had automatic checks off. The isolated display lacked desktop theme notifications. Neither a physical menu click nor the full first-run flow was tested.
+
+Independent source review covers application changes through 5db0393. At 9c092a3 draft PR #12 reported no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. This record changes documentation only. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/9c092a3344d91d98cb1dfb22301613690414d1f4) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
+
+Z18-Q1 A01 passed for the offline desktop archive. The clean checkout at 5db0393113e32873b88772804c247c972fc23903 produced cloudstick-installer_0.7.0~rc7_amd64.deb (449996 bytes, SHA-256 562e4fd27c0289b0a22096846d264724e0083dc9522b8ac0dfdeea9de24c99a3). The native control fields declare amd64 and desktop dependencies. The shared helper inventory retains its all designation. The desktop verifier and independent archive readback matched the source identity, 238 files and 47 frozen templates. The previous 2ba8efa1 archive was confirmed to be the all package.
+
+The separate existing-laptop candidate uses the installed Qt runtime and local version 0.7.0~rc7+local.5db0393 from a4b458f. Its application sources match 5db0393. Preview 7 recovery bytes and both profile backups were verified. The desktop administrator handoff was started. The last package readback still identified published Preview 7. No installation success is claimed.
+
+Prior independent reviews cover the application changes through 5db0393 only. This reporting update changes no application source. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T01:16:20Z — Audit b8f25df · Bounded SSH and Accounts deadlines (F7–F8)
+
+All eight audit findings are repaired in source. SSH responses now share a streaming limit across both output channels. Website restart and package handoff report uncertain effects without replay. Accounts times out during preparation or queued output and rejects late approvals. Automatic key checks use the selected agent. Offscreen Manager can retry a failed verified launch and close normally. 311 distinct passing unittest cases across the increments. Five earlier opt-in skips passed separately. Offline Chromium desktop and mobile passed. The isolated Debian test build verified all 238 files and 47 original inert payloads. No installation. Sol high independent static review accepted ea7a435..5db0393 including F7–F8, scoped agent use and the Qt launch/close test. Earlier reviewed source increments c9981eb and 39471b7 remain separately recorded. [Source 5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393113e32873b88772804c247c972fc23903) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+### Repair evidence for b8f25df
+
+Manager source remained at the audited commit before repairs. Independent read-only reviews accepted the three deltas at [c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981eb), [39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b7) and [5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393). Reviewers did not run the tests. These are local results, with no changes to Preview 7, installed software, real accounts, Pi, media or public services.
+
+| Finding | Passing regression methods | What the fixtures established |
+|---|---|---|
+| F1 | `test_graphical_backup.TrustedServiceTests.test_trusted_runtime_states_and_replaced_unit`, `test_graphical_backup.JourneyTests.test_failed_service_check_pause_renew_and_restart`, `test_graphical_backup.JourneyTests.test_repair_requires_consent_stable_state_and_verified_stop`, `test_graphical_backup.JourneyTests.test_repair_pause_offline_or_decline_restart`, `test_qt_accounts.AccountTests.test_failed_backup_pause_and_restart_buttons` | Failed with either startup setting and stopped states can be diagnosed. Reject changed units and overrides. Verify pause, renew the bound account, require separate restart consent and read back startup. |
+| F2 | `test_qt_accounts.AccountTests.test_automatic_status_accounts_home_files_and_return_local`, `test_qt_accounts.AccountTests.test_automatic_rejection_and_changed_route_never_dispatch`, `test_bounded_ssh.OutputContracts.test_automatic_agent_is_scoped_to_pinned_probe` | Local unavailable → Tailscale across Status, Accounts and Home Files → local again. Authentication and identity rejection stop fallback. A changed saved route blocks dispatch. |
+| F3 | `test_qt_updates.UpdateTests.test_verified_relaunch_retry_safe_close_and_one_archive`, `test_qt_updates.UpdateTests.test_archive_failure_before_and_after_rename`, `test_qt_manager.QtManagerTests.test_verified_launch_failure_can_retry_and_close_window` | Repeated launch failures, interrupted archive and sync, one archive, successful retry, working Retry launch button and normal window close. |
+| F4 | `test_wifi_selection.WifiSelection.test_escaped_saved_ssid_to_controller`, `test_wifi_selection.WifiSelection.test_malformed_escapes_and_multiple_fields` | Plain, colon, backslash, mixed and spaced SSIDs match the saved profile. Malformed fields do not match. |
+| F5 | `test_wifi_selection.WifiSelection.test_guardian_recovery_dispatch_exact_enabled_value`, `test_sd_installer_package.SDAdmissionPackagingTests.test_guardian_edits_do_not_change_any_admitted_core_template` | Only the exact enabled value requests apply. Missing, zero and malformed settings retain observation. All original payload hashes and modes plus the original manifest remain pinned in the Manager package. |
+| F6 | `test_graphical_backup.JourneyTests.test_destination_plan_service_wire_and_existing_backup`, `test_graphical_backup.JourneyTests.test_invalid_saved_destination_stops_before_probe`, `test_qt_accounts.AccountTests.test_long_saved_folder_fragmented_terminal_frame` | 325 and 520 characters survive the plan, service and serialized envelope. Reject 521 characters or nine levels. Qt consumes a fragmented maximum-length terminal frame. |
+| F7 | `test_bounded_ssh.OutputContracts.test_each_budget_combined_pipes_oversize_and_owned_cleanup`, `test_bounded_ssh.OutputContracts.test_transfer_streams_open_file_and_timeout_is_unknown`, `test_bounded_ssh.OutputContracts.test_cancel_during_password_collection_reaps_process` | Disposable children exceeded each combined limit by one byte on stdout, stderr and split output. Limits for identity, compatibility, website restart and transfer are 8, 16, 2 and 8 KiB. Clean up the owned process, stream file input, never retry uncertain writes. |
+| F8 | `test_qt_accounts.AccountTests.test_deadline_with_queued_noise_and_late_result`, `test_qt_accounts.AccountTests.test_deadline_at_prompt_blocks_late_approval`, `test_qt_accounts.AccountTests.test_preparation_timeout_cancel_and_late_worker_isolation` | At 900 seconds queued frames cannot bypass timeout. Late approval and preparation results cannot launch an operation. Unknown outcomes remain visible. |
+
+Method names above are grouped by module. Counts below deduplicate repeated runs of the same methods across commits. They are not a single rerun at the last commit.
+
+| Local unittest selection | Passed |
+|---|---:|
+| `test_installation_plan`, `test_graphical_backup`, `test_qt_accounts`, `test_connection_routes`, `test_qt_updates`, `test_qt_files` | 15 + 28 + 20 + 15 + 17 + 34 = 129 |
+| `test_wifi_selection`, `test_wifi_budget`, `test_provenance`, `test_installer_stage`, `test_sd_installer_package`, `test_unified_package`, `test_simple_installer_package` | 7 + 17 + 1 + 3 + 5 + 21 + 7 = 61 |
+| `test_bounded_ssh`, `test_ssh_connection`, `test_compatibility`, `test_service_control`, `test_package_transfer`, `test_password_login`, `test_device_integration.BackendIntegrationTests`, `test_system_monitor` (includes a local read-only probe) | 4 + 15 + 16 + 11 + 18 + 21 + 5 + 21 = 111 |
+| Five Qt Manager cases for launch retry and close, stale selection, cancellation on close, reviewed website restart and six window sizes in both themes. Three virtual SFTP cases for USB source changes, hash readback and destination protection. Two actual disposable package cases for changed-byte rejection and exact native admission. | 5 + 3 + 2 = 10 |
+
+Qt ran offscreen with software rendering at 150%. The offline `tools/dev/browser_smoke.py` check passed at 1440×1000 and 390×844. The versioned source still identifies Preview 7. The disposable build for 5db0393 had SHA-256 `2ba8efa1797e003e72740dc5ae0701d4d4de799d2c50b5884718f45ef07d08c9`. It was never installed or released. Other test builds can have different archive hashes.
+
+The next qualification requires a clean supported Zorin OS 18 desktop, a designated test CloudStick with a verified recovery plan and separate authorization. Check application-menu launch, actual installer and relaunch, route loss and return, trusted service failure, expired sign-in, MFA, pause and approved restart. Qualify the revised Guardian on a new Pi core with real NetworkManager escaping and recovery settings. Safely eject a synthetic USB-host sample, match it on the protected source, compare the downloaded cloud copy and verify a Manager download. Keep the working device and real data out of these tests.
+
+## 2026-12-13T01:11:49Z — Audit b8f25df · Wi-Fi, Guardian and Filen folders (F4–F6)
+
+Guardian development source matches escaped saved Wi-Fi names and runs observation only unless recovery is explicitly enabled. The Manager package still carries all 47 original inert payloads from the admitted core. The Filen plan, service and graphical events now support the same eight-component destination through 520 characters. Isolated unittest test_wifi_selection test_wifi_budget test_provenance test_installer_stage test_sd_installer_package test_unified_package test_simple_installer_package (56 passed, 5 opt-in skips) and test_installation_plan test_graphical_backup test_qt_accounts (60 passed). Updated three stale package fixtures. No live network or account. Sol high read-only review accepted 39471b7 for F4–F6 including the pinned packaging boundary. Static only. [Source 39471b7](https://github.com/rtariq2015/cloudstick-direct/commit/39471b72305d52c5d147c635c8a30fa3f4c8c52f) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T01:07:37Z — Audit b8f25df · Filen recovery, Automatic routing and desktop relaunch (F1–F3)
+
+A trusted failed backup can be paused and checked before bound sign-in renewal and a separate restart decision. Dual-route Automatic runs a pinned read-only preflight for Accounts and Files, including Home. After a verified update, a failed launch can be retried or Manager closed without repeating installation or archiving twice. Isolated unittest test_graphical_backup test_qt_accounts test_connection_routes (57), test_qt_files (34), test_qt_updates (17), Qt offscreen 150%. All 108 passed after fixture corrections. Sol high read-only review accepted c9981eb for F1–F3. Static review only. [Source c9981eb](https://github.com/rtariq2015/cloudstick-direct/commit/c9981ebc9edbca799e462c88654ad05b1579cf26) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T00:39:10Z — Phase 5 · Supported settings and maintenance
+
+Settings links the selected CloudStick to its friendly name, connection preferences, Filen controls, private access, optional website and download folder. Manager update recovery preserves checklist and test progress. First-time public website configuration distinguishes device recovery archives from native Filen cloud backup on the exact admitted template. 31 update, recovery and website tests passed with one conditional skip subsequently run against a local helper. Five Qt settings and workflow checks passed with style-order warnings. Four targeted artifact and sample checks passed including the earlier skip. Three corrective sample tests and both final archive admission checks passed. Offline browser checks passed at 1440×1000 and 390×844. Separate desktop and helper builds verified 237 files each, all 47 original payloads and import checks. Five desktop pages loaded without WebEngine. Ruff reported 46 findings and Bandit 12 low. Independent review of 0d093af found a stale sample reference on a preference failure. The reviewer accepted the fix in ad8789a. No device acceptance. [Source ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T00:32:19Z — Phase 4 · First launch and guided setup
+
+Home now separates preparation from existing-device connection, prioritizes everyday actions and retains device-specific checklist evidence. The desktop Debian build offers graphical, opt-in setup of pinned Qt and transfer components. Existing Pi card checks and recovery guards remain in force. Six runtime and Home tests, eight Fluent and SD checks, 15 update checks and two checklist regressions passed. One opt-in test was initially skipped. In Xvfb its first run stopped at a shared-write test ancestor, then passed under private temporary storage with a disposable local SSH server. Qt emitted a style-order warning. The desktop build for e927886 verified 236 files and 47 original payloads. A fresh isolated Python process loaded nine pinned cached components and opened five pages without WebEngine. Ruff reported 24 findings and Bandit 11 low. Existing package hash, license and prior OSV evidence reused. No new dependency download. Independent review of c062e8b found receipt precedence and lost sample evidence. The reviewer accepted both corrections on e927886. [Source e927886](https://github.com/rtariq2015/cloudstick-direct/commit/e927886189855d60152273a1938a9a3dcc913e41) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T00:25:07Z — Phase 3 · Everyday files and backup checks
+
+Open USB files checks the read-only FAT mount and uses the existing verified download engine with a remembered folder picker. Advanced file tools remain available. Backup distinguishes service and cloud checks from a host-written sample compared against both the protected source and a fresh Filen download. 48 synthetic account and UI checks passed, with one Qt style-order warning. The first transfer group passed three checks including disposable SFTP and hit an unsafe shared-write test directory. With private test permissions the failed case and 27 related checks passed. Ruff reported 45 findings, Bandit 23 low and two medium. Unchanged website smoke reused. Fixed independent review accepted 1ae370f for mount checks, Files actions and backup verification. Static review only. [Source 1ae370f](https://github.com/rtariq2015/cloudstick-direct/commit/1ae370f1d1206ce5ff4c46be37dbcef784eb1add) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T00:18:26Z — Phase 2 · Discovery and pairing
+
+Manager can import a trusted Ed25519 public file, remember a device and sign-in preferences across pages and reopen, save a private-only route and search bounded local service advertisements alongside recent neighbors. New first-boot code can export the distinct OS host public key on the trusted boot card. 87 route, discovery, enrollment and registry tests passed. Pairing and card suites passed 41 with one skip. Nine focused Qt passes and three Files passes included explicit device selection and fixes to stale fixture assumptions. Rechecked the local domain filter. Browser smoke reused for unchanged web assets. Ruff reported 64 findings, Bandit 14 low and two medium in test or existing temporary-path code. Independent review of 1ae0ed0 raised multi-link browsing. The installed tool lacks an interface switch. The reviewer accepted the local-domain restriction and scope disclosure in 303d562. [Source 303d562](https://github.com/rtariq2015/cloudstick-direct/commit/303d5629180cc891b769b7521d4517b5f1f66f05) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
+## 2026-12-13T00:09:20Z — Graphical account setup
+
+Manager source adds a graphical Filen journey with conditional MFA, folder selection, upload consent, local pause and verified resume. Tailscale now checks the CloudStick after sign-in and verifies a public site separately. Preview 7 remains the latest release. 142 distinct checks passed across focused groups, including 29 in test_graphical_backup and test_qt_accounts at 150% Qt scaling, 40 startup and account helper checks, 50 transport, activation and update checks, 22 terminal and selection checks and one Fluent navigation test. One combined Qt process emitted a style-order warning. Offline browser smoke passed at two sizes. Ruff reported 42 findings and Bandit 25 Low across the changed Python files. A network-isolated Filen 0.3.1 x86-64 run reached the password request and cancelled. No installation or live change. Independent review of 11af064 and four synthetic captures requested offline pause and a warning after activation. The fixed delta reviewer accepted both corrections at a6b02c7. No live verification. No current CodeRabbit approval. Pullfrog was not invoked. [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)
+
+## 2026-12-12T23:18:01Z — Verified Manager Preview 7 on the laptop
+
+All 230 installed files and both Manager profiles matched. Manager opened to Add device, and four installed enrollment checks passed. [Installed laptop check](UI-STABILIZATION.md#preview-7-installed-laptop-check)
+
+## 2026-12-12T21:29:45Z — Published Manager Preview 7
+
+Add device now signs in and saves automatically. Known devices reuse their saved identity. New devices require independent fingerprint verification before the password prompt. [Qualification](UI-STABILIZATION.md#preview-7-connect-and-save)
+
+## 2026-12-12T21:11:27Z — Verified Manager Preview 6 on the laptop
+
+All 230 files and both saved profiles matched. Manager opened to Devices. The installed enrollment fixture saved and closed after identity verification. [Laptop qualification](UI-STABILIZATION.md#preview-6-installed-laptop-check)
+
+## 2026-12-12T20:59:40Z — Published Manager Preview 6
+
+The identity screen saves and closes in one click after verification. Tailscale discovery preserves the local address, and errors stay visible beside Save. Both public package components verified. [Preview 6 qualification](UI-STABILIZATION.md#preview-6-device-enrollment)
+
+## 2026-12-12T19:53:20Z — Verified the installed Manager Preview 5
+
+Verified 230 files and preserved both Manager profiles and existing recovery records. Captured 58 installed Qt views on Wayland. Confirmed the test Pi candidate through Tailscale and reproduced the local neighbor-cache limit. [Installed qualification](UI-STABILIZATION.md#installed-laptop-qualification)
+
+## 2026-12-12T19:42:48.026267Z — Published Manager Preview 5
+
+Corrected shared dropdown rendering, split account actions from Terminal, and added read-only local and Tailscale candidate lookup. The package verified 230 files, retained 47 original Pi payload files, and passed production discovery and both public downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.5) · [Actual captures and results](UI-STABILIZATION.md)
+
+## 2026-12-12T19:03:12.236121Z — Preview 4 installed on the laptop
+
+The approved native package update finished successfully. Exact readback matched all 230 installed files and both saved Manager profiles. The installed Qt Manager opened on Home. [Preview 4 evidence](REFERENCE-OVERHAUL.md)
+
+## 2026-12-12T18:32:49.460239Z — Published Manager Preview 4
+
+Updated the Qt interface from the supplied reference pack. The compact consent layout was corrected after visual review. The verified Manager package contains 230 files and retains 47 Pi payload files. All six uploaded asset sizes and digests matched. The production release client found Preview 4 and verified both exact downloads. [Release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.7.0-preview.4) · [Captures and qualification](REFERENCE-OVERHAUL.md)
+
+## 2026-12-12T17:59:20.389643Z — Published Preview 3 installed on the laptop
+
+The approved laptop installation exited 0. All 220 installed files matched the package contents, ownership and modes. Both Manager profiles were backed up and matched their original contents. The installed updater verified exact agreement with the published setup manifest. The visible Fluent Home window loaded the new preview controls. The scope was the laptop Manager. [Qualification](UX-REFINEMENT.md)
+
+## 2026-12-12T17:55:46.164680Z — Published Manager Preview 3
+
+Preview 3 contains 220 verified package files and retains 47 original Pi payload files. All six GitHub asset sizes and digests matched. The production release client selected Preview 3 and verified both published components. 175 focused Qt tests passed, plus five at 150% scaling. The focused Python suite passed 71 tests and 40 subtests with two skipped. Exact-package SD and desktop update suites each passed 6 tests and 2 subtests, with one optional runtime case skipped in the desktop suite. The two-size browser smoke passed. [Page-by-page evidence](UX-REFINEMENT.md)
+
+## 2026-12-12T17:02:13.761602Z — Manager preview installed on the laptop
+
+Installed the approved Debian `0.7.0~gui3.1` preview over the previous GUI-first build. Debian installation exited 0. All 215 installed package files matched their bytes, ownership and modes. Both saved Manager profiles were backed up and verified. The installed launcher passed its runtime check and the active Fluent Home window loaded the new preview controls. Approved laptop installation only. No Pi, SD card, service, network or account changes. [Qualification](GUI-INTEGRATION.md)
+
+## 2026-12-12T16:56:56.947904Z — Pi setup resume and support report preview
+
+Manager can report first-boot progress and recovery status through the trusted device connection. The support report can be previewed before saving. Background diagnostic reads now share a 16 KiB output limit for key and password connections. Website restart results clear when the device or connection changes. The bounded architecture and delta source reviews exited successfully. 116 focused Python tests passed, 7 skipped and 70 subtests passed. Exact-package admission added 6 passing tests and 2 subtests. 22 Manager, 39 SD wizard and 5 Fluent Qt tests passed. The Fluent tests passed again at 150% scaling. The offline browser smoke passed at two sizes. [Package and screenshots](GUI-INTEGRATION.md)
+
+## 2026-12-12T16:42:13.693095Z — GUI-first Manager opened on the laptop
+
+The approved `0.7.0~gui1` package replaced Candidate 7 after local authentication. All 213 installed files and both saved profiles matched. The live Fluent Home window opened and the desktop shortcut runtime check passed. Reviewed source `473cc78`. The later graphical-account package was not installed.
+
+## 2026-12-12T16:25:07.916348Z — Graphical Tailscale and public HTTPS setup
+
+Added a bounded account protocol, masked Pi administrator authorization, graphical private and public consent, official browser handoff and fixed password diagnostics. The verified local package contains 215 files and 47 unchanged original payload files. See [evidence and remaining work](GUI-INTEGRATION.md).
+
+## 2026-12-12T15:29:37.403704Z — GUI-first account and service controls
+
+Added Account setup, a click-to-open Tailscale browser action, original-device diagnostic follow-through, and explicitly approved website restart with verification. Existing native prompts and protected operations remain. The independent source review passed. Synthetic desktop workflows and the internal 213-file package passed. This is a draft source update.
+
+## 2026-12-12T15:19:26.540755Z — Fluent product preview2 completed and published
+
+Coherent0.7.0-preview.2 published at5c75d28 with213verifiedfiles/47unchangedpayloads. Actual productionclient independently downloaded/verified bothpackages and6publicassetdigests matched. Comprehensive/delta reviews and bounded corrections recorded in [qualification](PRODUCT-QUALIFICATION.md). No current-head bot approval; no attestations/immutability or new hardware acceptance. Candidate7 and bothPis unchanged. Exact laptop-only administrator installation needs owner approval; no SD/Pi/account change included.
+
+## 2026-12-12T15:15:38.089233Z — Actual GitHub download compatibility correction
+
+Preview1 published with valid bytes but GitHub normalized its asset filename; actual production download correctly stopped. Preview2 uses a strictly bound normalized asset name while preserving canonical staged identity, checksums and original core pins.31product/GitHub tests+21subtests pass. Corrected final package/review/public download pending; no new installation. Prior recovery review passed at81f2e38.
+
+## 2026-12-12T14:54:48.755040Z — Fluent C local implementation
+
+Added single product manifest/selection, matched first-boot account helper, explicit native updater/recovery, compact keyboard/navigation fixes and truthful completion diagnostics. Current local tests and screenshots recorded in structured status; final package/review/publication pending.
+
+
+## 2026-12-12T13:30:09.877831Z — Fluent product increment B
+
+Implemented fixed laptop-guided Tailscale connection, native private Filen folder creation/check and separately consented public HTTPS setup. Existing account/history preservation, pinned binary/SSH checks, USB detachment and one-use recovery gates remain. Corrected the source-proven local-only website-origin mismatch without weakening strict origin equality. Initial fixed architecture review found one P2 console bypass of incomplete origin recovery; correction1/2 now guards both console and SSH. Final fixed read-only review PASS on18pins, no important source-proven regression.
+
+Selected-device diagnostics now distinguish real local HTTP/mount/account observations, service readings, unavailable and not-tested functions. Sanitized private support export excludes names, addresses, credentials, logs and file contents. Focused disposable results:39setup+13subtests;24diagnostics/monitor+13subtests;23terminal;20QtManager;5Fluent;2actual sandboxed Qt account tests PASS. Internal207-file alpha2 package verified47unchangedpayloads, not installed/released; final extra navigation button is subsequent source. Non-clean Ruff48/Bandit39 on broader scope; no scan certification. Last verified publication d3cf383c70cf241241076a35e95e50cc6258624e. PR12 draft; fresh-head feedback collected after publication. Pullfrog not invoked. Installed Candidate7 and both Pis unchanged.
+
+Next: Continue authorized C coherent compatibility selection, release/update experience, final package and comprehensive review. Account helpers are not deployed by this source milestone. No live public access, cloud operation, SD preparation or privilege is performed.
+
+
+## 2026-12-12T13:02:56.893237Z — Fluent product increment A
+
+Increment A adds the shared Fluent design system, action-oriented Home, Advanced navigation and consistent existing pages. Existing actions/guards remain; unavailable update controls are identified honestly. Focused synthetic results:20Manager,33Files,62wizard,4Fluent and4actual sandboxed Qt account tests passed; the same4Fluent tests passed at150% scaling. One early visual review QUALIFIED with4essential findings, corrected and coordinator-verified; final fixed source review QUALIFIED with no material finding on21pins. Non-clean scans:Ruff15vs14baseline, Bandit3both. Local internal validation package0.7.0~alpha1 verified204files/47unchangedpayloads; not installed/released. Actual corrected Light/Dark captures are in docs/screenshots/fluent-preview. These are synthetic UI evidence, not physical acceptance. Last verified publication9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630; PR12 draft; fresh-head CI/CodeRabbit follow in metadata; Pullfrog not invoked.
+
+Next: Continue already-authorized B account/summary work, then C coherent release/update experience. No Pi, account, SD or privileged deployment is performed by A. Remaining deferred Files dialog/history/physical limitations are preserved.
+
+## 2026-12-12T12:11:20.147691Z — Candidate7 laptop update installed and verified
+
+Owner-approved laptop-only Candidate7 update completed with dpkg exit0. All164 installed file hashes, root ownership and modes matched the verified package; private test-device settings backup and preservation passed. The installed Manager reopened and its new resume-after-boot entry was observed. Original working CloudStick and test Pi were not contacted or changed. Published application source630bbe5f25533ddb08fbdfb6f84d27dedb39cc66; PR12 remains draft; current source head has zero check runs/status contexts/current-head reviews, combined status pending, only a historical CodeRabbit draft skip. Pullfrog not invoked. No Release or merge.
+
+Next: Use the installed Manager for the existing test Pi; do not reprepare its SD card or repeat completed sign-in. Remaining GUI Tailscale/Funnel, cloud-folder creation and final diagnostic summary require further scoped work; no new live operation is approved by this installation.
+
+## 2026-12-12T12:03:06.670873Z — Candidate7 usability update reviewed and package-verified
+
+Candidate7 simplifies the existing wizard into five SD stages, adds resume-after-boot navigation, explains separate passwords and guides the existing laptop Filen actions while preserving target/authentication and explicit consents. No backend privilege or storage guard changed. Local62 wizard tests and four actual sandboxed Qt synthetic-transport tests passed; fixed independent static review PASS on all six source/test pins. Exact164-file package and47 original payloads verified. Candidate7 is379420bytes, SHA-256 91105ad0a9f81827bdc406974d965fbb8f616df3a256912a272fb55da4809dcd. Built locally only: not installed or published as a Release. Last verified publication8bfa41a8feccd52860644384f2d5a2d9853a1873; PR12 draft; fresh-head CI/CodeRabbit not yet observed; Pullfrog not invoked.
+
+Remaining: laptop administrator approval for installation; graphical Tailscale/Funnel setup, automatic cloud-folder creation and final diagnostic summary are still pending. No new Pi actions, full hardware acceptance or background auto-update is claimed. Prior queued-offline/mount-loss/power-loss/large-data limits remain. Original working CloudStick untouched.
+
+## 2026-12-12T11:48:00.681996Z — Reboot backup download integrity passed
+
+Both fresh synthetic backup files uploaded after the tested reboot and after Wi-Fi restoration independently download with the original 58 bytes and exact SHA-256. Bounded backup qualification is complete for these cases. Reconnection file was created after restoration: offline queued-file recovery, live mount-loss, power loss and large-data behavior remain unqualified. Original working CloudStick untouched. The reboot-file download matches SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Candidate6 product code unchanged; no new release. Last verified publication: 8099c824072278a8cce5bd59b88a83d4cff024c8.
+
+Next: Consolidate actual installation lessons into essential Manager/SD-installer usability improvements within approved scope; prioritize clear progress, account setup, folder selection, plain-English errors and final verified summary. Preserve existing security and explicit live-action approvals. No further duplicate backup tests are needed for the completed cases.
+
+## 2026-12-12T11:46:04.447924Z — Post-reconnection cloud download integrity passed
+
+The owner-designated independent Filen download of CloudStick-Offline-Test.txt matches the original synthetic file: 58 bytes, SHA-256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Fresh upload after Wi-Fi restoration and downloaded byte integrity are verified. This file was created after reconnection; offline queued-file recovery remains unqualified. No Pi changes or service restart were performed. Candidate6 product code is unchanged; no new release. Last verified publication: 87ff268b458bf677b774fe02ff9ac965f19477c0.
+
+Next: Download CloudStick-Reboot-Test.txt from the dedicated Filen qualification folder and identify the saved file for independent checksum comparison. Reconnection-file integrity passed; reboot-file download integrity remains pending.
+
+## 2026-12-12T11:40:35.738012Z — Actual fresh upload after Wi-Fi restoration observed
+
+After owner-reported manual Wi-Fi off/on and restored reachability, the exact known16GiB gadget was reidentified; one new58byte synthetic fixture was exclusively created, readback hash passed and normal safe unmount verified. Independent authenticated cloud listing now shows CloudStick-Offline-Test.txt at58bytes in the dedicated folder. Despite the filename, it was created after reconnection: this demonstrates a fresh upload after the temporary interruption, not an offline-queued-file test. No manual backup-service restart or new authentication was used. Optional post-reconnection SSH status returned255 with no measurements; no retry or resource conclusion. Downloaded checksums for fresh reboot/reconnect files remain pending; original-file roundtrip SHA PASS is separate. Original working CloudStick untouched.
+
+Next: Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification. Last verified publicationa0559156f3fb66431f4a0ebf56671af41f51abb6; no new Candidate6 source/tests or release, no general recovery guarantee.
+
+## 2026-12-12T11:31:12.328215Z — Owner Wi-Fi cycle complete; fresh transfer pending
+
+Owner reports completion of the instructed30second testPi Wi-Fi off/on cycle with working OTG controls retained. One fixed-target reachability probe received a reply after restoration. Exact outage duration and kernel transition were not instrumented; owner observation and reachability are separate evidence classes. No coordinator Wi-Fi/service commands or additional reboot performed. Fresh post-reconnection upload is still pending, so backup recovery is not yet accepted. The laptop does not currently see the known test volume while owner OTG adapter remains attached. Original working CloudStick untouched.
+
+Next: After Wi-Fi restoration, owner replaces only testPi keyboard/mouse OTG adapter with laptop data cable, retains separate power and Wi-Fi, and reports CLOUDSTICK visible. Then reidentify exact known gadget and execute one unchanged guarded58byte synthetic fixture write/safe unmount; verify new cloud appearance and independent downloaded checksum. This tests fresh transfer after reconnection, not offline queued-file recovery. Last verified publication0b44d268a547374844e4bb4a12fc1495c887b420; unchanged Candidate6 implementation/tests, no new release or general outage-recovery acceptance.
+
+## 2026-12-12T11:25:15.755255Z — Owner input test passed after boot with OTG adapter
+
+Owner reports the testPi returned after the approved normal restart with OTG keyboard/mouse attached, and both controls now work. This is actual owner physical input-use evidence for one boot-with-adapter case. No USB driver program, boot configuration or USB-mode change was installed; normal restart only. Earlier no-HID hotplug observation remains historical and unexplained; automatic adapter switching without reboot is not qualified. No fresh postboot HID enumeration or backup-health collection from this restart has occurred. Original working CloudStick untouched.
+
+Next: Use the now-working testPi desktop for the already authorized manual Wi-Fi off/on qualification only when owner stays present and can restore it. USB source-write stage requires laptop data cable, so resolve the physical sequence before any interruption; do not assume keyboard can remain wired while data cable occupies the same port. Fresh reboot-cloud-file checksum still pending owner Save. Last verified publication3035fcaf74e0dfd4079ed3d9d278d9d013157755; Candidate6 source/tests unchanged, no new release or general hotplug acceptance.
+
+## 2026-12-12T11:23:53.745043Z — Approved OTG-attached restart requested
+
+Owner explicitly approved one normal testPi restart with OTG keyboard/mouse adapter attached. Exact completed-install/one-use startup unit/four bootstrap/package and active native-backup guards passed; reboot was requested and SSH ended255. Reboot completion remains unconfirmed until owner return observation and changed boot ID. No boot/driver/USB-mode/configuration change or repeat reboot. Prior adapter-attached snapshot detected zero USB HID; no repair or role-switch success claimed.
+
+Next: Owner confirms testPi desktop/login returned and whether keyboard/mouse respond; then one bounded unprivileged postboot role/HID and backup check. Keep OTG adapter/separate power attached. Do not repeat restart if outcome uncertain. Last verified publication157bb117e15fe1e7fffaf1bfb6c4913c0d2bc273; original working CloudStick untouched, Candidate6 product code unchanged, no new release or input-device acceptance.
+
+## 2026-12-12T11:21:37.712368Z — Adapter-attached USB HID not detected
+
+Actual second unprivileged observation after owner reported OTG keyboard/mouse adapter connected returned0: live DT mode otg, controller function mass storage/state configured, one enumerated USB device and zero USB HID interfaces/drivers. No USB keyboard/mouse detection is established. Native Filen backup remains active/running/enabled, restart count1; this is service metadata only. Adapter wiring/power and actual role transition cause remain unproven; configured controller state alone does not prove a laptop is still attached. No USB-mode, module, boot, network or service change performed. Both read-only observations retained; no automatic hotplug qualification or repair claimed.
+
+Next: Obtain a photo or clear physical wiring description of testPi data port, OTG adapter, hub and keyboard/mouse connections; do not expose credentials or change USB drivers/configuration. Connection-interruption test stays paused. Fresh postboot cloud download still needs owner Save for independent checksum. Last verified publication4947c6007ff816c7d2bc61f6e389afce8e4fd477; Candidate6 product code/testing unchanged, no new release, USB repair or general hardware acceptance.
+
+## 2026-12-12T04:02:03.968586Z — Live OTG configuration measured; safe physical swap ready
+
+Actual unprivileged testPi observation with owner-confirmed laptop data cable reports live device-tree USB mode otg, mass-storage controller configured and zero USB HID interfaces. Native Filen backup remains active/running/enabled with restart count1. This shows the live configuration is dual-role, not an explicitly peripheral-only device-tree setting; it does not prove successful keyboard/mouse hotplug. Owner clarified controls failed after replacing laptop cable with OTG keyboard/mouse adapter, so simultaneous-use guidance alone did not diagnose that case. Exact known16GiB gadget was normally unmounted and verified unmounted on laptop before a physical cable swap. No Pi USB-mode, network, service or boot configuration changed. Adapter-attached observation remains pending.
+
+Next: Owner may disconnect only the safely unmounted laptop data cable and attach keyboard/mouse OTG adapter to testPi USB data port, retaining separate power and Wi-Fi. Then one unprivileged adapter-attached role/HID observation; no reboot or software role switch. Cloud reboot-file download checksum and connection-interruption qualification remain pending separately. Last verified publicationc884e0f4ec0b8b81b1ce1a6b3f159e4c073743c0; no new product source or release, no general USB-mode-switch acceptance.
+
+## 2026-12-12T03:41:31.983456Z — Download Save boundary and USB-role guidance
+
+Fresh postboot cloud file remains visible but automatic download has not produced a saved file: ordinary download hit save-picker handling, purpose-built browser download returned not-started. Two automated browser methods consumed; no checksum result for the new reboot fixture. Existing original-file round-trip checksum PASS remains separate. Official RaspberryPi guidance explains that a Zero2W USB data port in device/gadget mode cannot also host USB peripherals; this is consistent with owner-reported Pi-control loss, but exact peripheral wiring/type is uninspected. No USB-mode, account, backup or network changes. Interruption remains blocked by unavailable physical controls; owner manual Save is needed for the remaining independent reboot-file checksum. [Official RaspberryPi guidance](https://www.raspberrypi.com/news/usb-gadget-mode-in-raspberry-pi-os-ssh-over-usb/) supports the hardware-role explanation. Last verified publication18149ddecdbe929f2fba64a484c7f57576b7abd0; no new product source, release or hardware acceptance.
+
+## 2026-12-12T03:31:02.564354Z — Interruption paused: physical controls unavailable
+
+The manual interruption test is paused: owner reports unavailable mouse/keyboard control while test USB is connected, so physical Wi-Fi restoration readiness is not established. Exact affected controls remain to be clarified; no hardware-role defect is diagnosed. One bounded fixed-target reachability probe received a reply; that is not backup or host-identity verification. No Wi-Fi interruption, offline fixture write, temporary privileged service or superseded automated procedure executed. Prior measured reboot autostart and fresh postboot cloud upload remain valid dated observations; fresh cloud-download checksum remains pending. Original working CloudStick untouched.
+
+Next: Clarify whether Pi controls, laptop controls or both are unavailable. Leave network unchanged until recovery is available; no third review or automated-disconnect revival. Independently finish fresh postboot cloud-download checksum if laptop controls work. Last verified publication323b40fc7cc1bb520e0e2ef63b47503e512d172d; unchanged Candidate6 implementation/testing, no new release or full hardware acceptance.
+
+## 2026-12-12T03:25:31.072935Z — Fresh postboot upload seen; manual interruption ready
+
+Actual known16GiB test gadget was reidentified before exclusive58byte CloudStick-Reboot-Test.txt write/readback and normal safe unmount. The exact new object was independently observed in the dedicated cloud folder after reboot without forced client restart/rescan; downloaded checksum pending. Automated NetworkManager interruption proposal was BLOCK and wholly unexecuted. Final static manual-procedure review was QUALIFIED; its two prescribed corrections (all subprocess timeouts and unoptimized isolated Python) were applied/repinned and locally verified, with no third review/new-revision PASS claimed. Ready for owner physical testPi Wi-Fi off/on and one exact no-clobber offline fixture write with failure cleanup. No network interruption, temporary privileged service or original-device action occurred.
+
+Next: At physical testPi, turn Wi-Fi off using desktop network control; do not forget/delete the saved network. Keep separate power and test USB data connected, stay present and report Wi-Fi off. Owner may restore Wi-Fi at any point. Coordinator then makes one exact58byte synthetic offline fixture, safely unmounts, checks cloud absence and immediately requests Wi-Fi restoration before later cloud/download verification. Last verified publication93618eef27ff4b811c80695a0f188340ac34f740; unchanged Candidate6 code/tests, no new release or full hardware acceptance.
+
+## 2026-12-12T03:07:29.911708Z — Reboot autostart measured; fresh transfers pending
+
+Actual postboot read-only collection confirms changed boot ID, native Filen service active/running and enabled, unchanged backup-unit SHA256, read-only vfat source, website challenge401/maintenance200 and intact original synthetic file. Service NRestarts=1 was observed after boot; cause is unknown and no crash-free startup claim is made. This verifies automatic service startup/preserved settings, not fresh postboot upload or connectivity recovery. Next: two bounded fresh synthetic file transfers using actual test USB interface and protected temporary network checkpoint. No interruption, new source writes or original-device action yet. Last verified publication3d7dbef32457f9e64fce38bc3696a07825d240aa; unchanged Candidate6 implementation/tests/review, no new release or full hardware acceptance.
+
+## 2026-12-12T02:55:30.101005Z — Actual Filen cloud-download integrity passed
+
+Actual owner-designated Filen cloud download is58bytes and matches retained source SHA256 e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112. Combined with independent cloud-folder/file observation and owner native service/autostart markers, this verifies one synthetic USB-source-to-Filen-to-independent-download round trip. Native sign-in and activation were completed from laptop Manager, with passwords entered privately. No website dependency is required by the existing backup service, but independent live website-stop testing was not performed. Reboot persistence after activation, connectivity interruption/recovery, recurring file changes, larger datasets and resource qualification remain unverified. Original working CloudStick untouched. Last verified publicationac7cfa5426c3542ba738e86ef8b2402a7fa08301; Candidate6 source/package and scoped tests/review unchanged, no new release, main merge or full hardware acceptance. Essential UX findings retained: repeated password/session handoffs and exact lowercase consent traceback; no source corrections performed during this verification.
+
+## 2026-12-12T02:50:28.685547Z — Native backup active; real cloud upload observed
+
+Owner supplied exact native output reports backup service active and automatic startup enabled after lowercase consent. Independent authenticated cloud browser observation found qualification/CloudStick-Test.txt (58bytes) under the newly created separate test folder. This establishes actual upload visibility, not byte integrity or interruption/reboot recovery. One cloud-download action was blocked by Orca intercepting Filen save picker; no checksum collected. Owner independent download with unique local filename is the remaining integrity check. No service replay, original-device action or other cloud-folder modification. Last verified publication09f48524242f84b51968c91225ea8220fb0fc34a; retained failed uppercase attempt and scoped Candidate6 source review/tests unchanged. No new release or full hardware acceptance.
+
+## 2026-12-12T02:34:20.332215Z — Native activation consent rejected before changes
+
+Owner supplied exact native activation output confirms expected test source/destination and rejection of uppercase YES where lowercase yes is required. Source order shows rejection before service file creation and enable/start; this attempt did not enable backup. Native Filen sign-in remains completed. One exact activation retry with lowercase consent is prepared for owner approval, retaining prior invocation and all guards. No authentication replay, guard change, reboot or original-device action. Cloud transfer/integrity remain unverified. Last verified publication0018614c472671c6064e7325cb1e7e3dba87bf88; existing code/tests/review unchanged. Usability issue: exact lowercase consent produces a confusing traceback; defer source correction until hardware qualification.
+
+## 2026-12-12T02:26:28.941195Z — Empty test cloud folder created; activation pending
+
+Owner authorized creation of a separate test cloud folder and backup activation. Existing authenticated Filen browser account matched the native sign-in account; the exact new test folder was created once and opened with Nothing here yet. Manager Enable Filen backup consent accepted for enrolled test Pi; fixed native activation session opened. Owner must privately enter Pi password and confirm only the approved test destination at native prompt. Activation outcome and cloud transfer remain unverified; no other cloud folder or original working device modified. Last verified publication7e9fa90446a56595753652766a5680e5ea3ba553; prior scoped tests/review unchanged, no new release or full hardware acceptance.
+
+## 2026-12-12T02:21:48.582355Z — Native Filen sign-in passed; backup disabled
+
+Owner supplied final native output reports PASS: Native authentication completed. Native keyring unavailable; owner consented to private on-disk login files and export completed. These files contain sensitive reusable account access, not password hashes; no credentials or raw output published. Backup remains disabled and no file upload authorized by sign-in. Confirm intended account and separate empty approved test cloud folder before the retained single activation, then independently verify the cloud test-file download. No login replay or original-device action. Last verified publication612d8164e1bbf60e8fd1c5c18d8db6587e258662; existing Candidate6 source/testing/review unchanged, no new release or complete hardware acceptance.
+
+## 2026-12-12T02:19:13.232093Z — Postboot safety passed; laptop Filen sign-in open
+
+Actual approved postboot read-only reconnection succeeded. Changed boot ID confirmed; USB controller reports not attached with no configfs bindings, vfat source is read-only, local website challenge401 and maintenance200 returned, Candidate6 remains installed, and the58byte synthetic file matches. These are dated narrow observations, not full hardware acceptance. One conditional fixed native Filen sign-in session is now open in laptop Manager; credentials/account success and cloud transfer remain unverified. No backup activation or second reboot. Original working device untouched. Last verified publication3e02971b969e0f3b7ad6402dc55635c19ea6bc37; prior scoped implementation review/tests unchanged. No fresh bot approval or release publication.
+
+## 2026-12-12T02:14:43.998989Z — Postboot connection closed before measurement
+
+The one approved postboot read-only SSH connection closed with return255 before any measurement JSON returned. Cause is unknown; no password-error diagnosis or remote postcheck success claimed. Prior guarded reboot command completed0 and owner reported desktop returned, but changed boot ID, USB state, website and file integrity remain unmeasured. No second reboot or Filen retry. Exact unchanged read-only reconnection R4 is prepared for owner approval; prior counters retained. Last verified publicationf1f01a1af56588d6fd91aecc35079a5d30b314fc; prior implementation/tests/review unchanged. Original working device untouched.
+
+## 2026-12-12T02:10:25.350443Z — Guarded restart command completed; postboot pending
+
+Owner approved exact R3 restart. One guarded test-Pi preflight passed: effective one-use startup unit and four bootstrap hashes, completed checkpoint/commissioning state, retained one-use claim and absence of native Filen operation verified. The normal reboot command returned0 and SSH closed. This proves the guarded command completed, not successful postboot functionality. Await owner confirmation of desktop/login return before the single read-only postcheck. No Filen retry, backup activation, second reboot or original-device action. Last verified publication820df69df1f0e38e487194c882cb9861f2deed40; prior Candidate6 tests/review unchanged, no fresh bot or full hardware acceptance.
+
+## 2026-12-12T02:05:39.653357Z — Exact recovery check corrected; restart approval pending
+
+Owner approved the exact review-prescribed local recovery-check correction. Expected FIRSTBOOT_CLAIMED permission changed from0600 to0400, matching the existing bootstrap; all other preflight bytes and postcheck hash remain unchanged. Syntax and exact one-line delta verified without execution/import. No installed Pi file or safeguard changed, reboot or Filen retry occurred. R2 review was BLOCK for that single mismatch; no third review or R3 independent PASS claimed. Exact R3 one-reboot proposal is ready for separate owner approval.
+
+Next: Approve CS-TEST-PI-USB-STATE-REBOOT-R3: one guarded normal restart of enrolled fresh test Pi only, one owner-confirmed postboot read-only check and one conditional native Filen sign-in from laptop if every guard passes. No backup activation, second reboot, automatic retry, reset, original-device or configuration change. Keep separate power, USB data absent, console/recovery access available and no active transfers. Normal reboot restarts enabled services/network/gadget driver; preserve all installation records and settings. Last verified publication958b4b7d8af14404654f5d84bbbe7e570cc0127b; existing Candidate6 package/source and prior tests unchanged. No new CI/bot or hardware acceptance.
+
+## 2026-12-12T02:01:35.827450Z — USB-state discrepancy confirmed; recovery blocked
+
+Owner reports USB data cable was already absent. One actual unprivileged test-Pi read-only collection reports UDC configured and a read-only vfat view; the laptop exact prior synthetic test-volume lookup is absent. Cause remains unproven. No reboot, controller/service change or new Filen authentication occurred. Second bounded recovery review blocked the proposed preflight because it expects a 0600 claim while the verified bootstrap creates 0400. Review limit reached; reassess the exact minimal correction before protected execution. Candidate6 remains installed and its earlier scoped review/testing is unchanged. Original working CloudStick remains untouched. Reporting-only update; no repeated application tests, fresh bot approval or hardware acceptance claimed. Last verified published commit c7222d7043a00a62fb057ae41f3a2c38822578e6; existing development branch/PR12 retained.
+
+## 2026-12-12T01:45:56.995522Z — Native Filen sign-in stopped at USB detachment guard
+
+First fixed laptop SSH sign-in reached root preconditions, then stopped with USB controller not confirmed detached before native account authentication/export. Physical cable state is not independently observed. No login/upload, source/configuration change, guard bypass or automatic retry from this attempt. Next is owner safe-eject/disconnect of USB data while retaining separate power and one explicitly approved new attempt; if already unplugged, diagnose read-only first. Retain the consumed attempt. Essential usability observations: generic password shell blocks guided sign-in until cleaned up; expected USB precondition failure displays a confusing traceback. Neither is a reason to bypass safety or reopen unrelated accepted milestones. Candidate6 package verification/review remain unchanged; original device untouched.
+
+
+## 2026-12-12T00:49:07.187338Z — Candidate6 test-Pi package update verified
+
+One approved377628byte Manager upload completed with remote SHA256 readback. Owner authenticated the exact guarded update; fresh target identity and Candidate3 rollback/Candidate6 hashes passed before sudo. The bound native update/readback script exited0 after enforcing installedCandidate6 and all164 file hashes/rootownership/modes. Final terminal history is unavailable; no final stdout quotation or extra verification connection is claimed. Laptop Candidate6 remains independently verified. Running CloudStick service configuration was not changed; no Filen sign-in/upload, public Funnel or original-device action occurred. Next: native Filen prompts inside Manager with USB data disconnected, then separate confirmed synthetic backup/cloud integrity. Implementation baseline abbe80efa28d00b072f84edacca07d268d8a32ae; prior tests/review retained.
+
+
+## 2026-12-11T22:46:55.160302Z — Actual laptop Candidate6 update verified
+
+Owner approved the reviewed update. Laptop package database reports Candidate6 installed; independent readback matches all164 package files, root ownership and modes. Installed Manager is open with the existing isolated test registry and Filen buttons. HOME and original-device registry unchanged. Terminal screen history was unavailable after exit, so no exit-code claim is made. Test-Pi update and Filen account/upload remain pending manual registered password authentication. Original working device untouched; no new service, networking, USB/image or cloud changes. Source baseline abbe80efa28d00b072f84edacca07d268d8a32ae; existing tests/review retained, no application edits or duplicate tests.
+
+
+## 2026-12-11T22:22:36.217855Z — Laptop-guided Filen candidate after official-tool research
+
+Candidate6 locally adds **Connect Filen** and **Enable Filen backup** using the existing Manager terminal and installed native client. Users answer private account prompts without typing Linux commands. The fixed SSH-only operations retain root/trust/checkpoint/detachment/readonly-source and credential/service preservation guards; default physical-console/core paths remain. Tailscale browser authorization belongs on the laptop; no Pi browser, SDK, new runtime or server is required. A dedicated graphical credential form is not implemented.
+
+Final64 focused cases plus34subtests and two actual synthetic WebEngine consent-dialog tests passed; installation QML23passed. Broader Qt run21passed/1existing offscreen clipboard assertion failed; browser cache unavailable. Initial sizing and trust-fixture corrections each1/2 are retained in evidence. Final fixed independent review PASS within exact pinned source scope; Candidate6 is built/verified locally, not installed or released. Filen/cloud/remote website/reboot/interruption/resources remain unqualified; original working system untouched. See [current evidence](SD-CARD-INSTALLATION.json).
+
+
+## 2026-12-11T21:35:38.083036Z — Synthetic website download checksum passed
+
+The owner-designated58byte website download matches the independently prepared
+SHA256 after the actual USB write/readback and safe unmount. One synthetic
+USB-to-website-download round trip passed; explicit search interaction, bulk,
+concurrent-write and recovery behavior are not inferred. Next is approval for
+existing protected Filen authentication/new backup service to the separate empty
+test cloud folder, followed by independent cloud-copy integrity verification.
+
+## 2026-12-11T21:07:00.600042Z — Website login, Tailscale and USB write/readback passed
+
+Owner verified website401/200login and reported the page/overview visible. The
+approved test-node Tailscale sign-in succeeded; one discovery probe and one normal
+ICMP packet passed on the same LAN. The actual16GiB USB gadget accepted one58byte
+synthetic file with exact readback hash and verified safe unmount. A coordinator
+test-procedure location error was corrected1/2 by moving that same file into the
+existing qualification folder, no source change or additional file. Website search/
+download integrity and Filen/cloud/remote-site/reboot/interruption/resources remain
+pending. Optional timers remain intentionally off; original device unchanged.
+
+## 2026-12-11T20:33:49.557287Z — Owner physical first-boot service outcome observed
+
+Two owner-supplied console photos show the prepared test Pi one-use setup
+service finished with process exit0/SUCCESS and inactive(dead) afterward.
+Maintenance account creation is visible. This is an owner physical observation,
+not a fresh remote collection or complete installation/functionality acceptance.
+Protected commission receipt remains uninspected; website/authentication, USB,
+Filen/Tailscale/account/cloud, reboot persistence and resource qualification remain.
+Next: one read-only Pi-local website challenge check; no installer replay/restart.
+
+## 2026-12-11T20:09:02.999069Z — Actual test SD preparation, read-back and safe eject passed
+
+The approved Candidate5 helper prepared the actual test card once through Qt
+Manager using SHA256-verified Candidate3 and owner-entered local credentials.
+Protected read-only verification confirmed package/four bootstrap files/unit/link,
+bound plan/receipt/journals and exact boot backup/delta. All157 Candidate3 files,
+OS/account/package/mount-reference hashes and partition identities stayed unchanged.
+Both partitions are independently verified unmounted; the card is safe to remove.
+The reader remains powered. Owner physical reinsertion and power-on are next;
+no native installation, hardware/USB/website or account/cloud success is established.
+Original working card excluded; no erase/repartition or automatic retry. Earlier
+failed/blocked evidence and non-green regression history remain. Independent supplied-evidence/report accuracy and public privacy review PASS scoped;
+review-state placeholders synchronized after completion.
+
+## 2026-12-11T19:58:15.503695Z — Actual updated-helper installation and SD readiness passed
+
+Candidate5 is installed and all164files match reviewed package hashes/modes/owners.
+Manager verified Candidate3 and the selected test-card check now reports PASS for
+mounted OS/accounts. Physical hardware remains unverified. Approved test preferences
+are set; private website credential entry is pending. No card writes, safe ejection,
+native boot or account/cloud success. Earlier blocked/authentication results remain
+historical evidence; existing R2 preparation scope is approved.
+
+## 2026-12-11T19:29:05.157344Z — Approved upgrade stopped at local authentication
+
+Owner approved Candidate5 and the unchanged test-card preparation scope. The
+single pkexec upgrade exited143; owner reports no authentication window appeared.
+No installer remains running, and all164 installed files still match Candidate4.
+Card writes remain0. One normal visible-terminal sudo/dpkg attempt is proposed
+for explicit authorization; no automatic retry, guard bypass or new card scope.
+
+## 2026-12-11T19:09:03.840658Z — Actual inspection found official-keyring compatibility defect
+
+The actual graphical card check stopped before writes. The existing PiOS sources
+reference official `.pgp` archive keyrings; Candidate4 admitted only `.gpg` names.
+A narrow Candidate5 correction retains the exact source/key allowlist, guarded file
+reads, keyring hashes and authenticated-only APT. Targeted51cases:50pass1root/Piskip;
+package4pass; actual inert package164files47payloads verified. Updated source passes
+the actual card package-source component read-only check, not full preparation.
+Independent code/security and correction review ACCEPTED scoped at cb5f456.
+No card writes, native boot, Pi connection or cloud
+action. Original Candidate4 helper installation authority is consumed; changed helper
+and bootstrap require one concrete successor approval.
+
+## 2026-12-11T19:00:58.106582+00:00 — Approved helper installed; card preparation awaiting local input
+
+The owner approved the exact reviewed test-card preparation package. The laptop
+helper installed successfully and all 164 installed files matched the reviewed
+Candidate4 package. The selected test-card identity and original boot hash matched;
+all 157 Candidate3 files remained unchanged. No card writes or safe ejection have
+occurred. The updated Manager is open; local release selection and private website
+credential entry are necessary before the approved staging can proceed. No Pi
+connection, native boot or account/cloud operation occurred.
+
+## 2026-12-11T18:45:10.035778Z — Native Pi staging candidate4 published
+
+Manager now stages the unchanged verified candidate3 package, preferences and an
+admitted one-use startup runtime. The Pi performs native setup using existing
+provisioning/checkpoints/postconditions. Existing OS initialization, network/accounts
+and exact inert candidate3 remain preserved during staging. No custom archive
+repair, laptop image allocation or application overlay.
+
+Reviewed source `4b3069decda3dd3728cade14d33187963bd0f9e6`: code/security and
+installation-correctness confirmation PASS scoped. Final targeted 61 cases: 60 pass
+and 1 root/Pi skip; Qt 60 pass;12 synthetic screenshots independently passed visual/privacy.
+Actual 376024-byte helper verified 164 files and 47 original payloads. All three public
+[release assets](https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4)
+were independently downloaded and matched. Earlier grouped regression 1137 cases:
+1129 pass, 3 fail/error, 5 skip remains non-green with explicit fixture/Files limitations;
+no duplicate broad suite or clean-scan claim. [Evidence and limits](SD-CARD-INSTALLATION.json).
+
+Next: one exact test-card/admin approval, actual GUI staging/eject, owner physical
+boot, then real functionality and separately approved account/cloud qualification.
+No actual helper install/card write/Pi boot/cloud operation occurred. Original
+working card remains excluded. [Graphical walkthrough](SD-CARD-INSTALLATION.md).
+
+## 2026-12-11T17:25:58.155415Z — Offline SD prototype remains unaccepted
+
+The owner approved local SD-workflow development. The Qt flow has 50 passing focused
+synthetic tests. Backend qualification remains non-green: 55 cases, 49 passes,
+5 archive errors and 1 root-only skip. Ordinary GNU long-filename package records
+are rejected; the issue has exhausted 2/2 corrections. One additional bounded
+correction requires owner approval; no guard bypass or counter reset.
+
+Independent static security review verified 17 source and 4 report pins and found
+five P1 blockers: staged artifact naming, trust validation before elevated imports,
+dpkg hook admission, existing Tailscale state preservation and image filesystem
+identity. Source is not accepted. Privacy review viewed all 20 synthetic images
+and passed scoped; one misleading review-state capture and an embedded manifest
+digest qualification remain. No actual media/root/Pi/cloud effect or accepted SD
+package. Candidate3 remains the published download. The prototype also rejects
+the test card's known inert installer path; no overwrite exception is implemented.
+[Current scope and limits](SD-CARD-INSTALLATION.md).
+
+## 2026-12-11T16:19:25.984433Z — Owner requested direct offline SD installation
+
+Prepare/configure the Pi OS test card from Linux Manager, not merely copy an
+installer. A bounded19-file static assessment identified reusable components and
+a necessary new selected-card administrator writer/completion permission model.
+Concrete local-development approval is pending; no implementation, media access,
+privileged installation, Pi connection or new dependency. Do not repeat the old
+boot command. [Proposed scope](SD-CARD-INSTALLATION.md).
+
+## 2026-12-11T16:06:00.444033Z — Protected boot preparation stopped
+
+Owner boot preparation stopped at `REVIEW_REQUIRED`; a second attempt stopped at
+the earlier safety confirmation. Both precede boot writes. No reboot or core setup
+accepted. Stop retries; diagnose a narrow read-only existing boot-setting excerpt.
+The omitted earlier prompt is a guidance issue; no guard bypass or source fix.
+[Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
+## 2026-12-11T15:59:01.733967Z — Physical fresh-card installer bootstrap observed
+
+Owner terminal output reports both candidate3 checksum entries OK. A physical tty3
+photo shows the inert installer package unpacked and set up. This qualifies package
+bootstrap only, not CloudStick core, USB storage, services or cloud backup. The
+previous private copy-helper receipt/cleanup limitations remain retained. Next is
+the already-approved protected USB boot backup/configuration and one manual reboot,
+then one bounded readiness check. No optional development or original-card action.
+[Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
+## 2026-12-11T15:44:20.848133Z — Approved fresh bootstrap; copy outcome uncertain
+
+Owner approved the exact fresh test-card bootstrap scope. One existing-backend SFTP
+copy helper stopped while recording cleanup: its group check ran after the SSH
+leader had been reaped. Transfer events were not persisted, so copied-file outcome
+and complete cleanup are unverified. No retry/reconnect, root/boot/core installation,
+service activation or account/cloud operation was issued by the coordinator.
+This establishes a private qualification-helper reporting defect, not a product
+defect. Preserve the claim and stop replay. Next: the owner runs the already-approved
+physical-console folder change and checksum check before any privileged step.
+The wizard's manual acknowledgements remain guidance, not installation proof.
+[Evidence and limits](FRESH-INSTALL-QUALIFICATION.json).
+
+## 2026-12-11T15:07:20.827427Z — Candidate3 published; actual fresh-card readiness passed
+
+The corrected candidate3 download is live and matches the348340-byte reviewed
+package. Actual password-based SSH readiness passed, then the actual Manager
+recorded successful connection and compatibility checks. All preliminary checks
+passed on the fresh Zero2W; USB controller is not enabled yet. These are dated
+snapshots, not installed-system/full-hardware acceptance. The original working
+card remains separate; no Pi configuration, bootstrap or cloud operation occurred.
+The real Qt plan is prepared. Its manual acknowledgements do not execute commands.
+Next is exact approval for package copy, inert root bootstrap, protected USB boot
+backup/configuration and one manual reboot; core image/service/account/cloud effects
+remain later approvals. [Evidence](FRESH-INSTALL-QUALIFICATION.json).
+
+## 2026-12-11T14:40:26.819229Z — Real readiness found a packaged password-helper defect
+
+Actual candidate2 Qt download and checksum staging succeeded. The first fresh-device
+password compatibility request then stopped locally: the package made the existing
+ASKPASS helper0644, so no SSH process, remote command or Pi modification occurred.
+Candidate3 corrects only that executable mode via an exact allowlist, retaining all
+host/authentication/root/storage guards and47original payloads. Thirty targeted
+package/build/composed synthetic SSH/Tk cases passed; fixed code/security/evidence/privacy reviews passed scoped; publication is
+pending. The full historical1040-case suite remains non-green and was not repeated.
+Further desktop-control troubleshooting is deferred; no optional development.
+[Actual evidence and limits](FRESH-INSTALL-QUALIFICATION.json).
+
+## 2026-12-11T13:54:27.092214+00:00 — GitHub/checksum installer candidate and Filen guidance
+
+Owner selected normal GitHub release plus SHA256 verification and requested a public download. The six-page Qt flow now guides package selection, device checks, preferences, protected-console installation, native Pi Filen and final verification. No publisher key or signing passphrase is needed in the normal path. Advanced signing and all SSH/root/storage protections remain.
+
+Actual candidate2 built/verified:157inventory files,47original payloads preserved.60new tests passed. Canonical/continuation1040distinct cases:1038pass,1deferred Files dialog failure,1expected root-only skip; non-green honestly retained.18Bats passed after one synthetic fixture correction; ShellCheck0. Twelve actual synthetic Qt captures cover both themes. Independent code/security, actual visual, evidence and privacy reviews passed scoped. Candidate prerelease and three download assets are published; actual public CLI download matched the built package exactly. No Pi/cloud/key/configuration action.
+
+Fresh physical installation and actual Filen transfer remain unqualified. Qt guides the protected Pi console; it does not run privileged installation from the laptop. See [installation](INSTALLATION.md), [walkthrough](FRESH-PI-WALKTHROUGH.md) and [evidence](SIMPLE-INSTALLER.json). Previous signing/backup entries below are historical and no longer block the normal installer.
+
+## 2026-12-11T12:37:07.519944Z — Fresh test identity recorded; signing prerequisites pending
+
+Owner supplied the test Pi physical-console photo. Its public key matches the
+independently displayed fingerprint; private identity evidence stays outside Git.
+Approved registered-agent launcher context reports ready with5identities without
+agent changes; this does not prove target authentication. No assistant SSH session,
+remote command, registry change, card write or install. Publisher encrypted-backup
+readback/recovery/trust and signing remain pending; physical qualification is gated.
+
+## 2026-12-11T11:54:13.212317Z — Test SD card identified; erase disposition pending
+
+Connected roughly200GB removable card appears to contain Home Assistant OS; only
+hardware/partition/mount metadata read. Existing Imager is available. Await exact
+spare-card/erase versus backup confirmation; no card files opened, writing,
+formatting or Pi contact. Publisher recovery/signing remains pending separately.
+
+## 2026-12-11T02:46:42.884274Z — Encrypted publisher backup uploaded; recovery pending
+
+One approved dedicated passphrase-encrypted publisher key generated successfully;
+bcrypt100 and0600/0700 checks passed. Three intended encrypted-key/public/recovery
+files uploaded to the new private Filen folder; actual UI reports finished.
+Fresh-tab download hit native destination chooser closed by Orca; no download,
+recovery or signature verified. Await native save and independent local public
+fingerprint confirmation. No upload retry, Pi/configuration/product/dependency
+change or regression rerun. [Evidence](RELEASE-PREPARATION.json).
+
+## 2026-12-11T02:40:32.608545+00:00 — Filen folder ready; local passphrase handoff
+
+Authenticated Filen Cloud Drive observed; separate private CloudStick-Publisher-Backup
+folder created with no share/link action. Owner reports two-factor authentication
+completed. Reviewed one-use keygen helper is awaiting hidden passphrase entry in
+the CloudStick Publisher Key terminal; completion/encryption not yet verified.
+No upload, independent download/recovery, signature, Pi operation, dependency
+installation or product change. Existing approvals retained, no repeat request.
+[Status](RELEASE-PREPARATION.json).
+
+## 2026-12-11T02:06:13.928926Z — Filen selected; local sign-in handoff
+
+Owner selected the private Filen folder CloudStick-Publisher-Backup; no repeated
+publisher/destination approval needed. No usable laptop native/rclone connection
+found; existing browser login could not be verified. Official Filen tab is prepared
+but unloaded/inaccessible. Open it in the Manager workspace and sign in locally;
+never send credentials/MFA codes in chat. No folder/key/upload/download/signature,
+Pi/Filen configuration operation, dependency installation or app change occurred.
+Resume the authorized encrypted-backup/readback/recovery/signing flow after login.
+[Status](RELEASE-PREPARATION.json).
+
+## 2026-12-11T01:55:40.184306Z — NAS backup replaces the USB dependency in the proposed workflow
+
+Owner requested no further USB checks. Recommend an existing private personal NAS
+folder with authenticated encrypted access; existing secure cloud with HTTPS/MFA is
+fallback. Preserve encrypted OpenSSH key/separate passphrase, fresh-download SHA256
+and independent fingerprint checks, then restored-key signature and existing installer
+validation. No new software, USB check, NAS/cloud connection, export, key or Pi action.
+Confirm only the exact existing destination/access method; publisher approval retained.
+[Method and limits](PUBLISHER-BACKUP-ALTERNATIVE.md).
+
+## 2026-12-11T00:41:03.960544Z — Backup connected by owner, not yet detected
+
+Local block-device and USB metadata still show no separate backup disk; possible
+CloudStick/Pi storage and system disk excluded. Cause unknown. No file browsing,
+mount, format, folder, key, signature, backup or Pi change. Approval retained; no
+automatic retry. Reconnect only the separate drive directly to the laptop and
+report its brand/capacity and whether Zorin Files shows it. Exact destination
+confirmation still precedes all writes. [Evidence](RELEASE-PREPARATION.json).
+
+## 2026-12-11T00:34:42.291391Z — Publisher approved; separate backup media unavailable
+
+Exact publisher approval is recorded; no repeat approval needed. Owner authorized
+local drive metadata inspection. No suitable separate backup disk found; possible
+CloudStick/Pi USB storage and system disk excluded without file access. No mount,
+format, backup folder, key generation terminal, key or signature. Reviewed local
+keygen helper remains unexecuted. Accepted package/manifest unchanged; no app/Files
+retest or Pi network operation/modification.
+Next physical action: connect a separate already-formatted USB flash drive/external
+SSD. Coordinator will identify it and ask exact destination confirmation before any
+backup-folder creation; then local passphrase/backup/fingerprint/signing can proceed.
+[Sanitized result](RELEASE-PREPARATION.json). Do not bypass the backup requirement.
+
+## 2026-12-11T00:17:29.634679Z — Accepted package release-signing preparation
+
+Owner accepted9534366. Existing package/hash reused without rebuild; canonical
+unsigned manifest prepared.151source-backed entries compared: only the historical
+bundled PROGRESS.md differs, no executable/payload mismatch. Current-source verifier
+correctly stops at that document; unchanged verifier passes recorded build inputs.
+Dedicated encrypted Ed25519 publisher storage/backup/independent-trust proposal and
+exact Qt/physical-console walkthrough prepared. Independent scoped security, evidence
+and privacy/usability reviews passed. No permanent key,
+signature, authenticated artifact or Pi operation. Stop before publisher approval;
+fresh-target identification/physical qualification remain separately gated.
+[Approval proposal](RELEASE-SIGNING-APPROVAL.md) · [Walkthrough](FRESH-PI-WALKTHROUGH.md) ·
+[Evidence](RELEASE-PREPARATION.json). No candidate/Files feature changes or new suite.
+
+## 2026-12-10T23:52:17.507025Z — Unified installer candidate
+
+Existing Direct payload, protected local installation stages, signatures/staging,
+checkpoints and recovery reused. Qt Installation now authenticates/stages a release
+and generates the real reviewed physical-console plan; headless and Manager entries
+are packaged. Actual155-file unsigned candidate built/verified;47original payload
+files preserved.48new methods passed. Complete canonical/continuation case coverage
+is978pass,1existing Files dialog assertion failure and1root-only skip of980; the
+full suite is not green. That noncritical GUI limitation is deferred; no source-proven
+installer blocker found. Independent pinned code/security and two actual lower-plan
+Light/Dark visual/privacy checks passed. Final report/evidence accuracy and public privacy check passed scoped.
+No Pi contact or installation. Production signing/trust and fresh physical Zero2W
+qualification remain required. No further optional Manager milestone.
+[Candidate evidence](UNIFIED-INSTALLER.json) · [Fresh-install guide](INSTALLATION.md).
+
+## 2026-12-10T22:36:21.512441Z — Bounded SFTP passed; unified installer is next priority
+
+The one additional approved read-only Qt SFTP attempt passed in6.36seconds.
+Individual and bulk downloads, all expected hashes and owned cleanup passed;
+four actual Light/Dark captures saved. Product source/registry unchanged; no Pi
+mutation requested. Earlier partial attempt retained. Independent evidence, actual
+visual/privacy and owner-priority review passed; no material corrections.
+No further file-manager loop. Noncritical limits are deferred.
+Owner priority is persistent in AGENTS and coordination context: essential working
+unified installer/Manager, reuse existing code, at most two corrections per issue,
+no repeated accepted milestones/optional redesign/duplicate tests. Unified installer
+is the highest remaining development priority within approved roadmap scope.
+[Evidence](MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-10T22:08:45.883826Z — Partial live evidence reviewed; reporting corrections applied
+
+Independent evidence, execution-boundary, causality and public-privacy checks passed
+within supplied-evidence limits. Two P3 factual corrections were applied: current
+status now says R3 approved/consumed/partial, and closure by cleanup is distinguished
+from the unexercised normal Disconnect button. No application defect established.
+Zero captures: actual visual quality remains unassessed. No additional Pi operation,
+source change or repeated application suite. Authorized reporting publication only;
+then stop. Any new connection requires new exact approval; no Step148B-3 or merge.
+[Actual outcome](MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-10T22:01:37.089577Z — Actual Qt SFTP qualification partial; no retry
+
+One strict key/Tailscale SFTP connection lasted36.746seconds. Four explicit approved
+directory listings, metadata checks and the52byte individual download/SHA256 passed.
+Bulk payload262196bytes was acknowledged, but its batch did not complete: the private
+harness20second aggregate wait expired during verification and invoked cleanup.
+The binary partial was removed locally; earlier completed note/empty entries remain.
+Owned process/thread/trust cleanup and unchanged source/registry verified. No remote
+mutation or shell command, no fallback/retry. Zero screenshots captured; no visual
+qualification or full live PASS. Timing root cause is not established and no Manager
+defect is proven. Outcome/privacy review and authorized reporting publication pending.
+The one-use connection is consumed; any repeat requires a new exact owner approval.
+No Step148B-3 or merge. [Actual outcome](MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-10T21:44:38.516606Z — Synthetic creation evidence independently accepted
+
+Independent execution-boundary/report-accuracy and public-privacy checks both
+passed, with no required correction. All 28 permitted artifact pins matched.
+The review relied on supplied receipts and source, without another Pi connection.
+Only the authorized three new synthetic files were created; this does not prove
+a whole-system unchanged state or current health. No SFTP qualification has run.
+The exact read-only live R3 package still requires separate owner approval.
+Creation reporting remains local; no new GitHub publication or Step148B-3.
+[Creation receipt](MANAGER-FILE-MANAGER-FIXTURE-CREATION.json).
+
+## 2026-12-10T21:38:01.403924Z — Approved synthetic fixture created; SFTP live remains gated
+
+One actual existing-key/Tailscale Qt Terminal connection completed in3.83seconds.
+Only the exact approved Python creation command and exit were sent. Three new
+synthetic files total262196bytes; each remote readback SHA256 and size matches
+expectations fixed before connection. Normal exit0, owned SSH/thread/trust cleanup,
+zero QML warnings and unchanged laptop registry verified. No retry, SFTP download
+or screenshot qualification. Only approved synthetic Pi data changed; no
+configuration/USB/Filen/website/Tailscale/service/key changes requested. This narrow
+receipt does not establish current health or a whole-system unchanged comparison.
+Independent receipt/privacy check pending. Exact live R3 approval still required;
+no Step148B-3 or new GitHub publication.
+[Creation receipt](MANAGER-FILE-MANAGER-FIXTURE-CREATION.json).
+
+Earlier dated no-Pi/preparation records retain their original scope.
+
+## 2026-12-10T21:24:21.258670Z — Live preparation refreshed; fixture approval remains gated
+
+Latest local/GitHub baseline is7128da05bef4b59c6682cc3d9c4e864d5a397615, superseding
+the repeated request's older c943056. Workspace started clean. Fresh saved-agent
+launcher-equivalent check: ready, five loaded identities, stable context. No GUI or
+Pi connection. Explicit Start folder/no-home-fallback is already independently
+accepted and published; no further Manager improvement is needed. Existing exact
+historical audit/proposal evidence reused unchanged, with no new scans/tests/review.
+Historical63byte file has unknown current existence/PiSHA; proposed three-file
+fixture hashes remain expectations, not Pi observations. Separate creation and
+later exact live R2 approvals required. Only local preparation reporting changed;
+GitHub/app/Pi/credentials/services/network remain unchanged. No Step148B-3.
+[Current preparation](MANAGER-FILE-MANAGER-LIVE-PREPARATION.json).
+
+Earlier dated records retain their original evidence and approval state.
+
+## 2026-12-10T20:41:57.342830Z — Initial-directory correction independently accepted
+
+Start folder is required before connection; chosen first listing is captured and
+missing/denied paths never fall back to home/root/parent. Independent code/security,
+visible visual and privacy PASS, all eight actual PNGs viewed. Supplied validation:
+**932 passed/1 expected root skip of 933 across 83 groups; 10 new methods**.
+Only a footer-copy literal changed after that full run; current 33 graphical cases
+and eight actual captures passed afterward. Pre-footer actual SFTP10 passed;
+counts overlap canonical. A P3 old-behavior label is now historical, with no
+source/image change after review. Scoped Ruff17preexisting/Bandit0 retained.
+Ordinary authorized branch publication follows; no merge or Pi access. Synthetic
+file creation and exact later live qualification remain separately unapproved.
+[Accepted evidence](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json) ·
+[actual screenshots](screenshots/step-148b-2-initial-directory/README.md).
+
+Earlier dated records preserve their original evidence and approval state.
+
+## 2026-12-10T20:36:03.409964Z — Initial-folder correction locally qualified; review pending
+
+The approved Start folder control requires an explicit normalized absolute path
+before connection. First listing uses the captured folder; missing/denied paths do
+not fall back to home/root/parent. Existing trust/auth/backend/storage/launcher and
+other pages remain unchanged. **10newmethods; canonical932pass/1expected root skip
+of933 across83groups**. Only a footer-copy literal changed after the full suite;
+current33graphical tests and8actual Light/Dark desktop/compact captures passed after
+that change. Actual10Qt/OpenSSH/SFTP cases passed; counts overlap canonical.
+Independent code/security/visual/privacy review and authorized publication pending.
+No Pi connection, synthetic creation, live approval, merge or later milestone.
+[Evidence](MANAGER-FILE-MANAGER-INITIAL-DIRECTORY.json) ·
+[actual captures](screenshots/step-148b-2-initial-directory/README.md).
+
+Earlier dated records retain their original evidence and approval state.
+
+## 2026-12-10T19:50:41.027784Z — Step148B-2-Live preparation; approval required
+
+Local/GitHub baseline c943056 matches; the workspace started clean. The registered-
+agent launcher context is ready with five loaded identities; inherited shell
+context remains unavailable. No settings or keys changed. Historical synthetic
+usb-test.txt was observed at63bytes on December8, but no independently recorded Pi
+SHA256 or current-existence evidence was found. No qualified multi-file set is
+established. Initial-folder-only Manager and separate controlled three-file creation
+proposals are prepared, not implemented/executed. New fixture hashes are proposed
+deterministic expectations, not Pi observations. Later live approval must bind a
+reviewed corrected commit, exact files/hashes and one120second read-only session.
+Zero Pi connections, source edits, remote creation or service/network/config effects.
+Earlier923case results remain historical; no app regressions rerun for preparation.
+Preparation reporting remains local; no new GitHub commit or Step148B-3.
+[Preparation facts and gates](MANAGER-FILE-MANAGER-LIVE-PREPARATION.json).
+
+Earlier dated records retain their original evidence and approval state.
+
+## 2026-12-10T19:35:00.481968Z — Step148B-2 independently accepted; publication
+
+Functional Qt dual-pane SFTP is locally qualified: **922 passed, one expected root-only
+skip of 923 canonical cases across 83 groups**; all 123 new Python methods ran.
+Supplemental 192 legacy cases and 18 Bats contracts passed. Actual local key/password
+SFTP, interruption/cleanup, protected-path regressions and a 32 MiB + empty-file
+roundtrip passed. Independent code/security and privacy PASS; actual visual PASS
+for visible states after all 33 images were opened. Three images do not show their
+active/cancelled row; appearance of those rows remains unverified. The listing
+ceiling description now distinguishes 2,050 accumulated non-dot entries from the
+2,048-entry transfer manifest. Only factual reporting changed after review;
+source, tests and pixels remain the reviewed bytes. Ruff 36/Bandit 10 contextual
+findings remain, no clean-scan claim. Ordinary authorized branch publication follows;
+no merge, deployment, Pi contact/change or subsequent milestone.
+[Report](MANAGER-FILE-MANAGER.json) · [guide](MANAGER-FILE-MANAGER.md) ·
+[actual screenshots](screenshots/step-148b-2/README.md) ·
+[separately gated live proposal](MANAGER-FILE-MANAGER-LIVE-PROPOSAL.md).
+
+Earlier dated pending/rejected/failure records remain historical.
+
+## 2026-12-10T19:24:50.362982Z — Step148B-2 local qualification complete; final review pending
+
+Native Qt dual-pane Files and strict OpenSSH/SFTP transfers are implemented. **123 new
+Python methods; canonical922 passed/1 expected root-only skip of 923 across 83 groups**,
+all optional integrations executed;192supplemental legacy and18 Bats pass. Actual
+local key/password SSH/SFTP and Qt tests passed;32 MiB+empty upload/download hashes
+match.33 actual Light/Dark screenshots cover desktop/compact/portrait, confirmations,
+errors and queue states. Three intermediate security findings were corrected at1/2
+each and15 security regressions pass. Final independent exact-candidate code/security,
+visual and privacy confirmation/publication remain pending. Ruff 36/Bandit 10 retained
+contextually, scans not clean. No Pi contact/modification, merge or next milestone.
+[Evidence](MANAGER-FILE-MANAGER.json) · [guide](MANAGER-FILE-MANAGER.md) ·
+[screenshots](screenshots/step-148b-2/README.md) ·
+[unexecuted read-only live proposal](MANAGER-FILE-MANAGER-LIVE-PROPOSAL.md).
+
+Earlier dated records preserve their original evidence and approval state.
+
+## 2026-12-10T19:02:52.867004Z — Step148B-2 implementation and security correction
+
+The owner-approved isolated SFTP dependencies are installed and backed up. The Qt
+Files page and backend are implemented. Initial actual local backend54cases,
+including7OpenSSH/SFTP methods, passed. Later source/test revisions retain their
+own failures and fixture corrections; no latest-source full pass is claimed.
+Independent intermediate code/security review requires three fixes: protected
+local application destinations, other-user temporary-file substitution, and write
+grant publication after revocation. Each is at correction1/2; no new component or
+privilege change. Final actual qualification, screenshots, review and publication
+remain pending. Existing192legacy and18shell contracts passed. No Pi contact,
+configuration/application-data change, merge or subsequent milestone.
+[Current evidence and limits](MANAGER-FILE-MANAGER.json).
+
+Earlier dated records retain their original approval and evidence state.
+
+## 2026-12-10T17:42:23.685281Z — Step148B-2 isolated dependency approval pending
+
+Owner approved the graphical SFTP milestone. Local/GitHub baseline `cb1a6eee357eb56bbeaafa1530e7926d8f1190db`
+matches and the initial workspace was clean. Fixed read-only architecture review
+recommends a maintained SFTP protocol client over existing strict OpenSSH. Paramiko
+5.1.0 and six pinned dependencies (7,247,885 bytes) require explicit approval before
+installation into the backed-up isolated Manager runtime. No wheel download,
+application edit, new test/capture, actual agent/registry/key access or Pi connection
+has occurred. Earlier 799pass/1root skip is historical baseline evidence. Resume
+approved implementation/local qualification/review/publication after dependency
+approval; do not execute a live test or subsequent milestone.
+[Preparation evidence](MANAGER-FILE-MANAGER.json).
+
+Earlier dated records retain their original observations and approvals.
+
+## 2026-12-10T17:21:33.987917Z — Approved Manager launch-context correction
+
+The owner-approved `tools/launch_manager.py` explicitly selects the validated saved user-manager agent, checks readiness in the identical child environment and rechecks the registered socket before fixed Manager exec. Original `tools/ssh_context.py`, SSH identity/authentication and Manager GUI/backends are unchanged. **29new launcher tests,11existing resolver tests, canonical799passed/1expected root-only skip of800, ShellCheck0 and15Bats passed.** Fresh-process tests are explicitly mocked control-flow proofs, not actual current-agent/desktop coverage. No new dependency, agent/global configuration, shortcut installation or Pi connection. Independent review/publication follows; use the new wrapper for subsequent saved-agent launches and stop after this correction. [Evidence](MANAGER-AGENT-LAUNCH.json) · [launch guide](MANAGER-QT.md).
+
+Final independent code/security, supplied evidence/report accuracy and public privacy review PASS; no source correction. One minor archived-log reference is explicitly mapped without changing old receipts. Source/test bytes remain the independently reviewed candidate; publication completes this scope. No Pi operation or next milestone.
+
+Earlier dated records preserve their original observations and approvals.
+
+## 2026-12-10T16:56:59.776317Z — SSH recovery and actual Qt terminal qualification
+
+Owner-approved recovery verified the existing desktop agent and all five loaded public identities, backed up the saved/caller references, and corrected only the saved reference plus explicit Qt child context. Both readiness checks report ready. One actual Qt key/Tailscale session completed all seven allowed commands, one resize with matching `stty size`, normal exit0 and owned SSH/thread/trust cleanup in **6.103seconds**. Two actual Light/Dark post-exit screenshots have visible identity masks; no output was fabricated. No Manager source/registry, Pi configuration/application-data operation, service/network/key change, installation or file transfer. Normal SSH accounting/shell history may occur. Final independent review/publication follows; stop after this qualification. Permanent launcher prevention remains an unimplemented separate approval proposal. [Qualification](MANAGER-TERMINAL-LIVE-QUALIFICATION.json) · [recovery](MANAGER-SSH-AGENT-RECOVERY.json) · [actual screenshots](screenshots/step-148b-1-live/README.md) · [unimplemented launch proposal](MANAGER-SSH-AGENT-LAUNCH-PROPOSAL.md).
+
+Final independent review PASS for live execution evidence/boundary, both actual screenshot visual/privacy checks and reporting accuracy/public privacy. No blocking finding or correction. Original source/PNG bytes unchanged after review; only this factual receipt was added. Publication completes this scope; no further Pi operation or permanent launch change.
+
+Earlier dated entries preserve historical evidence and approvals.
+
+## 2026-12-10T16:19:20.848982Z — Step148B-1-Live stopped before connection
+
+The approved live qualification stopped at the mandatory local check: `python3 -B tools/ssh_context.py --check` returned `{"status":"unavailable"}` with exit1. **Zero Pi connection attempts, sessions, remote commands or live screenshots.** The registry/identity stage and Qt launch were not reached. No alternate agent, new keys, password fallback, network changes or retry was attempted. The precise underlying agent-context cause and Pi reachability/authentication remain unassessed. No Manager defect or correction is established. Existing Step148B-1 synthetic results remain historical, not live acceptance. Restore access to the existing loaded laptop agent under separately directed recovery before resuming; stop after this report, with no Step148B-2. [Sanitized evidence](MANAGER-TERMINAL-LIVE-QUALIFICATION.json).
+
+Independent blocked-report evidence/accuracy and public privacy review PASS, with no required correction. No live, visual or hardware acceptance is claimed; the actual terminal qualification remains unperformed.
+
+Earlier dated entries below preserve historical evidence and approvals.
+
+## 2026-12-10T16:05:10.627811Z — Step148B-1 final independent acceptance
+
+Step148B-1 is implemented, locally qualified and independently accepted. Canonical suite: **770 passed, one expected root-only skip of771**, across74groups;192additional legacy and15Bats passed. Added **58Python +2Bats methods**. Independent code/security, actual visual, supplied evidence/reporting and public privacy reviews PASS; all12actual screenshots viewed. Corrected two stale status descriptions and labeled older counts historical; no source/image correction was required. Scans remain nonclean with reviewed nonblocking findings. No Pi contact or merge. Authorized branch publication is recorded in PR12; stop after this milestone. [Evidence](MANAGER-REMOTE-TERMINAL.json) · [actual screenshots](screenshots/step-148b-1/README.md) · [unexecuted live proposal](MANAGER-TERMINAL-LIVE-PROPOSAL.md).
+
+Earlier dated entries below are historical and preserve their original evidence and approval state.
+
+## 2026-12-10T15:50:33.087522Z — Step148B-1 terminal qualification
+
+Terminal uses local pinned xterm.js/Qt WebEngine and existing OpenSSH, enrolled trust, registry/routes and password helper. Full canonical770pass/1expected root skip of771,192additional legacy and15Bats passed;60new methods across Python/Bats. Twelve actual synthetic frames cover Light/Dark, four sizes, empty states and paste confirmation. Final independent code/security/visual/privacy review pending; no Pi contact, merge or next milestone. [Evidence](MANAGER-REMOTE-TERMINAL.json) · [screenshots](screenshots/step-148b-1/README.md) · [guide](MANAGER-REMOTE-TERMINAL.md).
+
+
+## 2026-12-10T15:35:21.336699Z — Step148B-1 reviewed layout exception pending
+
+Actual SSH7, Bash/less2, GUI+SSH6 and legacy192 tests passed;10actual candidate frames exist. Canonical run has one confirmed paste-dialog layout failure (762pass/1fail/1root skip of764); the next6GUI cases passed separately. The original2/2 correction cap is reached. Independent review supplies a small exact patch, awaiting one explicit owner exception; no automatic third layout edit, publication or Pi test. [Evidence](MANAGER-REMOTE-TERMINAL.json).
+
+
+## 2026-12-10T14:39:25.063886Z — Step 148B-1 dependency approval
+
+Completed the bounded read-only terminal architecture evaluation and exact dependency proposal. Existing Qt Manager, backend, runtime and Pi remain unchanged. Implementation and local qualification are pending dependency approval. [Report](MANAGER-REMOTE-TERMINAL.json).
+
+
+## 2026-12-10T13:49:26.438177Z — Owner-approved Qt Manager migration
+
+Functional Qt frontend follows the accepted design and reuses the existing security/backend modules. Full canonical712passed/1expected root skip of713;192additional legacy and13Bats passed;24new tests. Thirty actual synthetic Light/Dark frames cover six sizes, Devices and enrollment. Independent code/security, actual visual and supplied test review passed; privacy passed and one minor lint-count phrase was corrected. No Pi/global change or merge. [Evidence](MANAGER-QT-MIGRATION.json) · [Launch guide](MANAGER-QT.md).
+
+## 2026-12-10T12:10:21.464530Z — Manager password sign-in
+
+Implemented owner-requested password sign-in using existing OpenSSH plus a small masked Tk ASKPASS helper. Preserved key-mode argv, strict enrolled host identity, fixed read-only probes and approved main UI. Added35tests; canonical692pass/1root skip of693, legacy192pass and8supplemental actual-dialog/SSH localhost scenarios. Captured8actual synthetic renders. Independent code/security, supplied-test, actual visual and privacy review PASS with no blockers. No Pi access or new dependencies. [Evidence](MANAGER-SSH-PASSWORD-LOGIN.json) · [Guide](MANAGER-PASSWORD-LOGIN.md).
+
+## 2026-12-10T01:59:22.535529Z — Step148A-Live actual Pi enrolled and measured
+
+Completed explicitly approved task-local existing-agent refresh and actual GUI enrollment; saved verified routes in the private laptop registry after backup. Private Tailscale key authentication and monitoring passed; direct LAN transport unavailable. Compared metrics and all eight unit ActiveStates against independent direct read-only observations; captured six actual Light/Dark screenshots with identifiers redacted. No manager source, dependencies or Pi configuration/files changed by requested operations. [Report](MANAGER-LIVE-QUALIFICATION.json) · [screenshots](screenshots/step-148a-live/README.md).
+
+## 2026-12-09T23:12:25.221023Z — Bounded target reachability cause assessment
+
+Checked existing agent/config/trust, current local routes/neighbors, specific hostname resolution and Tailscale peer/address availability before repeating SSH. Local route exists but neighbor resolution fails; private peer offline with unchanged recorded address. Two bounded path probes failed; no current replacement address found. No source, keys, services, network settings or Pi files changed. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-09T22:58:51.613561Z — Step148A-Live local recovery and two route results
+
+Completed the approved saved-agent registration update using an already-running desktop agent and existing loaded identities; no key addition/unlock or service restart. Two distinct bounded SSH routes failed before authentication. No Pi commands ran. Manager source and registry remain unchanged. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-09T22:36:49.682523Z — Step148A-Live readiness blocker recorded
+
+Recorded owner-authorized live qualification and the local existing-agent ECONNREFUSED blocker. Stopped before contacting the Pi or changing the manager registry. Published no private endpoints, identity material, credentials or live screenshots; no source defect or qualification pass claimed. See [report](MANAGER-LIVE-QUALIFICATION.json).
+
+## 2026-12-09T21:12:20.584364Z — Step 148A functional Devices page
+
+Connected guided registration, untrusted mDNS discovery/manual entry, independent fingerprint verification, private Registry/routes and explicit pinned connection/compatibility/monitoring APIs. Multiple selection, safe one-device checks, plain failures and stale-result guards added without changing existing backends or approved theme/icon bytes. 38 new tests, full regressions, 28 actual Light/Dark captures and independent code/visual PASS are recorded in [evidence](MANAGER-DEVICE-INTEGRATION.json). No actual device or privileged operation.
+
+## 2026-12-09T20:34:46.266705Z — Step147B appearance refinement
+
+Added persisted Light/Dark/Follow system appearance, collapsible vector navigation, responsive information panels and accurate service health. Independent review found native cached-dropdown and Dark-control-state defects; actual reproductions, focused corrections and real GUI tests confirm fixes. Improved button affordances, supporting type and compact layouts. Twenty-five new tests and22 actual screenshots are documented in [refinement evidence](MANAGER-UI-REFINEMENT.json). Backend/payload and working Pi remain untouched.
+
+## 2026-12-09T19:36:05.396540Z — Step147 modern desktop interface
+
+Redesigned the existing Tk/ttk Manager with navy navigation, white rounded cards, responsive metrics, semantic service states and clear unavailable/future-function labels. Backend request/security logic and original payload remain unchanged. Twenty new real GUI tests, four actual screenshots, full local regressions and independent code/visual acceptance are recorded in [the evidence report](MANAGER-UI-REDESIGN.json). Published UI commit `334b202` in [draft PR12](https://github.com/rtariq2015/cloudstick-direct/pull/12). No dependencies installed, Pi connection, merge or Step148 work.
+
 ## 2026-12-07 — final combined integration accepted
 
 Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-10T23:54:57.385656Z",
+  "milestone": "Unified CloudStick Direct installer",
+  "status": "IMPLEMENTED_CANDIDATE_WITH_REGRESSION_QUALIFICATION_LIMITATION",
+  "baseline": "312df7991e48bc313cfffa323b8f562efe486ba1",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "objective": "Consolidate the accepted Direct payload, protected local installer and Qt Manager without rebuilding working components.",
+  "reused": [
+    "47 manifest-selected original payload files with exact bytes/modes",
+    "USB gadget and read-only storage architecture",
+    "Website authentication, search and downloads",
+    "Native Filen backup independent of website",
+    "Existing Tailscale, Wi-Fi/Imager and desktop/headless policy",
+    "Existing compatibility, dependency, service, postcondition, checkpoint and recovery components",
+    "Existing Ed25519 release authentication and protected staging",
+    "Existing registry, host trust, routing and registered-agent launcher"
+  ],
+  "integration": [
+    "Qt Installation page: preferences, explicit compatibility action, independent publisher trust, real signature verification/staging, canonical plan and copyable protected console commands",
+    "Standard-library JSON CLI for validated plan, authenticated release verification/staging and truthful local checkpoint status",
+    "Fixed explicit-mode core helper dispatch losing its Python import/bootstrap prefix",
+    "Complete inert package with Qt/QML, terminal assets/licenses, existing tools and headless setup/Manager entry points",
+    "Installed Manager opens Installation and lazily validates/pins the saved SSH agent on explicit key checks"
+  ],
+  "execution_boundary": "Qt prepares and authenticates locally; privileged installation stays at the existing fresh-Pi physical console. No new remote privileged dispatcher or automatic install. Account authentication, USB detachment, root approval and manual reboot remain human steps.",
+  "package": {
+    "filename": "cloudstick-installer_0.6.0~candidate1_all.deb",
+    "size_bytes": 338534,
+    "sha256": "25ea818dcc7de4aaa68148690809fcbbdccf9dc7c2044199cc2310c9e3dbf8c1",
+    "version": "0.6.0~candidate1",
+    "architecture": "all",
+    "inventory_files": 155,
+    "original_payload_files": 47,
+    "built": true,
+    "verified": true,
+    "installed": false,
+    "production_signed": false,
+    "production_signer_configured": false,
+    "contents": "Root-owned files, safe modes, inert controls; no maintainer scripts/service activation. Excludes private state, credentials, test fixtures and caches.",
+    "build_command": "bash installer/packaging/build_deb.sh --output /new/output/cloudstick-installer_0.6.0~candidate1_all.deb",
+    "verification_command": "python3 -I -B installer/packaging/verify_deb.py PACKAGE"
+  },
+  "tests": {
+    "new_methods": 48,
+    "new_methods_passed": 48,
+    "new_methods_breakdown": {
+      "backend": 15,
+      "helper_dispatch": 1,
+      "qt": 11,
+      "package": 21
+    },
+    "canonical_and_completion": {
+      "distinct_unittest_cases": 980,
+      "passed": 978,
+      "failed": 1,
+      "skipped": 1,
+      "green_full_run": false,
+      "explanation": "Canonical command stopped at the Files placeholder dialog assertion after943 cases/four skips. Remaining10 actual Qt/SFTP,20 terminal and7 GUI-SSH cases passed separately. Three opt-in package cases initially skipped passed in a separate real candidate-build run; counts replace those skips, not add duplicate cases. One expected root-only test remains skipped.",
+      "command": "CLOUDSTICK_QT_PYTHON=<approved existing runtime> CLOUDSTICK_REQUIRE_FULL=1 bash installer/setup/test_all.sh"
+    },
+    "existing_regression_failure": {
+      "test": "FilesQML.test_placeholder_colors_follow_shared_theme_token_without_losing_active_data",
+      "location": "installer/manager/test_qt_files.py:634",
+      "observation": "Dialog visible assertion false in canonical and one targeted native-display33-case check;32 other cases passed in each group. Cause not established. Accepted Files source/test unchanged; no source-proven installer integration defect found by independent review.",
+      "disposition": "Deferred noncritical GUI qualification limitation under owner essentials-first directive; do not claim full regression success.",
+      "automatic_investigations": 2,
+      "further_retry": false
+    },
+    "qt_signed_integration": "Actual disposable Ed25519 signer \u2192 CLI authenticated staging \u2192 Qt verified artifact \u2192 canonical plan passed. No production key used.",
+    "actual_package_build_cases": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real package verification, no-clobber/bad flags and explicit-version build roundtrip"
+    },
+    "safety": "Disposable registries/directories and synthetic loopback servers only; inherited real agent cleared. No root escalation or target installation.",
+    "targeted_results_overlap": true,
+    "historical_payload_suite": {
+      "passed": 192,
+      "rerun": false,
+      "reason": "Payload unchanged; canonical payload integrity check and package verification passed."
+    },
+    "shellcheck_findings": 0,
+    "bats": {
+      "passed": 18,
+      "source": "Packaging worker supplied evidence; relevant shell fixtures unchanged afterward."
+    },
+    "scan_limits": {
+      "qt_ruff_findings": 19,
+      "qt_ruff_codes": {
+        "C408": 14,
+        "I001": 3,
+        "TRY004": 1,
+        "BLE001": 1
+      },
+      "qt_bandit_low": 2,
+      "qt_bandit_errors": 0,
+      "backend_ruff_inherited": 11,
+      "backend_bandit_low": 14,
+      "packaging_bandit_low": 6,
+      "clean_scans": false,
+      "note": "Scopes overlap; counts are not additive whole-repository totals. Contextual subprocess/style findings retained; independent code/security review found no blocker."
+    }
+  },
+  "review": {
+    "code_security": "PASS scoped; no source-proven blocker or required product correction",
+    "supplied_evidence": "QUALIFIED: first regression failed, final supplemental evidence not covered by initial reviewer",
+    "actual_visual_privacy": "PASS for the two visible lower-plan Light/Dark states",
+    "reviewer": "Fixed isolated gpt-6.1-sol high, read-only, approval never",
+    "manifest_sha256": "eee6369b6865b3df177a4e2a6c76d313c43aec40b4e47262d2540430d5ecdeb2",
+    "scope": "16 pinned source/guide files,10 evidence files,two PNGs and package identity. Supplied evidence only; no whole-branch, hardware, live, production or publication certification.",
+    "final_report_privacy": "EVIDENCE/REPORT ACCURACY PASS and PUBLIC PRIVACY PASS scoped; no material correction. Final supplemental receipts and honest non-green980-case result supported; no new product/hardware/publication certification.",
+    "final_report_reviewer": "Fixed isolated gpt-6-luna low, read-only, approval never",
+    "final_report_manifest_sha256": "078c074028b2c5fc5628287d806d6577cccd0ba30c4b5bf5e52dc3dee11269b7"
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/unified-installer/dark-installation-plan.png",
+      "sha256": "1decd821c3d472edfe59916883508a7ff4f4b7fe4815ead5ebbce34be91fd6f2",
+      "width": 1280,
+      "height": 900,
+      "kind": "actual Qt render, synthetic local fixture, no installation"
+    },
+    {
+      "path": "docs/screenshots/unified-installer/light-installation-plan.png",
+      "sha256": "caeb340296fd69fd62888fba7c5977436a5c13ca9696de5acfbc90f3849076f4",
+      "width": 1280,
+      "height": 900,
+      "kind": "actual Qt render, synthetic local fixture, no installation"
+    }
+  ],
+  "tooling": {
+    "trail_graph_fresh": true,
+    "structural_nodes": 3527,
+    "context_missing": true,
+    "summaries_pending": 3527,
+    "query": "Bounded read-only source retrieval succeeded; no paid summaries/network/global changes or learning writes.",
+    "consistency_findings": 0,
+    "caches_published": false
+  },
+  "limitations": [
+    "Full regression is not green: one existing Files dialog assertion unresolved; no installer blocker established.",
+    "Production publisher identity, signed envelope and independently distributed trust anchor required before bootstrap.",
+    "Fresh physical Pi installation has not been performed; local tests are not hardware acceptance.",
+    "Only16GiB virtual USB capacity supported; label is descriptive; Wi-Fi/hostname/user set in Imager.",
+    "No remote privileged installation or automatic recovery/reboot. Desktop mode requires an installed desktop.",
+    "Filen/Tailscale account auth and public Funnel exposure require human approvals; core does not silently enable optional maintenance timers.",
+    "Existing approved Qt runtime must be supplied; package installs no new GUI runtime."
+  ],
+  "manual_actions": [
+    "Supply a fresh Zero2W with OS13aarch64, pi UID/GID1000 and26GiB+256MiB root free space.",
+    "Establish genuine signed package/publisher trust and approve fresh-hardware procedure.",
+    "Configure Imager Wi-Fi/hostname/SSH, independently enroll/check fresh host; transfer authenticated package.",
+    "Use physical tty with USB data detached for root approval, existing prompts and any manual reboot; verify actual postconditions."
+  ],
+  "guide": "docs/INSTALLATION.md",
+  "working_pi": {
+    "contacts": 0,
+    "modifications": 0,
+    "patient_or_qa_access": 0
+  },
+  "dependencies_installed": 0,
+  "merged": false,
+  "production_deployment": false
+}

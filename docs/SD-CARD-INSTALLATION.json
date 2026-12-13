@@ -1,0 +1,830 @@
+{
+  "status": "ACTUAL_POSTRECONNECTION_CLOUD_UPLOAD_SEEN_DOWNLOAD_HASH_PENDING",
+  "observed_report_time_utc": "2026-12-12T11:40:35.738012Z",
+  "source_commit": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+  "architecture": "Laptop stages package/preferences/admitted bootstrap; native Pi setup performs dependencies/storage/services. Existing initialized PiOS settings and candidate3 preserved. No cloud-init reset or laptop ARM execution.",
+  "release": {
+    "tag": "v0.6.0+candidate4",
+    "url": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/v0.6.0%2Bcandidate4",
+    "prerelease": true,
+    "published": true,
+    "all3_public_assets_downloaded_and_matched": true
+  },
+  "helper_package": {
+    "version": "0.6.0+candidate4",
+    "bytes": 376024,
+    "sha256": "96942970e7433b71a24e75fe673566bb4c3e12112614ac47916c800846e49435",
+    "inventory_files": 164,
+    "original_payloads_preserved": 47,
+    "verification": "Package verification PASS; actual approved laptop installation exited0 and all164 installed files matched package hashes/modes/ownership. No laptop services or Pi effects.",
+    "evidence_class": "Historical published Candidate4 package; actual current helper is Candidate5 in compatibility_correction.package"
+  },
+  "pi_package": {
+    "version": "0.6.0+candidate3",
+    "bytes": 348340,
+    "sha256": "cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791",
+    "unchanged": true,
+    "exact_existing_inventory": 157
+  },
+  "tests": {
+    "final_native_delta": {
+      "run": 61,
+      "passed": 60,
+      "skipped": 1,
+      "source": "4b3069d",
+      "class": "Disposable files/fixtures; actual native entry orchestrated with root/platform/effect simulation; no actual Pi effects"
+    },
+    "gui": {
+      "passed": 60,
+      "skipped": 0,
+      "source_pins": "unchanged from NATIVE-GUI report"
+    },
+    "package_metadata": {
+      "passed": 4
+    },
+    "visual": {
+      "viewed": 12,
+      "verdict": "Actual synthetic visual/privacy PASS scoped"
+    },
+    "broad_prior_grouped": {
+      "source": "c2d0365",
+      "run": 1137,
+      "passed": 1129,
+      "failed_or_error": 3,
+      "skipped": 5,
+      "green": false,
+      "limits": "Two unchanged protected-reader fixture ancestry errors, one exhausted/deferred Files dialog failure;2root/Pi skips+3opt-in package tests. Final delta is separate; no whole-suite-green claim."
+    },
+    "scans": "Ruff/Bandit retain baseline findings; final correction introduced no new signatures. ShellCheck0; earlier18Bats pass.",
+    "structural": "Existing local Trail graph refreshed; consistency passed against actual published branch. Semantic context remains missing/pending; no paid/deep summaries or savings claim."
+  },
+  "independent_review": {
+    "source": "4b3069decda3dd3728cade14d33187963bd0f9e6",
+    "code_security": "PASS scoped static",
+    "installation_correctness": "PASS three native preclaim findings addressed; no new material blocker",
+    "package_evidence_privacy": "PASS scoped",
+    "limits": "Unchanged components rely on prior20-file review; no actual physical acceptance or whole-branch approval."
+  },
+  "preserved_counters": {
+    "custom_archive": {
+      "used": 3,
+      "maximum": 3,
+      "state": "Frozen/exhausted; retired from reachable workflow, not repaired"
+    },
+    "system_dpkg_hook_log": {
+      "used": 2,
+      "maximum": 2
+    },
+    "image_identity": {
+      "used": 2,
+      "maximum": 2
+    },
+    "tailscale_state": {
+      "used": 2,
+      "maximum": 2
+    },
+    "native_new_findings": {
+      "root_user_dpkg_input": {
+        "used": 1,
+        "maximum": 2
+      },
+      "preclaim_collision_space": {
+        "used": 1,
+        "maximum": 2
+      },
+      "package_prerequisites": {
+        "used": 1,
+        "maximum": 2
+      }
+    }
+  },
+  "actual_inspection": {
+    "class": "Dated local read-only metadata/allowlisted OS/package/boot files; no private keys/passwords or unrelated drive contents",
+    "test_card_os": "Trixie13, ARM64",
+    "existing_inert_candidate3_matches": 157,
+    "python3_and_openssh_client": "installed snapshot",
+    "capacity": "approximately197GB",
+    "no_current_health_claim": true
+  },
+  "effects": {
+    "new_system_dependencies": 0,
+    "helper_installed": true,
+    "card_prepared": true,
+    "native_boot_executed": "Owner physical photo shows setup process executed and exited0; no independent target read",
+    "cloud_operations": "Approved Tailscale account sign-in only; no Filen backup data transfer",
+    "original_working_card_modified": false,
+    "main_merge": false,
+    "tailscale_account_sign_in": true,
+    "filen_backup_transfer": false
+  },
+  "remaining_essential_boundary": "Owner downloads CloudStick-Reboot-Test.txt and CloudStick-Offline-Test.txt from dedicated cloud qualification folder and identifies saved files; coordinator compares58bytes and retained expectedSHA. Automatic browser download methods remain exhausted. Do not claim offline queue, arbitrary outage, mountloss, powerloss or large-data qualification.",
+  "guide": "docs/SD-CARD-INSTALLATION.md",
+  "github_checks": "At reviewed source head, PR12 open draft; no current-head statuses or push Actions runs returned. No CodeRabbit/CI success or Pullfrog acceptance claimed; optional Pullfrog not invoked.",
+  "actual_execution": {
+    "owner_approved": true,
+    "helper_install_exit": 0,
+    "installed_helper_files_verified": 164,
+    "selected_card_identity_reconfirmed": true,
+    "candidate3_files_reverified_unchanged": 157,
+    "card_write_operations": 1,
+    "safe_ejection_verified": true,
+    "installation_on_pi_verified": false,
+    "actual_gui_inspection": "PASS offline_target supportedmountedOSaccounts; physicalhardwareunverified",
+    "candidate5_upgrade": {
+      "exit": 143,
+      "owner_reports_auth_window_absent": true,
+      "candidate4_files_reverified": 164,
+      "candidate5_installed": false,
+      "installer_processes_remaining": false,
+      "card_writes": 0,
+      "historical_failed_pkexec_attempt": true
+    },
+    "candidate5_installed": true,
+    "candidate5_installed_files_verified": 164,
+    "candidate3_release_verified_in_gui": true,
+    "card_writes": 1,
+    "status": "prepared-offline and safely ejected",
+    "protected_readback": "PASS scoped exact written-file verification",
+    "staged_package_verified": true,
+    "bootstrap_files_verified": 4,
+    "preserved_candidate3_files": 157,
+    "boot_backup_and_delta": "exact",
+    "unit_and_enable_link": "exact",
+    "plan_receipt_and_journals": "matching",
+    "os_accounts_package_database": "unchanged snapshot hashes",
+    "partitions_and_filesystem_identities": "unchanged",
+    "partitions_unmounted": 2,
+    "drive_powered_off": false,
+    "account_cloud_pending": true,
+    "helper_version": "0.6.0+candidate5",
+    "owned_admin_terminal_closed": true,
+    "installer_processes_remaining": false
+  },
+  "compatibility_correction": {
+    "issue": "ACTUAL-APT-PGP-KEYRING",
+    "attempt": 1,
+    "maximum": 2,
+    "source_commit": "cb5f45633fb2e70ec2f58a83dc0c1240f16f635b",
+    "change": "Admit only exact official .pgp alternatives for both fixed archive keyrings; hash every referenced keyring and retain authenticated-only native APT guards.",
+    "official_reference": "https://packages.debian.org/trixie/all/debian-archive-keyring/filelist",
+    "tests": {
+      "run": 51,
+      "passed": 50,
+      "root_pi_skip": 1,
+      "package_tests_passed": 4,
+      "two_new_cases_after_test_only_loop_adjustment_passed": 2
+    },
+    "actual_readonly_component": "Updated apt_trust accepts selected card source/keyring bindings; this is not full root inspection, card preparation or native success.",
+    "package": {
+      "version": "0.6.0+candidate5",
+      "bytes": 376096,
+      "sha256": "c19c73478c69babf0767430cee8692d24475a59d17a947af15e7c0fbcb742ad9",
+      "verification": "164files47payloadsPASS",
+      "installed": true,
+      "release_published": false
+    },
+    "review": {
+      "source": "cb5f45633fb2e70ec2f58a83dc0c1240f16f635b",
+      "code_security": "ACCEPTED scoped",
+      "installation_correctness": "ACCEPTED filename compatibility correction",
+      "blockers": 0,
+      "limits": "Static source and supplied verifier evidence only; no actual updated helper/card/native execution."
+    },
+    "scan_limit": "Non-clean Ruff/Bandit retained; Ruff artifact predates test-only loop simplification. No exact-final clean scan claim.",
+    "structural": "Local structural graph refreshed; graph current, semantic context missing/pending; Trail consistency no findings.",
+    "approval": "R2 and one explicit visible-terminal authentication attempt approved; installed postconditions verified. Prior pkexec143 evidence preserved."
+  },
+  "actual_result_review": {
+    "status": "PASS scoped supplied evidence/report accuracy and public privacy",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "sandbox": "read-only",
+    "approval": "never",
+    "exit": 0,
+    "reviewed_candidate_base": "75260cdf09d51f132122d7bdad069162888a2a72",
+    "limits": "Pinned public report and supplied local receipts/readback verifier only; no target reobservation, screenshots, native/physical/whole-system acceptance. Pending-review placeholders synchronized after completion."
+  },
+  "owner_first_boot_observation": {
+    "observed_at": "2026-12-11T20:33:49.557287Z",
+    "evidence_class": "Owner-supplied physical console photos; no coordinator Pi connection",
+    "unit": "cloudstick-sd-finalize.service",
+    "process_exit": "0/SUCCESS",
+    "post_run_state": "inactive(dead)",
+    "finished_successfully_visible": true,
+    "maintenance_account_creation_visible": true,
+    "duration": "unknown; clock timestamps not used as elapsed time",
+    "commission_receipt": "not independently inspected",
+    "functional_checks": "USB/website/authentication/downloads/Filen/Tailscale/reboot/resource verification pending"
+  },
+  "functional_qualification": {
+    "website": {
+      "unauthenticated": 401,
+      "authenticated": 200,
+      "authenticated_evidence": "Owner-pasted Pi curl result and reported laptop browser page loaded; no passwords retained",
+      "overview": "Owner reports12/17checks; service checks are not complete functional acceptance",
+      "browser_content_inspection": "Brave accessibility tree unavailable; no automated visual pass"
+    },
+    "tailscale": {
+      "login": "Owner executed approved bounded sign-in and reported Success",
+      "self_status": "Owner reports test node signed in",
+      "same_lan_discovery_probe": {
+        "sent": 1,
+        "reply": 1,
+        "exit": 0
+      },
+      "normal_icmp_through_tailscale_address": {
+        "sent": 1,
+        "reply": 1,
+        "exit": 0
+      },
+      "off_lan_or_website_over_tailscale": "not yet tested",
+      "public_serve_funnel": "not enabled",
+      "dns_route_acceptance_tailscale_ssh": "left disabled"
+    },
+    "usb": {
+      "evidence_class": "Actual laptop selected fresh-Pi USB gadget filesystem test",
+      "capacity_bytes": 17179869184,
+      "filesystem": "vfat",
+      "relative_file": "qualification/CloudStick-Test.txt",
+      "bytes": 58,
+      "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "files_created": 1,
+      "write_readback": "PASS",
+      "safe_unmount": "PASS verified mount absence",
+      "overwrite": false,
+      "format": false,
+      "direct_backing_image_access": false,
+      "procedure_correction": {
+        "used": 1,
+        "maximum": 2,
+        "issue": "Test file initially placed at USB root outside website shared folder",
+        "resolution": "Moved same verified file into existing qualification folder with no-clobber; safely unmounted again. No source correction or extra file creation."
+      },
+      "website_search_download_hash": {
+        "status": "PASS single-file round trip",
+        "evidence_class": "Owner-designated website download independently read on laptop and compared to original prepared synthetic bytes",
+        "bytes": 58,
+        "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "matches_independent_expected": true,
+        "explicit_search_ui_interaction": "not independently observed",
+        "no_concurrent_write_bulk_or_interruption_claim": true
+      }
+    },
+    "optional_timers": "Guardian/HTTPS clock timers deliberately unenabled by native commissioning; no functional failure established",
+    "remaining_groups": [
+      "Native Filen account/setup and independently verified automatic backup to separate test folder",
+      "Selected remote website access",
+      "One bounded reboot/short interruption recovery with persistence and resource checks"
+    ]
+  },
+  "laptop_filen_onboarding": {
+    "updated_at": "2026-12-12T01:45:56.995522Z",
+    "status": "NATIVE_FILEN_SIGNIN_BLOCKED_AT_USB_DETACHMENT",
+    "version": "0.6.0+candidate6",
+    "package": {
+      "sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
+      "bytes": 377628,
+      "inventory_files": 164,
+      "unchanged_original_payload_files": 47,
+      "installed": true,
+      "released": false,
+      "installed_scope": "Laptop and independently identified fresh test Pi; account/cloud actions pending"
+    },
+    "implementation": "Manager fixed-purpose Connect Filen and Enable Filen backup actions using enrolled interactive OpenSSH; native0.3.1 prompts, no Linux command typing. Consent freezes target/route/auth. Account sign-in and cloud activation remain separately confirmed. Existing physical core/default Filen commands unchanged.",
+    "research": {
+      "decision": "Reuse installed pinned Rust CLI in existing Manager terminal; no new SDK/runtime/server. Tailscale uses laptop browser authorization URL, not Pi browser. New graphical credential form not implemented; native private prompts are shown in Manager.",
+      "official_sources": [
+        "https://docs.filen.io/docs/cli-rs/auth/",
+        "https://docs.filen.io/docs/cli-rs/usage/",
+        "https://docs.filen.io/docs/sdk/authentication/",
+        "https://tailscale.com/docs/reference/tailscale-cli/up",
+        "https://github.com/FilenCloudDienste/filen-rs/blob/main/filen-cli/src/auth/mod.rs"
+      ],
+      "limits": "Current upstream source supports documented approach but is not binary-source equivalence proof. Local pinned Filen version remains0.3.1; no upgrade/download executed."
+    },
+    "security": "Root approval, isolated trusted-tree helper, completed checkpoint, verified native binary, protected profile, no credential/service overwrite, detached readonly USB source retained. SSH ancestry is checked using root-owned admitted server executable, not caller environment. Credentials stay in native client/600private profile on Pi, not command arguments, Manager settings or logs. Saved Filen auth is sensitive reusable login material, not a password hash.",
+    "tests": {
+      "focused": {
+        "passed": 64,
+        "subtests_passed": 34,
+        "command": "pytest -p no:cacheprovider installer/setup/test_filen_resume.py installer/setup/test_filen_activate.py installer/setup/test_filen_enable.py installer/setup/test_privileged_helper.py installer/manager/test_terminal_session.py -q"
+      },
+      "installation_qml": {
+        "passed": 23,
+        "class": "Synthetic existing Qt runtime unittest; no live device"
+      },
+      "terminal_qt_broad": {
+        "run": 22,
+        "passed": 21,
+        "failed": 1,
+        "limitation": "Existing offscreen terminal selection/clipboard assertion failed; cause not established and accepted terminal milestone not reopened."
+      },
+      "final_actual_dialogs": {
+        "passed": 2,
+        "class": "Actual sandbox-enabled WebEngine with synthetic session factory; sign-in confirmation target freeze/cancel/accept and backup cancel; no actual SSH/account/data"
+      },
+      "historical_failures": "First pytest collection lacked PySide; reused existing Qt runtime without installing. First actual-renderer run3pass1failure due new dialog sizing loop, corrected1/2 using existing dialog pattern. New focused trust-file test fixture corrected1/2 before final64pass. Earlier results retained.",
+      "browser_smoke": "Unavailable installed Playwright browser cache; no browser download or pass claim",
+      "package": "Exact164file root-owned safe-mode inert controls/import verification and47payload preservation PASS",
+      "scan": "Final four changed production Python modules: Ruff15findings versus16baseline (candidate adds one C408style finding and removes two ISC004); Bandit11LOW bothbaseline/candidate. Non-clean, no new severity claim."
+    },
+    "independent_review": {
+      "r1": "PASS scoped static auth-only implementation, prior source pins; historical",
+      "r2": "PASS scoped static final authentication/activation and GUI consent source; all10pins matched before/after, no source-proven security/correctness/data-integrity blocker",
+      "reviewed_product_pins": {
+        "installer/setup/filen_activate.py": "01e25a9d57a6e95ab65e97c45d2e645c5038fe6741fa609ed47d40195e0aeeaf",
+        "installer/setup/privileged_helper.py": "4594e5e2814cf9083042f2de9a15b537284842595debe1280c930fe9f348fdf6",
+        "installer/manager/terminal_session.py": "279a9413672249c20d210e14dcdb3112becd0c77b59ba02d7cb93325ac2b78ee",
+        "installer/manager/qt_terminal.py": "5147c61d94efa328636d7961a1fe680e008aabdaf47034f9c5870ccfaccdaaf9",
+        "installer/manager/qml/Terminal.qml": "33848c65dd6b19357a4aa10d5d072b758af700b32ba7e752beb8523df0703cb3",
+        "installer/manager/qml/Installation.qml": "ae69c54260071988b8f4cfcdacf305f8b4167b6737d37aea5a2f64e1acc4387f"
+      },
+      "hardware_or_cloud_acceptance": false,
+      "scope": "Fixed raspi-agent consultation, gpt-6.1-sol high, read-only approval never; no project execution/imports, tests, network, credentials or device access."
+    },
+    "remaining": "Consolidate actual installation lessons into essential Manager/SD-installer usability improvements within approved scope; prioritize clear progress, account setup, folder selection, plain-English errors and final verified summary. Preserve existing security and explicit live-action approvals. No further duplicate backup tests are needed for the completed cases.",
+    "actual_laptop_update": {
+      "observed_utc": "2026-12-11T22:46:55.160302Z",
+      "evidence_class": "Actual authorized laptop package update and independent unprivileged readback",
+      "version": "0.6.0+candidate6",
+      "package_sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
+      "dpkg_status": "install ok installed",
+      "installed_inventory_files_matched": 164,
+      "hashes_ownership_modes": "PASS",
+      "manager": "Installed UI open against existing isolated test registry; global/original registry and HOME unchanged",
+      "pi_package_update": "not started",
+      "filen_authentication_or_cloud_transfer": "not started",
+      "limits": "Terminal exited but its screen history unavailable; no terminal exit-code claim. File inventory and dpkg database support installed-state conclusion."
+    },
+    "actual_test_pi_update": {
+      "observed_utc": "2026-12-12T00:49:07.187338Z",
+      "evidence_class": "Actual owner-visible enrolled test-Pi SSH update; bound native preflight/install/readback script exit0 reported by Orca terminal wait",
+      "version": "0.6.0+candidate6",
+      "exit_code": 0,
+      "package_sha256": "25e2ea6184208ed6f4c66d86e9d4875537051bf5e737517f091658a7e3e4461a",
+      "preflight": "Fresh test Pi model/architecture/OS/account/name and exact Candidate3 rollback/Candidate6 package hashes checked before sudo",
+      "postconditions": "InstalledCandidate6 and all164 file hashes/rootownership/modes enforced before successful script exit",
+      "inventory_files_matched": 164,
+      "limits": "Final screen/stream unavailable after exit; conclusion uses exact guarded script and observed exit0, not a quoted final stdout or additional SSH connection. Package update only, not Filen/cloud/hardware acceptance.",
+      "runtime_service_configuration_changes": false,
+      "filen_account_or_upload_started": false
+    },
+    "actual_filen_signin_attempt": {
+      "observed_utc": "2026-12-12T01:45:56.995522Z",
+      "evidence_class": "Owner-pasted actual native traceback mapped to installed reviewed helper; no raw credential/account output exported",
+      "operation": "authenticate-filen-ssh",
+      "result": "Blocked before native account authentication",
+      "reason": "USB controller not confirmed detached",
+      "call_order": "Stopped in installation/source preconditions before native profile authentication/export",
+      "scope": "This attempt did not start Filen login or cloud upload. No guard/configuration/source change or automatic retry. Physical cable state is not independently observed.",
+      "next": "Owner confirms separate power and safely ejected/disconnected USB data. If already unplugged, bounded read-only diagnosis rather than retry. One new owner-directed attempt requires explicit successor approval; prior attempt retained."
+    },
+    "essential_usability_observations": [
+      "A regular password terminal blocks a guided sign-in session with Finish existing password session, requiring cleanup before Connect Filen. No fixed Filen transport had started during that blocked UI request.",
+      "Native physical precondition failure is displayed as a long Python traceback; plain-English USB-data guidance is needed after actual qualification. Runtime guard is retained, not diagnosed as defective."
+    ],
+    "usb_state_diagnosis": {
+      "measurement_time_utc": "2026-12-12T01:49:33.632318Z",
+      "evidence_class": "Actual pinned fresh test-Pi unprivileged read-only collection plus exact laptop synthetic-volume absence lookup",
+      "udc_state": "configured",
+      "udc_function": "g_mass_storage",
+      "storage_view": "vfat read-only",
+      "owner_physical_report": "USB data cable was already absent",
+      "laptop_exact_test_volume_present": false,
+      "cause": "unknown",
+      "changes": false,
+      "recovery_review": "R1 QUALIFIED; R2 BLOCK for 0600-versus-0400 claim expectation, two consultations consumed; no execution approval",
+      "next": "Owner completes private native Filen prompts in existing Manager session; verify result before separately authorized backup activation/cloud integrity checks.",
+      "recovery_correction": {
+        "observed_utc": "2026-12-12T02:05:39.653357Z",
+        "owner_approved": true,
+        "delta": "Proposed claim expected mode0600 to0400 only",
+        "validation": "Exact delta and syntax PASS; no execution or third independent review",
+        "remote_changes": false
+      },
+      "restart_execution": {
+        "observed_utc": "2026-12-12T02:09:36.829841Z",
+        "preflight": "PASS",
+        "bootstrap_hashes_matched": 4,
+        "command_returncode": 0,
+        "completed_reboot_commands": 1,
+        "postboot": "not measured; owner return confirmation pending",
+        "native_filen_retry_started": false
+      },
+      "postboot_connection": {
+        "observed_utc": "2026-12-12T02:13:41.197434Z",
+        "ssh_returncode": 255,
+        "measurement_returned": false,
+        "error": "Connection closed by host",
+        "cause": "unknown"
+      },
+      "successful_postboot": {
+        "observed_utc": "2026-12-12T02:17:41.698362Z",
+        "ssh_returncode": 0,
+        "changed_boot_id": true,
+        "udc_state": "not attached",
+        "configfs_bindings_empty": true,
+        "storage_view": "vfat read-only",
+        "http_challenge": 401,
+        "maintenance_http": 200,
+        "synthetic_file_intact": true,
+        "installer_version": "0.6.0+candidate6",
+        "limits": "Narrow dated observations, no complete functionality or cloud acceptance"
+      }
+    },
+    "conditional_postboot_signin": {
+      "observed_utc": "2026-12-12T02:19:13.232093Z",
+      "fixed_native_session_started": true,
+      "account_success": "unverified",
+      "backup_activation": false
+    },
+    "native_authentication_result": {
+      "observed_utc": "2026-12-12T02:21:48.582355Z",
+      "evidence_class": "Owner supplied native final completion output",
+      "status": "PASS",
+      "keyring": "Unavailable; explicitly consented private-file fallback and export completed",
+      "backup_enabled": false,
+      "cloud_transfer_verified": false,
+      "raw_credentials_or_output_published": false
+    },
+    "test_folder_and_activation": {
+      "observed_utc": "2026-12-12T02:26:28.941195Z",
+      "account_match": true,
+      "folder": "/CloudStick-Fresh-Test",
+      "new_folder_created": true,
+      "empty_folder_observed": true,
+      "fixed_native_activation_session_started": true,
+      "activation_outcome": "unverified",
+      "cloud_integrity": "unverified",
+      "original_device_modified": false
+    },
+    "activation_first_result": {
+      "observed_utc": "2026-12-12T02:34:20.332215Z",
+      "evidence_class": "Owner native output plus reviewed source order",
+      "reason": "Uppercase YES rejected by exact lowercase yes comparison",
+      "service_enabled_by_attempt": false,
+      "retry": "prepared, not approved"
+    },
+    "actual_activation_and_upload": {
+      "observed_utc": "2026-12-12T02:50:28.685547Z",
+      "native_result_evidence": "Owner supplied final native markers",
+      "service_active": true,
+      "automatic_startup_enabled": true,
+      "cloud_evidence": "Independent authenticated browser listing",
+      "synthetic_file": "qualification/CloudStick-Test.txt",
+      "cloud_size_bytes": 58,
+      "download_checksum": "PASS58bytes exact retained SHA256; owner-designated independent cloud download",
+      "interruption_or_post_activation_reboot_qualification": false
+    },
+    "cloud_download_integrity": {
+      "observed_utc": "2026-12-12T02:55:02.135876Z",
+      "evidence_class": "Owner designated independent cloud download; actual local byte and SHA256 comparison",
+      "bytes": 58,
+      "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "matches_original": true,
+      "file": "qualification/CloudStick-Test.txt",
+      "scope": "One synthetic file cloud round trip; no recurring changes, outage, post-activation reboot or larger-data acceptance"
+    },
+    "resilience_reboot": {
+      "observed_utc": "2026-12-12T03:06:21.476945Z",
+      "evidence_class": "Actual pinned fresh testPi read-only postboot collection",
+      "changed_boot_id": true,
+      "backup_active": true,
+      "backup_enabled": true,
+      "backup_unit_unchanged": true,
+      "automatic_restarts_observed": 1,
+      "restart_cause": "unknown",
+      "readonly_source_and_original_file_intact": true,
+      "website_http": {
+        "challenge": 401,
+        "maintenance": 200
+      },
+      "fresh_postboot_transfer": "pending",
+      "connection_interruption": "not performed"
+    },
+    "postboot_fresh_upload": {
+      "observed_utc": "2026-12-12T03:19:26.077886Z",
+      "evidence_class": "Actual exact-device exclusive source write/readback, safe unmount and independent authenticated cloud listing",
+      "file": "qualification/CloudStick-Reboot-Test.txt",
+      "bytes": 58,
+      "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "new_cloud_file_observed": true,
+      "download_checksum": "PASS: independent download matches original 58 bytes and SHA-256",
+      "forced_service_restart_or_rescan": false,
+      "download_verification": {
+        "observed_utc": "2026-12-12T11:48:00.681996Z",
+        "evidence_class": "Owner-designated independent cloud download; actual local byte comparison",
+        "bytes": 58,
+        "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "result": "PASS",
+        "scope": "Fresh synthetic backup upload after approved test-Pi reboot",
+        "pi_changes": false
+      }
+    },
+    "interruption_test_preparation": {
+      "automated_r1_review": "BLOCK6material procedure findings; no execution",
+      "selected_r2": "Manual physical testPi Wi-Fi off/on with exact unprivileged synthetic fixture write and guarded cleanup",
+      "final_review": "QUALIFIED manual R2; exact timeout/isolated-invocation corrections applied and repinned; no third review/PASS claimed",
+      "network_interruptions_executed": 0,
+      "new_privileged_services_created": 0,
+      "local_validation": "Syntax and AST finite subprocess timeout check passed; fresh python -I -B ignores inherited PYTHONOPTIMIZE=2 and retains optimize0",
+      "remaining": "Clarify whether Pi controls, laptop controls or both are unavailable. Leave network unchanged until recovery is available; no third review or automated-disconnect revival. Independently finish fresh postboot cloud-download checksum if laptop controls work.",
+      "physical_recovery": "Owner reports unavailable peripheral controls; clarification pending",
+      "offline_fixture_writes": 0
+    },
+    "usb_controls_guidance": {
+      "evidence_class": "Official hardware guidance plus owner observation, no new device inspection",
+      "reference": "https://www.raspberrypi.com/news/usb-gadget-mode-in-raspberry-pi-os-ssh-over-usb/",
+      "mechanism": "Zero2W single USB data port in device/gadget role cannot simultaneously host USB keyboard/mouse",
+      "owner_observation": "Only Pi controls fail while USB data attached; laptop controls normal",
+      "limit": "Two configurations observed read-only. Adapter-reported snapshot has no HID detection; cannot infer role-switch support/failure cause from DT mode and controller state alone. Filtered boot lines have no section context and are not a conflict finding.",
+      "owner_clarification": "Failure occurred after disconnecting laptop cable and attaching OTG keyboard/mouse adapter",
+      "live_cable_observation": {
+        "observed_utc": "2026-12-12T03:45:43.709642Z",
+        "device_tree_mode": "otg",
+        "controller": "configured mass storage",
+        "usb_hid_interfaces": 0,
+        "backup_active_enabled": true
+      },
+      "adapter_observation": {
+        "observed_utc": "2026-12-12T11:20:15.170814Z",
+        "evidence_class": "Actual pinned unprivileged testPi snapshot with owner-reported adapter attachment",
+        "device_tree_mode": "otg",
+        "controller_state": "configured",
+        "controller_function": "g_mass_storage",
+        "usb_device_count": 1,
+        "hid_interface_count": 0,
+        "hid_driver_names": [],
+        "cause": "unknown; wiring/type/power not physically inspected",
+        "changes": false
+      },
+      "adapter_reboot": {
+        "observed_utc": "2026-12-12T11:23:10.569889Z",
+        "owner_approved": true,
+        "preflight": "PASS",
+        "reboots_requested": 1,
+        "ssh_returncode": 255,
+        "postboot_completion": "Owner reports desktop return and mouse/keyboard use; changed boot ID not remotely measured",
+        "configuration_changes": false
+      },
+      "owner_adapter_boot_result": {
+        "observed_utc": "2026-12-12T11:25:15.755255Z",
+        "evidence_class": "Owner physical report",
+        "mouse_working": true,
+        "keyboard_working": true,
+        "condition": "Normal boot with OTG adapter attached",
+        "software_configuration_changed": false,
+        "automatic_hotplug": "unqualified",
+        "fresh_usb_enumeration": "not collected"
+      }
+    },
+    "manual_wifi_cycle": {
+      "observed_utc": "2026-12-12T11:31:12.328215Z",
+      "evidence_class": "Owner physical report plus separate fixed-target ICMP probe",
+      "instructed_pause_seconds": 30,
+      "actual_duration": "not instrumented",
+      "owner_reports_reconnected": true,
+      "target_replies": true,
+      "fresh_transfer_after_recovery": "pending",
+      "new_offline_file_queued_during_outage": false,
+      "remote_network_or_service_commands": 0
+    },
+    "post_reconnection_upload": {
+      "observed_utc": "2026-12-12T11:40:35.738012Z",
+      "evidence_class": "Actual local exclusive source write/readback/safe unmount plus independent authenticated cloud listing",
+      "file": "qualification/CloudStick-Offline-Test.txt",
+      "bytes": 58,
+      "source_sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+      "cloud_new_object_seen": true,
+      "created_after_reconnection": true,
+      "queued_while_offline": false,
+      "manual_backup_restart_or_new_signin": false,
+      "download_checksum": "PASS: independent owner-designated download matches original 58 bytes and SHA-256",
+      "optional_resource_status": "SSH255 no measurement, not retried",
+      "download_verification": {
+        "observed_utc": "2026-12-12T11:46:04.447924Z",
+        "evidence_class": "Owner-designated independent cloud download; actual local byte comparison",
+        "bytes": 58,
+        "sha256": "e45fb66444ced01db0617ed2c4bbd0c06516e38b1ebc4872f8b8a3310b2a4112",
+        "result": "PASS",
+        "scope": "Fresh upload created after Wi-Fi reconnection; not offline-queued-file recovery",
+        "pi_changes": false
+      }
+    },
+    "bounded_backup_qualification": {
+      "observed_utc": "2026-12-12T11:48:00.681996Z",
+      "result": "PASS for fresh synthetic transfers after reboot and after reconnection",
+      "limits": "No queued-offline, arbitrary outage, live mount-loss, power-loss or large-data acceptance; current device health is not inferred from dated snapshots."
+    }
+  },
+  "updated_at": "2026-12-12T13:02:56.893237Z",
+  "installer_usability": {
+    "updated_at": "2026-12-12T12:03:06.670873Z",
+    "status": "CANDIDATE7_INSTALLED_AND_VERIFIED_ON_LAPTOP",
+    "owner_approval": "Simplify installer using actual lessons and update GitHub",
+    "last_verified_publication": "8bfa41a8feccd52860644384f2d5a2d9853a1873",
+    "changes": [
+      "Five SD stages: download, card, settings, review/prepare, boot",
+      "Website/Pi/laptop/cloud password guidance; salted hashes and secret clearing unchanged",
+      "Exact card and native-install consents preserved; technical inventory collapsed",
+      "Resume after boot without repeating card writes",
+      "Guided Filen entry preserves selected Pi and SSH authentication; unknown name is not replaced by another Pi",
+      "Scrollable account help explains USB detachment, separate power, lowercase yes and independent cloud verification"
+    ],
+    "package": {
+      "version": "0.6.0+candidate7",
+      "bytes": 379420,
+      "sha256": "91105ad0a9f81827bdc406974d965fbb8f616df3a256912a272fb55da4809dcd",
+      "inventory_files": 164,
+      "original_payload_files_unchanged": 47,
+      "verified": true,
+      "installed": true,
+      "github_release_published": false,
+      "role": "Laptop Manager usability update; admitted SD-staged Pi package remains candidate3"
+    },
+    "validation": {
+      "wizard_qml": {
+        "tests": 62,
+        "passed": 62,
+        "command": "QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software <existing-qt-python> -B -m unittest discover -s installer/manager -p 'test_qt*installation.py' -q",
+        "class": "Synthetic production QML; no devices/helper/network"
+      },
+      "terminal_contracts": {
+        "run": 25,
+        "passed": 17,
+        "skipped": 8,
+        "limits": "Opt-in actual renderer tests separately exercised only for affected flow; old offscreen clipboard failure not rerun"
+      },
+      "actual_qt_renderer": {
+        "tests": 4,
+        "passed": 4,
+        "scope": "Full Manager handoff, unknown target, auth selection, frozen consent, sign-in accept/cancel, backup cancel; synthetic transport only; Xvfb sandbox enabled"
+      },
+      "captures": {
+        "count": 16,
+        "scope": "Production SD QML Light/Dark at1280x860 and720x600; synthetic only"
+      },
+      "read_only_scans": {
+        "ruff_baseline": 31,
+        "ruff_final": 32,
+        "delta": "One I001 import-order style finding in new test; not clean",
+        "bandit_baseline": 1,
+        "bandit_final": 1,
+        "scope": "Three changed test/capture Python files; no production Python changes or scan errors"
+      },
+      "trail": {
+        "structural_graph_fresh": true,
+        "nodes": 4026,
+        "optional_prose_missing": true,
+        "findings": 0,
+        "learning": "Existing fixed-purpose Filen learning already covers preserved behavior; no duplicate/new architecture learning written"
+      }
+    },
+    "independent_review": {
+      "result": "PASS scoped static review; no material findings",
+      "role": "Fixed raspi-agent consultation",
+      "actual_model": "gpt-6.1-sol",
+      "effort": "high",
+      "sandbox": "read-only",
+      "approval": "never",
+      "exit_code": 0,
+      "reviewed_pins": {
+        "installer/manager/qml/Installation.qml": "113510fe3a2019e2031490c66baae6372c44dd4d07a9ccb52251d6bb59c2393e",
+        "installer/manager/qml/Main.qml": "a78980523df43fc42fde32ecabd9dcaef24acbe9a0e098cc8a3af287c47352b7",
+        "installer/manager/qml/Terminal.qml": "ff44157c1e501508778dfbdd94635731955621da3b2366493296433367edf2ff",
+        "installer/manager/test_qt_sd_installation.py": "1202ef37c76470a5647b34ae3010d38f35f04915f2b852598a8d18fb6ed08515",
+        "installer/manager/test_qt_terminal.py": "e654b604db2b9191aa6bb328cdab912c408b4271c58bb55c1f3754abd9d50b24",
+        "installer/manager/capture_qt_sd_installation.py": "c03429071da873a0f29079138fab6487faf714e67df91d36fb1a34398b9ca736"
+      },
+      "limits": "No independent code execution or device/account acceptance"
+    },
+    "limits": [
+      "No live Pi/account/cloud/storage/network/service actions in this update",
+      "No automatic Tailscale/Funnel setup, cloud-folder creation or final diagnostic summary in this increment",
+      "No complete hardware, queued-offline, mount-loss, power-loss or large-data acceptance",
+      "PR12 remains draft; no merge or GitHub Release; fresh head CI/CodeRabbit pending collection; Pullfrog not invoked"
+    ],
+    "next_action": "Use installed Manager for the existing test Pi; do not reprepare its card or repeat completed Filen sign-in. Next approved development priority is the remaining guided Tailscale/Funnel and final diagnostic-summary usability work; live operations retain separate approval.",
+    "actual_laptop_install": {
+      "observed_utc": "2026-12-12T12:09:41.074147+00:00",
+      "evidence_class": "Actual owner-approved laptop dpkg update followed by unprivileged exact installed-file readback",
+      "version": "0.6.0+candidate7",
+      "install_exit_code": 0,
+      "installed_files_verified": 164,
+      "hashes_root_ownership_modes": "PASS",
+      "private_configuration_backup_verified": true,
+      "test_device_settings_preserved": true,
+      "manager_reopened": true,
+      "new_resume_button_observed": true,
+      "pi_actions": false,
+      "cloud_account_actions": false,
+      "release_published": false,
+      "limits": "Local installed state and UI startup only; no new hardware/account acceptance."
+    },
+    "github_current_source_checks": {
+      "head": "630bbe5f25533ddb08fbdfb6f84d27dedb39cc66",
+      "check_runs": 0,
+      "status_contexts": 0,
+      "combined": "pending",
+      "current_head_reviews": 0,
+      "coderabbit": "historical draft skip only; no current-head pass",
+      "pullfrog": "not invoked"
+    }
+  },
+  "fluent_product": {
+    "increment_a": {
+      "updated_at": "2026-12-12T13:02:56.893237Z",
+      "status": "A_COMPLETE_LOCAL_TESTS_AND_QUALIFIED_REVIEW;B_NEXT",
+      "parent_publication": "9298ba66bd78ad38f7c8b7ebdfd97a6ab6a4b630",
+      "scope": "Shared FluentWinUI3/Fluent-inspired controls, Home/navigation and consistent existing pages; no live/backend privilege changes",
+      "runtime": {
+        "qt": "6.12.1",
+        "official_style_available": true,
+        "style": "FluentWinUI3 standards; explicit Basic custom primary button",
+        "font": "existing Inter, platform fallback; no font binary redistributed"
+      },
+      "changes": [
+        "Shared typography/color/spacing/focus/controls/dialogs",
+        "Action-oriented Home; Advanced services/terminal; scrollable compact navigation",
+        "Five-stage SD wizard, consistent numbering and visible active step",
+        "Keyboard focus reveals installation and Files controls",
+        "Purpose-specific Backup/Diagnostics/Services using existing guided actions and read-only monitoring",
+        "Microsoft Fluent System Icons subset with MIT license and source hashes"
+      ],
+      "tests": {
+        "manager": 20,
+        "files": 33,
+        "wizard": 62,
+        "fluent": 4,
+        "actual_qt_account_consent": 4,
+        "hidpi_repeat": {
+          "scale": 1.5,
+          "same_fluent_cases": 4,
+          "passed": 4
+        },
+        "scope": "Synthetic transports/media; actual QML and sandboxed Qt WebEngine, no Pi/real account actions"
+      },
+      "reviews": {
+        "shared_visual": "One bounded consultation:QUALIFIED,13source/8PNG pins; all8actual captures viewed;4essential findings",
+        "corrected_findings": "Actual foreground pixel test, shared focus border, consistent numbering/current marker, supported/honest Home routes verified by coordinator",
+        "final_source": "Fixed readonly-check gpt-6-luna low, read-only approval never, actual exit0:QUALIFIED with no material source-proven regression;21pins matched; supplied evidence only; scans non-clean",
+        "current_pins": {
+          "installer/manager/qml/Files.qml": "1982d53845b76aa4d7a543047627520b8c81b9839a95ca75a1b08d27b875e413",
+          "installer/manager/qml/Installation.qml": "890a81e847f2eec5d4f30266e5086b6113dd32df35bd9f2481a37e3d07bf86bd",
+          "installer/manager/qml/Main.qml": "19f22fbc15cfedafbee4a0090fc816f23c1120f214d48782962f0b281648e854",
+          "installer/manager/qml/Terminal.qml": "a881be9ae61d11134a6f0e663daafc37dd05488c5d891c1fd537fbdf738ae793",
+          "installer/manager/qml/ui/Body.qml": "560401e8e9d161fbd113357901e54b07bf489c4c8bd77e8daab888c65ea2634b",
+          "installer/manager/qml/ui/Button.qml": "296c043db17aeb6ea9b1e8375fd7b5e1db092455a6f816ec9318e9dbae900254",
+          "installer/manager/qml/ui/Card.qml": "91e52553454bf15300674ca9ca4ad38f20bea952844edb834c07199797ea60ed",
+          "installer/manager/qml/ui/Details.qml": "9c592dae43f2a3127f8ac420e42f325167e437ebaf71b5a6eb22be2cc288b0c5",
+          "installer/manager/qml/ui/Dialog.qml": "47a2ad01831a2059241c0b5492ab8df7c5e751cfc233b0109259fa473c6fbe80",
+          "installer/manager/qml/ui/Icon.qml": "dcb36ee85db77b307fe9f34f9a9955a70b89c6fe086ed0211c767ae5cf9c6e73",
+          "installer/manager/qml/ui/Input.qml": "dc4f982fb77c5ee3eab06d6317eae9e80240ed91bab218060ed993e1f2991519",
+          "installer/manager/qml/ui/Message.qml": "02556a79ff7ee60788df44674bbc64fd46c97c510b2fc680d06a27d50d111b40",
+          "installer/manager/qml/ui/Select.qml": "2cdcdd29fec6c11e73bc7906c69d72bc3ca677abb39fcf0a82819b49a0d78a30",
+          "installer/manager/qml/ui/Theme.qml": "e618aa661361fec7e25a4872682561bd2e7b905d6331ffe545d321e9d14fc5ce",
+          "installer/manager/qml/ui/Toggle.qml": "c4858f75424d397388681cdd4cddf802f66c6b15f9363dc64c93b2524cabc580",
+          "installer/manager/qt_dashboard.py": "f459bb068c81b5014464a3ec1bf1be0b74bb3f25c7fe2ae492e6ecc6df9173ab",
+          "installer/packaging/verify_deb.py": "9694cec118d7bb2e0627bfc3cb3af465cb6712122b4bdede78b4b2d5fcd96f3a",
+          "installer/manager/test_qt_fluent.py": "9c0e7aff0337afc703f234269eedf6a0a79523f12acb1e3bc507a3ea117f01cd",
+          "installer/manager/test_qt_manager.py": "2f1ca74e69999047c633565a436c580459ff2c4f3493bf8a84f4228bc13e81a1",
+          "installer/manager/test_qt_files.py": "8cb34831d4833b63a0b519b694a996a90536bb67f3dfb0a1dc65c4841a0437ac",
+          "docs/THIRD-PARTY.md": "9ef627aed378294b8d5ed21339dacc8f1585ad31764fb980f0a0999f20e4d331"
+        }
+      },
+      "scans": {
+        "ruff_baseline": 14,
+        "ruff_current": 15,
+        "bandit_baseline": 3,
+        "bandit_current": 3,
+        "non_clean": true,
+        "errors": 0
+      },
+      "package": {
+        "internal_validation_version": "0.7.0~alpha1",
+        "sha256": "b07dd90f68f05ed6f804682d7fb8b9eaaf2e8e3d26549b50a6306535771c04f6",
+        "bytes": 389652,
+        "verified_files": 204,
+        "original_payloads_unchanged": 47,
+        "installed": false,
+        "released": false
+      },
+      "screenshots": [
+        "docs/screenshots/fluent-preview/light-1280-home.png",
+        "docs/screenshots/fluent-preview/dark-1280-home.png",
+        "docs/screenshots/fluent-preview/light-720-settings.png",
+        "docs/screenshots/fluent-preview/dark-720-settings.png"
+      ],
+      "limits": [
+        "GUI update is not installed on the laptop; Candidate7 remains installed",
+        "B graphical Tailscale/Funnel, private cloud-folder handling and final summary remain",
+        "C unified public release/update experience remains; normal SD pins unchanged",
+        "Synthetic tests and UI snapshots are not new physical acceptance; old deferred issues remain",
+        "No Pi, SD-card, credential, account, service/network modification, release or merge"
+      ],
+      "trail": "Structural Python/JS graph fresh; QML relation coverage unavailable and checked through actual Qt; optional prose absent; no duplicate learning write"
+    },
+    "increment_b": "authorized;next",
+    "increment_c": "authorized;afterB"
+  }
+}

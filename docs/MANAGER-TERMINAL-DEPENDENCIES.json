@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Owner-approved isolated laptop terminal renderer; no system/Pi installation",
+  "qt": [
+    {
+      "name": "PySide6-Addons",
+      "version": "6.12.1",
+      "wheel": "pyside6_addons-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 59355089,
+      "sha256": "c6a0f5f9a0b20ee3e90f0213ad91502d42d7537e462aa4f60b5ea4cd0c71acd3",
+      "license_expression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "requires_dist": [
+        "PySide6_Essentials==6.12.1"
+      ]
+    },
+    {
+      "name": "PySide6-WebEngine",
+      "version": "6.12.1.140",
+      "wheel": "pyside6_webengine-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 117038031,
+      "sha256": "f45705ea632c2d54fab512cb158b98e33a6fa7c682c31b5680191c3d67507572",
+      "license_expression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "requires_dist": [
+        "PySide6_Addons==6.12.1"
+      ]
+    }
+  ],
+  "javascript": [
+    {
+      "name": "@xterm/xterm",
+      "version": "6.0.0",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz",
+      "integrity": "sha512-TQwDdQGtwwDt+2cgKDLn0IRaSxYu1tSUjgKarSDkUM0ZNiSRXFpjxEsvc/Zgc5kq5omJ+V0a8/kIM2WD3sMOYg=="
+    },
+    {
+      "name": "@xterm/addon-fit",
+      "version": "0.11.0",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz",
+      "integrity": "sha512-jYcgT6xtVYhnhgxh3QgYDnnNMYTcf8ElbxxFzX0IZo+vabQqSPAjC3c1wJrKB5E19VwQei89QCiZZP86DCPF7g=="
+    }
+  ],
+  "preservation": {
+    "existing_Essentials_and_shiboken": "6.12.1 unchanged",
+    "existing_non_cache_runtime_files_changed": 0,
+    "backup_before_additions": true,
+    "offline_pip_invocations": 1,
+    "transitive_resolution": false,
+    "system_python_changed": false,
+    "pi_contact": false,
+    "sandbox_disabled": false
+  },
+  "verification": {
+    "artifact_hashes": "Verified against exact official metadata pins before installation/extraction",
+    "fresh_process_imports": "PASS",
+    "actual_native_bridge_and_renderer": "PASS",
+    "osv": "Four exact-name/version queries returned no listed findings at collection time; dated observation, not a security guarantee.",
+    "collection_date_utc": "2026-12-10"
+  },
+  "notices": "JavaScript MIT notices are retained with vendored assets. Qt wheels are not redistributed in the repository."
+}

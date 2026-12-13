@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "milestone": "Step148B-2-Live",
+  "updated_utc": "2026-12-10T22:39:54.669499Z",
+  "status": "QUALIFIED_BOUNDED_READONLY_SCOPE",
+  "checkout_baseline": "d09c06aad2f0cc609c6a517835ae6a06b92771d9",
+  "application_source_baseline": "7128da05bef4b59c6682cc3d9c4e864d5a397615",
+  "authorization": "Owner explicitly approved timeout correction and ONE additional attempt; original R3 identity/route/file/hash/read-only bounds retained. Both authorized attempts now consumed.",
+  "observed_utc": "2026-12-10T22:33:33.907243+00:00",
+  "evidence_class": "Actual production Qt Files/OpenSSH/SFTP on the existing Pi using bound non-sensitive synthetic files; authenticated virtual X11 software rendering, not mocked or AI imagery.",
+  "prior_attempt": {
+    "commit": "d09c06aad2f0cc609c6a517835ae6a06b92771d9",
+    "connections": 1,
+    "seconds": 36.746,
+    "result": "Partial; individual passed, bulk interrupted by private20second wait; cleanup passed, zero captures.",
+    "immutable_report": "https://github.com/rtariq2015/cloudstick-direct/blob/d09c06aad2f0cc609c6a517835ae6a06b92771d9/docs/MANAGER-FILE-MANAGER-LIVE-QUALIFICATION.json"
+  },
+  "approved_timeout_correction": {
+    "attempt": 1,
+    "product_source_changed": false,
+    "change": "Private harness uses existing processEvents/time.sleep yielding pattern and remaining session budget instead of fixed20second aggregate wait; condition stop100s, emergency close105s, total limit120s.",
+    "unchanged": "Strict trust, key/Tailscale selection, read-only request/path guard, mode checks, exact plans/hashes, one-use claim and cleanup."
+  },
+  "transport": {
+    "additional_connection_attempts": 1,
+    "total_authorized_sftp_attempts": 2,
+    "session_seconds": 6.36,
+    "final_session_seconds": 6.446,
+    "limit_seconds": 120,
+    "authentication": "Existing loaded SSH key and independently enrolled host identity",
+    "route": "Explicit private Tailscale",
+    "normal_ui_disconnect_control_reached": true,
+    "transport_closed_by_owned_cleanup": true,
+    "owned_ssh_thread_trust_cleanup_verified": true,
+    "ssh_return_codes": [
+      255
+    ],
+    "ssh_exit_limit": "SSH return255 follows explicit Manager disconnect/owned process termination; not claimed as graceful remote exit0.",
+    "automatic_retry": false
+  },
+  "navigation": {
+    "explicit_directory_lists": 4,
+    "total_protocol_directory_opens": 6,
+    "distinction": "Four explicit lists; two additional internal nested-manifest traversals at bulk plan and confirmation.",
+    "initial_bound_folder_only": true,
+    "home_parent_content_lists": 0,
+    "source_root_mode": "0700",
+    "metadata_observations": [
+      [
+        {
+          "file": "03-empty.txt",
+          "type": "file",
+          "bytes": 0,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "nested",
+          "type": "directory",
+          "bytes": 4096,
+          "permissions": "drwx------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "01-note.txt",
+          "type": "file",
+          "bytes": 52,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        }
+      ],
+      [
+        {
+          "file": "nested/02 space ☃.bin",
+          "type": "file",
+          "bytes": 262144,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        }
+      ],
+      [
+        {
+          "file": "03-empty.txt",
+          "type": "file",
+          "bytes": 0,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "nested",
+          "type": "directory",
+          "bytes": 4096,
+          "permissions": "drwx------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "01-note.txt",
+          "type": "file",
+          "bytes": 52,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        }
+      ],
+      [
+        {
+          "file": "03-empty.txt",
+          "type": "file",
+          "bytes": 0,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "nested",
+          "type": "directory",
+          "bytes": 4096,
+          "permissions": "drwx------",
+          "mtime": 1796938525
+        },
+        {
+          "file": "01-note.txt",
+          "type": "file",
+          "bytes": 52,
+          "permissions": "-rw-------",
+          "mtime": 1796938525
+        }
+      ]
+    ]
+  },
+  "transfers": [
+    {
+      "label": "individual",
+      "files": [
+        {
+          "file": "01-note.txt",
+          "bytes": 52,
+          "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+        }
+      ],
+      "entries": 1,
+      "bytes": 52,
+      "state": "complete"
+    },
+    {
+      "label": "bulk",
+      "files": [
+        {
+          "file": "01-note.txt",
+          "bytes": 52,
+          "sha256": "75334e02ddb79043ae9e3b6a9b2ba60d7dcde6290470213536de855c70bc59be"
+        },
+        {
+          "file": "nested/02 space ☃.bin",
+          "bytes": 262144,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "file": "03-empty.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "entries": 4,
+      "bytes": 262196,
+      "state": "complete"
+    }
+  ],
+  "downloaded_file_bytes": 262248,
+  "wire_file_bytes": 262248,
+  "checksum_provenance": "Laptop deterministic expected sizes/SHA256 fixed before approved creation; creation command reread its own files and matched. Actual downloads independently compared with those prior values and backend local reread results.",
+  "progress": {
+    "backend_job_event_states": {
+      "queued": 2,
+      "transferring": 20,
+      "verifying": 8,
+      "committing": 8,
+      "complete": 7
+    },
+    "real_progress_observed": true,
+    "intermediate_progress_screenshot": false,
+    "limit": "Actual completed-state screenshots only; no manufactured delay, history, readings or replay."
+  },
+  "application": {
+    "source_unchanged": true,
+    "registry_unchanged": true,
+    "qml_warnings": 0,
+    "new_dependencies": 0,
+    "new_application_tests": 0,
+    "full_regression_rerun": false,
+    "validation": "Private harness syntax/10 protection-group AST checks passed. Product source unchanged; historical933canonical cases/932pass/1expectedskip and33QML remain historical, not newly rerun."
+  },
+  "screenshots": [
+    {
+      "file": "docs/screenshots/step-148b-2-live/light-files-overview.png",
+      "sha256": "ecde2b18e13b6824953e048923d3ca59f07e490def81189194a9f61d8ddeea4d",
+      "theme": "Light",
+      "width": 1440,
+      "height": 1050,
+      "captured_utc": "2026-12-10T22:33:32.572356+00:00",
+      "actual": true,
+      "privacy": "Opaque masks expanded once offline on original actual pixels; no backend/value alteration or reconnect."
+    },
+    {
+      "file": "docs/screenshots/step-148b-2-live/light-bulk-complete.png",
+      "sha256": "6b06a818fb1bc6792f154a6b849519bb4d583bccf0ad9139005df5846a096ad4",
+      "theme": "Light",
+      "width": 1440,
+      "height": 1050,
+      "captured_utc": "2026-12-10T22:33:32.822550+00:00",
+      "actual": true,
+      "privacy": "Opaque masks expanded once offline on original actual pixels; no backend/value alteration or reconnect."
+    },
+    {
+      "file": "docs/screenshots/step-148b-2-live/dark-files-overview.png",
+      "sha256": "c46e5ea2e0181bef1f70cc4c1b79e681f0527a77b3bf49b0e949864cc34ccdb7",
+      "theme": "Dark",
+      "width": 1440,
+      "height": 1050,
+      "captured_utc": "2026-12-10T22:33:33.083852+00:00",
+      "actual": true,
+      "privacy": "Opaque masks expanded once offline on original actual pixels; no backend/value alteration or reconnect."
+    },
+    {
+      "file": "docs/screenshots/step-148b-2-live/dark-bulk-complete.png",
+      "sha256": "406384979f781789bb43ed8b3b80ba7598236507ee3acaf6307ff1f5ef210409",
+      "theme": "Dark",
+      "width": 1440,
+      "height": 1050,
+      "captured_utc": "2026-12-10T22:33:33.333802+00:00",
+      "actual": true,
+      "privacy": "Opaque masks expanded once offline on original actual pixels; no backend/value alteration or reconnect."
+    }
+  ],
+  "effects": {
+    "remote_mutation_requests": 0,
+    "remote_shell_commands": 0,
+    "remote_uploads": 0,
+    "service_network_auth_key_usb_filen_website_actions": 0,
+    "prior_creation": "Earlier separately approved synthetic files remain; no new remote creation in either SFTP attempt.",
+    "caveat": "Ordinary SSH/SFTP accounting and access-time updates may occur; no whole-system unchanged inventory claimed."
+  },
+  "independent_review": {
+    "status": "PASS scoped",
+    "evidence_execution_boundary": "PASS scoped",
+    "actual_visual_image_privacy": "PASS scoped",
+    "public_privacy_owner_priority": "PASS scoped",
+    "material_corrections": [],
+    "reviewer": "Fixed isolated gpt-6-luna low/read-only/approval never",
+    "receipt": "20261210T223801Z-readonly-check-18f90038",
+    "reviewed_baseline": "d09c06aad2f0cc609c6a517835ae6a06b92771d9",
+    "reviewed_index_tree": "a06d0167a2782066430db8b0110d4550086e6f84",
+    "verified_hashes": {
+      "public": 16,
+      "protected": 74,
+      "proof": 12,
+      "actual_images": 4
+    },
+    "limits": "Supplied evidence only, no independent target reobservation. Reviewer write-tree was denied by read-only index lock; all listed hashes/HEAD/staged paths verified, and coordinator independently matched the exact tree before bookkeeping. Priority persistence/unrelated-project boundary based on sanitized receipt. No current-health, broader-security, wholebranch, merge or deployment certification."
+  },
+  "remaining_limitations": [
+    "Qualified only this bounded key/Tailscale read-only synthetic-file scenario; LAN/password/uploads/interruption/large production files remain outside this live test.",
+    "Local pane can retain its pre-transfer listing until explicit Refresh; download files were checked directly on disk. Noncritical, deferred.",
+    "Aggregate queue says verification not applicable; per-file entries carry actual SHA256 reread verification. No new UI redesign proposed.",
+    "Desktop1440x1050 capture only; physical Android/compact/HiDPI/screen-reader behavior not newly qualified.",
+    "Back navigation used existing controller slot; button hit target and live intermediate-progress appearance not newly qualified.",
+    "Historical non-clean scan findings and broader file-manager limits are retained; no critical application defect established."
+  ],
+  "priority_disposition": "Bounded file-manager qualification complete. Do not revisit accepted optional UI or expand file-management scope. Unified installer is the highest remaining development priority within approved roadmap scope.",
+  "publication": {
+    "owner_authorized": true,
+    "prepared_before_commit": true,
+    "merged": false,
+    "receipt": "Actual commit recorded after push in PR12/coordinator state; resolve this report from GitHub file history."
+  }
+}

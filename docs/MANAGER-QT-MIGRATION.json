@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "milestone": "Owner-approved Qt Manager migration",
+  "updated_at_utc": "2026-12-10T13:57:06.102950Z",
+  "status": "IMPLEMENTED_TESTED_INDEPENDENTLY_REVIEWED",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "verified_parent_commit": "759d077cb3b60e2235d7aeeef512abde71746799",
+  "publication_sha_semantics": "Containing commit resolves from Git history; verified parent is not the publication SHA.",
+  "owner_authorization": "Owner accepted actual PySide6+QtQuick/QML preview and requested applying it. Existing development-branch GitHub publication instructions are retained; no main merge, Pi change or privileged installation.",
+  "implementation": {
+    "toolkit": "PySide6-Essentials6.12.1 with QtQuick/QML Basic controls",
+    "appearance": "Owner-approved Light/Dark design, existing persisted Follow system preferences",
+    "functional_pages": [
+      "Overview",
+      "Devices",
+      "Settings"
+    ],
+    "existing_controls_preserved": [
+      "Guided verified enrollment and explicit untrusted discovery",
+      "Manual name/address/username/port and private route registration",
+      "Independent public host-key and fingerprint validation",
+      "Multiple device selection with single-target read-only requests",
+      "Explicit connection, compatibility and monitoring checks",
+      "Session-only SSH key/password selection with unchanged ASKPASS",
+      "Theme persistence and stale-result/context cancellation"
+    ],
+    "unsupported_actions": "Installation, Files, Terminal, Services mutations, Backup, Updates and Diagnostics remain honest placeholders; no privileged management added.",
+    "backend_architecture": "Existing registry/routes/probes/UIJobs/auth modules reused; QTimer only delivers queued results, not network polling",
+    "entrypoint": "dashboard.py defaults to Qt when run in the approved environment; --legacy-tk explicitly retains original Tk interface; missing Qt returns2 before opening registry",
+    "synthetic_data": "No demo toggle or fabricated readings in normal application runtime"
+  },
+  "validation": {
+    "canonical": {
+      "exit_code": 0,
+      "elapsed_seconds": 59.18,
+      "groups": 69,
+      "cases": 713,
+      "passed": 712,
+      "skipped": 1,
+      "all_optional_groups_executed": true,
+      "command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved-existing-Qt-Python> bash installer/setup/test_all.sh",
+      "scope": "Canonical legacy and Qt groups; protected-ancestor private HOME, normal Debian tool PATH incl sbin, umask077; synthetic only",
+      "fixture_corrections": {
+        "protected_home": 1,
+        "debian_sbin_path": 1
+      }
+    },
+    "additional_legacy": {
+      "modules": 22,
+      "passed": 192,
+      "skipped": 0,
+      "all_exit_zero": true
+    },
+    "new_tests": {
+      "qt_integration": 20,
+      "bats_runner_contracts": 4,
+      "total": 24
+    },
+    "native": {
+      "shellcheck_findings": 0,
+      "bats_passed": 13,
+      "new_bats_included": 4
+    },
+    "localhost_fixture": {
+      "actual_coordinator_methods": 5,
+      "passed": 5,
+      "worker_socket_binding": "Blocked in isolated worker; not counted as execution",
+      "production_auth_changed": false
+    },
+    "scans": {
+      "ruff": {
+        "exit_code": 1,
+        "count": 14,
+        "codes": {
+          "I001": 5,
+          "PERF102": 1,
+          "BLE001": 1,
+          "C408": 7
+        },
+        "errors": []
+      },
+      "bandit": {
+        "exit_code": 1,
+        "count": 3,
+        "codes": {
+          "B105": 1,
+          "B108": 2
+        },
+        "errors": [],
+        "severities": {
+          "LOW": 1,
+          "MEDIUM": 2
+        },
+        "locations": [
+          {
+            "file": "test_password_e2e.py",
+            "line": 59,
+            "id": "B105"
+          },
+          {
+            "file": "test_password_e2e.py",
+            "line": 100,
+            "id": "B108"
+          },
+          {
+            "file": "test_password_e2e.py",
+            "line": 114,
+            "id": "B108"
+          }
+        ]
+      }
+    },
+    "scan_triage": "Ruff14 includes9new import/dict-style suggestions and5inherited style/context warnings. Bandit3 are existing localhost test-only dummy response/temporary-path findings (1LOW/2MEDIUM); no production Qt/credential issue established. Scans not clean.",
+    "capture": {
+      "actual_frames": 30,
+      "themes": [
+        "Light",
+        "Dark"
+      ],
+      "sizes": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          900,
+          700
+        ],
+        [
+          720,
+          900
+        ],
+        [
+          720,
+          600
+        ]
+      ],
+      "renderer": "Production Qt QQuickWindow.grabWindow on authenticated private X11/Xvfb with software renderer",
+      "network_calls": 0,
+      "subprocess_calls": 0,
+      "data": "Disposable synthetic registry/keys/reports; test-only visible watermark kept in all views, absent from normal runtime"
+    },
+    "trail": {
+      "structural_build": 0,
+      "freshness": 0,
+      "retrieval": 0,
+      "consistency": 0,
+      "scope": "Development Python only; QML runtime tests establish QML behavior, not graph parsing",
+      "learning_note": "Saved without forcing after existing Node reuse and explanatory reason wording; no private data."
+    }
+  },
+  "source_hashes": {
+    "installer/manager/qt_dashboard.py": "45268323be099682ef98b377597630ec07e9cfbd05ef7743e9054e5eb7a8fe07",
+    "installer/manager/qml/Main.qml": "4ecb9160b6d7c0095a7eec97cbbad4428d63eecf9c1e7b064ed963fa1fb7fed6",
+    "installer/manager/dashboard.py": "ec5dd45dda9ecd33c739cded216997a704640df734720d690cf69e87c9a267a3",
+    "installer/manager/test_qt_manager.py": "7d58fd6b00929ece932c250b467ef90558db0d013809808033028cd291a35cf5",
+    "installer/manager/test_password_e2e.py": "3c20397b67db2a106de69872ce2b2f8db55978616cb0746f58a4652f3da4142f",
+    "installer/setup/test_all.sh": "842c7dcdbcc763730a062669f4c40871de257912f5cd36c32a559bfcc167e849",
+    "tests/capture_manager_qt.py": "4b44759e86ad60054f29b79fb39aec121669d0af4d2b188b76891de54accbb96",
+    "tests/shell/qt_runner.bats": "ee5dfbc57bab41089ae6769a009ba3be1a97c6d9cc72fc791fb266db757ebf36"
+  },
+  "protected_manager_hashes": {
+    "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+    "installer/manager/compatibility.py": "d774e4260dd5deb92b8ed122130b4e70b296f899de348536f664976c70940b49",
+    "installer/manager/connection_routes.py": "4ed5a11cb91940fb2d48b64c97f45f46209b806bb1110bd2a9d19ccb52c07d5d",
+    "installer/manager/dashboard_ui.py": "995fe8d05d6f48c4187dac9ea53f1dd366a34664606afa1cfcaeb71152ad589f",
+    "installer/manager/device_integration.py": "c6763ae20316fb5a7d122ab7e4db1e34035c0d814fd1067a178857e537011a39",
+    "installer/manager/device_registry.py": "917ee508e2acece89831a20128f06ff4739812154d572a87f494206ef82076a6",
+    "installer/manager/devices_ui.py": "9789ce4eecc7167301a658395bfa751010cd3c16e78cd7ec0167d5d5e669be8d",
+    "installer/manager/discovery.py": "0b8a61fc7a053e165fbbaeef578d88e9e3d25e35915857d63afed153a7144426",
+    "installer/manager/icons.py": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab",
+    "installer/manager/package_receiver.py": "9850eca442f2a7a5da5c17835e067537cd68c1a4dfabcacad409bab3451cc82b",
+    "installer/manager/package_transfer.py": "017ea1e3953d0505ee7289bee4404f3738cf922c18c1236036a74f52ec96f589",
+    "installer/manager/remote_session.py": "e8fc038e31a0ea4c1c9557ff7e9422a2f92310e0fe6ead7fab805b7e73f6f79b",
+    "installer/manager/service_control.py": "60793519d67ca3334413682730e22ba1ab0111e038aa17d7bd8459f7ffc4e05a",
+    "installer/manager/session_cli.py": "f3eae5f589dddd4ad02f01508fd2ddc25193b467db84c3fc844073a6539639c5",
+    "installer/manager/ssh_askpass.py": "bebe997c4243f9b8a5d97904de98966aad3bf3a95d78e56279d03386f23d6b2b",
+    "installer/manager/ssh_auth.py": "b200aa30a4b0ea28e407aba0a4ba89ee28a7c923cfcde8182539ae582e2c20dd",
+    "installer/manager/ssh_connection.py": "c0432ba525c82d24758b090c2c2aa10ce5b4f46399948c5d4b3d3b6c6ed188c7",
+    "installer/manager/system_monitor.py": "a58a4e424737ddefaf4aa56f46e84411de988800a2b0d872099e9bab84716fb0",
+    "installer/manager/test_compatibility.py": "72bd683b51ddeedae403f06ccd8d3cf51d7fc5465f090c9b5791813de6cb0788",
+    "installer/manager/test_connection_routes.py": "aad2f68bca16b54b0c91addddfeee2447a816c2f667efb4a6ccdbd5809de3061",
+    "installer/manager/test_dashboard.py": "e6569b08281222ac230e543bd99eead7294e9608f5e996bfadd707e9be40a203",
+    "installer/manager/test_dashboard_layout.py": "b2bd853061c273e36fcc6e21e33714932fb4315b48f09dd3977c75f4cbc68299",
+    "installer/manager/test_dashboard_refinement.py": "3def889f946581ec648d49bf1a743d768760e66762c48b6c7fa877bb0bbe9d3d",
+    "installer/manager/test_device_integration.py": "14e4c30cf825efa09dcef4309f845358e74c6b7fcb0261ae713884be5a1ab5fc",
+    "installer/manager/test_device_registry.py": "245ad6562c5274d31e01ca42276599b8f18760d1f5b89706187465f9790b1a0f",
+    "installer/manager/test_discovery.py": "e94261eb2905b96bbefb9a049566bb75e4b0af60dd94c6a6a6a9063af153d92e",
+    "installer/manager/test_package_transfer.py": "7e46d381e17b20722a3ddd25cc07b41d758039f83c3a6c1ec226928825ea8642",
+    "installer/manager/test_password_gui.py": "e9ed5635c7fc4bbb3a86cfdfd5865f0e542dae4a96a81c50ada9a8730ba3488f",
+    "installer/manager/test_password_login.py": "27735326ee477da7d3ed11307960bc2fe1d9f83e01f284dada15640d4606e17f",
+    "installer/manager/test_remote_session.py": "98fc3af1f8ccca6b965d6b7f7239f824f3ab52da46975fe0bd5960a140792b64",
+    "installer/manager/test_service_control.py": "7661755a264ec6b6f3080fecf71ecb1503fe0b000d8ef7f13e3687dcaa23d582",
+    "installer/manager/test_ssh_connection.py": "9cdd2456413ffb44e6f85d2fdcb2939f49321e53f4512a99c0c2f95ea1ed5582",
+    "installer/manager/test_system_monitor.py": "011250621c80e6c14930740d304c1a9b8bd97e415580e105344c3487efd265ac"
+  },
+  "preserved_legacy_symbols": [
+    "Dashboard",
+    "read_device",
+    "measurements"
+  ],
+  "test_only_fixture_change": "Existing synthetic Paramiko server waits up to1second for orderly OpenSSH disconnect after channel close. Existing assertions and production SSH bounds/flags unchanged.",
+  "corrections": {
+    "service_semantic_colors": 1,
+    "synthetic_loopback_disconnect": 1,
+    "private_home_ancestors": 1,
+    "test_path_sbin": 1,
+    "capture_only_visible_label": 2,
+    "sidebar_footer": "Implementation correction2/2 closed; preserved",
+    "per_issue_limit": 2,
+    "prior_failures": "Initial protected-HOME fixture rejected group-writable ancestor; next run exposed deterministic localhost server early-close; diagnosis confirmed auth+fixed probe succeeded but disconnect returned255 Broken pipe. After test-only correction all methods passed; full requirement then identified minimal PATH missing already installed FAT tools. Normal Debian PATH restored without installing anything or changing guards."
+  },
+  "independent_review": {
+    "status": "CODE_VISUAL_TESTS_PASS_REPORT_CORRECTION_APPLIED",
+    "code_security": "PASS",
+    "actual_visual": "PASS",
+    "supplied_test_evidence": "PASS",
+    "privacy": "PASS",
+    "original_report_accuracy": "CHANGES_REQUESTED_MINOR",
+    "finding": "Ruff breakdown was10new/4inherited; actual artifacts prove9new/5inherited, total14 unchanged.",
+    "coordinator_correction": "Updated the single breakdown phrase and verified per-file counts: qt_dashboard6 +test_qt_manager3 new; dashboard3 +unchanged test_password_e2e2 inherited. Reporting-only, no new application test required.",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "sandbox": "read-only",
+    "approval": "never",
+    "actual_exit_code": 0,
+    "started_utc": "2026-12-10T13:51:58Z",
+    "finished_utc": "2026-12-10T13:55:16Z",
+    "reviewed_parent": "759d077cb3b60e2235d7aeeef512abde71746799",
+    "reviewed_manifest_sha256": "349d6d0a4d873de38ae6161641a5918c0ffe90a9020444c20ccf9573d4fcf72b",
+    "reviewed_paths": 50,
+    "actual_images_personally_viewed": 30,
+    "blocking_application_findings": [],
+    "post_review_changes": "Report receipt/number correction and handoff wording; final empty line removed in two new validation helpers, Python AST/remaining shell bytes identical. Application source/QML and all30PNGs unchanged.",
+    "limits": "Scoped candidate review and supplied local evidence. No whole-branch, actual-device password, hardware, deployment, merge, commercial or owner final-design acceptance.",
+    "post_review_formatting": [
+      {
+        "path": "tests/capture_manager_qt.py",
+        "kind": "Remove final empty line only",
+        "reviewed_sha256": "4c40f8c01716975c60b9aa9a0d3564974f6f3ef558507d231b081011401ad9c1",
+        "publication_sha256": "4b44759e86ad60054f29b79fb39aec121669d0af4d2b188b76891de54accbb96",
+        "executable_semantics_unchanged": true
+      },
+      {
+        "path": "tests/shell/qt_runner.bats",
+        "kind": "Remove final empty line only",
+        "reviewed_sha256": "1f09670910cad83b9ee6d87bb33a2c0d8f335f40a28d81f70ec3d6db01fec703",
+        "publication_sha256": "ee5dfbc57bab41089ae6769a009ba3be1a97c6d9cc72fc791fb266db757ebf36",
+        "executable_semantics_unchanged": true
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "14168bb626ef614c2ddf136a6e3e82fe8053c4a5ebfb1219476f758958d17b05",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:56.184599+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-standard.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "faff48d8634814740357bec74ff9a3b01bd6156e8a09cfe5b5e4a6d390471aeb",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:56.445814+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-laptop.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "f84f42fba7d5c02b61a1381b945c6523311ac5b3973209586951305747acfec7",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:56.689357+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-compact.png",
+      "width": 900,
+      "height": 700,
+      "sha256": "633c4a1e625b2703e66e642c9fb8f40a570557750a5376b6d0f12c6d15674147",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:56.933476+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-portrait.png",
+      "width": 720,
+      "height": 900,
+      "sha256": "49765f5f52062d738e69a0529382bd31ec468106fbc942752dc35765efcfb61f",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:57.172407+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-reduced.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "71248c4aa07bf710676658c563d968e8ecc2b67274f1b8fcc02a2ba33a4b3455",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:57.412906+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-overview-panels.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "19b4ee6e87707a85dee36b69cf2e90a677904cb05627a85464f72949c656df7b",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:57.679260+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-devices.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "5adb39b82358ef37d0b363f0e8bdcda966935c59ecf860ff913f7b7951cf657e",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:57.948685+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-devices-compact.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "7b0eb058b0aaabbce1e1a59a1c8ee2c6781dcf8a12b8fa93a0c1b865ddc71536",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:58.190773+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-settings.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f9e3da15b001fea12593c048323a5e37e842178b404947bc42503a2b62c0717d",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:58.457102+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-connection-result.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6a2e75dbd23687c4af1e88339a2de992dd12688a37b258ea0f44d405e94f9250",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:58.736002+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-enrollment-details.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "ea8983cf0952e204b93fb8c5ace46fe0e83bfe9778c76323c5d01f4b69780c82",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:59.055010+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-enrollment-trust.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "95543a2bd7e5fec97bb0083dcec043bad9d4c3bd490dfffe4509ae35ea89f3cc",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:59.315457+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-enrollment-review.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "eba888549ee5dfee28a4971448d2f87dd67c93167446ab623b6480a7dbc8f5fe",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:59.600184+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/light-unavailable.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "cd245d7a5628133ee3858bfcfc9c9117cf2e32fefafb80bead4da0a5a4030647",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:45:59.878525+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "9cd532b502cbfafd5034198f805329b4917c97fefe3e149aa547b1d286d6318e",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:00.175568+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-standard.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "d40a34b981b2586be462ad97f3df330c9402e8d78f3da066cba6104ad271d618",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:00.449391+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-laptop.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "4f5dfff28f63645f5c58bc1329b6551bbf05201aca9c94e28320be05ed1e3c86",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:00.693865+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-compact.png",
+      "width": 900,
+      "height": 700,
+      "sha256": "03cc4f16d398cad2f644ac7573e5fe8e5d542289077f95c4c1bddbb39646a8e4",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:00.942178+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-portrait.png",
+      "width": 720,
+      "height": 900,
+      "sha256": "8d9431531fc649b13b31026e8d68104e5e6e2a8a1b6ab3be35a98ce56e2b6936",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:01.180816+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-reduced.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "0e52e6eb3d2b3673df6dc1b022ddefb886ff3753c3383bd3b9065c6f11e5b936",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:01.422127+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-overview-panels.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "ba1633087601b6db54c98ecc58fbf88ccedaff45d93c3a8d0c43ed5d0a2f4327",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:01.688741+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-devices.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "d35aa6dc632812fb506940ec997f415fef3a1796331b9c6921c1417daea40bda",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:01.957270+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-devices-compact.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "d710cbf197be2cb5ab2f7e581684816027ded5f572addee08b500e37462a770f",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:02.200408+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-settings.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "eab56121241f18dac8fe94b9156075ba4e23e352cd86cb04aa8c1aab31593808",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:02.469166+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-connection-result.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e303722e4f81bf7c35e8eb720e8b94729c7217ad718343ad844eb465036081f5",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:02.748972+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-enrollment-details.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "5abf12e243e69dc5a104f30b3668acff6c31d8dfb23ad3f70280ce4af059261b",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:03.019878+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-enrollment-trust.png",
+      "width": 720,
+      "height": 600,
+      "sha256": "5c14ad9ccd91a2f6efc3370908c25c4bcb372c896b66871b2b7cf9bf9d512d8a",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:03.279235+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-enrollment-review.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "db28d8451c1d545e08c6eee70db606c306fbc2faeb0d33ae2a2096bf2f03a0cd",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:03.559478+00:00"
+    },
+    {
+      "path": "docs/screenshots/qt-manager-migration/dark-unavailable.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "60a1b1f5566be15c3123e36073373fa8992e41ba3311293af83ac7538b4af84b",
+      "synthetic": true,
+      "captured_at_utc": "2026-12-10T13:46:03.836568+00:00"
+    }
+  ],
+  "dependencies": "MANAGER-QT-DEPENDENCIES.json",
+  "limitations": [
+    "Synthetic/disposable frontend qualification only; no new Pi connections or hardware acceptance",
+    "Password dialog remains the unchanged external Tk helper and requires existing authenticated X11/Xwayland plus Tk",
+    "Minimum720x600; smaller layouts use scrolling; physical Android touch/HiDPI/screen-reader qualification unperformed",
+    "Existing private Qt environment reused; no global launcher change or additional install",
+    "Unimplemented management actions remain disabled",
+    "Historical device readings and current development state are separate; current Pi health not collected"
+  ],
+  "scope_guards": {
+    "pi_connections": 0,
+    "pi_changes": false,
+    "payload_changes": false,
+    "backend_security_changes": false,
+    "new_installations": 0,
+    "global_configuration_changes": false,
+    "merge_or_release": false
+  },
+  "launch_command": "$QT_PYTHON -B installer/manager/dashboard.py",
+  "legacy_command": "python3 -B installer/manager/dashboard.py --legacy-tk",
+  "next_action": "Ordinary publication to existing authorized Manager branch, then stop. No automatic next feature, merge or Pi operation."
+}

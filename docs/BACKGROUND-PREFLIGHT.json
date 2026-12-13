@@ -1,0 +1,11 @@
+{
+  "step": 130,
+  "baseline_commit": "33643905fef0f84b72b1182f940524b16e96bb28",
+  "new_tests": 9,
+  "real_detached_preflight_after_launcher_exit": true,
+  "installation_performed": false,
+  "privileged_execution_enabled": false,
+  "systemd_hosting_tested": false,
+  "reboot_recovery_tested": false,
+  "production_qualified": false
+}

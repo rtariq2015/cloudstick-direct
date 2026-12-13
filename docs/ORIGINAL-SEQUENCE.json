@@ -1,0 +1,13 @@
+{
+  "step": 132,
+  "baseline_commit": "ba469824db34f397070047bcac645151df6059ab",
+  "new_tests": 5,
+  "original_stage_builder_reused": true,
+  "local_checkpoint_regression": true,
+  "actual_package_preflight_regression": true,
+  "tailscale_client_required_by_current_core": true,
+  "remote_execution_enabled": false,
+  "optional_settings_applied": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

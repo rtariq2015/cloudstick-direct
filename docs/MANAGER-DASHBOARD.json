@@ -1,0 +1,14 @@
+{
+  "step": 146,
+  "baseline_commit": "ed5200f6a2d08eb637044863b734715c20739672",
+  "new_tests": 10,
+  "real_tk_dashboard": true,
+  "registry_monitor_integration": true,
+  "no_automatic_network_connection": true,
+  "mock_transport_gui_tests": true,
+  "live_device_monitoring_tested": false,
+  "enrollment_gui_complete": false,
+  "remote_installation_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

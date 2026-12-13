@@ -1,0 +1,12 @@
+{
+  "step": 139,
+  "baseline_commit": "e28cace2663cb6280888ccff9a631c3a0b3721b2",
+  "new_tests": 9,
+  "durable_single_use_admission": true,
+  "signed_package_custody_tested": true,
+  "root_controlled_entrypoint_defined": true,
+  "root_deployment_tested": false,
+  "background_install_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

@@ -1,0 +1,13 @@
+{
+  "step": 125,
+  "package_filename": "cloudstick-installer_0.5.0~dev1_all.deb",
+  "package_sha256": "5f93039991d458261f12472287c7cb35cd9bc635af8dd23c05f11b59cc7816e0",
+  "signature_algorithm": "OpenSSH Ed25519",
+  "signature_namespace": "cloudstick-release",
+  "actual_package_signature_test": true,
+  "authenticated_staging_test": true,
+  "disposable_test_key_only": true,
+  "permanent_publisher_key_configured": false,
+  "installation_authorized": false,
+  "production_qualified": false
+}

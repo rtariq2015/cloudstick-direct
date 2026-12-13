@@ -1,0 +1,13 @@
+{
+  "step": 142,
+  "baseline_commit": "0ef8266ffdbd6fe1a30eb8dc9f38527bdcbf045c",
+  "new_tests": 10,
+  "wizard_mode_persistence": true,
+  "legacy_configuration_preserves_mode": true,
+  "protected_local_boot_target_command": true,
+  "desktop_package_installation_enabled": false,
+  "actual_mode_switch_tested": false,
+  "remote_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

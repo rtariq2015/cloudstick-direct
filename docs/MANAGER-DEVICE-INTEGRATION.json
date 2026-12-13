@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "milestone": "148A",
+  "updated_at": "2026-12-09T21:12:20.584364Z",
+  "status": "IMPLEMENTED_TESTED_INDEPENDENTLY_ACCEPTED",
+  "repository": "rtariq2015/cloudstick-direct",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "verified_baseline": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+  "initial_workspace": "Clean; local and GitHub branch exactly matched baseline.",
+  "scope": "Functional Devices GUI integration with existing registration, discovery, pinned SSH, routing, compatibility and monitoring APIs. No privileged remote installation.",
+  "owner_appearance_acceptance": {
+    "source": "Owner Step148A request",
+    "approved_147b_appearance_preserved": true,
+    "recorded_at": "2026-12-09T21:12:20.584364Z"
+  },
+  "features": {
+    "add_device": "Three-step connection, independently verified identity, review/save wizard.",
+    "discovery": "Existing bounded Avahi/mDNS API, explicit button only; candidates stay untrusted with manual fallback.",
+    "manual_connection": "Validated IP/hostname, device name, SSH username and port using existing validators.",
+    "host_identity": "Ed25519 public host key plus separately entered expected SHA256 fingerprint and explicit independent-channel acknowledgement. Derived preview never fills expected fingerprint.",
+    "persistence": "Existing private Registry enrollment, duplicate/integrity guards and 0700 directory/0600 database protections.",
+    "private_address": "Existing ConnectionRoutes API; explicit save, saved/unverified state, accurate partial-save feedback across separate enrollment/route transactions.",
+    "connection_testing": "Explicit read-only pinned identity probe through registered routes; auth/identity failures stop fallback, existing transient-only fallback preserved.",
+    "compatibility": "Existing preliminary hardware/OS/storage/account/systemd/inventory assessment; returned facts only, installation never authorized.",
+    "multiple_devices": "Multiple persistent rows can be selected; checks require exactly one explicit selection. No accidental bulk connections.",
+    "monitoring": "Existing dashboard refresh and validated snapshot variables reused on Devices; no new monitoring engine or automatic remote polling.",
+    "failure_messages": "Plain distinct messages for authentication, rejected identity, unreachable host, timeout, missing discovery/client and unavailable checks.",
+    "appearance": "Approved Step 147B theme/icon bytes preserved; tokenized Devices inputs, dialogs and results share Light/Dark appearance."
+  },
+  "source_sha256": {
+    "installer/manager/dashboard.py": "e43d4f292afaceb87630a371dab2287a0ca1db34b72e25321074f6055834674a",
+    "installer/manager/dashboard_ui.py": "3e37cbb5211186e04663dae18f1accbd115596826c90ec5102f6fe1e12b24345",
+    "installer/manager/device_integration.py": "ee17947b664d3d14a9be2b86c470c99c89e8b7b083d5e0b0da3ce579f54d0839",
+    "installer/manager/devices_ui.py": "410b5000c1156ed9fb4e73c74996a95cee0e3790cdb814439f76340ff532468a",
+    "installer/manager/test_device_integration.py": "14e4c30cf825efa09dcef4309f845358e74c6b7fcb0261ae713884be5a1ab5fc",
+    "installer/manager/test_dashboard_layout.py": "b2bd853061c273e36fcc6e21e33714932fb4315b48f09dd3977c75f4cbc68299",
+    "tests/capture_manager_devices.py": "7dfe2bc2c7f0ad360ecbef018d721df7c9063af38546ccc5d4a8a088f4de07c4",
+    "installer/manager/test_dashboard_refinement.py": "3def889f946581ec648d49bf1a743d768760e66762c48b6c7fa877bb0bbe9d3d",
+    "installer/setup/test_all.sh": "d980537f196f6f6e216092a26de008a183c26d418dd52d72a0fdc21e3c00f3eb"
+  },
+  "preservation": {
+    "baseline": "2fc2428cd5a3cc2bc02c491f30a27d1213ac7198",
+    "protected_sha256": {
+      "installer/manager/discovery.py": "0b8a61fc7a053e165fbbaeef578d88e9e3d25e35915857d63afed153a7144426",
+      "installer/manager/device_registry.py": "917ee508e2acece89831a20128f06ff4739812154d572a87f494206ef82076a6",
+      "installer/manager/ssh_connection.py": "3f0740d2e627e245824f71405e360d8a088eec212f0de0114a1844855a6c2223",
+      "installer/manager/connection_routes.py": "8f0a591b17ce70682dd234fa543ce22eb609e24bf9d59ec75e79ae3eb2e00dac",
+      "installer/manager/compatibility.py": "043937aafdfe389bb4eb242ed636b22a68f4a1fa949b86f1d64ffb93c363e861",
+      "installer/manager/system_monitor.py": "eaa4f163ff4da1f7cf5bec2d4075d6ddca43f1fd75861c8f432ed975f983ecc0",
+      "installer/manager/appearance.py": "6333a93b42bab7baf53a832785f4ae370c80779b39f64cae7820afc0257e11ac",
+      "installer/manager/icons.py": "06b09fb07cda537671a96a5870c4d6f78b2dbacef85577eafaa4013f13c466ab"
+    },
+    "backend_and_themes_unchanged": true,
+    "payload_unchanged": true,
+    "tooling_evidence_reused": "Step147 successful identical-source16 tooling cases/17 propertysubtests; browser fixtures unchanged"
+  },
+  "security_and_lifecycle": [
+    "No automatic unknown-key trust, key scanning, password/private-key field or global known_hosts/SSH-agent modification.",
+    "Discovery, connection, compatibility and monitoring occur only on explicit user action. Page/theme/selection/enrollment/route save do not connect.",
+    "Existing Registry creates temporary dedicated pinned known_hosts; strict host-key checking and same pin across both routes remain unchanged.",
+    "One shared UI job slot; worker threads queue data, only Tk main thread delivers results. Captured identity/address/selection epoch/token rechecked; stale or closed results discarded.",
+    "Optional-route failure after enrollment is accurately reported as partial success; device is not blindly enrolled again.",
+    "Closing the UI discards delivery but does not claim termination of a previously started bounded read-only probe."
+  ],
+  "validation": {
+    "results": {
+      "canonical": {
+        "cases": 658,
+        "groups": 65,
+        "passed": 657,
+        "skipped": 1,
+        "exit_code": 0,
+        "success_footer": true,
+        "all_optional_groups_executed": true
+      },
+      "legacy": {
+        "modules": 22,
+        "cases": 192,
+        "all_exit_zero": true
+      },
+      "new_tests": 38,
+      "screenshots": 28
+    },
+    "baseline_existing_cases": 620,
+    "new_test_breakdown": {
+      "local_adapter_and_backend_integration": 22,
+      "actual_Tk_functional": 16
+    },
+    "canonical_command": "CLOUDSTICK_REQUIRE_FULL=1 bash installer/setup/test_all.sh (child umask 077)",
+    "canonical_details": "658 cases: 657 passed, one expected root-only skip. All optional groups executed; actual exit 0.38 new cases included, not double-counted.",
+    "gui_initial": "93 cases:92 passed, one obsolete empty-state copy assertion. New38 all passed. Assertion updated without weakening registry/no-network checks; complete suite then passed.",
+    "additional_legacy": "192 passes across 22 modules, all exit 0.",
+    "worker": "22 focused non-GUI plus92 existing backend cases passed; actual Tk left to coordinator after one sandbox socket-binding failure.",
+    "shellcheck": "Zero findings in modified test runner.",
+    "bats": "Nine existing synthetic contracts passed.",
+    "ruff": "Three inherited findings (PERF102,BLE001,C408); new modules clean. No scan errors.",
+    "bandit": "Application scan:two inherited LOW gsettings subprocess findings in unchanged appearance.py. Including test/capture helpers adds two LOW B404 subprocess-import findings for mocked-process fixtures. No scan errors; scans not claimed clean.",
+    "tooling_reuse": "Successful identical-source16 tooling cases/17 property subtests and unchanged public-web offline smoke evidence retained; no duplicate setup/download.",
+    "structural_trail": {
+      "freshness": {
+        "exit_code": 0,
+        "graph_fresh": true,
+        "nodes": 2443,
+        "prose_context_missing": true
+      },
+      "retrieval": {
+        "exit_code": 0,
+        "hits": [
+          "installer/manager/devices_ui.py:L284-L523",
+          "installer/manager/device_integration.py:L78-L89",
+          "installer/manager/appearance.py:L54-L74"
+        ]
+      },
+      "consistency": {
+        "exit_code": 0,
+        "findings": []
+      }
+    },
+    "capture_environment": "First suggested venv capture lacked Pillow. Existing system Python/Pillow captured28 images successfully; no installation or runtime dependency added.",
+    "all_agent_device_network_operations": 0,
+    "actual_hardware_acceptance": false
+  },
+  "independent_review": {
+    "code": "PASS",
+    "actual_visual": "PASS after personally viewing all 28 PNGs",
+    "blocking_findings": [],
+    "required_corrections": [],
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "sandbox": "read-only",
+    "approval_policy": "never",
+    "integrations_and_nested_agents": "disabled",
+    "started_at": "2026-12-09T21:05:25.858874+00:00",
+    "finished_at": "2026-12-09T21:08:58.231362+00:00",
+    "actual_exit_code": 0,
+    "source_manifest_sha256": "56e6fd0626c89c8e1d93cc0f153e4de7362389ec85329408762f04ab7f828a83",
+    "verified": "Nine source hashes,eight protected backend/theme/icon hashes and 28PNG hashes/dimensions match",
+    "scope": "Pinned Step148A integration only; no whole-branch or real-device acceptance",
+    "limits": [
+      "Wizard screenshots 660x900; compact 900x700/720x600 PNGs show Devices page only, 440x400 wizard keyboard test is behavioral",
+      "No live discovery,SSH,authentication setup or hardware/deployment qualification",
+      "Inherited/contextual scanner findings remain disclosed"
+    ]
+  },
+  "screenshots": {
+    "renderer": "Actual Tk/Xvfb pixels via Pillow ImageGrab",
+    "captured_at_utc": "2026-12-09T21:01:47.612938+00:00",
+    "actual_network_calls": 0,
+    "actual_backend_processes": 0,
+    "fixture_note": "Actual rendered application. All examples visibly marked SYNTHETIC TEST DATA; disposable registries/keys and strict mocked SSH responses only. No real account/device/credential state.",
+    "ai_generated": false,
+    "images": [
+      {
+        "path": "docs/screenshots/step-148a/light-registered-details.png",
+        "sha256": "fac7917d7a2e79ebdef5093ceddd9f878caf31aed3a27c5b95f8d9e46b1fbdec",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:41.132961+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-registered-private-address.png",
+        "sha256": "18dd9a5b0ed669d2a0b8aeca507e0bb5de0809e4cff7856d620361c21f8aa4ea",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:41.328475+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-guided-connection.png",
+        "sha256": "21c2f4cf13134f73b605a101e3df6297938e572efa8e7d7194602f7cb7ce6951",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:41.572504+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-guided-connection-fields.png",
+        "sha256": "f174845fc730f62f7aa42e21faad4e18f06bf8c2d8ee2be55df7cff7d15a884c",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:41.750529+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-guided-trust.png",
+        "sha256": "6c645121f09db7b17ddc9fcd068b6f45dabd697a907af8163b00543491b24a55",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:41.929456+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-guided-review.png",
+        "sha256": "5cc51201fe6ec40069014e3a10b92be08f84a4dbbfc79b2ae80b6cf309d3d3d4",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:42.105281+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-connection-result.png",
+        "sha256": "8d3de1c03ce13e3a6deaf6695614ffa085fb8a490fb879d4ccf6a76f07e19090",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:42.434698+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-compatibility-result.png",
+        "sha256": "3f414643a00348bc788df163fdd88c65aec4e16145faf1970192aaf15987a115",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:42.749791+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-compatibility-review.png",
+        "sha256": "d6a46e9b37b4d39cdbff3b6a4c6785b9dbfad6ad0ab788aaba42414f7b248c24",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:43.066836+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-monitoring-result.png",
+        "sha256": "b07419ddf2033305ff15f4b9858f744f476f17f7fa1dfe0d235ce7ef5b978cf5",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:43.387097+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-authentication-error.png",
+        "sha256": "d8cd97a535183ba07be25a14f09cc6980945682fc9a111b4165f5d1ee23818d7",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:43.697542+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-multiple-900x700.png",
+        "sha256": "602cbea3fe713b6f57c7cfeb5cb1237cc8239ed6845372d28c4675e60f50d848",
+        "width": 900,
+        "height": 700,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:43.897976+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-multiple-720x600.png",
+        "sha256": "24be289d5d4770074c008292e48402474c6998c446b42fba4606d3e435f69625",
+        "width": 720,
+        "height": 600,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:44.076030+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/light-cached-theme-popup.png",
+        "sha256": "1168285b233dbabd574c206770ba0122906f200533a7488af14a98e657134abb",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:44.304739+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-registered-details.png",
+        "sha256": "7564d90d0cc0447ce3134f8e1f3e9ed32b82f89b34f8f70fbd6c6d4235521a3d",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:44.515513+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-registered-private-address.png",
+        "sha256": "146afc66fc8c591945368fcf73753a4b3faa0ac5bccf51566ffb5b140b9433f3",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:44.711154+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-guided-connection.png",
+        "sha256": "82a7fe782e55831d63e324e4b7c536aff2c2b63ff7e12e006aec07d44e329c70",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:44.904299+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-guided-connection-fields.png",
+        "sha256": "3c9dca2c6f9ef6f168f505b48c0d2d6a7ed9e66a3e5dfdb94bd038e12c41a953",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:45.079703+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-guided-trust.png",
+        "sha256": "6a7cdc3df147b23aa8d54cc5b2492bfbe134941a84d896a5599f5252da67d9a5",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:45.265919+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-guided-review.png",
+        "sha256": "0e4819bf1d6dbd7d868cbdc787b566903a52ec41dad65812777a9dd9d75af514",
+        "width": 660,
+        "height": 900,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:45.440301+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-connection-result.png",
+        "sha256": "a1e7bab4bff769159c22b820a7f1b9c67e7b638aec83987501afbb6d2798c5c4",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:45.757479+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-compatibility-result.png",
+        "sha256": "9c53ec8181cca55745a23283b3d37b2e3b0043325222a60fe91eb7fe8a4822a2",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:46.076134+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-compatibility-review.png",
+        "sha256": "8a2bd38d4690530bdbe82e327c4e166eb54755d05e5acc83bc95bf57a5679d49",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:46.391687+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-monitoring-result.png",
+        "sha256": "bf63ee32b21dde49836ebff26931decc1bf85cb5a8ea4ebc377310c1f43f196e",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:46.702460+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-authentication-error.png",
+        "sha256": "1bf98351b316d24e5eded9371b7c4579bcc72965fc774236a22a33ed74e6fc11",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:47.031438+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-multiple-900x700.png",
+        "sha256": "39d5822017d20f86edae4e26beb25d06c8fa1afac37ccea23ba21d24d3e41977",
+        "width": 900,
+        "height": 700,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:47.219643+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-multiple-720x600.png",
+        "sha256": "feeb79b1e8e627753eeb346ed48d2680c8700777488cc53481bee4da54814692",
+        "width": 720,
+        "height": 600,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:47.396451+00:00"
+      },
+      {
+        "path": "docs/screenshots/step-148a/dark-cached-theme-popup.png",
+        "sha256": "275de6985f7b967f1ae9cd2dd661933acc8e8817c709e54ce1d5419fdaa628c9",
+        "width": 1280,
+        "height": 1000,
+        "synthetic": true,
+        "captured_at_utc": "2026-12-09T21:01:47.607764+00:00"
+      }
+    ]
+  },
+  "limitations": [
+    "No real discovery, SSH authentication, device connectivity, hardware or deployment qualification performed.",
+    "Existing key-based SSH access must already work; independently trusted Ed25519 public host key/fingerprint must be supplied. No password/key setup or automatic trust.",
+    "Existing preliminary compatibility policy targets Raspberry Pi Zero 2 W / ARM64 / Debian 13; other or existing/unknown installations require review. It never authorizes installation.",
+    "Selecting multiple rows is supported; read-only checks target one selected device at a time.",
+    "Only registration and optional private route persist. Test/snapshot receipts are session observations, not live status or monitoring history.",
+    "Wizard screenshots are 660x900. Compact Devices screenshots 900x700/720x600 and a 440x400 keyboard behavior test do not establish compact wizard/result visual qualification.",
+    "No identity replacement/deletion, primary endpoint migration, remote installation or other new management capability is included."
+  ],
+  "scope_guards": {
+    "working_pi_connections": 0,
+    "pi_modifications": 0,
+    "production_installation": false,
+    "original_payload_changed": false,
+    "usb_website_filen_tailscale_functionality_changed": false,
+    "plaintext_passwords_stored": false,
+    "unknown_keys_auto_trusted": false,
+    "security_weakened": false,
+    "dependencies_installed": false,
+    "main_merge": false,
+    "next_milestone_started": false
+  },
+  "publication": {
+    "authorized_branch": "rtariq2015/cloudstick-direct-manager",
+    "existing_draft_pr": "https://github.com/rtariq2015/cloudstick-direct/pull/12",
+    "identity_semantics": "Resolve the containing commit from Git history and PR head; actual remote publication/check receipts are recorded in PR metadata/private coordination after push, avoiding self-referential report commits."
+  },
+  "launch": "cd ~/orca/workspaces/cloudstick-direct/unified-installer && python3 -B installer/manager/dashboard.py"
+}

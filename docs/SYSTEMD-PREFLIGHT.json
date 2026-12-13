@@ -1,0 +1,12 @@
+{
+  "step": 131,
+  "baseline_commit": "ce73105ff1e9232b4002e82aa41e779aceb22149",
+  "new_tests": 7,
+  "systemd_analyze_verify": true,
+  "inert_unit_packaged_and_verified": true,
+  "persistent_dispatch_and_interruption_review_tested": true,
+  "live_systemd_service_started": false,
+  "reboot_tested": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

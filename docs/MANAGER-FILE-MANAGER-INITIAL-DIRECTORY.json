@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "milestone": "Approved initial-directory privacy correction",
+  "updated_utc": "2026-12-10T20:41:57.342830Z",
+  "status": "LOCALLY_QUALIFIED_INDEPENDENTLY_ACCEPTED",
+  "verified_baseline": "c943056266b73ea2d2e939daa2b5650e66a229a7",
+  "branch": "rtariq2015/cloudstick-direct-manager",
+  "authorization": "Owner approved CD-MANAGER-FILES-INITIAL-DIRECTORY-R1-20261210 only. No Pi fixture creation or live SFTP approval.",
+  "implementation": {
+    "owned_source_paths": [
+      "installer/manager/qt_files.py",
+      "installer/manager/qml/Files.qml",
+      "installer/manager/test_qt_files.py",
+      "installer/manager/test_qt_files_e2e.py",
+      "tests/capture_manager_files.py"
+    ],
+    "behavior": [
+      "Session-only themed accessible Start folder before Connect; no preference/registry write",
+      "Controller requires nonempty normalized absolute path before factory or SSH; UI uses same validation",
+      "Epoch/device/route/authentication/path captured; first ready lists only captured path, once",
+      "Changed device clears stale editable path; stale async result cannot list for newer context",
+      "Missing/denied chosen folder leaves empty pane and safe error; no home/root/parent/route fallback or retry",
+      "Existing backend REALPATH home metadata retained for policy binding; no implicit home OPENDIR/READDIR",
+      "Existing SSH identity/authentication/routes, backend/storage guards, launcher and other pages unchanged"
+    ],
+    "protected_manager_launcher_paths_unchanged": 60,
+    "new_dependencies": 0,
+    "persistence_added": false
+  },
+  "tests": {
+    "new_methods": 10,
+    "new_by_file": {
+      "installer/manager/test_qt_files.py": [
+        "test_initial_listing_error_stays_empty_without_fallback_or_retry",
+        "test_start_folder_actual_qml_themes_small_controls_and_validation",
+        "test_start_folder_frozen_during_creation_and_ready_only_once",
+        "test_start_folder_invalid_input_never_calls_factory",
+        "test_start_folder_stale_creation_closes_without_listing_and_device_clears"
+      ],
+      "installer/manager/test_qt_files_e2e.py": [
+        "test_initial_invalid_path_no_session_or_ssh_subsystem",
+        "test_initial_missing_and_denied_directory_empty_no_fallback_or_retry",
+        "test_initial_nonhome_only_key_and_password_preserve_default_readonly",
+        "test_initial_path_frozen_across_async_creation_real_first_listing",
+        "test_initial_stale_creation_no_ssh_and_new_device_clears_editable_path"
+      ]
+    },
+    "canonical": {
+      "started_utc": "2026-12-10T20:30:09.556286+00:00",
+      "finished_utc": "2026-12-10T20:32:35.701811+00:00",
+      "seconds": 146.146,
+      "exit_code": 0,
+      "groups": 83,
+      "cases": 933,
+      "passed": 932,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "all_optional_groups": true,
+      "source_stable": true,
+      "log_sha256": "d81ce36016c8ded871e4201d35723c1fc416969d6b7890ce13ed4b0676a8a197"
+    },
+    "canonical_command": "CLOUDSTICK_REQUIRE_FULL=1 CLOUDSTICK_QT_PYTHON=<approved isolated runtime> bash installer/setup/test_all.sh",
+    "skip_reason": "Existing root-only disposable-permission fixture; no sudo. All optional groups executed.",
+    "actual_qt_sftp": {
+      "started_utc": "2026-12-10T20:30:08.391659+00:00",
+      "finished_utc": "2026-12-10T20:30:20.380834+00:00",
+      "seconds": 11.989,
+      "exit_code": 0,
+      "cases": 10,
+      "skipped": 0,
+      "source_stable": true,
+      "log_sha256": "25d22156bd291a9cbaf8347c5157e43a536120c193bc244861c242d2b31e53a8"
+    },
+    "actual_qml": {
+      "started_utc": "2026-12-10T20:34:00.670036+00:00",
+      "finished_utc": "2026-12-10T20:34:15.371496+00:00",
+      "seconds": 14.701,
+      "exit_code": 0,
+      "cases": 33,
+      "skipped": 0,
+      "source_stable": true,
+      "log_sha256": "7fd771588d9583c11662672a74650fa89c9225227ae2e256d16d6fc5a64d60e8"
+    },
+    "count_semantics": "5newQML+5newactualQtSFTP methods are10new included in933canonical. Targeted33/10 overlap canonical; not additive.",
+    "current_source_qualification": "Canonical933cases passed before one footer-copy literal correction. All Python/backend/test sources unchanged after that suite. Current QML33tests and actual8captures passed after the exact single-string change; no broad backend rerun for copy-only text.",
+    "copy_proof": {
+      "source_changes_after_full_suite": [
+        "installer/manager/qml/Files.qml"
+      ],
+      "exact_change": "One footer literal only: Server home after Connect to Start folder after Connect",
+      "python_backend_test_sources_unchanged": true,
+      "validation": "Current actual QML33cases and current actual8screenshots required; no broad backend rerun for one copy string"
+    },
+    "scans": {
+      "ruff": {
+        "exit_code": 1,
+        "findings": 17,
+        "codes": {
+          "I001": 3,
+          "C408": 12,
+          "BLE001": 2
+        },
+        "errors": [],
+        "scope": [
+          "installer/manager/qt_files.py",
+          "installer/manager/test_qt_files.py",
+          "installer/manager/test_qt_files_e2e.py",
+          "tests/capture_manager_files.py"
+        ]
+      },
+      "bandit": {
+        "exit_code": 0,
+        "findings": 0,
+        "codes": {},
+        "errors": [],
+        "scope": [
+          "installer/manager/qt_files.py",
+          "installer/manager/test_qt_files.py",
+          "installer/manager/test_qt_files_e2e.py",
+          "tests/capture_manager_files.py"
+        ]
+      }
+    },
+    "coverage": [
+      "Real key/password SFTP firstlisting in nonhome synthetic folder with home-sentinel exclusion",
+      "Missing/permission-denied initial path, no home fallback/retry",
+      "Invalid initial input never creates a session/SSH subsystem",
+      "Frozen async path and stale creation/device context",
+      "Light/Dark,720x600 controls, theme/data preservation and existing functional tests"
+    ],
+    "history": [
+      "Worker opt-in-disabled actualSFTP10cases skipped, not passes; actual coordinator10cases later all passed",
+      "Private watermark initially emitted null-parent anchor warnings; exact conditional-parent guard corrected at1/2. Original failed capture retained; current capture warning-free. No product defect or warning suppression.",
+      "Preexisting Escape/import2/2 preserved. New B023 test closures corrected2/2; final scans have no new findings.",
+      "Stale Server home after Connect footer corrected at1/2 to Start folder after Connect, exact literal only."
+    ],
+    "native_legacy_reuse": "Earlier18Bats/192legacy results retain historical unchanged-source scope; no shell/payload changes, no unnecessary rerun."
+  },
+  "screenshots": {
+    "directory": "docs/screenshots/step-148b-2-initial-directory/",
+    "count": 8,
+    "synthetic": true,
+    "actual_local_sftp": true,
+    "owned_cleanup": true,
+    "sizes": [
+      [
+        1280,
+        900
+      ],
+      [
+        720,
+        600
+      ]
+    ],
+    "limits": "Compact remote listing below viewport requires normal scroll; screenshots show the actual top controls/connection, not full list on compact frames. Protocol no-home proof belongs to tests."
+  },
+  "structural_index": {
+    "files": 242,
+    "nodes": 3400,
+    "edges": 9110,
+    "graph_ok": true,
+    "stale": 0,
+    "context_missing": true,
+    "pending_summaries": 3400,
+    "findings": 0,
+    "limits": "Structural local development index only; QML/dynamic bindings unparsed, no paid summaries/network/global hooks/new learning writes. Existing learning check deduplicates relevant notes."
+  },
+  "independent_review": {
+    "status": "SCOPED_PASS_WITH_P3_REPORT_CORRECTION_APPLIED",
+    "finished_utc": "2026-12-10T20:40:24Z",
+    "reviewer": "Fixed isolated gpt-6.1-sol high/read-only/approval never; integrations/hooks/nested agents disabled",
+    "reviewed_parent": "c943056266b73ea2d2e939daa2b5650e66a229a7",
+    "reviewed_tree": "f203123fb1b2ea792b5567bfdb5271f9c0910400",
+    "manifest_sha256": "d7ff480fd07740f1ee8cbc0d4c83579756b8f3f182986bb1eec53d2cc2b0f6ad",
+    "pins_verified": {
+      "public": 26,
+      "protected": 60,
+      "proof": 21
+    },
+    "code_security": "PASS scoped; validation precedes factory, frozen epoch/device/route/auth/path drives exact first listing once, missing/denied path does not fall back. Protected source equal to baseline; existing home REALPATH/LSTAT remains metadata only.",
+    "actual_visual": "PASS visible states after personally opening all8hash/dimension-verified actual PNGs. Compact remote list is below viewport and remains visually unqualified.",
+    "supplied_evidence": "Supported:933cases932pass1expected root skip83groups; pre-footer actualQtSFTP10 and post-footer currentQML33/captures8 accurately separated and overlapping. Only footer literal differs after full suite.",
+    "public_privacy": "PASS scoped; no real credential/key/private device endpoint/patient/QA information found.",
+    "report_correction": {
+      "severity": "P3",
+      "path": "docs/MANAGER-FILE-MANAGER-LIVE-PREPARATION.json",
+      "finding": "Prior automatic home listing labeled current_behavior while correction implemented.",
+      "disposition": "Old behavior now explicitly historical at c943056; corrected current explicit-folder flow retained. Reporting-only; no source/test/image change or redundant suite."
+    },
+    "limits": "Exact candidate/supplied local synthetic evidence only; no reviewer execution, live/device/deployment/whole-branch/merge acceptance. Creation/live remain unapproved."
+  },
+  "remaining_gates": [
+    "Separately approve creation of synthetic Pi files OR independently establish existing set",
+    "After prerequisites explicitly approve exact corrected commit/directory/file/size/hash live bindings; oneSFTPconnection120seconds, no automatic retry"
+  ],
+  "effects": {
+    "pi_connections": 0,
+    "pi_modifications": 0,
+    "actual_user_agent_registry_key_access": 0,
+    "credential_key_global_network_service_changes": 0
+  },
+  "publication": "Accepted for ordinary authorized Manager branch push. Exact published commit and hosted check receipt recorded in PR/private coordination after push; no merge or live authority.",
+  "limits": [
+    "No actual Pi/Tailscale overlay or physical Android qualification",
+    "No implicit home contents listing; existing home REALPATH and path-component LSTAT are metadata, not contents enumeration",
+    "Compact panes scroll; screenshot viewport does not show full remote list",
+    "Scoped Ruff17preexistingfindings(3I001/12C408/2BLE001), Bandit0errors/findings; not a whole-repository clean scan"
+  ]
+}

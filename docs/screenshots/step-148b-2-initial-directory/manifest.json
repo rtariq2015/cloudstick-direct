@@ -1,0 +1,93 @@
+{
+  "status": "CAPTURED",
+  "frames": [
+    {
+      "file": "light-explicit-folder-before-connect-1280x900.png",
+      "theme": "Light",
+      "state": "explicit-folder-before-connect",
+      "width": 1280,
+      "height": 900,
+      "sha256": "33c7f496084b0e1d291058e7bdb3e5e2b9af480be470842413f8175324ea422b",
+      "captured_utc": "2026-12-10T20:34:02.788120+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "light-explicit-folder-before-connect-720x600.png",
+      "theme": "Light",
+      "state": "explicit-folder-before-connect",
+      "width": 720,
+      "height": 600,
+      "sha256": "f8d634eebe7ca6ec02c6592fa5cf64e8027c62736e789e25787e5fab18ec56e1",
+      "captured_utc": "2026-12-10T20:34:02.966294+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "dark-explicit-folder-before-connect-1280x900.png",
+      "theme": "Dark",
+      "state": "explicit-folder-before-connect",
+      "width": 1280,
+      "height": 900,
+      "sha256": "7216d0b398233084a66c61688c9b36f30be901e4b606f993c0bc96464eeb558a",
+      "captured_utc": "2026-12-10T20:34:03.187685+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "dark-explicit-folder-before-connect-720x600.png",
+      "theme": "Dark",
+      "state": "explicit-folder-before-connect",
+      "width": 720,
+      "height": 600,
+      "sha256": "cf09784a9db6f00a11e5ebf4e961740cf3801de6efd174d6a2748629ac4e559c",
+      "captured_utc": "2026-12-10T20:34:03.365069+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "light-chosen-folder-connected-1280x900.png",
+      "theme": "Light",
+      "state": "chosen-folder-connected",
+      "width": 1280,
+      "height": 900,
+      "sha256": "5ffb4f7df8293068c1131a01bee50e88cd4693451705aca1aaa61d5e96347655",
+      "captured_utc": "2026-12-10T20:34:03.829128+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "light-chosen-folder-connected-720x600.png",
+      "theme": "Light",
+      "state": "chosen-folder-connected",
+      "width": 720,
+      "height": 600,
+      "sha256": "d26adb27ade7fbef5f0ee3126105299eeee8c101aff621fa9f33e0960d015b3b",
+      "captured_utc": "2026-12-10T20:34:04.012282+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "dark-chosen-folder-connected-1280x900.png",
+      "theme": "Dark",
+      "state": "chosen-folder-connected",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e073a04072fc45a543e8da02aa5ce552ae1c94815131ff68037f97d4af04e267",
+      "captured_utc": "2026-12-10T20:34:04.225511+00:00",
+      "synthetic": true
+    },
+    {
+      "file": "dark-chosen-folder-connected-720x600.png",
+      "theme": "Dark",
+      "state": "chosen-folder-connected",
+      "width": 720,
+      "height": 600,
+      "sha256": "e43a3a69c20786d00e9210e81d722de35915e0fa3be26df28f20289544163036",
+      "captured_utc": "2026-12-10T20:34:04.406270+00:00",
+      "synthetic": true
+    }
+  ],
+  "count": 8,
+  "renderer": "Production Qt Manager/load_window + Files.qml/QQuickWindow.grabWindow + actual local OpenSSH/SFTP",
+  "scope": "Disposable synthetic server/agent/key/registry/files only; no working Pi or user agent",
+  "actual_connection": true,
+  "selected_directory_only_displayed": true,
+  "read_only": true,
+  "owned_cleanup": true,
+  "limits": "Compact remote listing below viewport requires normal scroll; screenshots show the actual top controls/connection, not full list on compact frames. Protocol no-home proof belongs to tests."
+}

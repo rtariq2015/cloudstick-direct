@@ -1,0 +1,13 @@
+{
+  "step": 141,
+  "baseline_commit": "b4e9ed161785e0a97348bbe7b619135d3e7f4be4",
+  "new_tests": 8,
+  "wizard_explicit_tailscale_mode": true,
+  "public_funnel_separate_opt_in": true,
+  "filen_independent_commands": true,
+  "physical_console_guards_preserved": true,
+  "live_cloud_authentication_tested": false,
+  "remote_execution_enabled": false,
+  "installation_performed": false,
+  "production_qualified": false
+}

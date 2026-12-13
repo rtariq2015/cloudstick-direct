@@ -1,0 +1,172 @@
+{
+  "status": "CAPTURED",
+  "captureUTC": "2026-12-10T15:45:18.448921+00:00",
+  "renderer": "Production Manager/load_window + actual xterm + QQuickWindow.grabWindow",
+  "syntheticScope": "Generated keys/new agent/disposable registry and loopback Bash SSH only",
+  "watermark": "SYNTHETIC LOCAL SSH TEST",
+  "frames": [
+    {
+      "file": "light-empty.png",
+      "dimensions": {
+        "width": 1280,
+        "height": 860
+      },
+      "captureUTC": "2026-12-10T15:45:12.540849+00:00",
+      "sha256": "eee77321d925b319cce0dfd29bb8c1fecd23a5167c9d6e0a7e3ae7b2a81d15d2",
+      "theme": "Light",
+      "state": "no-session",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-empty.png",
+      "dimensions": {
+        "width": 1280,
+        "height": 860
+      },
+      "captureUTC": "2026-12-10T15:45:12.864061+00:00",
+      "sha256": "452899447eaa5dcc424dec5086926c626db8d53c8fe81f71d3847065cba286ac",
+      "theme": "Dark",
+      "state": "no-session",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "light-1280x860.png",
+      "dimensions": {
+        "width": 1280,
+        "height": 860
+      },
+      "captureUTC": "2026-12-10T15:45:14.379738+00:00",
+      "sha256": "4a04eff274b486d8041f3ab130acdd32bce1f1b11bb56e6c36d0756149fc7d0a",
+      "theme": "Light",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "light-900x700.png",
+      "dimensions": {
+        "width": 900,
+        "height": 700
+      },
+      "captureUTC": "2026-12-10T15:45:14.690793+00:00",
+      "sha256": "a5d1213eb826f8152ffa6b280a8229a3288c7431d86f851f06b6f6abf4f4605f",
+      "theme": "Light",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "light-720x900.png",
+      "dimensions": {
+        "width": 720,
+        "height": 900
+      },
+      "captureUTC": "2026-12-10T15:45:15.000785+00:00",
+      "sha256": "70f787ba26dbe2500f417389cd5910290b5163d40415e03a0ac8d953eec361a9",
+      "theme": "Light",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "light-720x600.png",
+      "dimensions": {
+        "width": 720,
+        "height": 600
+      },
+      "captureUTC": "2026-12-10T15:45:15.304432+00:00",
+      "sha256": "95b032d53c9bacc392983202f3a71272c40b0c2786e2c1f25163ccf3505f790f",
+      "theme": "Light",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-1280x860.png",
+      "dimensions": {
+        "width": 1280,
+        "height": 860
+      },
+      "captureUTC": "2026-12-10T15:45:15.636456+00:00",
+      "sha256": "92501a3c75bc7c0e28b55fda3ea916833b6a5fe59db7f095d78f44fbb84d2de6",
+      "theme": "Dark",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-900x700.png",
+      "dimensions": {
+        "width": 900,
+        "height": 700
+      },
+      "captureUTC": "2026-12-10T15:45:15.945698+00:00",
+      "sha256": "8e4f71b3fd9b482d2df3170790ca7c03e7b74b7cfd898c483391b4b9836c5542",
+      "theme": "Dark",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-720x900.png",
+      "dimensions": {
+        "width": 720,
+        "height": 900
+      },
+      "captureUTC": "2026-12-10T15:45:16.268194+00:00",
+      "sha256": "c104e1e24a3666952984ae667b3124ef7bd6e4abc247e3dbe00b715ca194f9c4",
+      "theme": "Dark",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-720x600.png",
+      "dimensions": {
+        "width": 720,
+        "height": 600
+      },
+      "captureUTC": "2026-12-10T15:45:16.571542+00:00",
+      "sha256": "e43327fae34fa7f315f8cc4d7f57d558de9e113d9bc3509dac55a67231ee6178",
+      "theme": "Dark",
+      "state": "connected-fixture",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "light-paste-confirmation.png",
+      "dimensions": {
+        "width": 720,
+        "height": 600
+      },
+      "captureUTC": "2026-12-10T15:45:16.886978+00:00",
+      "sha256": "fdc4fb553e4e38c2980301b197eff2f633ca9b3310276ebab3d12b496f9d695e",
+      "theme": "Light",
+      "state": "paste-confirmation",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    },
+    {
+      "file": "dark-paste-confirmation.png",
+      "dimensions": {
+        "width": 720,
+        "height": 600
+      },
+      "captureUTC": "2026-12-10T15:45:17.212640+00:00",
+      "sha256": "88952c1ec40a4f45b333a5a1402f8eeaae60fd33f15a2b3e0f2e98b1c33f0214",
+      "theme": "Dark",
+      "state": "paste-confirmation",
+      "synthetic": true,
+      "scope": "Disposable loopback SSH/Bash; no real device or metrics"
+    }
+  ],
+  "count": 12,
+  "authenticationEvidence": "unconfirmed (product status; fixture is independently observed)",
+  "externalDeviceConnections": 0,
+  "execRequests": 0,
+  "forwardRequests": 0,
+  "cleanupVerified": true,
+  "qmlWarnings": 0
+}

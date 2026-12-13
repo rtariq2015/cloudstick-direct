@@ -1,0 +1,12 @@
+{
+  "step": 140,
+  "baseline_commit": "2932c1b27c285b483b475d0851ced588223d01dc",
+  "new_tests": 10,
+  "durable_signed_parameters": true,
+  "execution_lifecycle_fixture_tested": true,
+  "interruption_reconciled_without_replay": true,
+  "actual_reboot_tested": false,
+  "production_executor_connected": false,
+  "installation_performed": false,
+  "production_qualified": false
+}
