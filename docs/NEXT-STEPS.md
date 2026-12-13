@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
+
+Preserve the current card and sample. Check first launch and persistence on a disposable Zorin desktop. Verify the laptop-only website and compare the existing backup sample under separate live approval before a fresh card test.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
 
 Test graphical installation, 150% readability, first launch and persistence on a disposable Zorin desktop. Preserve the existing test card and sample until a separately approved website login and protected USB comparison. Check recovery and identify the exact card again before any fresh start.

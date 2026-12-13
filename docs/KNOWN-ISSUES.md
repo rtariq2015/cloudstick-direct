@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
+
+Existing laptop upgrade only. The first file handoff showed the old package. Explicit local file selection exposed Preview 11. The exact confirmation interaction was not observed. No clean desktop, production in-app update, real browser sign-in or new end-to-end backup test was established. The prior sample comparison remains open.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
 
 The new browser button requires a verified connection and Pi support for forwarding to its password-protected website. Real browser login and remote reachability await qualification. The temporary link works on the current computer only. Raspberry Pi Imager, supported first boot and trusted identity are still required. Password prompts may repeat without an existing usable key. No key enrollment or password storage added. The prior USB sample comparison and device health check remain open. No in-place Pi update was built or applied.

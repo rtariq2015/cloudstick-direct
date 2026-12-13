@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
+
+Zorin Software upgraded Manager from Preview 10 to Preview 11 once at 2026-12-13T15:22:03Z. The running Manager window exposed the updated setup guide and website controls. All 241 installed files matched the reviewed package. Saved settings, device records and recovery folders were preserved.
+
+Installed cloudstick-installer_0.7.0~rc11_amd64.deb on an existing Zorin OS 18.2 desktop. SHA256 d8ad6d8d373ae0a880ff09d0ca2f16a4cf81d0bfc81750af332affb87b64b487, source 933071b9e2397f15fda824631c7d528c218fa195. The local package passed archive, ownership, mode and inventory checks. dpkg recorded one upgrade. Both dpkg --audit and dpkg -V for the package were clean. The installed runtime check and both menu launchers passed. Desktop entry validation flagged possible duplicate menu categories.
+
+Verified both profile backups before the update. The primary registry file hash changed after installation. SQLite integrity and full schema and data comparisons matched the pre-upgrade backup in both profiles. Other tracked preferences matched byte for byte. The desktop window exposed My website links, More options and the new step counter. No new automated suite run for this installation report.
+
+Draft #12 at 169c878 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Earlier focused independent reviews accepted 7a9816c and 933071b. No application change or new independent review for this installation report.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
 
 Built an updated Preview 11 candidate from 933071b. Setup uses eight steps with card tasks grouped under step one. Larger text, clearer password prompts and a simpler Home screen lead to USB files, backup and website links. No installation or live Pi test.
