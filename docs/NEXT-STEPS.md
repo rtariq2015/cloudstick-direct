@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T00:39:10Z — Beginner workflow
+
+Qualify the exact reviewed desktop build on a designated clean Zorin OS 18 test system under separate installation approval. Keep Pi, media and account tests separate. Suggested prompt — “Prepare a bounded clean-desktop qualification plan for the reviewed Linux installer. Do not install or connect to hardware.” [Source ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:32:19Z — Beginner workflow
 
 Continue Phase 5 with supported settings, desktop preference recovery, update boundaries and website terminology. Suggested prompt — “Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.” [Source e927886](https://github.com/rtariq2015/cloudstick-direct/commit/e927886189855d60152273a1938a9a3dcc913e41) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T00:39:10Z — Phase 5 · Supported settings and maintenance
+
+The latest published release remains Preview 7. The draft is source-only. Existing profiles retain their account and destination. Backup uses the supported fixed continuous schedule. New cards use Imager for Wi-Fi. No qualified remote Wi-Fi switch, active Pi update or Windows build exists. Existing sites retain older labels. A successful sample check cannot certify other files. [Source ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:32:19Z — Phase 4 · First launch and guided setup
 
 The desktop package targets Zorin OS 18 x86-64. Its first-run network download, native package installation, menu launch and hardware acceptance remain unverified. The basic runtime omits the optional terminal renderer. Windows packaging is unavailable. Raspberry Pi OS must already be on the card. [Source e927886](https://github.com/rtariq2015/cloudstick-direct/commit/e927886189855d60152273a1938a9a3dcc913e41) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

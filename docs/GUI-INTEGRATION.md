@@ -27,6 +27,29 @@ The Manager branch after Preview 7 requires matching device helpers. On a prepar
 
 The new page uses Qt Quick without a terminal view. The private prompt adapter targets the pinned [Filen authentication flow](https://github.com/FilenCloudDienste/filen-rs/blob/b38214667fe5b998e7267e050c5ed21b367bc5ff/filen-cli/src/auth/mod.rs). The isolated x86-64 client reached export consent, email and password, then cancelled. Successful authentication, MFA and backup tests used fixtures. No Pi or provider was contacted.
 
+## Supported settings and recovery
+
+In **Settings**, choose the name displayed on this computer, review connection preferences or choose the download folder. For Filen, use **Manage** to check access or review pause and resume. The supported configuration watches for changes with a one-minute delay and scans every five minutes. It does not report the last successful upload or the number of waiting files. A successful USB test covers only the individual sample.
+
+Wi-Fi is set during operating-system preparation. Changing the network remotely and moving an existing backup to a different account or folder require recovery support. Manager keeps the current profile and history intact. Private access and the optional password-protected website have separate reviews.
+
+**Updates** manages the app on this computer. After an interruption, choose **Check current update status**. Manager compares the installed package and saved preferences with the retained records before offering a next action. Keep recovery files if the outcome is uncertain. There is no qualified in-place Pi update. Never prepare a new card to update a working device.
+
+The earlier website heading **Backup & Recovery** refers to local device archives. Newly configured public sites using the admitted template display **Device recovery copies**. For Filen, use **Backup** in Manager. Existing sites are unchanged.
+
+## Source qualification after Preview 7
+
+The source at [ad8789a](https://github.com/rtariq2015/cloudstick-direct/commit/ad8789a938e828d38507fb48d6d5a6e1a52dc946) was built into two disposable, unpublished test packages. Both retained the existing version metadata. Do not substitute either for release assets.
+
+| Local verification artifact | SHA-256 |
+| --- | --- |
+| Desktop amd64 | `2d295df8e5ecbbcc08fcd958b15633ab985f0d315ee9ad96bfb2565a14f7dd7c` |
+| Architecture-independent helper | `107cac1c6df2b69bd8aa84fdcc3df612ec52b4097241a25cc3e69e2be7309796` |
+
+The package verifier checked 237 files in each build and the original 47 payload files. The extracted desktop app opened Home, Files, Backup, Installation and Account setup offscreen with cached pinned components. A separate disposable local SSH transfer compared uploaded and downloaded sample bytes. Neither check established that a clean machine can download components or that a Pi can authenticate and back up a USB file.
+
+Focused suites included `test_graphical_backup`, `test_qt_accounts`, `test_pairing`, `test_qt_manager`, `test_qt_files`, `test_qt_fluent`, `test_qt_updates`, `test_desktop_update` and `test_website_origin`. Selected methods and reruns overlap. See the [changelog](CHANGELOG.md) for group counts and limits. The [draft review notice](https://github.com/rtariq2015/cloudstick-direct/pull/12#issuecomment-7563459705) records the skipped CodeRabbit review. Independent read-only reviews are separate from automated GitHub checks.
+
 ## Earlier graphical setup evidence
 
 This increment adds graphical private Tailscale setup and separate public website approval. The existing console actions remain available under Advanced. It leaves the published Preview 2 release and Candidate3 Pi core pin in place.

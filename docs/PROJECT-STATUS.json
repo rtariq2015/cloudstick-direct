@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T00:32:19Z",
+  "updated_at": "2026-12-13T00:39:10Z",
   "development": {
-    "milestone": "Phase 4 · First launch and guided setup",
-    "overall_status": "Home now separates preparation from existing-device connection, prioritizes everyday actions and retains device-specific checklist evidence. The desktop Debian build offers graphical, opt-in setup of pinned Qt and transfer components. Existing Pi card checks and recovery guards remain in force.",
+    "milestone": "Phase 5 · Supported settings and maintenance",
+    "overall_status": "Settings links the selected CloudStick to its friendly name, connection preferences, Filen controls, private access, optional website and download folder. Manager update recovery preserves checklist and test progress. First-time public website configuration distinguishes device recovery archives from native Filen cloud backup on the exact admitted template.",
     "source_version": {
-      "git_sha": "e927886189855d60152273a1938a9a3dcc913e41",
+      "git_sha": "ad8789a938e828d38507fb48d6d5a6e1a52dc946",
       "sha_semantics": "Manager source at report preparation. Published Preview 7 remains at c5e40a2.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "e927886189855d60152273a1938a9a3dcc913e41"
+      "last_verified_commit": "ad8789a938e828d38507fb48d6d5a6e1a52dc946"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "41d57dea931695b56dccef1f27e2952e23ccfe65",
-        "verified_at": "2026-12-13T00:32:19Z",
-        "checks_at_verified_head": "No reported checks or formal reviews at the pre-change head. CodeRabbit has no current approval. Pullfrog was not invoked.",
-        "scope": "The Manager and installer draft PR carries published Preview 5 source, controls and evidence. Merge awaits separate authorization."
+        "verified_head_sha": "e9b6bcf606f715be05f9480863a249547fa567a7",
+        "verified_at": "2026-12-13T00:39:10Z",
+        "checks_at_verified_head": "No checks or formal reviews reported. CodeRabbit skipped draft review. Pullfrog was not invoked.",
+        "scope": "Post-Preview 7 Manager source, desktop installer and protected account helpers. No installation, merge or release."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Continue Phase 5 with supported settings, desktop preference recovery, update boundaries and website terminology."
+      "Source and fixed reviews complete for the supported flows. Hardware acceptance and live account qualification remain open."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -130,7 +130,8 @@
       "Qt account setup uses the selected device, masked sign-in and an authenticated Filen folder choice with separate upload consent. Tailscale connection and website checks return separate results.",
       "Manager can import a trusted Ed25519 public file, remember a device and sign-in preferences across pages and reopen, save a private-only route and search bounded local service advertisements alongside recent neighbors. New first-boot code can export the distinct OS host public key on the trusted boot card.",
       "Open USB files checks the read-only FAT mount and uses the existing verified download engine with a remembered folder picker. Advanced file tools remain available. Backup distinguishes service and cloud checks from a host-written sample compared against both the protected source and a fresh Filen download.",
-      "Home now separates preparation from existing-device connection, prioritizes everyday actions and retains device-specific checklist evidence. The desktop Debian build offers graphical, opt-in setup of pinned Qt and transfer components. Existing Pi card checks and recovery guards remain in force."
+      "Home now separates preparation from existing-device connection, prioritizes everyday actions and retains device-specific checklist evidence. The desktop Debian build offers graphical, opt-in setup of pinned Qt and transfer components. Existing Pi card checks and recovery guards remain in force.",
+      "Settings links the selected CloudStick to its friendly name, connection preferences, Filen controls, private access, optional website and download folder. Manager update recovery preserves checklist and test progress. First-time public website configuration distinguishes device recovery archives from native Filen cloud backup on the exact admitted template."
     ],
     "component_status": [
       {
@@ -211,7 +212,7 @@
     ],
     "remaining_work": [
       "Test the matching device helper on designated hardware under separate approval. Qualify Filen authentication, USB-to-cloud transfer and public access independently.",
-      "Continue Phase 5 with supported settings, desktop preference recovery, update boundaries and website terminology.",
+      "Qualify the exact reviewed desktop build on a designated clean Zorin OS 18 test system under separate installation approval. Keep Pi, media and account tests separate.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
     "new_audit_findings": [
@@ -249,6 +250,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Phase 5 desktop recovery, website, settings, account resumption and local package checks (overlapping groups)",
+        "total": 46,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 1
+      },
       {
         "scope": "Phase 4 Qt, installer, update recovery, runtime, Xvfb transfer and corrective checks (overlapping groups)",
         "total": 33,
@@ -1002,6 +1010,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Phase 5 · Supported settings and maintenance independent review",
+        "reviewed_sha": "ad8789a938e828d38507fb48d6d5a6e1a52dc946",
+        "result": "Independent review of 0d093af found a stale sample reference on a preference failure. The reviewer accepted the fix in ad8789a. No device acceptance."
+      },
+      {
         "reviewer": "Phase 4 · First launch and guided setup independent review",
         "reviewed_sha": "e927886189855d60152273a1938a9a3dcc913e41",
         "result": "Independent review of c062e8b found receipt precedence and lost sample evidence. The reviewer accepted both corrections on e927886."
@@ -1153,6 +1166,7 @@
       }
     ],
     "defects_and_blockers": [
+      "The latest published release remains Preview 7. The draft is source-only. Existing profiles retain their account and destination. Backup uses the supported fixed continuous schedule. New cards use Imager for Wi-Fi. No qualified remote Wi-Fi switch, active Pi update or Windows build exists. Existing sites retain older labels. A successful sample check cannot certify other files.",
       "The desktop package targets Zorin OS 18 x86-64. Its first-run network download, native package installation, menu launch and hardware acceptance remain unverified. The basic runtime omits the optional terminal renderer. Windows packaging is unavailable. Raspberry Pi OS must already be on the card.",
       "USB tests require choosing the correct FAT USB test drive. No hardware, cloud or scanner was used. Only the sample is verified. The native client supplies no reliable last scan, pending count or last upload here. Mount checks do not provide a snapshot. Cloud checks require matching Pi helpers and detached USB data.",
       "Discovery may query all local links and shows only matching main-link results. No publisher installation or hardware discovery was tested. Pairing needs independently trusted media or an administrator public key. The new export depends on an existing unique OS key at first boot. Previously prepared cards need the trusted import path.",
@@ -1167,12 +1181,12 @@
     "required_owner_approvals": [
       "Owner authorized phased local implementation, testing, fixed review and draft PR. No live actions, deployment, release or merge."
     ],
-    "next_action": "Continue Phase 5 with supported settings, desktop preference recovery, update boundaries and website terminology.",
-    "suggested_owner_prompt": "Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.",
+    "next_action": "Qualify the exact reviewed desktop build on a designated clean Zorin OS 18 test system under separate installation approval. Keep Pi, media and account tests separate.",
+    "suggested_owner_prompt": "Prepare a bounded clean-desktop qualification plan for the reviewed Linux installer. Do not install or connect to hardware.",
     "pi_modified": false,
     "pi_activity": "Source and disposable fixtures only. No hardware, real sign-in, deployment, publication of a release or change to installed Preview 7.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
