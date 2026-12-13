@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T17:12:29Z — Preview 13 · graphical desktop upgrade cancelled by installer
+
+The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.
+
+Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer. The first request was cancelled after five minutes before authentication completed. Package state, file inventory and saved preferences were unchanged and no package operation was pending before a second presentation.
+
+The second graphical request also cancelled after five minutes. Zorin displayed Preview 13 package details. The package database, audit and 241 installed files confirmed Preview 11, with both saved profiles unchanged. No pending package transaction. Preserved the original package and both backups. No further automatic attempts.
+
+Draft #12 at a120f44 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
 
 The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.

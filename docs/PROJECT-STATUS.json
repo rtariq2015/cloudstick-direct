@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T16:59:18Z",
+  "updated_at": "2026-12-13T17:12:29Z",
   "development": {
-    "milestone": "Preview 13 · graphical desktop upgrade awaiting Zorin confirmation",
-    "overall_status": "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.",
+    "milestone": "Preview 13 · graphical desktop upgrade cancelled by installer",
+    "overall_status": "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.",
     "source_version": {
-      "git_sha": "6f8ceb2aa94c97b9586b3ce7ca1e80f9435dc5ef",
-      "sha_semantics": "Verified 6f8ceb2 on draft #12 before reporting. Candidate desktop package source is 65b1a00. Pi version is not inferred.",
+      "git_sha": "a120f4445c4a332b4b6ee2300967ebccca6f6234",
+      "sha_semantics": "Verified a120f44 on draft #12 before reporting. Candidate desktop package source is 65b1a00. Pi version is not inferred.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "6f8ceb2aa94c97b9586b3ce7ca1e80f9435dc5ef"
+      "last_verified_commit": "a120f4445c4a332b4b6ee2300967ebccca6f6234"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "6f8ceb2aa94c97b9586b3ce7ca1e80f9435dc5ef",
-        "verified_at": "2026-12-13T16:59:18Z",
-        "checks_at_verified_head": "Draft #12 at 6f8ceb2 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.",
-        "scope": "Preview 13 · graphical desktop upgrade awaiting Zorin confirmation. Unmerged draft."
+        "verified_head_sha": "a120f4445c4a332b4b6ee2300967ebccca6f6234",
+        "verified_at": "2026-12-13T17:12:29Z",
+        "checks_at_verified_head": "Draft #12 at a120f44 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.",
+        "scope": "Preview 13 · graphical desktop upgrade cancelled by installer. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Check the original installer request and any native administrator prompt. Verify the installed version, inventory and profiles before taking further action. Do not replay the transaction."
+      "Reassess the graphical authorization delay before any further owner-attended upgrade attempt. Keep the recovery backups."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -154,7 +154,8 @@
       "Zorin Software upgraded Manager from Preview 10 to Preview 11 once at 2026-12-13T15:22:03Z. The running Manager window exposed the updated setup guide and website controls. All 241 installed files matched the reviewed package. Saved settings, device records and recovery folders were preserved.",
       "Manager now requests the built-in health report instead of opening a USB file named health. Only a successful, bounded JSON reply with the expected integer readings passes. Website password protection, backup activity and file integrity remain separate checks. The verified Preview 12 desktop package is ready for a graphical upgrade. Preview 11 remains installed as of report preparation.",
       "Home now shows six timestamped results from one read-only request. Backup, Overview and Diagnostics reuse that reading. Six everyday navigation entries remain. Advanced tools holds the detailed pages and an Updates shortcut. Settings also opens Updates. Preview 11 remains installed. No new live device or account action.",
-      "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check."
+      "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.",
+      "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check."
     ],
     "component_status": [
       {
@@ -234,7 +235,7 @@
       }
     ],
     "remaining_work": [
-      "Check the original installer request and any native administrator prompt. Verify the installed version, inventory and profiles before taking further action. Do not replay the transaction.",
+      "Reassess the graphical authorization delay before any further owner-attended upgrade attempt. Keep the recovery backups.",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -1373,12 +1374,12 @@
     "required_owner_approvals": [
       "Owner authorized the desktop upgrade only. Separate approval remains necessary for live testing, card writes, accounts, public exposure, merge or release."
     ],
-    "next_action": "Check the original installer request and any native administrator prompt. Verify the installed version, inventory and profiles before taking further action. Do not replay the transaction.",
-    "suggested_owner_prompt": "Check the original installer request and any native administrator prompt. Verify the installed version, inventory and profiles before taking further action. Do not replay the transaction.",
+    "next_action": "Reassess the graphical authorization delay before any further owner-attended upgrade attempt. Keep the recovery backups.",
+    "suggested_owner_prompt": "Reassess the graphical authorization delay before any further owner-attended upgrade attempt. Keep the recovery backups.",
     "pi_modified": false,
     "pi_activity": "No Pi, SD card, account or public service change performed by the coordinator.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "One graphical Preview 13 installation request. No replay. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "Two graphical requests used for Preview 13. No further automatic attempts. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -7434,7 +7435,7 @@
       "limits": "Live desktop interaction and the corrected health result remain unverified. A service check does not establish browser sign-in, remote reachability or the integrity of a downloaded Filen backup. An offline Zorin image may lack python3-tk, libxcb-cursor0 and libxcb-xinerama0."
     },
     "preview13_desktop_installation": {
-      "observed_at": "2026-12-13T16:59:18Z",
+      "observed_at": "2026-12-13T17:12:29Z",
       "verified": false,
       "package": {
         "architecture": "amd64",
@@ -7448,9 +7449,9 @@
       },
       "scope": "Existing desktop",
       "evidence": [
-        "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.",
-        "Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer.",
-        "The installer showed Preparing and the system package service requested local installation authorization. No additional installation or rollback attempt. Profile backups and previous package retained."
+        "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.",
+        "Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer. The first request was cancelled after five minutes before authentication completed. Package state, file inventory and saved preferences were unchanged and no package operation was pending before a second presentation.",
+        "The second graphical request also cancelled after five minutes. Zorin displayed Preview 13 package details. The package database, audit and 241 installed files confirmed Preview 11, with both saved profiles unchanged. No pending package transaction. Preserved the original package and both backups. No further automatic attempts."
       ],
       "limits": "Existing desktop only. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate."
     }

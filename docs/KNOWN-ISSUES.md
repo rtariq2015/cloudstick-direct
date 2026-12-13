@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T17:12:29Z — Preview 13 · graphical desktop upgrade cancelled by installer
+
+Existing desktop only. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
 
 Existing desktop only. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate.
