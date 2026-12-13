@@ -4,6 +4,7 @@ No startup device/network actions. Protected SD reads/writes use the installed h
 """
 import hashlib
 import copy
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import shlex
 import selectors
 import stat
 import subprocess
+import tempfile
 import threading
 
 from sd_media import eject_selected
@@ -271,6 +273,55 @@ def valid_descriptor(value, identifier):
             and value.get("manifest_sha256") == manifest_digest(value["release"]))
 
 
+MAX_CARD_RECORDS = 128
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate card record field")
+    return fields
+
+
+def card_record_bytes(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                or info.st_nlink != 1 or info.st_mode & 0o077 or info.st_size > 65536):
+            raise OSError("Unsafe card history")
+        data = stream.read(65537)
+        if len(data) != info.st_size:
+            raise OSError("Card history changed")
+        return data
+
+
+def card_records(data):
+    # Keep the original single-card format. Older readers fail closed on a history.
+    value = json.loads(data.decode("utf-8"), object_pairs_hook=unique_fields)
+    if (type(value) is dict and set(value) == {"schema", "records"}
+            and type(value["schema"]) is int and value["schema"] == 2):
+        records = value["records"]
+        if type(records) is not list or not 2 <= len(records) <= MAX_CARD_RECORDS:
+            raise ValueError("Invalid card history length")
+    else:
+        if len(data) > 1024:
+            raise ValueError("Oversized card record")
+        records = [value]
+    targets, plans = set(), set()
+    for index, record in enumerate(records):
+        if (type(record) is not dict or set(record) != {"schema", "phase", "target_id", "plan_digest"}
+                or type(record["schema"]) is not int or record["schema"] != 1
+                or not hex_digest(record["target_id"]) or not hex_digest(record["plan_digest"])
+                or record["target_id"] in targets or record["plan_digest"] in plans
+                or record["phase"] not in ("outcome-unknown", "prepared-offline", "review-required")
+                or (index < len(records) - 1 and record["phase"] != "prepared-offline")):
+            raise ValueError("Invalid card history")
+        targets.add(record["target_id"])
+        plans.add(record["plan_digest"])
+    return records
+
+
 class InstallationController(QObject):
     changed = Signal()
     clearSecrets = Signal()
@@ -310,33 +361,54 @@ class InstallationController(QObject):
         self.eject_confirmed = False
         self.write_record = self.manager.registry.directory / "sd-write-state.json"
         self.previous_write = ""
-        if os.path.lexists(self.write_record):
-            # Any prior claim needs reviewed recovery, even a prior offline success.
-            # Never replay or infer current card state from a historical receipt.
-            self.apply_claimed = True
-            self.sd_phase = "outcome-unknown"
-            self.previous_write = self.read_previous_write()
-            self.message = "This installation has a saved card record. Review it to continue."
+        self.prior_records = []
+        self.prior_bytes = self.claim_bytes = None
+        self.load_card_history()
         self.device_context = self.current_device_context()
         self.manager.changed.connect(self.deviceContextChanged)
 
-    def read_previous_write(self):
+    def load_card_history(self):
+        if not os.path.lexists(self.write_record):
+            return
+        self.apply_claimed = True
+        self.sd_phase = "outcome-unknown"
+        self.message = "This installation has a saved card record. Review it to continue."
         try:
-            fd = os.open(self.write_record, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-            with os.fdopen(fd, "rb") as stream:
-                info = os.fstat(stream.fileno())
-                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
-                        or info.st_nlink != 1 or info.st_mode & 0o077 or info.st_size > 1024):
-                    return "unreadable"
-                record = json.loads(stream.read(1025))
-            if (type(record) is not dict or set(record) != {"schema", "phase", "target_id", "plan_digest"}
-                    or type(record["schema"]) is not int or record["schema"] != 1
-                    or not hex_digest(record["target_id"]) or not hex_digest(record["plan_digest"])
-                    or record["phase"] not in {"outcome-unknown", "prepared-offline", "review-required"}):
-                return "unreadable"
-            return record["phase"]
-        except (OSError, TypeError, ValueError):
-            return "unreadable"
+            data = card_record_bytes(self.write_record)
+            records = card_records(data)
+        except (OSError, ValueError, RecursionError):
+            self.previous_write = "unreadable"
+            return
+        self.previous_write = records[-1]["phase"]
+        self.prior_bytes, self.prior_records = data, records
+
+    def can_start_another(self):
+        return (self.apply_claimed and self.previous_write == "prepared-offline"
+                and self.sd_phase == "outcome-unknown" and self.claim_bytes is None
+                and 0 < len(self.prior_records) < MAX_CARD_RECORDS)
+
+    @Slot(bool)
+    def beginAnotherCard(self, confirmed):
+        if (confirmed is not True or self.closed or self.busy or not self.can_start_another()
+                or self.manager.update_controller.operationsBlocked):
+            return
+        try:
+            if card_record_bytes(self.write_record) != self.prior_bytes:
+                raise OSError("Card history changed")
+        except OSError:
+            self.previous_write = "unreadable"
+            self.message = "The previous record changed. Reopen Manager to review it before continuing."
+            self.changed.emit()
+            return
+        # No disk change until a new plan has both approvals. Closing here is harmless.
+        self.apply_claimed = False
+        self.previous_write = ""
+        self.method, self.step = "sd-card", 0
+        self.cards, self.target, self.inspection = [], None, None
+        self.invalidate(release=True)
+        self.invalidate_sd(clear_credentials=True)
+        self.message = "Previous record kept. Choose setup files for a different card."
+        self.changed.emit()
 
     def current_device_context(self):
         state = self.manager.state
@@ -744,6 +816,7 @@ class InstallationController(QObject):
                     offlineWrites=self.sd_write_inventory(), bootstrapIdentity=(self.sd_plan or {}).get("product_digest", ""),
                     packageState=self.sd_package_state(),
                     summary=self.sd_summary, pending=self.sd_pending, phase=self.sd_phase,
+                    canStartAnother=self.can_start_another(),
                     receipt=self.sd_receipt or {}, locked=self.apply_claimed, previousWrite=self.previous_write,
                     ejectStatus=self.eject_status, ejectConfirmed=self.eject_confirmed,
                     ejectLabel={"idle": "Awaiting your confirmation", "ejecting": "Unmounting and checking",
@@ -856,6 +929,11 @@ class InstallationController(QObject):
             return
         self.invalidate_sd(clear_credentials=True)
         self.epoch += 1
+        if any(r["target_id"] == identifier for r in self.prior_records):
+            self.target, self.inspection = None, None
+            self.message = "This card matches a previous preparation. Choose a different card."
+            self.changed.emit()
+            return
         self.target, self.inspection = copy.deepcopy(card["target"]), None
         self.message = ("This card needs to finish Raspberry Pi OS setup first. Start it in your Pi with USB data disconnected. "
                         "After setup, shut down from the desktop and return the card here. Do not erase it."
@@ -994,26 +1072,48 @@ class InstallationController(QObject):
         self.start("sd-eject", copy.deepcopy(self.target))
 
     def retain_write_state(self, phase):
-        # Claim is durable before dispatch. No credentials or mount paths retained.
-        self.write_record.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.write_record.with_suffix(".tmp")
-        data = json.dumps(dict(schema=1, phase=phase, target_id=self.target["id"],
-                               plan_digest=self.apply_digest))
-        claim = phase == "outcome-unknown" and not getattr(self, "write_claim_retained", False)
-        destination = self.write_record if claim else temporary
-        flags = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | (os.O_EXCL if claim else os.O_TRUNC)
-        fd = os.open(destination, flags, 0o600)
-        with os.fdopen(fd, "w") as stream:
-            stream.write(data)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if not claim:
-            os.replace(temporary, self.write_record)
-        fd = os.open(self.write_record.parent, os.O_RDONLY | os.O_DIRECTORY)
+        # Serialize comparison and replacement across Manager windows. The first
+        # claim still uses O_EXCL, including against older Manager versions.
+        directory = self.write_record.parent
+        directory.mkdir(parents=True, exist_ok=True)
+        current = dict(schema=1, phase=phase, target_id=self.target["id"], plan_digest=self.apply_digest)
+        value = (dict(schema=2, records=[*self.prior_records, current])
+                 if self.prior_records else current)
+        data = json.dumps(value).encode("ascii")
+        expected = self.claim_bytes if self.claim_bytes is not None else self.prior_bytes
+        if self.claim_bytes is None and phase != "outcome-unknown":
+            raise OSError("Missing write claim")
+        if self.prior_records:
+            try:
+                card_records(data)
+            except ValueError as exc:
+                raise OSError("Invalid additional card") from exc
+        lock = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
-            os.fsync(fd)
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if expected is None:
+                fd = os.open(self.write_record, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                temporary = None
+            else:
+                if card_record_bytes(self.write_record) != expected:
+                    raise OSError("Card history changed")
+                fd, temporary = tempfile.mkstemp(prefix=".sd-write-", dir=directory)
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    stream.write(data)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                if temporary is not None:
+                    os.replace(temporary, self.write_record)
+                    temporary = None
+                os.fsync(lock)
+                if self.claim_bytes is None:
+                    self.claim_bytes = data
+            finally:
+                if temporary is not None:
+                    os.unlink(temporary)
         finally:
-            os.close(fd)
+            os.close(lock)
 
     @Slot()
     def prepareSdCard(self):
@@ -1029,7 +1129,6 @@ class InstallationController(QObject):
         self.clearSecrets.emit()
         try:
             self.retain_write_state("outcome-unknown")
-            self.write_claim_retained = True
         except OSError:
             self.sd_phase = "review-required"
             self.message = "Cannot retain the write claim safely. No card write was started; obtain reviewed recovery guidance before continuing."
@@ -1128,6 +1227,10 @@ class InstallationController(QObject):
                 self.message = "Selected card blocked, changed, or missing dependencies. Review checks; do not bypass them."
         elif action == "sd-plan":
             plan = value.get("plan")
+            if (self.prior_records and isinstance(plan, dict) and isinstance(plan.get("snapshot"), dict)
+                    and plan["snapshot"].get("inert_installer") is not None):
+                self.message = "This card already contains CloudStick software. Choose a fresh card with Raspberry Pi OS."
+                return
             if (value.get("status") == "SD_PLAN_READY" and isinstance(plan, dict)
                     and type(plan.get("schema")) is int and plan["schema"] in (2, 3)
                     and ((plan['schema'] == 2 and not self.product_bundle)

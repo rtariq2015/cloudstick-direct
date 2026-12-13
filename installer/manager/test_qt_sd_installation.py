@@ -639,6 +639,142 @@ class QtSDInstallationTests(unittest.TestCase):
             finally:
                 reopened.close()
 
+    def prior_card(self):
+        record = dict(schema=1, phase="prepared-offline", target_id="1"*64, plan_digest="2"*64)
+        path = self.controller.write_record
+        path.write_text(json.dumps(record))
+        path.chmod(0o600)
+        self.controller.load_card_history()
+        self.controller.changed.emit()
+        QCoreApplication.processEvents()
+        self.synthetic.target["id"] = "3"*64
+        self.synthetic.reuse = None
+        return record
+
+    def reopened(self):
+        from qt_installation import InstallationController
+        other = InstallationController(self.bridge, backend=self.synthetic)
+        self.addCleanup(other.close)
+        return other
+
+    def test_another_card_gui_requires_confirmation_and_keeps_first_receipt(self):
+        self.window.resize(720, 600)
+        first = self.prior_card()
+        self.click("reviewPreviousInstallation")
+        wait(lambda: self.item("previousCardSafe").isVisible())
+        button = self.item("setupAnotherCard")
+        self.assertFalse(button.isEnabled())
+        self.controller.beginAnotherCard(False)
+        self.assertTrue(self.controller.apply_claimed)
+        self.item("previousCardSafe").setProperty("checked", True)
+        self.assertTrue(button.isEnabled())
+        point = button.mapToScene(button.boundingRect().bottomRight())
+        self.assertLessEqual(point.y(), self.window.height())
+        self.assertLessEqual(point.x(), self.window.width())
+        self.click("setupAnotherCard")
+        self.assertFalse(self.controller.apply_claimed)
+        self.assertFalse(self.controller.state["sd"]["canApply"])
+        self.assertEqual(self.synthetic.calls, [])
+        path = self.controller.write_record
+        self.assertEqual(path.read_text(), json.dumps(first))
+        self.assertTrue(self.reopened().apply_claimed)
+        self.planned()
+        self.controller.confirmSdTarget(True)
+        self.controller.prepareSdCard()
+        self.assertEqual(path.read_text(), json.dumps(first))
+        self.controller.consentFirstboot(True)
+        self.click("sdPrepare")
+        wait(lambda: not self.controller.busy)
+        self.assertEqual(self.controller.sd_phase, "prepared-offline", self.controller.message)
+        records = json.loads(path.read_text())["records"]
+        self.assertEqual(records, [first, dict(schema=1, phase="prepared-offline",
+                         target_id="3"*64, plan_digest=self.controller.apply_digest)])
+        self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+        other = self.reopened()
+        self.assertTrue(other.state["sd"]["canStartAnother"])
+        other.beginAnotherCard(True)
+        for record in records:
+            other.cards = [dict(id=record["target_id"], target=dict(id=record["target_id"]))]
+            other.selectCard(record["target_id"])
+            other.inspectCard()
+            self.assertIsNone(other.target)
+        self.assertEqual([a for a, _ in self.synthetic.calls].count("sd-apply"), 1)
+
+    def test_additional_card_rejects_uncertain_or_invalid_history(self):
+        first = self.prior_card()
+        path = self.controller.write_record
+        second = dict(first, target_id="3"*64, plan_digest="4"*64)
+        for record in (dict(first, phase="outcome-unknown"), dict(first, phase="review-required"),
+                       dict(first, schema=True), dict(first, extra=True),
+                       dict(schema=2, records=[dict(first, phase="review-required"), second]),
+                       dict(schema=2, records=[first, first]),
+                       dict(schema=2, records=[first, dict(second, phase="outcome-unknown")])):
+            path.write_text(json.dumps(record))
+            other = self.reopened()
+            other.beginAnotherCard(True)
+            self.assertTrue(other.apply_claimed)
+            self.assertFalse(other.state["sd"]["canStartAnother"])
+        path.write_text('{"phase":"review-required",' + json.dumps(first)[1:])
+        self.assertEqual(self.reopened().previous_write, "unreadable")
+        path.write_text(json.dumps(first))
+        path.chmod(0o644)
+        self.assertEqual(self.reopened().previous_write, "unreadable")
+        path.chmod(0o600)
+        os.link(path, path.with_suffix(".link"))
+        self.assertEqual(self.reopened().previous_write, "unreadable")
+        self.assertFalse(self.synthetic.calls)
+
+    def test_changed_history_before_review_or_dispatch_blocks_new_write(self):
+        first = self.prior_card()
+        stale = self.reopened()
+        self.controller.beginAnotherCard(True)
+        self.confirmed()
+        path = self.controller.write_record
+        changed = json.dumps(dict(first, phase="outcome-unknown"))
+        path.write_text(changed)
+        stale.beginAnotherCard(True)
+        self.assertTrue(stale.apply_claimed)
+        self.click("sdPrepare")
+        self.assertEqual(self.controller.sd_phase, "review-required")
+        self.assertEqual(path.read_text(), changed)
+        self.assertNotIn("sd-apply", [a for a, _ in self.synthetic.calls])
+
+    def test_additional_card_claim_durable_before_dispatch_and_stale_result_blocked(self):
+        first = self.prior_card()
+        self.controller.beginAnotherCard(True)
+        self.confirmed()
+        path = self.controller.write_record
+        self.synthetic.finish = threading.Event()
+        try:
+            self.click("sdPrepare")
+            wait(lambda: any(a == "sd-apply" for a, _ in self.synthetic.calls))
+            records = json.loads(path.read_text())["records"]
+            self.assertEqual(records[0], first)
+            self.assertEqual(records[1]["phase"], "outcome-unknown")
+            other = self.reopened()
+            other.beginAnotherCard(True)
+            self.assertTrue(other.apply_claimed)
+            changed = json.dumps(dict(schema=2, records=[first, dict(records[1], phase="review-required")]))
+            path.write_text(changed)
+        finally:
+            self.synthetic.finish.set()
+        wait(lambda: not self.controller.busy)
+        self.assertEqual(self.controller.sd_phase, "outcome-unknown")
+        self.assertEqual(path.read_text(), changed)
+        self.assertFalse(self.controller.state["sd"]["canEject"])
+
+    def test_another_card_rejects_preexisting_installer(self):
+        self.prior_card()
+        self.controller.beginAnotherCard(True)
+        self.synthetic.reuse = dict(version="0.6.0+candidate3")
+        self.inspected()
+        self.controller.submitCredentials("synthetic-website-user", "synthetic-web-password", "synthetic-maint-password")
+        self.click("sdToReview")
+        self.click("sdBuildPlan")
+        wait(lambda: not self.controller.busy)
+        self.assertIsNone(self.controller.sd_plan)
+        self.assertIn("already contains", self.controller.message)
+
     def test_parallel_controller_existing_claim_blocks_second_write(self):
         self.confirmed()
         self.controller.write_record.write_text("synthetic prior claim")

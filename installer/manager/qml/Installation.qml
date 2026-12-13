@@ -631,6 +631,7 @@ Rectangle {
         modal: true
         width: Math.min(540, parent.width - 40)
         title: "Previous card preparation"
+        onAboutToShow: previousSafe.checked = false
         contentItem: ColumnLayout {
             spacing: 10
             Copy {
@@ -638,7 +639,32 @@ Rectangle {
                       "The previous session recorded successful card preparation. It did not record that the Pi started or that the card was ejected safely." :
                       "Manager cannot confirm the previous write. Preserve the card and record for recovery review. A new preparation remains blocked."
             }
-            Copy { text: "If the card is already in the running Pi, use the read-only Pi check. If it is still in the laptop, keep it connected until the previous operation has been reviewed."; color: root.style.muted }
+            Copy {
+                text: "If the card is in a running Pi, choose Check my Pi. If it is still in the laptop, leave it connected until you know it is safe to remove."
+                color: root.style.muted
+            }
+            Copy {
+                visible: root.view.sd.previousWrite === "prepared-offline" && !root.view.sd.canStartAnother
+                text: "Card history is full. Keep your records and contact support before preparing another card."
+            }
+            Toggle {
+                id: previousSafe
+                objectName: "previousCardSafe"
+                visible: root.view.sd.canStartAnother
+                text: "The previous card is safely set aside. I have a different card with Raspberry Pi OS."
+            }
+            Action {
+                objectName: "setupAnotherCard"
+                visible: root.view.sd.canStartAnother
+                enabled: visible && previousSafe.checked && !root.view.busy
+                text: "Set up another card"
+                emphasis: true
+                onClicked: {
+                    root.controller.beginAnotherCard(previousSafe.checked)
+                    previousInstall.close()
+                    root.showSdSection(0)
+                }
+            }
         }
         footer: RowLayout {
             Item { Layout.fillWidth: true }
