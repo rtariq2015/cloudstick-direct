@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
+
+With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:12:29Z — Preview 13 · graphical desktop upgrade cancelled by installer
 
 Reassess the graphical authorization delay before any further owner-attended upgrade attempt. Keep the recovery backups.

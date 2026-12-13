@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
+
+The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.
+
+Package cloudstick-installer_0.7.0~rc13_amd64.deb, SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. The owner checked the SHA256 before installing. Package manager reported 0.7.0~rc11 unpacked and 0.7.0~rc13 configured at 2026-12-13T17:53:40Z.
+
+dpkg-query reports install ok installed 0.7.0~rc13 and dpkg --verify reports no differences. The coordinator verifier matched all 241 installed files to the reviewed archive, with root ownership and modes. Eight desktop files changed from Preview 11, and the Pi payload was unchanged. Both saved profiles matched their pre-upgrade hashes, and the recovery directories were retained.
+
+Draft #12 at b90f06d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. The prior independent source review closed at 65b1a00. There were no source changes or additional automated suites for this desktop operation.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:12:29Z — Preview 13 · graphical desktop upgrade cancelled by installer
 
 The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.
