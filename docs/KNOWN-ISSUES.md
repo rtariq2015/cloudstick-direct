@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
+
+Existing desktop only. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
 
 Live desktop interaction and the corrected health result remain unverified. A service check does not establish browser sign-in, remote reachability or the integrity of a downloaded Filen backup. An offline Zorin image may lack python3-tk, libxcb-cursor0 and libxcb-xinerama0.

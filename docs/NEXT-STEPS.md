@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
+
+Check the original installer request and any native administrator prompt. Verify the installed version, inventory and profiles before taking further action. Do not replay the transaction.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
 
 With separate owner approval, preserve the profiles and prior package, upgrade Preview 11 directly to the verified Preview 13 desktop build and run one read-only Home check. Verify the native password window and compare the timestamp across views.

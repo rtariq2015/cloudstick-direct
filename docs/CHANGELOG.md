@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T16:59:18Z — Preview 13 · graphical desktop upgrade awaiting Zorin confirmation
+
+The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.
+
+Candidate cloudstick-installer_0.7.0~rc13_amd64.deb for Zorin OS 18.2. SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64, source 65b1a0069676a52ce87a9de935316c17a3bae716. Verified the installed Preview 11 inventory and both profile backups before opening the graphical installer.
+
+The installer showed Preparing and the system package service requested local installation authorization. No additional installation or rollback attempt. Profile backups and previous package retained.
+
+Draft #12 at 6f8ceb2 had no checks or formal reviews. No CodeRabbit or Pullfrog approval inferred. Prior independent source review closed at 65b1a00. No source changes or additional automated suites for this desktop operation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
 
 Home now shows six timestamped results from one read-only request. Backup, Overview and Diagnostics reuse that reading. Six everyday navigation entries remain. Advanced tools holds the detailed pages and an Updates shortcut. Settings also opens Updates.
