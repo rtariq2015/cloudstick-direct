@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
+
+The OS still needs Raspberry Pi Imager and initial preparation. A missing card identity requires a trusted import. Password-only users may see repeated prompts. The saved-key check does not create or install keys. Automatic status requires opt-in, a key and an idle Manager. No automatic cable manipulation or external account actions. The website listens on Pi loopback. The summary offers local Manager file access and can display configured Tailscale website links after a device check. No direct LAN browser URL, end-to-end remote browser proof or guaranteed private website. New USB error details require the updated Pi helper. The prior physical sample comparison and health response remain unresolved. A fresh kit is not an in-place Pi upgrade.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/bbcf31d70ad39598fb2a942066e45851565ba2ec) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:35:32Z — Preview 10 · USB sample matched on phone, graphical verification blocked
 
 Manager did not identify the specific failed prerequisite. A screenshot alone cannot establish the source of the displayed copy or verify every byte. Backup failure is also unconfirmed. This test covers one small file only. It does not qualify large files, recovery after interruption, other files, a private network route, a reboot or website login. The previously reported health URL mismatch is unresolved.

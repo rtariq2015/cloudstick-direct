@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T13:44:30Z",
+  "updated_at": "2026-12-13T14:11:42Z",
   "development": {
-    "milestone": "Preview 11 proposal · one setup window and website links",
-    "overall_status": "Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.",
+    "milestone": "Preview 11 · guided setup and connection checks, first candidate",
+    "overall_status": "Built 0.7.0-preview.11 (0.7.0~rc11) from bbcf31d. Manager can continue in the installation window through startup, pairing, optional accounts, USB verification and an access summary. Home offers device-specific progress, website links and optional quiet checks with key sign-in. Candidate only. No live installation or device changes.",
     "source_version": {
-      "git_sha": "a81b07a9ed6c442b8f0b92af53de11457f39ede6",
-      "sha_semantics": "a81b07a verified at plan preparation. Preview 10 application reference 8ffcbc2. No Preview 11 build.",
+      "git_sha": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+      "sha_semantics": "Preview 11 candidate source bbcf31d verified on draft #12. Latest published tag remains v0.7.0-preview.7. No new installation inferred.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "a81b07a9ed6c442b8f0b92af53de11457f39ede6"
+      "last_verified_commit": "bbcf31d70ad39598fb2a942066e45851565ba2ec"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "a81b07a9ed6c442b8f0b92af53de11457f39ede6",
-        "verified_at": "2026-12-13T13:44:30Z",
-        "checks_at_verified_head": "Planning only. Read the installation, checklist, discovery, authentication, dashboard and website controls at a81b07a. No new application tests or independent review. Draft #12 had no checks or formal reviews at that head. CodeRabbit previously skipped the draft. Pullfrog was not invoked.",
-        "scope": "Setup and access plan. Unmerged draft."
+        "verified_head_sha": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+        "verified_at": "2026-12-13T14:11:42Z",
+        "checks_at_verified_head": "Read-only independent review accepted 6cc0c89..7fd1f7c and then 7fd1f7c..bbcf31d. Reviewers ran no tests. Draft #12 showed no checks or formal reviews at bbcf31d. CodeRabbit previously skipped this draft. Pullfrog was not invoked.",
+        "scope": "Preview 11 first implementation and illustrated setup screens. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings."
+      "Qualify the candidate in an isolated Zorin desktop and close the remaining key enrollment and local website access gaps. Establish compatible in-place Pi helper replacement and rollback before a live update. Preserve the existing USB sample for a separately authorized comparison."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -148,7 +148,8 @@
       "At 12:57 UTC on 2026-12-13 the installed Manager showed step 5 with a successful offline preparation receipt for the designated fresh test card. The subsequent graphical result confirmed verified unmount. The user completed the flow on the laptop. The coordinator observed the results without invoking the write or eject actions.",
       "Manager paired the new installation with the public key previously obtained from the designated physical card. A separate local device was saved after successful sign-in. A private profile backup was verified and the previous saved identities were preserved. The graphical diagnostic snapshot at 2026-12-13T13:07:10Z recorded local installation completion and the expected 0.7.0~rc10 runtime. At 13:12 UTC the approved private workflow reported Tailscale running on the computer and confirmed the selected Pi online after the official browser handoff. This is a later result than the initial diagnostic snapshot. A private-route connection from the laptop remains untested. The workflow did not enable public access. At 13:16 UTC the guided sign-in with MFA reached account and folder review on the selected test Pi. The coordinator stopped at the enable control. The owner proceeded in Manager. The subsequent result confirmed automatic startup and service operation with a final account and folder check. No file transfer was tested.",
       "One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.",
-      "Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step."
+      "Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.",
+      "Built 0.7.0-preview.11 (0.7.0~rc11) from bbcf31d. Manager can continue in the installation window through startup, pairing, optional accounts, USB verification and an access summary. Home offers device-specific progress, website links and optional quiet checks with key sign-in. Candidate only. No live installation or device changes."
     ],
     "component_status": [
       {
@@ -228,7 +229,7 @@
       }
     ],
     "remaining_work": [
-      "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings. With separate authorization, compare the original sample against a fresh cloud download.",
+      "Qualify the candidate in an isolated Zorin desktop and close the remaining key enrollment and local website access gaps. Establish compatible in-place Pi helper replacement and rollback before a live update. Preserve the existing USB sample for a separately authorized comparison.",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -267,6 +268,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Preview 11 bbcf31d final paired artifacts, Qt workflow, fresh kit and updater fixtures",
+        "total": 103,
+        "passed": 103,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Preview 10 additional card, Qt, recovery, package compatibility and properties. Isolated methods including the corrected preflight fixture run.",
         "total": 71,
@@ -1097,6 +1105,16 @@
     },
     "reviews": [
       {
+        "reviewer": "Preview 11 usability follow-up",
+        "reviewed_sha": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+        "result": "Read-only independent review accepted 6cc0c89..7fd1f7c and then 7fd1f7c..bbcf31d. Reviewers ran no tests. Draft #12 showed no checks or formal reviews at bbcf31d. CodeRabbit previously skipped this draft. Pullfrog was not invoked."
+      },
+      {
+        "reviewer": "Preview 11 first increment",
+        "reviewed_sha": "7fd1f7cf17f9fb3b6a9ff3529ff0bd60adc6b567",
+        "result": "Accepted by fixed independent source review. No hardware test."
+      },
+      {
         "reviewer": "Additional card independent static review",
         "reviewed_sha": "8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5",
         "result": "Fixed read-only independent review 1/2 accepted b7b66f3..8ffcbc2 for safe additional-card setup, concurrency, history, QML and tests. The reviewer did not run tests. Draft #12 showed no checks or formal reviews at 8ffcbc2. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release."
@@ -1283,6 +1301,7 @@
       }
     ],
     "defects_and_blockers": [
+      "The OS still needs Raspberry Pi Imager and initial preparation. A missing card identity requires a trusted import. Password-only users may see repeated prompts. The saved-key check does not create or install keys. Automatic status requires opt-in, a key and an idle Manager. No automatic cable manipulation or external account actions. The website listens on Pi loopback. The summary offers local Manager file access and can display configured Tailscale website links after a device check. No direct LAN browser URL, end-to-end remote browser proof or guaranteed private website. New USB error details require the updated Pi helper. The prior physical sample comparison and health response remain unresolved. A fresh kit is not an in-place Pi upgrade.",
       "Manager did not identify the specific failed prerequisite. A screenshot alone cannot establish the source of the displayed copy or verify every byte. Backup failure is also unconfirmed. This test covers one small file only. It does not qualify large files, recovery after interruption, other files, a private network route, a reboot or website login. The previously reported health URL mismatch is unresolved.",
       "Diagnostics received HTTP 503 for the local administration check. The Manager probe requests /health, while the verified fresh1 package serves a file browser on that port and the commissioning check requests the root page. The incorrect path can cause a false alarm. Current root response remains unverified. Do not restart services based solely on this result. The backup service is installed during activation, so its absence does not establish whether the Filen client is ready. Account access and a running backup service do not establish successful delivery. Private route reachability, a physical USB round trip, comparison with a fresh download, website login and persistence still need separate checks.",
       "The upgrade used an existing Zorin desktop. The previous review and new setup screens were observed, but the intervening confirmation clicks were not observed. The isolated UI test covers those controls. New setup is hard to find under previous installation review. Proposed only: show Set up a new Pi and Check an existing Pi on entry while keeping uncertain preparations locked. Clean installation, production updating, media preparation, first boot and account flows remain unqualified.",
@@ -1302,14 +1321,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Plan first. Owner approved an in-scope CloudStick software update on the designated test Pi only if required. Need, installed compatibility, verified artifact and recovery remain unestablished. Separate account, public exposure, merge and release boundaries remain."
+      "Owner approved Preview 11 implementation after planning and a conditional Pi software update if required. No live action taken. Qualified in-place replacement and recovery still required. Desktop installation, account actions, media, live tests, public exposure, merge and release remain separate."
     ],
-    "next_action": "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings.",
-    "suggested_owner_prompt": "Review the proposed setup sequence and final website links before development.",
+    "next_action": "Qualify the candidate in an isolated Zorin desktop and close the remaining key enrollment and local website access gaps. Establish compatible in-place Pi helper replacement and rollback before a live update. Preserve the existing USB sample for a separately authorized comparison.",
+    "suggested_owner_prompt": "Use the isolated Preview 11 candidate to check first launch, setup continuity, reconnect and the website summary before considering a live installation.",
     "pi_modified": false,
-    "pi_activity": "No live checks or changes during planning. Earlier physical results remain historical.",
+    "pi_activity": "No live access or update during Preview 11 development. Earlier physical results remain historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -5922,7 +5941,7 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "Planning only. No device access.",
+    "pi_modified_scope": "Source and isolated fixtures only.",
     "sd_offline_installation": {
       "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
@@ -7224,6 +7243,35 @@
           "remote_operations_performed": false
         }
       }
+    },
+    "preview11_candidate": {
+      "source": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+      "desktop": {
+        "architecture": "amd64",
+        "filename": "cloudstick-installer_0.7.0~rc11_amd64.deb",
+        "product": "cloudstick-installer",
+        "schema": 1,
+        "sha256": "83317469c2d318f63cb4f6c652a50d4872946c4a21417eea9867fec4d1428f2b",
+        "size": 459848,
+        "source_commit": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+        "version": "0.7.0~rc11"
+      },
+      "helper": {
+        "architecture": "all",
+        "filename": "cloudstick-installer_0.7.0~rc11_all.deb",
+        "product": "cloudstick-installer",
+        "schema": 1,
+        "sha256": "1a3ee2854351adc3991d0709a585ddb579315e5cb997fbd38b86c1127537a117",
+        "size": 459696,
+        "source_commit": "bbcf31d70ad39598fb2a942066e45851565ba2ec",
+        "version": "0.7.0~rc11"
+      },
+      "evidence": [
+        "At bbcf31d, 103/103 focused methods passed with the paired build and synthetic Qt at 150% scaling. Earlier 7fd1f7c regression run passed 160/161 with one root-only native test skipped. Additional focused coverage passed 64/64 plus 2/2 SD properties. Across these overlapping runs, 252 distinct methods passed and one was skipped. Offline browser smoke passed two viewport sizes. No new Ruff or Bandit findings in the comparison after test cleanup. These results do not qualify a real desktop, account, card, update or Pi.",
+        "The candidate desktop package cloudstick-installer_0.7.0~rc11_amd64.deb is 459848 bytes, SHA256 83317469c2d318f63cb4f6c652a50d4872946c4a21417eea9867fec4d1428f2b. Companion cloudstick-installer_0.7.0~rc11_all.deb SHA256 1a3ee2854351adc3991d0709a585ddb579315e5cb997fbd38b86c1127537a117. Packaging verified the 240-file inventory, permissions and unchanged 47-file payload. Simulated installed-tree checks admitted the matching fresh kit and rejected altered package records, launcher, app and architecture. Checked 20 desktop dependencies against cached metadata. The Zorin image may need python3-tk, libxcb-cursor0 and libxcb-xinerama0 from its repositories.",
+        "The initial run exposed an absent optional key directory, a Qt signal emission error, a legacy navigation regression and incorrect offscreen pixel scaling in the test. All were corrected. Combined test classes still log repeated Qt style initialization warnings. The first installed-tree fixture was correctly rejected for group-writable directories. A private fixture passed on the second attempt without changing verification rules."
+      ],
+      "limits": "The OS still needs Raspberry Pi Imager and initial preparation. A missing card identity requires a trusted import. Password-only users may see repeated prompts. The saved-key check does not create or install keys. Automatic status requires opt-in, a key and an idle Manager. No automatic cable manipulation or external account actions. The website listens on Pi loopback. The summary offers local Manager file access and can display configured Tailscale website links after a device check. No direct LAN browser URL, end-to-end remote browser proof or guaranteed private website. New USB error details require the updated Pi helper. The prior physical sample comparison and health response remain unresolved. A fresh kit is not an in-place Pi upgrade."
     }
   },
   "operational_health": {

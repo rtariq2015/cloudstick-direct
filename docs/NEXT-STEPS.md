@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
+
+Qualify the candidate in an isolated Zorin desktop and close the remaining key enrollment and local website access gaps. Establish compatible in-place Pi helper replacement and rollback before a live update. Preserve the existing USB sample for a separately authorized comparison.
+
+Use the isolated Preview 11 candidate to check first launch, setup continuity, reconnect and the website summary before considering a live installation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/bbcf31d70ad39598fb2a942066e45851565ba2ec) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:44:30Z — Preview 11 proposal · one setup window and website links
 
 Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings.

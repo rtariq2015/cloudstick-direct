@@ -1,5 +1,23 @@
 # Project changelog
 
+## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
+
+Built 0.7.0-preview.11 (0.7.0~rc11) from bbcf31d. Manager can continue in the installation window through startup, pairing, optional accounts, USB verification and an access summary. Home offers device-specific progress, website links and optional quiet checks with key sign-in. Candidate only. No live installation or device changes.
+
+Qt Installation, Home, enrollment, Accounts, Backup and the checklist now share the selected device. The card helper can retain the OS public identity and local name with a verified preparation. The name only suggests an address. Sign-in checks the pinned key. The optional existing-key test saves the choice after successful authentication. Automatic status stops after two consecutive misses. Private and public addresses are distinguished and expire. The new Pi account helper distinguishes unconfirmed USB disconnection from unavailable protected storage. All storage guards remain in force.
+
+At bbcf31d, 103/103 focused methods passed with the paired build and synthetic Qt at 150% scaling. Earlier 7fd1f7c regression run passed 160/161 with one root-only native test skipped. Additional focused coverage passed 64/64 plus 2/2 SD properties. Across these overlapping runs, 252 distinct methods passed and one was skipped. Offline browser smoke passed two viewport sizes. No new Ruff or Bandit findings in the comparison after test cleanup. These results do not qualify a real desktop, account, card, update or Pi.
+
+Isolated Qt runtime with temporary profiles, offscreen software rendering, disposable package roots and QT_SCALE_FACTOR=1.5. Final command `python -B -m unittest -v test_qt_journey test_qt_fluent test_qt_accounts test_graphical_backup test_qt_product_flow test_sd_product_bundle test_sd_fresh_kit test_desktop_pair test_qt_updates`. Earlier runs also covered test_qt_manager, test_qt_sd_installation, test_sd_install, test_sd_firstboot, test_filen_activate, test_ssh_connection, test_setup_diagnostics, TerminalPromptTests and test_sd_properties.
+
+The initial run exposed an absent optional key directory, a Qt signal emission error, a legacy navigation regression and incorrect offscreen pixel scaling in the test. All were corrected. Combined test classes still log repeated Qt style initialization warnings. The first installed-tree fixture was correctly rejected for group-writable directories. A private fixture passed on the second attempt without changing verification rules.
+
+The candidate desktop package cloudstick-installer_0.7.0~rc11_amd64.deb is 459848 bytes, SHA256 83317469c2d318f63cb4f6c652a50d4872946c4a21417eea9867fec4d1428f2b. Companion cloudstick-installer_0.7.0~rc11_all.deb SHA256 1a3ee2854351adc3991d0709a585ddb579315e5cb997fbd38b86c1127537a117. Packaging verified the 240-file inventory, permissions and unchanged 47-file payload. Simulated installed-tree checks admitted the matching fresh kit and rejected altered package records, launcher, app and architecture. Checked 20 desktop dependencies against cached metadata. The Zorin image may need python3-tk, libxcb-cursor0 and libxcb-xinerama0 from its repositories.
+
+Read-only independent review accepted 6cc0c89..7fd1f7c and then 7fd1f7c..bbcf31d. Reviewers ran no tests. Draft #12 showed no checks or formal reviews at bbcf31d. CodeRabbit previously skipped this draft. Pullfrog was not invoked.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/bbcf31d70ad39598fb2a942066e45851565ba2ec) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:44:30Z — Preview 11 proposal · one setup window and website links
 
 Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.
