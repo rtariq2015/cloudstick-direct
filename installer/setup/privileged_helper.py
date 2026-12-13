@@ -270,12 +270,15 @@ def execute(operation, folder=None, tailscale_mode=None):
             operation.removeprefix("boot-"),
         ]]
 
-    elif operation in ("authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh"):
+    elif operation in ("authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "guide-filen", "guide-private", "guide-website", "prepare-filen-folder-ssh"):
         if folder is not None:
             raise InstallationBlocked("Account setup takes no caller destination")
         function = {
             "authenticate-tailscale-ssh": "connect_tailscale",
             "authenticate-tailscale-gui-ssh": "connect_tailscale_graphically",
+            "guide-filen": "guided_filen",
+            "guide-private": "guided_private",
+            "guide-website": "guided_website",
             "prepare-filen-folder-ssh": "prepare_filen_folder",
         }[operation]
         commands = [["/usr/bin/python3", "-I", "-B", "-c",
@@ -441,7 +444,7 @@ def execute(operation, folder=None, tailscale_mode=None):
             "authenticate-filen-ssh",
             "activate-filen",
             "activate-filen-ssh",
-            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh",
+            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "guide-filen", "guide-private", "guide-website", "prepare-filen-folder-ssh",
             "boot-desktop",
             "boot-headless",
         ):
@@ -537,7 +540,7 @@ def main():
             "authenticate-filen-ssh",
             "activate-filen",
             "activate-filen-ssh",
-            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "prepare-filen-folder-ssh",
+            "activate-funnel", "activate-funnel-ssh", "activate-funnel-gui-ssh", "authenticate-tailscale-ssh", "authenticate-tailscale-gui-ssh", "guide-filen", "guide-private", "guide-website", "prepare-filen-folder-ssh",
             "boot-desktop",
             "boot-headless",
         ),

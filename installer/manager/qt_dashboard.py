@@ -29,6 +29,8 @@ from device_integration import (
 )
 from device_registry import EnrollmentBlocked, Registry, fingerprint, validate_public_key
 from qt_files import FilesController
+from qt_accounts import Accounts
+from terminal_session import existing_agent_context
 from ssh_auth import CHOICES, KEY, PASSWORD, PasswordSession
 from ssh_connection import inspect_device
 
@@ -179,6 +181,12 @@ class ManagerBridge(QObject):
 
     def invalidate(self):
         self.selection_epoch += 1
+        if hasattr(self, 'accounts'):
+            if self.accounts.busy:
+                self.accounts.cancel()
+            else:
+                self.accounts.reset()
+                self.accounts.changed.emit()
         self.identity_issue = False
         self.device_check = ""
         self.website_result = ""
@@ -373,7 +381,7 @@ class ManagerBridge(QObject):
             self.status = "Registered device details are unavailable. No connection was made."
             self.changed.emit()
             return
-        if (auth != KEY and ((hasattr(self, "terminal_controller")
+        if (auth != KEY and ((hasattr(self, "accounts") and self.accounts.password_busy()) or (hasattr(self, "terminal_controller")
                 and self.terminal_controller.password_busy()) or
                 (hasattr(self, "files_controller") and self.files_controller.password_busy()))):
             self.status = "Finish the existing Terminal or Files password session before another password prompt."
@@ -613,7 +621,7 @@ class ManagerBridge(QObject):
 
         auth = self.enrollment_auth
         if auth == PASSWORD and any(controller is not None and controller.password_busy()
-                                    for controller in (getattr(self, "terminal_controller", None),
+                                    for controller in (getattr(self, "accounts", None), getattr(self, "terminal_controller", None),
                                                        getattr(self, "files_controller", None))):
             self.feedback = "Finish the current password prompt before connecting another device."
             self.changed.emit()
@@ -741,6 +749,8 @@ class ManagerBridge(QObject):
         if self.closed:
             return
         self.closed = True
+        if hasattr(self, "accounts"):
+            self.accounts.close()
         if hasattr(self, "terminal_controller"):
             self.terminal_controller.close()
         if hasattr(self, "files_controller"):
@@ -779,15 +789,18 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
     files_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked or bridge.website_restarting
     bridge.files_controller = files_controller
     files_controller.changed.connect(bridge.update_controller.changed.emit)
+    bridge.accounts = Accounts(bridge, agent_resolver)
+    bridge.accounts.changed.connect(bridge.update_controller.changed.emit)
+    engine.rootContext().setContextProperty("accounts", bridge.accounts)
     original_files_guard = files_controller.password_guard
-    files_controller.password_guard = lambda: (original_files_guard() or bridge.busy or
+    files_controller.password_guard = lambda: (original_files_guard() or bridge.accounts.password_busy() or bridge.busy or
         bridge.password_session is not None or
         (terminal_controller is not None and terminal_controller.password_busy()))
     if terminal_controller is not None:
         terminal_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked or bridge.website_restarting
         terminal_controller.changed.connect(bridge.update_controller.changed.emit)
         original_guard = terminal_controller.password_guard
-        terminal_controller.password_guard = lambda: (original_guard() or bridge.busy or
+        terminal_controller.password_guard = lambda: (original_guard() or bridge.accounts.password_busy() or bridge.busy or
             bridge.password_session is not None or files_controller.password_busy())
     files_controller.theme = bridge.theme
     bridge.changed.connect(lambda: setattr(files_controller, "theme", bridge.theme))
@@ -820,7 +833,7 @@ def main():
         return 1
     engine = QQmlApplicationEngine()
     window = load_window(engine, bridge, agent_resolver=(
-        qt_terminal.existing_agent_context if qt_terminal is not None else None))
+        existing_agent_context))
     try:
         from runtime_preferences import remember_runtime
         remember_runtime(bridge.registry.directory)

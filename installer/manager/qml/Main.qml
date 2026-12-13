@@ -6,16 +6,14 @@ import "ui" as Ui
 ApplicationWindow {
     id: win
     objectName: "managerWindow"
-    readonly property bool canOpenAccountTools: terminalAvailable
+    readonly property bool canOpenAccountTools: !updateBlocked
     readonly property bool updateBlocked: updates.operationsBlocked
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
     function openAccountSetup(action, backup) {
         if (updateBlocked) { selectedPage = "Updates"; return }
         selectedPage = "Account setup"
-        if (!terminalAvailable || !accountTerminal.item) return
-        accountTerminal.item.openSetup(manager.state.selected || "", manager.state.authentication, manager.state.mode)
-        if (action && accountTerminal.item.device)
-            accountTerminal.item.requestAccount(action, !!backup)
+        if (action && manager.state.selected && !accounts.state.busy)
+            accounts.start(action === "tailscale" ? "guide-private" : action === "public" ? "guide-website" : "guide-filen")
     }
     function openPreparedPiCheck() {
         if (updateBlocked) { selectedPage = "Updates"; return }
@@ -222,9 +220,9 @@ ApplicationWindow {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
             id: accountTerminal
-            visible: win.selectedPage === "Terminal" || win.selectedPage === "Account setup"
-            active: terminalAvailable
-            Component.onCompleted: if (terminalAvailable) setSource("Terminal.qml", {shell: win, controller: terminalController, names: Qt.binding(() => manager.state.names)})
+            visible: win.selectedPage === "Terminal"
+            active: terminalAvailable && (visible || source.toString() !== "")
+            onVisibleChanged: if (visible && terminalAvailable && !item) setSource("Terminal.qml", {shell: win, controller: terminalController, names: Qt.binding(() => manager.state.names)})
         }
         Connections {
             target: terminalController
@@ -247,15 +245,13 @@ ApplicationWindow {
         Copy {
             anchors.top: header.bottom; anchors.left: parent.left; anchors.right: parent.right
             anchors.margins: 26
-            visible: (win.selectedPage === "Terminal" || win.selectedPage === "Account setup") && !terminalAvailable
-            text: win.selectedPage === "Account setup"
-                ? "Guided account setup is unavailable because Qt WebEngine is missing. You can still run device diagnostics."
-                : "The terminal is unavailable because Qt WebEngine is missing."
+            visible: win.selectedPage === "Terminal" && !terminalAvailable
+            text: "The terminal is unavailable because Qt WebEngine is missing."
             wrapMode: Text.Wrap
         }
         Flickable {
             id: scroll
-            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Account setup" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
+            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
             objectName: "overviewScroll"
             anchors.top: header.bottom; anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right
             contentWidth: width; contentHeight: page.implicitHeight + 48
@@ -264,6 +260,15 @@ ApplicationWindow {
             ColumnLayout {
                 id: page
                 x: Math.round((scroll.width - width) / 2); y: 24; width: Math.min(scroll.width - 48, 1140); spacing: design.gap
+                Accounts {
+                    visible: win.selectedPage === "Account setup"
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: 780
+                    shell: win
+                    controller: accounts
+                    bridge: manager
+                    onPhaseChanged: if (visible) scroll.contentY = 0
+                }
                 Rectangle {
                     visible: win.selectedPage === "Services"
                     Layout.fillWidth: true; implicitHeight: notice.implicitHeight + 26; radius: 9
@@ -277,7 +282,7 @@ ApplicationWindow {
                     }
                 }
                 Ui.PageHeader {
-                    visible: ["Home", "Overview", "Devices", "Backup", "Diagnostics"].indexOf(win.selectedPage) < 0
+                    visible: ["Home", "Overview", "Devices", "Backup", "Diagnostics", "Account setup"].indexOf(win.selectedPage) < 0
                     theme: design
                     title: win.selectedPage === "Updates" ? "Software updates" : win.selectedPage
                 }

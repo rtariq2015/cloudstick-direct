@@ -48,6 +48,8 @@ def presentation_text(purpose=None, device=None):
         if isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
             return f"File manager SSH sign-in to enrolled device {device}."
         return "File manager SSH sign-in to the enrolled device."
+    if purpose == "account" and isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
+        return f"Enter the device password for {device} to check account setup."
     if purpose == "interactive-terminal":
         if isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
             return f"Interactive SSH sign-in to enrolled device {device}."

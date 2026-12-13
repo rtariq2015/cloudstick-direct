@@ -218,7 +218,7 @@ def verify_usb_source():
         )
 
 
-def run_as_pi(code, timeout=600):
+def run_as_pi(code, timeout=600, *, result_fd=None):
     account = pwd.getpwnam("pi")
 
     if (
@@ -243,6 +243,7 @@ def run_as_pi(code, timeout=600):
                 + code
             ),
         ],
+        stdout=result_fd,
         user=1000,
         group=1000,
         extra_groups=[],
@@ -634,7 +635,7 @@ def require_service_absent():
         )
 
 
-def activate_filen_backup(*, via_ssh=False):
+def activate_filen_backup(*, via_ssh=False, graphical_review=None):
     if os.geteuid() != 0:
         raise FilenActivationBlocked(
             "Administrator privileges required"
@@ -686,7 +687,11 @@ def activate_filen_backup(*, via_ssh=False):
     confirmation = "yes" if via_ssh else "ENABLE-FILEN-TEST-BACKUP"
     prompt = ("Enable uploads to the destination above? Type yes: " if via_ssh
               else "Type ENABLE-FILEN-TEST-BACKUP: ")
-    consent = input(prompt).strip()
+    if graphical_review is not None and via_ssh:
+        graphical_review(destination)
+        consent = confirmation
+    else:
+        consent = input(prompt).strip()
 
     if consent != confirmation:
         raise FilenActivationBlocked(

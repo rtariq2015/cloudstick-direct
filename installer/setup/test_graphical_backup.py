@@ -1,0 +1,189 @@
+"""Disposable account fixtures. No account, network, actual service or installed state."""
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch, call
+
+import account_setup
+import filen_graphical as gui
+import filen_prompts as prompts
+import tailscale_activate as ts
+
+
+def screen(kind):
+    label = prompts.PROMPTS[kind].encode()
+    return (b'\x1b[?2004h\x1b[?25l\x1b[38;5;10m?\x1b[39m ' + label + b'  \r\x1b['
+            + str(len(label) + 3).encode() + b'C\x1b[?25h')
+
+
+class PromptTests(unittest.TestCase):
+    def run_chain(self, kinds):
+        stream = [piece for kind in kinds for piece in (screen(kind)[:6], screen(kind)[6:])] + [b'']
+        sent = []
+        with (patch.object(prompts.select, 'select', side_effect=lambda *a: ([1] if a[-1] else [], [], [])),
+              patch.object(prompts.os, 'read', side_effect=stream),
+              patch.object(prompts.os, 'write', side_effect=lambda fd, data: sent.append(data) or len(data)),
+              patch.object(prompts.termios, 'tcgetattr', return_value=[0] * 4)):
+            prompts.converse(1, {'email': 'fixture@example.invalid', 'password': 'synthetic', 'mfa': '123456'}.get)
+        return sent
+
+    def test_sign_in_without_mfa(self):
+        self.assertEqual(self.run_chain(['export', 'email', 'password', 'keep']),
+                         [b'y\r', b'fixture@example.invalid\r', b'synthetic\r', b'n\r'])
+
+    def test_sign_in_with_mfa(self):
+        self.assertEqual(self.run_chain(['export', 'email', 'password', 'mfa', 'keep'])[-2:], [b'123456\r', b'n\r'])
+
+    def test_wrong_password_stops_on_repeated_login(self):
+        with self.assertRaisesRegex(gui.Stop, 'rejected'):
+            self.run_chain(['export', 'email', 'password', 'email'])
+
+    def test_unknown_prompt_and_out_of_order(self):
+        for frame in (screen('password').replace(b'Password', b'Whatever'), screen('keep'),
+                      screen('password') * 2, screen('password') + b'X'):
+            with self.assertRaisesRegex(gui.Stop, 'prompt'):
+                prompts.prompt_state(frame, 'email')
+
+    def test_interrupt_not_success(self):
+        with self.assertRaisesRegex(gui.Stop, 'network'):
+            self.run_chain(['export', 'email', 'password'])
+
+    def test_reject_control_input(self):
+        with self.assertRaises(gui.Stop):
+            prompts.answer('password', lambda _: 'invalid\ninput')
+
+
+class JourneyTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.dest = '/Synthetic'
+        self.email = 'fixture@example.invalid'
+        for key, value in [('STATE', self.folder), ('BINDING', self.folder / 'binding')]:
+            self.enterContext(patch.object(gui, key, value))
+        for key in ['require_context', 'service', 'probe', 'approve', 'send', 'claim']:
+            setattr(self, key, self.enterContext(patch.object(gui, key)))
+        self.probe.return_value = (self.email, self.dest)
+        self.config = self.enterContext(patch.object(gui.activation, 'verified_service_configuration',
+            return_value=(self.dest, gui.render_service(self.dest))))
+        self.command = self.enterContext(patch.object(gui.activation, 'system_command'))
+        self.activate = self.enterContext(patch.object(gui.activation, 'activate_filen_backup',
+            side_effect=lambda **kw: kw['graphical_review'](self.dest)))
+
+    def test_first_sign_in_separate_folder_and_upload_approval(self):
+        self.service.side_effect = ['absent', 'absent', 'absent', 'running']
+        self.probe.side_effect = [gui.Stop('new')] + [(self.email, self.dest)] * 5
+        gui.journey()
+        self.assertEqual(self.approve.call_args_list, [call('login', 'new'), call('review', 'enable')])
+        self.assertEqual([x.args[0] for x in self.probe.call_args_list],
+                         ['inspect', 'login', 'choose', 'create', 'empty', 'check'])
+        self.send.assert_called_with('filen-result', 'running')
+
+    def test_existing_account_interrupted_folder_check_never_recreates(self):
+        (self.folder / 'filen-folder-attempt').touch()
+        self.service.side_effect = ['absent', 'absent', 'running']
+        gui.journey()
+        self.claim.assert_not_called()
+        self.assertEqual([x.args[0] for x in self.probe.call_args_list],
+                         ['inspect', 'choose', 'empty', 'empty', 'check'])
+
+    def test_pause_and_resume_do_not_reinstall(self):
+        for before, after, verb in [('running','paused','disable'), ('paused','running','enable')]:
+            self.service.side_effect = [before, before, after]
+            gui.journey()
+            self.command.assert_called_with('/usr/bin/systemctl', verb, '--now', gui.activation.UNIT)
+            self.send.assert_called_with('filen-result', after)
+        self.activate.assert_not_called()
+
+    def test_expired_active_sign_in_requires_pause_and_same_account(self):
+        gui.bind_account(self.email)
+        self.service.side_effect = ['running','running','paused','paused','paused','running']
+        self.probe.side_effect = [gui.Stop('expired')] + [(self.email, self.dest)] * 3
+        gui.journey()
+        self.assertEqual(self.approve.call_args_list,
+            [call('review','pause-expired'), call('login','expired'), call('review','resume')])
+        self.assertIn(call('login', self.dest, gui.digest(self.email)), self.probe.call_args_list)
+
+    def test_unbound_expired_account_protected(self):
+        self.service.return_value = 'running'
+        self.probe.side_effect = gui.Stop('expired')
+        with self.assertRaisesRegex(gui.Stop, 'profile'):
+            gui.journey()
+        self.command.assert_not_called()
+        self.approve.assert_not_called()
+
+    def test_outage_not_a_new_sign_in(self):
+        self.probe.side_effect = gui.Stop('network')
+        with self.assertRaisesRegex(gui.Stop, 'network'):
+            gui.journey()
+        self.approve.assert_not_called()
+
+    def test_missing_usb_no_profile_access(self):
+        self.require_context.side_effect = ValueError
+        with self.assertRaises(ValueError):
+            gui.journey()
+        self.probe.assert_not_called()
+
+    def test_cancel_preserves_profile_and_unit(self):
+        self.service.return_value = 'running'
+        self.approve.side_effect = gui.Stop('timeout')
+        with self.assertRaises(gui.Stop):
+            gui.journey()
+        self.command.assert_not_called()
+        self.assertEqual(list(self.folder.iterdir()), [])
+
+    def test_saved_history_survives_renewal(self):
+        auth = self.folder / 'saved'
+        auth.write_bytes(b'prior')
+        history = self.folder / 'history'
+        history.write_bytes(b'unchanged')
+
+        def export(path, ask):
+            ask('email')
+            path.write_bytes(b'replacement')
+
+        with (patch.object(gui, 'AUTH_FILE', auth), patch.object(gui, 'export', export),
+              patch.object(gui, 'ask', return_value=self.email), patch.object(gui, 'folders'),
+              patch.object(gui, 'verify_auth_file'),
+              patch.object(gui, 'account', side_effect=[self.email, gui.Stop('expired')])):
+            gui.login(gui.digest(self.email))
+        self.assertEqual(auth.read_bytes(), b'replacement')
+        self.assertEqual(next(self.folder.glob('previous-*')).read_bytes(), b'prior')
+        self.assertEqual(history.read_bytes(), b'unchanged')
+
+
+class RemoteTests(unittest.TestCase):
+    def test_post_login_checks_device_again(self):
+        with (patch.object(account_setup, 'connect_tailscale_graphically'),
+              patch.object(ts, 'read_status', return_value={'BackendState':'Running','Self':{'Online':True}}),
+              patch.object(account_setup, 'emit_event') as emit):
+            account_setup.guided_private()
+        emit.assert_called_once_with('private-verified', 'online')
+
+    def test_rejected_or_pending_is_not_connected(self):
+        for state, expected in [('NeedsMachineAuth','pending'), ('NeedsLogin','expired'), ('Stopped','offline')]:
+            with (patch.object(ts, 'read_status', return_value={'BackendState':state}),
+                  patch.object(account_setup, 'emit_event') as emit, self.assertRaises(account_setup.AccountSetupBlocked)):
+                account_setup.verify_remote_access()
+            emit.assert_called_once_with('account-error', expected)
+
+    def test_existing_website_requires_matching_origin_route_and_challenge(self):
+        origin = 'https://fixture.example.ts.net'
+        with (patch.object(account_setup, 'require_context'),
+              patch.object(ts, 'require_empty_routes', side_effect=ts.TailscaleActivationBlocked),
+              patch.object(ts, 'read_status', return_value={'BackendState':'Running','Self':{'Online':True}}),
+              patch.object(ts, 'verified_origin', return_value=origin),
+              patch.object(ts, 'verify_installed_origin') as installed,
+              patch.object(account_setup.subprocess, 'run') as route,
+              patch.object(ts, 'verify_funnel_route') as verify,
+              patch.object(ts, 'verify_protected_website') as challenge,
+              patch.object(ts, 'activate_funnel') as activate,
+              patch.object(account_setup, 'emit_event') as emit):
+            route.return_value.stdout = b'{}'
+            account_setup.guided_website()
+        activate.assert_not_called()
+        installed.assert_called_once_with(origin)
+        verify.assert_called_once_with(origin, {})
+        challenge.assert_called_once_with(origin)
+        emit.assert_called_once_with('website-verified', origin)

@@ -1,0 +1,370 @@
+"""Protected setup for the staged native backup. No shell or free-form commands."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import select
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import termios
+
+import filen_activate as activation
+from account_events import event, unique_fields
+from account_setup import require_context, STATE, claim
+from filen_auth import authentication_environment, verify_auth_file
+from filen_profile import check_private_directory, DIRECTORIES
+from filen_prompts import export, Stop
+from filen_service import AUTH, BINARY, PROFILE, validate_destination, render_service
+
+AUTH_FILE = Path(AUTH)
+BINDING = STATE / 'filen-account-sha256'
+MAX_RESULT = 1048576
+
+
+def send(code, value):
+    sys.stderr.buffer.write(event(code, value))
+    sys.stderr.buffer.flush()
+
+
+def ask(kind, subject=''):
+    token = secrets.token_hex(16)
+    flags = termios.tcgetattr(0)
+    hidden = flags.copy()
+    hidden[3] = (hidden[3] | termios.ICANON) & ~(termios.ECHO | termios.ECHONL)
+    try:
+        termios.tcsetattr(0, termios.TCSAFLUSH, hidden)
+        if termios.tcgetattr(0)[3] & (termios.ECHO | termios.ECHONL):
+            raise Stop('guard')
+        send('filen-' + kind, token + (' ' + subject if subject else ''))
+        if not select.select([0], [], [], 120)[0]:
+            raise Stop('timeout')
+        reply = os.read(0, 512)
+        prefix = token.encode() + b' '
+        if not reply.startswith(prefix) or not reply.endswith(b'\n'):
+            raise Stop('input')
+        return reply[len(prefix):-1].decode()
+    finally:
+        termios.tcsetattr(0, termios.TCSAFLUSH, flags)
+
+
+def approve(kind, subject):
+    if ask(kind, subject) != 'approve':
+        raise Stop('input')
+    require_context()
+
+
+def native(auth, *args):
+    """Bound both streams before parsing. Never forward client output."""
+    verify_auth_file(auth, 1000)
+    command = [BINARY, '--skip-update', '--no-input', '--no-log-file', '--json',
+               '--config-dir', PROFILE + '/config', '--auth-config-path', str(auth),
+               '--concurrency', '1', '--connect-timeout-secs', '15', *args]
+    import selectors
+    import time
+    with subprocess.Popen(command, env=authentication_environment(), cwd='/',
+                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE) as child, selectors.DefaultSelector() as streams:
+        out, err = bytearray(), bytearray()
+        streams.register(child.stdout, selectors.EVENT_READ, out)
+        streams.register(child.stderr, selectors.EVENT_READ, err)
+        deadline = time.monotonic() + 60
+        try:
+            while streams.get_map():
+                ready = streams.select(max(0, deadline - time.monotonic()))
+                if not ready:
+                    raise Stop('network')
+                for key, _ in ready:
+                    block = os.read(key.fd, 8192)
+                    if not block:
+                        streams.unregister(key.fileobj)
+                    key.data.extend(block)
+                    if len(out) + len(err) > MAX_RESULT:
+                        raise Stop('folder')
+            result = child.wait(timeout=3)
+        finally:
+            if child.poll() is None:
+                child.kill()
+    if result:
+        failure = json.loads(err, object_pairs_hook=unique_fields)['error']
+        if (failure.get('kind') == 'failure' and failure.get('exitCode') == result
+                and '(the server no longer accepts this login)' in failure['message']):
+            raise Stop('expired')
+        raise Stop('network')
+    if args[0] == 'mkdir':  # Only the subsequent structured listing proves access.
+        return
+    return json.loads(out, object_pairs_hook=unique_fields)
+
+
+def folders(auth, path):
+    items = native(auth, 'ls', path)
+    if not isinstance(items, list) or any(
+        not isinstance(row, dict) or row.get('type') not in ('directory', 'file')
+        or not isinstance(row.get('name'), str) for row in items
+    ):
+        raise Stop('folder')
+    return items
+
+
+def account(auth):
+    data = native(auth, 'whoami')
+    if not isinstance(data, dict) or set(data) != {'email'} or not data['email'].isprintable():
+        raise Stop('profile')
+    event('filen-identity', data['email'])
+    return data['email']
+
+
+def digest(email):
+    return hashlib.sha256(email.casefold().encode()).hexdigest()
+
+
+def login(expected):
+    # Only the Pi user touches profile data. Retain the old file privately on renewal.
+    with tempfile.TemporaryDirectory(dir=AUTH_FILE.parent) as temp:
+        candidate = Path(temp) / 'login'
+        entered = []
+
+        def request(kind):
+            value = ask(kind)
+            if kind == 'email':
+                if expected and digest(value) != expected:
+                    raise Stop('changed')
+                entered.append(value)
+            return value
+
+        export(candidate, request)
+        identity = account(candidate)
+        if not entered or digest(identity) != digest(entered[0]):
+            raise Stop('changed')
+        folders(candidate, '/')
+        if expected:
+            try:
+                account(AUTH_FILE)
+            except Stop as exc:
+                if exc.args != ('expired',):
+                    raise
+            else:
+                raise Stop('changed')
+            with tempfile.NamedTemporaryFile(dir=AUTH_FILE.parent, prefix='previous-', delete=False) as backup:
+                with AUTH_FILE.open('rb') as old:
+                    shutil.copyfileobj(old, backup)
+                backup.flush()
+                os.fsync(backup.fileno())
+            os.replace(candidate, AUTH_FILE)
+        else:
+            os.link(candidate, AUTH_FILE)
+            candidate.unlink()
+        verify_auth_file(AUTH_FILE, 1000)
+
+
+def profile_action(action, path, expected):
+    if os.getuid() != 1000 or os.geteuid() != 1000:
+        raise Stop('profile')
+    root = activation.PROFILE_ROOT
+    for directory in [root, *(root / name for name in DIRECTORIES)]:
+        check_private_directory(directory)
+    if action == 'login':
+        login(expected)
+    elif not os.path.lexists(AUTH_FILE):
+        raise Stop('profile' if expected else 'new')
+    email = account(AUTH_FILE)
+    if expected and digest(email) != expected:
+        raise Stop('changed')
+    if action == 'choose':
+        choices = [row['name'] for row in folders(AUTH_FILE, '/') if row['type'] == 'directory'
+                   and re.fullmatch('[A-Za-z0-9_-]{1,64}', row['name'])]
+        send('filen-identity', email)
+        send('filen-destination', path)
+        for name in sorted(choices)[:60]:
+            send('filen-option', name)
+        selection = ask('folder')
+        if selection != 'default':
+            mode, name = selection.split(' ', 1)
+            if not re.fullmatch('[A-Za-z0-9_-]{1,64}', name) or (
+                    mode not in ('new', 'use') or (name in choices) != (mode == 'use')):
+                raise Stop('folder')
+            path = '/' + name
+        return [email, path]
+    if action == 'create':
+        native(AUTH_FILE, 'mkdir', '--recursive', path)
+    if action in ('create', 'check', 'empty'):
+        listing = folders(AUTH_FILE, path)
+        if action != 'check' and listing:
+            raise Stop('folder')
+    else:
+        folders(AUTH_FILE, '/')
+    return [email, path]
+
+
+def as_user(action, path, expected):
+    try:
+        result = profile_action(action, path, expected)
+    except Stop as exc:
+        result = str(exc)
+    except Exception:
+        result = 'unknown'
+    print(json.dumps(result))
+
+
+def probe(action, path, expected=''):
+    # Small fixed return pipe. No user profile reads with administrator privileges.
+    reader, writer = os.pipe()
+    try:
+        with os.fdopen(writer, 'wb') as output:
+            activation.run_as_pi('from filen_graphical import as_user; as_user(' +
+                                 ','.join(map(repr, (action, path, expected))) + ')',
+                                 timeout=600, result_fd=output.fileno())
+        result = json.loads(os.read(reader, 4096))
+    finally:
+        os.close(reader)
+    if isinstance(result, str):
+        raise Stop(result)
+    email, chosen = result
+    event('filen-identity', email)
+    if not email.isprintable() or (expected and digest(email) != expected):
+        raise Stop('changed')
+    if action != 'choose' and path != chosen:
+        raise Stop('changed')
+    return email, validate_destination(chosen)
+
+
+def service(content):
+    unit = activation.UNIT_PATH
+    for directory in reversed(unit.parents):
+        activation.check_root_directory(directory)
+    if not os.path.lexists(unit):
+        activation.require_service_absent()
+        return 'absent'
+    info = unit.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_mode & 0o022
+            or info.st_nlink != 1 or info.st_size != len(content) or unit.read_text() != content):
+        raise Stop('service')
+    raw = activation.system_command('/usr/bin/systemctl', 'show', activation.UNIT,
+        '--property=FragmentPath,DropInPaths,NeedDaemonReload,UnitFileState,ActiveState,LoadState')
+    data = dict(line.split('=', 1) for line in raw.splitlines())
+    if (data.get('FragmentPath') != str(unit) or data.get('DropInPaths') != ''
+            or data.get('NeedDaemonReload') != 'no' or data.get('LoadState') != 'loaded'):
+        raise Stop('service')
+    pair = data.get('UnitFileState'), data.get('ActiveState')
+    if pair == ('enabled', 'active'):
+        return 'running'
+    if pair == ('disabled', 'inactive'):
+        return 'paused'
+    raise Stop('service')
+
+
+def bind_account(email):
+    if not os.path.lexists(BINDING):
+        with BINDING.open('x') as output:
+            os.fchmod(output.fileno(), 0o600)
+            output.write(digest(email))
+            output.flush()
+            os.fsync(output.fileno())
+    if BINDING.read_text() != digest(email):
+        raise Stop('changed')
+
+
+def change_service(state, content, destination, email=None):
+    action = 'pause' if state == 'running' else 'resume'
+    approve('review', action if email else 'pause-expired')
+    if email:
+        probe('check', destination, digest(email))
+        bind_account(email)
+    require_context()
+    if activation.verified_service_configuration() != (destination, content) or service(content) != state:
+        raise Stop('changed')
+    activation.system_command('/usr/bin/systemctl', 'disable' if action == 'pause' else 'enable',
+                              '--now', activation.UNIT)
+    if service(content) != ('paused' if action == 'pause' else 'running'):
+        raise Stop('service')
+
+
+def journey():
+    require_context()
+    destination, content = activation.verified_service_configuration()
+    state = service(content)
+    expected = BINDING.read_text() if BINDING.exists() else ''
+    try:
+        email, _ = probe('inspect', destination, expected)
+    except Stop as exc:
+        if str(exc) not in ('new', 'expired'):
+            raise
+        if not expected and (str(exc) == 'expired' or state != 'absent'):
+            raise Stop('profile') from None
+        if state == 'running':
+            send('filen-destination', destination)
+            change_service(state, content, destination)
+            state = 'paused'
+        approve('login', str(exc))
+        if service(content) != state:
+            raise Stop('changed') from None
+        email, _ = probe('login', destination, expected)
+        bind_account(email)
+    if state != 'absent':
+        probe('check', destination, digest(email))
+        send('filen-identity', email)
+        send('filen-destination', destination)
+        change_service(state, content, destination, email)
+        send('filen-result', 'paused' if state == 'running' else 'running')
+        return
+
+    _, chosen = probe('choose', destination, digest(email))
+    require_context()
+    if service(content) != 'absent' or activation.verified_service_configuration() != (destination, content):
+        raise Stop('changed')
+    if os.path.lexists(STATE / 'filen-folder-attempt'):
+        # A previous creation may have succeeded. Never repeat it on ambiguous state.
+        probe('empty', chosen, digest(email))
+    else:
+        claim('filen-folder-attempt')
+        probe('create', chosen, digest(email))
+    bind_account(email)
+    if chosen != destination:
+        require_context()
+        if service(content) != 'absent' or activation.verified_service_configuration() != (destination, content):
+            raise Stop('changed')
+        with tempfile.NamedTemporaryFile(mode='w', dir=activation.INSTALL_DIR, delete=False) as staged:
+            staged.write(render_service(chosen))
+            staged.flush()
+            os.fsync(staged.fileno())
+        unit = activation.INSTALL_DIR / activation.UNIT
+        with tempfile.NamedTemporaryFile(dir=activation.INSTALL_DIR, prefix='previous-', delete=False) as old:
+            old.write(content.encode())
+            old.flush()
+            os.fsync(old.fileno())
+        os.replace(staged.name, unit)
+
+    def review(actual):
+        if actual != chosen:
+            raise Stop('changed')
+        send('filen-destination', actual)
+        approve('review', 'enable')
+        probe('empty', actual, digest(email))
+
+    activation.activate_filen_backup(via_ssh=True, graphical_review=review)
+    if service(render_service(chosen)) != 'running':
+        raise Stop('service')
+    probe('check', chosen, digest(email))
+    send('filen-result', 'running')
+
+
+def setup():
+    from filen_install import FilenInstallationBlocked
+    from account_events import CODES
+    try:
+        journey()
+        return
+    except Stop as exc:
+        code = str(exc) if CODES['account-error'].fullmatch(str(exc)) else 'unknown'
+    except FilenInstallationBlocked:
+        code = 'version'
+    except FileExistsError:
+        code = 'attempt'
+    except Exception:
+        code = 'guard'
+    send('account-error', code)
+    raise SystemExit(1)

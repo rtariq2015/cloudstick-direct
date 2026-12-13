@@ -22,6 +22,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 from PySide6.QtTest import QTest
 
 import qt_terminal as terminal
+import terminal_session
 from ssh_auth import KEY, PASSWORD
 from terminal_session import Output, Status
 from test_device_registry import synthetic_key
@@ -305,15 +306,15 @@ class TerminalContracts(unittest.TestCase):
                                  ContextError=ValueError)
         loader = Mock()
         spec = SimpleNamespace(loader=loader)
-        with patch.object(terminal.importlib.util, 'spec_from_file_location', return_value=spec), \
-                patch.object(terminal.importlib.util, 'module_from_spec', return_value=module):
-            self.assertEqual(terminal.existing_agent_context(), ('/synthetic/agent', 'inherited'))
+        with patch.object(terminal_session.importlib.util, 'spec_from_file_location', return_value=spec), \
+                patch.object(terminal_session.importlib.util, 'module_from_spec', return_value=module):
+            self.assertEqual(terminal_session.existing_agent_context(), ('/synthetic/agent', 'inherited'))
             loader.exec_module.assert_called_once_with(module)
             module.check_context.assert_called_once_with()
             module.resolve_context.assert_called_once_with()
             module.check_context.return_value = {'status': 'unavailable'}
             with self.assertRaises(RuntimeError):
-                terminal.existing_agent_context()
+                terminal_session.existing_agent_context()
             self.assertEqual(module.resolve_context.call_count, 1)
 
     def test_missing_launcher_agent_context_blocks_before_transport(self):
@@ -546,10 +547,10 @@ shell: ({bg:"#f3f6fb",ink:"#17283f",muted:"#5c6e85",surface:"white",line:"gray",
                     expression.evaluate()
                     self.assertFalse(expression.hasError(), expression.error().toString())
                     self.until(lambda: window.property('selectedPage') == 'Account setup')
-                workspace = self.find_visual(window.contentItem(), 'terminalWorkspace')
-                self.assertTrue(workspace.property('setupGuide'))
-                self.assertEqual(workspace.property('device'), 'Second')
-                self.assertEqual(workspace.property('authentication'), PASSWORD)
+                self.assertTrue(self.find_visual(window.contentItem(), 'setupCloudBackup').isVisible())
+                self.assertEqual(bridge.name(), 'Second')
+                self.assertEqual(bridge.authentication, PASSWORD)
+                self.assertIsNone(bridge.accounts.session)
                 self.assertEqual(len(controller.panes), 0)
             finally:
                 bridge.close()

@@ -5,7 +5,6 @@ identity, clipboard and lifecycle. The renderer receives bytes, never trusted UI
 """
 import base64
 import binascii
-import importlib.util
 import sqlite3
 import os
 import re
@@ -78,29 +77,6 @@ def renderer_environment_safe():
     return (not os.environ.get('QTWEBENGINE_DISABLE_SANDBOX')
             and not os.environ.get('QTWEBENGINE_REMOTE_DEBUGGING')
             and all(flag == '--disable-gpu' for flag in flags))
-
-
-def existing_agent_context():
-    """Lazy native-only reuse of the existing readiness helper on explicit connect.
-
-    No call at startup; no private path or identity count goes to QML/WebChannel.
-    The transport invokes this again before spawn to revalidate frozen context.
-    """
-    path = Path(__file__).resolve().parents[2] / 'tools' / 'ssh_context.py'
-    spec = importlib.util.spec_from_file_location('cloudstick_terminal_ssh_context', path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError('Existing SSH context helper unavailable')
-    module = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(module)
-    except OSError:
-        raise RuntimeError('Existing SSH context helper unavailable') from None
-    try:
-        if module.check_context().get('status') != 'ready':
-            raise RuntimeError('Existing SSH context unavailable')
-        return module.resolve_context()
-    except (OSError, module.ContextError):
-        raise RuntimeError('Existing SSH context unavailable') from None
 
 
 def allowed_url(url):

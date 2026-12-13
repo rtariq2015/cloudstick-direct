@@ -196,3 +196,58 @@ def prepare_filen_folder():
         raise AccountSetupBlocked('Backup destination changed; stop for review')
     claim('filen-folder-attempt')
     run_as_pi('from account_setup import filen_folder_as_pi; filen_folder_as_pi(' + json.dumps(destination) + ', create=True)')
+
+
+def verify_remote_access(public=False):
+    """Read back the selected Pi's own state, independent of a login child exit."""
+    import tailscale_activate as ts
+    from tailscale_setup import summarize_status
+    data = ts.read_status()
+    if not summarize_status(data)['connected']:
+        state = data.get('BackendState')
+        emit_event('account-error', {'NeedsMachineAuth': 'pending', 'NeedsLogin': 'expired'}.get(state, 'offline'))
+        raise AccountSetupBlocked('Private connection unverified')
+    if not public:
+        emit_event('private-verified', 'online')
+        return
+    origin = ts.verified_origin(data)
+    ts.verify_installed_origin(origin)
+    route = subprocess.run([ts.BINARY, 'funnel', 'status', '--json'], cwd='/',
+                           env=ts.ENVIRONMENT, capture_output=True, check=True, timeout=15)
+    ts.verify_funnel_route(origin, json.loads(route.stdout))
+    ts.verify_protected_website(origin)
+    emit_event('website-verified', origin)
+
+
+def guided_private():
+    try:
+        connect_tailscale_graphically()
+    except FileExistsError:
+        emit_event('account-error', 'attempt')
+        raise
+    except AccountSetupBlocked:
+        # Report a pending device approval or an expired handoff without replay.
+        from tailscale_activate import read_status
+        state = read_status().get('BackendState')
+        if state in ('NeedsMachineAuth', 'NeedsLogin'):
+            emit_event('account-error', 'pending' if state == 'NeedsMachineAuth' else 'expired')
+        raise
+    verify_remote_access()
+
+
+def guided_website():
+    import tailscale_activate as ts
+    require_context()
+    # Never republish or remove an existing route when the user reopens setup.
+    try:
+        ts.require_empty_routes()
+    except ts.TailscaleActivationBlocked:
+        verify_remote_access(public=True)
+        return
+    ts.activate_funnel(via_ssh=True, graphical=True)
+    verify_remote_access(public=True)
+
+
+def guided_filen():
+    from filen_graphical import setup
+    setup()

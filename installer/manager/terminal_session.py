@@ -18,6 +18,7 @@ liveness. 'unconfirmed' means process started, not authenticated. Output remains
 untrusted even when it looks like OpenSSH diagnostics. No auto reconnect.
 """
 import errno
+import importlib.util
 import fcntl
 import os
 import select
@@ -54,8 +55,10 @@ GRAPHICAL_ACCOUNT_COMMAND = (
     '/usr/bin/sudo -A -- /usr/bin/python3 -I -B '
     '/usr/lib/cloudstick-installer/setup/privileged_helper.py '
 )
-GRAPHICAL_PURPOSES = frozenset({'tailscale-graphical', 'public-graphical'})
-GUIDED_COMMANDS = {'tailscale-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'authenticate-tailscale-gui-ssh',
+ACCOUNT_ACTIONS = ('guide-filen', 'guide-private', 'guide-website')
+GRAPHICAL_PURPOSES = frozenset({'tailscale-graphical', 'public-graphical', *ACCOUNT_ACTIONS})
+GUIDED_COMMANDS = {**{name: GRAPHICAL_ACCOUNT_COMMAND + name for name in ACCOUNT_ACTIONS},
+                   'tailscale-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'authenticate-tailscale-gui-ssh',
                    'public-graphical': GRAPHICAL_ACCOUNT_COMMAND + 'activate-funnel-gui-ssh',
                    'filen-signin': FILEN_SIGN_IN, 'filen-backup': FILEN_BACKUP,
                    'tailscale-signin': '/usr/bin/sudo /usr/bin/python3 -I -B /usr/lib/cloudstick-installer/setup/privileged_helper.py authenticate-tailscale-ssh',
@@ -92,6 +95,29 @@ class Status:
     queued_input: int
     output_incomplete: bool
     authentication: str = 'unconfirmed'
+
+
+def existing_agent_context():
+    """Lazy native-only reuse of the existing readiness helper on explicit connect.
+
+    No call at startup; no private path or identity count goes to QML/WebChannel.
+    The transport invokes this again before spawn to revalidate frozen context.
+    """
+    path = Path(__file__).resolve().parents[2] / 'tools' / 'ssh_context.py'
+    spec = importlib.util.spec_from_file_location('cloudstick_terminal_ssh_context', path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError('Existing SSH context helper unavailable')
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except OSError:
+        raise RuntimeError('Existing SSH context helper unavailable') from None
+    try:
+        if module.check_context().get('status') != 'ready':
+            raise RuntimeError('Existing SSH context unavailable')
+        return module.resolve_context()
+    except (OSError, module.ContextError):
+        raise RuntimeError('Existing SSH context unavailable') from None
 
 
 def terminal_arguments(device, known_hosts, authentication, agent=None, *, purpose='shell'):
@@ -151,7 +177,7 @@ class TerminalSession:
                {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8'})
         env['TERM'] = 'xterm-256color'
         if authentication == PASSWORD:
-            env['CLOUDSTICK_ASKPASS_PURPOSE'] = 'interactive-terminal'
+            env['CLOUDSTICK_ASKPASS_PURPOSE'] = 'account' if purpose in ACCOUNT_ACTIONS else 'interactive-terminal'
             env['CLOUDSTICK_ASKPASS_DEVICE'] = name
         if agent:
             env['SSH_AUTH_SOCK'] = agent[0]
@@ -275,7 +301,7 @@ class TerminalSession:
         if c.authentication == PASSWORD:
             env = password_environment(self._theme)
             env['TERM'] = 'xterm-256color'
-            env['CLOUDSTICK_ASKPASS_PURPOSE'] = 'interactive-terminal'
+            env['CLOUDSTICK_ASKPASS_PURPOSE'] = 'account' if c.purpose in ACCOUNT_ACTIONS else 'interactive-terminal'
             env['CLOUDSTICK_ASKPASS_DEVICE'] = c.name
             if tuple(sorted(env.items())) != c.environment:
                 raise ConnectionBlocked('Terminal authentication context changed')

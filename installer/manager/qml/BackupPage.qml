@@ -74,7 +74,7 @@ ColumnLayout {
             Flow {
                 Layout.fillWidth: true
                 spacing: 8
-                Action { text: "Connect Filen"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
+                Action { text: "Set up cloud backup"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
                 Action { text: "Check backup status"; enabled: root.state.canCheck; onClicked: root.bridge.check("monitoring") }
                 Action { text: "Choose a device"; visible: !root.state.selected; onClicked: root.shell.selectedPage = "Devices" }
                 Action { text: "Cancel check"; visible: root.state.canCancel; onClicked: root.bridge.cancel() }
@@ -85,22 +85,6 @@ ColumnLayout {
                 color: root.theme.muted
                 Layout.fillWidth: true
             }
-        }
-    }
-
-    ColumnLayout {
-        Layout.fillWidth: true
-        Layout.maximumWidth: 960
-        spacing: 8
-        Ui.SettingsRow {
-            theme: root.theme; kind: "Files"; title: "Private backup folder"
-            description: "Review or create the destination chosen during installation."
-            Action { text: "Review folder"; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("folder") }
-        }
-        Ui.SettingsRow {
-            theme: root.theme; kind: "Backup"; title: "Automatic backup"
-            description: "Uploads require separate approval."
-            Action { text: "Review activation"; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen", true) }
         }
     }
 

@@ -1,4 +1,4 @@
-"""Bounded, single-purpose events for the graphical Tailscale sign-in."""
+"""Bounded, single-purpose events for the graphical account flows."""
 
 import json
 import re
@@ -9,6 +9,17 @@ CHALLENGE = re.compile(r"[0-9a-f]{32}")
 BROWSER = re.compile(r"https://login\.tailscale\.com/a/[A-Za-z0-9]{8,128}")
 ORIGIN = r"https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+ts\.net"
 CODES = {
+    "filen-email": CHALLENGE, "filen-password": CHALLENGE, "filen-mfa": CHALLENGE,
+    "filen-login": re.compile(CHALLENGE.pattern + " (new|expired)"),
+    "filen-identity": re.compile(r"[^@\s\x00-\x1f]{1,128}@[^@\s\x00-\x1f]{1,128}"),
+    "filen-option": re.compile(r"[A-Za-z0-9_-]{1,64}"),
+    "filen-folder": CHALLENGE,
+    "filen-destination": re.compile(r"(?:/[A-Za-z0-9_-]{1,64}){1,8}"),
+    "filen-review": re.compile(CHALLENGE.pattern + " (enable|pause|resume|pause-expired)"),
+    "filen-result": re.compile("running|paused"),
+    "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|guard|version|attempt|service|changed|unknown|pending|expired|offline"),
+    "private-verified": re.compile("online"),
+    "website-verified": re.compile(ORIGIN),
     "administrator": CHALLENGE,
     "confirm-connect": CHALLENGE,
     "confirm-public": re.compile(CHALLENGE.pattern + " " + ORIGIN),
