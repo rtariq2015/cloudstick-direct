@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
+
+The new browser button requires a verified connection and Pi support for forwarding to its password-protected website. Real browser login and remote reachability await qualification. The temporary link works on the current computer only. Raspberry Pi Imager, supported first boot and trusted identity are still required. Password prompts may repeat without an existing usable key. No key enrollment or password storage added. The prior USB sample comparison and device health check remain open. No in-place Pi update was built or applied.
+
+The shortcut correction retained the prior acceptance assertion. After the first successful website run, a test-only path change triggered the dedicated trust check. A disposable directory with the required prefix passed that unit case again. Trust checks remained intact. Combined Qt suites logged style reinitialization warnings.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
 
 The OS still needs Raspberry Pi Imager and initial preparation. A missing card identity requires a trusted import. Password-only users may see repeated prompts. The saved-key check does not create or install keys. Automatic status requires opt-in, a key and an idle Manager. No automatic cable manipulation or external account actions. The website listens on Pi loopback. The summary offers local Manager file access and can display configured Tailscale website links after a device check. No direct LAN browser URL, end-to-end remote browser proof or guaranteed private website. New USB error details require the updated Pi helper. The prior physical sample comparison and health response remain unresolved. A fresh kit is not an in-place Pi upgrade.

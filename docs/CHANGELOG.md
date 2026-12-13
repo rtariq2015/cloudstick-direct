@@ -1,5 +1,23 @@
 # Project changelog
 
+## 2026-12-13T14:55:39Z — Preview 11 · larger text, one setup guide and website access
+
+Built an updated Preview 11 candidate from 933071b. Setup uses eight steps with card tasks grouped under step one. Larger text, clearer password prompts and a simpler Home screen lead to USB files, backup and website links. No installation or live Pi test.
+
+Home and setup share My website links. Open website checks the selected device and its password prompt over a temporary local connection. The computer-only link closes on device change, exit or expiry. Private and public access remain separate. The new button does not enable public access. The sign-in prompt identifies the Pi password and keeps the existing timeout, masking and cancellation behavior.
+
+Across this increment 223 distinct focused methods passed after targeted corrections. The first 186 Qt cases included one missing shortcut. All 11 journey tests passed after restoring it. All 8 prompt tests passed. All 7 website methods passed across runs, including 4 real OpenSSH client cases against an isolated loopback fixture with synthetic identities. The card UI follow-up passed 58 tests. The final package run passed 22 tests. Overlapping methods counted once. Offline browser smoke passed at two sizes. Changed Python files added no Ruff or Bandit findings against 9bc4e4d.
+
+Isolated unittest modules included test_qt_journey, test_qt_fluent, test_qt_manager, test_qt_sd_installation, test_qt_accounts, test_qt_updates, test_qt_files and test_qt_installation with offscreen software rendering at 150%. Prompt cases ran on disposable Xvfb. Website cases used test_local_website. Final pair used test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair and test_qt_product_flow. These runs overlap and do not constitute one full rerun on the final commit.
+
+The shortcut correction retained the prior acceptance assertion. After the first successful website run, a test-only path change triggered the dedicated trust check. A disposable directory with the required prefix passed that unit case again. Trust checks remained intact. Combined Qt suites logged style reinitialization warnings.
+
+Unpublished 0.7.0~rc11 build. cloudstick-installer_0.7.0~rc11_amd64.deb is 462668 bytes, SHA256 d8ad6d8d373ae0a880ff09d0ca2f16a4cf81d0bfc81750af332affb87b64b487. Companion cloudstick-installer_0.7.0~rc11_all.deb SHA256 58b3681720ba642780f8d209a1867974493c63fab708d6ff5cf050150fa61591. Checks confirmed source manifests, permissions, 241 files, unchanged 47-file payload, synthetic fresh-kit pairing and rejection of altered inventory, launcher, app and architecture. Cached metadata covered 20 desktop dependencies. Zorin may require python3-tk, libxcb-cursor0 and libxcb-xinerama0 from its repositories.
+
+Independent read-only reviews accepted 9bc4e4d..7a9816c for website isolation, lifecycle and accessibility and 7a9816c..933071b for card instructions, progress and the regression test. Reviewers ran no tests. Draft #12 had no reported checks or formal reviews at 933071b. No CodeRabbit or Pullfrog approval claimed.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/933071b9e2397f15fda824631c7d528c218fa195) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T14:11:42Z — Preview 11 · guided setup and connection checks, first candidate
 
 Built 0.7.0-preview.11 (0.7.0~rc11) from bbcf31d. Manager can continue in the installation window through startup, pairing, optional accounts, USB verification and an access summary. Home offers device-specific progress, website links and optional quiet checks with key sign-in. Candidate only. No live installation or device changes.
