@@ -104,7 +104,7 @@ class JourneyTests(unittest.TestCase):
                                          (None, OSError("private"), "usb-source")]:
             with (patch.object(gui.activation, "verify_usb_source", side_effect=source) as check,
                   patch.object(gui, "require_context") as context):
-                def verify():
+                def verify(detached=detached):
                     def detach():
                         if detached:
                             raise detached

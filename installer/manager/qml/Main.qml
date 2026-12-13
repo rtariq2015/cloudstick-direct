@@ -12,6 +12,7 @@ ApplicationWindow {
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
     property string journey: ""
     property string journeyKey: ""
+    property bool linksOnly: false
     readonly property bool guiding: selectedPage === "Installation" && journey !== ""
     function showStep(step) {
         if (updateBlocked || installationController.state.busy || accounts.state.writing) return
@@ -19,6 +20,7 @@ ApplicationWindow {
         journeyKey = step === "find" ? "" : accounts.state.testKey
         journey = step
         selectedPage = "Installation"
+        if (step !== "finish") linksOnly = false
         if (journeyKey && step !== "finish" && (step !== "check" || !checklist.state.step)) checklist.saveStep(step)
         scroll.contentY = 0
     }
@@ -31,7 +33,9 @@ ApplicationWindow {
     }
     Connections {
         target: checklist
-        function onPaired() { if (win.guiding && win.journey === "find") win.showStep("check") }
+        function onPaired() {
+            if (win.guiding && win.journey === "find") win.showStep("check")
+        }
     }
     Connections {
         target: accounts
@@ -391,10 +395,15 @@ ApplicationWindow {
                     Flow {
                         visible: home.paired; Layout.fillWidth: true; spacing: 8
                         Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
-                        Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.showStep("finish") }
+                        Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: { win.linksOnly = true; win.showStep("finish") } }
                         Action { objectName: "continueSetup"; text: "Continue setup"; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
                         Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
                         Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
+                    }
+                    Copy {
+                        Layout.fillWidth: true
+                        visible: home.progress.recovery
+                        text: "Installation needs review. Keep the card as it is and check recovery before continuing."
                     }
                     Action {
                         visible: home.sd.locked
@@ -402,11 +411,11 @@ ApplicationWindow {
                         onClicked: win.selectedPage = "Installation"
                     }
                     Copy { Layout.fillWidth: true; visible: home.progress.ready; text: "Setup checks completed · " + home.progress.checked + ". Check again for current status." }
-                    Action { visible: home.progress.ready; text: "Review checklist"; onClicked: home.reviewing = !home.reviewing }
+                    Action { text: home.reviewing ? "Hide checklist" : "Review checklist"; onClicked: home.reviewing = !home.reviewing }
                     ColumnLayout {
-                        visible: !home.progress.ready || home.reviewing
+                        visible: home.reviewing
                         Layout.fillWidth: true; spacing: 10
-                        Copy { text: home.paired ? "Continue setup" : "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
+                        Copy { text: "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
                         Copy { Layout.fillWidth: true; visible: home.progress.saveFailed; text: "Could not save this checklist. Check storage on this computer." }
                         Copy { Layout.fillWidth: true; visible: home.progress.recovery; color: design.warning; text: "Setup needs recovery. Keep the card as it is. Open diagnostics to check again and save a support report." }
                         Repeater {
@@ -684,19 +693,28 @@ ApplicationWindow {
                 width: wizardScroll.width - 12; spacing: 14
                 ColumnLayout {
                     visible: manager.state.step === 0; Layout.fillWidth: true; spacing: 12
-                    Field { id: localAddress; caption: "Local address (optional for private access)"; fieldKey: "host" }
-                    Field { caption: "Tailscale address (optional)"; fieldKey: "tailscale" }
-                    Field { caption: "Device username"; fieldKey: "username" }
+                    Copy {
+                        visible: win.guiding && manager.state.preparedPairing
+                        Layout.fillWidth: true
+                        text: manager.state.form.host ? "Ready to check " + manager.state.form.host + " against the card you prepared." : "Looking for your new CloudStick on this network."
+                    }
+                    ColumnLayout {
+                        visible: !win.guiding || !manager.state.preparedPairing || manualConnection.expanded
+                        Layout.fillWidth: true
+                        Field { id: localAddress; caption: "Local address (optional for private access)"; fieldKey: "host" }
+                        Field { caption: "Tailscale address (optional)"; fieldKey: "tailscale" }
+                        Field { caption: "Device username"; fieldKey: "username" }
+                    }
                     Copy {
                         Layout.fillWidth: true
                         text: manager.state.enrollmentAuth === "SSH key"
                               ? "Manager will sign in with your SSH key and save the device once it connects."
-                              : "Enter your Pi password when prompted. Manager will save the device once it connects."
+                              : "Use the Pi password you chose in Raspberry Pi Imager. Manager will remember the device."
                         color: win.muted
                     }
                     Ui.Details {
                         objectName: "enrollmentDiscovery"
-                        expanded: win.guiding
+                        expanded: win.guiding && (!manager.state.preparedPairing || !manager.state.form.host)
                         theme: design
                         title: "device discovery"
                         Layout.fillWidth: true
@@ -723,11 +741,12 @@ ApplicationWindow {
                             enabled: !manager.state.busy
                             onActivated: index => {
                                 manager.useCandidate(index)
-                                localAddress.input.forceActiveFocus()
+                                if (localAddress.visible) localAddress.input.forceActiveFocus()
                             }
                         }
                     }
                     Ui.Details {
+                        id: manualConnection
                         objectName: "enrollmentAdvanced"
                         theme: design
                         title: "advanced connection settings"

@@ -1,17 +1,16 @@
 """Preview 11. Actual QML, disposable registry and synthetic transports only."""
 import json
-import subprocess
 import unittest
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
-
-from PySide6.QtCore import Qt
-from PySide6.QtTest import QTest
 
 import discovery
 import qt_dashboard
 import sd_install
 import setup_diagnostics
 import test_qt_manager as base
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
 from qt_checklist import Checklist
 from ssh_auth import KEY, PASSWORD, PasswordSession
 from test_device_registry import synthetic_key
@@ -42,7 +41,7 @@ class JourneyTests(unittest.TestCase):
         self.window.setProperty('selectedPage', 'Installation')
         self.window.setProperty('journey', 'find')
         row = discovery.Candidate('stick.local', '192.0.2.5', 22, source='cloudstick')
-        with patch.object(discovery, 'discover', return_value=dict(status='COMPLETED', candidates=[row])):
+        with patch.object(discovery, 'discover', return_value={'status': 'COMPLETED', 'candidates': [row]}):
             self.activate('findPreparedDevice')
             self.wait_job()
         self.assertEqual(b.form['host'], row.address)
@@ -52,8 +51,8 @@ class JourneyTests(unittest.TestCase):
             b.advanceEnrollment()
             login.assert_not_called()
             b.acknowledge(True)
-            reply = dict(hostname='Stick', architecture='aarch64', model='Raspberry Pi Zero 2 W')
-            login.return_value = subprocess.CompletedProcess([], 0, json.dumps(reply), '')
+            reply = {'hostname': 'Stick', 'architecture': 'aarch64', 'model': 'Raspberry Pi Zero 2 W'}
+            login.return_value = SimpleNamespace(returncode=0, stdout=json.dumps(reply), stderr='')
             with patch('device_integration.read_enrollment_key') as scan:
                 b.advanceEnrollment()
                 self.wait_job()
@@ -169,13 +168,13 @@ class JourneyTests(unittest.TestCase):
         b = self.bridge
         b.setAuthentication(PASSWORD)
         b.service_agent_resolver = Mock(return_value=('/synthetic/agent', 1))
-        reply = dict(hostname='Stick', architecture='aarch64', model='Raspberry Pi Zero 2 W')
+        reply = {'hostname': 'Stick', 'architecture': 'aarch64', 'model': 'Raspberry Pi Zero 2 W'}
         with patch('ssh_connection.run_bounded_probe') as probe:
-            probe.return_value = subprocess.CompletedProcess([], 1, '', 'Permission denied')
+            probe.return_value = SimpleNamespace(returncode=1, stdout='', stderr='Permission denied')
             b.trySavedKey()
             self.wait_job()
             self.assertEqual(b.authentication, PASSWORD)
-            probe.return_value = subprocess.CompletedProcess([], 0, json.dumps(reply), '')
+            probe.return_value = SimpleNamespace(returncode=0, stdout=json.dumps(reply), stderr='')
             b.trySavedKey()
             self.wait_job()
             argv = probe.call_args.args[0]
@@ -196,7 +195,7 @@ class JourneyTests(unittest.TestCase):
         b.installation_controller.restore_pairing('c' * 64, synthetic_key(), hint)
         b.installation_controller.restore_pairing('c' * 64)
         other = discovery.Candidate('other.local', '192.0.2.5', 22, source='cloudstick')
-        with patch.object(discovery, 'discover', return_value=dict(status='COMPLETED', candidates=[other])):
+        with patch.object(discovery, 'discover', return_value={'status': 'COMPLETED', 'candidates': [other]}):
             b.findForSetup()
             self.wait_job()
         self.assertEqual(b.form['host'], hint)
@@ -204,3 +203,16 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(b.form['public_key'], synthetic_key())
         self.assertFalse(b.form['acknowledged'])
         self.assertEqual(b.registry.names(), [])
+
+    def test_home_links_keep_unfinished_step_and_clear_on_device_change(self):
+        self.enroll()
+        self.bridge.checklist.saveStep('filen')
+        self.window.setProperty('selectedPage', 'Home')
+        self.activate('homeLinks')
+        self.assertTrue(self.window.property('linksOnly'))
+        self.assertEqual(self.bridge.checklist.state['step'], 'filen')
+        self.assertTrue(self.item('summaryFiles').isVisible())
+        self.enroll('Second', 2, host='second.invalid')
+        self.assertEqual(self.window.property('selectedPage'), 'Home')
+        self.assertFalse(self.bridge.checklist.state['step'])
+        self.assertFalse(self.item('summaryWebsite').isVisible())

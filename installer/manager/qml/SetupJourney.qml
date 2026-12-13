@@ -23,11 +23,11 @@ ColumnLayout {
     spacing: theme.gap
     component Copy: Ui.Body { theme: root.theme; Layout.fillWidth: true; wrapMode: Text.Wrap }
     component Action: Ui.Button { theme: root.theme; enabled: root.safe }
-    Ui.StepProgress { theme: root.theme; current: root.index + 1; count: 8 }
+    Ui.StepProgress { visible: !root.shell.linksOnly; theme: root.theme; current: root.index + 1; count: 8 }
     Ui.PageHeader {
         theme: root.theme
         title: root.titles[root.index]
-        subtitle: "Step " + (root.index + 2) + " of 8" + (root.step === "find" ? " · Pair the Pi you just started" : " · " + root.device.selectedLabel)
+        subtitle: root.shell.linksOnly ? root.device.selectedLabel : "Step " + (root.index + 2) + " of 8" + (root.step === "find" ? " · Pair the Pi you just started" : " · " + root.device.selectedLabel)
     }
     Copy {
         visible: root.progress.saveFailed
@@ -37,13 +37,52 @@ ColumnLayout {
         visible: root.device.identityIssue && root.step !== "find"
         text: "The device identity changed. Stop here and review the saved CloudStick in Devices."
     }
+    component PortGuide: Rectangle {
+        id: port
+        property string label
+        property string actionText
+        property bool plugged: false
+        Layout.fillWidth: true
+        implicitHeight: 124
+        radius: root.theme.cardRadius
+        color: root.theme.surface
+        border.color: root.theme.line
+        Column {
+            anchors.centerIn: parent
+            spacing: 5
+            Copy { anchors.horizontalCenter: parent.horizontalCenter; text: port.label; font.bold: true }
+            Item {
+                width: 98; height: 44; anchors.horizontalCenter: parent.horizontalCenter
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 72; height: 25; radius: 5; color: root.theme.muted
+                    Rectangle {
+                        anchors.centerIn: parent; width: 62; height: 15; radius: 3; color: root.theme.surface
+                        Rectangle { x: 8; y: 3; width: 46; height: 5; radius: 2; color: root.theme.muted }
+                    }
+                }
+                Rectangle {
+                    visible: port.plugged
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: 14; width: 50; height: 20; radius: 4; color: root.theme.accent
+                    Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 18; width: 12; height: 12; color: root.theme.accent }
+                }
+            }
+            Copy { anchors.horizontalCenter: parent.horizontalCenter; text: port.actionText; color: port.plugged ? root.theme.accent : root.theme.ink }
+        }
+    }
     ColumnLayout {
         visible: root.step === "find"
         Layout.fillWidth: true
         spacing: 12
         Copy { text: "1. With the Pi powered off, insert the safely ejected card. If your CloudStick is already running, leave the card in place." }
         Copy { text: "2. Connect power to PWR IN. Leave the USB data port empty. Wait for the Pi to start on the same home network as this computer." }
-        Copy { text: "3. Choose your CloudStick from the search results. If it is missing, check that neither device is on isolated guest Wi-Fi." }
+        RowLayout {
+            Layout.fillWidth: true
+            PortGuide { label: "USB"; actionText: "Leave empty" }
+            PortGuide { label: "PWR IN"; actionText: "Connect power"; plugged: true }
+        }
+        Copy { text: "3. Find your CloudStick. If it is missing, check that both devices are on the same network and guest Wi-Fi is off." }
         Action {
             objectName: "findPreparedDevice"
             text: "Find my CloudStick"
@@ -67,9 +106,9 @@ ColumnLayout {
         Copy { visible: !root.device.busy && !root.checked; text: root.device.status; color: root.shell.muted }
         Copy { visible: root.checked; text: (root.progress.usb ? "USB storage detected." : "USB storage needs a check.") +
                     (root.progress.health ? "" : " The administration check is unresolved.") }
-        Action { objectName: "journeyCheck"; text: "Check installation"; emphasis: !root.checked; onClicked: manager.check("diagnostics") }
+        Action { visible: !root.checked || !root.progress.health || !root.progress.usb; objectName: "journeyCheck"; text: "Check installation"; emphasis: !root.checked; onClicked: manager.check("diagnostics") }
         Action { visible: root.device.canCancel; enabled: true; text: "Cancel check"; onClicked: manager.cancel() }
-        ConnectionStatus { visible: root.checked; shell: root.shell; Layout.fillWidth: true }
+        ConnectionStatus { compact: true; visible: root.checked; shell: root.shell; Layout.fillWidth: true }
         Action {
             visible: root.checked
             objectName: "journeyContinue"
@@ -87,15 +126,24 @@ ColumnLayout {
                   root.step === "public" ? "Optional. Anyone with the link can reach the website password screen. You can keep this private and continue." :
                   "Choose a Filen folder and review automatic backup before turning it on."
         }
+        Copy {
+            visible: (root.step === "remote" && root.progress.remote === "connected") ||
+                     (root.step === "filen" && root.progress.backup === "enabled")
+            text: root.step === "remote" ? "Tailscale was connected at the last check." : "Automatic backup was enabled at the last check."
+            font.bold: true
+        }
         Copy { text: "Keep power connected. Safely eject the USB drive and unplug the USB data cable before setup."; color: root.shell.muted }
         Action {
             objectName: "journeyAccount"
-            emphasis: true
+            emphasis: (root.step === "filen" && root.progress.backup !== "enabled") ||
+                      (root.step === "remote" && root.progress.remote !== "connected")
             text: root.step === "remote" ? "Check or connect Tailscale" : root.step === "public" ? "Review website access" : "Check or set up Filen"
             onClicked: root.shell.openAccountSetup(root.step === "remote" ? "tailscale" : root.step)
         }
         Action {
             objectName: "journeyNext"
+            emphasis: root.step === "public" || (root.step === "filen" && root.progress.backup === "enabled") ||
+                      (root.step === "remote" && root.progress.remote === "connected")
             text: root.step === "filen" ? (root.progress.backup === "enabled" ? "Check a USB backup" : "Skip for now") :
                   root.step === "remote" && root.progress.remote !== "connected" ? "Skip private access" :
                   root.step === "public" && !root.site ? "Skip public access" : "Continue"
@@ -129,6 +177,12 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: root.step === "finish"
         spacing: 10
+        Copy {
+            visible: !root.shell.linksOnly
+            text: root.progress.ready ? "Selected setup checks passed · " + root.progress.checked :
+                  root.checked ? "Local installation detected. Some checks still need attention." : "Check installation to confirm startup and storage."
+            color: root.shell.muted
+        }
         Copy { text: "On this computer"; font.bold: true }
         Copy { text: "Open USB files in Manager. The website runs inside your Pi and does not provide a direct home Wi-Fi link." }
         Action { objectName: "summaryFiles"; emphasis: true; text: "Open USB files"; onClicked: root.shell.openSelectedFiles() }
@@ -155,11 +209,19 @@ ColumnLayout {
             Action { text: "Check website settings"; onClicked: manager.check("diagnostics") }
             Action { text: "Review public access"; onClicked: root.shell.showStep("public") }
         }
+        Copy {
+            text: root.device.busy ? "Checking website settings…" : root.device.status
+            visible: root.device.busy || root.device.status === "Website link copied." || root.device.status.indexOf("Could not open") === 0
+        }
         Copy { text: "Cloud backup"; font.bold: true }
         Copy { text: (root.account.destination ? "Filen folder · " + root.account.destination.slice(1).split("/").join(" › ") + "\n" : "") +
                      "Last backup setting · " + (root.progress.backup || "Unknown") + "\nLast verified USB sample · " + (root.account.verified || "No saved result") }
         Action { text: "Review backup"; onClicked: root.shell.showStep("filen") }
-        Action { text: "Done"; emphasis: true; enabled: root.free; onClicked: { checklist.saveStep(""); root.returnHome() } }
+        Action { text: "Done"; emphasis: true; enabled: root.free; onClicked: { if (!root.shell.linksOnly && root.progress.ready) checklist.saveStep(""); root.returnHome() } }
+    }
+    Copy {
+        visible: !root.free && root.device.busy && root.step === "test"
+        text: "Checking the protected USB storage…"
     }
     Flow {
         Layout.fillWidth: true

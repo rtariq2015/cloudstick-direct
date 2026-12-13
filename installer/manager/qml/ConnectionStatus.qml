@@ -5,6 +5,7 @@ import "ui" as Ui
 ColumnLayout {
     id: root
     required property var shell
+    property bool compact: false
     readonly property var progress: checklist.state
     readonly property var device: manager.state
     readonly property bool keyed: device.authentication === "SSH key"
@@ -39,6 +40,7 @@ ColumnLayout {
         spacing: 8
         Ui.Button {
             theme: root.shell.designTheme
+            visible: !root.compact || root.progress.paused
             text: "Check connection"
             enabled: root.device.canCheck && !accounts.state.busy
             onClicked: manager.check("connection")
@@ -50,6 +52,13 @@ ColumnLayout {
             enabled: root.device.canCheck && !root.device.identityIssue && !accounts.state.busy
             text: "Check for a saved sign-in key"
             onClicked: manager.trySavedKey()
+        }
+        Ui.Button {
+            theme: root.shell.designTheme
+            visible: root.keyed && root.progress.paused && !root.device.identityIssue
+            text: "Use Pi password"
+            enabled: root.device.canCheck && !accounts.state.busy
+            onClicked: { checklist.watch(false); manager.setAuthentication("Password (ask when connecting)") }
         }
         Ui.Button {
             objectName: "watchConnection"
