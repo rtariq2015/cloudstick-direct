@@ -1,5 +1,21 @@
 # Project changelog
 
+## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
+
+Owner accepted all eight audit fixes. Built cloudstick-installer_0.7.0~rc8_amd64.deb from ed2f4637519a73d12457167fee74d7fa7c16a369 for 0.7.0-preview.8. The unreleased archive has 451,252 bytes and SHA-256 487804696a01fb9d904083e83b14d77fc18488144752722c14b995d159bbca56. Verified 238 files, 47 unchanged original templates, exact control fields and 20 distinct dependency names. A disposable Zorin OS 18.2 Core VM booted to the welcome screen with networking disabled and was shut down.
+
+The legacy product manifest retains the all helper and pinned Pi core. The new client also requires desktop.manifest.json for releases after Preview 7. It binds both identities to approval, requires a matching source and version, checks desktop controls separately and verifies the prior package against the installed architecture, inventory and launchers. Signed and Pi admission remain all-only. An existing Preview 7 client still selects the legacy component. No package was installed in this work.
+
+Offline product resolution and private staging used the two actual archives. A temporary user-owned extracted tree, generated dpkg database and real dpkg-query passed verification. The checks rejected changes to the path list, app files, launcher and architecture. Archive tests rejected changed controls and hooks. apt-get --simulate with an empty status file resolved the desktop dependencies. Native installed-file verification remains an I02 gate.
+
+77 distinct unittest methods passed across focused runs. Package and admission suites passed 39 of 40 initially. The invalid postinst fixture needed an executable mode to reach the verifier. That method passed on its second attempt at the corrected test source. All 31 update and recovery checks and six runtime and layout checks passed, including the 14 requested recovery methods within the 31. Qt offscreen used 150% and reported a shared-process style warning. Read-only Ruff reported 41 findings including new style suggestions. Bandit reported 12 low subprocess/import findings and no scan errors.
+
+Local validation used verify_deb.py --build-desktop, build_deb.sh, build_product_release.py, sha256sum -c and python -m unittest with test_desktop_pair, test_product_release, test_release_checksum, test_release_auth, test_sd_installer_package, test_desktop_update, test_qt_updates, test_qt_product_flow, test_desktop_runtime and four selected test_qt_manager methods. The artifacts and detailed checklist stay local.
+
+Fixed read-only Sol high review 1/2 accepted dc3771b..ed2f463 for package selection, manifest and archive verification, prior and new identity, recovery and separation from signed/Pi actions. The later one-line test fixture mode correction was outside this review. At cdd560b draft PR #12 reported no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Fixture correction](https://github.com/rtariq2015/cloudstick-direct/commit/cdd560b54f66490e95c4cbea47a6f7a1f54872a0) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
 
 The authorized manual upgrade to cloudstick-installer 0.7.0~rc7+local.5db0393 (all) completed once. All 238 installed files matched the package. Saved preferences and recovery directories passed verification in both profiles. The installed Manager opened, closed and reopened in an isolated graphical session.

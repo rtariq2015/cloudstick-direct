@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T03:28:23Z — Z18-Q2 · Preview 8 desktop qualification preparation
+
+Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged. The private Preview 8 package and checksum were verified on the guest data disc. Keep production update cases blocked until the required public artifacts exist.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/ed2f4637519a73d12457167fee74d7fa7c16a369) · [Fixture correction](https://github.com/rtariq2015/cloudstick-direct/commit/cdd560b54f66490e95c4cbea47a6f7a1f54872a0) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
 
 Identify a disposable Zorin 18 desktop or VM for the remaining Z18-Q1 checks. Preserve the working installation and obtain approval before installing in the test environment. The laptop verification is complete. No repeat installation is needed. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/9c092a3344d91d98cb1dfb22301613690414d1f4) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
