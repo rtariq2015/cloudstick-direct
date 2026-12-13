@@ -52,6 +52,14 @@ class FilenActivationBlocked(RuntimeError):
     pass
 
 
+class UsbAttached(FilenActivationBlocked):
+    """The protected disconnection check did not pass."""
+
+
+class UsbSourceUnavailable(FilenActivationBlocked):
+    """The protected read-only source was not confirmed."""
+
+
 def check_root_directory(path):
     info = path.lstat()
 
@@ -165,9 +173,18 @@ def verify_local_installation(*, ssh_account_setup=False):
         require_ssh_console()
     else:
         provision["physical_console"]()
-    provision["detached"]()
+    verify_backup_storage(provision)
 
-    verify_usb_source()
+
+def verify_backup_storage(provision):
+    try:
+        provision["detached"]()
+    except (RuntimeError, OSError) as exc:
+        raise UsbAttached("USB disconnection not confirmed") from exc
+    try:
+        verify_usb_source()
+    except (FilenActivationBlocked, OSError, subprocess.SubprocessError) as exc:
+        raise UsbSourceUnavailable("USB source not confirmed") from exc
 
 
 def verify_usb_source():

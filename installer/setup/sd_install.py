@@ -1527,6 +1527,31 @@ def verify_enable_link(root):
         os.close(parent)
 
 
+def card_public_identity(root):
+    # Optional public identity from the same protected mount as the verified
+    # write. Never read the private key or put pairing data in the receipt.
+    pairing = ""
+    try:
+        raw, _ = root.read("etc/ssh/ssh_host_ed25519_key.pub", 512)
+        match = re.fullmatch(rb"ssh-ed25519 ([A-Za-z0-9+/]{68})(?: [ -~]+)?\n?", raw)
+        if match:
+            pairing = "ssh-ed25519 " + match[1].decode("ascii")
+    except (OSError, SDRejected):
+        pass
+    return pairing
+
+
+def card_network_name(root):
+    """Address hint only. Login must still match the independently read key."""
+    try:
+        raw, _ = root.read("etc/hostname", 64)
+    except (OSError, SDRejected):
+        return ""
+    if not re.fullmatch(rb"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\n?", raw):
+        return ""
+    return raw.decode("ascii").strip().lower() + ".local"
+
+
 def apply_transaction(plan, product, root, boot):
     validate_plan(plan, product)
     package = verify_artifact(plan["snapshot"]["artifact"], plan["release"])
@@ -1537,6 +1562,8 @@ def apply_transaction(plan, product, root, boot):
     admission, files = bootstrap_bytes(product)
     require(inspect_tree(root, boot, product.manifest, plan["target"]) ==
             {k: v for k, v in plan["snapshot"].items() if k != "artifact"}, "Target changed")
+    pairing = card_public_identity(root)
+    hostname = card_network_name(root) if pairing else ""
     root.mkdir(STATE, 0o700)
     journal(root, "CLAIMED", plan_digest=plan["digest"])
     root.new(STATE + "/plan.json", canonical(plan), 0o400)
@@ -1574,7 +1601,7 @@ def apply_transaction(plan, product, root, boot):
                    "commissioned": False, "account_cloud_pending": True}
         root.new(STATE + "/receipt.json", canonical(receipt), 0o400)
         journal(root, "OFFLINE_PREPARED", receipt_digest=digest(receipt))
-        return {"status": "SD_OFFLINE_PREPARED", "phase": "prepared-offline", "receipt": receipt,
+        return {"pairing": pairing, "network_hint": hostname, "status": "SD_OFFLINE_PREPARED", "phase": "prepared-offline", "receipt": receipt,
                 "completed": ["Pinned package and admitted bootstrap staged", "Hashed preferences saved",
                               "Backed-up boot delta and one-use native unit armed"],
                 "pending": PENDING, "message": "Card prepared; installation pending on Pi",

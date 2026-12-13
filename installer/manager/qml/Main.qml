@@ -10,15 +10,65 @@ ApplicationWindow {
     readonly property bool canOpenAccountTools: !updateBlocked
     readonly property bool updateBlocked: updates.operationsBlocked
     onUpdateBlockedChanged: if (updateBlocked) Qt.callLater(function() { if (win.updateBlocked) win.selectedPage = "Updates" })
+    property string journey: ""
+    property string journeyKey: ""
+    readonly property bool guiding: selectedPage === "Installation" && journey !== ""
+    function showStep(step) {
+        if (updateBlocked || installationController.state.busy || accounts.state.writing) return
+        if (step !== "find" && (!accounts.state.testKey || manager.state.identityIssue)) return
+        journeyKey = step === "find" ? "" : accounts.state.testKey
+        journey = step
+        selectedPage = "Installation"
+        if (journeyKey && step !== "finish" && (step !== "check" || !checklist.state.step)) checklist.saveStep(step)
+        scroll.contentY = 0
+    }
+    function resumeSetup() {
+        if (!manager.state.selected) { showStep("find"); return }
+        // Recheck installation after reopening. Never replay an interrupted action.
+        const saved = checklist.state.step
+        showStep(manager.state.diagnosticReceipt && checklist.state.installed &&
+                 ["remote","public","filen","test","finish"].includes(saved) ? saved : "check")
+    }
+    Connections {
+        target: checklist
+        function onPaired() { if (win.guiding && win.journey === "find") win.showStep("check") }
+    }
+    Connections {
+        target: accounts
+        function onChanged() {
+            if (win.guiding && win.journeyKey && win.journeyKey !== accounts.state.testKey) {
+                win.journey = ""
+                win.selectedPage = "Home"
+            }
+        }
+    }
+    Timer {
+        interval: 15000; repeat: true; running: true
+        onTriggered: checklist.tick(win.visibility === Window.Minimized, win.selectedPage === "Installation")
+    }
+    function openSelectedFiles() {
+        if (manager.state.identityIssue) { win.selectedPage = "Devices"; return }
+        win.selectedPage = "Files"
+        if (!filesController.state.locked && filesPage.item) {
+            filesPage.item.advancedTools = false
+            filesPage.item.syncSelection()
+            filesController.openUsb(manager.state.selected, filesPage.item.route, filesPage.item.authentication)
+        }
+    }
     function openAccountSetup(action, backup) {
         if (updateBlocked) { selectedPage = "Updates"; return }
-        selectedPage = "Account setup"
+        if (!guiding) selectedPage = "Account setup"
         if (action && manager.state.selected && !accounts.state.busy)
             accounts.start(action === "cloud" ? "guide-check" : action === "sample" ? "guide-sample" : action === "tailscale" ? "guide-private" : action === "public" ? "guide-website" : "guide-filen")
     }
     function openPreparedPiCheck() {
         if (updateBlocked) { selectedPage = "Updates"; return }
-        selectedPage = manager.state.selected ? "Diagnostics" : "Devices"
+        const sd = installationController.state.sd
+        if (sd.previousWrite === "prepared-offline" || sd.ejectStatus === "ejected") {
+            showStep(checklist.state.sameCard ? "check" : "find")
+        } else if (!sd.locked) {
+            selectedPage = manager.state.selected ? "Diagnostics" : "Devices"
+        }
     }
     function checkAccountDevice(device, route, authentication) {
         if (updateBlocked || manager.state.busy || manager.state.names.indexOf(device) < 0) return
@@ -70,6 +120,7 @@ ApplicationWindow {
     onSelectedPageChanged: {
         if (updateBlocked && selectedPage !== "Updates") selectedPage = "Updates"
         if (selectedPage === "Terminal" && accountTerminal.item) accountTerminal.item.setupGuide = false
+        if (selectedPage !== "Installation") journey = ""
         scroll.contentY = 0
     }
     palette.window: bg
@@ -208,7 +259,7 @@ ApplicationWindow {
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 26; anchors.rightMargin: 26; spacing: 10
                 Copy {
-                    text: manager.state.selectedLabel || "CloudStick Direct Manager"
+                    text: win.guiding && win.journey === "find" ? "Connect your CloudStick" : manager.state.selectedLabel || "CloudStick Direct Manager"
                     elide: Text.ElideRight
                     font.pixelSize: design.secondarySize
                     color: win.muted
@@ -242,7 +293,7 @@ ApplicationWindow {
         Loader {
             anchors.top: header.bottom; anchors.bottom: parent.bottom
             anchors.left: parent.left; anchors.right: parent.right
-            visible: win.selectedPage === "Installation"
+            visible: win.selectedPage === "Installation" && !win.guiding
             Component.onCompleted: setSource("Installation.qml", {shell: win, controller: installationController, managerBridge: manager})
         }
         Copy {
@@ -254,7 +305,7 @@ ApplicationWindow {
         }
         Flickable {
             id: scroll
-            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files" && win.selectedPage !== "Installation"
+            visible: win.selectedPage !== "Terminal" && win.selectedPage !== "Files" && (win.selectedPage !== "Installation" || win.guiding)
             objectName: "overviewScroll"
             anchors.top: header.bottom; anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right
             contentWidth: width; contentHeight: page.implicitHeight + 48
@@ -263,8 +314,17 @@ ApplicationWindow {
             ColumnLayout {
                 id: page
                 x: Math.round((scroll.width - width) / 2); y: 24; width: Math.min(scroll.width - 48, 1140); spacing: design.gap
+                SetupJourney {
+                    visible: win.guiding
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: 800
+                    shell: win
+                    onReturnHome: win.selectedPage = "Home"
+                }
                 Accounts {
-                    visible: win.selectedPage === "Account setup"
+                    guided: win.guiding
+                    visible: win.selectedPage === "Account setup" || (win.guiding && ["remote", "public", "filen", "test"].includes(win.journey)
+                             && (accounts.state.busy || accounts.state.action === ({remote:"guide-private", public:"guide-website", filen:"guide-filen", test:"guide-sample"})[win.journey]))
                     Layout.fillWidth: true
                     Layout.maximumWidth: 780
                     shell: win
@@ -285,7 +345,7 @@ ApplicationWindow {
                     }
                 }
                 Ui.PageHeader {
-                    visible: ["Home", "Overview", "Devices", "Backup", "Diagnostics", "Account setup"].indexOf(win.selectedPage) < 0
+                    visible: !win.guiding && ["Home", "Overview", "Devices", "Backup", "Diagnostics", "Account setup"].indexOf(win.selectedPage) < 0
                     theme: design
                     title: win.selectedPage === "Updates" ? "Software updates" : win.selectedPage
                 }
@@ -299,6 +359,7 @@ ApplicationWindow {
                     readonly property bool paired: !!manager.state.selected
                     property bool reviewing: false
                     Ui.PageHeader { theme: design; title: home.paired ? manager.state.selectedLabel : "Welcome to CloudStick" }
+                    ConnectionStatus { visible: home.paired; shell: win; Layout.fillWidth: true }
                     Ui.ActionCard {
                         visible: !home.paired && manager.state.names.length === 0 && !home.sd.locked
                         theme: design; kind: "Installation"; primary: true
@@ -313,7 +374,7 @@ ApplicationWindow {
                         title: manager.state.names.length ? "Choose a saved CloudStick" : "Connect to an existing CloudStick"
                         description: "Find your device and verify its identity using a trusted pairing file."
                         actionText: "Connect"
-                        onActivated: { win.selectedPage = "Devices"; if (!manager.state.names.length) manager.openEnrollment() }
+                        onActivated: { if (manager.state.names.length) win.selectedPage = "Devices"; else win.showStep("find") }
                     }
                     Ui.ActionCard {
                         visible: home.paired
@@ -324,24 +385,14 @@ ApplicationWindow {
                             filesController.state.locked ? "Files is connected or connecting to " + filesController.state.device + ". Close that session to switch." : "Find files and save verified copies on this computer."
                         actionText: manager.state.identityIssue ? "Review device" : "Open files"
                         onActivated: {
-                            if (manager.state.identityIssue) { win.selectedPage = "Devices"; return }
-                            win.selectedPage = "Files"
-                            if (!filesController.state.locked && filesPage.item) {
-                                filesPage.item.advancedTools = false
-                                filesPage.item.syncSelection()
-                                filesController.openUsb(manager.state.selected, filesPage.item.route, filesPage.item.authentication)
-                            }
+                            win.openSelectedFiles()
                         }
                     }
                     Flow {
                         visible: home.paired; Layout.fillWidth: true; spacing: 8
                         Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
-                        Action { text: manager.state.configuredWebsite || accounts.state.website ? "Open website" : "Check website"; enabled: manager.state.canCheck; onClicked: {
-                            if (accounts.state.website) accounts.websiteAction(false)
-                            else if (manager.state.configuredWebsite) manager.openConfiguredWebsite()
-                            else { win.selectedPage = "Diagnostics"; manager.check("diagnostics") }
-                        } }
-                        Action { text: "Copy link"; visible: !!manager.state.configuredWebsite || accounts.state.website; enabled: manager.state.canCheck; onClicked: accounts.state.website ? accounts.websiteAction(true) : manager.copyConfiguredWebsite() }
+                        Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.showStep("finish") }
+                        Action { objectName: "continueSetup"; text: "Continue setup"; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
                         Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
                         Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
                     }
@@ -374,12 +425,7 @@ ApplicationWindow {
                             visible: home.paired; Layout.fillWidth: true; spacing: 8
                             Action { objectName: "setupNext"; emphasis: true; enabled: manager.state.canCheck && !accounts.state.busy
                                 text: home.progress.recovery ? "Check recovery status" : !home.progress.installed ? "Check existing installation" : !home.progress.remote ? "Set up private access" : !home.progress.backup ? "Set up cloud backup" : home.progress.backup === "enabled" && !home.progress.sample ? "Test USB backup" : "Run device checks"
-                                onClicked: {
-                                    if (home.progress.installed && !home.progress.remote) win.openAccountSetup("tailscale")
-                                    else if (home.progress.installed && !home.progress.backup) win.openAccountSetup("filen")
-                                    else if (home.progress.installed && home.progress.backup === "enabled" && !home.progress.sample) win.selectedPage = "Backup"
-                                    else { win.selectedPage = "Diagnostics"; manager.check("diagnostics") }
-                                }
+                                onClicked: win.resumeSetup()
                             }
                             Action { visible: home.progress.installed && (!home.progress.remote || !home.progress.backup); text: !home.progress.remote ? "Skip private access" : "Skip cloud backup"; onClicked: checklist.skip(!home.progress.remote ? "remote" : "backup") }
                         }
@@ -523,7 +569,7 @@ ApplicationWindow {
                         }
                     }
                 }
-                BackupPage { account: accounts; visible: win.selectedPage === "Backup"; Layout.fillWidth: true; shell: win; bridge: manager }
+                BackupPage { guided: win.guiding; account: accounts; visible: win.selectedPage === "Backup" || (win.guiding && win.journey === "test" && !accounts.state.busy); Layout.fillWidth: true; shell: win; bridge: manager }
                 DiagnosticsPage { visible: win.selectedPage === "Diagnostics"; Layout.fillWidth: true; shell: win; bridge: manager; reportDialog: supportReport }
                 DevicesPage { id: devicesPage; visible: win.selectedPage === "Devices"; Layout.fillWidth: true; shell: win; bridge: manager }
                 OverviewPage { visible: win.selectedPage === "Overview"; Layout.fillWidth: true; shell: win; bridge: manager }
@@ -650,6 +696,7 @@ ApplicationWindow {
                     }
                     Ui.Details {
                         objectName: "enrollmentDiscovery"
+                        expanded: win.guiding
                         theme: design
                         title: "device discovery"
                         Layout.fillWidth: true
@@ -710,10 +757,12 @@ ApplicationWindow {
                     }
                     Copy {
                         Layout.fillWidth: true
+                        visible: !manager.state.preparedPairing
                         text: "Use the pairing file from this CloudStick’s own card after first startup, or a public key file supplied in person by your administrator. Never use a file sent by an unverified device."
                     }
                     Action {
                         objectName: "importPairing"
+                        visible: !manager.state.preparedPairing
                         text: "Choose pairing file…"
                         emphasis: true
                         enabled: !manager.state.busy
@@ -721,17 +770,19 @@ ApplicationWindow {
                     }
                     Copy {
                         Layout.fillWidth: true
+                        visible: !manager.state.preparedPairing
                         text: "For a newly prepared card, shut down the CloudStick safely before moving its card. Copy CloudStick-pairing.pub from the boot volume, then return the card and restart the CloudStick. If missing, ask for the public identity file."
                         color: win.muted
                     }
                     Copy {
                         Layout.fillWidth: true
-                        text: manager.state.form.expected ? "Identity  " + manager.state.form.expected : "Alternatively, enter an independently supplied fingerprint under Advanced."
+                        text: manager.state.preparedPairing ? "Manager saved the identity from the card you prepared. It will check that this Pi matches before asking for your Pi password." : manager.state.form.expected ? "Identity  " + manager.state.form.expected : "Alternatively, enter an independently supplied fingerprint under Advanced."
                         wrapMode: Text.WrapAnywhere
                     }
-                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; enabled: !manager.state.busy; text: "I got this identity from a trusted source"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
+                    CheckBox { objectName: "trustAcknowledgment"; Layout.fillWidth: true; enabled: !manager.state.busy; text: manager.state.preparedPairing ? "I am connecting the Pi with the card I just prepared" : "I got this identity from a trusted source"; checked: manager.state.form.acknowledged; onToggled: manager.acknowledge(checked); onActiveFocusChanged: if (activeFocus) enrollment.reveal(this) }
                     Ui.Details {
                         objectName: "enrollmentManualIdentity"
+                        visible: !manager.state.preparedPairing
                         theme: design
                         title: "advanced identity options"
                         Layout.fillWidth: true
@@ -813,7 +864,7 @@ ApplicationWindow {
                 Action { objectName: "closeEnrollment"; text: "Close"; onClicked: manager.closeEnrollment() }
                 Action {
                     objectName: "advanceEnrollment"
-                    text: manager.state.step === 1 ? "Verify and connect" : "Connect and save"
+                    text: manager.state.step === 1 ? "Verify and connect" : manager.state.preparedPairing ? "Check this Pi" : "Connect and save"
                     emphasis: true
                     enabled: !manager.state.busy
                     onClicked: {

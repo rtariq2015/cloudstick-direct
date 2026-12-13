@@ -61,7 +61,7 @@ class PasswordDialog:
     def __init__(self, root, dark=False, purpose=None, device=None):
         self.root = root
         self.accepted = False
-        root.title("CloudStick · SSH password")
+        root.title("CloudStick · Raspberry Pi password")
         root.resizable(False, False)
         bg, fg = ("#182536", "#f3f6fa") if dark else ("#ffffff", "#182536")
         root.configure(bg=bg)
@@ -72,7 +72,7 @@ class PasswordDialog:
         style.configure("Prompt.TEntry", fieldbackground=bg, foreground=fg, insertcolor=fg)
         frame = ttk.Frame(root, padding=20, style="Prompt.TFrame")
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="SSH login password", style="Prompt.TLabel").pack(anchor="w")
+        ttk.Label(frame, text="Pi password from Raspberry Pi Imager", style="Prompt.TLabel").pack(anchor="w")
         ttk.Label(frame, text=presentation_text(purpose, device) + "\nNot saved · one attempt · 60-second limit.",
                   style="Prompt.TLabel", wraplength=300).pack(anchor="w", pady=(6, 12))
         self.entry = ttk.Entry(frame, show="•", width=30, style="Prompt.TEntry",

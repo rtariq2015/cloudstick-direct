@@ -103,7 +103,7 @@ def local_status(port, path):
 mount = command(['/usr/bin/findmnt', '-n', '-o', 'FSTYPE,OPTIONS', '--mountpoint', '/mnt/cloudstick_ro']).split()
 readonly_usb = None if not mount else mount[0] == 'vfat' and len(mount) == 2 and 'ro' in mount[1].split(',')
 tailscale = 'unavailable'
-public_origin = ''
+public_origin = private_origin = ''
 try:
     value = json.loads(command(['/usr/bin/tailscale', 'status', '--json', '--peers=false']))
     state = value.get('BackendState')
@@ -115,8 +115,11 @@ try:
         endpoint = hostname + ':443'
         if (route.get('TCP') == {'443': {'HTTPS': True}}
                 and route.get('Web') == {endpoint: {'Handlers': {'/': {'Proxy': 'http://127.0.0.1:8091'}}}}
-                and route.get('AllowFunnel') == {endpoint: True}):
-            public_origin = 'https://' + hostname
+                and set(route) <= {'TCP', 'Web', 'AllowFunnel'}):
+            if route.get('AllowFunnel') == {endpoint: True}:
+                public_origin = 'https://' + hostname
+            elif 'AllowFunnel' not in route or route['AllowFunnel'] in ({}, {endpoint: False}):
+                private_origin = 'https://' + hostname
 except (ValueError, TypeError, AttributeError):
     pass
 version = command(['/usr/bin/dpkg-query', '-W', '-f=${Version}', 'cloudstick-installer'])
@@ -126,7 +129,7 @@ receipt_state = installation_receipt(version)
 print(json.dumps({'system': result, 'website_http': local_status(8091, '/'),
                   'health_http': local_status(8092, '/health'), 'readonly_usb': readonly_usb,
                   'tailscale': tailscale, 'installer_version': version, 'public_origin': public_origin,
-                  'installation': receipt_state, 'first_boot': first_boot_status(receipt_state)}))
+                  'private_origin': private_origin, 'installation': receipt_state, 'first_boot': first_boot_status(receipt_state)}))
 '''
 
 FIELDS = {'system', 'website_http', 'health_http', 'readonly_usb', 'tailscale', 'installer_version', 'public_origin', 'installation'}
@@ -143,7 +146,7 @@ FIRST_BOOT = {
 
 
 def validate_report(data):
-    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {'first_boot'}):
+    if not isinstance(data, dict) or set(data) - {'first_boot', 'private_origin'} != FIELDS:
         raise ValueError('Invalid diagnostic response')
     system = system_monitor.validate_report(data['system'])
     for name in ('website_http', 'health_http'):
@@ -159,7 +162,10 @@ def validate_report(data):
     version = data['installer_version']
     if not isinstance(version, str) or (version and not re.fullmatch(r'[0-9][A-Za-z0-9.+:~\-]{0,63}', version)):
         raise ValueError('Invalid package version')
-    origin = data['public_origin']
+    private = data.get('private_origin', '')
+    if not isinstance(private, str) or (private and (data['public_origin'] != '' or data['tailscale'] != 'connected')):
+        raise ValueError('Invalid private website route')
+    origin = private or data['public_origin']
     if (not isinstance(origin, str) or len(origin) > 261 or (origin and not re.fullmatch(
             r'https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.ts\.net', origin))):
         raise ValueError('Invalid configured website address')

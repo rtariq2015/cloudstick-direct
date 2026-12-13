@@ -34,6 +34,8 @@ ERRORS = {
     'profile': 'The saved account cannot be matched safely. Keep its files and ask the device administrator for help.',
     'destination': 'The saved backup folder is invalid. Use up to eight folders of 1–64 letters, digits, hyphens or underscores each.',
     'folder': 'Use an empty, dedicated Filen folder. Check that you can open it in Filen.',
+    'usb-detach': 'The Pi could not confirm USB data is disconnected. Safely eject the drive and unplug the USB data cable. Keep power connected. If already unplugged, leave the files in place and check the device.',
+    'usb-source': 'The Pi could not confirm its protected USB files are ready. Leave USB data disconnected and check storage. Keep your original file.',
     'guard': 'Keep the CloudStick powered, safely eject and unplug USB data. Check that the device software and read-only USB storage are ready.',
     'version': 'This device has an unsupported Filen version. Check device software before signing in.',
     'attempt': 'An earlier change was recorded. Check the current settings. If still unfinished, ask the device administrator to review it.',
@@ -175,6 +177,7 @@ class Accounts(QObject):
 
         self.phase = 'idle'
         self.name = self.message = self.identity = self.destination = self.challenge = ''
+        self.website_time = None
         self.url = self.website = self.expected_site = self.result = self.action = ''
         self.admin_sent = False
         self.running_checked = self.repair_paused = self.change_requested = False
@@ -187,11 +190,12 @@ class Accounts(QObject):
 
     @Property('QVariantMap', notify=changed)
     def state(self):
+        site = self.current_website()
         return dict(checked=self.checked, backupState=self.backup_state if self.checked else '',
                     verified=self.verified, testKey=self.test_key, hasSample=bool(self.test_token),
                     writing=self.writing, sampleMessage=self.sample_message, phase=self.phase, device=self.name, route=self.mode, busy=self.busy, message=self.message,
-                    origin=self.expected_site if self.phase == 'public' else self.website, local=self.local, identity=self.identity, destination=self.destination,
-                    options=self.options, browser=bool(self.url), website=bool(self.website),
+                    origin=self.expected_site if self.phase == 'public' else site, local=self.local, identity=self.identity, destination=self.destination,
+                    options=self.options, browser=bool(self.url), website=bool(site),
                     result=self.result if self.phase == 'done' else '', action=self.action)
 
     def password_busy(self):
@@ -325,6 +329,10 @@ class Accounts(QObject):
     def receive(self, code, value):
         phase = self.phase
         if code == 'account-error':
+            if value == 'guard' and self.action == 'guide-sample':
+                self.fail('The Pi could not complete the backup check. Keep power connected and USB data unplugged. '
+                          'Check USB storage below. Your sample is saved for another check. No upload failure was confirmed.')
+                return
             self.fail(ERRORS[value])
             return
         if phase == 'starting' and code == 'administrator' and not self.admin_sent:
@@ -453,9 +461,15 @@ class Accounts(QObject):
                 self.message = 'Could not open your browser. Check your default browser and try opening it again.'
             self.changed.emit()
 
+    def current_website(self):
+        if (self.website_time is None or time.monotonic() - self.website_time >= 300
+                or self.manager.identity_issue or self.phase != 'done'):
+            return ''
+        return self.website
+
     @Slot(bool)
     def websiteAction(self, copy):
-        if self.phase == 'done' and self.website and self.same_device():
+        if self.current_website() and self.same_device():
             if copy:
                 QGuiApplication.clipboard().setText(self.website)
                 self.message = 'Website link copied.'
@@ -537,6 +551,7 @@ class Accounts(QObject):
                             self.message += ' Manager could not save this check for next time.'
                 if self.result == 'website':
                     self.website = self.expected_site
+                    self.website_time = time.monotonic()
                 self.changed.emit()
             else:
                 self.fail(ERRORS['unknown'])

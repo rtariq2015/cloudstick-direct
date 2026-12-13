@@ -210,7 +210,9 @@ def validate_identity(data):
     }
 
 
-def inspect_device(device, known_hosts=None, *, password_session=None, agent=None):
+def inspect_device(device, known_hosts=None, *, password_session=None, agent=None, agent_only=False):
+    if agent_only and (not agent or not known_hosts or password_session is not None):
+        raise ConnectionBlocked("A trusted agent and pinned identity are required")
     if password_session is None:
         arguments = ssh_arguments(device, known_hosts=known_hosts)
     else:
@@ -218,6 +220,8 @@ def inspect_device(device, known_hosts=None, *, password_session=None, agent=Non
         arguments = probe_arguments(device, known_hosts, password_session)
 
     try:
+        if agent_only:
+            arguments[1:1] = ["-o", "IdentityFile=none", "-o", "IdentityAgent=" + agent]
         command = arguments + [IDENTITY_COMMAND]
         if password_session is None:
             result = run_bounded_probe(command, timeout=25, output_limit=8192, agent=agent)

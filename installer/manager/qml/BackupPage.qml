@@ -8,6 +8,7 @@ ColumnLayout {
     id: root
     required property var shell
     required property var bridge
+    property bool guided: false
     required property var account
     readonly property var check: account.state
     readonly property bool needsRepair: ["failed", "failed-disabled", "stopped"].includes(check.backupState)
@@ -27,6 +28,8 @@ ColumnLayout {
     component Copy: Ui.Body { theme: root.theme }
     component Action: Ui.Button { theme: root.theme }
 
+    ColumnLayout {
+        visible: !root.guided; Layout.fillWidth: true; spacing: root.theme.gap
     Ui.PageHeader { theme: root.theme; title: "Cloud backup"; subtitle: "Back up files from the virtual USB drive to Filen." }
 
     Ui.Card {
@@ -106,11 +109,12 @@ ColumnLayout {
     Copy { Layout.fillWidth: true; text: "Active profiles keep their account and folder to protect backup history. Pause here before seeking help with a change of account or destination." }
     Copy { Layout.fillWidth: true; text: "Cloud access test · Safely eject and disconnect USB data first. Keep power connected. This checks the Filen account and folder without uploading." }
     Action { text: "Check cloud access"; enabled: root.canConfigure && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("cloud") }
+    }
     Copy { Layout.fillWidth: true; text: "USB backup test"; font.weight: Font.DemiBold; font.pixelSize: root.theme.sectionSize }
     Copy { Layout.fillWidth: true; text: "1. With automatic backup on, connect the designated test CloudStick to this computer using USB data. Choose its drive below. Manager will add one small text file. It may upload to Filen and will remain in both places." }
-    Action { text: root.check.hasSample ? "Write a new test file…" : "Choose USB drive and write sample…"; enabled: !!root.check.testKey && !root.check.busy && !root.check.writing; onClicked: { drive.deviceKey = root.check.testKey; drive.open() } }
+    Action { visible: !root.guided || !root.check.hasSample; text: root.check.hasSample ? "Write a new test file…" : "Choose USB drive and write sample…"; enabled: !!root.check.testKey && !root.check.busy && !root.check.writing; onClicked: { drive.deviceKey = root.check.testKey; drive.open() } }
     Copy { Layout.fillWidth: true; visible: !!root.check.sampleMessage; text: root.check.sampleMessage; color: root.theme.accent }
     Copy { Layout.fillWidth: true; text: "2. Safely eject and disconnect USB data. Keep power connected. Allow five minutes, then compare the original with the read-only USB source and a new download from Filen." }
-    Action { text: "Verify USB backup"; enabled: root.canConfigure && root.check.hasSample && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("sample") }
+    Action { objectName: "verifySample"; text: root.guided ? "Check the same test file" : "Verify USB backup"; enabled: root.canConfigure && root.check.hasSample && !root.check.busy && !root.check.writing; onClicked: root.shell.openAccountSetup("sample") }
     Copy { Layout.fillWidth: true; text: "Backup runs on the CloudStick independently of Manager and the website. Sample checks only verify the tested file." ; color: root.theme.muted }
 }

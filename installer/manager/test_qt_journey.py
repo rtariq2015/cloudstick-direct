@@ -1,0 +1,206 @@
+"""Preview 11. Actual QML, disposable registry and synthetic transports only."""
+import json
+import subprocess
+import unittest
+from unittest.mock import Mock, patch
+
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
+
+import discovery
+import qt_dashboard
+import sd_install
+import setup_diagnostics
+import test_qt_manager as base
+from qt_checklist import Checklist
+from ssh_auth import KEY, PASSWORD, PasswordSession
+from test_device_registry import synthetic_key
+from test_setup_diagnostics import fixture
+
+
+class JourneyTests(unittest.TestCase):
+    setUpClass = classmethod(base.QtManagerTests.setUpClass.__func__)
+    setUp = base.QtManagerTests.setUp
+    cleanup_window = base.QtManagerTests.cleanup_window
+    item = base.QtManagerTests.item
+    enroll = base.QtManagerTests.enroll
+    wait_job = base.QtManagerTests.wait_job
+
+    def activate(self, name):
+        button = self.item(name)
+        self.assertTrue(button.isVisible() and button.isEnabled(), name)
+        button.forceActiveFocus()
+        QTest.keyClick(self.window, Qt.Key_Space)
+        QTest.qWait(25)
+
+    def test_prepared_identity_selected_with_one_advertisement_and_checked_before_sign_in(self):
+        b = self.bridge
+        b.installation_controller.restore_pairing('a' * 64, synthetic_key())
+        b.installation_controller.restore_pairing('b' * 64)
+        self.assertFalse(b.installation_controller.card_identity)
+        b.installation_controller.restore_pairing('a' * 64)
+        self.window.setProperty('selectedPage', 'Installation')
+        self.window.setProperty('journey', 'find')
+        row = discovery.Candidate('stick.local', '192.0.2.5', 22, source='cloudstick')
+        with patch.object(discovery, 'discover', return_value=dict(status='COMPLETED', candidates=[row])):
+            self.activate('findPreparedDevice')
+            self.wait_job()
+        self.assertEqual(b.form['host'], row.address)
+        b.advanceEnrollment()
+        self.assertEqual(b.form['public_key'], synthetic_key())
+        with patch.object(PasswordSession, 'run') as login:
+            b.advanceEnrollment()
+            login.assert_not_called()
+            b.acknowledge(True)
+            reply = dict(hostname='Stick', architecture='aarch64', model='Raspberry Pi Zero 2 W')
+            login.return_value = subprocess.CompletedProcess([], 0, json.dumps(reply), '')
+            with patch('device_integration.read_enrollment_key') as scan:
+                b.advanceEnrollment()
+                self.wait_job()
+                scan.assert_not_called()
+            self.assertIn('StrictHostKeyChecking=yes', login.call_args.args[0])
+        self.assertEqual(b.name(), 'Stick')
+        self.assertEqual(self.window.property('journey'), 'check')
+        self.assertEqual(self.window.property('selectedPage'), 'Installation')
+
+    def test_saved_address_cannot_override_prepared_identity(self):
+        self.enroll(host='192.0.2.7')
+        b = self.bridge
+        b.openEnrollment()
+        b.prepared_key = synthetic_key(2)
+        b.setField('host', '192.0.2.7')
+        with patch.object(qt_dashboard, 'check_enrollment') as sign_in:
+            b.advanceEnrollment()
+            sign_in.assert_not_called()
+        self.assertIn('different saved', b.feedback)
+        self.assertEqual(self.registry.get('Synthetic')['public_key'], synthetic_key())
+
+    def test_keyboard_journey_and_saved_progress_never_authorize_actions(self):
+        self.enroll()
+        self.window.resize(720, 600)
+        self.window.setProperty('selectedPage', 'Home')
+        self.activate('continueSetup')
+        result = setup_diagnostics.validate_report(dict(fixture(), first_boot='locally-installed'))
+        with patch.object(self.bridge.routes, 'inspect', return_value=result):
+            self.activate('journeyCheck')
+            self.wait_job()
+        with patch.object(self.bridge.accounts, 'start') as start:
+            self.activate('journeyContinue')
+            for stage in ['remote', 'public', 'filen']:
+                self.assertEqual(self.window.property('journey'), stage)
+                self.assertEqual(Checklist(self.bridge).state['step'], stage)
+                self.bridge.setAppearance('Dark')
+                self.activate('journeyNext')
+            start.assert_not_called()
+        self.assertEqual(self.window.property('journey'), 'finish')
+        self.assertEqual(self.window.property('selectedPage'), 'Installation')
+        self.assertIn('No public link', self.item('summaryWebsite').property('text'))
+        self.assertGreater(self.item('overviewScroll').property('contentHeight'), 550)
+        self.bridge.selectDevice('')
+        self.assertEqual(self.window.property('selectedPage'), 'Home')
+
+    def test_monitor_requires_choice_key_idle_and_stops_after_two_misses(self):
+        self.enroll()
+        b = self.bridge
+        c = b.checklist
+        with patch.object(b, 'check') as check:
+            c.tick(False)
+            b.setAuthentication(PASSWORD)
+            c.watch(True)
+            check.assert_not_called()
+            self.assertFalse(c.state['watch'])
+            b.setAuthentication(KEY)
+            b.busy = True
+            c.watch(True)
+            check.assert_not_called()
+            b.busy = False
+            c.tick(False)
+            c.tick(False)
+            check.assert_called_once_with('monitoring')
+            c.last_probe -= 61
+            c.tick(True)
+            check.assert_called_once()
+            c.tick(False)
+            self.assertTrue(Checklist(b).state['paused'])
+            c.last_probe -= 61
+            c.tick(False)
+            self.assertEqual(check.call_count, 2)
+            c.observe('connection', 'CONNECTED', 'test time')
+            self.assertTrue(c.state['recent'])
+            self.assertFalse(c.state['paused'])
+            b.deliver('monitoring', b.name(), 'local', {'status': 'HOST_IDENTITY_REJECTED'})
+            c.tick(False)
+            self.assertEqual(check.call_count, 2)
+        self.enroll('Other', 2, host='another.invalid')
+        self.assertFalse(c.state['watch'])
+        self.assertFalse(c.state['seen'])
+
+    def test_private_website_is_separate_from_public_and_expires(self):
+        self.enroll()
+        b = self.bridge
+        origin = 'https://test.fixture.ts.net'
+        data = dict(fixture(), private_origin=origin)
+        report = setup_diagnostics.validate_report(data)
+        self.assertNotIn(origin, str(setup_diagnostics.support_document(report, '2026-12-12 13:00:00 UTC')))
+        b.deliver('diagnostics', b.name(), 'local', report)
+        self.assertFalse(b.state['configuredWebsite'])
+        with patch.object(qt_dashboard.QGuiApplication, 'clipboard') as clipboard:
+            b.useWebsite(True, True)
+            clipboard.return_value.setText.assert_called_once_with(origin)
+            b.site_time -= 301
+            b.useWebsite(True, True)
+            self.assertFalse(b.state['privateWebsite'])
+            clipboard.return_value.setText.assert_called_once()
+        for bad in (dict(data, public_origin=origin), dict(data, private_origin=origin + '/?token=secret'),
+                    dict(data, tailscale='not-connected')):
+            with self.assertRaises(ValueError):
+                setup_diagnostics.validate_report(bad)
+
+    def test_card_identity_is_optional_and_reads_only_public_file(self):
+        root = Mock()
+        root.read.return_value = ((synthetic_key() + ' test comment\n').encode(), None)
+        self.assertEqual(sd_install.card_public_identity(root), synthetic_key())
+        root.read.assert_called_once_with('etc/ssh/ssh_host_ed25519_key.pub', 512)
+        root.read.side_effect = sd_install.SDRejected('Required parent absent')
+        self.assertEqual(sd_install.card_public_identity(root), '')
+
+    def test_key_preference_changes_only_after_verified_pinned_agent_login(self):
+        self.enroll()
+        b = self.bridge
+        b.setAuthentication(PASSWORD)
+        b.service_agent_resolver = Mock(return_value=('/synthetic/agent', 1))
+        reply = dict(hostname='Stick', architecture='aarch64', model='Raspberry Pi Zero 2 W')
+        with patch('ssh_connection.run_bounded_probe') as probe:
+            probe.return_value = subprocess.CompletedProcess([], 1, '', 'Permission denied')
+            b.trySavedKey()
+            self.wait_job()
+            self.assertEqual(b.authentication, PASSWORD)
+            probe.return_value = subprocess.CompletedProcess([], 0, json.dumps(reply), '')
+            b.trySavedKey()
+            self.wait_job()
+            argv = probe.call_args.args[0]
+            for arg in ('BatchMode=yes', 'StrictHostKeyChecking=yes', 'IdentityFile=none',
+                        'IdentityAgent=/synthetic/agent'):
+                self.assertIn(arg, argv)
+            self.assertEqual(b.authentication, KEY)
+            self.assertEqual(b.registry.connection_preferences()[2], KEY)
+
+    def test_name_from_card_is_only_a_hint_and_uses_same_prepared_key(self):
+        b = self.bridge
+        root = Mock()
+        root.read.return_value = (b'Stick-Test\n', None)
+        hint = sd_install.card_network_name(root)
+        self.assertEqual(hint, 'stick-test.local')
+        root.read.return_value = (b'unsafe.example.invalid', None)
+        self.assertFalse(sd_install.card_network_name(root))
+        b.installation_controller.restore_pairing('c' * 64, synthetic_key(), hint)
+        b.installation_controller.restore_pairing('c' * 64)
+        other = discovery.Candidate('other.local', '192.0.2.5', 22, source='cloudstick')
+        with patch.object(discovery, 'discover', return_value=dict(status='COMPLETED', candidates=[other])):
+            b.findForSetup()
+            self.wait_job()
+        self.assertEqual(b.form['host'], hint)
+        b.advanceEnrollment()
+        self.assertEqual(b.form['public_key'], synthetic_key())
+        self.assertFalse(b.form['acknowledged'])
+        self.assertEqual(b.registry.names(), [])

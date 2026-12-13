@@ -98,6 +98,27 @@ class JourneyTests(unittest.TestCase):
         self.activate = self.enterContext(patch.object(gui.activation, 'activate_filen_backup',
             side_effect=lambda **kw: kw['graphical_review'](self.dest)))
 
+    def test_usb_guards_stop_before_service_or_cloud_and_send_only_fixed_reason(self):
+        from account_events import event, parse
+        for detached, source, reason in [(RuntimeError("private"), None, "usb-detach"),
+                                         (None, OSError("private"), "usb-source")]:
+            with (patch.object(gui.activation, "verify_usb_source", side_effect=source) as check,
+                  patch.object(gui, "require_context") as context):
+                def verify():
+                    def detach():
+                        if detached:
+                            raise detached
+                    gui.activation.verify_backup_storage({"detached": detach})
+
+                context.side_effect = verify
+                with self.assertRaises(SystemExit):
+                    gui.setup(lambda: gui.check_backup(sample=True))
+                self.assertEqual(check.call_count, int(detached is None))
+                self.send.assert_called_with("account-error", reason)
+                self.assertEqual(parse(event("account-error", reason)), ("account-error", reason))
+                self.config.assert_not_called()
+                self.probe.assert_not_called()
+
     def test_destination_plan_service_wire_and_existing_backup(self):
         from account_events import event, parse, LINE_LIMIT
         import sys

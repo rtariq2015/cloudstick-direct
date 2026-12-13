@@ -25,7 +25,7 @@ CODES = {
     "filen-paused": re.compile("checked"),
     "filen-running": re.compile("checked"),
     "filen-result": re.compile("running|paused"),
-    "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|destination|guard|version|attempt|starting|service|changed|unknown|pending|expired|offline"),
+    "account-error": re.compile("prompt|rejected|network|timeout|input|profile|folder|destination|guard|usb-detach|usb-source|version|attempt|starting|service|changed|unknown|pending|expired|offline"),
     "private-verified": re.compile("online"),
     "website-verified": re.compile(ORIGIN),
     "administrator": CHALLENGE,

@@ -1,6 +1,6 @@
 """Qt presentation for explicitly invoked Manager operations.
 
-The queue timer delivers local worker results only; it never schedules probes.
+The queue timer only delivers results. Optional quiet checks use the setup controller.
 No credential value enters this module or QML. PasswordSession owns ASKPASS.
 """
 import hashlib
@@ -8,6 +8,7 @@ import json
 import os
 import queue
 import sys
+import time
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
@@ -77,6 +78,7 @@ class ManagerBridge(QObject):
         self.website_restarting = False
         self.website_result = ""
         self.diagnostics = None
+        self.site_time = None
         self.diagnostic_receipt = ""
         self.last_tests = {}
         self.private_tests = {}
@@ -95,6 +97,7 @@ class ManagerBridge(QObject):
         self.form = dict(FORM_DEFAULTS)
         self.enrollment_auth = PASSWORD
         self.enrollment_connecting = False
+        self.prepared_key = ""
         self.feedback = ""
         self.preview = "Derived fingerprint: unavailable"
         self.candidates = []
@@ -159,12 +162,12 @@ class ManagerBridge(QObject):
                     diagnosticReceipt=self.diagnostic_receipt,
                     canExportDiagnostics=bool(self.diagnostics) and not self.busy,
                     diagnosticVersion=(self.diagnostics or {}).get('installer_version', ''),
-                    configuredWebsite=(self.diagnostics or {}).get('public_origin', ''),
+                    configuredWebsite=self.site("public_origin"), privateWebsite=self.site("private_origin"),
                     serviceColors=dict(active=theme["success"], inactive=theme["muted"],
                                        failed=theme["danger"], transition=theme["transition"],
                                        **{"not-installed": theme["warning"]},
                                        masked=theme["purple"], unknown=theme["muted"]),
-                    wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
+                    preparedPairing=bool(self.prepared_key), wizard=self.wizard, step=self.step, form=self.form, feedback=self.feedback,
                     preview=self.preview,
                     enrollmentAuth=self.enrollment_auth, enrollmentConnecting=self.enrollment_connecting,
                     discovering=self.discovering,
@@ -203,6 +206,7 @@ class ManagerBridge(QObject):
         self.report = None
         self.report_receipt = ""
         self.diagnostics = None
+        self.site_time = None
         self.diagnostic_receipt = ""
         self.status = "Selection changed. Refresh for a new reading."
         self.result = "Selection changed. Start an explicit check for a new result."
@@ -316,6 +320,38 @@ class ManagerBridge(QObject):
             self.mode = mode
             self.invalidate()
             self.save_preferences()
+
+    @Slot()
+    def trySavedKey(self):
+        """Only remember key mode after an explicit check against the saved identity."""
+        if (self.busy or self.closed or self.wizard or self.identity_issue or not self.context
+                or self.authentication != PASSWORD or self.update_controller.operationsBlocked
+                or self.update_controller.operation_active() or not self.context_matches(self.context)):
+            return
+        context, epoch = self.context, self.selection_epoch
+        self.status = "Checking whether this computer already has a sign-in key for this Pi…"
+
+        def work():
+            if self.service_agent_resolver is None:
+                return {}
+            agent, _ = self.service_agent_resolver()
+
+            def probe(device, known_hosts):
+                return inspect_device(device, known_hosts, agent=agent, agent_only=True)
+
+            return self.routes.inspect(context[0], probe, mode=context[1])
+
+        def complete(report):
+            if report.get("status") == "CONNECTED" and report.get("connected") is True:
+                self.setAuthentication(KEY)
+                self.deliver("connection", context[0], context[1], report)
+                self.status = "Sign-in key verified. Manager can reuse it while it is available."
+            elif report.get("status") == "HOST_IDENTITY_REJECTED":
+                self.deliver("connection", context[0], context[1], report)
+            else:
+                self.status = "No working sign-in key found. Continue with your Pi password."
+
+        self.jobs.start(work, complete, lambda: self.selection_epoch == epoch and self.context_matches(context))
 
     @Slot(str)
     def setAuthentication(self, authentication):
@@ -432,6 +468,10 @@ class ManagerBridge(QObject):
         self.status = f"Checking {name} · {mode}. No remote changes requested."
         self.result = self.status
         if kind == "diagnostics":
+            if hasattr(self, "accounts"):
+                self.accounts.website_time = None
+                self.accounts.changed.emit()
+            self.site_time = None
             self.diagnostics = None
             self.diagnostic_receipt = ""
         if kind == "monitoring":
@@ -453,7 +493,15 @@ class ManagerBridge(QObject):
         observed = report.get("connection_route", "Unavailable")
         when = receipt()
         status = report.get("status")
+        if hasattr(self, "checklist"):
+            self.checklist.observe(kind, status if status != "CONNECTED" or report.get("connected") is True
+                                   else "UNCONFIRMED", when)
         if kind in ("monitoring", "diagnostics", "connection"):
+            if status not in ("MONITORING_COMPLETE", "DIAGNOSTICS_COMPLETE", "CONNECTED"):
+                self.site_time = None
+                if hasattr(self, "accounts"):
+                    self.accounts.website_time = None
+                    self.accounts.changed.emit()
             self.identity_issue = status == "HOST_IDENTITY_REJECTED"
             if self.identity_issue:
                 self.report = self.diagnostics = None
@@ -474,6 +522,7 @@ class ManagerBridge(QObject):
                 lines.append("Last-read values, not live. View services on Overview.")
         elif kind == "diagnostics":
             self.diagnostic_revision += 1
+            self.site_time = time.monotonic()
             self.diagnostics = report if report.get('status') == 'DIAGNOSTICS_COMPLETE' else None
             self.diagnostic_receipt = when if self.diagnostics else ''
             if self.diagnostics:
@@ -537,17 +586,31 @@ class ManagerBridge(QObject):
         self.changed.emit()
         return True
 
+    def site(self, field):
+        if (self.site_time is None or time.monotonic() - self.site_time >= 300
+                or self.identity_issue or not self.diagnostics or self.diagnostics.get("website_http") != 401):
+            return ""
+        return self.diagnostics.get(field, "")
+
+    @Slot(bool, bool)
+    def useWebsite(self, private, copy):
+        url = self.site("private_origin" if private else "public_origin")
+        if not url or not self.context or self.busy or not self.context_matches(self.context):
+            self.status = "Check website settings again to refresh the address."
+        elif copy:
+            QGuiApplication.clipboard().setText(url)
+            self.status = "Website link copied."
+        elif not QDesktopServices.openUrl(QUrl(url)):
+            self.status = "Could not open a browser. Copy the link instead."
+        self.changed.emit()
+
     @Slot()
     def copyConfiguredWebsite(self):
-        if self.context and self.diagnostics and self.diagnostics.get('public_origin') and not self.busy and self.context_matches(self.context):
-            QGuiApplication.clipboard().setText(self.diagnostics['public_origin'])
-            self.status = 'Website link copied.'
-            self.changed.emit()
+        self.useWebsite(False, True)
 
     @Slot()
     def openConfiguredWebsite(self):
-        if self.context and self.diagnostics and self.diagnostics.get('public_origin') and not self.busy and self.context_matches(self.context):
-            QDesktopServices.openUrl(QUrl(self.diagnostics['public_origin']))
+        self.useWebsite(False, False)
 
     @Slot(str)
     def savePrivateAddress(self, address):
@@ -566,11 +629,22 @@ class ManagerBridge(QObject):
         self.changed.emit()
 
     @Slot()
+    def findForSetup(self):
+        if self.busy or self.closed or self.wizard or self.update_controller.operationsBlocked:
+            return
+        self.openEnrollment()
+        self.prepared_key = getattr(self.installation_controller, "card_identity", "")
+        if self.prepared_key:
+            self.form["host"] = self.installation_controller.network_hint
+        self.discover()
+
+    @Slot()
     def openEnrollment(self):
         if self.busy or self.closed:
             return
         self.wizard_epoch += 1
         self.wizard = True
+        self.prepared_key = ""
         self.form = dict(FORM_DEFAULTS)
         self.enrollment_auth = PASSWORD
         self.step = 0
@@ -587,6 +661,7 @@ class ManagerBridge(QObject):
         self.discovering = False
         self.candidates = []
         self.wizard = False
+        self.prepared_key = ""
         self.wizard_epoch += 1
         self.changed.emit()
 
@@ -608,7 +683,7 @@ class ManagerBridge(QObject):
 
     @Slot(QUrl)
     def importPairing(self, url):
-        if not self.wizard or self.busy or self.step != 1 or not url.isLocalFile() or url.host():
+        if self.prepared_key or not self.wizard or self.busy or self.step != 1 or not url.isLocalFile() or url.host():
             return
         epoch = self.wizard_epoch
         self.form.update(expected="", public_key="", acknowledged=False)
@@ -657,7 +732,11 @@ class ManagerBridge(QObject):
                 *(self.form[k] for k in ("name", "host", "username", "port", "tailscale"))
             )
             existing = self.routes.find_enrollment(connection.device, connection.tailscale)
-            if self.step == 0 and not existing:
+            if self.prepared_key:
+                if existing and existing[0]["public_key"] != self.prepared_key:
+                    raise FormError("That address belongs to a different saved CloudStick. Check the device before continuing.")
+                self.form.update(public_key=self.prepared_key, expected=fingerprint(self.prepared_key))
+            if self.step == 0 and (not existing or self.prepared_key):
                 self.step = 1
                 self.feedback = ""
                 self.changed.emit()
@@ -720,10 +799,12 @@ class ManagerBridge(QObject):
         self.save_preferences()
         self.deliver("connection", name, connection.route, report)
         self.closeEnrollment()
+        if hasattr(self, "checklist"):
+            self.checklist.paired.emit()
 
     @Slot()
     def saveEnrollmentOffline(self):
-        if not self.wizard or self.busy or self.step != 1:
+        if self.prepared_key or not self.wizard or self.busy or self.step != 1:
             return
         update = getattr(self, "update_controller", None)
         if update is not None and (update.state["installing"] or update.state["recovery"]):
@@ -793,6 +874,19 @@ class ManagerBridge(QObject):
 
     def discovery_result(self, report):
         self.candidates = report.get("candidates", []) if report.get("status") == "COMPLETED" else []
+        if self.prepared_key:
+            hint = self.form["host"]
+            matches = [i for i, c in enumerate(self.candidates) if c.source == "cloudstick"
+                       and (not hint or c.hostname == hint)]
+            if len(matches) == 1:
+                self.useCandidate(matches[0])
+                self.feedback = "Found a possible CloudStick. Continue to check it against the card you prepared."
+                self.changed.emit()
+                return
+            if hint and hint == self.installation_controller.network_hint:
+                self.feedback = "The card supplied a local name. You can check this address even if the search missed the Pi."
+                self.changed.emit()
+                return
         if report.get("status") == "COMPLETED":
             self.feedback = ("Choose a device or enter an address. Its identity still needs verification."
                              if self.candidates else "No matches. The device may still be online. Check for guest network isolation or enter its address.")
@@ -862,6 +956,7 @@ class ManagerBridge(QObject):
             self.update_controller.close()
         self.cancel_password()
         self.wizard = False
+        self.prepared_key = ""
         self.wizard_epoch += 1
         self.timer.stop()
 

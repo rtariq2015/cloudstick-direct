@@ -490,7 +490,8 @@ class QtManagerTests(unittest.TestCase):
             QTest.qWait(40)
             image = self.window.grabWindow()
             self.assertFalse(image.isNull())
-            scale = image.devicePixelRatio()
+            # Offscreen software grabs may report DPR 1 even at 150% scaling.
+            scale = image.width() / self.window.width()
             background = self.window.property("surface")
             observed = []
             for row, (raw, label, token) in zip(self.bridge.snapshot()["services"], expected):

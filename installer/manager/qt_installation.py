@@ -363,9 +363,31 @@ class InstallationController(QObject):
         self.previous_write = ""
         self.prior_records = []
         self.prior_bytes = self.claim_bytes = None
+        self.card_identity = self.network_hint = ""
         self.load_card_history()
+        if self.previous_write == "prepared-offline":
+            self.restore_pairing(self.prior_records[-1]["plan_digest"])
         self.device_context = self.current_device_context()
         self.manager.changed.connect(self.deviceContextChanged)
+
+    def restore_pairing(self, digest, supplied=None, hint=""):
+        from device_registry import EnrollmentBlocked, validate_public_key
+        from qt_preferences import PrivateSettings
+        self.card_identity = self.network_hint = ""
+        prefs = PrivateSettings(self.manager.registry.directory / "setup-progress.ini")
+        path = "prepared/" + digest
+        try:
+            key = validate_public_key(supplied if isinstance(supplied, str) else prefs.value(path, "", type=str))
+        except (EnrollmentBlocked, ValueError, OSError):
+            return
+        if supplied is None:
+            hint = prefs.value(path + "-address", "", type=str)
+        if isinstance(hint, str) and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.local", hint):
+            self.network_hint = hint
+        if supplied is not None:
+            prefs.setValue(path, key)
+            prefs.setValue(path + "-address", self.network_hint)
+        self.card_identity = key
 
     def load_card_history(self):
         if not os.path.lexists(self.write_record):
@@ -407,6 +429,7 @@ class InstallationController(QObject):
         self.cards, self.target, self.inspection = [], None, None
         self.invalidate(release=True)
         self.invalidate_sd(clear_credentials=True)
+        self.card_identity = self.network_hint = ""
         self.message = "Previous record kept. Choose setup files for a different card."
         self.changed.emit()
 
@@ -1173,6 +1196,8 @@ class InstallationController(QObject):
             try:
                 if self.apply_claimed:
                     self.retain_write_state(self.sd_phase)
+                    if self.sd_phase == "prepared-offline":
+                        self.restore_pairing(self.apply_digest, value.get("pairing", ""), value.get("network_hint", ""))
             except (OSError, AttributeError):
                 self.sd_phase = "outcome-unknown"
                 self.message = "Cannot retain the final write state. Do not retry or eject here. Preserve existing evidence and obtain reviewed recovery guidance."

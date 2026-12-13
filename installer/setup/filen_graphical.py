@@ -458,6 +458,10 @@ def setup(operation=journey):
         code = str(exc) if CODES['account-error'].fullmatch(str(exc)) else 'unknown'
     except InvalidDestination:
         code = 'destination'
+    except activation.UsbAttached:
+        code = 'usb-detach'
+    except activation.UsbSourceUnavailable:
+        code = 'usb-source'
     except FilenInstallationBlocked:
         code = 'version'
     except FileExistsError:

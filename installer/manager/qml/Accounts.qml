@@ -6,6 +6,7 @@ import "ui" as Ui
 ColumnLayout {
     id: root
     required property var shell
+    property bool guided: false
     required property var controller
     required property var bridge
     readonly property var theme: shell.designTheme
@@ -59,6 +60,7 @@ ColumnLayout {
     component Copy: Ui.Body { theme: root.theme; Layout.fillWidth: true; wrapMode: Text.Wrap }
     component Action: Ui.Button { theme: root.theme }
     Ui.PageHeader {
+        visible: !root.guided
         theme: root.theme
         title: view.busy && view.action === "guide-filen" ? "Set up cloud backup" : "Account setup"
         subtitle: view.busy ? view.device + (view.route ? (view.route === "tailscale" ? " · Tailscale" : " · Local") : "") : device || "Choose a CloudStick to continue."
@@ -137,7 +139,7 @@ ColumnLayout {
         Action { visible: view.website; text: "Open website"; emphasis: true; onClicked: root.controller.websiteAction(false) }
         Action { visible: view.website; text: "Copy link"; onClicked: root.controller.websiteAction(true) }
         Action {
-            visible: view.result === "private"
+            visible: !root.guided && view.result === "private"
             text: root.bridge.state.privateAddress ? "Check private connection" : "Set up private address"
             onClicked: {
                 if (root.bridge.state.privateAddress) root.shell.checkAccountDevice(device, "tailscale", root.bridge.state.authentication)
@@ -146,12 +148,12 @@ ColumnLayout {
         }
     }
     Action {
-        visible: !!view.checked
+        visible: !root.guided && !!view.checked
         text: view.result === "running" ? "Check a USB backup" : "View backup status"
         onClicked: root.shell.selectedPage = "Backup"
     }
     ColumnLayout {
-        visible: !view.busy && !!device
+        visible: !root.guided && !view.busy && !!device
         Layout.fillWidth: true
         spacing: root.theme.gap
         Copy { text: "Before you start, safely eject the USB drive and unplug the USB data cable. Keep the CloudStick powered separately and connected to the network. Use a prepared test device and sample files only." }

@@ -194,7 +194,7 @@ Rectangle {
                     spacing: 10
                     Copy { text: "Manager saved a record of a previous card write. Review the record before touching the card."; color: root.style.muted }
                     Action { objectName: "reviewPreviousInstallation"; text: "Review previous installation"; emphasis: true; onClicked: previousInstall.open() }
-                    Action { objectName: "resumeLockedPi"; text: "Check my Pi"; onClicked: root.finishOnPi() }
+                    Action { objectName: "resumeLockedPi"; visible: root.view.sd.previousWrite === "prepared-offline"; text: "Continue setup"; onClicked: root.finishOnPi() }
                 }
             }
             Copy { visible: root.view.step === 0 && root.advancedPackage; text: "Installation method"; font.bold: true }
@@ -257,7 +257,7 @@ Rectangle {
                 }
             Action {
                 objectName: "installResumeOnPi"
-                visible: root.view.step === 0
+                visible: root.view.step === 0 && !root.view.sd.locked
                 text: root.view.sd.locked ? "The Pi is already running · Check my Pi" : "Card already prepared? Check my Pi"
                 enabled: !root.view.busy && root.view.sd.phase !== "applying" && root.view.sd.ejectStatus !== "ejecting"
                 onClicked: root.finishOnPi()
@@ -605,7 +605,7 @@ Rectangle {
                     onClicked: root.showSdSection(2)
                 }
                 Action { objectName: "sdBuildPlan"; text: "Check preparation plan"; emphasis: !root.view.sd.planReady; visible: root.sdMethod && root.view.step > 0 && root.sdSection === 2 && !root.view.sd.locked && !root.view.sd.planReady; enabled: root.view.sd.canPlan; onClicked: root.controller.buildSdPlan() }
-                Action { objectName: "sdFilenAfterBoot"; text: "Check my Pi"; emphasis: true
+                Action { objectName: "sdFilenAfterBoot"; text: "Continue to startup"; emphasis: true
                     visible: root.view.sd.phase === "prepared-offline" && root.view.sd.ejectStatus === "ejected"
                     enabled: root.view.sd.ejectStatus === "ejected"
                     onClicked: root.finishOnPi() }
@@ -669,7 +669,7 @@ Rectangle {
         footer: RowLayout {
             Item { Layout.fillWidth: true }
             Action { text: "Close"; onClicked: previousInstall.close() }
-            Action { text: "Check my Pi"; emphasis: true; onClicked: { previousInstall.close(); root.finishOnPi() } }
+            Action { visible: root.view.sd.previousWrite === "prepared-offline"; text: "Check my Pi"; emphasis: true; onClicked: { previousInstall.close(); root.finishOnPi() } }
         }
     }
 }
