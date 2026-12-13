@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
+
+Zorin Software upgraded Preview 9 to Preview 10 once at 2026-12-13T12:49:20Z. All 238 installed files and both saved profiles verified. The installed Manager accepted the matching fresh setup folder on the regular desktop and reached Find SD cards. Card discovery was not started by the coordinator.
+
+The installed cloudstick-installer_0.7.0~rc10_amd64.deb has archive SHA-256 e9e44d797ffaee7b4c3d374894f4d440deb0bcacb3c00c075d179b259e184c3a and source 8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5. PackageKit reported a successful local installation. The installed version, inventory, hashes, permissions, recovery directories and saved profiles were checked. The previous card record remained byte-for-byte identical after folder selection.
+
+dpkg --audit, dpkg -V cloudstick-installer and cloudstick-manager --check-runtime passed. The graphical picker opened the matching local folder. The running Manager displayed the verification result and enabled Find SD cards at step 2. The earlier 71 isolated passes remain separate. No application code changed.
+
+Draft #12 showed no checks or formal reviews at c4ba11f. CodeRabbit previously skipped the draft. Pullfrog was not invoked. The independent review accepted b7b66f3..8ffcbc2 for the application change. This report does not extend that review to hardware. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
 
 Preview 9 blocked a fresh setup when the profile contained a successful card preparation. Preview 10 adds Set up another card after explicit confirmation that the earlier card is safely separate. Opening the new workflow preserves the previous record. New card inspection and both approvals are still required. Preview 9 remains installed.

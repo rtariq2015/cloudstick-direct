@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
+
+The upgrade used an existing Zorin desktop. The previous review and new setup screens were observed, but the intervening confirmation clicks were not observed. The isolated UI test covers those controls. New setup is hard to find under previous installation review. Proposed only: show Set up a new Pi and Check an existing Pi on entry while keeping uncertain preparations locked. Clean installation, production updating, media preparation, first boot and account flows remain unqualified.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
 
 Preview 10 is a local candidate. The regular desktop upgrade and previous-record workflow still need approval and observation. A receipt cannot prove physical card identity after remount. Confirm separation and use the protected inspection. History stops at 128 records. The 20 declared dependencies had local package candidates. Three may need downloading on a clean guest. Clean desktop, production updater, actual media, Pi boot and account workflows remain unqualified. Ruff reported 52 findings against 42 earlier, with ten additional dictionary style hints. Bandit retained four prior findings.

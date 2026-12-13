@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
+
+Stop at Find SD cards. A separate read-only authorization is needed to identify and inspect the designated test card again. Preserve the original card. Keep card writes and native boot separate.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:41:57Z — Preview 10 · prepare another card after a completed setup
 
 Obtain separate approval for one graphical Preview 9 to Preview 10 laptop upgrade, preserving profiles and recovery evidence. Verify the installed files and choose the matching setup folder. Stop at Find SD cards. Media verification, write and first boot remain separate.
