@@ -1,5 +1,23 @@
 # Project changelog
 
+## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
+
+Home now shows six timestamped results from one read-only request. Backup, Overview and Diagnostics reuse that reading. Six everyday navigation entries remain. Advanced tools holds the detailed pages and an Updates shortcut. Settings also opens Updates.
+
+The actual Qt controls with a synthetic transport dispatched one request across Home and the detailed views. Cancellation discards late replies. A failed sign-in clears the previous reading. Identity rejection shows Review device even with More options closed. The Pi health fix from Preview 12 is included.
+
+109 distinct tests passed on the final candidate. The 70 interface and account cases used offscreen Qt at 150% with keyboard, small windows and both themes. The combined run emitted existing Qt style initialization warnings. Another 39 covered product pairing, the fresh kit, software updates and recovery. Offline browser smoke passed at two sizes. No new Ruff or Bandit findings.
+
+Ran python -B -m unittest with test_qt_journey, test_qt_fluent, test_qt_manager and test_qt_accounts. Package cases used test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair, test_qt_product_flow and test_qt_updates.
+
+Unpublished cloudstick-installer_0.7.0~rc13_amd64.deb from 65b1a0069676a52ce87a9de935316c17a3bae716, 464000 bytes, SHA256 7235d6a33feedbb168cad19dc97f8f84f294bc28f2d02bc46efc1b0a0610dc64. Companion cloudstick-installer_0.7.0~rc13_all.deb SHA256 3ce15465099c55fd38423998c9def52de69875a7912749d2bc51afde94fe4c26. Archive and simulated installed inventory verified 241 files. Eight files differ from Preview 11, with the 47-file Pi payload unchanged. The desktop upgrade simulation added no packages. Private update verification correctly rejected a non-private build output during preparation and passed on the protected copy.
+
+Read-only review of f3bdcf9..9587a92 questioned the identity warning. A rendered test confirmed the existing recovery action. The wording and test were strengthened. Focused follow-up on 9587a92..65b1a00 accepted the change. Draft #12 had no checks or formal reviews at 65b1a00. No CodeRabbit or Pullfrog approval inferred.
+
+Preview 11 remains installed. No new live device or account action.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
 
 Manager now requests the built-in health report instead of opening a USB file named health. Only a successful, bounded JSON reply with the expected integer readings passes. Website password protection, backup activity and file integrity remain separate checks.

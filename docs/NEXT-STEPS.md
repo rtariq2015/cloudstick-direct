@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T16:44:53Z — Preview 13 · one device check on Home
+
+With separate owner approval, preserve the profiles and prior package, upgrade Preview 11 directly to the verified Preview 13 desktop build and run one read-only Home check. Verify the native password window and compare the timestamp across views.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
 
 After desktop approval, back up both profiles, upgrade the laptop with the verified package and confirm the result using one read-only Manager diagnostics check. Keep the previous package for recovery.
