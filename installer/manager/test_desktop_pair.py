@@ -113,6 +113,7 @@ class DesktopPairTests(unittest.TestCase):
                 control.write_text(altered)
                 if altered == original:
                     (control.parent / 'postinst').write_text('forbidden')
+                    (control.parent / 'postinst').chmod(0o755)
                 changed = directory / 'changed.deb'
                 subprocess.run(['/usr/bin/dpkg-deb', '--root-owner-group', '-Zxz', '-b', tree, changed],
                                check=True, capture_output=True)
