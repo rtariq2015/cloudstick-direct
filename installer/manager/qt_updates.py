@@ -266,10 +266,12 @@ class UpdateController(QObject):
         selected = json.loads(json.dumps(self.staged))
         installed = self.installed
         def work():
-            candidate = selected['product']['manager']
+            key = desktop_update.laptop_component(selected['product'])
+            candidate = selected['product'][key]
             if self.version_reader() != installed or not self.compare(candidate['version'], installed):
                 raise RuntimeError('Downgrade or changed installed version')
-            expected = desktop_update.verify_download(selected['manager']['artifact']['path'], candidate)
+            path = selected[key]['artifact']['path']
+            expected = desktop_update.verify_download(path, candidate)
             # Require an independently downloaded, verified prior product package
             # before any privileged handoff. No rollback is fabricated for legacy installs.
             client = self.client_factory()
@@ -278,8 +280,15 @@ class UpdateController(QObject):
                 for item in client.list_products(channel):
                     descriptor = client.resolve_product(item['id'])
                     if descriptor['product']['manager']['version'] == installed:
-                        previous = client.stage_manager(descriptor, self.directory / 'product-releases')
-                        prior = desktop_update.verify_download(previous['artifact']['path'], descriptor['product']['manager'])
+                        directory = self.directory / 'product-releases'
+                        if 'desktop' in descriptor['product'] and desktop_update.installed_control() == 'amd64':
+                            previous = client.stage_desktop(descriptor, directory)
+                            previous_key = 'desktop'
+                        else:
+                            previous = client.stage_manager(descriptor, directory)
+                            previous_key = 'manager'
+                        prior = desktop_update.verify_download(previous['artifact']['path'],
+                                                               descriptor['product'][previous_key])
                         desktop_update.verify_installed(prior)
                         break
                 if previous:
@@ -295,7 +304,7 @@ class UpdateController(QObject):
                            'phase':'native-installer-handoff', 'automatic_retry':False}, stream)
                 stream.flush(); os.fsync(stream.fileno())
             desktop_update.sync_directory(self.directory)
-            return expected, selected['manager']['artifact']['path'], preserved
+            return expected, path, preserved
         self.start('install', work)
 
     @Slot()
@@ -391,8 +400,12 @@ class UpdateController(QObject):
                 self.setup_epoch = None
         elif kind == 'download':
             self.staged, self.compatible = value
-            self.message = ('CloudStick setup files are verified.' if self.compatible else
-                            'The downloaded files do not match this laptop for SD setup.')
+            if self.compatible:
+                self.message = 'CloudStick setup files are verified.'
+            elif self.update_available:
+                self.message = 'Update downloaded. Review the update before installing it.'
+            else:
+                self.message = 'The downloaded files do not match this laptop for SD setup.'
             epoch, self.setup_epoch = self.setup_epoch, None
             if epoch is not None and self.state['canUse']:
                 installation = self.manager.installation_controller

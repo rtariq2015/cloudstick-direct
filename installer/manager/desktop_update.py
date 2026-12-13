@@ -24,7 +24,13 @@ for name in ('agent', 'setup'):
         sys.path.insert(0, str(ROOT / name))
 
 from sd_install import (ARCHIVE_CAP, deb_members, unpack_inert, helper_product,
-                        helper_artifact, Product, package_records)
+                        helper_artifact, Product, package_records, _inspect_contents)
+from release_auth import canonical, validate_manifest, validate_desktop_manifest
+
+DESKTOP_DEPS = ('python3 (>= 3.12), python3 (<< 3.13), python3-tk, openssh-client, ca-certificates, '
+                'libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-keysyms1, '
+                'libxcb-shape0, libxcb-xinerama0, libxcb-render-util0, libxcb-randr0, libxcb-sync1, '
+                'libxcb-xfixes0, libfontconfig1, libdbus-1-3, libx11-xcb1, udisks2')
 from sd_target import Tree
 
 
@@ -63,6 +69,21 @@ def newer(candidate, installed):
     return result.returncode == 0
 
 
+def installed_control():
+    fields = subprocess.run(
+        ['/usr/bin/dpkg-query', '-W', '-f=${Architecture}\t${Depends}', 'cloudstick-installer'],
+        capture_output=True, text=True, check=True, timeout=15).stdout
+    if fields == 'amd64\t' + DESKTOP_DEPS:
+        return 'amd64'
+    if fields == 'all\tpython3, openssh-client':
+        return 'all'
+    raise RuntimeError('Unexpected installed package architecture or dependencies')
+
+
+def laptop_component(product):
+    return 'desktop' if 'desktop' in product else 'manager'
+
+
 def verify_download(path, release):
     """Inspect every package member and reject hooks, changed payloads or extras."""
     path = Path(path)
@@ -89,12 +110,25 @@ def verify_download(path, release):
                     admitted.append(stream.read(1048577))
     if len(admitted) != 1:
         raise RuntimeError('Unique package admission required')
-    product = helper_product(admitted[0], release)
-    helper_artifact(str(path.absolute()), release, product)
+    if release['architecture'] == 'amd64':
+        validate_desktop_manifest(canonical(release))
+        # The inner inventory is shared with the all helper. Only the outer
+        # desktop control has amd64 dependencies. Never pass this deb to Pi code.
+        inner = dict(release, architecture='all',
+                     filename='cloudstick-installer_' + release['version'] + '_all.deb')
+        product = helper_product(admitted[0], inner)
+        _inspect_contents(raw, product, release, True, DESKTOP_DEPS)
+    else:
+        validate_manifest(canonical(release))
+        product = helper_product(admitted[0], release)
+        helper_artifact(str(path.absolute()), release, product)
+    product.package_architecture = release['architecture']
     return product
 
 
 def verify_installed(expected):
+    if installed_control() != expected.package_architecture:
+        raise RuntimeError('Installed package architecture differs')
     installed = Product(Tree('/usr/lib/cloudstick-installer', lambda: None, owner=0))
     try:
         if installed.admission_bytes != expected.admission_bytes:
@@ -107,6 +141,11 @@ def verify_installed(expected):
             files = {'usr/lib/cloudstick-installer/' + n for n in installed.files}
             files.add('usr/lib/cloudstick-installer/setup/sd-admission.json')
             package_records(root, files | set(installed.external_files))
+            for name, record in installed.external_files.items():
+                raw, info = root.read(name)
+                if (stat.S_IMODE(info.st_mode) != record['mode']
+                        or hashlib.sha256(raw).hexdigest() != record['sha256']):
+                    raise RuntimeError('Installed launcher differs')
         finally:
             root.close()
     finally:
@@ -116,6 +155,12 @@ def verify_installed(expected):
 
 def compatible_components(bundle):
     expected = verify_download(bundle['manager']['artifact']['path'], bundle['product']['manager'])
+    if 'desktop' in bundle['product']:
+        desktop = verify_download(bundle['desktop']['artifact']['path'], bundle['product']['desktop'])
+        if desktop.admission_bytes != expected.admission_bytes:
+            raise RuntimeError('Desktop and Pi helper inventories differ')
+        if installed_control() == 'amd64':
+            expected = desktop
     verify_installed(expected)
     return True
 
@@ -123,7 +168,6 @@ def compatible_components(bundle):
 def pending_update(directory, version_reader=installed_version):
     """Read-only recovery classification; never retries installation."""
     from product_release import validate_product
-    from release_auth import canonical, validate_manifest
     fd = os.open(directory / 'desktop-update-claim.json', os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(stream.fileno())
@@ -136,12 +180,15 @@ def pending_update(directory, version_reader=installed_version):
         raise RuntimeError('Invalid update recovery record')
     selected, previous, preserved = record['selected'], record['previous'], record['preserved']
     validate_product(json.dumps(selected['product']).encode())
-    validate_manifest(canonical(previous['release']))
+    key = laptop_component(selected['product'])
+    prior = previous['release']
+    validator = validate_desktop_manifest if prior['architecture'] == 'amd64' else validate_manifest
+    validator(canonical(prior))
     if (type(preserved) is not dict or set(preserved) - set(PREFERENCE_FILES)
             or any(not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) for v in preserved.values())):
         raise RuntimeError('Invalid preserved preference identity')
     backup = record['backup']
-    prefix = 'update-recovery-' + selected['product']['manager']['sha256'] + '-'
+    prefix = 'update-recovery-' + selected['product'][key]['sha256'] + '-'
     if not isinstance(backup, str) or not re.fullmatch(re.escape(prefix) + r'[A-Za-z0-9_-]{6,32}', backup):
         raise RuntimeError('Invalid update backup identity')
     info = (directory / backup).lstat()
@@ -149,8 +196,8 @@ def pending_update(directory, version_reader=installed_version):
         raise RuntimeError('Unsafe update backup directory')
     verify_preferences(directory, preserved)
     current = version_reader()
-    if current == selected['product']['manager']['version']:
-        expected = verify_download(selected['manager']['artifact']['path'], selected['product']['manager'])
+    if current == selected['product'][key]['version']:
+        expected = verify_download(selected[key]['artifact']['path'], selected['product'][key])
         verify_installed(expected)
         return 'new-verified', expected, preserved
     if current == previous['release']['version']:

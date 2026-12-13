@@ -67,6 +67,15 @@ def unique_fields(pairs):
 
 
 def validate_manifest(raw):
+    """The signed, Pi and legacy paths remain restricted to all packages."""
+    return _validate_manifest(raw, "all")
+
+
+def validate_desktop_manifest(raw):
+    return _validate_manifest(raw, "amd64")
+
+
+def _validate_manifest(raw, architecture):
     if (
         type(raw) is not bytes
         or not 1 <= len(raw) <= 8192
@@ -88,7 +97,7 @@ def validate_manifest(raw):
             or data["schema"] != 1
             or data["product"]
             != "cloudstick-installer"
-            or data["architecture"] != "all"
+            or data["architecture"] != architecture
         ):
             raise ValueError()
 
@@ -104,7 +113,7 @@ def validate_manifest(raw):
         expected_filename = (
             "cloudstick-installer_"
             + data["version"]
-            + "_all.deb"
+            + "_" + architecture + ".deb"
         )
 
         if (

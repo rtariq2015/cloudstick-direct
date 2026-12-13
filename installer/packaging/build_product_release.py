@@ -30,6 +30,10 @@ def prepare(package, destination, *, qt_python=None):
     release={'schema':1,'product':'cloudstick-installer','architecture':'all','version':version,
              'source_commit':verify_deb.command('git','-C',str(ROOT),'rev-parse','HEAD'),
              'filename':package.name,'size':package.stat().st_size,'sha256':verify_deb.digest(package)}
+    desktop = package.with_name('cloudstick-installer_' + version + '_amd64.deb')
+    verify_deb.verify(desktop, version, qt_python, desktop=True)
+    desktop_release = dict(release, architecture='amd64', filename=desktop.name,
+                           size=desktop.stat().st_size, sha256=verify_deb.digest(desktop))
     product={'schema':1,'product':'CloudStick Direct','version':info['version'],'channel':info['channel'],
              'desktop_runtime':DESKTOP_RUNTIME,'manager':release,
              'pi_core':{'release_id':478336470,'manifest':CORE},
@@ -37,11 +41,14 @@ def prepare(package, destination, *, qt_python=None):
                                 'version':version,'sha256':release['sha256']}}
     raw=canonical(product)
     validate_product(raw)
+    validate_product(canonical(dict(product, schema=2, desktop=desktop_release)))
     core=ROOT/'tests/fixtures'/CORE['filename']
     verify_deb.require(core.is_file() and core.stat().st_size==CORE['size']
                        and verify_deb.digest(core)==CORE['sha256'],'Original core artifact changed')
     destination.mkdir(mode=0o700)
     artifacts={github_asset_name(package.name):package.read_bytes(),CORE['filename']:core.read_bytes(),
+               github_asset_name(desktop.name):desktop.read_bytes(),
+               'desktop.manifest.json':canonical(desktop_release),
                'product.manifest.json':raw,'manager.manifest.json':canonical(release),
                'core.manifest.json':canonical(CORE)}
     for name,data in artifacts.items():

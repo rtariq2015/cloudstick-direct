@@ -588,6 +588,10 @@ def inspect_archive(raw, product, release, *, standard=False):
     require(len(raw) <= ARCHIVE_CAP and len(raw) == release["size"]
             and sha(raw) == release["sha256"] and release_identity(release) == product.release_identity,
             "Archive identity mismatch")
+    return _inspect_contents(raw, product, release, standard, 'python3, openssh-client')
+
+
+def _inspect_contents(raw, product, release, standard, dependencies):
     members, control, data = deb_members(raw)
     control_raw = unpack_inert(members[control], control)
     # Discover only the control file's hash; structural inspection still admits
@@ -625,7 +629,7 @@ def inspect_archive(raw, product, release, *, standard=False):
                 (("Package", "product"), ("Version", "version"), ("Architecture", "architecture"))),
             "Wrong Debian control identity")
     if standard:
-        require(fields.get('Depends') == 'python3, openssh-client', 'Unexpected helper dependencies')
+        require(fields.get('Depends') == dependencies, 'Unexpected package dependencies')
     expected = {"usr/lib/cloudstick-installer/" + n: r for n, r in product.files.items()}
     expected["usr/lib/cloudstick-installer/setup/sd-admission.json"] = {
         "sha256": sha(product.admission_bytes), "mode": 0o644}

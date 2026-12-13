@@ -10,8 +10,8 @@ import tempfile
 from pathlib import Path
 
 from github_release import API, REPOSITORY, GitHubReleases, GitHubRejected, positive
-from release_auth import canonical, unique_fields, validate_manifest
-from release_checksum import verify_checksum_release
+from release_auth import canonical, unique_fields, validate_manifest, validate_desktop_manifest
+from release_checksum import verify_checksum_release, verify_desktop_checksum
 from package_staging import PackageStaging
 
 CORE = {'schema': 1, 'product': 'cloudstick-installer', 'version': '0.6.0+candidate3',
@@ -25,8 +25,11 @@ def validate_product(raw):
     if not isinstance(raw, bytes) or len(raw) > 16384:
         raise ValueError('Invalid product manifest size')
     data = json.loads(raw, object_pairs_hook=unique_fields)
-    if (type(data) is not dict or set(data) != {'schema', 'product', 'version', 'channel', 'manager', 'pi_core', 'account_runtime', 'desktop_runtime'}
-            or type(data['schema']) is not int or data['schema'] != 1 or data['product'] != 'CloudStick Direct'
+    fields = {'schema', 'product', 'version', 'channel', 'manager', 'pi_core', 'account_runtime', 'desktop_runtime'}
+    if type(data) is dict and data.get('schema') == 2:
+        fields.add('desktop')
+    if (type(data) is not dict or set(data) != fields
+            or type(data['schema']) is not int or data['schema'] not in (1, 2) or data['product'] != 'CloudStick Direct'
             or data['channel'] not in ('stable', 'preview') or type(data['version']) is not str
             or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-preview\.[1-9][0-9]*)?', data['version'])
             or ('-preview.' in data['version']) != (data['channel'] == 'preview')
@@ -35,6 +38,11 @@ def validate_product(raw):
     manager = validate_manifest(canonical(data['manager']))
     if manager['size'] > 32 * 1024**2:
         raise ValueError('Unsupported component size')
+    if data['schema'] == 2:
+        desktop = validate_desktop_manifest(canonical(data['desktop']))
+        if (desktop['version'] != manager['version'] or desktop['source_commit'] != manager['source_commit']
+                or desktop['sha256'] == manager['sha256'] or desktop['size'] > 32 * 1024**2):
+            raise ValueError('Unpaired desktop component')
     core = data['pi_core']
     if (type(core) is not dict or set(core) != {'release_id', 'manifest'}
             or core['manifest'] != CORE or positive(core['release_id']) != core['release_id']
@@ -70,6 +78,14 @@ def assets(data):
     return names
 
 
+def component_asset(names, release):
+    filename = release['filename']
+    candidates = [names[n] for n in {filename, github_asset_name(filename)} if n in names]
+    if len(candidates) != 1 or candidates[0]['size'] != release['size']:
+        raise GitHubRejected('COMPONENT_MISSING')
+    return candidates[0]['id']
+
+
 class ProductReleases(GitHubReleases):
     def list_products(self, channel):
         if channel not in ('stable', 'preview'):
@@ -94,37 +110,59 @@ class ProductReleases(GitHubReleases):
         product = validate_product(raw)
         if identity['tag'] != 'v' + product['version'] or identity['prerelease'] != (product['channel'] == 'preview'):
             raise GitHubRejected('INCOMPATIBLE_RELEASE')
-        filename = product['manager']['filename']
-        admitted = {filename, github_asset_name(filename)}
-        candidates = [names[name] for name in admitted if name in names]
-        if len(candidates) != 1 or candidates[0]['size'] != product['manager']['size']:
-            raise GitHubRejected('COMPONENT_MISSING')
-        package = candidates[0]
+        # Keep the original manifest readable by Preview 7. New clients
+        # require the desktop companion for every release after Preview 7.
+        if product['schema'] != 1:
+            raise GitHubRejected('INCOMPATIBLE_RELEASE')
+        extra = {}
+        if not re.fullmatch(r'0\.7\.0-preview\.[1-7]', product['version']):
+            companion = names.get('desktop.manifest.json')
+            if companion is None or companion['size'] > 8192:
+                raise GitHubRejected('DESKTOP_MANIFEST_MISSING')
+            desktop = validate_desktop_manifest(self.fetch(
+                API + '/releases/assets/' + str(companion['id']), 8192,
+                assets=True, exact=companion['size']))
+            # Consent covers both byte identities. A changed component also
+            # invalidates the descriptor on re-resolution before download.
+            raw = canonical(dict(product, schema=2, desktop=desktop))
+            product = validate_product(raw)
+            extra = dict(desktop_asset_id=component_asset(names, desktop),
+                         desktop_manifest_id=companion['id'])
+        manager_id = component_asset(names, product['manager'])
         core = self.resolve(product['pi_core']['release_id'])
         if core['release'] != CORE:
             raise GitHubRejected('INCOMPATIBLE_RELEASE')
         return {'repository': REPOSITORY, 'release_id': release_id, 'tag': identity['tag'],
                 'manifest_sha256': hashlib.sha256(raw).hexdigest(), 'manifest_asset_id': manifest['id'],
-                'manager_asset_id': package['id'], 'product': product, 'core_descriptor': core}
+                **extra, 'manager_asset_id': manager_id, 'product': product, 'core_descriptor': core}
 
     def stage_manager(self, descriptor, directory):
+        return self._stage(descriptor, directory, 'manager', verify_checksum_release)
+
+    def stage_desktop(self, descriptor, directory):
+        return self._stage(descriptor, directory, 'desktop', verify_desktop_checksum)
+
+    def _stage(self, descriptor, directory, component, verify):
         if type(descriptor) is not dict or type(descriptor.get('release_id')) is not int:
             raise GitHubRejected('INVALID_DESCRIPTOR')
         current = self.resolve_product(descriptor['release_id'])
         if canonical(current) != canonical(descriptor):
             raise GitHubRejected('RELEASE_CHANGED')
-        release = current['product']['manager']
+        release = current['product'][component]
         with tempfile.TemporaryDirectory(prefix='cloudstick-product-') as temporary:
             package = Path(temporary) / release['filename']
             with package.open('xb') as output:
                 package.chmod(0o600)
-                self.fetch(API + '/releases/assets/' + str(current['manager_asset_id']), release['size'],
+                self.fetch(API + '/releases/assets/' + str(current[component + '_asset_id']), release['size'],
                            assets=True, output=output, exact=release['size'])
-            verify_checksum_release(package, canonical(release))
-            return verify_checksum_release(package, canonical(release), PackageStaging(directory), 'github-release')
+            verify(package, canonical(release))
+            return verify(package, canonical(release), PackageStaging(directory), 'github-release')
 
     def stage_components(self, descriptor, directory):
         manager = self.stage_manager(descriptor, directory)
         # Existing legacy descriptor, pin and download revalidation stay intact.
         core = self.fetch_stage(descriptor['core_descriptor'], directory)
-        return {'product': descriptor['product'], 'manager': manager, 'pi_core': core}
+        bundle = {'product': descriptor['product'], 'manager': manager, 'pi_core': core}
+        if 'desktop' in descriptor['product']:
+            bundle['desktop'] = self.stage_desktop(descriptor, directory)
+        return bundle

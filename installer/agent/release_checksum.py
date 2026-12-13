@@ -5,11 +5,18 @@ import stat
 from pathlib import Path
 
 from package_integrity import verify_package
-from release_auth import validate_manifest
+from release_auth import validate_manifest, validate_desktop_manifest
 
 
 def verify_checksum_release(package, raw, staging=None, provenance="local-candidate"):
-    release = validate_manifest(raw)
+    return _verify(package, raw, staging, provenance, validate_manifest(raw))
+
+
+def verify_desktop_checksum(package, raw, staging=None, provenance="local-candidate"):
+    return _verify(package, raw, staging, provenance, validate_desktop_manifest(raw))
+
+
+def _verify(package, raw, staging, provenance, release):
     if Path(package).name != release["filename"]:
         raise ValueError("Release filename mismatch")
     verify_package(package, release["sha256"], release["size"])
