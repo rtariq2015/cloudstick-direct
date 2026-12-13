@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
+
+The authorized manual upgrade to cloudstick-installer 0.7.0~rc7+local.5db0393 (all) completed once. All 238 installed files matched the package. Saved preferences and recovery directories passed verification in both profiles. The installed Manager opened, closed and reopened in an isolated graphical session.
+
+At 03:04 UTC on 2026-12-13, package verification checked the embedded source, content, ownership and modes against SHA-256 53e64fe9d9b3b5e222612aa5cc6cf719383b07075cf5145f0dbf7a89e2700137. The previous 230-file Preview 7 archive remains available. The frozen Pi payload matched. Checks included dpkg-query, dpkg --audit, dpkg -V, desktop-file-validate and cloudstick-manager --check-runtime. The desktop validator suggested simplifying menu categories. Five installed-code Qt tests passed with a synthetic profile at 150%. Qt reported a style initialization warning when combining the test suites.
+
+At 03:07 UTC, GIO resolved Manager and Setup to their expected commands without a terminal. The Manager command produced a visible 1280 × 900 window at 100% and reopened at 1920 × 1350 at 150% in Xvfb. Both windows handled normal close requests and exited successfully. The temporary profile had automatic checks off. The isolated display lacked desktop theme notifications. Neither a physical menu click nor the full first-run flow was tested.
+
+Independent source review covers application changes through 5db0393. At 9c092a3 draft PR #12 reported no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. This record changes documentation only. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/9c092a3344d91d98cb1dfb22301613690414d1f4) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
 
 Z18-Q1 A01 passed for the offline desktop archive. The clean checkout at 5db0393113e32873b88772804c247c972fc23903 produced cloudstick-installer_0.7.0~rc7_amd64.deb (449996 bytes, SHA-256 562e4fd27c0289b0a22096846d264724e0083dc9522b8ac0dfdeea9de24c99a3). The native control fields declare amd64 and desktop dependencies. The shared helper inventory retains its all designation. The desktop verifier and independent archive readback matched the source identity, 238 files and 47 frozen templates. The previous 2ba8efa1 archive was confirmed to be the all package.

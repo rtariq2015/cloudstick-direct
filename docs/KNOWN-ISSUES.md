@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
+
+This local development build lacks a matching public update and guided card preparation package. Keep the separate amd64 qualification archive off the working installation. Z18-Q1 remains at one offline pass, 26 unrun and four blocked. Device helpers, Guardian, Filen and USB transfers still require separate qualification. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/9c092a3344d91d98cb1dfb22301613690414d1f4) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
 
 No clean Zorin installation or graphical first-run result. The development version does not satisfy the current public updater or paired card preparation contract. A genuine production update still requires a compatible release, a verified previous package and a newer version. Pi and Guardian qualification remain separate. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

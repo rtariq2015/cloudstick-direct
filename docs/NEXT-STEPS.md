@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T03:07:42Z — Existing Zorin laptop · repaired Manager installation verified
+
+Identify a disposable Zorin 18 desktop or VM for the remaining Z18-Q1 checks. Preserve the working installation and obtain approval before installing in the test environment. The laptop verification is complete. No repeat installation is needed. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/9c092a3344d91d98cb1dfb22301613690414d1f4) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
 
 Check the outcome of the existing local administrator prompt and re-read the installed package and profiles before any other action. Do not replay installation. Keep clean-desktop qualification separate. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
