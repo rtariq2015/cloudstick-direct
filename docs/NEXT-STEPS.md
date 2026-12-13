@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T00:09:20Z — Beginner workflow
+
+Continue Phase 2 with bounded discovery, trusted pairing and one selected device across Manager. Suggested prompt — “Continue the approved beginner workflow source changes, keeping live tests separate.” [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)
+
 ## 2026-12-12T23:18:01Z — Preview 7 is installed and ready to try
 
 Open **CloudStick Direct Manager** from the app menu. Use **Devices → Add device** to try **Connect and save**. An existing verified device can reuse its saved identity. [Installed laptop check](UI-STABILIZATION.md#preview-7-installed-laptop-check)

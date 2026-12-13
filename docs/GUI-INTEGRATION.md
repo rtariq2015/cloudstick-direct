@@ -1,5 +1,20 @@
 # Graphical setup and qualification
 
+## Manager account setup
+
+The Manager branch after Preview 7 requires matching device helpers. On a prepared test CloudStick, safely eject the USB drive and disconnect the data cable while keeping separate power and network access. Select the CloudStick in **Devices**. Open **Backup → Set up cloud backup**. Manager reads the existing settings before offering changes.
+
+- **Filen** asks for the device password if needed, then offers a private sign-in only when needed. The device saves protected account access. The desktop clears the entry field after submission. A second factor appears only on the supported challenge. A rejected sign-in stops without resubmitting credentials.
+- **Folder** shows the suggested destination and up to 60 supported top-level folders. Choose an empty folder dedicated to this device or create one. Review the device, USB source, account and destination before turning on uploads. A prior folder creation claim restricts recovery to checking an existing folder.
+- **Existing backup** checks the installed unit before offering pause or resume. A saved account binding permits renewal for the same email. An expired legacy account without that binding needs administrator review. A local pause is still available if cloud access fails. Resume requires cloud access.
+- **Check a USB backup** guides a manual sample and download comparison. A running service and a readable folder cannot establish a completed transfer.
+- **Private access** checks this computer separately and opens the official Tailscale sign-in page for the selected CloudStick. Manager reads the CloudStick’s online state again before reporting success. A private route from this computer is a separate connection check.
+- **Optional public website** has separate approval. Open and copy controls require the installed origin, expected route and HTTPS authentication challenge to match. An authenticated sign-in and download remain separate checks.
+
+The new page uses Qt Quick without a terminal view. The private prompt adapter targets the pinned [Filen authentication flow](https://github.com/FilenCloudDienste/filen-rs/blob/b38214667fe5b998e7267e050c5ed21b367bc5ff/filen-cli/src/auth/mod.rs). The isolated x86-64 client reached export consent, email and password, then cancelled. Successful authentication, MFA and backup tests used fixtures. No Pi or provider was contacted.
+
+## Earlier graphical setup evidence
+
 This increment adds graphical private Tailscale setup and separate public website approval. The existing console actions remain available under Advanced. It leaves the published Preview 2 release and Candidate3 Pi core pin in place.
 
 ## Connect Tailscale and publish a website

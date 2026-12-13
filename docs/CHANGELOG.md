@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-13T00:09:20Z — Graphical account setup
+
+Manager source adds a graphical Filen journey with conditional MFA, folder selection, upload consent, local pause and verified resume. Tailscale now checks the CloudStick after sign-in and verifies a public site separately. Preview 7 remains the latest release. 142 distinct checks passed across focused groups, including 29 in test_graphical_backup and test_qt_accounts at 150% Qt scaling, 40 startup and account helper checks, 50 transport, activation and update checks, 22 terminal and selection checks and one Fluent navigation test. One combined Qt process emitted a style-order warning. Offline browser smoke passed at two sizes. Ruff reported 42 findings and Bandit 25 Low across the changed Python files. A network-isolated Filen 0.3.1 x86-64 run reached the password request and cancelled. No installation or live change. Independent review of 11af064 and four synthetic captures requested offline pause and a warning after activation. The fixed delta reviewer accepted both corrections at a6b02c7. No live verification. No current CodeRabbit approval. Pullfrog was not invoked. [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)
+
 ## 2026-12-12T23:18:01Z — Verified Manager Preview 7 on the laptop
 
 All 230 installed files and both Manager profiles matched. Manager opened to Add device, and four installed enrollment checks passed. [Installed laptop check](UI-STABILIZATION.md#preview-7-installed-laptop-check)

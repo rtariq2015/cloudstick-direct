@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T00:09:20Z — Account setup boundaries
+
+Matching Pi helper required. Legacy expired profiles without prior verified account binding stop safely. Folder choice is bounded to the configured destination or supported top-level names. Actual ARM login, MFA, upload, USB comparison and Tailscale access have not been qualified. [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)
+
 ## 2026-12-12T21:29:45Z — Preview 7 enrollment qualification boundary
 
 A new Pi requires an independently confirmed fingerprint. The Connect and save workflow requires a local address and accepts an optional distinct Tailscale address. The revised flow passed disposable SSH and Qt tests. Live qualification of this build is pending. [Preview 7 qualification](UI-STABILIZATION.md#preview-7-connect-and-save)

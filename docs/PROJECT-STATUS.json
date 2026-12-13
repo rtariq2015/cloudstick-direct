@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-12T23:18:01Z",
+  "updated_at": "2026-12-13T00:09:20Z",
   "development": {
-    "milestone": "Preview 7 installed and verified on the laptop",
-    "overall_status": "Preview 7 is installed and opened to Add device. Both existing Manager profiles and recovery records were preserved. Four installed-package Qt checks passed using disposable device data.",
+    "milestone": "Beginner setup · Phase 1 account workflows",
+    "overall_status": "Manager source adds a graphical Filen journey with conditional MFA, folder selection, upload consent, local pause and verified resume. Tailscale now checks the CloudStick after sign-in and verifies a public site separately. Preview 7 remains the latest release.",
     "source_version": {
-      "git_sha": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "sha_semantics": "Exact published Preview 7 source, matching the package verified on the laptop.",
+      "git_sha": "a6b02c7746d23d18de181d31a4161db2dae19c78",
+      "sha_semantics": "Manager source at report preparation. Published Preview 7 remains at c5e40a2.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
-      "previous_published_application_commit": "cbd66cb93d18dedca04f114f09d2ef23332f16a9",
-      "last_verified_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17"
+      "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
+      "last_verified_commit": "a6b02c7746d23d18de181d31a4161db2dae19c78"
     },
     "pull_requests": [
       {
@@ -23,9 +23,9 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "17c8ec65db71ea7bf5a7f9c7004fb5b578b2ce74",
-        "verified_at": "2026-12-12T19:42:48.026267Z",
-        "checks_at_verified_head": "0 GitHub checks and 0 formal reviews at the application head. Fixed local review evidence is recorded separately.",
+        "verified_head_sha": "e1b34f22eacab383797812ca0806c0d9605be6e6",
+        "verified_at": "2026-12-13T00:05:17Z",
+        "checks_at_verified_head": "No reported checks or formal reviews at the pre-change head. CodeRabbit has no current approval. Pullfrog was not invoked.",
         "scope": "The Manager and installer draft PR carries published Preview 5 source, controls and evidence. Merge awaits separate authorization."
       },
       {
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "The pinned Filen CLI’s export consent, email and password prompts were observed on a private terminal inside an isolated environment. Graphical prompt handling and independent authentication verification are the next backend work."
+      "Continue Phase 2 with bounded discovery, trusted pairing and one selected device across Manager."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -126,7 +126,8 @@
       "Published Preview 6 with a two-step enrollment, private-route picker correction and visible validation messages. Exact package and public downloads verified.",
       "Verified the owner-approved Preview 6 laptop installation, preserved both Manager profiles and recovery records, and opened Devices. The installed wizard passed a save-and-close fixture.",
       "Published Preview 7 Add device rework with Connect and save, independently verified first connection, and reuse of an existing saved device. Public downloads passed.",
-      "Verified owner-approved Preview 7 laptop installation and opened Add device. Both Manager profiles were preserved and installed-package enrollment checks passed."
+      "Verified owner-approved Preview 7 laptop installation and opened Add device. Both Manager profiles were preserved and installed-package enrollment checks passed.",
+      "Qt account setup uses the selected device, masked sign-in and an authenticated Filen folder choice with separate upload consent. Tailscale connection and website checks return separate results."
     ],
     "component_status": [
       {
@@ -206,8 +207,8 @@
       }
     ],
     "remaining_work": [
-      "Filen still uses protected native sign-in prompts. In-place Pi upgrades and rollback, remote setting changes and a standalone Manager runtime remain open.",
-      "Filen continues to use its protected native prompts. Normal backup status does not establish the cloud account, folder or destination transfer. Physical Preview 3 setup, standalone runtime packaging and in-place Pi updates remain open.",
+      "Test the matching device helper on designated hardware under separate approval. Qualify Filen authentication, USB-to-cloud transfer and public access independently.",
+      "Trusted pairing, discovery, daily file access, backup evidence, guided installation, runtime packaging and protected settings and Pi updates remain.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
     "new_audit_findings": [
@@ -245,6 +246,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Phase 1 synthetic account, Qt, transport, update and activation checks",
+        "total": 142,
+        "passed": 142,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Installed Preview 7 enrollment at 150% scaling",
         "total": 4,
@@ -970,6 +978,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Fixed independent account setup review",
+        "reviewed_sha": "a6b02c7746d23d18de181d31a4161db2dae19c78",
+        "result": "Independent review of 11af064 and four synthetic captures requested offline pause and a warning after activation. The fixed delta reviewer accepted both corrections at a6b02c7. No live verification. No current CodeRabbit approval. Pullfrog was not invoked."
+      },
+      {
         "reviewer": "Fixed independent security and Qt visual review with bounded delta",
         "reviewed_sha": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
         "result": "Accepted the scoped flow. The saved-route concern was cleared against the actual schema and a successful extracted-package fixture using one pinned probe and no duplicate entry."
@@ -1101,6 +1114,7 @@
       }
     ],
     "defects_and_blockers": [
+      "Matching Pi helper required. Legacy expired profiles without prior verified account binding stop safely. Folder choice is bounded to the configured destination or supported top-level names. Actual ARM login, MFA, upload, USB comparison and Tailscale access have not been qualified.",
       "Individual Pi advertisement behavior and active local discovery remain unverified. Physical touchscreen input has not been exercised.",
       "This release has no new physical first-boot, real account or in-place upgrade qualification.",
       "USB peripheral controller not enabled on fresh OS; protected boot configuration/reboot required.",
@@ -1109,16 +1123,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Preview 7 laptop deployment completed under owner approval. Real Pi and account operations are separately scoped.",
-      "Fresh card preparation, live Pi configuration and cloud account operations require separate approval.",
-      "Actual spare card preparation, Pi deployment, live account and Pi-update operations have separate approvals."
+      "Owner authorized phased local implementation, testing, fixed review and draft PR. No live actions, deployment, release or merge."
     ],
-    "next_action": "Use Preview 7 to test Add device on the laptop. Keep any live device sign-in explicit.",
-    "suggested_owner_prompt": "I tested Preview 7 Add device and can share what Manager displayed.",
+    "next_action": "Continue Phase 2 with bounded discovery, trusted pairing and one selected device across Manager.",
+    "suggested_owner_prompt": "Continue the approved beginner workflow source changes, keeping live tests separate.",
     "pi_modified": false,
-    "pi_activity": "The Preview 7 upgrade and verification ran on the laptop only. Installed tests used temporary device data.",
+    "pi_activity": "Source and disposable fixtures only. No hardware, real sign-in, deployment, publication of a release or change to installed Preview 7.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
