@@ -36,7 +36,7 @@ class FreshKitTests(unittest.TestCase):
         folder.mkdir()
         for path in (self.core, self.base.package):
             shutil.copyfile(path, folder / path.name)
-        (folder / "manager.manifest.json").write_bytes(sd.canonical(self.base.release))
+        (folder / "manager.manifest.json").write_bytes(update.canonical(self.base.release))
         # Simulate only the laptop installation. Both package readers run on real bytes.
         def laptop(*args, **kwargs):
             return sd.Tree(str(self.base.extracted / "usr/lib/cloudstick-installer"), lambda: None)
