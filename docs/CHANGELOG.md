@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
+
+Website sign-in through the installed Preview 13 Manager passed: the local link refused an unauthenticated request with HTTP 401, and the owner reported that the site opened after entering the website login. The USB backup comparison stopped after Pi administrator authorization, with no result.
+
+The coordinator started Verify USB backup once at 17:59:55Z, using the saved sample with USB data unplugged. After the owner entered the Pi administrator password in Manager, Manager showed "Filen asked an unfamiliar question. Sign-in stopped without answering it." In qt_accounts.py, that message appears for any helper event Manager rejects or cannot parse, so the wording does not establish a Filen prompt. No local log identifies the event. The saved sample remains. Website evidence: the coordinator pressed Open website in My website links; Brave contents were not machine-readable, so sign-in rests on the owner's report.
+
+Draft #12 at 517c71f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for these observations.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
 
 The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.

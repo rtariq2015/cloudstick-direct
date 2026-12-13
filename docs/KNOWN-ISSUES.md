@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
+
+The backup comparison is unverified. The Pi-to-Manager sample-check event sequence did not match the installed Manager, and the exact event is unknown. Diagnosing it needs read-only Pi helper version and log evidence under separate approval. The generic error text is misleading. Website sign-in rests on the owner's report from 2026-12-13 on this computer only; remote and Tailscale browsing were not tested.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
 
 This is an observation at 17:57:44Z, not current device health. The four unavailable or untested diagnostics, website sign-in, file transfer, private-route browsing and a downloaded backup comparison remain unverified. Manager was already showing a local website link during the check; its use was not verified.

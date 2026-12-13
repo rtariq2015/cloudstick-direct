@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T18:09:20Z — Preview 13 · website sign-in passed, backup comparison stopped
+
+With separate approval, read the Pi-side Filen helper version and the log for the 2026-12-13T18:00Z sample check, read-only, to identify the rejected event before any second comparison attempt (1 of 2 used).
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
 
 Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download.
