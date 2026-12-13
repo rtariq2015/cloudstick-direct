@@ -20,6 +20,8 @@ The Manager selects compatible components automatically. The unchanged admitted 
 
 **Runtime limitation:** the preview is qualified with an existing Linux x86_64 Python3.12/PySide6 and Qt6.12.1 environment. It does not yet bundle or automatically install that runtime. Laptop and Pi deployment of this new preview require approval; source tests are not physical acceptance. Do not reprepare an existing working CloudStick.
 
+[Beginner setup on the unreleased Manager branch](docs/GUI-INTEGRATION.md#first-launch-on-the-manager-branch) covers graphical first launch, pairing, USB files and backup verification.
+
 ## Desktop Manager
 
 The laptop Manager uses the owner-approved **PySide6 + Qt Quick** interface, with Light/Dark/Follow system themes, device registration, verified SSH identity, local/private route selection and explicit read-only monitoring. Choose existing **SSH key** login or **Password**, which asks when connecting and does not save the password. Server identity verification remains required.

@@ -1,5 +1,19 @@
 # Graphical setup and qualification
 
+## First launch on the Manager branch
+
+These changes are in the draft after Preview 7. The published release still requires an existing runtime. The new desktop installer targets Zorin OS 18 on 64-bit Intel or AMD computers. Windows is outside this build.
+
+Open the desktop Debian package in the graphical software installer and approve installation. Open **CloudStick Direct Manager** from the app menu. On a clean desktop choose **Set up Manager**. Allow internet access to PyPI for about 90 MB of pinned components. The app checks each file and tests the result before continuing. Advanced terminal tools require the additional renderer available in the earlier qualified environment.
+
+Choose **Connect to an existing CloudStick** to avoid preparing another card. Import the public pairing file from trusted media or obtain the device public key directly from its administrator. On newly prepared cards the first startup can export the public key on the boot partition. Shut down safely before removing a card. Do not trust a file received from an unverified address. A missing search result can mean network isolation or a device that does not advertise.
+
+For a new test device, start with Raspberry Pi OS 13, 64-bit, an existing pi user and network access. Use **Installation** for instructions and protected card inspection. Home remembers completed checks for each saved identity. A saved check is historical. Keep the device powered separately when safely ejecting and disconnecting USB data.
+
+**Files → Open USB files** lists the protected read-only drive. Choose a download folder on this computer and select files to save. Review conflicts before confirming. The app rereads each downloaded file before showing a verified result.
+
+For maintainers, the offline build entry is `python3 -I -B installer/packaging/verify_deb.py --build-desktop OUTPUT.deb`. It checks the archive without installing it. Keep the architecture-independent Pi helper build separate. The source stamp and package metadata do not publish a new version.
+
 ## Manager account setup
 
 The Manager branch after Preview 7 requires matching device helpers. On a prepared test CloudStick, safely eject the USB drive and disconnect the data cable while keeping separate power and network access. Select the CloudStick in **Devices**. Open **Backup → Set up cloud backup**. Manager reads the existing settings before offering changes.
@@ -7,7 +21,7 @@ The Manager branch after Preview 7 requires matching device helpers. On a prepar
 - **Filen** asks for the device password if needed, then offers a private sign-in only when needed. The device saves protected account access. The desktop clears the entry field after submission. A second factor appears only on the supported challenge. A rejected sign-in stops without resubmitting credentials.
 - **Folder** shows the suggested destination and up to 60 supported top-level folders. Choose an empty folder dedicated to this device or create one. Review the device, USB source, account and destination before turning on uploads. A prior folder creation claim restricts recovery to checking an existing folder.
 - **Existing backup** checks the installed unit before offering pause or resume. A saved account binding permits renewal for the same email. An expired legacy account without that binding needs administrator review. A local pause is still available if cloud access fails. Resume requires cloud access.
-- **Check a USB backup** guides a manual sample and download comparison. A running service and a readable folder cannot establish a completed transfer.
+- **Check a USB backup** writes one small sample to the selected FAT USB drive on the test computer. Safely eject and unplug USB data, allow five minutes for a scan and choose **Verify USB backup**. The protected source and a fresh native Filen download must both match the original. A running service and a readable folder cannot establish a completed transfer.
 - **Private access** checks this computer separately and opens the official Tailscale sign-in page for the selected CloudStick. Manager reads the CloudStick’s online state again before reporting success. A private route from this computer is a separate connection check.
 - **Optional public website** has separate approval. Open and copy controls require the installed origin, expected route and HTTPS authentication challenge to match. An authenticated sign-in and download remain separate checks.
 
@@ -51,7 +65,7 @@ The publisher’s Filen CLI 0.3.1 x86-64 binary matched its release size and SHA
 
 This establishes the local prompt transport. Wiring it to graphical controls still requires bounded prompt recognition, operation-specific consent and independent verification of the authenticated account. MFA, wrong-password recovery and successful authentication remain untested in this isolated check.
 
-## What remains
+## Earlier preview limitations at that time
 
 - **Filen and its native prompts.** The package pins Filen CLI 0.3.1. Its documented interactive prompts require a controlling terminal. The exposed password and MFA arguments or environment values are unsuitable under this project's isolation policy. A future private adapter must recognize the exact versioned prompt states, close on an unknown sequence, and verify the protected auth file with the fixed `whoami` probe. Existing Filen authentication, destination review, service and upload consent remain separate. [Filen CLI usage](https://docs.filen.io/docs/cli-rs/usage/) · [Migration guide](https://docs.filen.io/docs/cli-rs/migration/)
 - **Settings and repairs.** The website restart is the existing supported repair. Remote settings edits need reviewed schema, containment and rollback before graphical controls can enable them.

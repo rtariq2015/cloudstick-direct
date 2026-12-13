@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T00:32:19Z — Phase 4 · First launch and guided setup
+
+The desktop package targets Zorin OS 18 x86-64. Its first-run network download, native package installation, menu launch and hardware acceptance remain unverified. The basic runtime omits the optional terminal renderer. Windows packaging is unavailable. Raspberry Pi OS must already be on the card. [Source e927886](https://github.com/rtariq2015/cloudstick-direct/commit/e927886189855d60152273a1938a9a3dcc913e41) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:25:07Z — Phase 3 · Everyday files and backup checks
 
 USB tests require choosing the correct FAT USB test drive. No hardware, cloud or scanner was used. Only the sample is verified. The native client supplies no reliable last scan, pending count or last upload here. Mount checks do not provide a snapshot. Cloud checks require matching Pi helpers and detached USB data. [Source 1ae370f](https://github.com/rtariq2015/cloudstick-direct/commit/1ae370f1d1206ce5ff4c46be37dbcef784eb1add) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
