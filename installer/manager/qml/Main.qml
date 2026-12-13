@@ -426,8 +426,14 @@ ApplicationWindow {
                                       (homeConnection.keyed ? "Checking your CloudStick…" : "If a password window opens, use your Pi password. Press Alt+Tab to find the window.") :
                                       manager.state.diagnosticNotice || (checkCard.blocked || manager.state.busy ? "Finish the current task before checking again." :
                                       manager.state.deviceCheck === "Last connection check failed" ? "Couldn’t reach your CloudStick. Check your connection and try again." :
-                                      checkCard.checks.length ? checkCard.passed + " of " + checkCard.checks.length + " checks passed · " + homeConnection.lastSeen(manager.state.diagnosticReceipt) :
-                                      "Check the Pi, USB storage, website, private access and backup together.")
+                                      checkCard.checks.length ? "" : "Check the Pi, USB storage, website, private access and backup together.")
+                                visible: text.length > 0
+                            }
+                            Copy {
+                                objectName: "homeCheckSummary"
+                                Layout.fillWidth: true
+                                visible: checkCard.checks.length > 0
+                                text: checkCard.passed + " of " + checkCard.checks.length + " checks passed · " + homeConnection.lastSeen(manager.state.diagnosticReceipt)
                             }
                             GridLayout {
                                 visible: checkCard.checks.length > 0
@@ -441,7 +447,7 @@ ApplicationWindow {
                                         Layout.fillWidth: true
                                         readonly property var labels: ({"One-time setup receipt": "Installation", "Website password protection": "Website lock",
                                             "Pi health report": "Pi health", "Protected USB source": "USB storage",
-                                            "Tailscale account connection": "Private access", "Automatic backup service": "Backup service"})
+                                            "Tailscale account connection": "Tailscale sign-in", "Automatic backup service": "Backup service"})
                                         text: (labels[modelData.title] || modelData.title) + " · " +
                                               (modelData.state === "healthy" ? "Passed" : modelData.state === "failed" ? "Failed" : "Unknown")
                                         color: modelData.state === "healthy" ? win.ink : design.warning
@@ -482,9 +488,9 @@ ApplicationWindow {
                     Ui.ActionCard {
                         visible: home.paired
                         objectName: "homeOpenUsb"
-                        theme: design; kind: "Files"; primary: true
-                        title: manager.state.identityIssue ? "Check device identity" : "My USB files"
-                        description: manager.state.identityIssue ? "The device could not be verified. Review the saved identity before reconnecting." :
+                        theme: design; kind: manager.state.identityIssue ? "Devices" : "Files"; primary: true
+                        title: manager.state.identityIssue ? "Is this your CloudStick?" : "My USB files"
+                        description: manager.state.identityIssue ? "Manager stopped because the Pi’s identity did not match. Check the device before connecting again." :
                             filesController.state.locked ? "Files is connected or connecting to " + filesController.state.device + ". Close that session to switch." : "Find a file and save it on this computer."
                         actionText: manager.state.identityIssue ? "Review device" : "Open files"
                         onActivated: {
@@ -492,7 +498,7 @@ ApplicationWindow {
                         }
                     }
                     Flow {
-                        visible: home.paired; Layout.fillWidth: true; spacing: 8
+                        visible: home.paired && !manager.state.identityIssue; Layout.fillWidth: true; spacing: 8
                         Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
                         Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.showWebsiteLinks() }
                         Action { objectName: "continueSetup"; text: "Continue setup"; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }

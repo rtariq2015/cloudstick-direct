@@ -44,13 +44,19 @@ class JourneyTests(unittest.TestCase):
         with patch.object(b.routes, 'inspect', return_value=report) as inspect:
             self.activate('homeCheck')
             self.wait_job()
-            self.assertIn('6 of 6 checks passed', self.item('homeCheckMessage').property('text'))
+            self.assertIn('6 of 6 checks passed', self.item('homeCheckSummary').property('text'))
             self.activate('homeResults')
             self.assertEqual(self.window.property('selectedPage'), 'Diagnostics')
             self.assertEqual(len(b.state['diagnosticRows']), 10)
             self.activate('navBackup')
             self.assertIn('Running', self.item('backupServiceReading').property('statusText'))
             self.assertFalse(b.accounts.state['verified'])
+            b.accounts.backup_state = 'paused'
+            for when, expected in (('2000-01-01T00:00:00+00:00', 'Running'),
+                                   ('2099-01-01T00:00:00+00:00', 'Paused')):
+                b.accounts.checked = when
+                b.accounts.changed.emit()
+                self.assertIn(expected, self.item('backupServiceReading').property('statusText'))
             self.activate('advancedNavigation')
             self.activate('navOverview')
             self.activate('overviewDiagnostics')
@@ -73,7 +79,7 @@ class JourneyTests(unittest.TestCase):
                 report, {'status': 'AUTHENTICATION_REQUIRED'}, {'status': 'HOST_IDENTITY_REJECTED'}]):
             self.activate('homeCheck')
             self.wait_job()
-            self.assertIn('4 of 6 checks passed', self.item('homeCheckMessage').property('text'))
+            self.assertIn('4 of 6 checks passed', self.item('homeCheckSummary').property('text'))
             self.activate('homeCheck')
             self.wait_job()
             self.assertIn('Pi password', self.item('homeCheckMessage').property('text'))
@@ -83,6 +89,14 @@ class JourneyTests(unittest.TestCase):
             self.wait_job()
             self.assertTrue(b.state['identityIssue'])
             self.assertFalse(self.item('homeCheck').isVisible())
+            card = self.item('homeOpenUsb')
+            self.assertTrue(card.isVisible())
+            self.assertIn('identity', card.property('description'))
+            self.assertEqual(card.property('actionText'), 'Review device')
+            self.assertFalse(self.item('homeLinks').isVisible())
+            card.activated.emit()
+            self.assertEqual(self.window.property('selectedPage'), 'Devices')
+            self.assertTrue(b.state['identityIssue'])
 
     def test_home_cancellation_discards_late_result_without_resetting_accounts(self):
         self.enroll()
