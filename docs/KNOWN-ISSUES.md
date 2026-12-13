@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
+
+Readiness does not verify installation, native dependencies, boot, network, cloud or USB operation. The selection requires revalidation before writing. The user must set local credentials in the app. The previous physical observations are historical.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
 
 The upgrade used an existing Zorin desktop. The previous review and new setup screens were observed, but the intervening confirmation clicks were not observed. The isolated UI test covers those controls. New setup is hard to find under previous installation review. Proposed only: show Set up a new Pi and Check an existing Pi on entry while keeping uncertain preparations locked. Clean installation, production updating, media preparation, first boot and account flows remain unqualified.

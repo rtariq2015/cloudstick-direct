@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
+
+Enter the new local website login and separate maintenance password in Manager. Select the intended options and review the proposed installation. Stop before any protected planning or write without corresponding authorization.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
 
 Stop at Find SD cards. A separate read-only authorization is needed to identify and inspect the designated test card again. Preserve the original card. Keep card writes and native boot separate.

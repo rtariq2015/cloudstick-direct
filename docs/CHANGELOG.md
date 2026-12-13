@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
+
+At 12:54 UTC on 2026-12-13 the installed Preview 10 Manager was already on Personalize CloudStick. Its selected target matched the previously designated test card and current disk and partition metadata. The readiness result passed. No repeat inspection or preparation was started.
+
+Read-only observation with owner consent. A prior administrator inspection was authorized at 12:52:56 UTC. The application showed successful readiness and two first-boot dependencies. The coordinator verified the installed package with dpkg -V, checked the retained Qt result and compared the selected target using the existing sd_target metadata reader. No credentials collected. No new application tests or source edits.
+
+Draft #12 at 2bcfef1 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. The independent review accepted b7b66f3..8ffcbc2 for the application change only. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:51:34Z — Preview 10 · graphical upgrade and setup folder verified
 
 Zorin Software upgraded Preview 9 to Preview 10 once at 2026-12-13T12:49:20Z. All 238 installed files and both saved profiles verified. The installed Manager accepted the matching fresh setup folder on the regular desktop and reached Find SD cards. Card discovery was not started by the coordinator.
