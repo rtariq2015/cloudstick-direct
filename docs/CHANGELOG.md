@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
+
+At 12:57 UTC on 2026-12-13 the installed Manager showed step 5 with a successful offline preparation receipt for the designated fresh test card. The subsequent graphical result confirmed verified unmount. The user completed the flow on the laptop. The coordinator observed the results without invoking the write or eject actions.
+
+The retained Qt receipt matched the reviewed fresh1 release checksum, the designated card selection and the newest saved plan digest. The earlier completed record matched its recovery copy. Both records remain in the same history. Manager first displayed Awaiting your confirmation and then Verified unmounted. This was a physical desktop observation. No raw device information was exported. No code changes or new automated tests.
+
+Draft #12 at 7700552 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. Independent review of b7b66f3..8ffcbc2 covered the source change only. No merge or release.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
 
 At 12:54 UTC on 2026-12-13 the installed Preview 10 Manager was already on Personalize CloudStick. Its selected target matched the previously designated test card and current disk and partition metadata. The readiness result passed. No repeat inspection or preparation was started.

@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
+
+Offline preparation does not establish a successful Pi boot. The receipt showed boot and commissioning unverified and account setup pending. The actual preparation clicks and administrator prompt were not observed. No independent post-eject content read or live Pi check was performed. The previously saved device must not be assumed to be the new installation.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
 
 Readiness does not verify installation, native dependencies, boot, network, cloud or USB operation. The selection requires revalidation before writing. The user must set local credentials in the app. The previous physical observations are historical.

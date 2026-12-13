@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
+
+For owner-controlled first boot, insert the verified test card into the powered-off Zero 2 W. Keep USB data disconnected and use the power input only. Preserve the original card. Confirm the new installation identity before any authorized connection. If startup fails, retain the card and records for recovery without replay.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:54:54Z — Preview 10 · existing graphical readiness result confirmed
 
 Enter the new local website login and separate maintenance password in Manager. Select the intended options and review the proposed installation. Stop before any protected planning or write without corresponding authorization.
