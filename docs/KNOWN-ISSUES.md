@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
+
+No clean Zorin installation or graphical first-run result. The development version does not satisfy the current public updater or paired card preparation contract. A genuine production update still requires a compatible release, a verified previous package and a newer version. Pi and Guardian qualification remain separate. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:16:20Z — Audit b8f25df · Bounded SSH and Accounts deadlines (F7–F8)
 
 Source and isolated fixtures only. Guardian development changes are excluded from the frozen inert Pi payload. A qualified new core and separately authorized installation are needed for live Wi-Fi changes. Desktop relaunch confirms process creation only. The combined read-only scans over 36 changed Python files reported 101 Ruff findings and 85 Bandit findings (69 low, 16 medium, zero high, zero scan errors). Medium findings concern temporary paths and execution of test fixture code. Scans are not clean. [Source 5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393113e32873b88772804c247c972fc23903) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

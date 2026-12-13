@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
+
+Check the outcome of the existing local administrator prompt and re-read the installed package and profiles before any other action. Do not replay installation. Keep clean-desktop qualification separate. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:16:20Z — Audit b8f25df · Bounded SSH and Accounts deadlines (F7–F8)
 
 Prepare clean Linux desktop qualification for this exact source, including update recovery and route changes. Separately plan designated-device tests for Filen recovery, real USB transfer and a qualified Guardian core. Keep live actions separately authorized. Suggested prompt — “Prepare clean Linux desktop qualification for this exact source, including update recovery and route changes. Separately plan designated-device tests for Filen recovery, real USB transfer and a qualified Guardian core. Keep live actions separately authorized.” [Source 5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393113e32873b88772804c247c972fc23903) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-13T01:47:28Z — Zorin desktop preparation · A01 and separate existing-laptop update
+
+Z18-Q1 A01 passed for the offline desktop archive. The clean checkout at 5db0393113e32873b88772804c247c972fc23903 produced cloudstick-installer_0.7.0~rc7_amd64.deb (449996 bytes, SHA-256 562e4fd27c0289b0a22096846d264724e0083dc9522b8ac0dfdeea9de24c99a3). The native control fields declare amd64 and desktop dependencies. The shared helper inventory retains its all designation. The desktop verifier and independent archive readback matched the source identity, 238 files and 47 frozen templates. The previous 2ba8efa1 archive was confirmed to be the all package.
+
+The separate existing-laptop candidate uses the installed Qt runtime and local version 0.7.0~rc7+local.5db0393 from a4b458f. Its application sources match 5db0393. Preview 7 recovery bytes and both profile backups were verified. The desktop administrator handoff was started. The last package readback still identified published Preview 7. No installation success is claimed.
+
+Prior independent reviews cover the application changes through 5db0393 only. This reporting update changes no application source. [Reporting baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a4b458ff7d21ceeff45a2ce02afe2e6ba9cc62ed) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T01:16:20Z — Audit b8f25df · Bounded SSH and Accounts deadlines (F7–F8)
 
 All eight audit findings are repaired in source. SSH responses now share a streaming limit across both output channels. Website restart and package handoff report uncertain effects without replay. Accounts times out during preparation or queued output and rejects late approvals. Automatic key checks use the selected agent. Offscreen Manager can retry a failed verified launch and close normally. 311 distinct passing unittest cases across the increments. Five earlier opt-in skips passed separately. Offline Chromium desktop and mobile passed. The isolated Debian test build verified all 238 files and 47 original inert payloads. No installation. Sol high independent static review accepted ea7a435..5db0393 including F7–F8, scoped agent use and the Qt launch/close test. Earlier reviewed source increments c9981eb and 39471b7 remain separately recorded. [Source 5db0393](https://github.com/rtariq2015/cloudstick-direct/commit/5db0393113e32873b88772804c247c972fc23903) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
