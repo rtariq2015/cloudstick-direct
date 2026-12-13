@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T13:02:35Z — Preview 10 · first power-on reported, verification pending
+
+The owner reported starting the test Pi with the prepared card. Manager previously confirmed offline preparation and safe unmount. Startup and local installation remain unverified. The public identity saved from the physical card is available for the proposed pairing.
+
+Keep the original device identity intact. A power-on report cannot establish that setup completed. No remote check, restart, enrollment or account action was performed in this preparation step.
+
+No source change or new tests. Independent review of the application covered 8ffcbc2. Draft #12 showed no checks or formal reviews at 3f88bd3. CodeRabbit previously skipped draft review. Pullfrog was not invoked.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
 
 At 12:57 UTC on 2026-12-13 the installed Manager showed step 5 with a successful offline preparation receipt for the designated fresh test card. The subsequent graphical result confirmed verified unmount. The user completed the flow on the laptop. The coordinator observed the results without invoking the write or eject actions.
