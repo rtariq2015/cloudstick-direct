@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
+
+Two owner-approved read-only checks completed at 2026-12-13T11:22:29Z. The public pairing file passed local validation and the installed Preview 8 protected inspection returned SD_TARGET_READY. No enrollment, installation, card preparation, Pi boot or login was performed by the coordinator.
+
+The checks used Manager’s physical-media identity validation and the installed sd-inspect handler with graphical administrator authentication. The full setup screens and Preview 9 installation remain untested on physical hardware. Pending packages require a working network during native first boot. Existing trust records were preserved. There is no network identity or service health verdict from these offline checks.
+
+Rechecked the local qualification kit with sha256sum, verified all 238 installed desktop files and both desktop archives with their distinct inventories, and simulated a single package upgrade using apt-get -s. No package was installed. No source change or additional test suite. Prior evidence at 372feed with the test fixture correction in 7ff0806 remains 185 passes and one native skip.
+
+At 9455ff7 draft PR #12 showed no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked. Independent static review covered fabcb92..372feed only. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
 
 Built cloudstick-installer_0.7.0~rc9_amd64.deb from 372feede98ef7255195f002eebcedfb088b2d798 with SHA-256 a24772c47a45d87f8c5a0d01fc89ff7c79cd9d360ee018c296357ff9b8f5dee2. Choose setup folder verifies a matching account package and a separately pinned repaired Pi core. An undersized card gets first-start guidance before administrator inspection. The working desktop remains on Preview 8. All 15 physical cases remain unqualified.

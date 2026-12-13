@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
+
+The protected card inspection supports planning only. Preview 8 lacks the local setup folder action. Preview 9 still needs a graphical installation test, a full device-bound review, and separate permission before any card write. Clean Zorin acceptance requires the disposable guest, snapshot and isolated network. The production update case still needs a genuine published release pair.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
 
 The working Preview 8 installation cannot select the new local kit. A clean Zorin 18.2 guest still needs a snapshot, isolated internet, normal installer and runtime setup. The public updater still lacks a qualifying release chain. An unverified network listing cannot establish first-boot completion or device identity. A headless Pi without an existing trusted graphical session needs a safe shutdown path. No new card binding, protected inspection, preparation, Pi qualification, account session or USB-to-cloud verification has occurred.

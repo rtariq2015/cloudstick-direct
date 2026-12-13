@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T11:24:05Z — Fresh installation qualification · read-only card preflight
+
+Confirm the authorized desktop environment for Preview 9. Use the graphical installer and select the verified setup folder. Recheck the same card and stop at the exact plan before write approval. Preserve previous records and require an independent identity match on later connection.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
 
 Arrange safe shutdown of the fresh OS before moving its card. Confirm the unique media and board, then obtain scoped authorization for protected inspection. Separately authorize clean guest execution. Preserve all earlier cards, claims, profiles and identity records. The complete sequence requires actual graphical actions and verified outcomes. Keep the public update case blocked until a genuine prior installation and newer public packages are available.
