@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T00:18:26Z — Beginner workflow
+
+Continue Phase 3 with protected USB browsing and downloading, observed backup status and guided sample verification. Suggested prompt — “Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.” [Source 303d562](https://github.com/rtariq2015/cloudstick-direct/commit/303d5629180cc891b769b7521d4517b5f1f66f05) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:09:20Z — Beginner workflow
 
 Continue Phase 2 with bounded discovery, trusted pairing and one selected device across Manager. Suggested prompt — “Continue the approved beginner workflow source changes, keeping live tests separate.” [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)

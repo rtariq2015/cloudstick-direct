@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T00:18:26Z — Phase 2 · Discovery and pairing
+
+Discovery may query all local links and shows only matching main-link results. No publisher installation or hardware discovery was tested. Pairing needs independently trusted media or an administrator public key. The new export depends on an existing unique OS key at first boot. Previously prepared cards need the trusted import path. [Source 303d562](https://github.com/rtariq2015/cloudstick-direct/commit/303d5629180cc891b769b7521d4517b5f1f66f05) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:09:20Z — Account setup boundaries
 
 Matching Pi helper required. Legacy expired profiles without prior verified account binding stop safely. Folder choice is bounded to the configured destination or supported top-level names. Actual ARM login, MFA, upload, USB comparison and Tailscale access have not been qualified. [Source a6b02c7](https://github.com/rtariq2015/cloudstick-direct/commit/a6b02c7746d23d18de181d31a4161db2dae19c78) · [Account guide](GUI-INTEGRATION.md#manager-account-setup)
