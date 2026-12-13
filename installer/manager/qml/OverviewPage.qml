@@ -151,12 +151,13 @@ ColumnLayout {
             onClicked: root.shell.showWebsiteLinks()
         }
         Action {
-            text: "Run diagnostics"
+            objectName: "overviewDiagnostics"
+            text: root.state.diagnosticReceipt ? "See check results" : "Run diagnostics"
             emphasis: !root.state.configuredWebsite && !!root.state.selected
             enabled: root.state.canCheck
             onClicked: {
                 root.shell.selectedPage = "Diagnostics"
-                root.bridge.check("diagnostics")
+                if (!root.state.diagnosticReceipt) root.bridge.check("diagnostics")
             }
         }
         Action {

@@ -22,6 +22,9 @@ ColumnLayout {
     readonly property var theme: shell.designTheme
     readonly property var state: bridge.state
     readonly property var service: state.data.services.find(row => row.label === "Filen backup service")
+    // A service snapshot can refresh the running state, never the account or upload result.
+    readonly property bool showService: state.hasReport && !!service && (!check.backupState ||
+        Date.parse(state.data.last_refreshed.replace(" ", "T").replace(" UTC", "Z")) > Date.parse(check.checked))
     readonly property bool canConfigure: shell.canOpenAccountTools && state.canCheck
     spacing: theme.gap
 
@@ -69,8 +72,10 @@ ColumnLayout {
                     theme: root.theme
                     title: "Backup service"
                     kind: "Services"
-                    statusText: root.needsRepair ? (root.check.backupState === "stopped" ? "Stopped" : "Startup failed") : root.check.backupState === "starting" ? "Starting" : root.check.backupState === "running" ? "Enabled and running" : root.check.backupState === "paused" ? "Paused" : root.check.backupState === "absent" ? "Not enabled" : root.state.hasReport && root.service ? root.service.health + " · " + root.state.data.last_refreshed : "Check pending"
-                    active: root.check.backupState ? root.check.backupState === "running" : root.state.hasReport && root.service?.state === "active"
+                    objectName: "backupServiceReading"
+                    statusText: root.showService ? root.service.health + " · " + root.state.data.last_refreshed :
+                                root.needsRepair ? (root.check.backupState === "stopped" ? "Stopped" : "Startup failed") : root.check.backupState === "starting" ? "Starting" : root.check.backupState === "running" ? "Enabled and running" : root.check.backupState === "paused" ? "Paused" : root.check.backupState === "absent" ? "Not enabled" : "Check pending"
+                    active: root.showService ? root.service.state === "active" : root.check.backupState === "running"
                 }
                 Ui.FeatureStatusTile {
                     theme: root.theme
@@ -89,8 +94,15 @@ ColumnLayout {
             Flow {
                 Layout.fillWidth: true
                 spacing: 8
-                Action { text: root.needsRepair ? "Repair backup" : root.check.backupState === "running" ? "Review or pause backup" : root.check.backupState === "paused" ? "Review or resume backup" : "Set up cloud backup"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
-                Action { text: "Check service"; enabled: root.state.canCheck; onClicked: root.bridge.check("monitoring") }
+                Action { text: root.showService && root.service.state === "active" ? "Review backup" : root.needsRepair ? "Repair backup" : root.check.backupState === "running" ? "Review or pause backup" : root.check.backupState === "paused" ? "Review or resume backup" : "Set up cloud backup"; emphasis: true; enabled: root.canConfigure; onClicked: root.shell.openAccountSetup("filen") }
+                Action {
+                    text: root.state.diagnosticReceipt ? "See check results" : "Check service"
+                    enabled: root.state.canCheck && !root.check.busy
+                    onClicked: {
+                        if (root.state.diagnosticReceipt) root.shell.selectedPage = "Diagnostics"
+                        else root.bridge.check("monitoring")
+                    }
+                }
                 Action { text: "Choose a device"; visible: !root.state.selected; onClicked: root.shell.selectedPage = "Devices" }
                 Action { text: "Cancel check"; visible: root.state.canCancel; onClicked: root.bridge.cancel() }
             }

@@ -216,12 +216,12 @@ ApplicationWindow {
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                 ColumnLayout { width: navigationScroll.availableWidth; spacing: win.height < 720 ? 2 : 6
             Repeater {
-                model: ["Home", "Overview", "Devices", "Installation", "Files", "Backup", "Diagnostics", "Updates", "Settings", "Services", "Terminal"]
+                model: ["Home", "Files", "Backup", "Devices", "Installation", "Settings", "Updates", "Overview", "Diagnostics", "Services", "Terminal"]
                 delegate: Button {
                     id: nav
                     required property string modelData
                     Layout.fillWidth: true; implicitHeight: win.height < 720 ? 36 : 42
-                    visible: ["Services", "Terminal"].indexOf(modelData) < 0 || win.advancedOpen || win.selectedPage === modelData
+                    visible: ["Updates", "Overview", "Diagnostics", "Services", "Terminal"].indexOf(modelData) < 0 || win.advancedOpen || win.selectedPage === modelData
                     objectName: "nav" + modelData
                     Accessible.name: modelData
                     enabled: !updates.state.installing && !updates.state.recovery
@@ -244,7 +244,15 @@ ApplicationWindow {
                     }
                 }
             }
-            Action { objectName: "advancedNavigation"; text: win.collapsed ? "···" : "Advanced tools"; Layout.fillWidth: true; onClicked: win.advancedOpen = !win.advancedOpen }
+            Action {
+                objectName: "advancedNavigation"
+                Accessible.name: win.advancedOpen ? "Hide advanced tools" : "Advanced tools"
+                text: win.collapsed ? "···" : Accessible.name
+                ToolTip.visible: hovered && win.collapsed
+                ToolTip.text: Accessible.name
+                Layout.fillWidth: true
+                onClicked: win.advancedOpen = !win.advancedOpen
+            }
                 }
             }
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: win.line }
@@ -272,7 +280,7 @@ ApplicationWindow {
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 26; anchors.rightMargin: 26; spacing: 10
                 Copy {
-                    text: win.guiding && win.journey === "find" ? "Connect your CloudStick" : manager.state.selectedLabel || "CloudStick Direct Manager"
+                    text: win.selectedPage === "Home" ? "Home" : win.guiding && win.journey === "find" ? "Connect your CloudStick" : manager.state.selectedLabel || "CloudStick Direct Manager"
                     elide: Text.ElideRight
                     font.pixelSize: design.secondarySize
                     color: win.muted
@@ -377,7 +385,84 @@ ApplicationWindow {
                         text: "Close website link"
                         onClicked: manager.closeLocalSite()
                     }
-                    ConnectionStatus { visible: home.paired; shell: win; Layout.fillWidth: true }
+                    Ui.Card {
+                        id: checkCard
+                        theme: design
+                        visible: home.paired && !manager.state.identityIssue
+                        Layout.fillWidth: true
+                        implicitHeight: checkContent.implicitHeight + 32
+                        readonly property var checks: manager.state.diagnosticRows.filter(row => row.state !== "not-tested")
+                        readonly property int passed: checks.filter(row => row.state === "healthy").length
+                        readonly property bool blocked: accounts.state.busy || accounts.state.writing || win.updateBlocked || installationController.state.busy
+                        ColumnLayout {
+                            id: checkContent
+                            anchors.fill: parent; anchors.margins: 16; spacing: 10
+                            Flow {
+                                Layout.fillWidth: true; spacing: 8
+                                Action {
+                                    objectName: "homeCheck"
+                                    text: manager.state.diagnosing ? "Checking…" : "Check my CloudStick"
+                                    emphasis: true
+                                    enabled: manager.state.canCheck && !checkCard.blocked
+                                    onClicked: manager.check("diagnostics")
+                                }
+                                Action {
+                                    objectName: "stopHomeCheck"
+                                    visible: manager.state.diagnosing
+                                    text: "Cancel check"
+                                    onClicked: manager.stopDiagnostics()
+                                }
+                                Action {
+                                    objectName: "homeResults"
+                                    visible: checkCard.checks.length > 0
+                                    text: "See details"
+                                    onClicked: win.selectedPage = "Diagnostics"
+                                }
+                            }
+                            Copy {
+                                objectName: "homeCheckMessage"
+                                Layout.fillWidth: true
+                                text: manager.state.diagnosing ?
+                                      (homeConnection.keyed ? "Checking your CloudStick…" : "If a password window opens, use your Pi password. Press Alt+Tab to find the window.") :
+                                      manager.state.diagnosticNotice || (checkCard.blocked || manager.state.busy ? "Finish the current task before checking again." :
+                                      manager.state.deviceCheck === "Last connection check failed" ? "Couldn’t reach your CloudStick. Check your connection and try again." :
+                                      checkCard.checks.length ? checkCard.passed + " of " + checkCard.checks.length + " checks passed · " + homeConnection.lastSeen(manager.state.diagnosticReceipt) :
+                                      "Check the Pi, USB storage, website, private access and backup together.")
+                            }
+                            GridLayout {
+                                visible: checkCard.checks.length > 0
+                                Layout.fillWidth: true
+                                columns: width >= 810 ? 3 : width >= 540 ? 2 : 1
+                                columnSpacing: 12; rowSpacing: 6
+                                Repeater {
+                                    model: checkCard.checks
+                                    delegate: Copy {
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        readonly property var labels: ({"One-time setup receipt": "Installation", "Website password protection": "Website lock",
+                                            "Pi health report": "Pi health", "Protected USB source": "USB storage",
+                                            "Tailscale account connection": "Private access", "Automatic backup service": "Backup service"})
+                                        text: (labels[modelData.title] || modelData.title) + " · " +
+                                              (modelData.state === "healthy" ? "Passed" : modelData.state === "failed" ? "Failed" : "Unknown")
+                                        color: modelData.state === "healthy" ? win.ink : design.warning
+                                    }
+                                }
+                            }
+                            Copy {
+                                Layout.fillWidth: true
+                                visible: checkCard.checks.length > 0
+                                color: win.muted
+                                text: "This checks website protection and the backup service. Website sign-in and file transfers need separate tests."
+                            }
+                            Copy {
+                                Layout.fillWidth: true
+                                color: win.muted
+                                visible: home.progress.watch || home.progress.paused || (!!home.progress.seen && !checkCard.checks.length)
+                                text: (home.progress.paused ? "Automatic checks paused. See More options." : home.progress.watch ? "Automatic connection checks on" : "") +
+                                      (home.progress.seen ? "  Last seen " + homeConnection.lastSeen(home.progress.seen) : "")
+                            }
+                        }
+                    }
                     Ui.ActionCard {
                         visible: !home.paired && manager.state.names.length === 0 && !home.sd.locked
                         theme: design; kind: "Installation"; primary: true
@@ -410,7 +495,7 @@ ApplicationWindow {
                         visible: home.paired; Layout.fillWidth: true; spacing: 8
                         Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
                         Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.showWebsiteLinks() }
-                        Action { objectName: "continueSetup"; text: "Continue setup"; emphasis: true; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
+                        Action { objectName: "continueSetup"; text: "Continue setup"; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
                     }
                     Copy {
                         Layout.fillWidth: true
@@ -418,15 +503,16 @@ ApplicationWindow {
                         text: "Installation needs review. Keep the card as it is and check recovery before continuing."
                     }
                     Action {
-                        visible: home.sd.locked
+                        visible: home.sd.locked && (!home.paired || home.reviewing || home.sd.ejectStatus !== "ejected" || home.progress.recovery)
                         text: home.sd.ejectStatus === "ejected" ? "Review startup instructions" : "Review previous card preparation"
                         onClicked: win.selectedPage = "Installation"
                     }
-                    Copy { Layout.fillWidth: true; visible: home.progress.ready; text: "Setup checks completed · " + home.progress.checked + ". Check again for current status." }
+                    Copy { Layout.fillWidth: true; visible: home.reviewing && home.progress.ready; text: "Setup checks completed · " + home.progress.checked + ". Check again for current status." }
                     Action { text: home.reviewing ? "Show less" : (home.paired ? "More options" : "See setup steps"); onClicked: home.reviewing = !home.reviewing }
                     ColumnLayout {
                         visible: home.reviewing
                         Layout.fillWidth: true; spacing: 10
+                        ConnectionStatus { id: homeConnection; visible: home.paired; compact: true; shell: win; Layout.fillWidth: true }
                         Flow {
                             Layout.fillWidth: true; spacing: 8; visible: home.paired
                             Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }

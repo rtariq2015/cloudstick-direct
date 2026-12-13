@@ -40,7 +40,7 @@ ColumnLayout {
             title: "Diagnostics"
             subtitle: "Find device problems and review what to do next."
         }
-        Action { objectName: "pageReadStatus"; text: "Run diagnostics"; emphasis: true; enabled: root.state.canCheck; onClicked: root.bridge.check("diagnostics") }
+        Action { objectName: "pageReadStatus"; text: root.state.diagnosticReceipt ? "Check again" : "Run diagnostics"; emphasis: true; enabled: root.state.canCheck; onClicked: root.bridge.check("diagnostics") }
     }
 
     Ui.Card {

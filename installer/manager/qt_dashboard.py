@@ -68,6 +68,8 @@ class ManagerBridge(QObject):
         self.busy = False
         self.closed = False
         self.selection_epoch = 0
+        self.diagnosing = False
+        self.diagnostic_notice = ""
         self.diagnostic_revision = 0
         self.password_session = None
         self.jobs = UIJobs(self)
@@ -164,6 +166,7 @@ class ManagerBridge(QObject):
                     rows=[dict(name=n, label=self.labels.get(n, n),
                                receipt=self.last_tests.get(n, "Check not run")) for n in self.names],
                     data=self.snapshot(), hasReport=self.report is not None,
+                    diagnosing=self.busy and self.diagnosing, diagnosticNotice=self.diagnostic_notice,
                     diagnosticRows=setup_diagnostics.rows(self.diagnostics),
                     installationStage=setup_diagnostics.installation_stage(self.diagnostics),
                     diagnosticReceipt=self.diagnostic_receipt,
@@ -190,7 +193,7 @@ class ManagerBridge(QObject):
 
     def update_job_controls(self):
         if not self.busy:
-            self.discovering = False
+            self.discovering = self.diagnosing = False
         self.changed.emit()
 
     def cancel_password(self):
@@ -198,7 +201,18 @@ class ManagerBridge(QObject):
             self.password_session.cancel()
             self.password_session = None
 
+    @Slot()
+    def stopDiagnostics(self):
+        # Discard only this reading. Keep any open website and account session intact.
+        if self.busy and self.diagnosing:
+            self.diagnosing = False
+            self.cancel_password()
+            self.diagnostic_notice = "Check cancelled."
+            self.changed.emit()
+
     def invalidate(self):
+        self.diagnosing = False
+        self.diagnostic_notice = ""
         self.drop_local_site()
         self.selection_epoch += 1
         if hasattr(self, 'accounts'):
@@ -462,12 +476,14 @@ class ManagerBridge(QObject):
             context = identity_context(self.registry, self.routes, name, mode)
         except LOCAL_ERRORS:
             self.status = "Registered device details are unavailable. No connection was made."
+            self.diagnostic_notice = self.status
             self.changed.emit()
             return
         if (auth != KEY and ((hasattr(self, "accounts") and self.accounts.password_busy()) or (hasattr(self, "terminal_controller")
                 and self.terminal_controller.password_busy()) or
                 (hasattr(self, "files_controller") and self.files_controller.password_busy()))):
             self.status = "Finish the existing Terminal or Files password session before another password prompt."
+            self.diagnostic_notice = self.status
             self.changed.emit()
             return
         self.cancel_password()
@@ -475,7 +491,12 @@ class ManagerBridge(QObject):
         self.password_session = session
         self.status = f"Checking {name} · {mode}. No remote changes requested."
         self.result = self.status
-        if kind == "diagnostics":
+        self.diagnostic_notice = ""
+        self.diagnosing = kind == "diagnostics"
+        if self.diagnosing:
+            self.report = None
+            self.report_receipt = ""
+            self.device_check = ""
             if hasattr(self, "accounts"):
                 self.accounts.website_time = None
                 self.accounts.changed.emit()
@@ -494,6 +515,7 @@ class ManagerBridge(QObject):
                 lambda: self.routes.inspect(name, probe, mode=mode, authentication=auth, password_session=session))
         self.jobs.start(work, lambda report: self.deliver(kind, name, mode, report),
                         lambda: not self.closed and epoch == self.selection_epoch and self.selection == [name]
+                        and (kind != "diagnostics" or self.diagnosing)
                         and mode == self.mode and auth == self.authentication and self.context_matches(context))
 
     def deliver(self, kind, name, mode, report):
@@ -540,7 +562,10 @@ class ManagerBridge(QObject):
                 self.status = 'Checks received. Review each result below; untested functions remain unverified.'
                 lines.append('Service readings do not establish completed installation or backup integrity.')
             else:
-                self.status = 'Device checks unavailable. Check the selected device and sign-in method.'
+                self.status = "Couldn’t check your CloudStick. Check your connection and sign-in method."
+                if status == "AUTHENTICATION_REQUIRED" and self.authentication != KEY:
+                    self.status = "Pi sign-in didn’t finish. Try again and use Alt+Tab to find the Pi password window."
+                self.diagnostic_notice = self.status
         elif kind == "connection":
             ok = report.get("status") == "CONNECTED" and report.get("connected") is True
             self.last_tests[name] = ("Last test succeeded" if ok else "Last test failed") + f" · {when} · not live"

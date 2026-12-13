@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "product": "CloudStick Direct",
-  "version": "0.7.0-preview.12",
-  "debian_version": "0.7.0~rc12",
+  "version": "0.7.0-preview.13",
+  "debian_version": "0.7.0~rc13",
   "channel": "preview",
   "desktop_runtime": {
     "python": "3.12",

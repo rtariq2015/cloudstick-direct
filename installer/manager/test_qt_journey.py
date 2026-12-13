@@ -1,4 +1,4 @@
-"""Preview 11. Actual QML, disposable registry and synthetic transports only."""
+"""Actual QML, disposable registry and synthetic transports only."""
 import json
 import threading
 import unittest
@@ -32,6 +32,76 @@ class JourneyTests(unittest.TestCase):
         button.forceActiveFocus()
         QTest.keyClick(self.window, Qt.Key_Space)
         QTest.qWait(25)
+
+    def test_home_one_read_shared_across_pages_and_selection(self):
+        self.enroll()
+        b = self.bridge
+        self.window.resize(720, 600)
+        self.window.setProperty('selectedPage', 'Home')
+        for page in ('Overview', 'Diagnostics', 'Services', 'Terminal', 'Updates'):
+            self.assertFalse(self.item('nav' + page).isVisible())
+        report = setup_diagnostics.validate_report(dict(fixture(), first_boot='locally-installed'))
+        with patch.object(b.routes, 'inspect', return_value=report) as inspect:
+            self.activate('homeCheck')
+            self.wait_job()
+            self.assertIn('6 of 6 checks passed', self.item('homeCheckMessage').property('text'))
+            self.activate('homeResults')
+            self.assertEqual(self.window.property('selectedPage'), 'Diagnostics')
+            self.assertEqual(len(b.state['diagnosticRows']), 10)
+            self.activate('navBackup')
+            self.assertIn('Running', self.item('backupServiceReading').property('statusText'))
+            self.assertFalse(b.accounts.state['verified'])
+            self.activate('advancedNavigation')
+            self.activate('navOverview')
+            self.activate('overviewDiagnostics')
+            self.assertEqual(self.window.property('selectedPage'), 'Diagnostics')
+            inspect.assert_called_once()
+            self.assertIs(inspect.call_args.args[1], setup_diagnostics.inspect_remote)
+        b.selectDevice('')
+        self.assertFalse(b.state['diagnosticRows'])
+        self.assertFalse(b.state['hasReport'])
+        self.assertFalse(self.item('homeResults').isVisible())
+
+    def test_home_unknown_failed_and_unfinished_sign_in(self):
+        self.enroll()
+        b = self.bridge
+        b.setAuthentication(PASSWORD)
+        b.setAppearance('Dark')
+        self.window.setProperty('selectedPage', 'Home')
+        report = setup_diagnostics.validate_report(dict(fixture(), health_http=503, readonly_usb=None))
+        with patch.object(b.routes, 'inspect', side_effect=[
+                report, {'status': 'AUTHENTICATION_REQUIRED'}, {'status': 'HOST_IDENTITY_REJECTED'}]):
+            self.activate('homeCheck')
+            self.wait_job()
+            self.assertIn('4 of 6 checks passed', self.item('homeCheckMessage').property('text'))
+            self.activate('homeCheck')
+            self.wait_job()
+            self.assertIn('Pi password', self.item('homeCheckMessage').property('text'))
+            self.assertFalse(b.state['diagnosticReceipt'])
+            self.assertFalse(b.state['hasReport'])
+            self.activate('homeCheck')
+            self.wait_job()
+            self.assertTrue(b.state['identityIssue'])
+            self.assertFalse(self.item('homeCheck').isVisible())
+
+    def test_home_cancellation_discards_late_result_without_resetting_accounts(self):
+        self.enroll()
+        b = self.bridge
+        self.window.setProperty('selectedPage', 'Home')
+        release = threading.Event()
+        self.addCleanup(release.set)
+        report = setup_diagnostics.validate_report(fixture())
+        with (patch.object(b.routes, 'inspect', side_effect=lambda *a, **k: release.wait(2) and report),
+              patch.object(b.accounts, 'reset') as reset):
+            self.activate('homeCheck')
+            self.assertFalse(self.item('homeCheck').isEnabled())
+            self.activate('stopHomeCheck')
+            release.set()
+            self.wait_job()
+            self.assertFalse(b.state['diagnosticReceipt'])
+            self.assertFalse(b.state['hasReport'])
+            self.assertIn('cancelled', self.item('homeCheckMessage').property('text'))
+            reset.assert_not_called()
 
     def test_large_website_controls_keyboard_copy_and_switch(self):
         self.enroll()
