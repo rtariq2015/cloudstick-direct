@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T00:25:07Z — Phase 3 · Everyday files and backup checks
+
+USB tests require choosing the correct FAT USB test drive. No hardware, cloud or scanner was used. Only the sample is verified. The native client supplies no reliable last scan, pending count or last upload here. Mount checks do not provide a snapshot. Cloud checks require matching Pi helpers and detached USB data. [Source 1ae370f](https://github.com/rtariq2015/cloudstick-direct/commit/1ae370f1d1206ce5ff4c46be37dbcef784eb1add) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:18:26Z — Phase 2 · Discovery and pairing
 
 Discovery may query all local links and shows only matching main-link results. No publisher installation or hardware discovery was tested. Pairing needs independently trusted media or an administrator public key. The new export depends on an existing unique OS key at first boot. Previously prepared cards need the trusted import path. [Source 303d562](https://github.com/rtariq2015/cloudstick-direct/commit/303d5629180cc891b769b7521d4517b5f1f66f05) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

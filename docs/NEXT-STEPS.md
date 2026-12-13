@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## 2026-12-13T00:25:07Z — Beginner workflow
+
+Continue Phase 4 with adaptive Home, resumable setup and desktop installation. Suggested prompt — “Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.” [Source 1ae370f](https://github.com/rtariq2015/cloudstick-direct/commit/1ae370f1d1206ce5ff4c46be37dbcef784eb1add) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T00:18:26Z — Beginner workflow
 
 Continue Phase 3 with protected USB browsing and downloading, observed backup status and guided sample verification. Suggested prompt — “Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.” [Source 303d562](https://github.com/rtariq2015/cloudstick-direct/commit/303d5629180cc891b769b7521d4517b5f1f66f05) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)

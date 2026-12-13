@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T00:18:26Z",
+  "updated_at": "2026-12-13T00:25:07Z",
   "development": {
-    "milestone": "Phase 2 · Discovery and pairing",
-    "overall_status": "Manager can import a trusted Ed25519 public file, remember a device and sign-in preferences across pages and reopen, save a private-only route and search bounded local service advertisements alongside recent neighbors. New first-boot code can export the distinct OS host public key on the trusted boot card.",
+    "milestone": "Phase 3 · Everyday files and backup checks",
+    "overall_status": "Open USB files checks the read-only FAT mount and uses the existing verified download engine with a remembered folder picker. Advanced file tools remain available. Backup distinguishes service and cloud checks from a host-written sample compared against both the protected source and a fresh Filen download.",
     "source_version": {
-      "git_sha": "303d5629180cc891b769b7521d4517b5f1f66f05",
+      "git_sha": "1ae370f1d1206ce5ff4c46be37dbcef784eb1add",
       "sha_semantics": "Manager source at report preparation. Published Preview 7 remains at c5e40a2.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "303d5629180cc891b769b7521d4517b5f1f66f05"
+      "last_verified_commit": "1ae370f1d1206ce5ff4c46be37dbcef784eb1add"
     },
     "pull_requests": [
       {
@@ -23,8 +23,8 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "8a558592fe9e3780f8019b1dbb7b3b42c048a7e2",
-        "verified_at": "2026-12-13T00:18:26Z",
+        "verified_head_sha": "eb78f78d968f48c13b472ca84ee45be90f27a5b9",
+        "verified_at": "2026-12-13T00:25:07Z",
         "checks_at_verified_head": "No reported checks or formal reviews at the pre-change head. CodeRabbit has no current approval. Pullfrog was not invoked.",
         "scope": "The Manager and installer draft PR carries published Preview 5 source, controls and evidence. Merge awaits separate authorization."
       },
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Continue Phase 3 with protected USB browsing and downloading, observed backup status and guided sample verification."
+      "Continue Phase 4 with adaptive Home, resumable setup and desktop installation."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -128,7 +128,8 @@
       "Published Preview 7 Add device rework with Connect and save, independently verified first connection, and reuse of an existing saved device. Public downloads passed.",
       "Verified owner-approved Preview 7 laptop installation and opened Add device. Both Manager profiles were preserved and installed-package enrollment checks passed.",
       "Qt account setup uses the selected device, masked sign-in and an authenticated Filen folder choice with separate upload consent. Tailscale connection and website checks return separate results.",
-      "Manager can import a trusted Ed25519 public file, remember a device and sign-in preferences across pages and reopen, save a private-only route and search bounded local service advertisements alongside recent neighbors. New first-boot code can export the distinct OS host public key on the trusted boot card."
+      "Manager can import a trusted Ed25519 public file, remember a device and sign-in preferences across pages and reopen, save a private-only route and search bounded local service advertisements alongside recent neighbors. New first-boot code can export the distinct OS host public key on the trusted boot card.",
+      "Open USB files checks the read-only FAT mount and uses the existing verified download engine with a remembered folder picker. Advanced file tools remain available. Backup distinguishes service and cloud checks from a host-written sample compared against both the protected source and a fresh Filen download."
     ],
     "component_status": [
       {
@@ -209,7 +210,7 @@
     ],
     "remaining_work": [
       "Test the matching device helper on designated hardware under separate approval. Qualify Filen authentication, USB-to-cloud transfer and public access independently.",
-      "Continue Phase 3 with protected USB browsing and downloading, observed backup status and guided sample verification.",
+      "Continue Phase 4 with adaptive Home, resumable setup and desktop installation.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
     "new_audit_findings": [
@@ -247,6 +248,13 @@
       "additional_source_fix_merged_and_installed": 2
     },
     "automated_tests": [
+      {
+        "scope": "Phase 3 account, Qt Files, SFTP transfer, policy, protocol and USB checks (grouped passes with overlap)",
+        "total": 79,
+        "passed": 79,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Phase 2 synthetic routes, registry, enrollment, pairing, card preparation, first boot and focused Qt checks (groups may overlap)",
         "total": 141,
@@ -986,6 +994,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Phase 3 · Everyday files and backup checks independent review",
+        "reviewed_sha": "1ae370f1d1206ce5ff4c46be37dbcef784eb1add",
+        "result": "Fixed independent review accepted 1ae370f for mount checks, Files actions and backup verification. Static review only."
+      },
+      {
         "reviewer": "Phase 2 · Discovery and pairing independent review",
         "reviewed_sha": "303d5629180cc891b769b7521d4517b5f1f66f05",
         "result": "Independent review of 1ae0ed0 raised multi-link browsing. The installed tool lacks an interface switch. The reviewer accepted the local-domain restriction and scope disclosure in 303d562."
@@ -1127,6 +1140,7 @@
       }
     ],
     "defects_and_blockers": [
+      "USB tests require choosing the correct FAT USB test drive. No hardware, cloud or scanner was used. Only the sample is verified. The native client supplies no reliable last scan, pending count or last upload here. Mount checks do not provide a snapshot. Cloud checks require matching Pi helpers and detached USB data.",
       "Discovery may query all local links and shows only matching main-link results. No publisher installation or hardware discovery was tested. Pairing needs independently trusted media or an administrator public key. The new export depends on an existing unique OS key at first boot. Previously prepared cards need the trusted import path.",
       "Matching Pi helper required. Legacy expired profiles without prior verified account binding stop safely. Folder choice is bounded to the configured destination or supported top-level names. Actual ARM login, MFA, upload, USB comparison and Tailscale access have not been qualified.",
       "Individual Pi advertisement behavior and active local discovery remain unverified. Physical touchscreen input has not been exercised.",
@@ -1139,12 +1153,12 @@
     "required_owner_approvals": [
       "Owner authorized phased local implementation, testing, fixed review and draft PR. No live actions, deployment, release or merge."
     ],
-    "next_action": "Continue Phase 3 with protected USB browsing and downloading, observed backup status and guided sample verification.",
+    "next_action": "Continue Phase 4 with adaptive Home, resumable setup and desktop installation.",
     "suggested_owner_prompt": "Continue approved beginner source work from the verified Manager draft. Keep live qualification separate.",
     "pi_modified": false,
     "pi_activity": "Source and disposable fixtures only. No hardware, real sign-in, deployment, publication of a release or change to installed Preview 7.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
