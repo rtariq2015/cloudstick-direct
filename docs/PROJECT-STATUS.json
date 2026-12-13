@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T13:35:32Z",
+  "updated_at": "2026-12-13T13:44:30Z",
   "development": {
-    "milestone": "Preview 10 · USB sample matched on phone, graphical verification blocked",
-    "overall_status": "One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.",
+    "milestone": "Preview 11 proposal · one setup window and website links",
+    "overall_status": "Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.",
     "source_version": {
-      "git_sha": "f0bf5aeb17dd24917ec877e20959c77ea3019393",
-      "sha_semantics": "f0bf5ae verified at report preparation. Preview 10 embeds 8ffcbc2. Same paired device and saved local route.",
+      "git_sha": "a81b07a9ed6c442b8f0b92af53de11457f39ede6",
+      "sha_semantics": "a81b07a verified at plan preparation. Preview 10 application reference 8ffcbc2. No Preview 11 build.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "f0bf5aeb17dd24917ec877e20959c77ea3019393"
+      "last_verified_commit": "a81b07a9ed6c442b8f0b92af53de11457f39ede6"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "f0bf5aeb17dd24917ec877e20959c77ea3019393",
-        "verified_at": "2026-12-13T13:35:32Z",
-        "checks_at_verified_head": "Documentation only. The application review covered 8ffcbc2. No new automated tests. Draft #12 at f0bf5ae showed no checks or formal reviews. CodeRabbit previously skipped the draft. Pullfrog was not invoked.",
-        "scope": "Physical USB sample and native Filen verification workflow. Unmerged draft."
+        "verified_head_sha": "a81b07a9ed6c442b8f0b92af53de11457f39ede6",
+        "verified_at": "2026-12-13T13:44:30Z",
+        "checks_at_verified_head": "Planning only. Read the installation, checklist, discovery, authentication, dashboard and website controls at a81b07a. No new application tests or independent review. Draft #12 had no checks or formal reviews at that head. CodeRabbit previously skipped the draft. Pullfrog was not invoked.",
+        "scope": "Setup and access plan. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "Collect usability feedback on the setup and verification screens. With separate permission, check current USB readiness and compare the same sample with a fresh cloud download. Preserve the sample and saved settings."
+      "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -147,7 +147,8 @@
       "At 12:54 UTC on 2026-12-13 the installed Preview 10 Manager was already on Personalize CloudStick. Its selected target matched the previously designated test card and current disk and partition metadata. The readiness result passed. No repeat inspection or preparation was started.",
       "At 12:57 UTC on 2026-12-13 the installed Manager showed step 5 with a successful offline preparation receipt for the designated fresh test card. The subsequent graphical result confirmed verified unmount. The user completed the flow on the laptop. The coordinator observed the results without invoking the write or eject actions.",
       "Manager paired the new installation with the public key previously obtained from the designated physical card. A separate local device was saved after successful sign-in. A private profile backup was verified and the previous saved identities were preserved. The graphical diagnostic snapshot at 2026-12-13T13:07:10Z recorded local installation completion and the expected 0.7.0~rc10 runtime. At 13:12 UTC the approved private workflow reported Tailscale running on the computer and confirmed the selected Pi online after the official browser handoff. This is a later result than the initial diagnostic snapshot. A private-route connection from the laptop remains untested. The workflow did not enable public access. At 13:16 UTC the guided sign-in with MFA reached account and folder review on the selected test Pi. The coordinator stopped at the enable control. The owner proceeded in Manager. The subsequent result confirmed automatic startup and service operation with a final account and folder check. No file transfer was tested.",
-      "One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download."
+      "One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.",
+      "Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step."
     ],
     "component_status": [
       {
@@ -227,7 +228,7 @@
       }
     ],
     "remaining_work": [
-      "Collect usability feedback on the setup and verification screens. With separate permission, check current USB readiness and compare the same sample with a fresh cloud download. Preserve the sample and saved settings.",
+      "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings. With separate authorization, compare the original sample against a fresh cloud download.",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -1301,12 +1302,12 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Single synthetic USB test only. Further live work, removal of the sample, public access, merge and release remain separate."
+      "Plan first. Owner approved an in-scope CloudStick software update on the designated test Pi only if required. Need, installed compatibility, verified artifact and recovery remain unestablished. Separate account, public exposure, merge and release boundaries remain."
     ],
-    "next_action": "Collect usability feedback on the setup and verification screens. With separate permission, check current USB readiness and compare the same sample with a fresh cloud download. Preserve the sample and saved settings.",
-    "suggested_owner_prompt": "Which steps were confusing, and what did you expect the app to do?",
-    "pi_modified": true,
-    "pi_activity": "One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.",
+    "next_action": "Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings.",
+    "suggested_owner_prompt": "Review the proposed setup sequence and final website links before development.",
+    "pi_modified": false,
+    "pi_activity": "No live checks or changes during planning. Earlier physical results remain historical.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
     "attempt_budget_state": "Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
@@ -5921,7 +5922,7 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "One approved USB-host sample on the designated device. No service or settings changes.",
+    "pi_modified_scope": "Planning only. No device access.",
     "sd_offline_installation": {
       "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",

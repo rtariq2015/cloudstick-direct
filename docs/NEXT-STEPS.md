@@ -1,5 +1,20 @@
 # Next steps and priorities
 
+## 2026-12-13T13:44:30Z — Preview 11 proposal · one setup window and website links
+
+Present the plan before implementation. The first proposed increment joins the existing installation and resume steps. Preserve the open USB verification and local health check findings.
+
+1. Reuse the graphical checklist and installation recovery records in one window from card preparation through physical startup. Recheck uncertain outcomes before continuing.
+2. Find the intended device locally and verify its independently trusted identity. Offer remembered access with separate consent and a verified per-device key. Never store the Pi password.
+3. Check connection status quietly while Manager is open. Show last contact and stop repeated failures without prompting in a loop. Keep Pi backup independent.
+4. Carry the same device into private access, optional public access, Filen and the guided USB test. Identify which prerequisite blocked verification. Check the same sample without duplicating it.
+5. Finish with local, private and optional public website addresses. Explain where each works. Offer Open website and Copy link for checked routes and keep them available from Home. Refresh stale links. A password challenge alone does not prove login or external reachability.
+6. Test device changes, interrupted steps, missing keys, network changes, stale links, public access off and byte comparison. Require focused review and separate physical qualification.
+
+Check existing interfaces before any Pi change. An in-scope Pi software update is conditionally approved if required. Verify identity, version compatibility, artifact, preservation and rollback before use. The desktop updater is separate. No fresh installation as a substitute.
+
+[Planning baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a81b07a9ed6c442b8f0b92af53de11457f39ede6) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:35:32Z — Preview 10 · USB sample matched on phone, graphical verification blocked
 
 Collect usability feedback on the setup and verification screens. With separate permission, check current USB readiness and compare the same sample with a fresh cloud download. Preserve the sample and saved settings.

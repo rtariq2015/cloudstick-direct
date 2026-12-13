@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-13T13:44:30Z — Preview 11 proposal · one setup window and website links
+
+Prepared a plan for one resumable setup window, trusted local discovery, optional remembered access, automatic read-only status while Manager is open, and a final website summary available again on Home. Preview 10 remains the application baseline. No implementation or live action in this planning step.
+
+Planning only. Read the installation, checklist, discovery, authentication, dashboard and website controls at a81b07a. No new application tests or independent review. Draft #12 had no checks or formal reviews at that head. CodeRabbit previously skipped the draft. Pullfrog was not invoked.
+
+[Planning baseline](https://github.com/rtariq2015/cloudstick-direct/commit/a81b07a9ed6c442b8f0b92af53de11457f39ede6) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:35:32Z — Preview 10 · USB sample matched on phone, graphical verification blocked
 
 One synthetic file was written via the graphical USB host workflow on the designated test setup. The visible sample text and unique identifier on the phone matched the USB host readback. Manager stopped before confirming a comparison of the protected source and a fresh cloud download.
