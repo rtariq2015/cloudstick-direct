@@ -1,7 +1,10 @@
-import json
 import ast
+import http.client
+import io
+import json
 import os
 import re
+import runpy
 import stat
 import tempfile
 import unittest
@@ -19,6 +22,13 @@ def fixture():
 
 
 class DiagnosticTests(unittest.TestCase):
+    @staticmethod
+    def probe_function(function, namespace):
+        # Compile a single source-controlled function from the fixed probe.
+        code = compile(ast.Module(body=[function], type_ignores=[]), '<fixed-probe>', 'exec')
+        exec(code, namespace)
+        return namespace[function.name]
+
     def receipt_probe(self, path, *, owner=0, links=1):
         tree=ast.parse(diagnostics.PROBE)
         function=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='installation_receipt')
@@ -31,8 +41,7 @@ class DiagnosticTests(unittest.TestCase):
         proxy=SimpleNamespace(O_RDONLY=os.O_RDONLY,O_NOFOLLOW=os.O_NOFOLLOW,O_NONBLOCK=os.O_NONBLOCK,
                               open=os.open,fdopen=os.fdopen,fstat=fstat)
         namespace={'Path':lambda name:ReceiptPath(),'os':proxy,'stat':stat,'json':json}
-        exec(compile(ast.Module(body=[function],type_ignores=[]),'<fixed-receipt-probe>','exec'),namespace)
-        return namespace['installation_receipt']
+        return self.probe_function(function, namespace)
 
     def test_firstboot_progress_requires_protected_status_and_distinguishes_old_boot(self):
         module = ast.parse(diagnostics.PROBE)
@@ -64,8 +73,7 @@ class DiagnosticTests(unittest.TestCase):
                          'os': SimpleNamespace(O_RDONLY=os.O_RDONLY, O_NOFOLLOW=os.O_NOFOLLOW,
                                                O_NONBLOCK=os.O_NONBLOCK, open=os.open, fdopen=os.fdopen, fstat=fstat),
                          'stat': stat, 're': re, 'json': json, 'command': command}
-            exec(compile(ast.Module(body=[function], type_ignores=[]), '<fixed-firstboot-probe>', 'exec'), namespace)
-            read_status = namespace['first_boot_status']
+            read_status = self.probe_function(function, namespace)
 
             def write(phase, identity=boot):
                 path.write_text(json.dumps(dict(schema=1, phase=phase, boot=identity)))
@@ -92,6 +100,100 @@ class DiagnosticTests(unittest.TestCase):
             self.assertEqual(read_status('unavailable'), 'unavailable')
             state = 'failed'
             self.assertEqual(read_status('recorded'), 'recovery-required')
+
+    def http_probe(self, field, reply):
+        # Execute the actual fixed function and its literal wire arguments.
+        tree = ast.parse(diagnostics.PROBE)
+        function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'local_status')
+        call, = [v for node in ast.walk(tree) if isinstance(node, ast.Dict)
+                 for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == field]
+        self.assertEqual(call.func.id, 'local_status')
+        args = [ast.literal_eval(arg) for arg in call.args]
+        namespace = {'http': http, 're': re, 'json': json}
+        local_status = self.probe_function(function, namespace)
+        with patch.object(http.client, 'HTTPConnection') as connect:
+            client = connect.return_value
+            client.getresponse.side_effect = lambda: reply(*client.request.call_args.args)
+            result = local_status(*args)
+            connect.assert_called_once_with('127.0.0.1', 8092 if field == 'health_http' else 8091, timeout=2)
+            client.request.assert_called_once()
+            client.close.assert_called_once()
+        return result
+
+    @staticmethod
+    def response(status, body=b'', mime='application/json', size=None, extra=b''):
+        length = len(body) if size is None else size
+        headers = (f'HTTP/1.0 {status} Test\r\nContent-Type: {mime}\r\n'
+                   f'Content-Length: {length}\r\n').encode()
+        stream = io.BytesIO(headers + extra + b'\r\n' + body)
+        response = http.client.HTTPResponse(SimpleNamespace(makefile=lambda _: stream))
+        response.begin()
+        return response
+
+    def test_health_uses_packaged_server_report_even_with_a_file_named_health(self):
+        # LocalControlHandler inherits this GET implementation. Use only a
+        # disposable mount and synthetic memory, radio and uptime readings.
+        source = Path(__file__).resolve().parents[1] / 'payload/home/pi/cloudstick-direct-v2/server.py'
+        with patch.dict(os.environ, CLOUDSTICK_SHARED_FOLDER='fixture'):
+            handler = runpy.run_path(str(source))['Handler']
+        with tempfile.TemporaryDirectory() as folder:
+            share = Path(folder) / 'fixture'
+            share.mkdir()
+            fs = SimpleNamespace(**vars(os))
+            fs.stat = lambda path: SimpleNamespace(st_dev=-1) if path == '/mnt' else os.stat(path)
+            handler.do_GET.__globals__.update(MOUNT=folder, os=fs)
+            readings = {'/proc/meminfo': 'MemAvailable: 1024\nMemTotal: 2048\nSwapFree: 0\nSwapTotal: 0',
+                        '/sys/class/thermal/thermal_zone0/temp': '41000', '/proc/net/wireless': '',
+                        '/proc/uptime': '123 45'}
+
+            def serve(method, path):
+                self.assertEqual(method, 'GET')
+                request = handler.__new__(handler)
+                request.path = path
+                request.wfile = io.BytesIO()
+                request._text = lambda name, *args: readings[name]
+                headers = {}
+                request.send_response = lambda status: headers.update(status=status)
+                request.send_error = lambda status, *args: headers.update(status=status)
+                request.send_header = headers.__setitem__
+                request.end_headers = lambda: None
+                request.do_GET()
+                return self.response(headers['status'], request.wfile.getvalue(),
+                                     headers.get('Content-Type', ''), headers.get('Content-Length'))
+
+            with serve('GET', '/health') as old:
+                self.assertEqual(old.status, 503)
+            self.assertEqual(self.http_probe('health_http', serve), 200)
+            (share / 'health').write_bytes(b'synthetic file')
+            with serve('GET', '/health') as old:
+                self.assertEqual(old.read(), b'synthetic file')
+            self.assertEqual(self.http_probe('health_http', serve), 200)
+            (share / 'health').unlink()
+            share.rmdir()
+            self.assertEqual(self.http_probe('health_http', serve), 503)
+
+    def test_health_rejects_unrelated_incomplete_and_oversize_replies(self):
+        for body, options in [(b'{}', {}), (b'broken', {}), (b'[]', {}), (b'{}', {'size': 20}),
+                              (b'x' * 1025, {}), (b'{}', {'mime': 'text/html'}),
+                              (b'{}', {'extra': b'Transfer-Encoding: chunked\r\n'}),
+                              (b'{"ram":true,"swap":0,"total":2,"uptime":3}', {})]:
+            with self.subTest(options=options):
+                response = self.response(200, body, **options)
+                self.assertIsNone(self.http_probe('health_http', lambda *_, reply=response: reply))
+                self.assertTrue(response.isclosed())
+        for code in (301, 401, 503):
+            self.assertEqual(self.http_probe('health_http', lambda *_, status=code: self.response(status)), code)
+
+    def test_health_timeout_and_website_challenge_remain_separate(self):
+        def timeout(*args):
+            raise TimeoutError
+
+        def website(method, path):
+            self.assertEqual((method, path), ('GET', '/'))
+            return self.response(401)
+
+        self.assertIsNone(self.http_probe('health_http', timeout))
+        self.assertEqual(self.http_probe('website_http', website), 401)
 
     def test_registered_password_route_dispatches_only_the_fixed_diagnostic_probe(self):
         from connection_routes import ConnectionRoutes

@@ -94,8 +94,26 @@ def local_status(port, path):
     connection = http.client.HTTPConnection('127.0.0.1', port, timeout=2)
     try:
         connection.request('GET', path)
-        return connection.getresponse().status
-    except (OSError, http.client.HTTPException):
+        with connection.getresponse() as response:
+            if port != 8092 or response.status != 200:
+                return response.status
+            # The local server uses a query for health. A path like /health
+            # serves USB content, so an arbitrary 200 must never count as a pass.
+            size = response.getheader('Content-Length', '')
+            if (response.getheader('Content-Type') != 'application/json'
+                    or response.getheader('Transfer-Encoding') is not None
+                    or not re.fullmatch(r'[1-9][0-9]{0,3}', size) or int(size) > 1024):
+                return None
+            body = response.read(int(size))
+            if len(body) != int(size):
+                return None
+            data = json.loads(body)
+            if not isinstance(data, dict) or not all(
+                type(data.get(field)) is int and data[field] >= 0 for field in ('uptime', 'ram', 'total', 'swap')
+            ):
+                return None
+            return response.status
+    except (OSError, http.client.HTTPException, ValueError, RecursionError):
         return None
     finally:
         connection.close()
@@ -127,7 +145,7 @@ if not re.fullmatch(r'[0-9][A-Za-z0-9.+:~\-]{0,63}', version):
     version = ''
 receipt_state = installation_receipt(version)
 print(json.dumps({'system': result, 'website_http': local_status(8091, '/'),
-                  'health_http': local_status(8092, '/health'), 'readonly_usb': readonly_usb,
+                  'health_http': local_status(8092, '/?cs4=health'), 'readonly_usb': readonly_usb,
                   'tailscale': tailscale, 'installer_version': version, 'public_origin': public_origin,
                   'private_origin': private_origin, 'installation': receipt_state, 'first_boot': first_boot_status(receipt_state)}))
 '''
@@ -201,8 +219,8 @@ def rows(report):
                    detail='Recorded root-protected setup completion, not a live integrity or functional test. Earlier installations may have no receipt.'),
               check('Website password protection', report['website_http'], 401,
                     'Checks the password challenge. A successful sign-in still needs your browser.'),
-              check('Local health endpoint', report['health_http'], 200,
-                    'Checks the local response, without forwarding the maintenance port.'),
+              check('Pi health report', report['health_http'], 200,
+                    'Checks whether the Pi can report its memory use and how long it has been on.'),
               check('Protected USB source', report['readonly_usb'], True,
                     'Checks the read-only FAT mount. Writing and reading a USB file is a separate test.'),
               dict(title='Tailscale account connection',
