@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
+
+The working Preview 8 installation cannot select the new local kit. A clean Zorin 18.2 guest still needs a snapshot, isolated internet, normal installer and runtime setup. The public updater still lacks a qualifying release chain. An unverified network listing cannot establish first-boot completion or device identity. A headless Pi without an existing trusted graphical session needs a safe shutdown path. No new card binding, protected inspection, preparation, Pi qualification, account session or USB-to-cloud verification has occurred.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Fixture](https://github.com/rtariq2015/cloudstick-direct/commit/7ff0806d12629a7be305afd2738face63fd6c864) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
 
 This manual upgrade used an existing runtime and local package. Clean guest installation, first-run setup and a public in-app update remain unqualified. Z18-Q2 case results are unchanged. Preview 7 is still the latest published release.

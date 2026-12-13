@@ -1,5 +1,21 @@
 # Project changelog
 
+## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
+
+Built cloudstick-installer_0.7.0~rc9_amd64.deb from 372feede98ef7255195f002eebcedfb088b2d798 with SHA-256 a24772c47a45d87f8c5a0d01fc89ff7c79cd9d360ee018c296357ff9b8f5dee2. Choose setup folder verifies a matching account package and a separately pinned repaired Pi core. An undersized card gets first-start guidance before administrator inspection. The working desktop remains on Preview 8. All 15 physical cases remain unqualified.
+
+The companion cloudstick-installer_0.7.0~rc9_all.deb has SHA-256 e0e58ffc7d3bd492408bfb4a6a0b143a72a7d295d0ca095985f5a352d6842d83. The separate fresh-only core 0.6.0+candidate3.fresh1 has SHA-256 9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b. Its 157 files match 2db303a except the payload manifest and three Guardian and Wi-Fi files from 39471b7. The ordinary online release and helper template inventory retain the old core. The protected plan requires a fresh destination, paired account software, the two consents and saved one-use records. Native installation must still establish active-file integrity after account runtime handoff.
+
+Verified desktop and helper archives, 238 desktop files, 20 dependency names and exact core bytes. The extracted desktop with a temporary dpkg database accepted the kit and rejected altered path lists, launchers, application files and architecture. All files on a separate qualification ISO matched the local folder on readback. The offline guest launcher was syntax checked only. The guest was not launched.
+
+185 of 186 distinct isolated methods passed across focused runs. One native root and ARM test stayed skipped. The first release fixture omitted its required newline. Only that fixture changed in 7ff0806 and the affected method passed on attempt two. Qt offscreen used 150% scaling and logged a shared-process style warning. Browser smoke passed at 1440 and 390 pixels after selecting the existing matching browser cache on the second launch. Ruff reported 47 findings and Bandit reported 21 low findings with no scan errors across the changed Python paths at 372feed.
+
+Local commands used build_fresh_core.py, verify_deb.py --build-desktop, build_deb.sh, build_product_release.py, sha256sum -c, isoinfo and python -m unittest. Coverage comprised SD staging, first boot, target and image guards, pairing, diagnostics, admission, Qt installation, product flow, fresh kit, desktop pair, update and relaunch recovery, selected accounts, routes, Wi-Fi, Guardian, transfers, layout, and SD properties. The local test list, sample files and 15-case checklist remain separate from the repository.
+
+Fixed read-only independent review 1/2 accepted fabcb92..372feed for kit admission, boot readback, existing installations, consent and replay protection. The later test-only fixture correction was outside review. No hardware acceptance. At 7ff0806 draft #12 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked. No merge or release.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Fixture](https://github.com/rtariq2015/cloudstick-direct/commit/7ff0806d12629a7be305afd2738face63fd6c864) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
 
 The owner authorized the existing laptop upgrade separately. Zorin installed cloudstick-installer 0.7.0~rc8 amd64 from ed2f463 over the local repaired Preview 7 build. The installed verifier confirmed Preview 8. All 238 files matched the archive, both saved profiles matched their pre-upgrade hashes and recovery copies were retained.

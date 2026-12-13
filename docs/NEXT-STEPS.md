@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T04:01:43Z — Fresh installation qualification · Preview 9 local setup kit
+
+Arrange safe shutdown of the fresh OS before moving its card. Confirm the unique media and board, then obtain scoped authorization for protected inspection. Separately authorize clean guest execution. Preserve all earlier cards, claims, profiles and identity records. The complete sequence requires actual graphical actions and verified outcomes. Keep the public update case blocked until a genuine prior installation and newer public packages are available.
+
+[Candidate](https://github.com/rtariq2015/cloudstick-direct/commit/372feede98ef7255195f002eebcedfb088b2d798) · [Fixture](https://github.com/rtariq2015/cloudstick-direct/commit/7ff0806d12629a7be305afd2738face63fd6c864) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T03:43:12Z — Preview 8 · existing Zorin laptop upgrade verified
 
 Existing laptop update complete. No repeat installation is needed. Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.
