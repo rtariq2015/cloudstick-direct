@@ -53,6 +53,33 @@ class PromptTests(unittest.TestCase):
             prompts.answer('password', lambda _: 'invalid\ninput')
 
 
+class TrustedServiceTests(unittest.TestCase):
+    def test_trusted_runtime_states_and_replaced_unit(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as folder:
+            unit = Path(folder) / 'synthetic.service'
+            content = gui.render_service('/Synthetic')
+            unit.write_text(content)
+            info = SimpleNamespace(st_mode=0o100644, st_nlink=1, st_uid=0, st_size=len(content))
+            with (patch.object(gui.activation, 'UNIT_PATH', unit),
+                  patch.object(gui.activation, 'check_root_directory'),
+                  patch.object(Path, 'lstat', return_value=info),
+                  patch.object(gui.activation, 'system_command') as show):
+                for flag, active, state in [('enabled','failed','failed'), ('disabled','failed','failed-disabled'),
+                                            ('enabled','activating','starting'), ('enabled','inactive','stopped')]:
+                    show.return_value = (f'FragmentPath={unit}\nDropInPaths=\nNeedDaemonReload=no\n'
+                                         f'LoadState=loaded\nUnitFileState={flag}\nActiveState={active}')
+                    self.assertEqual(gui.service(content), state)
+                show.return_value = show.return_value.replace('DropInPaths=', 'DropInPaths=extra')
+                with self.assertRaises(gui.Stop):
+                    gui.service(content)
+                unit.write_text('!' + content[1:])
+                show.reset_mock()
+                with self.assertRaises(gui.Stop):
+                    gui.service(content)
+                show.assert_not_called()
+
+
 class JourneyTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -124,6 +151,60 @@ class JourneyTests(unittest.TestCase):
             self.command.assert_called_with('/usr/bin/systemctl', verb, '--now', gui.activation.UNIT)
             self.send.assert_called_with('filen-result', after)
         self.activate.assert_not_called()
+
+    def test_failed_service_check_pause_renew_and_restart(self):
+        gui.bind_account(self.email)
+        for state in ('failed', 'failed-disabled', 'stopped'):
+            self.service.return_value = state
+            self.service.side_effect = None
+            self.probe.side_effect = gui.Stop('expired')
+            gui.check_backup()
+            self.send.assert_any_call('backup-state', state)
+            self.send.assert_called_with('backup-result', 'expired')
+            self.service.side_effect = [state, state, 'failed-disabled', 'failed-disabled',
+                                        'failed-disabled', 'paused', 'running']
+            self.probe.side_effect = [gui.Stop('expired')] + [(self.email, self.dest)] * 4
+            gui.journey()
+            self.assertEqual(self.approve.call_args_list, [call('review','pause-repair'),
+                             call('login','expired'), call('review','restart')])
+            self.probe.assert_any_call('login', self.dest, gui.digest(self.email))
+            self.assertEqual([c.args[1] for c in self.command.call_args_list], ['disable','reset-failed','enable'])
+            self.send.assert_called_with('filen-result','running')
+            self.command.reset_mock()
+            self.approve.reset_mock()
+        self.activate.assert_not_called()
+        self.claim.assert_not_called()
+
+    def test_repair_requires_consent_stable_state_and_verified_stop(self):
+        gui.bind_account(self.email)
+        self.service.return_value = 'failed'
+        self.approve.side_effect = gui.Stop('timeout')
+        with self.assertRaises(gui.Stop):
+            gui.journey()
+        self.approve.side_effect = None
+        self.service.side_effect = ['failed','running']
+        with self.assertRaisesRegex(gui.Stop, 'changed'):
+            gui.journey()
+        self.command.assert_not_called()
+        self.service.side_effect = ['failed','failed','running']
+        with self.assertRaisesRegex(gui.Stop, 'service'):
+            gui.journey()
+        self.probe.assert_not_called()
+        self.assertEqual(gui.BINDING.read_text(), gui.digest(self.email))
+
+    def test_repair_pause_offline_or_decline_restart(self):
+        for outage in (True, False):
+            self.service.side_effect = ['failed','failed','paused','paused']
+            self.probe.side_effect = gui.Stop('network') if outage else None
+            self.approve.side_effect = [None, gui.Stop('timeout')]
+            if outage:
+                gui.journey()
+                self.send.assert_called_with('filen-result','paused')
+            else:
+                with self.assertRaises(gui.Stop):
+                    gui.journey()
+            self.command.assert_called_once_with('/usr/bin/systemctl','disable','--now',gui.activation.UNIT)
+            self.command.reset_mock()
 
     def test_expired_active_sign_in_requires_pause_and_same_account(self):
         gui.bind_account(self.email)

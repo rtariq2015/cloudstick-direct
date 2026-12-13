@@ -21,12 +21,12 @@ Rectangle {
     }
     property var selectionBridge: null
     readonly property var saved: selectionBridge ? selectionBridge.state : null
-    property string route: saved && saved.mode === "tailscale" ? "tailscale" : "local"
+    property string route: saved ? saved.mode : "automatic"
     property string authentication: saved ? saved.authentication : controller.state.authChoices[0]
     function syncSelection() {
         if (!saved || viewState.locked) return
         device.currentIndex = names.indexOf(saved.selected)
-        route = saved.mode === "tailscale" || (saved.mode === "automatic" && saved.privateOnly) ? "tailscale" : "local"
+        route = saved.mode
         authentication = saved.authentication
     }
     onSavedChanged: Qt.callLater(syncSelection)
@@ -273,7 +273,7 @@ Rectangle {
                 Flow {
                     Layout.fillWidth: true
                     spacing: 8
-                    Ui.Select { theme: root.style; objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Explicit Files route"; currentIndex: model.indexOf(root.route); onActivated: { root.route = currentText; if (root.selectionBridge) root.selectionBridge.setRoute(currentText) } }
+                    Ui.Select { theme: root.style; objectName: "filesRoute"; width: 115; implicitHeight: 42; model: ["automatic", "local", "tailscale"]; enabled: !root.viewState.locked; Accessible.name: "Files connection"; currentIndex: model.indexOf(root.route); onActivated: { root.route = currentText; if (root.selectionBridge) root.selectionBridge.setRoute(currentText) } }
                     Ui.Select { theme: root.style; objectName: "filesAuthentication"; width: 235; implicitHeight: 42; model: root.viewState.authChoices; enabled: !root.viewState.locked; Accessible.name: "Files sign-in method"; currentIndex: model.indexOf(root.authentication); onActivated: { root.authentication = currentText; if (root.selectionBridge) root.selectionBridge.setAuthentication(currentText) } }
 
                 }

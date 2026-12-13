@@ -185,6 +185,55 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(self.controller.claim.exists())
         self.assertEqual(len(list(self.directory.glob('desktop-update-completed-*.json'))),1)
 
+    def test_verified_relaunch_retry_safe_close_and_one_archive(self):
+        c = self.controller
+        c.installing = c.recovery = True
+        c.expected = object()
+        c.preserved = {}
+        c.claim.write_bytes(b'synthetic retained record')
+        ready = Mock()
+        c.restartReady.connect(ready)
+        with (patch.object(desktop_update, 'verify_installed'),
+              patch.object(desktop_update, 'verify_preferences'),
+              patch.object(desktop_update, 'restart_manager', side_effect=[OSError(), OSError(), 123]) as launch):
+            for _ in range(2):
+                c.verifyAndRestart()
+                self.assertFalse(c.state['installing'])
+                self.assertTrue(c.state['relaunchPending'])
+                self.assertTrue(c.operationsBlocked)
+                self.assertIn('Update verified', c.message)
+                self.assertFalse(c.claim.exists())
+                self.assertEqual(c.completed_claim.read_bytes(), b'synthetic retained record')
+                c.reviewRecovery()
+                self.assertFalse(c.busy)
+                ready.assert_not_called()
+            c.verifyAndRestart()
+            c.verifyAndRestart()
+            self.assertEqual(launch.call_count, 3)
+            ready.assert_called_once()
+            self.assertFalse(c.state['relaunchPending'])
+            self.assertEqual(list(self.directory.glob('desktop-update-completed-*')), [c.completed_claim])
+
+    def test_archive_failure_before_and_after_rename(self):
+        c = self.controller
+        c.installing = c.recovery = True
+        c.expected = object()
+        c.preserved = {}
+        c.claim.write_bytes(b'fixture')
+        with (patch.object(desktop_update, 'verify_installed'),
+              patch.object(desktop_update, 'verify_preferences'),
+              patch.object(desktop_update, 'restart_manager') as launch):
+            with patch.object(updates.os, 'rename', side_effect=OSError()):
+                c.verifyAndRestart()
+            self.assertTrue(c.claim.is_file())
+            with patch.object(desktop_update, 'sync_directory', side_effect=OSError()):
+                c.verifyAndRestart()
+            self.assertTrue(c.completed_claim.is_file())
+            launch.assert_not_called()
+            with patch.object(updates.os, 'rename', side_effect=AssertionError):
+                c.verifyAndRestart()
+            launch.assert_called_once()
+
     def test_failed_verification_does_not_restart_or_remove_recovery(self):
         self.downloaded()
         expected=SimpleNamespace(release_identity=product()['manager'],admission_bytes=b'synthetic')

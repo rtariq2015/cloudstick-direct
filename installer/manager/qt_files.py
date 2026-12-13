@@ -15,6 +15,7 @@ from PySide6.QtCore import QObject, Property, QStandardPaths, QTimer, QUrl, Sign
 from qt_preferences import PrivateSettings
 from PySide6.QtGui import QDesktopServices
 
+from device_integration import LOCAL_ERRORS, SessionRoute
 from ssh_auth import CHOICES, KEY, PASSWORD
 from sftp_policy import USB_ROOT, absolute
 
@@ -77,6 +78,8 @@ class FilesController(QObject):
         self.owner = None
         self.creating = False
         self.auth = KEY
+        self.route_plan = None
+        self.selection_epoch = lambda: 0
         self.device = self.route = ''
         self.connection = 'disconnected'
         self.connection_error = False
@@ -178,8 +181,8 @@ class FilesController(QObject):
             return
         if self.closed or self.owner is not None or self.creating:
             return
-        if not name or route not in ('local', 'tailscale') or authentication not in CHOICES:
-            self.message = 'Choose a registered device, explicit route and sign-in method.'
+        if not name or route not in ('automatic', 'local', 'tailscale') or authentication not in CHOICES:
+            self.message = 'Choose a registered device, route and sign-in method.'
         elif not self.validStartFolder(initial_path):
             self.message = 'Enter a nonempty normalized absolute remote Start folder. No connection started.'
         elif authentication == PASSWORD and self.password_guard():
@@ -187,6 +190,14 @@ class FilesController(QObject):
         elif authentication == KEY and self.factory is _backend_create and self.agent_resolver is None:
             self.message = 'Your saved key is unavailable. Choose password sign-in in Devices.'
         else:
+            try:
+                plan = self.route_plan = (SessionRoute(self.routes, name, route, authentication, self.theme)
+                                          if route == 'automatic' else None)
+            except LOCAL_ERRORS:
+                self.message = 'Check the saved device and connection settings in Devices.'
+                self.changed.emit()
+                return
+            self.start_selection = self.selection_epoch()
             self.epoch += 1
             epoch = self.epoch
             self.usb = usb
@@ -212,12 +223,13 @@ class FilesController(QObject):
 
             def create():
                 try:
-                    owner = self.factory(self.routes, name, mode=route, authentication=authentication,
+                    resolved = plan.resolve() if plan else route
+                    owner = self.factory(self.routes, name, mode=resolved, authentication=authentication,
                                          approved=True, agent_resolver=self.agent_resolver, theme=theme)
                     with self.creation_lock:
                         closed = self.closed
                         if not closed:
-                            self.results.put(('created', epoch, owner))
+                            self.results.put(('created', epoch, (owner, resolved)))
                     if closed:
                         _retire(owner)
                 except Exception:
@@ -227,6 +239,8 @@ class FilesController(QObject):
 
     @Slot()
     def disconnectSession(self):
+        if self.route_plan:
+            self.route_plan.cancel()
         self.epoch += 1
         self.plan = {}
         self.pending.clear()
@@ -428,12 +442,16 @@ class FilesController(QObject):
                     self.message = 'Local directory unavailable. No files changed.'
             elif kind == 'created':
                 self.creating = False
-                if token != self.epoch:
+                result, self.route = result
+                if (token != self.epoch or (self.route_plan and
+                        (self.start_selection != self.selection_epoch() or not self.route_plan.current()))):
+                    self.message = 'Connection stopped. Check the selected CloudStick before continuing.'
                     self.owner = result
                     self.connection = 'closing'
                     result.close()
                 else:
                     self.owner = result
+                    self.initial_attempt = (token, self.device, self.route, self.auth, self.initial_attempt[4])
                     if not result.start():
                         self.connection = 'error'
                         self.connection_error = True
@@ -523,6 +541,8 @@ class FilesController(QObject):
             return
         with self.creation_lock:
             self.closed = True
+        if self.route_plan:
+            self.route_plan.cancel()
         self.timer.stop()
         self.epoch += 1
         if self.owner is not None:
@@ -537,4 +557,4 @@ class FilesController(QObject):
             except queue.Empty:
                 break
             if kind == 'created':
-                threading.Thread(target=_retire, args=(result,), daemon=False).start()
+                threading.Thread(target=_retire, args=(result[0],), daemon=False).start()

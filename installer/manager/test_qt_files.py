@@ -178,8 +178,13 @@ class FilesQML(unittest.TestCase):
         self.threads = []
         self.registry = Registry(self.directory / 'registry')
         self.bridge = ManagerBridge(self.registry)
-        self.bridge.names = ['Synthetic A', 'Synthetic B']
-        self.bridge.selection = ['Synthetic A']
+        from test_device_registry import synthetic_key
+        from device_registry import fingerprint
+        from ssh_connection import Device
+        key = synthetic_key(1)
+        self.registry.enroll('Synthetic-A', Device('synthetic.invalid'), key, fingerprint(key))
+        self.bridge.names = ['Synthetic-A', 'Synthetic B']
+        self.bridge.selection = ['Synthetic-A']
         def factory(routes, name, **kwargs):
             self.threads.append(threading.get_ident())
             session = Session(name, kwargs['authentication'])
@@ -243,7 +248,7 @@ class FilesQML(unittest.TestCase):
         QTest.mouseClick(self.window, Qt.LeftButton, modifiers, item.mapToScene(item.boundingRect().center()).toPoint())
         QTest.qWait(30)
 
-    def connect(self, name='Synthetic A', auth=KEY):
+    def connect(self, name='Synthetic-A', auth=KEY):
         self.controller.connectDevice(name, 'local', auth, '/home/synthetic')
         until(lambda: self.controller.connection == 'ready' and bool(self.controller.panes['remote']['entries']))
         return self.sessions[-1]
@@ -259,7 +264,7 @@ class FilesQML(unittest.TestCase):
         QTest.qWait(60)
         self.click('openUsb')
         until(lambda: bool(self.controller.panes['remote']['entries']))
-        self.assertEqual(self.controller.device, 'Synthetic A')
+        self.assertEqual(self.controller.device, 'Synthetic-A')
         self.assertEqual(self.sessions[0].requests, [('list', {'path':'/mnt/cloudstick_ro'})])
         self.controller.parentDirectory('remote')
         self.assertEqual(len(self.sessions[0].requests), 1)
@@ -317,16 +322,16 @@ class FilesQML(unittest.TestCase):
         def fail(*args, **kwargs):
             raise OSError('RAW-private-credential')
         self.controller.factory = fail
-        self.controller.connectDevice('Synthetic A', 'local', KEY, '/home/synthetic')
+        self.controller.connectDevice('Synthetic-A', 'local', KEY, '/home/synthetic')
         until(lambda: self.controller.connection == 'error')
         message = self.controller.state['message']
         self.assertIn('SSH/SFTP connection or sign-in failed or is unavailable', message)
         self.assertNotIn('RAW-private-credential', message)
         until(lambda: self.find('filesStatus').property('text') == message)
-        owner = Session('Synthetic A', KEY)
+        owner = Session('Synthetic-A', KEY)
         self.sessions.append(owner)
         with patch.object(owner, 'start', return_value=False):
-            self.controller.results.put(('created', self.controller.epoch, owner))
+            self.controller.results.put(('created', self.controller.epoch, (owner, 'local')))
             self.controller.poll()
         self.assertEqual(self.controller.state['message'], message)
         owner.finished = True
@@ -623,15 +628,15 @@ class FilesQML(unittest.TestCase):
 
     def test_password_guard_cleanup_and_connection_controls_locked(self):
         self.bridge.busy = True
-        self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
+        self.controller.connectDevice('Synthetic-A', 'local', PASSWORD, '/home/synthetic')
         self.assertEqual(self.sessions, [])
         self.bridge.busy = False
         with patch.object(self.bridge.terminal_controller, 'password_busy', return_value=True):
-            self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
+            self.controller.connectDevice('Synthetic-A', 'local', PASSWORD, '/home/synthetic')
             self.assertEqual(self.sessions, [])
         session = self.connect(auth=PASSWORD)
         self.assertTrue(self.bridge.terminal_controller.password_guard())
-        self.bridge.name = lambda: 'Synthetic A'
+        self.bridge.name = lambda: 'Synthetic-A'
         self.bridge.authentication = PASSWORD
         with patch('qt_dashboard.identity_context', return_value=('synthetic',)):
             self.bridge.check('monitoring')
@@ -712,7 +717,7 @@ class FilesQML(unittest.TestCase):
                 point = button.mapToScene(button.boundingRect().center())
                 self.assertTrue(0 <= point.x() < width and 0 <= point.y() < height)
                 self.controller.dismissPlan()
-                self.assertEqual(self.controller.device, 'Synthetic A')
+                self.assertEqual(self.controller.device, 'Synthetic-A')
                 self.assertEqual(len(self.sessions), 1)
         for page in ('Overview', 'Devices', 'Terminal', 'Settings', 'Files'):
             self.window.setProperty('selectedPage', page)
@@ -736,7 +741,7 @@ class FilesQML(unittest.TestCase):
             release.wait(2)
             return original(*args, **kwargs)
         self.controller.factory = delayed
-        self.controller.connectDevice('Synthetic A', 'local', PASSWORD, '/home/synthetic')
+        self.controller.connectDevice('Synthetic-A', 'local', PASSWORD, '/home/synthetic')
         until(entered.is_set)
         self.controller.disconnectSession()
         self.assertTrue(self.controller.password_busy())
@@ -757,7 +762,7 @@ class FilesQML(unittest.TestCase):
             release.wait(2)
             return original(*args, **kwargs)
         self.controller.factory = delayed
-        self.controller.connectDevice('Synthetic A', 'local', KEY, '/home/synthetic')
+        self.controller.connectDevice('Synthetic-A', 'local', KEY, '/home/synthetic')
         until(entered.is_set)
         self.controller.close()
         release.set()
@@ -854,7 +859,7 @@ class FilesQML(unittest.TestCase):
         with patch.object(self.controller, 'factory') as factory:
             for path in ('', 'relative', '~', '$HOME', '/a/../b', '/a/./b', '//a', '/a/', '/a\\b', '/a\n', '/a\x00', '/a\x7f', '/a\ud800'):
                 with self.subTest(path=repr(path)):
-                    self.controller.connectDevice('Synthetic A', 'local', KEY, path)
+                    self.controller.connectDevice('Synthetic-A', 'local', KEY, path)
                     self.assertFalse(self.controller.creating)
                     self.assertEqual(self.controller.epoch, 0)
                     self.assertIn('No connection started', self.controller.message)
@@ -878,7 +883,7 @@ class FilesQML(unittest.TestCase):
         release.set()
         until(lambda: bool(self.sessions) and bool(self.sessions[0].requests))
         session = self.sessions[0]
-        self.assertEqual(self.controller.initial_attempt, (1, 'Synthetic A', 'local', KEY, '/chosen/nonhome'))
+        self.assertEqual(self.controller.initial_attempt, (1, 'Synthetic-A', 'local', KEY, '/chosen/nonhome'))
         self.assertEqual(session.requests, [('list', {'path': '/chosen/nonhome'})])
         session.emit('state', state='connecting')
         session.emit('state', state='ready', home='/home/synthetic')
@@ -936,7 +941,7 @@ class FilesQML(unittest.TestCase):
 
         for error in (FileNotFoundError(2, 'synthetic missing'), PermissionError(13, 'synthetic denied')):
             with self.subTest(error=type(error).__name__):
-                session = Session('Synthetic A', KEY)
+                session = Session('Synthetic-A', KEY)
                 self.sessions.append(session)
                 def request(action, session=session, error=error, **payload):
                     session.requests.append((action, payload))
@@ -944,7 +949,7 @@ class FilesQML(unittest.TestCase):
                     return 'initial'
                 session.request = request
                 self.controller.factory = lambda *args, session=session, **kwargs: session
-                self.controller.connectDevice('Synthetic A', 'local', KEY, '/chosen/nonhome')
+                self.controller.connectDevice('Synthetic-A', 'local', KEY, '/chosen/nonhome')
                 until(lambda session=session: 'initial' not in self.controller.pending and bool(session.requests)
                       and not self.controller.panes['remote']['loading'])
                 self.assertEqual(session.requests, [('list', {'path': '/chosen/nonhome'})])

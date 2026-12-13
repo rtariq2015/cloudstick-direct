@@ -16,7 +16,7 @@ from qt_preferences import PrivateSettings
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 import discovery
-from device_integration import identity_context, LOCAL_ERRORS
+from device_integration import SessionRoute, LOCAL_ERRORS
 from ssh_auth import KEY, PASSWORD
 from terminal_session import ACCOUNT_ACTIONS, TerminalSession
 
@@ -36,6 +36,7 @@ ERRORS = {
     'guard': 'Keep the CloudStick powered, safely eject and unplug USB data. Check that the device software and read-only USB storage are ready.',
     'version': 'This device has an unsupported Filen version. Check device software before signing in.',
     'attempt': 'An earlier change was recorded. Check the current settings. If still unfinished, ask the device administrator to review it.',
+    'starting': 'Backup is starting. Wait a moment and check backup status again.',
     'service': 'Backup settings or startup could not be verified. Check device diagnostics before making changes.',
     'changed': 'The device, account or backup settings changed. Check them again before continuing.',
     'pending': 'Waiting for device approval in Tailscale. Approve this CloudStick there, then check again.',
@@ -175,17 +176,19 @@ class Accounts(QObject):
         self.name = self.message = self.identity = self.destination = self.challenge = ''
         self.url = self.website = self.expected_site = self.result = self.action = ''
         self.admin_sent = False
-        self.running_checked = False
+        self.running_checked = self.repair_paused = False
         self.options = []
         self.buffer = bytearray()
         self.skip = False
+        self.route_plan = None
         self.context = None
+        self.mode = ''
 
     @Property('QVariantMap', notify=changed)
     def state(self):
         return dict(checked=self.checked, backupState=self.backup_state if self.checked else '',
                     verified=self.verified, testKey=self.test_key, hasSample=bool(self.test_token),
-                    writing=self.writing, sampleMessage=self.sample_message, phase=self.phase, device=self.name, busy=self.busy, message=self.message,
+                    writing=self.writing, sampleMessage=self.sample_message, phase=self.phase, device=self.name, route=self.mode, busy=self.busy, message=self.message,
                     origin=self.expected_site if self.phase == 'public' else self.website, local=self.local, identity=self.identity, destination=self.destination,
                     options=self.options, browser=bool(self.url), website=bool(self.website),
                     result=self.result if self.phase == 'done' else '', action=self.action)
@@ -197,7 +200,7 @@ class Accounts(QObject):
         m = self.manager
         try:
             return (m.name() == self.name and m.selection_epoch == self.epoch
-                    and identity_context(m.registry, m.routes, self.name, self.mode) == self.context
+                    and m.authentication == self.auth and self.route_plan.current()
                     and not m.update_controller.operationsBlocked)
         except LOCAL_ERRORS:
             return False
@@ -219,8 +222,8 @@ class Accounts(QObject):
             self.fail('Choose a device and finish any open connection or update first.')
             return
         try:
-            self.mode = m.routes.candidates(self.name, m.mode)[0][0]
-            self.context = identity_context(m.registry, m.routes, self.name, self.mode)
+            plan = self.route_plan = SessionRoute(m.routes, self.name, m.mode, self.auth, m.theme)
+            self.context = plan.context
         except LOCAL_ERRORS:
             self.fail(ERRORS['changed'])
             return
@@ -228,31 +231,37 @@ class Accounts(QObject):
         self.phase = 'starting'
         self.deadline = time.monotonic() + 900
         self.changed.emit()
+        pending = self.pending = queue.Queue()
         resolver = self.resolver if self.auth == KEY else None
 
         def prepare():
             try:
                 local = discovery.discover_tailscale()['status'] if action == 'guide-private' else ''
                 agent = resolver() if resolver else None
-                self.pending.put((True, local, agent))
+                route = plan.resolve() if agent or plan.password else ''
+                pending.put((True, local, agent, route))
             except Exception:
-                self.pending.put((False, '', None))
+                pending.put((False, '', None, ''))
 
         threading.Thread(target=prepare, daemon=True).start()
 
-    def begin(self, ready, local, agent):
+    def begin(self, ready, local, agent, route):
         if local:
             self.local = LOCAL.get(local, 'Cannot check Tailscale here. Open it and check your sign-in.')
         if self.phase == 'error':
             self.busy = False
             self.changed.emit()
             return
-        if not ready or (self.auth == KEY and not agent):
+        if not ready:
+            self.fail('Could not verify a connection. Check the saved device, network and sign-in in Devices.')
+            return
+        if self.auth == KEY and not agent:
             self.fail('Your saved sign-in key is unavailable. Choose password sign-in in Devices.')
             return
         if not self.same_device():
             self.fail(ERRORS['changed'])
             return
+        self.mode = route
         initial = [agent]
 
         def revalidate():
@@ -262,7 +271,7 @@ class Accounts(QObject):
             self.session = self.factory(self.manager.routes, self.name, mode=self.mode, approved=True,
                 authentication=self.auth, theme=self.manager.theme, purpose=self.action,
                 agent_resolver=revalidate if agent else None)
-            if not self.session.start():
+            if not self.same_device() or not self.session.start():
                 self.fail(ERRORS['unknown'])
         except LOCAL_ERRORS + (RuntimeError,):
             self.fail(ERRORS['unknown'])
@@ -274,8 +283,10 @@ class Accounts(QObject):
             message = ('Automatic backup was enabled and running at the last device check. '
                        'The final cloud check was interrupted or failed. Uploads may continue. '
                        'Check backup settings to pause them.')
-        elif self.phase in ('publishing', 'enabling', 'pausing', 'pausing-expired'):
+        elif self.phase in ('publishing', 'enabling', 'pausing', 'pausing-expired', 'pausing-repair'):
             message += ' The change may already have taken effect. Check the current settings.'
+        elif self.repair_paused:
+            message += ' Backup was paused at the last check. Check its status before continuing.'
         self.phase, self.message = 'error', message
         if self.session:
             self.session.close()
@@ -288,6 +299,7 @@ class Accounts(QObject):
         if not self.busy:
             return
         if self.session is None:
+            self.route_plan.cancel()
             self.phase, self.message = 'error', 'Connection check cancelled.'
             self.changed.emit()
             return
@@ -295,6 +307,8 @@ class Accounts(QObject):
 
     def close(self):
         self.timer.stop()
+        if self.route_plan:
+            self.route_plan.cancel()
         if self.session:
             self.session.close()
         self.reset()
@@ -356,11 +370,13 @@ class Accounts(QObject):
 
     def filen(self, code, value):
         phase = self.phase
-        if code == 'filen-login' and phase in ('starting', 'pausing-expired'):
+        if code == 'filen-paused' and phase == 'pausing-repair':
+            self.phase, self.repair_paused = 'repair-stopped', True
+        elif code == 'filen-login' and phase in ('starting', 'pausing-expired', 'repair-stopped'):
             self.challenge, self.phase = value.split(' ')
         elif code in ('filen-email', 'filen-password', 'filen-mfa') and phase == 'await-' + code[6:]:
             self.phase, self.challenge = code[6:], value
-        elif code == 'filen-identity' and phase in ('starting', 'await-mfa', 'signing'):
+        elif code == 'filen-identity' and phase in ('starting', 'await-mfa', 'signing', 'repair-stopped'):
             if not value.isprintable():
                 raise ValueError
             self.identity, self.phase = value, 'identified'
@@ -372,12 +388,14 @@ class Accounts(QObject):
             self.phase, self.challenge = 'folder', value
         elif code == 'filen-review' and phase in ('destination', 'selected'):
             token, action = value.split()
-            if (action == 'enable') != (phase == 'selected') or (action in ('pause-expired', 'pause-offline')) == bool(self.identity):
+            if (action == 'restart') != self.repair_paused:
+                raise ValueError
+            if (action == 'enable') != (phase == 'selected') or (action in ('pause-expired', 'pause-offline', 'pause-repair')) == bool(self.identity):
                 raise ValueError
             self.phase, self.challenge = action, token
         elif code == 'filen-running' and phase == 'enabling':
             self.phase, self.running_checked = 'checking-cloud', True
-        elif code == 'filen-result' and (phase, value) in (('checking-cloud', 'running'), ('pausing', 'paused')):
+        elif code == 'filen-result' and (phase, value) in (('checking-cloud', 'running'), ('pausing', 'paused'), ('repair-stopped', 'paused')):
             self.phase, self.result = 'finishing', value
         else:
             raise ValueError
@@ -392,6 +410,7 @@ class Accounts(QObject):
         phase = self.phase
         transitions = {'administrator': 'starting', 'new': 'await-email', 'expired': 'await-email',
             'email': 'await-password', 'password': 'await-mfa', 'mfa': 'signing', 'folder': 'selecting',
+            'pause-repair': 'pausing-repair', 'restart': 'enabling',
             'enable': 'enabling', 'resume': 'enabling', 'pause': 'pausing', 'pause-offline': 'pausing', 'pause-expired': 'pausing-expired',
             'connect': 'connecting', 'public': 'publishing'}
         if phase not in transitions:

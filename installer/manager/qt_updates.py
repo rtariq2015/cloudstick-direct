@@ -42,6 +42,8 @@ class UpdateController(QObject):
         self.path = self.directory / 'updates.json'
         self.claim = self.directory / 'desktop-update-claim.json'
         self.closed = self.busy = self.installing = self.preparing_install = False
+        self.relaunch_pending = False
+        self.completed_claim = None
         self.installed = ''
         self.update_available = False
         self.compatible = False
@@ -100,7 +102,7 @@ class UpdateController(QObject):
         active = self.operation_active()
         public_version = desktop_update.public_version(self.installed)
         display_version = public_version or ('Development build' if self.installed else 'Checking version')
-        return dict(busy=self.busy, installing=self.installing or self.preparing_install, recovery=self.recovery,
+        return dict(busy=self.busy, relaunchPending=self.relaunch_pending, installing=self.installing or self.preparing_install, recovery=self.recovery,
                     message=self.message, installedVersion=self.installed or 'Not detected / not checked',
                     installedProductVersion=display_version,
                     checkingForSetup=self.busy and self.setup_epoch is not None,
@@ -298,25 +300,48 @@ class UpdateController(QObject):
 
     @Slot()
     def verifyAndRestart(self):
-        if not self.installing or self.expected is None or self.operation_active():
+        if (self.closed or self.busy or not (self.installing or self.relaunch_pending)
+                or self.expected is None or self.operation_active()):
             return
         try:
             desktop_update.verify_installed(self.expected)
             desktop_update.verify_preferences(self.directory, self.preserved)
-            import time
-            os.rename(self.claim, self.directory / ('desktop-update-completed-' + str(time.time_ns()) + '.json'))
+        except (OSError, RuntimeError, ValueError):
+            self.message = ('The installed update or saved settings could not be verified. '
+                            'Check the system installer and keep the recovery files.')
+            self.changed.emit()
+            return
+        try:
+            if self.completed_claim is None:
+                import time
+                archive = self.directory / ('desktop-update-completed-' + str(time.time_ns()) + '.json')
+                if os.path.lexists(archive):
+                    raise FileExistsError
+                os.rename(self.claim, archive)
+                self.completed_claim = archive
+                self.installing = False
+                self.relaunch_pending = True
+            if not self.completed_claim.is_file() or os.path.lexists(self.claim):
+                raise RuntimeError
             desktop_update.sync_directory(self.directory)
+        except (OSError, RuntimeError, ValueError):
+            self.message = ('Update verified. Could not confirm the saved recovery record. '
+                            'Keep the recovery files and check again before restarting.')
+            self.changed.emit()
+            return
+        try:
             desktop_update.restart_manager()
         except (OSError, RuntimeError, ValueError):
-            self.message = 'The laptop update is not verified yet. Finish the system installer, then check again. Recovery packages and the private claim are retained; no Pi was updated.'
+            self.message = ('Update verified. Manager could not start. Retry the launch or close this window '
+                            'and open Manager from the applications menu. Recovery files are saved.')
         else:
-            self.installing = False
+            self.relaunch_pending = False
             self.restartReady.emit()
         self.changed.emit()
 
     @Slot()
     def reviewRecovery(self):
-        if self.recovery:
+        if self.recovery and self.completed_claim is None:
             self.start('recovery', lambda: desktop_update.pending_update(self.directory, self.version_reader))
 
     @Slot()

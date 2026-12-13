@@ -1,5 +1,6 @@
 """Qt account paths with synthetic events and all external I/O denied."""
 import os
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -49,7 +50,13 @@ class AccountTests(base.unittest.TestCase):
     item = base.QtManagerTests.item
     cleanup_window = base.QtManagerTests.cleanup_window
     enroll = base.QtManagerTests.enroll
-    click = base.QtManagerTests.click
+    def approve(self):
+        button = self.item('accountApprove')
+        self.assertTrue(button.isVisible() and button.isEnabled())
+        button.forceActiveFocus()
+        QTest.keyClick(self.window, Qt.Key_Space)
+        self.assertFalse(self.a.challenge)
+
 
     def setUp(self):
         base.QtManagerTests.setUp(self)
@@ -65,7 +72,8 @@ class AccountTests(base.unittest.TestCase):
 
     def start(self, action='guide-filen'):
         self.a.start(action)
-        for _ in range(40):
+        for _ in range(160):
+            time.sleep(0.005)
             QTest.qWait(10)
             if self.a.session:
                 break
@@ -89,7 +97,7 @@ class AccountTests(base.unittest.TestCase):
         self.capture('start')
         self.start()
         self.feed('filen-login', TOKEN + ' new')
-        self.click('accountApprove')
+        self.approve()
         for step, text in [('email','fixture@example.invalid'), ('password','synthetic'), ('mfa','123456')]:
             self.feed('filen-' + step)
             field = self.item('accountEntry')
@@ -111,7 +119,7 @@ class AccountTests(base.unittest.TestCase):
         self.bridge.setAppearance('Dark')
         self.capture('review')
         self.assertEqual(self.a.phase, 'enable')
-        self.click('accountApprove')
+        self.approve()
         self.feed('filen-running', 'checked')
         self.feed('filen-result', 'running')
         self.assertFalse(self.a.state['result'])
@@ -124,6 +132,82 @@ class AccountTests(base.unittest.TestCase):
         for file in self.directory.rglob('*'):
             if file.is_file():
                 self.assertNotIn(b'123456\n', file.read_bytes())
+
+    def test_automatic_status_accounts_home_files_and_return_local(self):
+        from test_qt_files import Session as Files, until
+        self.bridge.routes.register_tailscale('Synthetic', '100.64.0.8')
+        self.bridge.invalidate()
+        self.assertEqual(self.bridge.mode, 'automatic')
+        attempts, files = [], []
+        def probe(device, **kwargs):
+            attempts.append(device.host)
+            if device.host == 'synthetic.invalid':
+                return dict(status='CONNECTION_UNAVAILABLE', connected=False)
+            return dict(status='CONNECTED', connected=True)
+        def factory(routes, name, **kwargs):
+            files.append(kwargs['mode'])
+            owner = Files(name, kwargs['authentication'])
+            self.addCleanup(setattr, owner, 'finished', True)
+            return owner
+        controller = self.bridge.files_controller
+        controller.factory = factory
+        with patch('ssh_connection.inspect_device', side_effect=probe) as check, \
+                patch('qt_dashboard.inspect_device', check), patch('device_integration.inspect_device', check):
+            self.bridge.check('connection')
+            until(lambda: not self.bridge.busy)
+            self.assertIn('observed route: tailscale', self.bridge.result)
+            self.start()
+            self.assertEqual(self.a.mode, 'tailscale')
+            self.a.cancel()
+            self.a.poll()
+            self.window.setProperty('selectedPage', 'Home')
+            QTest.qWait(80)
+            self.item('homeOpenUsb').activated.emit()
+            until(lambda: controller.connection == 'ready')
+            self.assertEqual(files, ['tailscale'])
+            self.assertEqual(controller.route, 'tailscale')
+            self.assertEqual(attempts, ['synthetic.invalid','100.64.0.8'] * 3)
+            controller.disconnectSession()
+            controller.owner.finished = True
+            until(lambda: controller.owner is None)
+            check.side_effect = lambda *a, **k: dict(status='CONNECTED', connected=True)
+            controller.openUsb('Synthetic', 'automatic', PASSWORD)
+            until(lambda: controller.connection == 'ready')
+            self.assertEqual(files, ['tailscale','local'])
+            self.assertEqual(self.bridge.mode, 'automatic')
+
+    def test_automatic_rejection_and_changed_route_never_dispatch(self):
+        from device_integration import SessionRoute
+        from device_registry import EnrollmentBlocked
+        self.bridge.routes.register_tailscale('Synthetic', '100.64.0.8')
+        for status in ('HOST_IDENTITY_REJECTED', 'AUTHENTICATION_REQUIRED'):
+            route = SessionRoute(self.bridge.routes, 'Synthetic','automatic', PASSWORD,'Light')
+            with patch.object(self.registry, 'inspect_with_endpoint', return_value=dict(status=status)) as probe:
+                with self.assertRaises(EnrollmentBlocked):
+                    route.resolve()
+                probe.assert_called_once()
+        self.bridge.routes.register_tailscale('Synthetic', '100.64.0.9')
+        with self.assertRaises(EnrollmentBlocked):
+            route.resolve()
+
+    def test_failed_backup_pause_and_restart_buttons(self):
+        self.start()
+        self.feed('filen-destination','/Saved')
+        self.feed('filen-review', TOKEN + ' pause-repair')
+        self.assertIn('Pause', self.item('accountApprove').property('text'))
+        self.approve()
+        self.feed('filen-paused','checked')
+        self.feed('filen-identity','fixture@example.invalid')
+        self.feed('filen-destination','/Saved')
+        self.feed('filen-review', TOKEN + ' restart')
+        self.assertIn('Restart', self.item('accountApprove').property('text'))
+        self.approve()
+        self.assertEqual(len(self.session.sent), 2)
+        self.feed('filen-running','checked')
+        self.feed('filen-result','running')
+        self.session.done = True
+        self.a.poll()
+        self.assertEqual(self.a.state['backupState'], 'running')
 
     def test_cloud_only_never_records_verified_backup(self):
         self.start('guide-check')

@@ -317,6 +317,7 @@ ApplicationWindow {
                     }
                     Ui.ActionCard {
                         visible: home.paired
+                        objectName: "homeOpenUsb"
                         theme: design; kind: "Files"; primary: true
                         title: manager.state.identityIssue ? "Check device identity" : "Open USB files"
                         description: manager.state.identityIssue ? "The device could not be verified. Review the saved identity before reconnecting." :

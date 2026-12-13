@@ -888,6 +888,7 @@ def load_window(engine, bridge, *, terminal_controller=None, files_controller=No
     if files_controller is None:
         files_controller = FilesController(bridge.routes, agent_resolver=agent_resolver, parent=bridge)
     files_controller.operation_guard = lambda: bridge.update_controller.operationsBlocked or bridge.website_restarting
+    files_controller.selection_epoch = lambda: bridge.selection_epoch
     bridge.files_controller = files_controller
     files_controller.changed.connect(bridge.update_controller.changed.emit)
     bridge.accounts = Accounts(bridge, agent_resolver)

@@ -21,7 +21,7 @@ from device_registry import (
     validate_name,
     validate_public_key,
 )
-from ssh_auth import ProbeOutputLimit, run_bounded_probe, selected_probe
+from ssh_auth import PASSWORD, PasswordSession, ProbeOutputLimit, run_bounded_probe, selected_probe
 from ssh_connection import ConnectionBlocked, Device, inspect_device
 
 LOCAL_ERRORS = (EnrollmentBlocked, ConnectionBlocked, OSError, sqlite3.Error, ValueError)
@@ -193,6 +193,40 @@ def identity_context(registry, routes, name, mode):
     record = registry.get(name)
     return (name, mode, record["fingerprint"], record["host"], record["username"],
             record["port"], routes.get_tailscale(name))
+
+
+class SessionRoute:
+    """Resolve once before dispatch. Only a pinned read-only check can fall back."""
+    def __init__(self, routes, name, mode, auth, theme):
+        self.routes, self.name, self.mode, self.auth = routes, name, mode, auth
+        self.context = identity_context(routes.registry, routes, name, mode)
+        self.password = PasswordSession(theme) if auth == PASSWORD else None
+        self.cancelled = threading.Event()
+
+    def cancel(self):
+        self.cancelled.set()
+        if self.password:
+            self.password.cancel()
+
+    def current(self):
+        try:
+            return (not self.cancelled.is_set() and self.context ==
+                    identity_context(self.routes.registry, self.routes, self.name, self.mode))
+        except LOCAL_ERRORS:
+            return False
+
+    def resolve(self):
+        if not self.current():
+            raise EnrollmentBlocked("Device changed")
+        candidates = self.routes.candidates(self.name, self.mode)
+        if len(candidates) == 1:
+            return candidates[0][0]
+        report = self.routes.inspect(self.name, inspect_device, mode=self.mode,
+                                     authentication=self.auth, password_session=self.password)
+        if (report.get("status") != "CONNECTED" or report.get("connected") is not True
+                or report.get("connection_route") not in dict(candidates) or not self.current()):
+            raise EnrollmentBlocked("Could not confirm a trusted connection")
+        return report["connection_route"]
 
 
 MESSAGES = {

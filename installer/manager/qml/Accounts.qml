@@ -24,6 +24,10 @@ ColumnLayout {
         enable: "Turn on automatic backup? Existing USB files may upload immediately. This is a one-way backup. Do not rely on it for version history or recovery after deletion.",
         pause: "Automatic backup is enabled and running. Pause it to stop uploads and automatic startup.",
         resume: "Backup is paused. Resuming enables automatic startup and can upload existing USB files immediately.",
+        "pause-repair": "Backup failed or stopped. Pause automatic startup and check the saved sign-in? Your backup history stays in place.",
+        "pausing-repair": "Checking that automatic backup has stopped…",
+        "repair-stopped": "Backup is paused. Checking the saved account and folder…",
+        restart: "Restart automatic backup? This clears any startup failure and enables automatic startup. Existing USB files may upload immediately.",
         "pause-offline": "Backup is running, but the saved account or folder could not be verified. You can still pause uploads on this CloudStick.",
         "pause-expired": "Filen sign-in expired. Pause automatic backup before renewing the saved sign-in.",
         connect: "Connect this CloudStick to your Tailscale account for private access? This does not publish a website.",
@@ -40,6 +44,7 @@ ColumnLayout {
     })
     readonly property var actions: ({
         new: "Sign in to Filen", expired: "Sign in again", enable: "Turn on automatic backup",
+        "pause-repair": "Pause and check account", restart: "Restart automatic backup",
         "pause-offline": "Pause backup", pause: "Pause backup", resume: "Resume backup", "pause-expired": "Pause and sign in again",
         connect: "Connect this CloudStick", public: "Publish password-protected website"
     })
@@ -56,7 +61,7 @@ ColumnLayout {
     Ui.PageHeader {
         theme: root.theme
         title: view.busy && view.action === "guide-filen" ? "Set up cloud backup" : "Account setup"
-        subtitle: view.busy ? view.device : device || "Choose a CloudStick to continue."
+        subtitle: view.busy ? view.device + (view.route ? (view.route === "tailscale" ? " · Tailscale" : " · Local") : "") : device || "Choose a CloudStick to continue."
     }
     Action { visible: !device; text: "Choose a CloudStick"; onClicked: root.shell.selectedPage = "Devices" }
     Copy {
@@ -128,7 +133,7 @@ ColumnLayout {
         spacing: 8
         Action { objectName: "accountApprove"; visible: !!root.actions[phase]; text: root.actions[phase] || ""; emphasis: true; onClicked: root.controller.submit("approve") }
         Action { visible: view.browser; text: "Open Tailscale sign-in"; emphasis: true; onClicked: root.controller.openLogin() }
-        Action { visible: view.busy && !["publishing", "enabling", "pausing", "pausing-expired", "finishing", "error"].includes(phase); text: "Cancel"; onClicked: root.controller.cancel() }
+        Action { visible: view.busy && !["publishing", "enabling", "pausing", "pausing-expired", "pausing-repair", "finishing", "error"].includes(phase); text: "Cancel"; onClicked: root.controller.cancel() }
         Action { visible: view.website; text: "Open website"; emphasis: true; onClicked: root.controller.websiteAction(false) }
         Action { visible: view.website; text: "Copy link"; onClicked: root.controller.websiteAction(true) }
         Action {

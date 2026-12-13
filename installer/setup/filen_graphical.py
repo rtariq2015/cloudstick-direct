@@ -276,6 +276,13 @@ def service(content):
         return 'running'
     if pair == ('disabled', 'inactive'):
         return 'paused'
+    if pair[0] in ('enabled', 'disabled'):
+        if pair[1] == 'failed':
+            return 'failed' if pair[0] == 'enabled' else 'failed-disabled'
+        if pair[1] == 'activating':
+            return 'starting'
+        if pair[1] == 'inactive':
+            return 'stopped'
     raise Stop('service')
 
 
@@ -290,18 +297,37 @@ def bind_account(email):
         raise Stop('changed')
 
 
-def change_service(state, content, destination, email=None, *, offline=False):
+def require_service(state, destination, content):
+    require_context()
+    if activation.verified_service_configuration() != (destination, content) or service(content) != state:
+        raise Stop('changed')
+
+
+def pause_for_repair(state, destination, content):
+    send('filen-destination', destination)
+    approve('review', 'pause-repair')
+    require_service(state, destination, content)
+    activation.system_command('/usr/bin/systemctl', 'disable', '--now', activation.UNIT)
+    stopped = service(content)
+    if stopped not in ('paused', 'failed-disabled'):
+        raise Stop('service')
+    send('filen-paused', 'checked')
+    return stopped
+
+
+def change_service(state, content, destination, email=None, *, offline=False, repair=False):
     action = 'pause' if state == 'running' else 'resume'
     if action == 'resume' and not email:
         raise Stop('profile')
-    approve('review', 'pause-offline' if offline else action if email else 'pause-expired')
+    approve('review', 'restart' if repair else 'pause-offline' if offline else action if email else 'pause-expired')
     if action == 'resume':
         probe('check', destination, digest(email))
     if email:
         bind_account(email)
-    require_context()
-    if activation.verified_service_configuration() != (destination, content) or service(content) != state:
-        raise Stop('changed')
+    require_service(state, destination, content)
+    if repair and state == 'failed-disabled':
+        activation.system_command('/usr/bin/systemctl', 'reset-failed', activation.UNIT)
+        require_service('paused', destination, content)
     activation.system_command('/usr/bin/systemctl', 'disable' if action == 'pause' else 'enable',
                               '--now', activation.UNIT)
     if service(content) != ('paused' if action == 'pause' else 'running'):
@@ -312,10 +338,19 @@ def journey():
     require_context()
     destination, content = activation.verified_service_configuration()
     state = service(content)
+    if state == 'starting':
+        raise Stop('starting')
+    repair = state in ('failed', 'failed-disabled', 'stopped')
+    if repair:
+        state = pause_for_repair(state, destination, content)
     expected = BINDING.read_text() if BINDING.exists() else ''
     try:
         email, _ = probe('check' if state != 'absent' else 'inspect', destination, expected)
     except Stop as exc:
+        if repair and str(exc) == 'network':
+            require_service(state, destination, content)
+            send('filen-result', 'paused')
+            return
         if state == 'running' and not (str(exc) == 'expired' and expected):
             # Pausing the exact installed unit never needs a working cloud account.
             send('filen-destination', destination)
@@ -340,8 +375,8 @@ def journey():
     if state != 'absent':
         send('filen-identity', email)
         send('filen-destination', destination)
-        change_service(state, content, destination, email)
-        if state == 'paused':
+        change_service(state, content, destination, email, repair=repair)
+        if state != 'running':
             send('filen-running', 'checked')
             probe('check', destination, digest(email))
         send('filen-result', 'paused' if state == 'running' else 'running')
