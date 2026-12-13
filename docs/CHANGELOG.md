@@ -1,5 +1,23 @@
 # Project changelog
 
+## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
+
+Manager now requests the built-in health report instead of opening a USB file named health. Only a successful, bounded JSON reply with the expected integer readings passes. Website password protection, backup activity and file integrity remain separate checks.
+
+The GET handler from the retained fresh setup archive matched the bundled source by SHA256. In an isolated fixture, the earlier request returned 503 with no such file and 200 with a synthetic file. The health query returned its JSON report in both cases. Removing the test share still produced a failure. No Pi software change is required for this correction.
+
+87 focused unittest methods passed. The diagnostics and monitor suites passed 34 cases. Qt journey, checklist, missing report and support preview tests passed 14 at 150% scale. Package pairing, fresh kit, product flow and updater tests passed 39. Combined Qt emitted existing style reinitialization warnings. Offline browser smoke passed at two sizes. Ruff and Bandit added no findings relative to ae2a340.
+
+Ran test_setup_diagnostics and test_system_monitor, test_qt_journey plus selected test_qt_manager and test_qt_fluent cases, then test_sd_product_bundle, test_sd_fresh_kit, test_desktop_pair, test_qt_product_flow and test_qt_updates with isolated profiles.
+
+Unpublished cloudstick-installer_0.7.0~rc12_amd64.deb from 325b5b19e91c25d7ce095cb9f721dcb04f0a4252, 462936 bytes, SHA256 9b4f7d72c5508691c9be16c4db2c4d03b0d468ec15c782e0a62bb088a37135af. Companion cloudstick-installer_0.7.0~rc12_all.deb SHA256 00bc1100e4a803026acc065f0031cc37580bc88e06d6fce57dea75c4236419a2. Archive and synthetic installed inventory checks verified 241 files and the unchanged 47-file payload. Desktop simulation selected one package upgrade only.
+
+Independent read-only review accepted ae2a340..325b5b1 for the request, response bounds, handler regression and version bump. Reviewer ran no tests. Draft #12 showed no checks or formal reviews at 325b5b1. No CodeRabbit or Pullfrog approval inferred.
+
+The verified Preview 12 desktop package is ready for a graphical upgrade. Preview 11 remains installed as of report preparation.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/325b5b19e91c25d7ce095cb9f721dcb04f0a4252) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
 
 Zorin Software upgraded Manager from Preview 10 to Preview 11 once at 2026-12-13T15:22:03Z. The running Manager window exposed the updated setup guide and website controls. All 241 installed files matched the reviewed package. Saved settings, device records and recovery folders were preserved.

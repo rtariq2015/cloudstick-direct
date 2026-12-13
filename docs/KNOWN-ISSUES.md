@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
+
+The corrected health report passed synthetic tests. Physical confirmation is pending. Browser login and the actual downloaded Filen sample comparison remain unverified. Preserve the card and sample.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/325b5b19e91c25d7ce095cb9f721dcb04f0a4252) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
 
 Existing laptop upgrade only. The first file handoff showed the old package. Explicit local file selection exposed Preview 11. The exact confirmation interaction was not observed. No clean desktop, production in-app update, real browser sign-in or new end-to-end backup test was established. The prior sample comparison remains open.

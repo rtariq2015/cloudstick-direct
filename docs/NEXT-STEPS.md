@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T16:31:10Z — Preview 12 · corrected Pi health check
+
+After desktop approval, back up both profiles, upgrade the laptop with the verified package and confirm the result using one read-only Manager diagnostics check. Keep the previous package for recovery.
+
+[Candidate source](https://github.com/rtariq2015/cloudstick-direct/commit/325b5b19e91c25d7ce095cb9f721dcb04f0a4252) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T15:23:18Z — Preview 11 · graphical desktop upgrade verified
 
 Preserve the current card and sample. Check first launch and persistence on a disposable Zorin desktop. Verify the laptop-only website and compare the existing backup sample under separate live approval before a fresh card test.
