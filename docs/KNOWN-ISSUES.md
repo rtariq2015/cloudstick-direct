@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T13:17:10Z — Preview 10 · pairing, local installation and guided accounts verified
+
+Diagnostics received HTTP 503 for the local administration check. The Manager probe requests /health, while the verified fresh1 package serves a file browser on that port and the commissioning check requests the root page. The incorrect path can cause a false alarm. Current root response remains unverified. Do not restart services based solely on this result. The backup service is installed during activation, so its absence does not establish whether the Filen client is ready. Account access and a running backup service do not establish successful delivery. Private route reachability, a physical USB round trip, comparison with a fresh download, website login and persistence still need separate checks.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T12:58:21Z — Preview 10 · offline preparation and safe eject confirmed
 
 Offline preparation does not establish a successful Pi boot. The receipt showed boot and commissioning unverified and account setup pending. The actual preparation clicks and administrator prompt were not observed. No independent post-eject content read or live Pi check was performed. The previously saved device must not be assumed to be the new installation.

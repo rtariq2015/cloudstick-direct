@@ -1,5 +1,19 @@
 # Project changelog
 
+## 2026-12-13T13:17:10Z — Preview 10 · pairing, local installation and guided accounts verified
+
+Manager paired the new installation with the public key previously obtained from the designated physical card. A separate local device was saved after successful sign-in. A private profile backup was verified and the previous saved identities were preserved. The graphical diagnostic snapshot at 2026-12-13T13:07:10Z recorded local installation completion and the expected 0.7.0~rc10 runtime.
+
+One explicitly approved graphical connection and one built-in read-only diagnostic check. The protected setup receipt, website authentication challenge and protected read-only USB mount passed. The service for automatic uploads was absent and Tailscale required sign-in at that observation. The website returned HTTP 401 as expected. No website login, USB file transfer, cloud copy verification or remote route acceptance was inferred. No repeated connection for a completed boot. No new code or automated tests.
+
+At 13:12 UTC the approved private workflow reported Tailscale running on the computer and confirmed the selected Pi online after the official browser handoff. This is a later result than the initial diagnostic snapshot. A private-route connection from the laptop remains untested. The workflow did not enable public access.
+
+At 13:16 UTC the guided sign-in with MFA reached account and folder review on the selected test Pi. The coordinator stopped at the enable control. The owner proceeded in Manager. The subsequent result confirmed automatic startup and service operation with a final account and folder check. No file transfer was tested.
+
+No code change. Independent source review covered 8ffcbc2. Draft #12 at 058c355 showed no checks or formal reviews. CodeRabbit previously skipped draft review. Pullfrog was not invoked.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/8ffcbc28e75ac6c5a884d20cc6da9b44b9cfc4c5) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T13:02:35Z — Preview 10 · first power-on reported, verification pending
 
 The owner reported starting the test Pi with the prepared card. Manager previously confirmed offline preparation and safe unmount. Startup and local installation remain unverified. The public identity saved from the physical card is available for the proposed pairing.
