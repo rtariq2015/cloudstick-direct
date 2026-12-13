@@ -185,10 +185,10 @@ ColumnLayout {
                         onClicked: root.shell.selectedPage = "Overview"
                     }
                     Action {
-                        text: "Open website"
-                        visible: !!root.state.configuredWebsite
+                        text: "Website links"
+                        visible: !!root.state.selected && !root.state.identityIssue
                         enabled: root.state.canCheck
-                        onClicked: root.bridge.openConfiguredWebsite()
+                        onClicked: root.shell.showWebsiteLinks()
                     }
                     Action {
                         objectName: "renameDevice"

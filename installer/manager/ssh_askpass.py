@@ -44,6 +44,10 @@ def valid_response(value):
 
 def presentation_text(purpose=None, device=None):
     """Only fixed purpose and enrollment-name grammar; never SSH prompt argv."""
+    if purpose == "website":
+        if isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
+            return f"Connect to {device}. Use your website password later in the browser."
+        return "Connect to your Pi. Use your website password later in the browser."
     if purpose == "sftp-session":
         if isinstance(device, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", device):
             return f"File manager SSH sign-in to enrolled device {device}."
@@ -68,14 +72,16 @@ class PasswordDialog:
         style = ttk.Style(root)
         style.theme_use("clam")
         style.configure("Prompt.TFrame", background=bg)
-        style.configure("Prompt.TLabel", background=bg, foreground=fg)
+        style.configure("Prompt.TLabel", background=bg, foreground=fg, font=("Sans", 12))
+        style.configure("Title.Prompt.TLabel", font=("Sans", 14, "bold"))
+        style.configure("TButton", font=("Sans", 12), padding=(10, 7))
         style.configure("Prompt.TEntry", fieldbackground=bg, foreground=fg, insertcolor=fg)
         frame = ttk.Frame(root, padding=20, style="Prompt.TFrame")
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="Pi password from Raspberry Pi Imager", style="Prompt.TLabel").pack(anchor="w")
+        ttk.Label(frame, text="Enter your Pi password", style="Title.Prompt.TLabel").pack(anchor="w")
         ttk.Label(frame, text=presentation_text(purpose, device) + "\nNot saved · one attempt · 60-second limit.",
-                  style="Prompt.TLabel", wraplength=300).pack(anchor="w", pady=(6, 12))
-        self.entry = ttk.Entry(frame, show="•", width=30, style="Prompt.TEntry",
+                  style="Prompt.TLabel", wraplength=390).pack(anchor="w", pady=(6, 12))
+        self.entry = ttk.Entry(frame, show="•", width=26, font=("Sans", 14), style="Prompt.TEntry",
                                validate="key", validatecommand=(root.register(lambda value: len(value) <= MAX_LENGTH), "%P"))
         self.entry.pack(fill="x")
         buttons = ttk.Frame(frame, style="Prompt.TFrame")

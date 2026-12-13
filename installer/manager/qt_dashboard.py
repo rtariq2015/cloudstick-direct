@@ -29,6 +29,7 @@ from device_integration import (
     receipt, save_enrollment, trusted_pairing_file,
 )
 from device_registry import EnrollmentBlocked, Registry, fingerprint, validate_public_key
+from local_website import LocalWebsite
 from qt_files import FilesController
 from qt_accounts import Accounts
 from terminal_session import existing_agent_context
@@ -77,6 +78,9 @@ class ManagerBridge(QObject):
         self.report_receipt = ""
         self.website_restarting = False
         self.website_result = ""
+        self.local_site = None
+        self.local_starting = False
+        self.local_message = ""
         self.diagnostics = None
         self.site_time = None
         self.diagnostic_receipt = ""
@@ -147,6 +151,9 @@ class ManagerBridge(QObject):
                     authentication=self.authentication, authChoices=list(CHOICES), busy=self.busy,
                     canCheck=bool(self.name()) and not self.busy, theme=self.theme,
                     canCancel=self.busy and not self.website_restarting,
+                    localStarting=self.local_starting,
+                    localAddress=self.local_site.address() if self.local_site and not self.local_starting else "",
+                    localMessage=self.local_message,
                     websiteRestarting=self.website_restarting, websiteResult=self.website_result,
                     websiteApproval=self.website_approval(),
                     appearance=self.appearance.choice, status=self.status, result=self.result,
@@ -192,6 +199,7 @@ class ManagerBridge(QObject):
             self.password_session = None
 
     def invalidate(self):
+        self.drop_local_site()
         self.selection_epoch += 1
         if hasattr(self, 'accounts'):
             if self.accounts.busy:
@@ -504,6 +512,7 @@ class ManagerBridge(QObject):
                     self.accounts.changed.emit()
             self.identity_issue = status == "HOST_IDENTITY_REJECTED"
             if self.identity_issue:
+                self.drop_local_site()
                 self.report = self.diagnostics = None
                 self.report_receipt = self.diagnostic_receipt = ""
             self.device_check = ("Identity needs review" if self.identity_issue else
@@ -585,6 +594,73 @@ class ManagerBridge(QObject):
         self.status = 'Support report saved to ' + str(path)
         self.changed.emit()
         return True
+
+    def drop_local_site(self, message=""):
+        if self.local_site:
+            self.local_site.close()
+        self.local_site = None
+        self.local_starting = False
+        self.local_message = message
+
+    @Slot()
+    def closeLocalSite(self):
+        self.drop_local_site("Link closed. You can close the browser tab.")
+        self.changed.emit()
+
+    @Slot(bool)
+    def useLocalSite(self, copy):
+        updates = self.update_controller
+        if (self.closed or self.busy or self.identity_issue or self.wizard
+                or updates.busy or updates.operationsBlocked or not self.context
+                or not self.context_matches(self.context)):
+            self.local_message = "Check the selected CloudStick and finish any open task first."
+            self.changed.emit()
+            return
+        if self.local_site:
+            self.show_local_site(copy)
+            return
+        if copy or updates.operation_active():
+            self.local_message = "Finish the current task, then open the website on this computer."
+            self.changed.emit()
+            return
+        try:
+            site = LocalWebsite(self.routes, self.context, self.authentication, self.theme,
+                                self.service_agent_resolver)
+        except LOCAL_ERRORS:
+            self.local_message = "Choose the device again and check its connection."
+            self.changed.emit()
+            return
+        epoch = self.selection_epoch
+        self.local_site = site
+        self.local_starting = True
+        self.local_message = "Connecting to your Pi and checking the website password screen…"
+
+        def complete(report):
+            if self.local_site is not site:
+                site.close()
+                return
+            self.local_starting = False
+            if (epoch != self.selection_epoch or report.get("ready") is not True
+                    or not self.context_matches(site.route.context)):
+                self.drop_local_site(site.result)
+                return
+            self.show_local_site(False)
+
+        self.jobs.start(site.start, complete)
+
+    def show_local_site(self, copy):
+        site = self.local_site
+        url = site.address()
+        if not url or not self.context_matches(site.route.context) or not site.alive():
+            self.drop_local_site("Connection ended. Open the website again.")
+        elif copy:
+            QGuiApplication.clipboard().setText(url)
+            self.local_message = "Link copied. It only works on this computer."
+        elif QDesktopServices.openUrl(QUrl(url)):
+            self.local_message = "Use your website login in the browser. Keep Manager open."
+        else:
+            self.local_message = "Copy the link and open it in your browser."
+        self.changed.emit()
 
     def site(self, field):
         if (self.site_time is None or time.monotonic() - self.site_time >= 300
@@ -932,6 +1008,9 @@ class ManagerBridge(QObject):
     def poll(self):
         if self.closed:
             return
+        if self.local_site and not self.local_starting and not self.local_site.alive():
+            self.drop_local_site("The website link closed. Open it again when you need it.")
+            self.changed.emit()
         try:
             completion = self.results.get_nowait()
         except queue.Empty:
@@ -944,6 +1023,7 @@ class ManagerBridge(QObject):
         if self.closed:
             return
         self.closed = True
+        self.drop_local_site()
         if hasattr(self, "accounts"):
             self.accounts.close()
         if hasattr(self, "terminal_controller"):

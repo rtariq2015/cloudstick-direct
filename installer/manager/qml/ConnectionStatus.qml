@@ -9,6 +9,11 @@ ColumnLayout {
     readonly property var progress: checklist.state
     readonly property var device: manager.state
     readonly property bool keyed: device.authentication === "SSH key"
+    function lastSeen(stamp) {
+        const time = new Date(stamp.replace(" ", "T").replace(" UTC", "Z"))
+        if (isNaN(time.getTime())) return stamp
+        return Qt.formatDateTime(time, "MMM d, h:mm AP")
+    }
     spacing: 8
     Ui.Body {
         theme: root.shell.designTheme
@@ -18,16 +23,16 @@ ColumnLayout {
                root.device.busy ? "Checking…" :
                root.progress.recent ? "Connected" :
                root.progress.seen ? "Last seen" : "Connection not checked") +
-               (root.progress.seen ? " · " + root.progress.seen : "")
+               (root.progress.seen ? " · " + root.lastSeen(root.progress.seen) : "")
     }
     Ui.Body {
         theme: root.shell.designTheme
         Layout.fillWidth: true
         color: root.shell.muted
-        text: root.progress.paused ? "Automatic checks paused. Check the connection before continuing." :
-              !root.keyed ? "Using your Pi password. Automatic checks need a working sign-in key so you won’t be interrupted." :
-              root.progress.watch ? "Manager checks this device while open. Backup runs separately on the Pi." :
-              "You can let Manager check this device quietly while the app is open."
+        text: root.progress.paused ? "Checks paused. Check the connection to continue." :
+              !root.keyed ? "You use a Pi password. A saved key can help you skip typing it." :
+              root.progress.watch ? "Manager checks while it is open. Your Pi handles backups on its own." :
+              "Want Manager to keep checking while it is open?"
     }
     Ui.Body {
         theme: root.shell.designTheme
@@ -50,7 +55,7 @@ ColumnLayout {
             theme: root.shell.designTheme
             visible: !root.keyed
             enabled: root.device.canCheck && !root.device.identityIssue && !accounts.state.busy
-            text: "Check for a saved sign-in key"
+            text: "Try a saved key"
             onClicked: manager.trySavedKey()
         }
         Ui.Button {

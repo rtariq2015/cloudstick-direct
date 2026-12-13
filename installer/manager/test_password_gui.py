@@ -9,7 +9,7 @@ from dashboard import Dashboard
 from device_integration import Completion
 from device_registry import Registry, fingerprint
 from ssh_auth import KEY, PASSWORD
-from ssh_askpass import PasswordDialog
+from ssh_askpass import PasswordDialog, presentation_text
 from ssh_connection import Device
 from test_device_registry import synthetic_key
 
@@ -73,6 +73,17 @@ class PasswordGUI(unittest.TestCase):
             dialog.check_parent()
         self.assertEqual(dialog.entry.get(), "")
         self.assertFalse(dialog.accepted)
+
+    def test_website_prompt_distinguishes_pi_and_browser_password(self):
+        label = presentation_text("website", "TestPi")
+        self.assertIn("TestPi", label)
+        self.assertIn("website password later in the browser", label)
+        self.assertNotIn("bad", presentation_text("website", "bad\nname"))
+        dialog = PasswordDialog(self.root, purpose="website", device="TestPi")
+        self.root.update_idletasks()
+        self.assertLess(self.root.winfo_reqwidth(), 500)
+        self.assertLess(self.root.winfo_reqheight(), 340)
+        self.assertEqual(dialog.entry.cget("show"), "•")
 
     def test_prompt_themes_and_compact_size_no_server_prompt(self):
         for dark in (False, True):

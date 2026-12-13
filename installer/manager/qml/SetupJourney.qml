@@ -26,7 +26,7 @@ ColumnLayout {
     Ui.StepProgress { visible: !root.shell.linksOnly; theme: root.theme; current: root.index + 1; count: 8 }
     Ui.PageHeader {
         theme: root.theme
-        title: root.titles[root.index]
+        title: root.shell.linksOnly ? "My website links" : root.titles[root.index]
         subtitle: root.shell.linksOnly ? root.device.selectedLabel : "Step " + (root.index + 2) + " of 8" + (root.step === "find" ? " · Pair the Pi you just started" : " · " + root.device.selectedLabel)
     }
     Copy {
@@ -75,14 +75,14 @@ ColumnLayout {
         visible: root.step === "find"
         Layout.fillWidth: true
         spacing: 12
-        Copy { text: "1. With the Pi powered off, insert the safely ejected card. If your CloudStick is already running, leave the card in place." }
-        Copy { text: "2. Connect power to PWR IN. Leave the USB data port empty. Wait for the Pi to start on the same home network as this computer." }
+        Copy { text: "1. Put the card in your Pi while it is off. If it is already on, leave the card in." }
+        Copy { text: "2. Plug in power. Wait for your Pi to start." }
         RowLayout {
             Layout.fillWidth: true
-            PortGuide { label: "USB"; actionText: "Leave empty" }
-            PortGuide { label: "PWR IN"; actionText: "Connect power"; plugged: true }
+            PortGuide { label: "USB"; actionText: "Leave USB empty" }
+            PortGuide { label: "PWR IN"; actionText: "Plug in power"; plugged: true }
         }
-        Copy { text: "3. Find your CloudStick. If it is missing, check that both devices are on the same network and guest Wi-Fi is off." }
+        Copy { text: "3. Use the same home Wi-Fi on your Pi and computer. Guest Wi-Fi can hide your Pi." }
         Action {
             objectName: "findPreparedDevice"
             text: "Find my CloudStick"
@@ -101,11 +101,11 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 10
         Copy { text: root.device.busy ? "Checking startup and storage…" :
-                     root.device.diagnosticReceipt ? root.device.installationStage.title + " · " + root.device.installationStage.detail :
-                     "Check that the Pi has finished starting. If asked, use the Pi password you chose in Raspberry Pi Imager." }
+                     root.device.diagnosticReceipt ? root.checked ? "CloudStick is installed." : root.device.installationStage.title + " · " + root.device.installationStage.detail :
+                     "Check that your Pi is ready. Use the Pi password you chose in Raspberry Pi Imager." }
         Copy { visible: !root.device.busy && !root.checked; text: root.device.status; color: root.shell.muted }
-        Copy { visible: root.checked; text: (root.progress.usb ? "USB storage detected." : "USB storage needs a check.") +
-                    (root.progress.health ? "" : " The administration check is unresolved.") }
+        Copy { visible: root.checked; text: (root.progress.usb ? "USB storage is ready." : "USB storage needs a check.") +
+                    (root.progress.health ? "" : " One system check still needs attention.") }
         Action { visible: !root.checked || !root.progress.health || !root.progress.usb; objectName: "journeyCheck"; text: "Check installation"; emphasis: !root.checked; onClicked: manager.check("diagnostics") }
         Action { visible: root.device.canCancel; enabled: true; text: "Cancel check"; onClicked: manager.cancel() }
         ConnectionStatus { compact: true; visible: root.checked; shell: root.shell; Layout.fillWidth: true }
@@ -123,7 +123,7 @@ ColumnLayout {
         spacing: 10
         Copy {
             text: root.step === "remote" ? "Use Tailscale to reach your CloudStick privately from your own devices. " + root.account.local :
-                  root.step === "public" ? "Optional. Anyone with the link can reach the website password screen. You can keep this private and continue." :
+                  root.step === "public" ? "Want to open your website without Tailscale? Anyone with the link can reach the password screen. You can skip this." :
                   "Choose a Filen folder and review automatic backup before turning it on."
         }
         Copy {
@@ -132,7 +132,7 @@ ColumnLayout {
             text: root.step === "remote" ? "Tailscale was connected at the last check." : "Automatic backup was enabled at the last check."
             font.bold: true
         }
-        Copy { text: "Keep power connected. Safely eject the USB drive and unplug the USB data cable before setup."; color: root.shell.muted }
+        Copy { text: "Keep power on. Eject the USB drive, then unplug the USB data cable."; color: root.shell.muted }
         Action {
             objectName: "journeyAccount"
             emphasis: (root.step === "filen" && root.progress.backup !== "enabled") ||
@@ -146,7 +146,7 @@ ColumnLayout {
                       (root.step === "remote" && root.progress.remote === "connected")
             text: root.step === "filen" ? (root.progress.backup === "enabled" ? "Check a USB backup" : "Skip for now") :
                   root.step === "remote" && root.progress.remote !== "connected" ? "Skip private access" :
-                  root.step === "public" && !root.site ? "Skip public access" : "Continue"
+                  root.step === "public" && !root.site ? "Skip for now" : "Continue"
             onClicked: {
                 if (root.step === "remote") {
                     if (!root.progress.remote) checklist.skip("remote")
@@ -180,44 +180,86 @@ ColumnLayout {
         Copy {
             visible: !root.shell.linksOnly
             text: root.progress.ready ? "Selected setup checks passed · " + root.progress.checked :
-                  root.checked ? "Local installation detected. Some checks still need attention." : "Check installation to confirm startup and storage."
+                  root.checked ? "CloudStick is installed. Some checks are still open." : "Check installation to confirm startup and storage."
             color: root.shell.muted
         }
-        Copy { text: "On this computer"; font.bold: true }
-        Copy { text: "Open USB files in Manager. The website runs inside your Pi and does not provide a direct home Wi-Fi link." }
-        Action { objectName: "summaryFiles"; emphasis: true; text: "Open USB files"; onClicked: root.shell.openSelectedFiles() }
-        Copy { text: "Away from home · Tailscale"; font.bold: true }
-        Copy { visible: !root.device.privateWebsite; text: root.device.privateAddress ? "A private route is saved. A separate private website link has not been verified." : "No private website link verified. Use Tailscale for private device access." }
-        Copy { visible: !!root.device.privateWebsite; text: root.device.privateWebsite + " · Private website configured. Access from this computer is untested." }
-        Flow {
-            visible: !!root.device.privateWebsite
-            Layout.fillWidth: true
-            spacing: 8
-            Action { text: "Open private website"; onClicked: manager.useWebsite(true, false) }
-            Action { text: "Copy private link"; onClicked: manager.useWebsite(true, true) }
-        }
-        Action { text: "Review private access"; onClicked: root.shell.showStep("remote") }
-        Copy { text: "Public website"; font.bold: true }
-        Copy { objectName: "summaryWebsite"; text: root.site ? root.site + (root.account.website ? " · Password screen checked" : " · Configured address, outside access untested") :
-               root.device.diagnosticReceipt ? "No public link confirmed. Public access is optional." : "Check website settings to look for an existing link." }
-        Copy { visible: !!root.site; text: "Use the website password chosen during setup. Anyone with this link can reach the sign-in screen." }
-        Flow {
-            Layout.fillWidth: true
-            spacing: 8
-            Action { visible: !!root.site; text: "Open website"; onClicked: root.account.website ? accounts.websiteAction(false) : manager.openConfiguredWebsite() }
-            Action { visible: !!root.site; text: "Copy link"; onClicked: root.account.website ? accounts.websiteAction(true) : manager.copyConfiguredWebsite() }
-            Action { text: "Check website settings"; onClicked: manager.check("diagnostics") }
-            Action { text: "Review public access"; onClicked: root.shell.showStep("public") }
+        Copy { text: "On this computer"; font.pixelSize: root.theme.sectionSize; font.bold: true }
+        Copy {
+            text: root.device.localAddress ? "This link works here for up to an hour. It closes when you switch devices or quit Manager." :
+                  "This button does not turn on public access.\nIf Manager asks, use your Pi password. In the browser, use your website password."
         }
         Copy {
-            text: root.device.busy ? "Checking website settings…" : root.device.status
-            visible: root.device.busy || root.device.status === "Website link copied." || root.device.status.indexOf("Could not open") === 0
+            objectName: "localSiteMessage"
+            visible: !!root.device.localMessage
+            text: root.device.localMessage
+            color: root.shell.muted
         }
+        Copy { visible: !!root.device.localAddress; text: root.device.localAddress; font.bold: true }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 10
+            Action {
+                objectName: "openLocalWebsite"
+                emphasis: true
+                text: "Open website"
+                visible: !root.device.localStarting
+                onClicked: manager.useLocalSite(false)
+            }
+            Action {
+                objectName: "copyLocalWebsite"
+                visible: !!root.device.localAddress
+                text: "Copy link"
+                onClicked: manager.useLocalSite(true)
+            }
+            Action {
+                objectName: "stopLocalWebsite"
+                enabled: true
+                visible: root.device.localStarting || !!root.device.localAddress
+                text: root.device.localStarting ? "Cancel" : "Close link"
+                onClicked: manager.closeLocalSite()
+            }
+            Action { objectName: "summaryFiles"; text: "Open USB files"; onClicked: root.shell.openSelectedFiles() }
+        }
+        Copy { text: "On my other devices"; font.pixelSize: root.theme.sectionSize; font.bold: true }
+        Copy {
+            text: root.device.privateWebsite ? root.device.privateWebsite + "\nSign in to Tailscale on the other device." :
+                  "Use Tailscale to open the site on your own devices."
+        }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 10
+            Action { visible: !!root.device.privateWebsite; text: "Open private website"; onClicked: manager.useWebsite(true, false) }
+            Action { visible: !!root.device.privateWebsite; text: "Copy private link"; onClicked: manager.useWebsite(true, true) }
+            Action { text: "Private access"; onClicked: root.shell.showStep("remote") }
+        }
+        Copy { text: "Public website"; font.pixelSize: root.theme.sectionSize; font.bold: true }
+        Copy {
+            objectName: "summaryWebsite"
+            text: root.site ? root.site + "\nAnyone with this link can reach the password screen. Access from outside still needs a test." :
+                  root.device.diagnosticReceipt ? "No public link found yet. You can skip this." : "Check for links you already set up."
+        }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 10
+            Action { visible: !!root.site; text: "Open public website"; onClicked: root.account.website ? accounts.websiteAction(false) : manager.openConfiguredWebsite() }
+            Action { visible: !!root.site; text: "Copy public link"; onClicked: root.account.website ? accounts.websiteAction(true) : manager.copyConfiguredWebsite() }
+            Action { text: "Check links"; onClicked: manager.check("diagnostics") }
+            Action { text: "Public access"; onClicked: root.shell.showStep("public") }
+        }
+        Copy {
+            text: root.device.busy ? "Checking links…" : root.device.status
+            visible: !root.device.localStarting && (root.device.busy || root.device.status === "Website link copied." || root.device.status.indexOf("Could not open") === 0)
+        }
+        ColumnLayout {
+            visible: !root.shell.linksOnly
+            Layout.fillWidth: true
+            spacing: 10
         Copy { text: "Cloud backup"; font.bold: true }
         Copy { text: (root.account.destination ? "Filen folder · " + root.account.destination.slice(1).split("/").join(" › ") + "\n" : "") +
                      "Last backup setting · " + (root.progress.backup || "Unknown") + "\nLast verified USB sample · " + (root.account.verified || "No saved result") }
         Action { text: "Review backup"; onClicked: root.shell.showStep("filen") }
-        Action { text: "Done"; emphasis: true; enabled: root.free; onClicked: { if (!root.shell.linksOnly && root.progress.ready) checklist.saveStep(""); root.returnHome() } }
+        }
+        Action { text: "Done"; enabled: root.free; onClicked: { if (!root.shell.linksOnly && root.progress.ready) checklist.saveStep(""); root.returnHome() } }
     }
     Copy {
         visible: !root.free && root.device.busy && root.step === "test"

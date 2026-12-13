@@ -50,6 +50,11 @@ ApplicationWindow {
         interval: 15000; repeat: true; running: true
         onTriggered: checklist.tick(win.visibility === Window.Minimized, win.selectedPage === "Installation")
     }
+    function showWebsiteLinks() {
+        if (!manager.state.canCheck || accounts.state.busy || accounts.state.writing || manager.state.identityIssue) return
+        linksOnly = true
+        showStep("finish")
+    }
     function openSelectedFiles() {
         if (manager.state.identityIssue) { win.selectedPage = "Devices"; return }
         win.selectedPage = "Files"
@@ -124,7 +129,11 @@ ApplicationWindow {
     onSelectedPageChanged: {
         if (updateBlocked && selectedPage !== "Updates") selectedPage = "Updates"
         if (selectedPage === "Terminal" && accountTerminal.item) accountTerminal.item.setupGuide = false
-        if (selectedPage !== "Installation") journey = ""
+        if (selectedPage !== "Installation") {
+            if (manager.state.localStarting) manager.closeLocalSite()
+            linksOnly = false
+            journey = ""
+        }
         scroll.contentY = 0
     }
     palette.window: bg
@@ -153,7 +162,7 @@ ApplicationWindow {
         property alias controlName: combo.objectName
         signal chosen(string value)
         spacing: 7
-        Copy { text: caption; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
+        Copy { text: caption; color: win.muted; font.pixelSize: design.secondarySize; Layout.fillWidth: true }
         Ui.Select {
             theme: design
             id: combo
@@ -168,7 +177,7 @@ ApplicationWindow {
         property alias input: fieldInput
         spacing: 6
         Layout.fillWidth: true
-        Copy { text: caption; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
+        Copy { text: caption; color: win.muted; font.pixelSize: design.secondarySize; Layout.fillWidth: true }
         Ui.Input {
             theme: design
             id: fieldInput
@@ -199,7 +208,7 @@ ApplicationWindow {
                 ColumnLayout {
                     visible: !win.collapsed; spacing: 2
                     Copy { text: "CloudStick"; color: win.ink; font.pixelSize: 17; font.weight: Font.DemiBold }
-                    Copy { text: "Direct Manager"; color: win.muted; font.pixelSize: 12; font.letterSpacing: 0.5 }
+                    Copy { text: "Direct Manager"; color: win.muted; font.pixelSize: 15; font.letterSpacing: 0.5 }
                 }
             }
             ScrollView {
@@ -231,7 +240,7 @@ ApplicationWindow {
                     contentItem: RowLayout {
                         spacing: 12
                         Icon { kind: nav.modelData; stroke: win.selectedPage === nav.modelData ? win.accent : win.muted; Layout.alignment: Qt.AlignHCenter }
-                        Copy { visible: !win.collapsed; text: nav.modelData; color: win.ink; font.pixelSize: 14; Layout.fillWidth: true }
+                        Copy { visible: !win.collapsed; text: nav.modelData; color: win.ink; font.pixelSize: design.secondarySize; Layout.fillWidth: true }
                     }
                 }
             }
@@ -248,7 +257,7 @@ ApplicationWindow {
                 background: Rectangle { radius: 8; color: collapseControl.hovered ? win.subtle : "transparent"; border.color: collapseControl.activeFocus ? "#77baff" : win.line }
                 contentItem: RowLayout {
                     Icon { kind: "collapse"; stroke: win.muted; Layout.alignment: Qt.AlignHCenter }
-                    Copy { visible: !win.collapsed; text: "Collapse sidebar"; color: win.muted; font.pixelSize: 14; Layout.fillWidth: true }
+                    Copy { visible: !win.collapsed; text: "Collapse sidebar"; color: win.muted; font.pixelSize: design.secondarySize; Layout.fillWidth: true }
                 }
             }
         }
@@ -344,8 +353,8 @@ ApplicationWindow {
                     ColumnLayout {
                         id: notice
                         anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; anchors.margins: 16; spacing: 5
-                        Copy { Layout.fillWidth: true; text: manager.state.hasReport ? "LAST-READ SNAPSHOT · NOT LIVE" : "NO CURRENT READING"; font.pixelSize: 14; font.weight: Font.Bold; color: win.accent }
-                        Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted; font.pixelSize: 14 }
+                        Copy { Layout.fillWidth: true; text: manager.state.hasReport ? "LAST-READ SNAPSHOT · NOT LIVE" : "NO CURRENT READING"; font.pixelSize: design.secondarySize; font.weight: Font.Bold; color: win.accent }
+                        Copy { Layout.fillWidth: true; text: manager.state.status; color: win.muted; font.pixelSize: design.secondarySize }
                     }
                 }
                 Ui.PageHeader {
@@ -363,12 +372,17 @@ ApplicationWindow {
                     readonly property bool paired: !!manager.state.selected
                     property bool reviewing: false
                     Ui.PageHeader { theme: design; title: home.paired ? manager.state.selectedLabel : "Welcome to CloudStick" }
+                    Action {
+                        visible: !!manager.state.localAddress
+                        text: "Close website link"
+                        onClicked: manager.closeLocalSite()
+                    }
                     ConnectionStatus { visible: home.paired; shell: win; Layout.fillWidth: true }
                     Ui.ActionCard {
                         visible: !home.paired && manager.state.names.length === 0 && !home.sd.locked
                         theme: design; kind: "Installation"; primary: true
                         title: "Set up a new CloudStick"
-                        description: "Start with a spare card and Raspberry Pi OS. Existing CloudSticks can connect without reinstalling."
+                        description: "Use a new SD card with Raspberry Pi OS on it."
                         actionText: "Get started"
                         onActivated: win.selectedPage = "Installation"
                     }
@@ -376,7 +390,7 @@ ApplicationWindow {
                         visible: !home.paired
                         theme: design; kind: "Devices"; primary: manager.state.names.length > 0 || home.sd.locked
                         title: manager.state.names.length ? "Choose a saved CloudStick" : "Connect to an existing CloudStick"
-                        description: "Find your device and verify its identity using a trusted pairing file."
+                        description: "Find your Pi on your Wi-Fi. Use your pairing file to check it is yours."
                         actionText: "Connect"
                         onActivated: { if (manager.state.names.length) win.selectedPage = "Devices"; else win.showStep("find") }
                     }
@@ -384,9 +398,9 @@ ApplicationWindow {
                         visible: home.paired
                         objectName: "homeOpenUsb"
                         theme: design; kind: "Files"; primary: true
-                        title: manager.state.identityIssue ? "Check device identity" : "Open USB files"
+                        title: manager.state.identityIssue ? "Check device identity" : "My USB files"
                         description: manager.state.identityIssue ? "The device could not be verified. Review the saved identity before reconnecting." :
-                            filesController.state.locked ? "Files is connected or connecting to " + filesController.state.device + ". Close that session to switch." : "Find files and save verified copies on this computer."
+                            filesController.state.locked ? "Files is connected or connecting to " + filesController.state.device + ". Close that session to switch." : "Find a file and save it on this computer."
                         actionText: manager.state.identityIssue ? "Review device" : "Open files"
                         onActivated: {
                             win.openSelectedFiles()
@@ -395,10 +409,8 @@ ApplicationWindow {
                     Flow {
                         visible: home.paired; Layout.fillWidth: true; spacing: 8
                         Action { text: "Backup status"; onClicked: win.selectedPage = "Backup" }
-                        Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: { win.linksOnly = true; win.showStep("finish") } }
-                        Action { objectName: "continueSetup"; text: "Continue setup"; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
-                        Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
-                        Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
+                        Action { objectName: "homeLinks"; text: "My website links"; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.showWebsiteLinks() }
+                        Action { objectName: "continueSetup"; text: "Continue setup"; emphasis: true; visible: !home.progress.ready || !!home.progress.step; enabled: manager.state.canCheck && !manager.state.identityIssue && !accounts.state.busy; onClicked: win.resumeSetup() }
                     }
                     Copy {
                         Layout.fillWidth: true
@@ -411,10 +423,15 @@ ApplicationWindow {
                         onClicked: win.selectedPage = "Installation"
                     }
                     Copy { Layout.fillWidth: true; visible: home.progress.ready; text: "Setup checks completed · " + home.progress.checked + ". Check again for current status." }
-                    Action { text: home.reviewing ? "Hide checklist" : "Review checklist"; onClicked: home.reviewing = !home.reviewing }
+                    Action { text: home.reviewing ? "Show less" : (home.paired ? "More options" : "See setup steps"); onClicked: home.reviewing = !home.reviewing }
                     ColumnLayout {
                         visible: home.reviewing
                         Layout.fillWidth: true; spacing: 10
+                        Flow {
+                            Layout.fillWidth: true; spacing: 8; visible: home.paired
+                            Action { text: "Device details"; onClicked: win.selectedPage = "Overview" }
+                            Action { text: "Choose another device"; onClicked: win.selectedPage = "Devices" }
+                        }
                         Copy { text: "Setup checklist"; font.pixelSize: design.sectionSize; font.weight: Font.DemiBold }
                         Copy { Layout.fillWidth: true; visible: home.progress.saveFailed; text: "Could not save this checklist. Check storage on this computer." }
                         Copy { Layout.fillWidth: true; visible: home.progress.recovery; color: design.warning; text: "Setup needs recovery. Keep the card as it is. Open diagnostics to check again and save a support report." }
@@ -439,6 +456,11 @@ ApplicationWindow {
                             Action { visible: home.progress.installed && (!home.progress.remote || !home.progress.backup); text: !home.progress.remote ? "Skip private access" : "Skip cloud backup"; onClicked: checklist.skip(!home.progress.remote ? "remote" : "backup") }
                         }
                     }
+                }
+                Action {
+                    visible: win.selectedPage === "Updates" && !!manager.state.localAddress
+                    text: "Close website link to allow updates"
+                    onClicked: manager.closeLocalSite()
                 }
                 ProductRelease {
                     visible: win.selectedPage === "Updates"
@@ -771,7 +793,7 @@ ApplicationWindow {
                         text: manager.state.form.tailscale
                               ? "Connecting through Tailscale · " + manager.state.form.tailscale
                               : "Connecting on the local network · " + manager.state.form.host
-                        font.pixelSize: 14
+                        font.pixelSize: design.secondarySize
                         color: win.muted
                     }
                     Copy {
@@ -816,7 +838,7 @@ ApplicationWindow {
                             wrapMode: TextEdit.WrapAnywhere
                             color: win.ink
                             font.family: "monospace"
-                            font.pixelSize: 13
+                            font.pixelSize: design.secondarySize
                             text: "ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'"
                         }
                         Action {
@@ -841,7 +863,7 @@ ApplicationWindow {
                             wrapMode: TextEdit.WrapAnywhere
                             color: win.muted
                             font.family: "monospace"
-                            font.pixelSize: 13
+                            font.pixelSize: design.secondarySize
                             text: "awk '{print $1, $2}' /etc/ssh/ssh_host_ed25519_key.pub"
                         }
                         Action {
@@ -852,7 +874,7 @@ ApplicationWindow {
                                 publicKeyCommand.deselect()
                             }
                         }
-                        Copy { Layout.fillWidth: true; text: manager.state.preview; font.pixelSize: 14 }
+                        Copy { Layout.fillWidth: true; text: manager.state.preview; font.pixelSize: design.secondarySize }
                         Action { text: "Preview derived fingerprint"; enabled: !manager.state.busy; onClicked: manager.previewFingerprint() }
                         Action { text: "Save without connecting"; enabled: !manager.state.busy; onClicked: manager.saveEnrollmentOffline() }
                     }
@@ -871,7 +893,7 @@ ApplicationWindow {
                     objectName: "enrollmentFeedback"
                     Layout.fillWidth: true
                     text: manager.state.feedback
-                    font.pixelSize: 14
+                    font.pixelSize: design.secondarySize
                     color: win.accent
                 }
             }

@@ -127,7 +127,7 @@ class Checklist(QObject):
                 or m.authentication != KEY or m.closed or m.wizard or m.identity_issue
                 or not m.context or m.password_session is not None or self.attempts() >= 2
                 or m.update_controller.busy or m.update_controller.operationsBlocked
-                or m.update_controller.operation_active()
+                or m.update_controller.operation_active(include_site=False)
                 or not m.context_matches(m.context)):
             return
         if self.last_probe is not None and now - self.last_probe < (300 if minimized else 60):

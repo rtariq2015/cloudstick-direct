@@ -9,6 +9,7 @@ Controls.Button {
     implicitWidth: contentItem.implicitWidth + (quiet ? 16 : 32)
     leftPadding: quiet ? 8 : 16; rightPadding: leftPadding
     font.family: theme.family; font.pixelSize: theme.bodySize
+    font.weight: Font.Medium
     Accessible.name: text
     activeFocusOnTab: true
     contentItem: Text {

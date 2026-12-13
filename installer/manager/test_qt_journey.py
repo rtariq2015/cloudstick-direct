@@ -1,5 +1,6 @@
 """Preview 11. Actual QML, disposable registry and synthetic transports only."""
 import json
+import threading
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -31,6 +32,70 @@ class JourneyTests(unittest.TestCase):
         button.forceActiveFocus()
         QTest.keyClick(self.window, Qt.Key_Space)
         QTest.qWait(25)
+
+    def test_large_website_controls_keyboard_copy_and_switch(self):
+        self.enroll()
+        b = self.bridge
+        self.window.resize(720, 600)
+        self.window.setProperty('selectedPage', 'Home')
+        b.checklist.saveStep('filen')
+        self.activate('homeLinks')
+        self.assertTrue(self.window.property('linksOnly'))
+        self.assertEqual(b.checklist.state['step'], 'filen')
+        for theme in ('Light', 'Dark'):
+            b.setAppearance(theme)
+            QTest.qWait(30)
+            button = self.item('openLocalWebsite')
+            self.assertGreaterEqual(button.property('font').pixelSize(), 18)
+            self.assertGreaterEqual(button.height(), 50)
+            self.assertLessEqual(button.width(), 600)
+        with (patch.object(qt_dashboard, 'LocalWebsite') as create,
+              patch.object(qt_dashboard.QDesktopServices, 'openUrl') as browser,
+              patch.object(qt_dashboard.QGuiApplication, 'clipboard') as clipboard):
+            site = create.return_value
+            site.route.context = b.context
+            site.start.return_value = {'ready': True}
+            site.address.return_value = 'http://127.0.0.1:54321/'
+            self.activate('openLocalWebsite')
+            self.wait_job()
+            self.assertEqual(browser.call_args.args[0].toString(), site.address.return_value)
+            self.assertTrue(b.update_controller.operation_active())
+            self.assertFalse(b.update_controller.operation_active(include_site=False))
+            self.activate('copyLocalWebsite')
+            clipboard.return_value.setText.assert_called_once_with(site.address.return_value)
+            browser.assert_called_once()
+            create.assert_called_once()
+            b.selectDevice('')
+            site.close.assert_called_once()
+            self.assertEqual(b.state['localAddress'], '')
+            self.assertFalse(self.window.property('linksOnly'))
+
+    def test_cancel_and_failed_website_never_launch_browser(self):
+        self.enroll()
+        b = self.bridge
+        self.window.setProperty('selectedPage', 'Home')
+        self.activate('homeLinks')
+        with (patch.object(qt_dashboard, 'LocalWebsite') as create,
+              patch.object(qt_dashboard.QDesktopServices, 'openUrl') as browser):
+            site = create.return_value
+            site.route.context = b.context
+            release = threading.Event()
+            self.addCleanup(release.set)
+            site.start.side_effect = lambda: {'ready': release.wait(2)}
+            self.activate('openLocalWebsite')
+            self.activate('stopLocalWebsite')
+            release.set()
+            self.wait_job()
+            site.close.assert_called()
+            self.assertFalse(b.state['localAddress'])
+            site.start.side_effect = None
+            site.start.return_value = {'ready': False}
+            site.result = 'Could not confirm the password screen.'
+            self.activate('openLocalWebsite')
+            self.wait_job()
+            browser.assert_not_called()
+            self.assertEqual(self.item('localSiteMessage').property('text'), site.result)
+            self.assertFalse(b.state['localAddress'])
 
     def test_prepared_identity_selected_with_one_advertisement_and_checked_before_sign_in(self):
         b = self.bridge

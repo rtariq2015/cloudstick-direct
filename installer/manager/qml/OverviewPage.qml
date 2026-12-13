@@ -144,11 +144,11 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 8
         Action {
-            visible: !!root.state.configuredWebsite
-            text: "Open website"
+            visible: !!root.state.selected && !root.state.identityIssue
+            text: "Website links"
             emphasis: true
             enabled: root.state.canCheck
-            onClicked: root.bridge.openConfiguredWebsite()
+            onClicked: root.shell.showWebsiteLinks()
         }
         Action {
             text: "Run diagnostics"
