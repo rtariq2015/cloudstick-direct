@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
+
+The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.
+
+The coordinator launched Manager from its desktop entry and opened Home. The owner was using Manager at the same time and started the check. The coordinator press found no available button and sent nothing, so one check was recorded. Home listed Installation, Website lock, Pi health, USB storage, Tailscale sign-in and Backup service as passed. Diagnostics reported All available checks passed and listed four unavailable or untested checks.
+
+Draft #12 at e5a100f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for this observation.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
 
 The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.

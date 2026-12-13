@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
+
+This is an observation at 17:57:44Z, not current device health. The four unavailable or untested diagnostics, website sign-in, file transfer, private-route browsing and a downloaded backup comparison remain unverified. Manager was already showing a local website link during the check; its use was not verified.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
 
 This was an existing desktop upgrade only. Manager was not launched after the upgrade. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate. Graphical Zorin Software authorization timed out twice at five minutes.

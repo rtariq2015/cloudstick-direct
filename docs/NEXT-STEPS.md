@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## 2026-12-13T17:59:01Z — Preview 13 · first Home check on the installed desktop
+
+Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download.
+
+[Installed source](https://github.com/rtariq2015/cloudstick-direct/commit/65b1a0069676a52ce87a9de935316c17a3bae716) · [Draft #12](https://github.com/rtariq2015/cloudstick-direct/pull/12)
+
 ## 2026-12-13T17:54:26Z — Preview 13 · desktop upgrade verified
 
 With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results.

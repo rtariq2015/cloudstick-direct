@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-13T17:54:26Z",
+  "updated_at": "2026-12-13T17:59:01Z",
   "development": {
-    "milestone": "Preview 13 · desktop upgrade verified",
-    "overall_status": "The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.",
+    "milestone": "Preview 13 · first Home check on the installed desktop",
+    "overall_status": "The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.",
     "source_version": {
-      "git_sha": "b90f06dc74964fff6d763109f9119b804c9f29b4",
-      "sha_semantics": "Verified b90f06d on draft #12 before reporting. Installed desktop package source is 65b1a00. Pi version is not inferred.",
+      "git_sha": "e5a100fa9de1c58e988c6cbe4be21e998f740f23",
+      "sha_semantics": "Verified e5a100f on draft #12 before reporting. Installed desktop package source is 65b1a00. Pi version is not inferred.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-direct-manager",
       "deployed_equivalence": "Dated read-only offline test-card inventory matched all157 inert candidate3 files. No running native installation or original-working-system equivalence implied.",
       "previous_published_application_commit": "c5e40a2693ceaece4a0a96a940ac97b592f24b17",
-      "last_verified_commit": "b90f06dc74964fff6d763109f9119b804c9f29b4"
+      "last_verified_commit": "e5a100fa9de1c58e988c6cbe4be21e998f740f23"
     },
     "pull_requests": [
       {
@@ -23,10 +23,10 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
-        "verified_head_sha": "b90f06dc74964fff6d763109f9119b804c9f29b4",
-        "verified_at": "2026-12-13T17:54:26Z",
-        "checks_at_verified_head": "Draft #12 at b90f06d had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. The prior independent source review closed at 65b1a00. There were no source changes or additional automated suites for this desktop operation.",
-        "scope": "Preview 13 · desktop upgrade verified. Unmerged draft."
+        "verified_head_sha": "e5a100fa9de1c58e988c6cbe4be21e998f740f23",
+        "verified_at": "2026-12-13T17:59:01Z",
+        "checks_at_verified_head": "Draft #12 at e5a100f had no checks or formal reviews. No CodeRabbit or Pullfrog approval is inferred. There were no source changes or automated suites for this observation.",
+        "scope": "Preview 13 · first Home check on the installed desktop. Unmerged draft."
       },
       {
         "number": 7,
@@ -106,7 +106,7 @@
       }
     ],
     "active_tasks": [
-      "With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results."
+      "Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download."
     ],
     "completed_work": [
       "Actual candidate2 Qt download/checksum stage observed; fresh test card and independently supplied host identity bound separately from working-device record.",
@@ -156,7 +156,8 @@
       "Home now shows six timestamped results from one read-only request. Backup, Overview and Diagnostics reuse that reading. Six everyday navigation entries remain. Advanced tools holds the detailed pages and an Updates shortcut. Settings also opens Updates. Preview 11 remains installed. No new live device or account action.",
       "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. One Install action was sent. Preview 11 was still installed at the last check.",
       "The owner approved a desktop upgrade from Preview 11 to Preview 13. Zorin Software received the verified local package. Two graphical requests ended without an upgrade. Preview 11 remained installed at the last check.",
-      "The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package."
+      "The owner upgraded Manager from Preview 11 to Preview 13 on the existing laptop with one terminal package installation after both graphical requests timed out. The installed version, all 241 files and both saved profiles were verified against the reviewed package.",
+      "The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z."
     ],
     "component_status": [
       {
@@ -236,7 +237,7 @@
       }
     ],
     "remaining_work": [
-      "With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results.",
+      "Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download.",
       "Prepare C0 inside the isolated Zorin 18.2 guest only after execution authorization. Confirm restricted internet access and snapshot recovery before graphical installation and first-run tests. Keep the working desktop unchanged.",
       "Queued-offline backup, mount-loss, power-loss and large transfers retain their existing qualification limits."
     ],
@@ -1349,6 +1350,7 @@
       }
     ],
     "defects_and_blockers": [
+      "This is an observation at 17:57:44Z, not current device health. The four unavailable or untested diagnostics, website sign-in, file transfer, private-route browsing and a downloaded backup comparison remain unverified. Manager was already showing a local website link during the check; its use was not verified.",
       "This was an existing desktop upgrade only. Manager was not launched after the upgrade. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate. Graphical Zorin Software authorization timed out twice at five minutes.",
       "Live desktop interaction and the corrected health result remain unverified. A service check does not establish browser sign-in, remote reachability or the integrity of a downloaded Filen backup. An offline Zorin image may lack python3-tk, libxcb-cursor0 and libxcb-xinerama0.",
       "The corrected health report passed synthetic tests. Physical confirmation is pending. Browser login and the actual downloaded Filen sample comparison remain unverified. Preserve the card and sample.",
@@ -1373,14 +1375,14 @@
       "Candidate2 packaged password-helper defect superseded by reviewed candidate3; full historical Files assertion remains deferred."
     ],
     "required_owner_approvals": [
-      "Owner authorized the desktop upgrade only. Separate approval remains necessary for live testing, card writes, accounts, public exposure, merge or release."
+      "Separate approval is needed for website sign-in, backup comparison, card writes, accounts, public exposure, merge or release."
     ],
-    "next_action": "With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results.",
-    "suggested_owner_prompt": "With separate approval, open Manager and run one read-only Home check on the selected paired device. Confirm the password window and the timestamped results.",
+    "next_action": "Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download.",
+    "suggested_owner_prompt": "Preserve the test card and sample. With separate approval, sign in to the website through Manager and compare one USB sample with a fresh Filen download.",
     "pi_modified": false,
-    "pi_activity": "No Pi, SD card, account or public service change performed by the coordinator.",
+    "pi_activity": "One read-only Home check started by the owner in the installed Manager. No Pi, SD card, account or public service change.",
     "record_semantics": "Current summaries/component_status/new_audit_findings govern status. Historical_report_records and dated candidate objects preserve old states, not current queues.",
-    "attempt_budget_state": "Two graphical requests timed out for Preview 13. The owner completed one terminal installation. No replay. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
+    "attempt_budget_state": "One Preview 13 Home check observed. No replay. Two graphical requests timed out for Preview 13. The owner completed one terminal installation. No replay. Preview 13 completed both bounded reviews. Focused regression cases passed. Preview 12 health fix received one independent review. Focused regression cases passed. One Preview 11 upgrade completed. Two graphical file presentations, one installed transaction. No replay. Preview 11 local website and card UI increments each received one independent review. One shortcut correction and one trust fixture correction passed. Preview 11 initial increment reviewed once and follow-up reviewed once. Initial regression correction and installed inventory fixture consumed second attempts and passed. Host metadata preflight succeeded on attempt 2 after allowing padded vendor text. One write, one verified eject. One guided verification stopped at a prerequisite check. No automatic retry. Pairing, diagnostics and private setup each ran once. One Filen setup with interactive owner sign-in and folder choice. No replay. Physical offline receipt and verified unmount observed. No coordinator replay. Observed the existing readiness result without replay. One authorized desktop upgrade to Preview 10 completed. No replay. Additional card review accepted 1/2. Package preflight passed 2/2 after build. No Preview 10 deployment. One approved upgrade completed after recovery of the package view. No installation replay. Isolated GUI harness 2/2 passed. One approved physical read-only preflight completed. No automatic replay. Fresh kit review accepted 1/2. Builder, release test fixture and browser launcher each succeeded 2/2. No live attempt. One authorized laptop Preview 8 upgrade and one successful readback. Z18-Q2 review 1/2 accepted. Invalid-hook fixture 2/2 passed after a mode correction. All other selected methods passed first run. Existing laptop installation verified on first readback, no reinstall. Z18-Q1 A01 1/2 passed. One existing-laptop administrator handoff. F7–F8 fixed review 1/2 accepted. No prior counters reset. F4–F6 fixed review 1/2. Package fixtures corrected within two adjustments, no reset. F1–F3 fixed review 1/2. Two adjustments to Qt layout tests ended with keyboard confirmation. Synthetic enrollment, cleanup and update fixtures corrected. CD-BEGINNER-P5 used 2/2 independent reviews. CD-BEGINNER-P4 used 2/2 reviews and 2/2 Xvfb transfer runs. CD-BEGINNER-P3 used 1/2 reviews. The private-directory fixture passed on attempt 2/2. CD-BEGINNER-P2 used 2/2 reviews. Files fixture corrected on its second run. CD-BEGINNER-P1 used its initial review and one corrective review (2/2). Prior budgets preserved. PKG-ASKPASS-MODE1/2 reviewed. One private copy-helper connection claimed; no replay. Owner boot command attempted twice with different fail-closed outcomes; no further automatic invocation. New boot-configuration correction attempts0, exact cause unknown. No Files/Terminal/environment budget reset.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -5993,7 +5995,7 @@
         "next": "Stop retries/reboot; owner read-only filtered existing boot configuration. No sudo, edit or new coordinator connection."
       }
     },
-    "pi_modified_scope": "Owner-authorized laptop upgrade only.",
+    "pi_modified_scope": "No Pi change. One read-only Manager check.",
     "sd_offline_installation": {
       "status": "HISTORICAL_FULL_OFFLINE_PROTOTYPE_SUPERSEDED",
       "owner_requested": "Direct offline installation/configuration on Pi OS test SD connected to laptop, not exporting installer",
@@ -7455,6 +7457,17 @@
         "dpkg-query reports install ok installed 0.7.0~rc13 and dpkg --verify reports no differences. The coordinator verifier matched all 241 installed files to the reviewed archive, with root ownership and modes. Eight desktop files changed from Preview 11, and the Pi payload was unchanged. Both saved profiles matched their pre-upgrade hashes, and the recovery directories were retained."
       ],
       "limits": "This was an existing desktop upgrade only. Manager was not launched after the upgrade. A clean installation, in-app update, physical Home checks, browser authentication and a downloaded backup comparison remain separate. Graphical Zorin Software authorization timed out twice at five minutes."
+    },
+    "preview13_home_check": {
+      "observed_at": "2026-12-13T17:57:44Z",
+      "reported_at": "2026-12-13T17:59:01Z",
+      "evidence_class": "installed desktop UI observation",
+      "result": "6 of 6 Home checks passed; 4 diagnostics unavailable or untested",
+      "evidence": [
+        "The installed Preview 13 Manager opened on the laptop. One read-only Home check of the paired test device reported 6 of 6 checks passed. Diagnostics showed the same snapshot, received at 2026-12-13T17:57:44Z.",
+        "The coordinator launched Manager from its desktop entry and opened Home. The owner was using Manager at the same time and started the check. The coordinator press found no available button and sent nothing, so one check was recorded. Home listed Installation, Website lock, Pi health, USB storage, Tailscale sign-in and Backup service as passed. Diagnostics reported All available checks passed and listed four unavailable or untested checks."
+      ],
+      "limits": "This is an observation at 17:57:44Z, not current device health. The four unavailable or untested diagnostics, website sign-in, file transfer, private-route browsing and a downloaded backup comparison remain unverified. Manager was already showing a local website link during the check; its use was not verified."
     }
   },
   "operational_health": {
