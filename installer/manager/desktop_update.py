@@ -153,6 +153,45 @@ def verify_installed(expected):
     return version
 
 
+def stage_fresh_kit(folder, directory):
+    """An explicitly selected local folder cannot confer package trust.
+
+    Only the fixed core and a helper matching the installed root-owned
+    inventory may advance to review. No network, elevation or card access.
+    """
+    from package_staging import PackageStaging
+    from release_checksum import verify_checksum_release
+    from sd_install import FRESH_RELEASE, verify_artifact
+    folder = Path(folder)
+    if not folder.is_absolute() or not stat.S_ISDIR(folder.lstat().st_mode):
+        raise ValueError('Choose a local setup folder')
+    fd = os.open(folder / 'manager.manifest.json', os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 8192:
+            raise ValueError('Invalid helper manifest')
+        raw = stream.read(8193)
+    release = validate_manifest(raw)
+    if release['size'] > ARCHIVE_CAP:
+        raise ValueError('Oversized helper')
+    installed = Product(Tree('/usr/lib/cloudstick-installer', lambda: None, owner=0))
+    try:
+        installed.package_architecture = 'amd64'
+        verify_installed(installed)
+        helper = folder / release['filename']
+        # Check the fixed control and member set against installed bytes before
+        # the selected archive can become the source of a privileged Pi plan.
+        helper_artifact(str(helper), release, installed)
+    finally:
+        installed.close()
+    core = folder / FRESH_RELEASE['filename']
+    verify_artifact(str(core), FRESH_RELEASE)
+    staging = PackageStaging(directory)
+    manager = verify_checksum_release(helper, raw, staging)
+    pi = verify_checksum_release(core, canonical(FRESH_RELEASE), staging)
+    return {'manager': manager, 'pi_core': pi, 'product': {'manager': release}}
+
+
 def compatible_components(bundle):
     expected = verify_download(bundle['manager']['artifact']['path'], bundle['product']['manager'])
     if 'desktop' in bundle['product']:

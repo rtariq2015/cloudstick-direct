@@ -34,7 +34,9 @@ def installation_receipt(version):
             value = json.load(stream)
         if (type(value) is not dict or set(value) != {'schema','state','core_sha256','account_runtime_version','functional_tests'}
                 or type(value['schema']) is not int or value['schema'] != 1 or value['state'] != 'LOCAL_COMMISSIONED'
-                or value['core_sha256'] != 'cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791'
+                or value['core_sha256'] not in (
+                    'cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791',
+                    '9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b')
                 or value['functional_tests'] != 'pending'):
             return 'unavailable'
         return 'recorded' if value['account_runtime_version'] == version and version else 'version-mismatch'

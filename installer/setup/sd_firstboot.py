@@ -59,7 +59,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(BOOTSTRAP_PATH))
 
 from sd_target import Tree, canonical, collect_metadata, digest, require
-from sd_install import (APP, CAPACITY, STATE, BOOTSTRAP, PACKAGE_PATH, PACKAGE_SHA, PACKAGE_SIZE,
+from sd_install import (APP, CAPACITY, STATE, BOOTSTRAP, PACKAGE_PATH, FRESH_RELEASE, pinned_release,
                         UNIT_PATH, LINK_PATH, FIRSTBOOT_STATUS, APT_SOURCES, apt_trust, dpkg_trust,
                         native_package_guard, native_trigger_inventory, native_fresh_readiness, inert_installer, bootstrap_inventory,
                         bootstrap_bytes, journal, os_mount_bindings, sha, validate_plan,
@@ -171,7 +171,7 @@ def verify_saved(root, boot, product, plan, receipt):
         require(stat.S_IMODE(info.st_mode) == 0o400)
     require(sha(boot.read("config.txt")[0]) == plan["snapshot"]["boot_proposed"])
     require(sha(boot.read("config.txt.cloudstick-original")[0]) == plan["snapshot"]["boot"])
-    require(sha(root.read(PACKAGE_PATH, PACKAGE_SIZE)[0]) == PACKAGE_SHA)
+    require(sha(root.read(PACKAGE_PATH, plan["release"]["size"])[0]) == plan["release"]["sha256"])
     require(root.read(UNIT_PATH)[0] == UNIT)
     verify_enable_link(root)
     require(os_mount_bindings(root, boot, plan["target"]) ==
@@ -203,13 +203,15 @@ def verify_saved(root, boot, product, plan, receipt):
 
 
 def package_ready(root, plan):
-    """Candidate3 inventory and its dpkg status are independent of bootstrap."""
+    """Only the selected, pinned inventory may supply native modules."""
+    pinned_release(plan['release'])
     root.check()
     native_detached()
     require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
     reuse = inert_installer(root)
     require(reuse == plan["snapshot"]["inert_installer"], "Candidate3 state changed")
     if reuse is not None:
+        require(plan['release'] != FRESH_RELEASE, 'Existing installation protected')
         return "REUSED_VERIFIED_CANDIDATE3"
     require(native_package_guard(root) == plan["snapshot"]["dpkg_trust"])
     require(apt_trust(root) == plan["snapshot"]["apt_trust"])
@@ -220,8 +222,11 @@ def package_ready(root, plan):
     subprocess.run(["/usr/bin/dpkg", "--install", "/" + PACKAGE_PATH],
                    env=ENVIRONMENT, check=True, stdin=subprocess.DEVNULL,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
-    require(inert_installer(root) is not None, "Native package postcondition failed")
+    require(inert_installer(root, installed_release=plan['release']) is not None,
+            "Native package postcondition failed")
     native_package_guard(root)
+    if plan['release'] == FRESH_RELEASE:
+        return "INSTALLED_VERIFIED_FRESH_CORE"
     return "INSTALLED_VERIFIED_CANDIDATE3"
 
 
@@ -423,7 +428,7 @@ def write_completion_receipt(root, plan, runtime):
     if plan['schema'] != 3:
         return
     require(runtime == plan['helper']['release']['version'])
-    value = {'schema':1, 'state':'LOCAL_COMMISSIONED', 'core_sha256':PACKAGE_SHA,
+    value = {'schema':1, 'state':'LOCAL_COMMISSIONED', 'core_sha256':plan['release']['sha256'],
              'account_runtime_version':runtime, 'functional_tests':'pending'}
     root.new('var/lib/cloudstick-public-status/installation.json', canonical(value), 0o644)
 
@@ -518,8 +523,8 @@ def run():
             status.publish("packages")
             package_state = package_ready(root, plan)
             journal(root, "NATIVE_PACKAGE_READY", package_state=package_state)
-            # Only exact hash-admitted candidate3 may provide sibling imports.
-            require(inert_installer(root) is not None)
+            # Re-check the entire selected package before importing sibling code.
+            require(inert_installer(root, installed_release=plan['release']) is not None)
             sys.path.extend([str(APP / "setup"), str(APP / "agent")])
             p = runpy.run_path(str(APP / "provision.py"))
             osinfo = p["read_os"]()

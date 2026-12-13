@@ -2,12 +2,13 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from PySide6.QtCore import QObject, QCoreApplication, Qt
+from PySide6.QtCore import QObject, QCoreApplication, Qt, QUrl
 from PySide6.QtTest import QTest
 
 import test_qt_installation as legacy
 import test_qt_sd_installation as sd
-from test_qt_updates import Client
+from test_qt_updates import Client, product, receipt
+from sd_install import FRESH_RELEASE
 
 
 class ProductFlowTests(unittest.TestCase):
@@ -57,6 +58,67 @@ class ProductFlowTests(unittest.TestCase):
         self.assertFalse(self.f.controller.sd_receipt['commissioned'])
         self.assertEqual([a for a,_ in self.f.synthetic.calls].count('sd-apply'),1)
         self.assertEqual(self.f.warnings,[])
+
+    def test_local_kit_failure_cancel_and_small_card_do_not_request_admin(self):
+        controller = self.f.controller
+        self.assertTrue(self.button("chooseSetupKit").isEnabled())
+        url = QUrl.fromLocalFile("/synthetic/kit")
+        with patch("desktop_update.stage_fresh_kit", side_effect=ValueError) as stage:
+            for invalid in (QUrl(), QUrl("https://example.invalid/"), QUrl("file://host/folder")):
+                controller.chooseSetupKit(invalid)
+            stage.assert_not_called()
+            controller.chooseSetupKit(url)
+            legacy.wait(lambda: not controller.busy)
+            stage.assert_called_once()
+        self.assertIn("could not be verified", self.button("setupKitStatus").property("text"))
+        self.assertFalse(controller.verified)
+        helper = product(9)["manager"]
+        bundle = dict(manager=receipt(helper), pi_core=receipt(FRESH_RELEASE), product=dict(manager=helper))
+        with patch("desktop_update.stage_fresh_kit", return_value=bundle):
+            controller.chooseSetupKit(url)
+            legacy.wait(lambda: not controller.busy)
+        self.assertEqual(controller.step, 1)
+        self.f.synthetic.target["binding"]["root"] = dict(partition=dict(size=5 * 1024**3))
+        self.f.click("sdScan")
+        legacy.wait(lambda: not controller.busy)
+        controller.selectCard(self.f.synthetic.target["id"])
+        self.assertTrue(controller.state["sd"]["needsFirstStart"])
+        self.assertFalse(self.button("sdInspect").isEnabled())
+        controller.inspectCard()
+        self.assertEqual([a for a, _ in self.f.synthetic.calls], ["sd-discover"])
+        self.assertFalse(self.f.warnings)
+
+    def test_fresh_kit_plan_binds_two_packages_and_both_consents(self):
+        controller = self.f.controller
+        self.f.synthetic.reuse = None
+        helper = product(9)["manager"]
+        bundle = dict(manager=receipt(helper), pi_core=receipt(FRESH_RELEASE), product=dict(manager=helper))
+        with patch("desktop_update.stage_fresh_kit", return_value=bundle):
+            controller.chooseSetupKit(QUrl.fromLocalFile("/synthetic/kit"))
+            legacy.wait(lambda: not controller.busy)
+        self.f.click("sdScan")
+        legacy.wait(lambda: not controller.busy)
+        controller.selectCard(self.f.synthetic.target["id"])
+        self.f.click("sdInspect")
+        legacy.wait(lambda: not controller.busy)
+        self.f.click("sdToSettings")
+        controller.submitCredentials("synthetic", "synthetic-web-password", "synthetic-maint-password")
+        self.f.click("sdToReview")
+        self.f.click("sdBuildPlan")
+        legacy.wait(lambda: not controller.busy)
+        self.assertTrue(controller.state["sd"]["planReady"], controller.message)
+        self.assertEqual(controller.sd_plan["helper"]["release"], helper)
+        self.assertEqual(controller.sd_plan["release"], FRESH_RELEASE)
+        self.assertIn("Fresh installation", controller.state["sd"]["packageState"])
+        controller.confirmSdTarget(True)
+        self.assertFalse(controller.state["sd"]["canApply"])
+        controller.consentFirstboot(True)
+        self.assertTrue(controller.state["sd"]["canApply"])
+        self.f.click("sdPrepare")
+        legacy.wait(lambda: not controller.busy)
+        self.assertEqual(controller.sd_phase, "prepared-offline")
+        self.assertFalse(controller.sd_receipt["commissioned"])
+        self.assertFalse(self.f.warnings)
 
     def test_actual_update_dialog_cancels_and_rejects_changed_approval_identity(self):
         self.updates.version_reader=lambda:'0.7.0~rc1'

@@ -1,10 +1,16 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs as Dialogs
 import QtQuick.Layouts
 import "ui" as Ui
 
 Rectangle {
     id: root
+    Dialogs.FolderDialog {
+        id: setupFolder
+        title: "Choose the CloudStick setup folder"
+        onAccepted: root.controller.chooseSetupKit(selectedFolder)
+    }
     objectName: "installationWorkspace"
     enabled: !root.shell.updateBlocked
     required property var shell
@@ -215,10 +221,28 @@ Rectangle {
                     Ui.Details {
                         theme: root.style; Layout.fillWidth: true; title: "Prepare Raspberry Pi OS"
                         Copy { text: "In Raspberry Pi Imager select Zero 2 W, Raspberry Pi OS 64-bit (Trixie) and the spare card. Writing erases that card. Set the user to pi, choose a password, configure Wi-Fi and enable remote login (SSH) with password authentication. Never choose your working CloudStick." }
-                        Copy { text: "If the account has not yet been created, start the Pi with its separate power supply and USB data unplugged. Let initial setup finish and shut down safely before returning the card to this computer." }
+                        Copy { text: "Start a newly imaged card once in the Pi with its separate power supply and USB data unplugged. Let initial setup finish and shut down safely before returning the card to this computer." }
                         Action { text: "Open Raspberry Pi Imager website"; onClicked: Qt.openUrlExternally("https://www.raspberrypi.com/software/") }
                     }
-                    BusyIndicator { running: updates.state.checkingForSetup; visible: running }
+                    Copy {
+                        text: "If you received a setup folder with Manager, select it here. Manager will check both pieces of Pi software before you choose a card."
+                        visible: !root.view.verified
+                        color: root.style.muted
+                    }
+                    Action {
+                        objectName: "chooseSetupKit"
+                        text: "Choose setup folder…"
+                        visible: !root.view.verified
+                        enabled: updates.state.canCheck && !root.view.busy
+                        onClicked: setupFolder.open()
+                    }
+                    BusyIndicator { running: updates.state.checkingForSetup || root.view.busy; visible: running }
+                    Copy {
+                        objectName: "setupKitStatus"
+                        visible: root.view.busy || root.view.message.startsWith("Setup files")
+                        text: root.view.message
+                        color: root.shell.accent
+                    }
                     Copy {
                         text: updates.state.message
                         color: root.style.muted
@@ -311,12 +335,12 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 12
                 visible: root.view.method === "sd-card" && root.view.step > 0 && root.sdSection === 0
-                Copy { text: "Use the card from your powered-off test Pi. Leave any working CloudStick card in place."; color: root.shell.muted }
+                Copy { text: "Use only the new card from your powered-off Pi. Keep the original working card separate."; color: root.shell.muted }
                 Ui.Message {
                     theme: root.style
                     Layout.fillWidth: true
                     visible: !root.view.sd.cards.length
-                    text: "Setup software matched the release checksum."
+                    text: "In Files, open both volumes of the new card, then choose Find SD cards."
                 }
                 Ui.Select { theme: root.style;
                     objectName: "sdCards"; visible: root.view.sd.cards.length > 0; Layout.fillWidth: true; implicitHeight: 44
@@ -326,7 +350,13 @@ Rectangle {
                     enabled: !root.view.busy && !root.view.sd.locked
                     onActivated: root.controller.selectCard(root.view.sd.cards[currentIndex].id)
                 }
-                Copy { objectName: "sdAdministratorAccess"; visible: root.view.sd.cards.length > 0; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
+                Ui.Message {
+                    theme: root.style
+                    visible: root.view.sd.needsFirstStart
+                    Layout.fillWidth: true
+                    text: "The system partition is too small. CloudStick needs 26.25 GiB free. For a new card, safely eject both volumes, start Raspberry Pi OS once and shut down from its desktop before checking again. If it stays small, stop and check available space."
+                }
+                Copy { objectName: "sdAdministratorAccess"; visible: !root.view.sd.needsFirstStart && root.view.sd.cards.length > 0; text: "Card checks may ask for this laptop’s administrator password. The card keeps its existing Pi network and login settings."; color: root.shell.muted }
                 Ui.Message {
                     theme: root.style
                     visible: root.view.sd.inspected
@@ -461,8 +491,8 @@ Rectangle {
                 Toggle { objectName: "sdConfirmTarget"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "This is my fresh test card (" + root.selectedCardLabel + "). I approve staging setup files on it."; checked: root.view.sd.targetConfirmed; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.confirmSdTarget(checked) }
                 Toggle { objectName: "sdConsentFirstboot"; visible: root.view.sd.planReady && !root.view.sd.locked; text: "At first boot, install the verified software and dependencies, create the maintenance account and a new blank 16 GiB USB drive, then configure and test local services. Account sign-in, public access and uploads stay separate."; checked: root.view.sd.firstbootConsent; enabled: root.view.sd.planReady && !root.view.busy && !root.view.sd.locked; onToggled: root.controller.consentFirstboot(checked) }
                 Copy { objectName: "sdCardTechnicalId"; visible: technicalToggle.checked; text: "Card identifier · " + root.view.sd.targetId; color: root.style.muted }
-                Copy { objectName: "sdPiPackageVersion"; visible: technicalToggle.checked; text: "Pi software · 0.6.0+candidate3"; color: root.style.muted }
-                Copy { objectName: "sdPackageIdentity"; visible: technicalToggle.checked; text: "Expected Pi package: cloudstick-installer 0.6.0+candidate3 · 348340 bytes\nSHA256: cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791\nOnly these admitted Pi bytes can be prepared. The updated laptop Manager/helper has a separate reviewed identity. Exact existing candidate3 (157 files) is verified and reused unchanged; absent candidate3 is installed natively on Pi. Changed or partial installations stop for review."; color: root.shell.muted }
+                Copy { objectName: "sdPiPackageVersion"; visible: technicalToggle.checked; text: "Pi software · " + (root.view.release.version || "Choose setup files"); color: root.style.muted }
+                Copy { objectName: "sdPackageIdentity"; visible: technicalToggle.checked; text: "Expected Pi package: " + (root.view.release.filename || "Not selected") + "\nSHA256: " + root.view.releaseSha256 + " · " + (root.view.release.size || 0) + " bytes. The account software has a separate reviewed identity. " + (root.view.release.version === "0.6.0+candidate3" ? "Exact existing candidate3 (157 files) is verified and reused unchanged." : "Fresh card only. Existing installations are protected."); color: root.shell.muted }
                 Copy { objectName: "sdAccountReminder"; visible: root.view.sd.planReady && technicalToggle.checked
                     text: "Your logins: laptop password authorizes this card preparation; Pi password connects Manager after boot; the new website login opens CloudStick; Filen and Tailscale keep their own accounts. No passwords appear in the installation summary."; color: root.shell.muted }
                 Copy { objectName: "sdPackageState"; visible: root.view.sd.planReady && technicalToggle.checked; text: root.view.sd.packageState }
@@ -539,7 +569,7 @@ Rectangle {
                     text: updates.state.checkingForSetup ? "Preparing setup…" : "Start setup"
                     emphasis: true
                     visible: root.sdMethod && root.view.step === 0 && !root.view.verified
-                    enabled: updates.state.canCheck
+                    enabled: updates.state.canCheck && !root.view.busy
                     onClicked: updates.prepareForInstallation()
                 }
                 Action {
@@ -555,7 +585,7 @@ Rectangle {
                     text: "Check card"
                     emphasis: true
                     visible: footer.cardStep && root.view.sd.cards.length > 0 && !root.view.sd.inspected
-                    enabled: !!root.view.sd.targetId && !root.view.busy && !root.view.sd.locked
+                    enabled: !!root.view.sd.targetId && !root.view.sd.needsFirstStart && !root.view.busy && !root.view.sd.locked
                     onClicked: root.controller.inspectCard()
                 }
                 Action {

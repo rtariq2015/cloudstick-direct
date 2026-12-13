@@ -17,7 +17,7 @@ import threading
 
 from sd_media import eject_selected
 
-from PySide6.QtCore import QEvent, QObject, Property, QTimer, Signal, Slot
+from PySide6.QtCore import QEvent, QObject, Property, QTimer, QUrl, Signal, Slot
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "setup" / "unified_install.py"
@@ -207,9 +207,14 @@ def valid_release(release):
             and 1 <= release["size"] <= 512 * 1024**2)
 
 
-def admitted_sd_release(release):
+def admitted_sd_release(release, *, paired=True):
     """Presentation guard only; installed helper independently admits execution."""
-    return valid_release(release) and all(release[k] == v for k, v in SD_PI_PACKAGE.items())
+    if not valid_release(release):
+        return False
+    if all(release[k] == v for k, v in SD_PI_PACKAGE.items()):
+        return True
+    from sd_install import FRESH_RELEASE
+    return paired and release == FRESH_RELEASE
 
 
 def valid_sd_writes(plan):
@@ -484,7 +489,8 @@ class InstallationController(QObject):
         self.busy = True
         self.epoch += 1
         token = self.epoch
-        self.message = {"list-releases": "Loading release metadata from GitHub…",
+        self.message = {"fresh-kit": "Checking both setup files against this Manager…",
+                        "list-releases": "Loading release metadata from GitHub…",
                         "resolve-release": "Resolving the selected release manifest…",
                         "fetch-release": "Downloading and verifying the selected package…",
                         "plan": "Preparing a local plan…", "status": "Reading this computer's checkpoint…"}.get(
@@ -499,12 +505,28 @@ class InstallationController(QObject):
 
         def work():
             try:
-                value = (eject_selected(request, approved=True, write_complete=True)
-                         if action == "sd-eject" else self.backend(action, request))
+                if action == 'fresh-kit':
+                    from desktop_update import stage_fresh_kit
+                    value = stage_fresh_kit(*request)
+                else:
+                    value = (eject_selected(request, approved=True, write_complete=True)
+                             if action == "sd-eject" else self.backend(action, request))
             except Exception:
                 value = None
             self.results.put((token, action, value))
         threading.Thread(target=work, name="installer-preparation", daemon=False).start()
+
+    @Slot(QUrl)
+    def chooseSetupKit(self, url):
+        updates = self.manager.update_controller
+        if (self.closed or self.busy or self.apply_claimed or self.method != 'sd-card' or self.step != 0
+                or not updates.state['canCheck'] or not updates.runtime_supported
+                or not url.isLocalFile() or url.host() or not url.toLocalFile()):
+            return
+        self.invalidate(release=True)
+        self.invalidate_sd(clear_credentials=True)
+        self.cards, self.target, self.inspection = [], None, None
+        self.start('fresh-kit', (url.toLocalFile(), self.manager.registry.directory / 'product-releases'))
 
     @Slot()
     def loadReleases(self):
@@ -606,6 +628,18 @@ class InstallationController(QObject):
         if token != self.epoch:
             self.changed.emit()
             return
+        if action == 'fresh-kit':
+            if (value is None or self.apply_claimed or self.step != 0 or self.method != 'sd-card'
+                    or self.manager.update_controller.operationsBlocked):
+                self.message = "Setup files could not be verified. Choose the original setup folder that came with this Manager. No card was changed."
+            else:
+                self.product_bundle = value
+                self.verified = value['pi_core']
+                self.mode = 'local-candidate'
+                self.step = 1
+                self.message = "Setup files verified against this Manager. Choose the new card."
+            self.changed.emit()
+            return
         if action == "sd-eject":
             self.eject_status = value.get("status", "failed") if isinstance(value, dict) else "failed"
             if self.eject_status not in ("ejected", "busy", "auth-required", "unavailable", "failed", "blocked"):
@@ -702,7 +736,7 @@ class InstallationController(QObject):
 
     def sd_state(self):
         ready = (self.inspection or {}).get("status") == "SD_TARGET_READY"
-        return dict(cards=copy.deepcopy(self.cards), targetId=(self.target or {}).get("id", ""),
+        return dict(cards=copy.deepcopy(self.cards), needsFirstStart=self.needs_first_start(), targetId=(self.target or {}).get("id", ""),
                     checks=(self.inspection or {}).get("checks", []),
                     missingPackages=(self.inspection or {}).get("missing_packages", []),
                     inspected=ready, credentialsReady=bool(self._credential_hashes),
@@ -720,7 +754,7 @@ class InstallationController(QObject):
                     canEject=bool(self.sd_phase == "prepared-offline" and not self.busy
                                   and self.eject_status == "idle" and self.eject_confirmed),
                     targetConfirmed=self.target_confirmed, firstbootConsent=self.firstboot_consent,
-                    canPlan=bool(self.verified and admitted_sd_release(self.verified.get("release"))
+                    canPlan=bool(self.verified and admitted_sd_release(self.verified.get("release"), paired=bool(self.product_bundle))
                                  and ready and self._credential_hashes and not self.busy
                                  and not self.apply_claimed),
                     canApply=bool(self.verified and ready and self.sd_plan and self.target_confirmed
@@ -730,6 +764,9 @@ class InstallationController(QObject):
         if not self.sd_plan:
             return ""
         reuse = self.sd_plan.get("snapshot", {}).get("inert_installer")
+        from sd_install import FRESH_RELEASE
+        if self.sd_plan.get('release') == FRESH_RELEASE:
+            return "Fresh installation with the Wi-Fi recovery fixes. Setup stops if CloudStick is already installed."
         if isinstance(reuse, dict) and reuse.get("version") == SD_PI_PACKAGE["version"]:
             return ("Selected card: exact accepted core verified; all 157 product files and package records are preserved during card preparation. Native boot rechecks before reuse."
                     + (" After core commissioning, the matching account runtime will be installed natively as reviewed below." if self.product_bundle else ""))
@@ -820,12 +857,19 @@ class InstallationController(QObject):
         self.invalidate_sd(clear_credentials=True)
         self.epoch += 1
         self.target, self.inspection = copy.deepcopy(card["target"]), None
-        self.message = "Card selected. Explicit inspection requires administrator access; authentication may be requested. No write has started."
+        self.message = ("This card needs to finish Raspberry Pi OS setup first. Start it in your Pi with USB data disconnected. "
+                        "After setup, shut down from the desktop and return the card here. Do not erase it."
+                        if self.needs_first_start() else
+                        "Card selected. Checking the card may ask for your laptop password. No write has started.")
         self.changed.emit()
+
+    def needs_first_start(self):
+        size = (self.target or {}).get('binding', {}).get('root', {}).get('partition', {}).get('size')
+        return type(size) is int and size < 26 * 1024**3 + 256 * 1024**2
 
     @Slot()
     def inspectCard(self):
-        if self.target and not self.busy and not self.closed and not self.apply_claimed:
+        if self.target and not self.busy and not self.closed and not self.apply_claimed and not self.needs_first_start():
             self.invalidate_sd()
             self.inspection = None
             self.start("sd-inspect", {"target": copy.deepcopy(self.target)})
@@ -1065,7 +1109,7 @@ class InstallationController(QObject):
                     identifier = disk.get("model") or disk.get("serial") or disk.get("wwn")
                     if isinstance(identifier, str):
                         card["label"] += " · " + identifier[:128]
-                self.message = "Select one card by model/capacity/identifier, then inspect it." if cards else "No eligible mounted test cards found. Nothing was written."
+                self.message = "Select one card by model/capacity/identifier, then inspect it." if cards else "No ready card found. In Files, open both volumes of the new card, then choose Find SD cards. Nothing was written."
             else:
                 self.message = "Card metadata invalid or unavailable. Nothing was written."
         elif action == "sd-inspect":
@@ -1095,6 +1139,8 @@ class InstallationController(QObject):
                              and hex_digest(plan['helper']['admission_sha256'])))
                     and admitted_sd_release(plan.get("release"))
                     and isinstance(plan.get("snapshot"), dict) and "inert_installer" in plan["snapshot"]
+                    and (plan["release"]["version"] == SD_PI_PACKAGE["version"]
+                         or (plan["schema"] == 3 and plan["snapshot"]["inert_installer"] is None))
                     and plan.get("target") == self.target and plan.get("settings") == self.bound_sd_settings()
                     and plan.get("release") == self.verified.get("release")
                     and plan.get("credential_hashes") == self._credential_hashes

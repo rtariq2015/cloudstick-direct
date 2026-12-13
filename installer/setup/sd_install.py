@@ -394,9 +394,34 @@ def inventory_record(name, record):
             and type(record["sha256"]) is str and re.fullmatch(r"[a-f0-9]{64}", record["sha256"]))
 
 
+# Only these four replacements differ from the frozen 157-file base.
+# Source 39471b7. The base, signed pathway and legacy helper stay unchanged.
+FRESH_RELEASE = {
+    'schema': 1, 'product': 'cloudstick-installer', 'architecture': 'all',
+    'version': '0.6.0+candidate3.fresh1',
+    'filename': 'cloudstick-installer_0.6.0+candidate3.fresh1_all.deb',
+    'source_commit': '39471b72305d52c5d147c635c8a30fa3f4c8c52f',
+    'size': 339664, 'sha256': '9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b',
+}
+FRESH_HASHES = {
+    'manifest.json': 'ceec4c89c783d8354bb8879f2e092eb43ea50fbd1ccdd30c2dc95e0fa6bf4e99',
+    'payload/opt/cloudstick-guardian/guardian.py': '00352ba684515c93f4681d61ad2838fb0e4c7f8e3120272918add9255c181ca9',
+    'payload/opt/cloudstick-guardian/wifi_controller.py': 'c71c9c992dc7e2069d8f49cadec07d5e7817b5ca88d2c4d98f180809b9ed40e9',
+    'payload/opt/cloudstick-guardian/wifi_selection.py': '53568d4143c6d3f24875b2a7a899adcd2f38d3e05ddf035f9e9cc7c0378192e4',
+}
+
+
+def fresh_inventory():
+    files = CANDIDATE3_FILES.copy()
+    for name, checksum in FRESH_HASHES.items():
+        path = 'usr/lib/cloudstick-installer/' + name
+        files[path] = dict(files[path], sha256=checksum)
+    return files
+
+
 def release_identity(release):
     require(type(release) is dict and set(release) == IDENTITY_KEYS | {"sha256", "size", "filename"})
-    require(release["schema"] == 1 and release["product"] == "cloudstick-installer"
+    require(type(release["schema"]) is int and release["schema"] == 1 and release["product"] == "cloudstick-installer"
             and release["architecture"] == "all" and type(release["version"]) is str
             and re.fullmatch(r"[a-zA-Z0-9.+~-]+", release["version"])
             and re.fullmatch(r"[a-f0-9]{40}", release["source_commit"])
@@ -408,10 +433,12 @@ def release_identity(release):
 
 def pinned_release(release):
     release_identity(release)
+    if release == FRESH_RELEASE:
+        return
     require(release["version"] == "0.6.0+candidate3"
             and release["source_commit"] == "2db303a2be9d0921957c6d18ecc0018151c66830"
             and release["size"] == PACKAGE_SIZE and release["sha256"] == PACKAGE_SHA,
-            "Only accepted candidate3 is admitted")
+            "Unknown Pi core package")
 
 
 def unpack_inert(raw, name):
@@ -694,9 +721,9 @@ def verify_artifact(path, release, product=None):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
     with os.fdopen(fd, "rb") as stream:
         info = os.fstat(stream.fileno())
-        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == PACKAGE_SIZE)
-        raw = stream.read(PACKAGE_SIZE + 1)
-        require(len(raw) == PACKAGE_SIZE and sha(raw) == PACKAGE_SHA, "Candidate3 bytes changed")
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == release["size"])
+        raw = stream.read(release["size"] + 1)
+        require(len(raw) == release["size"] and sha(raw) == release["sha256"], "Pi core bytes changed")
         now = os.fstat(stream.fileno())
         require((info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns) ==
                 (now.st_dev, now.st_ino, now.st_size, now.st_mtime_ns, now.st_ctime_ns))
@@ -1199,7 +1226,7 @@ def offline_boot_config(original):
         "\n# CloudStick Direct USB gadget (Pi Zero 2 W)\n[pi02]\ndtoverlay=dwc2\n[all]\n")
 
 
-def inert_installer(root):
+def inert_installer(root, *, installed_release=None):
     """Exact known inert installation only. Preserve actual dpkg state verbatim."""
     try:
         root.absent("usr/lib/cloudstick-installer")
@@ -1219,8 +1246,15 @@ def inert_installer(root):
         return None
     except SDRejected:
         pass
+    # Only the post-dpkg check can request the fresh variant. Existing
+    # installations continue to require the original byte-for-byte inventory.
+    if installed_release is not None:
+        pinned_release(installed_release)
+    fresh = installed_release == FRESH_RELEASE
+    inventory = fresh_inventory() if fresh else CANDIDATE3_FILES
+    version = FRESH_RELEASE['version'] if fresh else '0.6.0+candidate3'
     prefix = "usr/lib/cloudstick-installer/"
-    expected = {n[len(prefix):] for n in CANDIDATE3_FILES if n.startswith(prefix)}
+    expected = {n[len(prefix):] for n in inventory if n.startswith(prefix)}
     directories = {""}
     for name in expected:
         directories.update(str(p) for p in Path(name).parents if str(p) != ".")
@@ -1249,7 +1283,7 @@ def inert_installer(root):
         require(scan(parent) == expected, "Incomplete candidate3 installation")
     finally:
         os.close(parent)
-    for name, record in CANDIDATE3_FILES.items():
+    for name, record in inventory.items():
         raw, info = root.read(name, MEMBER_CAP)
         require(sha(raw) == record["sha256"] and stat.S_IMODE(info.st_mode) == record["mode"]
                 and info.st_gid == 0, "Candidate3 bytes or metadata changed")
@@ -1257,9 +1291,9 @@ def inert_installer(root):
     paragraphs = [p for p in status.decode("utf-8").split("\n\n")
                   if "Package: cloudstick-installer" in p.splitlines()]
     require(len(paragraphs) == 1 and all(field in paragraphs[0].splitlines() for field in
-            ("Version: 0.6.0+candidate3", "Architecture: all", "Status: install ok installed")),
+            ("Version: " + version, "Architecture: all", "Status: install ok installed")),
             "Candidate3 dpkg identity unavailable")
-    return {"version": "0.6.0+candidate3", "inventory_digest": digest(CANDIDATE3_FILES),
+    return {"version": version, "inventory_digest": digest(inventory),
             "dpkg_records": "retained_without_modification"}
 
 
@@ -1404,7 +1438,7 @@ def make_plan(request, product, root, boot):
     require(request["first_boot_completion"] is True, "Explicit native preparation consent required")
     settings = settings_value(request["settings"])
     pinned_release(request["release"])
-    require(settings["release_sha256"] == PACKAGE_SHA)
+    require(settings["release_sha256"] == request["release"]["sha256"])
     verify_artifact(request["artifact"], request["release"])
     admission, _ = bootstrap_bytes(product)
     plan = {"schema": 2, "target": request["target"], "settings": settings,
@@ -1413,6 +1447,9 @@ def make_plan(request, product, root, boot):
                          "artifact": request["artifact"]},
             "credential_hashes": validate_hashes(request["credential_hashes"]),
             "first_boot_completion": True, "writes": writes(product)}
+    if request["release"] == FRESH_RELEASE:
+        require(plan["snapshot"]["inert_installer"] is None and "helper" in request,
+                "Fresh core requires an empty installation and matching account software")
     if 'helper' in request:
         helper = request['helper']
         require(type(helper) is dict and set(helper) == {'artifact', 'release'})
@@ -1422,8 +1459,9 @@ def make_plan(request, product, root, boot):
         plan['helper'] = {**helper, 'admission_sha256': sha(product.admission_bytes)}
         plan['writes'] = writes(product, helper=True)
     plan["digest"] = digest(plan)
+    core = "repaired fresh Pi core" if plan["release"] == FRESH_RELEASE else "exact candidate3 package"
     return {"status": "SD_PLAN_READY", "plan": plan,
-            "summary": ["Stage exact candidate3 package and separately admitted native bootstrap",
+            "summary": [f"Stage {core} and separately admitted native bootstrap",
                         "Stage preferences and salted credential hashes; preserve OS accounts and product files",
                         "Back up scoped boot configuration; arm one-use native Pi completion",
                         "USB image, accounts and application configuration remain pending native boot"]
@@ -1457,7 +1495,11 @@ def validate_plan(plan, product):
     admission, _ = bootstrap_bytes(product)
     require(plan["product_digest"] == digest(admission)
             and plan["writes"] == writes(product, helper=plan['schema'] == 3), "Bootstrap changed")
-    require(settings_value(plan["settings"]) == plan["settings"] and plan["settings"]["release_sha256"] == PACKAGE_SHA)
+    require(settings_value(plan["settings"]) == plan["settings"]
+            and plan["settings"]["release_sha256"] == plan["release"]["sha256"])
+    if plan["release"] == FRESH_RELEASE:
+        require(plan["schema"] == 3 and plan["snapshot"]["inert_installer"] is None,
+                "Fresh core cannot replace an existing installation")
     validate_hashes(plan["credential_hashes"])
     if plan['schema'] == 3:
         helper = plan['helper']
@@ -1500,7 +1542,7 @@ def apply_transaction(plan, product, root, boot):
     root.new(STATE + "/plan.json", canonical(plan), 0o400)
     try:
         root.new(PACKAGE_PATH, package, 0o400)
-        require(sha(root.read(PACKAGE_PATH, PACKAGE_SIZE)[0]) == PACKAGE_SHA)
+        require(sha(root.read(PACKAGE_PATH, plan["release"]["size"])[0]) == plan["release"]["sha256"])
         if helper is not None:
             root.new(STATE + '/manager-runtime.deb', helper, 0o400)
             root.new(STATE + '/manager-admission.json', product.admission_bytes, 0o400)
