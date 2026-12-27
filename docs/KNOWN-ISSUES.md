@@ -1,5 +1,21 @@
 # Known issues and evidence gaps
 
+## Preview 42.11 independent review · 2026-12-27T17:13:35Z
+
+The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) found five issues in Preview 42.11. The extra tests used synthetic data. They did not demonstrate lost files or unauthorized actions.
+
+| Severity | Area | What can go wrong |
+| --- | --- | --- |
+| Medium | Saving setup progress | A card write error can let Guardian start before the Pi confirms that it saved the final setup record. |
+| Medium | Backup list after a restart | A recent list from the previous boot can look current before the first successful check on this boot. |
+| Low | Backup list on an open page | An open page can keep showing old counts without a warning. A slow storage request can leave Overview waiting. |
+| Medium | Update results in Link | With an update source configured, Link rejects four valid replies from the Pi. Its next health check can fail too. |
+| Medium | Interrupted maintenance | If the Pi stops recording an approved action partway through, Link can say it is still running and block other requests. |
+
+The existing updater preserves the installed storage software. Installing the general helper alone would leave an older card without the new backup list behavior. Moving this change to an existing card needs a separate migration and rollback test with the drive, accounts, destination and pause setting preserved.
+
+No new virtual boots, physical Pi access, card writes, real account sign-ins, Orca registration, live pairing, signed upgrades, scanner connections or Filen transfers took place. The current health of physical devices is unknown.
+
 ## Preview 42.11 · 2026-12-27T16:56:03Z
 
 **Independent review pending.** The [42.11 tests](PROJECT-STATUS.md#preview-4211-test-record) cover the two concerns in 42.10. Both SSH starting states and drive preservation passed in the virtual lab.

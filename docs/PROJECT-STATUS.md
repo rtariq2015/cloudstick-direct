@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T16:56:03Z (UTC). **Milestone:** Preview 42.11 installer, laptop controls and virtual Pi tests.
-**Overall status:** All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. Keep the working card intact. The local test files still need an independent review before any separate spare-card trial.
+**Updated:** 2026-12-27T17:13:35Z (UTC). **Milestone:** Preview 42.11 independent security and data integrity review.
+**Overall status:** The SSH repair held in both interruption tests. Guardian stayed off when setup stopped before the final step. The independent review found four medium issues and one low issue. It found no high or critical issue in the paths reviewed. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `9df425a1134de92ea94846c22ee2947459fdfd15` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Latest verified project commit | `52116ad3d7cddaabf6e67a5804c78f5dba863278` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Awaiting the owner’s decision on an independent review of these exact files |
-| Completed tasks | Held Guardian until installation succeeded; Made failed or stale local backup lists visible; Restored native SSH settings on both interrupted setups; Verified the drive before scheduling refreshes; Packaged and tested the Linux laptop app and its Orca connector offline |
-| Remaining tasks | Review Preview 42.11; Confirm device behavior on an approved spare card; Test private laptop pairing and Orca separately; Qualify signed upgrades and rollback |
+| Active tasks | Independent review complete. Awaiting a decision on local fixes. |
+| Completed tasks | Checked the exact packages and image; Verified the SSH and Guardian interruption evidence; Reproduced all five concerns with synthetic inputs |
+| Remaining tasks | Confirm setup before activating Guardian; Track the backup list across restarts and while the page stays open; Align update results and recover interrupted laptop requests; Test the corrected build offline |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Preview 42.11 application suites: 525 passed / 1 skipped; Laptop app and simulated connection: 25 passed / 0 skipped; Individual virtual Pi stages: 9 passed / 0 skipped; Simultaneous inventory checks: 3 passed / 0 skipped; Virtual lab helpers: 16 passed / 0 skipped; Tooling tests: 15 passed / 1 skipped; Shell tests: 23 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | 42.11 kit manifest SHA-256 (d117bed): Independent review pending for the local kit and image; Independent 42.10 review, kit manifest SHA-256 (cdc1071): Two medium concerns on the previous build. This review does not cover 42.11.; Manager draft (4dc2235): Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported.; Documentation draft before this update (9df425a): Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported. |
-| Outstanding defects and blockers | Independent review pending; Behavior with a large local catalog and physical storage unverified; Live laptop pairing, Filen uploads, private remote access and signed upgrades untested on this build |
-| Raspberry Pi modified? | **No** — Only isolated virtual machines and synthetic tests. No physical device observation or change. |
-| Required owner approvals | Independent review of Preview 42.11; Separate approval for any installation, live test, release or merge |
-| Exact recommended next action | Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.11. |
-| Attempt budgets | The owner approved the two local fixes, virtual tests and laptop app improvements. The two rejected candidates and their causes are retained separately. No existing attempt limits were reset. |
+| Automated test results | Focused setup, backup, updater, Link and lab tests: 264 passed / 0 skipped; Saved virtual stages rechecked from the build: 12 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.11 kit manifest SHA-256 (d117bed): Four medium findings and one low finding. Conditional supervised spare-card testing only.; Coordinator image verification SHA-256 (d330406): Expanded contents, filesystem and permissions checked. No release signature checked.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (52116ad): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Saving setup progress; Backup list after a restart; Backup list on an open page; Update results in Link; Interrupted maintenance; Live pairing, physical storage, upgrade, rollback and backup qualification remain open |
+| Raspberry Pi modified? | **No** — No physical Pi connection. Local package review, simulated checks and inspection of saved test results only. |
+| Required owner approvals | Local fixes and virtual tests; Separate approval for live tests, card writes, software publication and merge |
+| Exact recommended next action | Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing. |
+| Suggested owner prompt | Fix the five Preview 42.11 findings, build Preview 42.12 and test it on the virtual Pi and in the offline laptop lab. Keep my physical Pi, cards and accounts unchanged. |
+| Attempt budgets | The independent review and all five existing suites completed on the first run. Corrected the stale-list expectation and a browser selector in two separate test fixtures. Prior counters remain in force. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,55 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.11 independent review
+
+2026-12-27T17:13:35Z · [Build record](#preview-4211-test-record) · [Previous review](#preview-4210-independent-review)
+
+**The SSH repair held in both interruption tests. Guardian stayed off when setup stopped before the final step. The independent review found four medium issues and one low issue. It found no high or critical issue in the paths reviewed.**
+
+Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.
+
+The two SSH interruption records show that a running login server kept its original process, and a server started by setup stopped again on failure. Both returned to their original startup settings. Both kept Accounts locked. The installer checks the read-only drive and backing file before scheduling automatic refreshes.
+
+The earlier Guardian issue passed both ordinary and abrupt interruption checks. Cleanup after a saved success left Guardian enabled and recovered on the next boot. The backup list now warns about a failed refresh, preserves the last good copy and clears the warning after success. The two display gaps below concern a restart and a page left open. This list describes local recovery archives. It cannot tell you whether a file reached Filen.
+
+| Severity | Area | What can go wrong |
+| --- | --- | --- |
+| Medium | Saving setup progress | A card write error can let Guardian start before the Pi confirms that it saved the final setup record. |
+| Medium | Backup list after a restart | A recent list from the previous boot can look current before the first successful check on this boot. |
+| Low | Backup list on an open page | An open page can keep showing old counts without a warning. A slow storage request can leave Overview waiting. |
+| Medium | Update results in Link | With an update source configured, Link rejects four valid replies from the Pi. Its next health check can fail too. |
+| Medium | Interrupted maintenance | If the Pi stops recording an approved action partway through, Link can say it is still running and block other requests. |
+
+### What the additional checks showed
+
+1. In a temporary directory, the final write confirmation failed. Guardian activation came before a later successful confirmation when SSH was skipped or cleanup failed. Normal SSH cleanup confirmed the directory first. Removing the synthetic completion record locked Accounts. No file loss was demonstrated.
+2. A failed check left a recent list intact. With a simulated fresh service state reporting success before its first run, the reader labeled the same bytes current. This reproduces the decision in code. The first two minutes on real hardware remain untested.
+3. Offline Chromium showed no warning eight simulated minutes after the page loaded. A manual refresh exposed the failed check. With a stalled reply, Overview was still waiting after another eight simulated minutes.
+4. The actual Pi and laptop handlers communicated in memory. The missing-publisher reply worked. Link rejected the available, current, queued and uncertain replies, then rejected a status refresh. The original laptop tests replaced the function that returns those replies. No update was installed.
+5. A simulated stop after approval left the request marked running with the same pairing and boot a simulated day later. A subsequent request returned busy. The previous action did not repeat.
+
+Separate checks covered 12 groups of cases, including paused backup, Guardian cleanup, blocked Accounts and the SSH warning. Two test fixtures needed correction. The older list correctly kept its stale warning during refresh. The browser check initially selected a hidden duplicate label. The repeated checks used separate age cases and the visible warning.
+
+### Where testing can continue
+
+| Use | Decision |
+| --- | --- |
+| Supervised fresh installation | Conditional on separate approval, a disposable spare card, stable power, a local screen and synthetic data. Preserve the working card. Leave live accounts and the scanner disconnected. |
+| Existing installation | Hold until migration and interrupted rollback preserve the original data and settings. |
+| Live Link and Orca | Hold routine use. Fix reply handling and interrupted requests, then separately test pairing, identity checks, pause, revoke, lost replies, older devices and a real Orca check. |
+| Unattended operation | Hold until storage recovery, USB safety and a verified cloud round trip pass physical tests. |
+
+The existing updater preserves the installed storage software. Installing the general helper alone would leave an older card without the new backup list behavior. Moving this change to an existing card needs a separate migration and rollback test with the drive, accounts, destination and pause setting preserved.
+
+The independent reviewer read the extracted code, tests and saved results. The coordinator separately matched all 258 kit files, five packages, both image hashes and 247 embedded product files. The read-only filesystem check passed. Permission checks covered 302 image entries. All 264 focused tests passed across setup (91), backup (82), updates (50), Link (25) and lab helpers (16). These tests overlap the build tests. They do not cover every case below.
+
+The coordinator rechecked 99 saved records from the build, including 12 virtual stages and seven matching pairs of full 16 GiB drive checksums. All five automatic list refreshes completed on the first try. The slowest took 65.13 seconds with an empty test catalog. These are earlier virtual results. No new drive comparison or physical power cut was performed.
+
+No new virtual boots, physical Pi access, card writes, real account sign-ins, Orca registration, live pairing, signed upgrades, scanner connections or Filen transfers took place. The current health of physical devices is unknown.
+
+The historical build record below predates this review.
 
 ## Preview 42.11 test record
 
@@ -319,7 +368,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged. See [next steps](NEXT-STEPS.md).
+Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

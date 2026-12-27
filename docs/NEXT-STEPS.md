@@ -1,5 +1,21 @@
 # Next steps and priorities
 
+## Preview 42.11 independent review · 2026-12-27T17:13:35Z
+
+The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) is complete. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.
+
+Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing.
+
+1. **Saving setup progress** · Inject a write confirmation error with SSH skipped, successful and interrupted. Keep Guardian and Accounts waiting until the record is confirmed. Recover once without repeating installation or changing the drive.
+2. **Backup list after a restart** · Retain a recent snapshot across a failed check and restart. Label it as previous until a new check succeeds. Verify the result even when the clock changes.
+3. **Backup list on an open page** · Leave the page open past seven minutes. Recheck while visible, show stale data clearly, and let a timed-out request finish with a useful retry option.
+4. **Update results in Link** · Make the Pi, history and laptop agree on all five replies. Distinguish an available update, an up-to-date device, a queued update, an unconfirmed result and a missing update source. Verify normal checks still work after each.
+5. **Interrupted maintenance** · Interrupt the handler before the result is saved. Detect abandoned work, show that the outcome is unknown and require local review. Never repeat an action automatically.
+
+Keep the existing tests for SSH, drive identity, backup pause, user approval and rollback. Test a fresh card separately from an upgrade. The existing updater preserves the installed storage software. Installing the general helper alone would leave an older card without the new backup list behavior. Moving this change to an existing card needs a separate migration and rollback test with the drive, accounts, destination and pause setting preserved.
+
+**Suggested request** · Fix the five Preview 42.11 findings, build Preview 42.12 and test it on the virtual Pi and in the offline laptop lab. Keep my physical Pi, cards and accounts unchanged.
+
 ## Preview 42.11 · 2026-12-27T16:56:03Z
 
 **Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged.**

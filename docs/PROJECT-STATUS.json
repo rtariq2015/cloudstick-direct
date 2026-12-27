@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T16:56:03Z",
+  "updated_at": "2026-12-27T17:13:35Z",
   "development": {
-    "milestone": "Preview 42.11 installer, laptop controls and virtual Pi tests",
-    "overall_status": "All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. Keep the working card intact. The local test files still need an independent review before any separate spare-card trial.",
+    "milestone": "Preview 42.11 independent security and data integrity review",
+    "overall_status": "The SSH repair held in both interruption tests. Guardian stayed off when setup stopped before the final step. The independent review found four medium issues and one low issue. It found no high or critical issue in the paths reviewed. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.",
     "source_version": {
-      "git_sha": "9df425a1134de92ea94846c22ee2947459fdfd15",
+      "git_sha": "52116ad3d7cddaabf6e67a5804c78f5dba863278",
       "sha_semantics": "Last verified documentation commit. The local application is identified by the separate kit and image checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T16:53:56Z",
+        "verified_at": "2026-12-27T17:13:16Z",
         "scope": "Manager draft. Application changes in 42.11 remain local."
       },
       {
@@ -34,20 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "9df425a1134de92ea94846c22ee2947459fdfd15",
-        "verified_at": "2026-12-27T16:53:56Z",
-        "scope": "Documentation only, checked before this status update."
+        "verified_head_sha": "52116ad3d7cddaabf6e67a5804c78f5dba863278",
+        "verified_at": "2026-12-27T17:13:16Z",
+        "scope": "Documentation only. Head checked before the review report."
       }
     ],
     "active_tasks": [
-      "Awaiting the owner’s decision on an independent review of these exact files"
+      "Independent review complete. Awaiting a decision on local fixes."
     ],
     "completed_work": [
-      "Held Guardian until installation succeeded",
-      "Made failed or stale local backup lists visible",
-      "Restored native SSH settings on both interrupted setups",
-      "Verified the drive before scheduling refreshes",
-      "Packaged and tested the Linux laptop app and its Orca connector offline"
+      "Checked the exact packages and image",
+      "Verified the SSH and Guardian interruption evidence",
+      "Reproduced all five concerns with synthetic inputs"
     ],
     "component_status": [
       {
@@ -127,10 +125,10 @@
       }
     ],
     "remaining_work": [
-      "Review Preview 42.11",
-      "Confirm device behavior on an approved spare card",
-      "Test private laptop pairing and Orca separately",
-      "Qualify signed upgrades and rollback"
+      "Confirm setup before activating Guardian",
+      "Track the backup list across restarts and while the page stays open",
+      "Align update results and recover interrupted laptop requests",
+      "Test the corrected build offline"
     ],
     "new_audit_findings": [
       {
@@ -168,51 +166,16 @@
     },
     "automated_tests": [
       {
-        "scope": "Preview 42.11 application suites",
-        "total": 526,
-        "passed": 525,
-        "skipped": 1,
-        "failed": 0
-      },
-      {
-        "scope": "Laptop app and simulated connection",
-        "total": 25,
-        "passed": 25,
+        "scope": "Focused setup, backup, updater, Link and lab tests",
+        "total": 264,
+        "passed": 264,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Individual virtual Pi stages",
-        "total": 9,
-        "passed": 9,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Simultaneous inventory checks",
-        "total": 3,
-        "passed": 3,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Virtual lab helpers",
-        "total": 16,
-        "passed": 16,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Tooling tests",
-        "total": 16,
-        "passed": 15,
-        "skipped": 1,
-        "failed": 0
-      },
-      {
-        "scope": "Shell tests",
-        "total": 23,
-        "passed": 23,
+        "scope": "Saved virtual stages rechecked from the build",
+        "total": 12,
+        "passed": 12,
         "skipped": 0,
         "failed": 0
       }
@@ -820,41 +783,44 @@
     },
     "reviews": [
       {
-        "reviewer": "42.11 kit manifest SHA-256",
+        "reviewer": "Independent review of 42.11 kit manifest SHA-256",
         "reviewed_sha": "d117beda0d32d885e3bdd7c8ad81a186cc788aa92b02605660b4b2276cc73cfa",
-        "result": "Independent review pending for the local kit and image"
+        "result": "Four medium findings and one low finding. Conditional supervised spare-card testing only."
       },
       {
-        "reviewer": "Independent 42.10 review, kit manifest SHA-256",
-        "reviewed_sha": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
-        "result": "Two medium concerns on the previous build. This review does not cover 42.11."
+        "reviewer": "Coordinator image verification SHA-256",
+        "reviewed_sha": "d3304065c42ee69dea26468b1e034733817c7762eabc1b3c642cd16b142b089a",
+        "result": "Expanded contents, filesystem and permissions checked. No release signature checked."
       },
       {
         "reviewer": "Manager draft",
         "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "result": "Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported."
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
-        "reviewer": "Documentation draft before this update",
-        "reviewed_sha": "9df425a1134de92ea94846c22ee2947459fdfd15",
-        "result": "Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported."
+        "reviewer": "Documentation draft before this report",
+        "reviewed_sha": "52116ad3d7cddaabf6e67a5804c78f5dba863278",
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Independent review pending",
-      "Behavior with a large local catalog and physical storage unverified",
-      "Live laptop pairing, Filen uploads, private remote access and signed upgrades untested on this build"
+      "Saving setup progress",
+      "Backup list after a restart",
+      "Backup list on an open page",
+      "Update results in Link",
+      "Interrupted maintenance",
+      "Live pairing, physical storage, upgrade, rollback and backup qualification remain open"
     ],
     "required_owner_approvals": [
-      "Independent review of Preview 42.11",
-      "Separate approval for any installation, live test, release or merge"
+      "Local fixes and virtual tests",
+      "Separate approval for live tests, card writes, software publication and merge"
     ],
-    "next_action": "Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.11.",
+    "next_action": "Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing.",
+    "suggested_owner_prompt": "Fix the five Preview 42.11 findings, build Preview 42.12 and test it on the virtual Pi and in the offline laptop lab. Keep my physical Pi, cards and accounts unchanged.",
     "pi_modified": false,
-    "pi_activity": "Only isolated virtual machines and synthetic tests. No physical device observation or change.",
-    "record_semantics": "Preview 42.11 is the current local build. The earlier independent review applies only to 42.10. Simulations do not establish current physical device health.",
-    "attempt_budget_state": "The owner approved the two local fixes, virtual tests and laptop app improvements. The two rejected candidates and their causes are retained separately. No existing attempt limits were reset.",
+    "pi_activity": "No physical Pi connection. Local package review, simulated checks and inspection of saved test results only.",
+    "record_semantics": "The active review supersedes the pending recommendation in the original build record. Earlier test counts overlap. The extra cases demonstrate defects and are separate from passing suites.",
+    "attempt_budget_state": "The independent review and all five existing suites completed on the first run. Corrected the stale-list expectation and a browser selector in two separate test fixtures. Prior counters remain in force.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1552,6 +1518,90 @@
           "Signed upgrade and rollback, physical recovery and live backup remain unverified."
         ],
         "updated_at": "2026-12-27T15:15:10Z"
+      },
+      "at_preview_42_11_build": {
+        "reviews": [
+          {
+            "reviewer": "42.11 kit manifest SHA-256",
+            "reviewed_sha": "d117beda0d32d885e3bdd7c8ad81a186cc788aa92b02605660b4b2276cc73cfa",
+            "result": "Independent review pending for the local kit and image"
+          },
+          {
+            "reviewer": "Independent 42.10 review, kit manifest SHA-256",
+            "reviewed_sha": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
+            "result": "Two medium concerns on the previous build. This review does not cover 42.11."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported."
+          },
+          {
+            "reviewer": "Documentation draft before this update",
+            "reviewed_sha": "9df425a1134de92ea94846c22ee2947459fdfd15",
+            "result": "Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported."
+          }
+        ],
+        "attempt_budget_state": "The owner approved the two local fixes, virtual tests and laptop app improvements. The two rejected candidates and their causes are retained separately. No existing attempt limits were reset.",
+        "overall_status": "All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. Keep the working card intact. The local test files still need an independent review before any separate spare-card trial.",
+        "automated_tests": [
+          {
+            "scope": "Preview 42.11 application suites",
+            "total": 526,
+            "passed": 525,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Laptop app and simulated connection",
+            "total": 25,
+            "passed": 25,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Individual virtual Pi stages",
+            "total": 9,
+            "passed": 9,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simultaneous inventory checks",
+            "total": 3,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Virtual lab helpers",
+            "total": 16,
+            "passed": 16,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Tooling tests",
+            "total": 16,
+            "passed": 15,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Shell tests",
+            "total": 23,
+            "passed": 23,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Independent review pending",
+          "Behavior with a large local catalog and physical storage unverified",
+          "Live laptop pairing, Filen uploads, private remote access and signed upgrades untested on this build"
+        ],
+        "updated_at": "2026-12-27T16:56:03Z",
+        "review_status": "Pending"
       }
     },
     "live_website_deployment": {
@@ -3374,7 +3424,7 @@
       "application_result": "525 application tests passed across eight suites. One administrator-only case was skipped. Separate results include 25 laptop app tests, 16 virtual lab tests, 23 shell tests and 15 tooling tests with one skip. The inventory panel displayed nine sample states at each of two screen sizes.",
       "limits": "The laptop checks used the packaged Pi handlers with simulated communication. No live pairing, Orca registration or remote maintenance took place. The virtual Pi uses a modified board description, offline dependency checks and substitutes for the USB controller and cloud backup. The lab disables printing, which produced CUPS warnings on restart. These checks cannot confirm a real power cut, physical USB behavior, Wi-Fi, external SSH access, large catalogs or Filen uploads. Signed upgrades and rollback on hardware remain unverified.",
       "next": "Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged.",
-      "review_status": "Pending",
+      "review_status": "Reviewed. Four medium findings and one low finding. Keep the working card intact.",
       "record": "PROJECT-STATUS.md#preview-4211-test-record",
       "cause": "The earlier review found two risks. Guardian could try to fix Wi-Fi during an unfinished setup. A failed refresh could leave yesterday’s list of local backups looking current.",
       "fix": "Setup saves its success record before turning on Guardian. If setup stops first, recovery removes the pending request. If cleanup stops after success, the Pi can finish the pending work without running the installation again. Both interrupted setups kept Accounts locked. The successful setup and the cleanup recovery both reached Accounts with Guardian enabled.",
@@ -3389,6 +3439,123 @@
       "virtual_profile": "Offline QEMU ARM64, four Cortex-A53 cores, 512 MiB, matching image kernel, adjusted Zero 2 W device tree, 64 GiB virtual card and 16 GiB synthetic drive.",
       "inventory_initial_failures": 0,
       "timing": "Completion times are UTC from the individual test output files. The deliberately delayed refresh ran after a successful baseline and is excluded from the five automatic durations."
+    },
+    "preview_42_11_review": {
+      "reported_at": "2026-12-27T17:13:35Z",
+      "reviewed_kit_sha256": "d117beda0d32d885e3bdd7c8ad81a186cc788aa92b02605660b4b2276cc73cfa",
+      "compressed_image_sha256": "d3304065c42ee69dea26468b1e034733817c7762eabc1b3c642cd16b142b089a",
+      "expanded_image_sha256": "725ba348edf50a40877417f1710fa03f58dad6e622054aaddac728e401c9b81f",
+      "patch_sha256": "c66a3c1a165690b1201596e0793c2724868ec01abb9a7b847bf8f3eabbf83533",
+      "independent_review": {
+        "finished_at": "2026-12-27T17:05:39Z",
+        "scope": "Static review of extracted candidate, lab helpers and supplied results",
+        "decision": "Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first."
+      },
+      "findings": [
+        {
+          "id": "4211-1",
+          "severity": "Medium",
+          "area": "Saving setup progress",
+          "effect": "A card write error can let Guardian start before the Pi confirms that it saved the final setup record.",
+          "acceptance": "Inject a write confirmation error with SSH skipped, successful and interrupted. Keep Guardian and Accounts waiting until the record is confirmed. Recover once without repeating installation or changing the drive."
+        },
+        {
+          "id": "4211-2",
+          "severity": "Medium",
+          "area": "Backup list after a restart",
+          "effect": "A recent list from the previous boot can look current before the first successful check on this boot.",
+          "acceptance": "Retain a recent snapshot across a failed check and restart. Label it as previous until a new check succeeds. Verify the result even when the clock changes."
+        },
+        {
+          "id": "4211-3",
+          "severity": "Low",
+          "area": "Backup list on an open page",
+          "effect": "An open page can keep showing old counts without a warning. A slow storage request can leave Overview waiting.",
+          "acceptance": "Leave the page open past seven minutes. Recheck while visible, show stale data clearly, and let a timed-out request finish with a useful retry option."
+        },
+        {
+          "id": "4211-4",
+          "severity": "Medium",
+          "area": "Update results in Link",
+          "effect": "With an update source configured, Link rejects four valid replies from the Pi. Its next health check can fail too.",
+          "acceptance": "Make the Pi, history and laptop agree on all five replies. Distinguish an available update, an up-to-date device, a queued update, an unconfirmed result and a missing update source. Verify normal checks still work after each."
+        },
+        {
+          "id": "4211-5",
+          "severity": "Medium",
+          "area": "Interrupted maintenance",
+          "effect": "If the Pi stops recording an approved action partway through, Link can say it is still running and block other requests.",
+          "acceptance": "Interrupt the handler before the result is saved. Detect abandoned work, show that the outcome is unknown and require local review. Never repeat an action automatically."
+        }
+      ],
+      "coordinator_checks": {
+        "completed_at": "2026-12-27T17:08:43Z",
+        "times_utc": {
+          "image.out": "2026-12-27T17:02:22Z",
+          "permissions.out": "2026-12-27T17:02:23Z",
+          "packages.out": "2026-12-27T17:00:44Z",
+          "lab/evidence.log": "2026-12-27T17:03:42Z",
+          "lab/replay.log": "2026-12-27T17:04:22Z",
+          "lab/durable.log": "2026-12-27T17:06:27Z",
+          "lab/bootfresh.log": "2026-12-27T17:07:54Z",
+          "lab/open-page.log": "2026-12-27T17:07:55Z",
+          "lab/compatibility.log": "2026-12-27T17:05:42Z"
+        },
+        "kit_files": 258,
+        "debian_packages": 5,
+        "image_items": 302,
+        "suites": {
+          "sd": {
+            "total": 91,
+            "passed": 91,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T17:02:55Z"
+          },
+          "backup": {
+            "total": 82,
+            "passed": 82,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T17:03:11Z"
+          },
+          "updater": {
+            "total": 50,
+            "passed": 50,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T17:02:40Z"
+          },
+          "link": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T17:02:37Z"
+          },
+          "labtests": {
+            "total": 16,
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T17:02:29Z"
+          }
+        },
+        "focused_scenario_groups": 12,
+        "focused_observations": 61,
+        "scenarios_completed_utc": "2026-12-27T17:03:17Z",
+        "rechecked_build": "preview_42_11",
+        "retained_checksums": 99,
+        "individual_virtual_stages": 9,
+        "simultaneous_virtual_starts": 3,
+        "matching_saved_drive_pairs": 7,
+        "bytes_per_drive": 17179869184,
+        "initial_simultaneous_timeouts": 0,
+        "additional_cases": "Synthetic marker sync failure, failed snapshot across simulated restart, open page with virtual clock, update status compatibility and abandoned approval. Five findings supported, separate from passing tests.",
+        "commands": "sha256sum, dpkg-deb, e2fsck -fn, debugfs, python3 -B -m unittest, Xvfb, offline Chromium and virtual-pi/check_runs.py"
+      },
+      "limits": "No new virtual boots, physical Pi access, card writes, real account sign-ins, Orca registration, live pairing, signed upgrades, scanner connections or Filen transfers took place. The current health of physical devices is unknown.",
+      "reference": "docs/PROJECT-STATUS.md#preview-4211-independent-review"
     }
   },
   "operational_health": {

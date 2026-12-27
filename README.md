@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** Preview 42.11 passed the [offline checks](docs/PROJECT-STATUS.md#preview-4211-test-record). The build still needs independent review before any approved physical test. A fresh image erases the card you choose. Keep a separate backup. This page offers no signed upgrade or software download.
+> **Keep your working card intact.** Preview 42.11 passed the [offline checks](docs/PROJECT-STATUS.md#preview-4211-test-record). The [independent review](docs/PROJECT-STATUS.md#preview-4211-independent-review) found five issues. Hold upgrades, routine live pairing and unattended use. A fresh image erases the card you choose. Keep a separate backup. This page offers no signed upgrade or software download.
 
 ## Start here
 
@@ -16,6 +16,16 @@
 | Understand automatic backup | Read [how Filen backup works](docs/FILEN-AUTOMATIC-BACKUP.md). A running service alone cannot confirm that a file reached the cloud. |
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
+
+## What the review found
+
+The SSH repair held. Guardian stayed off when setup stopped early. The review found four medium issues and one low issue.
+
+- Setup can continue after the card fails to confirm the final write.
+- The local recovery list can look current after a restart or on a page left open too long.
+- A valid update reply can make Link lose the status display. An interrupted task can block the next request.
+
+We recommend [fixing these issues](docs/NEXT-STEPS.md) before a supervised spare-card trial. The current updater leaves the previous storage software in place.
 
 ## What changed in Preview 42.11
 
