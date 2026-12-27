@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T14:57:30Z (UTC). **Milestone:** Preview 42.10 SSH recovery and virtual Pi tests.
-**Overall status:** Preview 42.10 restored the original remote login settings immediately after both simulated interruptions and kept them through restart. All nine individual virtual Pi stages passed. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. Keep the working card intact. Hold physical installs and upgrades until review and separate approval.
+**Updated:** 2026-12-27T15:15:10Z (UTC). **Milestone:** Preview 42.10 independent security and data integrity review.
+**Overall status:** The SSH repair held in both interrupted setups. The independent reviewer found two medium issues and no high or critical issue in the paths reviewed. Guardian can start while setup is unfinished. An older local backup list can still appear available after a refresh fails. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `91aa27539991659ea9953e77c1698bfcac0e5d8b` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Latest verified project commit | `097ab3d01850a4b5f761abd2ffe54f3c89e13ceb` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Awaiting the owner’s decision on an independent review of the local build |
-| Completed tasks | Reproduced the earlier failure on an isolated 42.9 installation; Restored the previous SSH startup setting on interruption; Tested both initial SSH states immediately and after reboot; Verified the virtual machine profile and seven full drive comparisons |
-| Remaining tasks | Review the exact local files; Check startup timing on the target during an approved trial; Qualify signed upgrades and rollback separately; Obtain approval before physical or live account testing |
+| Active tasks | Review complete. Awaiting the owner’s decision on local corrections. |
+| Completed tasks | Verified kit, packages and image against the saved build; Checked SSH startup and locked Accounts in both interruption records; Reproduced the two concerns in isolation and checked four earlier cases |
+| Remaining tasks | Reconcile Guardian with the final setup record; Diagnose inventory delays and report stale results; Repeat both interruption cases and simultaneous starts on corrected files |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Preview 42.10 application suites: 516 passed / 1 skipped; Individual virtual Pi stages: 9 passed / 0 skipped; Simultaneous inventory checks (3 initial timeouts, all recovered): 0 passed / 0 skipped; Virtual Pi helper tests: 10 passed / 0 skipped; Tooling tests: 15 passed / 1 skipped; Shell tests: 23 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | 42.10 kit manifest SHA-256 (cdc1071): Independent review pending for the local kit and image; Independent 42.8 review, kit manifest SHA-256 (49e4d49): Historical findings only. This review does not cover 42.10.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported; Documentation draft before this update (91aa275): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported |
-| Outstanding defects and blockers | The local inventory needed a retry during simultaneous restarts; Independent review of 42.10 pending; Signed upgrade and rollback unverified; Physical recovery, USB and live backup unverified on this build |
-| Raspberry Pi modified? | **No** — Isolated ARM emulation and synthetic data only. No current physical health check. |
-| Required owner approvals | Independent review of Preview 42.10; Separate approval for live tests, software publication or merge |
-| Exact recommended next action | Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.10. Check SSH recovery, virtual Pi results, startup timing and storage preservation. Keep the physical Pi and accounts unchanged. |
-| Attempt budgets | Owner approved the local SSH repair, virtual Pi improvements and retest. The failed startup archive preparation and correction remain recorded. Earlier attempt limits are unchanged. |
+| Automated test results | Focused setup, backup and updater tests: 214 passed / 0 skipped; Earlier individual virtual Pi stages rechecked from records: 9 passed / 0 skipped; Earlier simultaneous starts, 3 initial timeouts and 3 later recoveries: 0 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.10 kit manifest SHA-256 (cdc1071): Two medium concerns. Only supervised spare-card testing is conditionally suitable. Upgrades and unattended use remain on hold.; Coordinator image verification SHA-256 (6688201): Image, embedded files and boot policy matched the local build. No release signature checked.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this update (097ab3d): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked.; When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed.; Signed upgrade and rollback, physical recovery and live backup remain unverified. |
+| Raspberry Pi modified? | **No** — Read-only package review, simulated local checks and inspection of saved test results. No physical Pi connection. |
+| Required owner approvals | Local changes and virtual tests; Separate approval for any physical trial, signed upgrade test, software publication or merge |
+| Exact recommended next action | Fix Guardian startup after an interrupted installation and make failed or overdue backup list refreshes visible. Repeat the virtual Pi checks before any physical trial. |
+| Suggested owner prompt | Fix both Preview 42.10 findings, build Preview 42.11 locally and test a fresh installation, interruptions, restarts and a delayed backup list on the virtual Pi. Leave my physical Pi and cards unchanged. |
+| Attempt budgets | One independent inspection completed after a workspace preflight stopped before launch. Six test groups passed after the local test setup was corrected. Previous attempt counts remain in force. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,42 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.10 independent review
+
+2026-12-27T15:15:10Z · [Test record and package hashes](#preview-4210-test-record) · [Earlier findings](#preview-428-independent-review)
+
+**The SSH repair held in both interrupted setups. The independent reviewer found two medium issues and no high or critical issue in the paths reviewed. Guardian can start while setup is unfinished. An older local backup list can still appear available after a refresh fails.**
+
+Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
+
+| Severity | What can happen | How to verify the fix |
+| --- | --- | --- |
+| Medium | After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked. | On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage. |
+| Medium | When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed. | Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts. |
+
+**Guardian**. A normal setup error triggered a request to disable the timer. A separate test child exited abruptly at the same point and made no such request. In both saved interruption runs the timer had started before the installer stopped. On each subsequent boot the timer started again and the system began launching Guardian while Accounts stayed locked. In a separate case where setup had already recorded success, Guardian correctly stayed on. No actual Wi-Fi disruption or account access was observed.
+
+**Local backup list**. Both single starts finished on the first attempt. All three simultaneous starts exceeded the 45-second service limit on the first attempt. Each later produced a fresh list. The timer is set to retry five minutes after the job becomes inactive. The successful jobs took 8.07, 5.94 and 7.21 seconds, excluding the initial failures and the wait. The cause of the delay remains unknown. A separate simulated 30-second catalog timeout left a three-day-old test list intact. The reader still reported it as an available snapshot with the original timestamp and no failure flag. A successful refresh then replaced it. This job lists local archives. It cannot establish whether files reached Filen.
+
+In both earlier virtual interruption tests, SSH was initially disabled for future boots. One server was already running manually and kept the same process. The installer stopped the server it had started in the other test. Neither case opened a listener on the next boot, replayed setup or unlocked Accounts. The new recovery code checks for the expected service configuration, process and temporary rule before changing startup. The tests cover refusal of unfamiliar service changes and retention of recovery information if the new check cannot verify the result.
+
+The coordinator matched all 258 files against the kit manifest and checked the compressed and expanded image, filesystem, startup policy and packaged files. The independent reviewer inspected the extracted code read-only, finishing at 2026-12-27T15:05:20Z. The coordinator completed evidence verification at 2026-12-27T15:12:36Z.
+
+**214 focused tests passed** across setup (82), backup (82) and updates (50). Six groups needed corrected test paths, sample files or import order. Only the affected groups were repeated. Twelve additional scenario groups produced 61 observations matching the earlier results. These overlap the original test coverage and are counted separately.
+
+The coordinator verified 52 saved evidence checksums and rechecked the records for nine individual virtual Pi stages and three simultaneous starts. All seven saved before-and-after comparisons matched across the full 16 GiB test drive. The review rechecked the saved digests. It did not recreate the original disks. Matching local checksums establish consistency with the tested files. They cannot authenticate a publisher or verify a live backup.
+
+The coordinator reran the four scenarios from the 42.8 review. All passed within the simulated conditions. The independent reviewer had the current package and tests but lacked the earlier finding list, so this comparison is separate from the independent verdict.
+
+| Earlier risk | What happened in the current focused checks |
+| --- | --- |
+| Backup resumes after the owner pauses it | A paused backup stayed off during simulated update recovery. The control with no pause stayed enabled. |
+| Guardian switches off after setup has already saved success | Failed cleanup of either temporary SSH file left Guardian enabled. This is the opposite side of the success record from the new finding. |
+| Continue stays available after a failed check | Connection, monitoring, diagnostics and identity failures cleared readiness in the laptop Manager. |
+| Home hides an SSH recovery warning | The warning remained visible with saved, unfinished and unavailable preferences. The temporary setup message cleared after normal cleanup. |
+
+This review used local files, synthetic inputs and saved virtual Pi evidence. No new virtual boots, physical Pi access, card writes, account sign-ins, live Filen transfers, signed upgrades or application releases took place. Current device health is unknown.
 
 ## Preview 42.10 test record
 
@@ -213,7 +249,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial. See [next steps](NEXT-STEPS.md).
+Fix Guardian startup after an interrupted installation and make failed or overdue backup list refreshes visible. Repeat the virtual Pi checks before any physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

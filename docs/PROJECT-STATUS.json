@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T14:57:30Z",
+  "updated_at": "2026-12-27T15:15:10Z",
   "development": {
-    "milestone": "Preview 42.10 SSH recovery and virtual Pi tests",
-    "overall_status": "Preview 42.10 restored the original remote login settings immediately after both simulated interruptions and kept them through restart. All nine individual virtual Pi stages passed. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. Keep the working card intact. Hold physical installs and upgrades until review and separate approval.",
+    "milestone": "Preview 42.10 independent security and data integrity review",
+    "overall_status": "The SSH repair held in both interrupted setups. The independent reviewer found two medium issues and no high or critical issue in the paths reviewed. Guardian can start while setup is unfinished. An older local backup list can still appear available after a refresh fails. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.",
     "source_version": {
-      "git_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
+      "git_sha": "097ab3d01850a4b5f761abd2ffe54f3c89e13ceb",
       "sha_semantics": "Last verified documentation commit. The local application is identified by the separate kit and image checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T14:57:21Z",
+        "verified_at": "2026-12-27T15:10:56Z",
         "scope": "Manager draft. The 42.10 application changes remain local."
       },
       {
@@ -34,19 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
-        "verified_at": "2026-12-27T14:57:21Z",
+        "verified_head_sha": "097ab3d01850a4b5f761abd2ffe54f3c89e13ceb",
+        "verified_at": "2026-12-27T15:10:56Z",
         "scope": "Project guide before this status update. Documentation only."
       }
     ],
     "active_tasks": [
-      "Awaiting the owner’s decision on an independent review of the local build"
+      "Review complete. Awaiting the owner’s decision on local corrections."
     ],
     "completed_work": [
-      "Reproduced the earlier failure on an isolated 42.9 installation",
-      "Restored the previous SSH startup setting on interruption",
-      "Tested both initial SSH states immediately and after reboot",
-      "Verified the virtual machine profile and seven full drive comparisons"
+      "Verified kit, packages and image against the saved build",
+      "Checked SSH startup and locked Accounts in both interruption records",
+      "Reproduced the two concerns in isolation and checked four earlier cases"
     ],
     "component_status": [
       {
@@ -126,10 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Review the exact local files",
-      "Check startup timing on the target during an approved trial",
-      "Qualify signed upgrades and rollback separately",
-      "Obtain approval before physical or live account testing"
+      "Reconcile Guardian with the final setup record",
+      "Diagnose inventory delays and report stale results",
+      "Repeat both interruption cases and simultaneous starts on corrected files"
     ],
     "new_audit_findings": [
       {
@@ -167,46 +165,25 @@
     },
     "automated_tests": [
       {
-        "scope": "Preview 42.10 application suites",
-        "total": 517,
-        "passed": 516,
-        "skipped": 1,
+        "scope": "Focused setup, backup and updater tests",
+        "total": 214,
+        "passed": 214,
+        "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Individual virtual Pi stages",
+        "scope": "Earlier individual virtual Pi stages rechecked from records",
         "total": 9,
         "passed": 9,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Simultaneous inventory checks (3 initial timeouts, all recovered)",
+        "scope": "Earlier simultaneous starts, 3 initial timeouts and 3 later recoveries",
         "total": 3,
         "passed": 0,
         "skipped": 0,
         "failed": 3
-      },
-      {
-        "scope": "Virtual Pi helper tests",
-        "total": 10,
-        "passed": 10,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Tooling tests",
-        "total": 16,
-        "passed": 15,
-        "skipped": 1,
-        "failed": 0
-      },
-      {
-        "scope": "Shell tests",
-        "total": 23,
-        "passed": 23,
-        "skipped": 0,
-        "failed": 0
       }
     ],
     "test_refresh": {
@@ -812,42 +789,41 @@
     },
     "reviews": [
       {
-        "reviewer": "42.10 kit manifest SHA-256",
+        "reviewer": "Independent review of 42.10 kit manifest SHA-256",
         "reviewed_sha": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
-        "result": "Independent review pending for the local kit and image"
+        "result": "Two medium concerns. Only supervised spare-card testing is conditionally suitable. Upgrades and unattended use remain on hold."
       },
       {
-        "reviewer": "Independent 42.8 review, kit manifest SHA-256",
-        "reviewed_sha": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
-        "result": "Historical findings only. This review does not cover 42.10."
+        "reviewer": "Coordinator image verification SHA-256",
+        "reviewed_sha": "668820133187f06562cdc8d019f66071e996e5986c5ab188409c9543314bb777",
+        "result": "Image, embedded files and boot policy matched the local build. No release signature checked."
       },
       {
         "reviewer": "Manager draft",
         "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
         "reviewer": "Documentation draft before this update",
-        "reviewed_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
-        "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+        "reviewed_sha": "097ab3d01850a4b5f761abd2ffe54f3c89e13ceb",
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "The local inventory needed a retry during simultaneous restarts",
-      "Independent review of 42.10 pending",
-      "Signed upgrade and rollback unverified",
-      "Physical recovery, USB and live backup unverified on this build"
+      "After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked.",
+      "When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed.",
+      "Signed upgrade and rollback, physical recovery and live backup remain unverified."
     ],
     "required_owner_approvals": [
-      "Independent review of Preview 42.10",
-      "Separate approval for live tests, software publication or merge"
+      "Local changes and virtual tests",
+      "Separate approval for any physical trial, signed upgrade test, software publication or merge"
     ],
-    "next_action": "Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.10. Check SSH recovery, virtual Pi results, startup timing and storage preservation. Keep the physical Pi and accounts unchanged.",
+    "next_action": "Fix Guardian startup after an interrupted installation and make failed or overdue backup list refreshes visible. Repeat the virtual Pi checks before any physical trial.",
+    "suggested_owner_prompt": "Fix both Preview 42.10 findings, build Preview 42.11 locally and test a fresh installation, interruptions, restarts and a delayed backup list on the virtual Pi. Leave my physical Pi and cards unchanged.",
     "pi_modified": false,
-    "pi_activity": "Isolated ARM emulation and synthetic data only. No current physical health check.",
-    "record_semantics": "Preview 42.10 supersedes the request to fix the 42.9 SSH issue. Historical results are retained. Virtual results say nothing about current device health.",
-    "attempt_budget_state": "Owner approved the local SSH repair, virtual Pi improvements and retest. The failed startup archive preparation and correction remain recorded. Earlier attempt limits are unchanged.",
+    "pi_activity": "Read-only package review, simulated local checks and inspection of saved test results. No physical Pi connection.",
+    "record_semantics": "The latest review controls the recommendation. The build record lists overlapping tests and dated virtual observations. No current device measurements were collected.",
+    "attempt_budget_state": "One independent inspection completed after a workspace preflight stopped before launch. Six test groups passed after the local test setup was corrected. Previous attempt counts remain in force.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1412,6 +1388,84 @@
           "Physical recovery and end-to-end cloud backup unverified on this candidate"
         ],
         "updated_at": "2026-12-27T13:37:56Z"
+      },
+      "at_preview_42_10_build": {
+        "reviews": [
+          {
+            "reviewer": "42.10 kit manifest SHA-256",
+            "reviewed_sha": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
+            "result": "Independent review pending for the local kit and image"
+          },
+          {
+            "reviewer": "Independent 42.8 review, kit manifest SHA-256",
+            "reviewed_sha": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
+            "result": "Historical findings only. This review does not cover 42.10."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+          },
+          {
+            "reviewer": "Documentation draft before this update",
+            "reviewed_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
+            "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+          }
+        ],
+        "attempt_budget_state": "Owner approved the local SSH repair, virtual Pi improvements and retest. The failed startup archive preparation and correction remain recorded. Earlier attempt limits are unchanged.",
+        "overall_status": "Preview 42.10 restored the original remote login settings immediately after both simulated interruptions and kept them through restart. All nine individual virtual Pi stages passed. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. Keep the working card intact. Hold physical installs and upgrades until review and separate approval.",
+        "automated_tests": [
+          {
+            "scope": "Preview 42.10 application suites",
+            "total": 517,
+            "passed": 516,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Individual virtual Pi stages",
+            "total": 9,
+            "passed": 9,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simultaneous inventory checks (3 initial timeouts, all recovered)",
+            "total": 3,
+            "passed": 0,
+            "skipped": 0,
+            "failed": 3
+          },
+          {
+            "scope": "Virtual Pi helper tests",
+            "total": 10,
+            "passed": 10,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Tooling tests",
+            "total": 16,
+            "passed": 15,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Shell tests",
+            "total": 23,
+            "passed": 23,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "The local inventory needed a retry during simultaneous restarts",
+          "Independent review of 42.10 pending",
+          "Signed upgrade and rollback unverified",
+          "Physical recovery, USB and live backup unverified on this build"
+        ],
+        "updated_at": "2026-12-27T14:57:30Z",
+        "review_status": "Pending"
       }
     },
     "live_website_deployment": {
@@ -2952,7 +3006,7 @@
       "application_result": "516 application tests passed. One administrator-only case was skipped. Separate checks passed for all 10 virtual Pi helper tests, 23 shell tests and 15 tooling tests. One optional tooling test was skipped.",
       "limits": "This was an offline software test. The lab used a simulated USB controller, substitutes for network dependencies and a local backup service. Printing was disabled, which produced CUPS warnings. A physical power loss, SD card timing, USB transfers, Wi-Fi, a remote login from a real laptop, live accounts, Filen uploads and downloads, signed upgrades and rollback remain unverified on this build.",
       "next": "Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.",
-      "review_status": "Pending",
+      "review_status": "Reviewed. Two medium concerns. Keep the working card intact.",
       "record": "PROJECT-STATUS.md#preview-4210-test-record",
       "cause": "In 42.9 the installer could leave remote login set to start at the next boot if setup stopped just before saving success. The operating system still had an older view of its settings. Recovery treated that mismatch as an unknown change and stopped too soon. A fresh 42.9 virtual install reproduced the failure.",
       "fix": "The new recovery step checks the original service, the temporary setup rule, the running process and the startup files. If they match, it restores the previous startup choice without stopping or reloading the existing server. It checks the result before clearing the temporary files. Unrecognized changes still block this recovery path.",
@@ -2965,6 +3019,85 @@
       "inventory_initial_failures": 3,
       "timing": "UTC file completion times for recorded checks. Inventory duration is the successful service job in seconds. Byte counts cover one whole synthetic drive per comparison.",
       "artifact_check": "All 258 kit entries, five package payloads, 247 product files and compressed image passed their checks. The seven-file patch reproduced the assembled source changes without fuzzy matches. The comparison found no additional Ruff or Bandit findings. The application still has 12 earlier Ruff findings and 32 earlier low-severity Bandit findings. The new lab checks passed both tools."
+    },
+    "preview_42_10_review": {
+      "reported_at": "2026-12-27T15:15:10Z",
+      "reviewed_kit_sha256": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
+      "compressed_image_sha256": "668820133187f06562cdc8d019f66071e996e5986c5ab188409c9543314bb777",
+      "expanded_image_sha256": "deabfd5121882684cef1b4de08a5ea92d05405ef2e935a1154fd2e2d56a45025",
+      "patch_sha256": "5680dab40fc8e031fc417a9554c27e56f534480bcf034df21bfc0b644d7a47b5",
+      "independent_review": {
+        "finished_at": "2026-12-27T15:05:20Z",
+        "scope": "Read-only inspection of extracted candidate, helper code and supplied results",
+        "decision": "Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first."
+      },
+      "findings": [
+        {
+          "id": "4210-1",
+          "severity": "Medium",
+          "area": "Guardian before setup completes",
+          "effect": "After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked.",
+          "acceptance": "On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage."
+        },
+        {
+          "id": "4210-2",
+          "severity": "Medium",
+          "area": "Local backup list freshness",
+          "effect": "When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed.",
+          "acceptance": "Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts."
+        }
+      ],
+      "coordinator_checks": {
+        "completed_at": "2026-12-27T15:12:36Z",
+        "times_utc": {
+          "image.out": "2026-12-27T15:02:08Z",
+          "permissions.out": "2026-12-27T15:02:08Z",
+          "packages.out": "2026-12-27T15:00:55Z",
+          "lab/control-checks.log": "2026-12-27T15:10:25Z",
+          "lab/evidence.log": "2026-12-27T15:09:45Z"
+        },
+        "kit_files": 258,
+        "debian_packages": 5,
+        "image_items": 302,
+        "suites": {
+          "sd": {
+            "total": 82,
+            "passed": 82,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T15:04:53Z"
+          },
+          "backup": {
+            "total": 82,
+            "passed": 82,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T15:05:01Z"
+          },
+          "updater": {
+            "total": 50,
+            "passed": 50,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T15:03:35Z"
+          }
+        },
+        "focused_scenario_groups": 12,
+        "focused_observations": 61,
+        "scenarios_completed_utc": "2026-12-27T15:05:02Z",
+        "prior_cases": "42.8 backup pause, Guardian after completion, Manager readiness and Home recovery warning passed in focused cases. The coordinator mapped these separately from the independent review.",
+        "rechecked_build": "preview_42_10",
+        "retained_checksums": 52,
+        "individual_virtual_stages": 9,
+        "matching_saved_drive_pairs": 7,
+        "bytes_per_drive": 17179869184,
+        "initial_simultaneous_timeouts": 3,
+        "later_recoveries": 3,
+        "first_failure_cause": "Unknown",
+        "controls": "Abrupt child exit and ordinary failure with mock services. Synthetic catalog timeout, three-day-old list and successful replacement."
+      },
+      "limits": "This review used local files, synthetic inputs and saved virtual Pi evidence. No new virtual boots, physical Pi access, card writes, account sign-ins, live Filen transfers, signed upgrades or application releases took place. Current device health is unknown.",
+      "reference": "docs/PROJECT-STATUS.md#preview-4210-independent-review"
     }
   },
   "operational_health": {

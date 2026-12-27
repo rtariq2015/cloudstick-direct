@@ -1,5 +1,16 @@
 # Known issues and evidence gaps
 
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) identified two medium concerns. The original SSH interruption cases passed.
+
+| Severity | What can happen | How to verify the fix |
+| --- | --- | --- |
+| Medium | After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked. | On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage. |
+| Medium | When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed. | Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts. |
+
+Both incomplete installations kept Accounts locked. No real Wi-Fi interruption, data loss or cloud upload was demonstrated. All three simultaneous inventory checks recovered after an initial timeout. The cause of the delay is still unknown.
+
 ## Preview 42.10 · 2026-12-27T14:57:30Z
 
 **Hold physical testing and upgrades.** The [42.10 results](PROJECT-STATUS.md#preview-4210-test-record) show that the 42.9 remote login failure was fixed in the virtual lab. Independent review is pending.

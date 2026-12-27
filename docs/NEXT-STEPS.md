@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) is complete. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
+
+1. On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage.
+2. Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts.
+3. Verify the corrected kit and repeat the four checks from the previous review. Keep synthetic files and service substitutes in the virtual Pi.
+
+**Suggested request** · Fix both Preview 42.10 findings, build Preview 42.11 locally and test a fresh installation, interruptions, restarts and a delayed backup list on the virtual Pi. Leave my physical Pi and cards unchanged.
+
 ## Preview 42.10 · 2026-12-27T14:57:30Z
 
 **Next decision** · Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.

@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Do not install Preview 42.10 yet.** The remote login repair passed the [virtual Pi tests](docs/PROJECT-STATUS.md#preview-4210-test-record). Independent review and real hardware tests are still pending. Keep your working card and a separate backup. A fresh image erases the card you write it to. This page has no signed upgrade or software download.
+> **Do not install Preview 42.10 yet.** The remote login repair passed the [virtual Pi tests](docs/PROJECT-STATUS.md#preview-4210-test-record). The [independent review](docs/PROJECT-STATUS.md#preview-4210-independent-review) found two medium issues. Hardware tests are still pending. Keep your working card and a separate backup. A fresh image erases the card you write it to. This page has no signed upgrade or software download.
 
 ## Start here
 
@@ -16,6 +16,13 @@
 | Understand automatic backup | Read [how Filen backup works](docs/FILEN-AUTOMATIC-BACKUP.md). A running service alone cannot confirm that a file reached the cloud. |
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
+
+## What the review found
+
+- If installation stops before the final step, Guardian can start trying to fix Wi-Fi before setup finishes. Accounts stayed locked in both interruption tests.
+- If the local backup list takes too long to refresh, you may see the previous list without a warning. All three delayed checks recovered. This list alone cannot tell you if Filen has your files.
+
+The four earlier cases passed their focused checks. We recommend fixing the two new issues before testing a spare card.
 
 ## What changed in Preview 42.10
 

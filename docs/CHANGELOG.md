@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) found two medium concerns involving Guardian after an interrupted setup and the freshness of the local backup list. All 214 focused tests passed. The coordinator verified the saved results for both SSH starting states and seven full drive comparisons. No application files or devices changed. Upgrades and unattended use remain on hold.
+
 ## Preview 42.10 · 2026-12-27T14:57:30Z
 
 [Preview 42.10](PROJECT-STATUS.md#preview-4210-test-record) corrected SSH recovery when remote login was already running. The lab now checks the kernel, startup archive, launch settings and guest hardware profile. It checks both SSH starting states and compares the full drive across restarts. 516 application tests passed. One administrator-only case was skipped. Separate checks passed for all 10 virtual Pi helper tests, 23 shell tests and 15 tooling tests. One optional tooling test was skipped. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. No physical Pi or live account changed.
