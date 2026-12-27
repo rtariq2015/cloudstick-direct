@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.14 review](docs/PROJECT-STATUS.md#preview-4214-independent-review) supports a supervised spare-card test with sample files. A working-card upgrade still needs testing.
+> **Keep your working card intact.** The [Preview 42.15 tests](docs/PROJECT-STATUS.md#preview-4215-test-record) passed offline. Independent review comes before a supervised trial on a spare card.
 
 ## Start here
 
@@ -17,20 +17,17 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## Preview 42.14 review
+## What changed in Preview 42.15
 
-The [offline tests](docs/PROJECT-STATUS.md#preview-4214-test-record) confirmed that Home reports uncertainty when it cannot verify an update. CloudStick Link keeps interrupted requests on hold, even when you change laptops. A fresh installation also keeps the last unfinished website repair across a restart.
+**If the website loses a repair result**, use **Check result** to see what happened. The controls stay locked while the Pi is busy or the previous repair needs review. Checking never starts another repair.
 
-The [independent review](docs/PROJECT-STATUS.md#preview-4214-independent-review) found two low-severity issues with the website.
+**Before you run Guardian**, the page explains that Wi-Fi recovery can move the Pi to a different saved network. You can cancel if you need to keep the current connection.
 
-- **If a reply disappears**, the repair buttons can return too soon. Avoid repeating the repair. Check diagnostics, then lock and unlock Maintenance to see whether the last repair needs review.
-- **Run Guardian now** may try another saved Wi-Fi network when recovery is enabled. That can interrupt your connection.
-
-An ordinary update leaves older website files in place. A separate test must show that a full upgrade can preserve your files and settings.
+The [test record](docs/PROJECT-STATUS.md#preview-4215-test-record) covers a fresh virtual Pi installation, a reboot, a full test drive comparison and the Linux laptop app. The standard updater keeps the old website files on existing cards. A full upgrade still needs separate testing.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.14 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.15 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -43,7 +40,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.14 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.15 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

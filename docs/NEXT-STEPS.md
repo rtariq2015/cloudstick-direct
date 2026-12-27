@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+Both [website fixes and offline checks](PROJECT-STATUS.md#preview-4215-test-record) are complete. Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial.
+
+Check that a missing response, sign-in during a pending repair and an unrelated result cannot cause a repeat or a false success. Verify that the Guardian warning explains what may disconnect and that cancelling sends no action. Compare the kit and image with the recorded checksums.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.15.
+
+After review, request separate approval for a supervised spare-card trial. Use sample files and verify a downloaded Filen copy against its original.
+
 ## Preview 42.14 independent review · 2026-12-27T22:10:23Z
 
 The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) is complete. Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files.

@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T22:10:23Z (UTC). **Milestone:** Preview 42.14 independent security and data integrity review.
-**Overall status:** The reviewer found two low-severity website issues and no high-severity defect. Home and Link passed the recovery checks. The website keeps unfinished repairs on a fresh installation, but the browser can show the buttons too soon. Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files.
+**Updated:** 2026-12-27T23:03:52Z (UTC). **Milestone:** Preview 42.15 website repairs and offline tests.
+**Overall status:** Both website fixes passed offline tests. The virtual Pi reached Accounts and restarted. A full comparison of the 16 GiB test drive matched. Keep your working card in place. This local build still needs independent review.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `dba9dedb88002e11b2ec163f301f60f5dac6ff54` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `de351d15e7b2904b1271b3a36028cd6168fa895d` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Independent review complete. No physical test is in progress. |
-| Completed tasks | Verified the five packages, manifest and image; Confirmed the earlier Home, Link and repair record fixes offline; Reproduced two website issues with synthetic inputs |
-| Remaining tasks | Supervised spare-card setup with synthetic files; Website feedback after lost replies and the Guardian Wi-Fi notice; Separate checks of real USB, laptop access, Filen transfer and existing-card upgrade and rollback |
+| Active tasks | Local build and offline tests complete. Independent review pending. |
+| Completed tasks | Kept repair controls locked after a lost reply and added a read-only result check; Explained Guardian Wi-Fi switching before approval; Tested the packaged website, laptop app and clean virtual Pi installation |
+| Remaining tasks | Independent review; Supervised spare-card, USB, pairing and Filen checks; Upgrade and rollback testing |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Focused setup, backup, updater, Link, maintenance and lab tests: 358 passed / 0 skipped; Saved virtual stages rechecked from the build: 12 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.14 kit manifest SHA-256 (fa14bdd): Two low-severity website findings. Supervised spare-card tests with synthetic data only.; Coordinator image verification SHA-256 (c6158f5): Expanded image, filesystem and permissions checked. Unsigned local candidate.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (dba9ded): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Repair buttons return too soon (low); Guardian Wi-Fi notice is misleading (low); The ordinary updater preserves the older website and service files. Installing the desktop update alone cannot deliver the full repair fix to an existing card. Upgrade and rollback still need a separate preservation test.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — Offline review only. Physical Pi and working card untouched. |
-| Required owner approvals | Separate approval for hardware, live access, real transfers, software publication or merge; Confirm the target before writing a spare card |
-| Exact recommended next action | Prepare a supervised spare-card trial with synthetic files. Keep website repairs out of that trial. Correct both website issues before relying on those controls. |
-| Suggested owner prompt | Prepare the Preview 42.14 spare-card test plan with sample files. Leave the working card alone and wait for my approval before writing any card. |
-| Attempt budgets | The isolated reviewer started after a workspace preparation correction. Six groups passed on a targeted rerun with corrected test paths. A browser fixture needed the notice check moved after unlocking. No product changes. |
+| Automated test results | Application tests: 543 passed / 1 skipped; Packaged Link tests: 34 passed / 0 skipped; Virtual Pi stages: 3 passed / 0 skipped; Virtual lab helpers: 31 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Preview 42.15 kit manifest SHA-256 (9f0b0fa): Local tests passed. Independent review pending.; Independent review of 42.14 kit manifest SHA-256 (fa14bdd): Two low-severity website findings. Supervised spare-card tests with synthetic data only.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported.; Documentation draft before report (de351d1): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported. |
+| Outstanding defects and blockers | Independent review of this build is pending; Existing cards retain their old storage and service software; Real USB, cloud transfers, pairing and power-loss behavior remain unverified |
+| Raspberry Pi modified? | **No** — No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge. |
+| Required owner approvals | Independent review; Separate approval for live trials, card writes, software publication and merge |
+| Exact recommended next action | Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial. |
+| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.15. |
+| Attempt budgets | Each fix passed its targeted checks. Earlier counters and historical results remain in the coordination record. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,54 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.15 test record
+
+2026-12-27T23:03:52Z · [Previous review](#preview-4214-independent-review) · [Next steps](NEXT-STEPS.md)
+
+**Both website fixes passed offline tests. The virtual Pi reached Accounts and restarted. A full comparison of the 16 GiB test drive matched.** Keep your working card in place. This local build still needs independent review.
+
+| Situation | What you see | How we checked |
+| --- | --- | --- |
+| Lost repair reply | The website keeps repair buttons and shortcuts disabled while a result is uncertain. Choose **Check result** to look up the previous request without repeating it. | We dropped replies, delayed and interrupted checks, reopened Maintenance during a repair and supplied an unrelated result. No duplicate request or false success appeared. |
+| Guardian and Wi-Fi | Before you run Guardian, the page and confirmation explain that Wi-Fi recovery can switch to another saved network and interrupt your connection. | Cancel sent no request. After three simulated connection failures, Guardian requested the switch. The test intercepted it. |
+
+An unfinished repair stayed blocked after the service restarted and after the virtual Pi rebooted. Looking up the result kept it blocked until the matching repair was reviewed. Review did not rerun the operation. Four integrated checks ran the browser against the packaged maintenance handler with simulated repairs. The service reported running work after sign-in and only confirmed results for the matching request. All 13 browser cases passed. The extracted Linux laptop app showed five expected outcomes at three window sizes.
+
+543 application tests passed in eight suites. One administrator-only SD test was skipped. All 34 Linux laptop tests and the three selected virtual Pi stages passed. The guest reached Accounts, kept the same SSH server through setup and reopened the website after a reboot. Backup preferences survived. Both SHA-256 readings of all 17,179,869,184 bytes matched. The automatic file list refresh took 15.22 seconds in this guest.
+
+All 258 kit entries matched. We verified five packages, 247 product files, 302 image and permission entries and a full decompression of the image. Rebuilding the core and laptop packages produced identical bytes. The 12-file patch applied exactly to the assembled 42.14 sources. 31 virtual lab tests, 23 shell tests, the SSH preset check and 15 tooling tests passed. One separate tooling test was skipped. ShellCheck reported no issues in the selected scripts. Ruff and Bandit found no additional warnings against the previous baseline.
+
+The offline ARM64 guest used a 512 MiB emulated board, image-matched boot files and a disposable 64 GiB card. Printing was disabled in the guest, which produced the same two CUPS warnings as in 42.14. The website and Link tests used simulated actions. We also ran Python tests, Qt offscreen, Tk and GTK on a virtual display, and offline Chromium. These checks used sample data. They do not verify physical USB behavior, power loss, a real Wi-Fi switch, live pairing, an Orca connection or a Filen upload and download. We did not repeat the nine other stress and interruption stages from 42.14.
+
+The standard updater preserves the older website and service files. Existing installations need a separately tested upgrade and rollback path to receive these fixes. No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge.
+
+### Test evidence for 42.15
+
+| Virtual Pi stage | Completed in UTC | Result |
+| --- | --- | --- |
+| Prepare a clean card | 2026-12-27T22:52:19Z | Passed |
+| Install and reach Accounts | 2026-12-27T22:57:27Z | Passed |
+| Reboot and verify recovery | 2026-12-27T23:03:08Z | Passed |
+
+The checksums identify the local candidate. The GitHub draft contains the project guide and test record only.
+
+| Item | SHA-256 |
+| --- | --- |
+| Kit manifest | `9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c` |
+| Compressed image | `88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86` |
+| Expanded image | `ef39e7a9aae0a3dca4e103d3b91f647a717baffc632f09cea2ac9bdf75c047ae` |
+| Installer and image patch | `15a25322240b77e8ce80b7d9660038bb5ec9c78223291336e9ed82486769ad54` |
+| SSH startup policy | `28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18` |
+| cloudstick-first-setup_0.7.0~rc42.15_arm64.deb | `e778e347970f77a3851680fe76156fdc784a9fcf5724146de359c3d399077721` |
+| cloudstick-installer_0.7.1~rc42.15_all.deb | `59a9523afe0c6871e41ddddea1098ffdfb82e542946285fef9f75973ea10a9d4` |
+| cloudstick-link_0.7.1~rc42.15_all.deb | `80e716ac1ee544f68474a988cb52777876ed4262fe5a2f715e8a5e29122e3fb4` |
+| cloudstick-installer_0.6.0+candidate3.fresh12_all.deb | `f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca` |
+| cloudstick-updater_0.7.1~rc42.15_arm64.deb | `4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590` |
+
+After review, request separate approval for a supervised spare-card trial. Use sample files and verify a downloaded Filen copy against its original.
+
+Earlier entries describe the versions named in their headings.
 
 ## Preview 42.14 independent review
 
@@ -635,7 +683,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Prepare a supervised spare-card trial with synthetic files. Keep website repairs out of that trial. Correct both website issues before relying on those controls. See [next steps](NEXT-STEPS.md).
+Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

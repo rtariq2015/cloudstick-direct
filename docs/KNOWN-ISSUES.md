@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+The two 42.14 website findings passed [offline checks](PROJECT-STATUS.md#preview-4215-test-record). Independent review of Preview 42.15 is pending.
+
+The standard updater preserves the older website and service files. Existing installations need a separately tested upgrade and rollback path to receive these fixes.
+
+These checks used sample data. They do not verify physical USB behavior, power loss, a real Wi-Fi switch, live pairing, an Orca connection or a Filen upload and download. We did not repeat the nine other stress and interruption stages from 42.14.
+
 ## Preview 42.14 independent review · 2026-12-27T22:10:23Z
 
 The [review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed two low-severity website issues. The earlier Home and Link cases passed and the new repair record survived simulated interruption.

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+[Preview 42.15](PROJECT-STATUS.md#preview-4215-test-record) adds **Check result** for uncertain repairs and explains when Guardian can change Wi-Fi networks. 543 application tests passed in eight suites. One administrator-only SD test was skipped. All 34 Linux laptop tests and the three selected virtual Pi stages passed. The test drive matched after reboot. No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge.
+
 ## Preview 42.14 independent review · 2026-12-27T22:10:23Z
 
 The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed the recovery changes on the fresh candidate. Dropped replies exposed misleading repair buttons. A simulated network switch contradicted the website’s Wi-Fi notice. Both findings are low severity.
