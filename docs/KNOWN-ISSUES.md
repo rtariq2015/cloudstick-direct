@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+The three issues from 42.13 passed [offline regression tests](PROJECT-STATUS.md#preview-4214-test-record). Independent review of the new build is pending.
+
+The ordinary updater keeps the older storage and service files. It cannot deliver all three changes to an existing card. The fresh installation uses the new website and service in fresh11. The legacy Manager still carries the original inactive templates. A full upgrade and rollback that preserve user files and settings remain untested.
+
+The virtual Pi used synthetic files. We tested the packaged Linux laptop app with simulated communication. Physical USB behavior, power loss, live pairing, the Orca connection, real Filen transfers and upgrades on older cards still need separate tests. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
 ## Preview 42.13 independent review · 2026-12-27T20:11:59Z
 
 The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) identified three medium issues in Preview 42.13. The coordinator reproduced all three offline.

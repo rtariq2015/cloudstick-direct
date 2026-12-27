@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+[Preview 42.14](PROJECT-STATUS.md#preview-4214-test-record) checks which copy of Home is running and remembers interrupted work on the Pi. Link and the website require review before another task can start.
+
+543 application tests passed across eight suites. One administrator-only SD test was skipped. All 34 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
 ## Preview 42.13 independent review · 2026-12-27T20:11:59Z
 
 The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) found three medium issues. Additional tests reproduced a wrong Home version after a failed save, a missing task after Link access changed and a missing repair result after the local website service restarted. All 342 focused tests passed. The coordinator rechecked saved evidence from 12 virtual stages. No product or physical device changed.

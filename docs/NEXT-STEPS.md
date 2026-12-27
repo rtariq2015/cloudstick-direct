@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+The three recovery fixes and [offline tests](PROJECT-STATUS.md#preview-4214-test-record) are complete. Review the exact Preview 42.14 packages and image independently for security and data integrity. Keep the working card unchanged.
+
+Check Home after a failed save. Confirm that a pause or new pairing cannot bypass review. Interrupt an offline website repair, restart the process and guest, and confirm that stale approvals cannot release a new task. Compare the full test drive before and after recovery.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.14.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
 ## Preview 42.13 independent review · 2026-12-27T20:11:59Z
 
 The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) is complete. Keep the working card intact. The reviewer supports only a separately approved, supervised setup and storage test on a fresh spare card with disposable files. Hold general release, upgrades, live Link with Orca and unattended use.

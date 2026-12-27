@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.13 review](docs/PROJECT-STATUS.md#preview-4213-independent-review) found three medium issues. Hold upgrades, live pairing and unattended use.
+> **Keep your working card intact.** All three [Preview 42.14 fixes](docs/PROJECT-STATUS.md#preview-4214-test-record) passed offline tests. Independent review and physical testing are pending.
 
 ## Start here
 
@@ -17,19 +17,19 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## Preview 42.13 review
+## What changed in Preview 42.14
 
-The [offline tests](docs/PROJECT-STATUS.md#preview-4213-test-record) confirmed the usual update and restart cases. Further tests found three ways the display can give you the wrong impression.
+[Three issues found in 42.13](docs/PROJECT-STATUS.md#preview-4213-independent-review) could leave you unsure whether an update or repair had finished.
 
-- **Home** can show an update as running after it went back to the original version and could not save that change.
-- **CloudStick Link** can forget an unfinished task when laptop access is paused or removed.
-- **The local website** can accept another repair after a restart even if the last result is unknown.
+- **Checking an update** · Home checks which copy is actually open. If the Pi cannot tell, you see a warning instead of an old success message.
+- **Reconnecting CloudStick Link** · The Pi remembers an interrupted request after a restart, pause or new pairing. Open **AI access** on the Pi and choose **Review**.
+- **Returning to the website** · Sign in to Maintenance, check what happened, then choose **Mark as reviewed**. This clears the warning without repeating the repair.
 
-The tests showed no automatic repeat. Link still required approval on the Pi. If a result is missing, check what happened before asking for another repair.
+The [offline tests](docs/PROJECT-STATUS.md#preview-4214-test-record) covered a fresh installation, recovery and the Linux laptop app. Older cards still need a tested upgrade path for the website and service files.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.13 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.14 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.13 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.14 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.
