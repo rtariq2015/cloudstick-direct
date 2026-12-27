@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+[Preview 42.13](PROJECT-STATUS.md#preview-4213-test-record) shows the last verified Home version and the outcome of an update. An interrupted Link request remains visible after a restart until someone reviews it on the Pi.
+
+538 application tests passed across eight suites. One administrator-only SD test was skipped. All 32 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
 ## Preview 42.12 independent review · 2026-12-27T18:44:53Z
 
 The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) confirmed the setup and backup list fixes in the tested paths. SSH recovery held. Additional tests reproduced incorrect Home update status and loss of an unfinished task after a simulated restart. All 295 focused tests passed and the saved results from 12 virtual stages were rechecked. No application or physical device changed.

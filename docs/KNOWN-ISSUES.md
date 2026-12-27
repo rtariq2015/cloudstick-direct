@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+The two Link issues from 42.12 passed [offline regression tests](PROJECT-STATUS.md#preview-4213-test-record). The new build still needs independent review. Older replies without version information cannot confirm which Home version is running.
+
+The updater keeps the installed storage software. An older card still needs a tested way to receive the new storage changes and roll back safely while preserving files, accounts, the destination and the backup setting.
+
+The virtual Pi used synthetic files. We tested the packaged Linux laptop app with simulated communication. Physical USB behavior, power loss, live pairing, the Orca connection, real Filen transfers and upgrades on older cards still need separate tests. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
 ## Preview 42.12 independent review · 2026-12-27T18:44:53Z
 
 The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) reproduced two medium issues in Preview 42.12. No automatic repeat or unauthorized action was observed.

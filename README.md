@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.12 review](docs/PROJECT-STATUS.md#preview-4212-independent-review) found two medium issues in CloudStick Link. Hold upgrades, live pairing and unattended use.
+> **Keep your working card intact.** Both [Preview 42.13 fixes](docs/PROJECT-STATUS.md#preview-4213-test-record) passed offline tests. Independent review and a supervised spare-card test still need to happen before a hardware upgrade.
 
 ## Start here
 
@@ -17,20 +17,18 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## Preview 42.12 review
+## What changed in Preview 42.13
 
-The fresh virtual installation reached Accounts and SSH recovered after both interruptions. Guardian waited for the last setup step to be saved. Backup details warned about an old list and recovered after a failed refresh. All seven saved test-drive comparisons matched.
+CloudStick Link is the Linux laptop app for checking your Pi and requesting help. The [previous review](docs/PROJECT-STATUS.md#preview-4212-independent-review) found two problems with the information it showed.
 
-CloudStick Link is the separate Linux laptop app. It understands all five update replies. The [offline checks](docs/PROJECT-STATUS.md#preview-4212-test-record) used simulated communication. Two additional tests showed where Link can mislead you.
+- **After an update**, Link shows the Home version that was running when the Pi last checked. If an update failed or the Pi went back to an earlier version, Link explains what happened.
+- **After an interrupted task**, Link keeps the controls locked. On the Pi, open **AI access** and choose **Review**. The Pi will ask you before running a new task.
 
-- **After a failed update or rollback**, Link can say the Pi is up to date while an older version of CloudStick Home is running.
-- **After a restart**, Link can forget an unfinished task. The test showed no automatic repeat. A new request still needed approval on the Pi.
-
-We recommend [fixing both issues](docs/NEXT-STEPS.md) before a supervised spare-card trial. The updater keeps the installed storage software. Older cards need a separate upgrade and recovery test.
+The virtual Pi reached Accounts on a fresh install. SSH recovered in both interruption tests and the full contents of the test drive matched across seven restarts. The [test record](docs/PROJECT-STATUS.md#preview-4213-test-record) explains what the offline tests covered. The current updater keeps the existing storage software, so older cards still need a separate upgrade and recovery test.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.12 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.13 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -43,7 +41,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.12 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.13 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

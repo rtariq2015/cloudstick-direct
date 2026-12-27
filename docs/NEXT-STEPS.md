@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+The two Link fixes and [offline tests](PROJECT-STATUS.md#preview-4213-test-record) are complete. Review the exact Preview 42.13 packages and image independently for security and data integrity. Keep the working card unchanged.
+
+Check the installed Home version after success, failure and rollback. Verify that stale reviews cannot release an interrupted task and that a fresh approval is required before another action. Recheck SSH recovery and drive preservation.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.13.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
 ## Preview 42.12 independent review · 2026-12-27T18:44:53Z
 
 The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) is complete. Keep the working card intact. The reviewer supports a supervised fresh spare-card test with sample data if separately approved. Hold upgrades, live Link and Orca pairing, and unattended use.
