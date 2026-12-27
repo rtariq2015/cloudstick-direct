@@ -1,5 +1,21 @@
 # Next steps and priorities
 
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) is complete. Keep the working card intact. The reviewer supports only a separately approved, supervised setup and storage test on a fresh spare card with disposable files. Hold general release, upgrades, live Link with Orca and unattended use.
+
+Fix all three recovery issues, then test Preview 42.14 on the virtual Pi and offline laptop before another independent review.
+
+1. **Wrong Home version after a failed save** · Confirm the running Home version directly. When that cannot be verified, show “Version unconfirmed” everywhere. Keep automatic retries blocked for versions already tried.
+2. **Link forgets an unfinished task when access changes** · Keep the unfinished task on the Pi until the owner reviews that exact task. Cut off access immediately, keep prior approvals invalid and keep the old details private from a newly paired laptop.
+3. **The local website forgets an unfinished repair** · Save the repair record before starting. Keep it through restarts, block new repairs until the owner reviews any unknown result and keep sign-in sessions temporary.
+
+Repeat the failed fallback save, pause during a task, lost results across restarts, removal and new pairing, and the local website restart after the waiting period. Check that every task runs at most once. Verify the original setup, SSH, drive identity and backup protections again.
+
+The updater keeps the installed storage software. Older cards still need a tested upgrade and rollback path that preserves files, accounts, the backup destination and the backup setting.
+
+**Suggested request** · Fix the three Preview 42.13 findings and test Preview 42.14 on the virtual Pi and laptop with synthetic data only. Leave my physical Pi and working card unchanged.
+
 ## Preview 42.13 · 2026-12-27T19:54:12Z
 
 The two Link fixes and [offline tests](PROJECT-STATUS.md#preview-4213-test-record) are complete. Review the exact Preview 42.13 packages and image independently for security and data integrity. Keep the working card unchanged.

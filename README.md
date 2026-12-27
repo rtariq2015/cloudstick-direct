@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** Both [Preview 42.13 fixes](docs/PROJECT-STATUS.md#preview-4213-test-record) passed offline tests. Independent review and a supervised spare-card test still need to happen before a hardware upgrade.
+> **Keep your working card intact.** The [Preview 42.13 review](docs/PROJECT-STATUS.md#preview-4213-independent-review) found three medium issues. Hold upgrades, live pairing and unattended use.
 
 ## Start here
 
@@ -17,14 +17,15 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.13
+## Preview 42.13 review
 
-CloudStick Link is the Linux laptop app for checking your Pi and requesting help. The [previous review](docs/PROJECT-STATUS.md#preview-4212-independent-review) found two problems with the information it showed.
+The [offline tests](docs/PROJECT-STATUS.md#preview-4213-test-record) confirmed the usual update and restart cases. Further tests found three ways the display can give you the wrong impression.
 
-- **After an update**, Link shows the Home version that was running when the Pi last checked. If an update failed or the Pi went back to an earlier version, Link explains what happened.
-- **After an interrupted task**, Link keeps the controls locked. On the Pi, open **AI access** and choose **Review**. The Pi will ask you before running a new task.
+- **Home** can show an update as running after it went back to the original version and could not save that change.
+- **CloudStick Link** can forget an unfinished task when laptop access is paused or removed.
+- **The local website** can accept another repair after a restart even if the last result is unknown.
 
-The virtual Pi reached Accounts on a fresh install. SSH recovered in both interruption tests and the full contents of the test drive matched across seven restarts. The [test record](docs/PROJECT-STATUS.md#preview-4213-test-record) explains what the offline tests covered. The current updater keeps the existing storage software, so older cards still need a separate upgrade and recovery test.
+The tests showed no automatic repeat. Link still required approval on the Pi. If a result is missing, check what happened before asking for another repair.
 
 ## How files are intended to move
 

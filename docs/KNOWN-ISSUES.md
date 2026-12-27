@@ -1,5 +1,21 @@
 # Known issues and evidence gaps
 
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) identified three medium issues in Preview 42.13. The coordinator reproduced all three offline.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Wrong Home version after a failed save | If an updated Home stops and the Pi cannot save that it switched back, a fresh check can say the update is running. Link and history repeat the mistake. |
+| Medium | Link forgets an unfinished task when access changes | Pausing and resuming access, or removing and pairing a laptop again, can hide an unfinished task. A new request can replace it before anyone checks what happened. |
+| Medium | The local website forgets an unfinished repair | If the repair service stops before saving its result, the website can accept another repair after 30 seconds. A reboot also removes the temporary record. |
+
+No test showed automatic repetition, sign-in bypass or loss of backup files. A new Link request still required approval on the Pi. The risk is that someone could repeat a repair because the first result is missing.
+
+The updater keeps the installed storage software. Older cards still need a tested upgrade and rollback path that preserves files, accounts, the backup destination and the backup setting.
+
+The reviewer inspected the packaged code and test evidence read-only. The coordinator ran separate offline tests with disposable files and simulated services. This review started no new virtual boots and made no changes to the physical Pi. Live pairing, Orca, USB hardware and Filen transfers remain unverified for this build.
+
 ## Preview 42.13 · 2026-12-27T19:54:12Z
 
 The two Link issues from 42.12 passed [offline regression tests](PROJECT-STATUS.md#preview-4213-test-record). The new build still needs independent review. Older replies without version information cannot confirm which Home version is running.

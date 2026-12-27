@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T19:54:12Z (UTC). **Milestone:** Preview 42.13 CloudStick Link fixes and offline tests.
-**Overall status:** Both Link fixes passed the offline tests. A fresh virtual Pi reached Accounts. All seven comparisons of the full 16 GiB test drive matched. Keep the working card in place. The unsigned build still needs independent review and a separate spare-card trial.
+**Updated:** 2026-12-27T20:11:59Z (UTC). **Milestone:** Preview 42.13 independent security and data integrity review.
+**Overall status:** Hold the upgrade. The review found three medium issues. Home can report the wrong version, and Link and the local website can lose track of unfinished work. Keep the working card intact. The reviewer supports only a separately approved, supervised setup and storage test on a fresh spare card with disposable files. Hold general release, upgrades, live Link with Orca and unattended use.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `cb6337b5f1debc281cfc7f2af25edfeb13298dcf` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `c9274fedfb5f52c4a2e181ba59a12ecc5f5ff1dc` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local build and offline tests complete. Independent review pending. |
-| Completed tasks | Corrected Home update reporting and preserved interrupted work across a restart; Verified installation, SSH recovery and drive contents; Checked the website and packaged laptop app offline |
-| Remaining tasks | Independent review; Supervised spare-card, USB, pairing and Filen checks; Upgrade and rollback testing |
+| Active tasks | Review complete. Local fixes await approval. |
+| Completed tasks | Verified the candidate kit, image and saved virtual Pi evidence; Checked Home, Link, SSH, Guardian and backup recovery; Reproduced all three review findings with simulated faults |
+| Remaining tasks | Confirm the Home version after a failed save; Preserve unfinished work through laptop access changes and website restarts; Retest on the virtual Pi and offline laptop; Qualify spare-card setup, hardware USB, live pairing, Filen transfer and older-card upgrades separately |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Application tests: 538 passed / 1 skipped; Packaged Link tests: 32 passed / 0 skipped; Virtual Pi stages: 12 passed / 0 skipped; Virtual lab helpers: 18 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Preview 42.13 kit manifest SHA-256 (24b4744): Local tests passed. Independent review pending.; Independent review of 42.12 kit manifest SHA-256 (9289807): Three resolved in scope. Two medium issues remain in Link. Conditional supervised spare-card test only.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported.; Documentation draft before report (cb6337b): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported. |
-| Outstanding defects and blockers | Existing cards retain their old storage software; Live transfers, pairing, recovery and real USB behavior remain unverified |
-| Raspberry Pi modified? | **No** — No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge. |
-| Required owner approvals | Independent review; Separate approval for live trials, card writes, software publication and merge |
-| Exact recommended next action | Review the exact Preview 42.13 packages and image independently for security and data integrity. Keep the working card unchanged. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.13. |
-| Attempt budgets | We corrected fixture imports, the simulated restart and a test profile mismatch before the guest runs. We resolved test-only style warnings and reran the affected suites. The laptop process that started the virtual installation stopped before setup finished. The offline guest continued uninterrupted. We checked its full installation log and clean shutdown before the next boot. Setup ran once on that test card. Prior attempt counts remain in force. |
+| Automated test results | Focused setup, backup, updater, Link, maintenance and lab tests: 342 passed / 0 skipped; Saved virtual stages rechecked from the build: 12 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.13 kit manifest SHA-256 (24b4744): Three medium findings. Hold upgrades, live Link with Orca and unattended use. Only supervised spare-card setup and storage testing recommended.; Coordinator image verification SHA-256 (96db413): Expanded image, filesystem and permissions checked. No release signature verified.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (c9274fe): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Wrong Home version after a failed save (medium); Link forgets an unfinished task when access changes (medium); The local website forgets an unfinished repair (medium); Live pairing, physical USB, Filen transfer, storage migration and rollback remain unverified |
+| Raspberry Pi modified? | **No** — Offline review only. Physical Pi and working card untouched. |
+| Required owner approvals | Local fixes and offline tests; Separate approval for hardware trials, live pairing, real transfers, software publication or merge |
+| Exact recommended next action | Fix all three recovery issues, then test Preview 42.14 on the virtual Pi and offline laptop before another independent review. |
+| Suggested owner prompt | Fix the three Preview 42.13 findings and test Preview 42.14 on the virtual Pi and laptop with synthetic data only. Leave my physical Pi and working card unchanged. |
+| Attempt budgets | One retry created a missing temporary staging folder. A supplemental Manager check initially imported a laptop module. The isolated rerun matched the build results. The independent reviewer completed one read-only inspection. All six focused suites passed on the first run. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,32 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.13 independent review
+
+2026-12-27T20:11:59Z · [Build record](#preview-4213-test-record) · [Previous review](#preview-4212-independent-review)
+
+**Hold the upgrade. The review found three medium issues. Home can report the wrong version, and Link and the local website can lose track of unfinished work.**
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Wrong Home version after a failed save | If an updated Home stops and the Pi cannot save that it switched back, a fresh check can say the update is running. Link and history repeat the mistake. |
+| Medium | Link forgets an unfinished task when access changes | Pausing and resuming access, or removing and pairing a laptop again, can hide an unfinished task. A new request can replace it before anyone checks what happened. |
+| Medium | The local website forgets an unfinished repair | If the repair service stops before saving its result, the website can accept another repair after 30 seconds. A reboot also removes the temporary record. |
+
+No test showed automatic repetition, sign-in bypass or loss of backup files. A new Link request still required approval on the Pi. The risk is that someone could repeat a repair because the first result is missing.
+
+**What passed** · The usual Home update, failure and rollback cases passed. With the same laptop access throughout, an unfinished Link task stayed blocked across two simulated restarts. Old approvals failed. SSH and Guardian recovery held in the checked cases.
+
+**Evidence** · The coordinator verified 258 kit files, five packages, both image hashes and 70 source entries. All 342 focused tests passed. Twelve groups of simulated failures matched the build results. Additional tests reproduced all three findings. The coordinator rechecked saved results for nine individual virtual stages and three simultaneous starts. SSH returned to its prior settings after interruption. All seven saved pairs of full 16 GiB test-drive hashes matched. Five initial backup list checks took 10.03 to 62.51 seconds with empty lists.
+
+**Decision** · Keep the working card intact. The reviewer supports only a separately approved, supervised setup and storage test on a fresh spare card with disposable files. Hold general release, upgrades, live Link with Orca and unattended use. The updater keeps the installed storage software. Older cards still need a tested upgrade and rollback path that preserves files, accounts, the backup destination and the backup setting.
+
+The focused tests overlap the original build totals. [Structured results](PROJECT-STATUS.json) include the hashes, observation times and source references.
+
+The reviewer inspected the packaged code and test evidence read-only. The coordinator ran separate offline tests with disposable files and simulated services. This review started no new virtual boots and made no changes to the physical Pi. Live pairing, Orca, USB hardware and Filen transfers remain unverified for this build.
+
+The build record below describes the earlier checks. This review updates its recommendation.
 
 ## Preview 42.13 test record
 
@@ -520,7 +546,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the exact Preview 42.13 packages and image independently for security and data integrity. Keep the working card unchanged. See [next steps](NEXT-STEPS.md).
+Fix all three recovery issues, then test Preview 42.14 on the virtual Pi and offline laptop before another independent review. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

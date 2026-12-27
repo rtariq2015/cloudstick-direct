@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) found three medium issues. Additional tests reproduced a wrong Home version after a failed save, a missing task after Link access changed and a missing repair result after the local website service restarted. All 342 focused tests passed. The coordinator rechecked saved evidence from 12 virtual stages. No product or physical device changed.
+
 ## Preview 42.13 · 2026-12-27T19:54:12Z
 
 [Preview 42.13](PROJECT-STATUS.md#preview-4213-test-record) shows the last verified Home version and the outcome of an update. An interrupted Link request remains visible after a restart until someone reviews it on the Pi.
