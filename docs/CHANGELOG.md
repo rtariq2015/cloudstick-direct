@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+Prepared the [local spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) with an offline checklist, a copy checker and four sample files. All 258 original kit entries and the five included packages matched the independent review record. The compressed image, all 5,821,693,952 expanded bytes and both partition boundaries matched. All 11 files listed for the spare kit passed their checks. No software release, card write or hardware trial occurred.
+
 ## Preview 42.15 independent review · 2026-12-27T23:39:50Z
 
 The [independent review](PROJECT-STATUS.md#preview-4215-independent-review) confirmed the two 42.14 website fixes. All 362 focused tests passed on the first run, with no skips. They cover setup (92), backup (82), updater (50), laptop Link (34), maintenance and Home (73), and virtual Pi helpers (31). They overlap the original build tests. The kit, image and retained drive checks matched. No physical device or software was changed.

@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.15 independent review](docs/PROJECT-STATUS.md#preview-4215-independent-review) supports a supervised test on a spare card with sample files. A real device still needs testing.
+> **Keep your working card intact.** The [Preview 42.15 spare card kit](docs/PROJECT-STATUS.md#preview-4215-spare-card-preparation) is ready for supervised testing with sample files. Confirm the spare before approving any write. Physical testing is pending.
 
 ## Start here
 

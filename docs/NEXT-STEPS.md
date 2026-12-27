@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+The [spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) is ready. Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write.
+
+After a separately approved write and readback, check that setup reaches Accounts, the selected drive survives a restart, and the Guardian warning appears before any Wi-Fi change. Compare the three website downloads with the sample files. Stop on any mismatch. Reserve pairing, revocation and the paused backup restart and Filen round trip for separate approval.
+
+**Suggested request**
+
+Check the intended spare card for Preview 42.15. Do not erase or write it yet.
+
 ## Preview 42.15 independent review · 2026-12-27T23:39:50Z
 
 [Preview 42.15 passed independent review for a fresh spare-card trial](PROJECT-STATUS.md#preview-4215-independent-review). Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card.

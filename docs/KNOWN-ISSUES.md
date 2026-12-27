@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+The [offline checks](PROJECT-STATUS.md#preview-4215-spare-card-preparation) passed. A physical boot, USB file comparison, pairing and Filen restore still need verification. Use the fresh spare image to test the website fixes. The ordinary updater preserves the existing website. Upgrade and rollback on an existing card remain unverified.
+
 ## Preview 42.15 independent review · 2026-12-27T23:39:50Z
 
 The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. See the [review record](PROJECT-STATUS.md#preview-4215-independent-review).

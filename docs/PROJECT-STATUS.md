@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T23:39:50Z (UTC). **Milestone:** Preview 42.15 independent security and data integrity review.
-**Overall status:** The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.
+**Updated:** 2026-12-27T23:51:51Z (UTC). **Milestone:** Preview 42.15 spare card preparation.
+**Overall status:** The reviewed fresh image, offline checklist and sample files are ready for a supervised test on a spare card. No card was written. Physical testing is pending.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `e4b92e2a7338aa4513c095b46a192f29c37d80bf` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `a9668a1c3ae744e22697de818f793501ed8f8fba` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Independent review complete. No physical test is in progress. |
-| Completed tasks | Verified both earlier website fixes and the selected fresh installation path; Rechecked all 258 kit entries, five packages and the complete card image; Ran the six focused suites and checked the saved guest results |
-| Remaining tasks | Supervised spare-card trial with sample files; Verify physical USB, laptop pairing and Filen recovery; Separately qualify upgrade and rollback for existing cards |
+| Active tasks | Awaiting identification of the intended spare. No physical trial in progress. |
+| Completed tasks | Matched the original kit and image to the review record; Prepared a five-part guide and four synthetic files; Verified the spare kit and tested the offline file checker |
+| Remaining tasks | Verify the target and obtain separate erase approval; Run the supervised spare card trial with samples; Verify laptop pairing, backup pause and Filen download separately; Qualify updates and rollback for existing cards |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Focused setup, backup, updater, laptop, maintenance and virtual lab tests: 362 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (e4b92e2): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Automated test results | Original kit checksums: 258 passed / 0 skipped; Spare kit checksums: 11 passed / 0 skipped; Distinct folder comparison cases: 7 passed / 0 skipped; Guide and library viewport checks: 4 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (a9668a1): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
 | Outstanding defects and blockers | The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — Offline review only. Physical Pi and working card untouched. |
+| Raspberry Pi modified? | **No** — Local kit preparation only. No Pi changes, writes to removable media or cloud transfers. |
 | Required owner approvals | Separate approval for hardware, live access, real transfers, software publication or merge; Confirm the target before writing a spare card |
-| Exact recommended next action | Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card. |
-| Suggested owner prompt | Prepare Preview 42.15 for a supervised spare-card test with sample files. Do not write the card yet. |
-| Attempt budgets | The first review ran read-only. The coordinator repeated it with web search explicitly disabled to satisfy the final evidence check. The product and the six test suites needed no retry. |
+| Exact recommended next action | Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write. |
+| Suggested owner prompt | Check the intended spare card for Preview 42.15. Do not erase or write it yet. |
+| Attempt budgets | First assembly and final validation passed. Earlier review and hardware attempt records are preserved. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.15 spare card preparation
+
+2026-12-27T23:51:51Z · [Independent review and image hashes](#preview-4215-independent-review) · [Next steps](NEXT-STEPS.md)
+
+**The reviewed fresh image, offline checklist and sample files are ready for a supervised test on a spare card. No card was written. Physical testing is pending.** The guide separates card identification, first start, completion after restart, local USB and website checks, and later pairing and backup tests.
+
+- Source verification at 2026-12-27T23:44:23Z and final kit verification at 2026-12-27T23:50:22Z. All 258 original kit entries and the five included packages matched the independent review record. The compressed image, all 5,821,693,952 expanded bytes and both partition boundaries matched. All 11 files listed for the spare kit passed their checks.
+- The offline checker accepted both sample folders and caught all five deliberate errors. They covered a same-size content change, swapped reports, a missing file, an extra file and a wrongly named folder. Both page layouts passed at laptop and phone widths. All 18 start page links resolved. The local comparison can only verify the folder selected. Choose the downloaded copy, keeping it separate from the originals.
+- To repeat the checks, run `sha256sum -c SHA256SUMS` in the original kit and `sha256sum -c KIT.sha256` in the spare kit. Compare `xz -dc CloudStick-OS-Preview-42.15-Zero2W.img.xz | sha256sum` with the expanded hash in the review. Open the offline checklist to test the sample folders.
+
+No fresh virtual boot, physical installation, USB transfer, service change, pairing, account sign-in or real backup was performed in this step. Use the fresh spare image to test the website fixes. The ordinary updater preserves the existing website. Upgrade and rollback on an existing card remain unverified.
+
+Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write.
 
 ## Preview 42.15 independent review
 
@@ -721,7 +735,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card. See [next steps](NEXT-STEPS.md).
+Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
