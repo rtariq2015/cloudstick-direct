@@ -1,5 +1,20 @@
 # Known issues and evidence gaps
 
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+The three Preview 42.7 findings have local corrections and passed the [virtual checks](PROJECT-STATUS.md#preview-428-test-record). Independent security and data integrity review of 42.8 remains open.
+
+- A first readiness check stopped once. The same check then passed on the same boot. Watch for timing issues when the drive refreshes.
+- A previous test image allowed a second SSH listener after an interruption. The corrected image passed new virtual checks. Keep older images out of hardware trials.
+- The virtual Pi used substitutes for USB hardware and online dependencies. Real power interruption and external account behavior remain unverified.
+- A successful service start does not prove the contents of a Filen backup. Verify important transfers separately.
+- Concurrent writes can change files while they are being read. A physical card, signed update and rollback each require their own qualification.
+
+Previous findings below retain their original dates and scope.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## Current — combined integration accepted; owner merge gate remains
 
 All11CodeRabbit findings are source-checked and addressed in the accepted dependent candidate. Parent PR6 alone remains uncorrected; do not use it as the completed tooling integration. Primary final acceptance is for the combined stack. Prior-SHA bot comments and run checks are not current-head approval; production/device/security-completeness limits persist. Correction passes2/2 exhausted; exact ordered merge approval outstanding.
@@ -591,3 +606,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>

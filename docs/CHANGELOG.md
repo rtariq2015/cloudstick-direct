@@ -1,5 +1,14 @@
 # Project changelog
 
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+The fresh image preserves both SSH settings at first boot. The local installer now records unfinished SSH changes for recovery. Manager and the Pi check the current installation records before allowing Accounts. The desktop loads that check while the setup files are still available.
+
+[Verification](PROJECT-STATUS.md#preview-428-test-record) covered a clean setup, interruption and restarts. The application suites passed 496 tests and skipped one privileged case. The 42.8 build is local and unsigned. No physical Pi or cloud account changed.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## 2026-12-07 — final combined integration accepted
 
 Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.
@@ -824,3 +833,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>

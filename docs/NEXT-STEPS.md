@@ -1,5 +1,27 @@
 # Next steps and priorities
 
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+**Next decision for the owner** · Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks.
+
+1. Check the [test record](PROJECT-STATUS.md#preview-428-test-record) and confirm the reviewer has the same artifacts.
+2. Review the three corrections, including starts interrupted before completion and earlier success records that no longer apply.
+3. Use the findings to decide whether to authorize a supervised test on a spare card. Keep working cards unchanged. A signed upgrade and rollback require separate evidence.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.8 using the local kit and image. Leave the physical Pi and cloud accounts unchanged.
+
+The Manager draft and the local build are separate. Merging a documentation update does not ship the installer.
+
+### Checks to repeat when setup changes
+
+- Record the source, kit and image checksums together. Use separate disposable copies for normal setup and interrupted setup.
+- On a clean boot, check both ways SSH can accept connections. Verify a previously running SSH service keeps its original process during successful setup.
+- Stop installation before the final success record, restart and check the same drive is present, remote login is back to its earlier state and Accounts is still locked.
+- On a successful restart, verify setup ran only once, services started and Accounts opened. Keep virtual test results separate from physical tests and cloud transfer checks.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## Current priority — December 8, 2026
 
 - Manual Raspberry Pi cleanup completed.
@@ -268,3 +290,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>
