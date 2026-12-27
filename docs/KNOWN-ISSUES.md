@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+The five findings from 42.11 have [offline fixes and tests](PROJECT-STATUS.md#preview-4212-test-record). Their independent recheck is pending. Earlier findings below apply to earlier builds.
+
+The updater keeps the installed storage software. An older card still needs a tested way to receive the new storage changes and roll back safely while preserving files, accounts, the destination and the backup setting.
+
+The virtual Pi used synthetic data and simulated external services. Link used the packaged apps with simulated communication. Physical USB behavior, power loss, real laptop pairing, Orca, Filen transfers and existing-card upgrades remain unverified for this version. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
 ## Preview 42.11 independent review · 2026-12-27T17:13:35Z
 
 The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) found five issues in Preview 42.11. The extra tests used synthetic data. They did not demonstrate lost files or unauthorized actions.

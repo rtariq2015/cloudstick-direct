@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** Preview 42.11 passed the [offline checks](docs/PROJECT-STATUS.md#preview-4211-test-record). The [independent review](docs/PROJECT-STATUS.md#preview-4211-independent-review) found five issues. Hold upgrades, routine live pairing and unattended use. A fresh image erases the card you choose. Keep a separate backup. This page offers no signed upgrade or software download.
+> **Keep your working card intact.** Preview 42.12 passed its [offline tests](docs/PROJECT-STATUS.md#preview-4212-test-record). Independent review and testing on real hardware are still ahead.
 
 ## Start here
 
@@ -17,28 +17,19 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What the review found
+## What changed in Preview 42.12
 
-The SSH repair held. Guardian stayed off when setup stopped early. The review found four medium issues and one low issue.
+The fresh virtual installation reached Accounts. Both interrupted installations restored the original SSH settings. Seven full checks of the test drive found no changes.
 
-- Setup can continue after the card fails to confirm the final write.
-- The local recovery list can look current after a restart or on a page left open too long.
-- A valid update reply can make Link lose the status display. An interrupted task can block the next request.
+- **Setup** waits for the card to confirm the last step before starting Guardian.
+- **Backup details** marks a list from an earlier startup as previous. An open page refreshes automatically and offers a retry if a request stalls.
+- **CloudStick Link** understands all five update replies. If a task loses its result, Link points you to **AI access → Review** on the Pi. You can acknowledge it without repeating the task.
 
-We recommend [fixing these issues](docs/NEXT-STEPS.md) before a supervised spare-card trial. The current updater leaves the previous storage software in place.
-
-## What changed in Preview 42.11
-
-- Guardian waits for setup to finish. An interrupted setup keeps Accounts locked and restores the prior remote login setting.
-- The installer checks the drive before it starts scheduled refreshes. If the list of local backups goes out of date, the website keeps the previous list and shows a warning.
-- CloudStick Link has a Windows-style layout on Linux laptops. Overview shows service status and Guardian’s last reported result. In **Remote controls**, you can request a website restart, a scan for saved Wi-Fi networks or an update check. Each change needs your approval on the Pi.
-- Orca can use the same paired connection through the local MCP command. The laptop tests used simulated communication. A real connection still needs its own test.
-
-All twelve virtual Pi stages passed. Seven full comparisons of the test drive matched. Read the [results, times and limitations](docs/PROJECT-STATUS.md#preview-4211-test-record) before planning a trial.
+Link is a separate Linux laptop app. Orca can use the same paired connection. The [laptop checks](docs/PROJECT-STATUS.md#preview-4212-test-record) used simulated communication. The current updater keeps the installed storage software, so an upgrade from an older card still needs separate testing.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.11 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.12 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -51,7 +42,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.11 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.12 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

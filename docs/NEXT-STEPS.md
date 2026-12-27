@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+The owner authorized the five local fixes and virtual Pi and laptop checks. [Preview 42.12 passed those tests](PROJECT-STATUS.md#preview-4212-test-record).
+
+Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. Recheck the final setup write, SSH and Guardian recovery, the backup list after restart and on an open page, and both laptop changes.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.12.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
 ## Preview 42.11 independent review · 2026-12-27T17:13:35Z
 
 The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) is complete. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.

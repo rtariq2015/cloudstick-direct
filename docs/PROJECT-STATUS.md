@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T17:13:35Z (UTC). **Milestone:** Preview 42.11 independent security and data integrity review.
-**Overall status:** The SSH repair held in both interruption tests. Guardian stayed off when setup stopped before the final step. The independent review found four medium issues and one low issue. It found no high or critical issue in the paths reviewed. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.
+**Updated:** 2026-12-27T18:15:47Z (UTC). **Milestone:** Preview 42.12 setup, recovery and laptop checks.
+**Overall status:** All five fixes passed their offline checks. The fresh installation reached Accounts, SSH recovered in both interruption tests and all seven full comparisons of the 16 GiB test drive matched. Keep the working card in place. This unsigned test build still needs independent review and a separate trial on a spare card.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `52116ad3d7cddaabf6e67a5804c78f5dba863278` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Latest verified project commit | `734ddbcedbf09f7d42d88dca27e780b5064bb83c` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Independent review complete. Awaiting a decision on local fixes. |
-| Completed tasks | Checked the exact packages and image; Verified the SSH and Guardian interruption evidence; Reproduced all five concerns with synthetic inputs |
-| Remaining tasks | Confirm setup before activating Guardian; Track the backup list across restarts and while the page stays open; Align update results and recover interrupted laptop requests; Test the corrected build offline |
+| Active tasks | Local build and offline tests complete. Independent review pending. |
+| Completed tasks | Addressed the five findings from 42.11; Verified installation, SSH recovery and drive contents; Checked the website and packaged laptop app offline |
+| Remaining tasks | Independent review; Supervised spare-card, USB, pairing and Filen checks; Upgrade and rollback testing |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Focused setup, backup, updater, Link and lab tests: 264 passed / 0 skipped; Saved virtual stages rechecked from the build: 12 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.11 kit manifest SHA-256 (d117bed): Four medium findings and one low finding. Conditional supervised spare-card testing only.; Coordinator image verification SHA-256 (d330406): Expanded contents, filesystem and permissions checked. No release signature checked.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (52116ad): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Saving setup progress; Backup list after a restart; Backup list on an open page; Update results in Link; Interrupted maintenance; Live pairing, physical storage, upgrade, rollback and backup qualification remain open |
-| Raspberry Pi modified? | **No** — No physical Pi connection. Local package review, simulated checks and inspection of saved test results only. |
-| Required owner approvals | Local fixes and virtual tests; Separate approval for live tests, card writes, software publication and merge |
-| Exact recommended next action | Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing. |
-| Suggested owner prompt | Fix the five Preview 42.11 findings, build Preview 42.12 and test it on the virtual Pi and in the offline laptop lab. Keep my physical Pi, cards and accounts unchanged. |
-| Attempt budgets | The independent review and all five existing suites completed on the first run. Corrected the stale-list expectation and a browser selector in two separate test fixtures. Prior counters remain in force. |
+| Automated test results | Application tests: 529 passed / 1 skipped; Packaged Link tests: 28 passed / 0 skipped; Virtual Pi stages: 12 passed / 0 skipped; Virtual lab helpers: 18 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Preview 42.12 kit manifest SHA-256 (9289807): Local tests passed. Independent review pending.; Independent review of 42.11 kit manifest SHA-256 (d117bed): Four medium findings and one low finding. Conditional supervised spare-card testing only.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported.; Documentation draft before report (734ddbc): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported. |
+| Outstanding defects and blockers | Existing cards retain their old storage software; Live transfers, pairing, recovery and real USB behavior remain unverified |
+| Raspberry Pi modified? | **No** — No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge. |
+| Required owner approvals | Independent review; Separate approval for live trials, card writes, software publication and merge |
+| Exact recommended next action | Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. |
+| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.12. |
+| Attempt budgets | A duplicate staging file and an initial boot partition offset were corrected before any guest boot. The initial static checks found test-code warnings. We fixed those and repeated the affected tests. The virtual cases use the same image and separate powered-down copies. Earlier attempt counts remain in force. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,70 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.12 test record
+
+2026-12-27T18:15:47Z · [Previous review](#preview-4211-independent-review) · [Next steps](NEXT-STEPS.md)
+
+**All five fixes passed their offline checks. The fresh installation reached Accounts, SSH recovered in both interruption tests and all seven full comparisons of the 16 GiB test drive matched.** Keep the working card in place. This unsigned test build still needs independent review and a separate trial on a spare card.
+
+| Area | What changed | How we checked |
+| --- | --- | --- |
+| Saving setup | Guardian waits for confirmation that the card saved the last setup step. Accounts stays locked if that step is uncertain. | Simulated a failed write confirmation. Recovery checked again with the final record present and missing. |
+| Backup list after restart | The Pi marks a list from an earlier startup as previous until a new check succeeds. | Checked the prior startup identifier and the first fresh list after a virtual restart. |
+| Backup list on an open page | An open backup page checks every minute while visible. If a request stalls for 20 seconds, you can retry. | Advanced the test clock eight minutes. The page showed a warning. A late reply could not replace newer data. |
+| Update replies in Link | Link recognizes all five update results from the Pi. | Checked each reply and the next status request with simulated communication. |
+| Interrupted laptop tasks | Link reports an unknown result and directs you to Review on the Pi. It waits for your decision. | Ended a test process during a simulated action. Cancel kept the request blocked. Acknowledgement allowed a new request without repeating the first one. |
+
+When SSH was already running, setup kept the original server. When setup started SSH itself, an interruption stopped that temporary server. Both interrupted installations restored the original startup settings, left Guardian off and kept Accounts locked after restart. An error during cleanup after a confirmed setup recovered on restart.
+
+All five automatic list checks finished on their first attempt. They took 12.96 to 64.39 seconds against a 90-second limit. The slowest simultaneous start took 64.39 seconds. The test catalog was empty. A separate forced timeout preserved the prior list, and a successful check cleared the warning. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
+529 application tests passed across eight suites. One administrator-only SD test was skipped. All 28 packaged laptop tests and 12 virtual Pi stages passed. Other checks included 18 virtual lab tests, 23 shell tests, a startup preset test and 15 passing property tests with one additional skip. ShellCheck reported no findings. Ruff and Bandit added no findings compared with the previous source. The earlier 77 Ruff and 57 Bandit findings remain. These results are separate from the application count. Focused repeats overlap.
+
+All 258 kit entries matched. We checked five packages, 247 product files in the image, 302 file and permission entries and the decompressed image. The core and laptop packages rebuilt identically. The 13-file source patch reproduced the changes to the assembled installer and image sources.
+
+Offline QEMU ARM64, four Cortex-A53 cores, 512 MiB, matching image kernel, adjusted Zero 2 W device tree, 64 GiB virtual card and 16 GiB synthetic drive. We ran the Python unit tests, Qt offscreen tests, GTK and Tk under Xvfb, offline Chromium and an isolated ARM64 guest. The lab validated the guest profile, boot sequence and service results. It compared the entire drive before and after each restart using SHA-256 while the guest was off.
+
+The virtual Pi used synthetic data and simulated external services. Link used the packaged apps with simulated communication. Physical USB behavior, power loss, real laptop pairing, Orca, Filen transfers and existing-card upgrades remain unverified for this version. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
+The updater keeps the installed storage software. An older card still needs a tested way to receive the new storage changes and roll back safely while preserving files, accounts, the destination and the backup setting.
+
+### Test evidence for 42.12
+
+| Test | Completed UTC | Automatic refresh | Before catalog | Catalog |
+| --- | --- | ---: | ---: | ---: |
+| Prepare a blank card | 2026-12-27T17:28:31Z | — | — | — |
+| Finish a clean install | 2026-12-27T17:35:46Z | — | — | — |
+| Restart, local site and backup preference | 2026-12-27T17:41:17Z | 15.57 s | 12.42 s | 1280 ms |
+| Interrupt with SSH running | 2026-12-27T17:46:23Z | — | — | — |
+| Restart after preserving SSH | 2026-12-27T17:49:14Z | — | — | — |
+| Interrupt with SSH initially off | 2026-12-27T17:54:43Z | — | — | — |
+| Restart after restoring SSH to off | 2026-12-27T17:57:36Z | — | — | — |
+| Interrupt cleanup after success | 2026-12-27T18:02:45Z | — | — | — |
+| Restart, delay, timeout and refresh recovery | 2026-12-27T18:07:10Z | 12.96 s | 10.30 s | 2199 ms |
+| Simultaneous start 1 | 2026-12-27T18:14:01Z | 45.19 s | 22.91 s | 11013 ms |
+| Simultaneous start 3 | 2026-12-27T18:14:06Z | 64.39 s | 42.39 s | 16807 ms |
+| Simultaneous start 2 | 2026-12-27T18:14:10Z | 49.66 s | 37.94 s | 5131 ms |
+
+A dash means that stage did not measure a list refresh. The times come from the individual guest logs. Package checksums identify this local build independently of the documentation commit.
+
+| Local artifact | SHA-256 |
+| --- | --- |
+| kit manifest | `9289807d43d871902b3af836675a95fe6ba4061d825943af27164497049b3cb5` |
+| compressed image | `ba983fefb528e3c753722df0371fbc8ac3f97079882220ba8bf988b897b23a37` |
+| image | `32e233903fcebbfebb693eed6a73b65b2f1429392f45883f01ace2043c80bdb5` |
+| patch | `3488e7dcba22486aac59c627692f314cf0effffb444a42623cc8917d795f698f` |
+| first boot policy | `28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18` |
+| cloudstick-installer_0.7.1~rc42.12_all.deb | `c05654c654da46dab677dbba39f3c78d32c56e448c884cfcc82ce08382c05a67` |
+| cloudstick-updater_0.7.1~rc42.12_arm64.deb | `55e89b94af4c49b2ea4e1c47dc6435033d1812de11bcf9d7cb87202eec221f9a` |
+| cloudstick-installer_0.6.0+candidate3.fresh10_all.deb | `3b2f703c798b8e4f3dd25728b0f14f75a6b462e21e3505040fa3ac93f7af5f06` |
+| cloudstick-first-setup_0.7.0~rc42.12_arm64.deb | `16baac9c273bfb85c26358b117c978e3a6b4d809db90be8f415710b11b5381b8` |
+| cloudstick-link_0.7.1~rc42.12_all.deb | `c3728ce351e7d623968a06eb9542ff660311160e8307213f3bff962bc112801f` |
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
+The following entries describe previous builds.
 
 ## Preview 42.11 independent review
 
@@ -368,7 +432,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing. See [next steps](NEXT-STEPS.md).
+Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

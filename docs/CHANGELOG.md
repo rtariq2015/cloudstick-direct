@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+[Preview 42.12](PROJECT-STATUS.md#preview-4212-test-record) addresses the five issues reported in the 42.11 review. Setup waits for a confirmed write, the backup list checks when the data was collected, and Link handles all update replies and interrupted requests.
+
+529 application tests passed across eight suites. One administrator-only SD test was skipped. All 28 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
 ## Preview 42.11 independent review · 2026-12-27T17:13:35Z
 
 The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) found four medium issues and one low issue. The SSH and early Guardian fixes held. Additional checks exposed gaps in saving setup, the freshness of the backup list and two laptop controls. The coordinator ran 264 focused tests and checked the saved evidence from all 12 virtual stages. No application files or devices changed.
