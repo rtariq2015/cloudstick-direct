@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T23:03:52Z",
+  "updated_at": "2026-12-27T23:39:50Z",
   "development": {
-    "milestone": "Preview 42.15 website repairs and offline tests",
-    "overall_status": "Both website fixes passed offline tests. The virtual Pi reached Accounts and restarted. A full comparison of the 16 GiB test drive matched. Keep your working card in place. This local build still needs independent review.",
+    "milestone": "Preview 42.15 independent security and data integrity review",
+    "overall_status": "The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.",
     "source_version": {
-      "git_sha": "de351d15e7b2904b1271b3a36028cd6168fa895d",
+      "git_sha": "e4b92e2a7338aa4513c095b46a192f29c37d80bf",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T22:57:44Z",
+        "verified_at": "2026-12-27T23:36:31Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "de351d15e7b2904b1271b3a36028cd6168fa895d",
-        "verified_at": "2026-12-27T22:57:44Z",
-        "scope": "Documentation only. Head checked before this report."
+        "verified_head_sha": "e4b92e2a7338aa4513c095b46a192f29c37d80bf",
+        "verified_at": "2026-12-27T23:36:31Z",
+        "scope": "Documentation only. Head checked before the review report."
       }
     ],
     "active_tasks": [
-      "Local build and offline tests complete. Independent review pending."
+      "Independent review complete. No physical test is in progress."
     ],
     "completed_work": [
-      "Kept repair controls locked after a lost reply and added a read-only result check",
-      "Explained Guardian Wi-Fi switching before approval",
-      "Tested the packaged website, laptop app and clean virtual Pi installation"
+      "Verified both earlier website fixes and the selected fresh installation path",
+      "Rechecked all 258 kit entries, five packages and the complete card image",
+      "Ran the six focused suites and checked the saved guest results"
     ],
     "component_status": [
       {
@@ -125,9 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Independent review",
-      "Supervised spare-card, USB, pairing and Filen checks",
-      "Upgrade and rollback testing"
+      "Supervised spare-card trial with sample files",
+      "Verify physical USB, laptop pairing and Filen recovery",
+      "Separately qualify upgrade and rollback for existing cards"
     ],
     "new_audit_findings": [
       {
@@ -165,32 +165,11 @@
     },
     "automated_tests": [
       {
-        "scope": "Application tests",
-        "passed": 543,
-        "total": 544,
-        "failed": 0,
-        "skipped": 1
-      },
-      {
-        "scope": "Packaged Link tests",
-        "passed": 34,
-        "total": 34,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Virtual Pi stages",
-        "passed": 3,
-        "total": 3,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Virtual lab helpers",
-        "passed": 31,
-        "total": 31,
-        "failed": 0,
-        "skipped": 0
+        "scope": "Focused setup, backup, updater, laptop, maintenance and virtual lab tests",
+        "total": 362,
+        "passed": 362,
+        "skipped": 0,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -796,41 +775,40 @@
     },
     "reviews": [
       {
-        "reviewer": "Preview 42.15 kit manifest SHA-256",
+        "reviewer": "Independent review of 42.15 kit manifest SHA-256",
         "reviewed_sha": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
-        "result": "Local tests passed. Independent review pending."
+        "result": "The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only."
       },
       {
-        "reviewer": "Independent review of 42.14 kit manifest SHA-256",
-        "reviewed_sha": "fa14bdd50fb8fd9b3edaa940ca9b1ce082162d263c4b88801f7d953d3a287699",
-        "result": "Two low-severity website findings. Supervised spare-card tests with synthetic data only."
+        "reviewer": "Image verification",
+        "reviewed_sha": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
+        "result": "Saved compressed and expanded image hashes matched."
       },
       {
         "reviewer": "Manager draft",
         "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "result": "CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported."
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
-        "reviewer": "Documentation draft before report",
-        "reviewed_sha": "de351d15e7b2904b1271b3a36028cd6168fa895d",
-        "result": "CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported."
+        "reviewer": "Documentation draft before this report",
+        "reviewed_sha": "e4b92e2a7338aa4513c095b46a192f29c37d80bf",
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Independent review of this build is pending",
-      "Existing cards retain their old storage and service software",
-      "Real USB, cloud transfers, pairing and power-loss behavior remain unverified"
+      "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+      "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
     ],
     "required_owner_approvals": [
-      "Independent review",
-      "Separate approval for live trials, card writes, software publication and merge"
+      "Separate approval for hardware, live access, real transfers, software publication or merge",
+      "Confirm the target before writing a spare card"
     ],
-    "next_action": "Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.15.",
+    "next_action": "Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card.",
+    "suggested_owner_prompt": "Prepare Preview 42.15 for a supervised spare-card test with sample files. Do not write the card yet.",
     "pi_modified": false,
-    "pi_activity": "No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge.",
-    "record_semantics": "The 42.15 checks apply to the kit and image checksums below. Earlier records describe their own tests and findings. Physical observations remain historical.",
-    "attempt_budget_state": "Each fix passed its targeted checks. Earlier counters and historical results remain in the coordination record.",
+    "pi_activity": "Offline review only. Physical Pi and working card untouched.",
+    "record_semantics": "Review tests overlap build tests. The three virtual guest stages were verified from earlier artifacts. Current physical health is unknown.",
+    "attempt_budget_state": "The first review ran read-only. The coordinator repeated it with web search explicitly disabled to satisfy the final evidence check. The product and the six test suites needed no retry.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1996,6 +1974,69 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-27T22:10:23Z"
+      },
+      "at_preview_42_15_build": {
+        "reviews": [
+          {
+            "reviewer": "Preview 42.15 kit manifest SHA-256",
+            "reviewed_sha": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
+            "result": "Local tests passed. Independent review pending."
+          },
+          {
+            "reviewer": "Independent review of 42.14 kit manifest SHA-256",
+            "reviewed_sha": "fa14bdd50fb8fd9b3edaa940ca9b1ce082162d263c4b88801f7d953d3a287699",
+            "result": "Two low-severity website findings. Supervised spare-card tests with synthetic data only."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported."
+          },
+          {
+            "reviewer": "Documentation draft before report",
+            "reviewed_sha": "de351d15e7b2904b1271b3a36028cd6168fa895d",
+            "result": "CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported."
+          }
+        ],
+        "attempt_budget_state": "Each fix passed its targeted checks. Earlier counters and historical results remain in the coordination record.",
+        "overall_status": "Both website fixes passed offline tests. The virtual Pi reached Accounts and restarted. A full comparison of the 16 GiB test drive matched. Keep your working card in place. This local build still needs independent review.",
+        "automated_tests": [
+          {
+            "scope": "Application tests",
+            "passed": 543,
+            "total": 544,
+            "failed": 0,
+            "skipped": 1
+          },
+          {
+            "scope": "Packaged Link tests",
+            "passed": 34,
+            "total": 34,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Virtual Pi stages",
+            "passed": 3,
+            "total": 3,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Virtual lab helpers",
+            "passed": 31,
+            "total": 31,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Independent review of this build is pending",
+          "Existing cards retain their old storage and service software",
+          "Real USB, cloud transfers, pairing and power-loss behavior remain unverified"
+        ],
+        "updated_at": "2026-12-27T23:03:52Z",
+        "review_status": "Pending"
       }
     },
     "live_website_deployment": {
@@ -5148,8 +5189,104 @@
       "profile": "The offline ARM64 guest used a 512 MiB emulated board, image-matched boot files and a disposable 64 GiB card. Printing was disabled in the guest, which produced the same two CUPS warnings as in 42.14.",
       "timing": "The guest reached Accounts, kept the same SSH server through setup and reopened the website after a reboot. Backup preferences survived. Both SHA-256 readings of all 17,179,869,184 bytes matched. The automatic file list refresh took 15.22 seconds in this guest.",
       "reference": "docs/PROJECT-STATUS.md#preview-4215-test-record",
-      "review_status": "Pending",
-      "next": "Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial."
+      "review_status": "Independent review complete. Both earlier website findings resolved in fresh12.",
+      "next": "Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card."
+    },
+    "preview_42_15_review": {
+      "reported_at": "2026-12-27T23:39:50Z",
+      "reviewed_kit_sha256": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
+      "compressed_image_sha256": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
+      "expanded_image_sha256": "ef39e7a9aae0a3dca4e103d3b91f647a717baffc632f09cea2ac9bdf75c047ae",
+      "patch_sha256": "15a25322240b77e8ce80b7d9660038bb5ec9c78223291336e9ed82486769ad54",
+      "independent_review": {
+        "finished_at": "2026-12-27T23:39:20Z",
+        "scope": "Read-only inspection of the extracted packages and evidence",
+        "decision": "Ready for a separately approved, supervised trial on a spare card with sample files only.",
+        "previous_findings": "Both 42.14 website findings resolved for the fresh installation."
+      },
+      "verified_behavior": [
+        "A lost reply or 30 pending checks kept all four repair buttons locked. The three shortcuts could not start another repair. Checking the result left the saved job and session unchanged. A late reply from the previous session could not clear the review. There was one submission and no repeat.",
+        "A fresh test of both the Maintenance button and the Guardian shortcut showed the Wi-Fi warning. Cancelling either prompt sent no action. A simulated third connection failure confirmed that recovery can select another saved network."
+      ],
+      "findings": [],
+      "coordinator_checks": {
+        "completed_at": "2026-12-27T23:39:42Z",
+        "times_utc": {
+          "image.out": "2026-12-27T23:32:21Z",
+          "permissions.out": "2026-12-27T23:32:22Z",
+          "packages.out": "2026-12-27T23:30:38Z",
+          "lab/evidence.log": "2026-12-27T23:33:47Z",
+          "lab/replay.log": "2026-12-27T23:33:12Z",
+          "lab/durable.log": "2026-12-27T23:32:57Z",
+          "lab/bootfresh.log": "2026-12-27T23:33:12Z",
+          "lab/open-page.log": "2026-12-27T23:33:15Z",
+          "lab/link-compatibility.log": "2026-12-27T23:33:12Z",
+          "lab/exit.log": "2026-12-27T23:33:12Z",
+          "lab/offer-state.log": "2026-12-27T23:33:02Z",
+          "lab/reboot.log": "2026-12-27T23:34:47Z",
+          "lab/controls.log": "2026-12-27T23:33:04Z",
+          "lab/lost-record.log": "2026-12-27T23:33:05Z",
+          "lab/web-recovery.log": "2026-12-27T23:32:56Z",
+          "lab/guardian-notice.log": "2026-12-27T23:32:55Z",
+          "lab/shortcut.log": "2026-12-27T23:34:24Z",
+          "lab/integration.log": "2026-12-27T23:33:11Z"
+        },
+        "kit_files": 258,
+        "debian_packages": 5,
+        "image_items": 302,
+        "source_entries": 74,
+        "checked_files": 806,
+        "suites": {
+          "sd": {
+            "total": 92,
+            "passed": 92,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:30Z"
+          },
+          "backup": {
+            "total": 82,
+            "passed": 82,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:39Z"
+          },
+          "updater": {
+            "total": 50,
+            "passed": 50,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:17Z"
+          },
+          "link": {
+            "total": 34,
+            "passed": 34,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:16Z"
+          },
+          "maintenance": {
+            "total": 73,
+            "passed": 73,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:20Z"
+          },
+          "labtests": {
+            "total": 31,
+            "passed": 31,
+            "failed": 0,
+            "skipped": 0,
+            "finished_utc": "2026-12-27T23:32:04Z"
+          }
+        },
+        "focused_scenario_groups": 12,
+        "prior_guest_stages": 3,
+        "prior_drive_pairs": 1
+      },
+      "additional_cases": "13 browser cases, four checks of the browser and packaged handler, and five checks of shortcuts, cancellation and session changes.",
+      "limits": "No physical Pi, card write, live USB, real power cut, account sign-in, live pairing, Wi-Fi switch or Filen transfer was tested. The review does not approve a production deployment. The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+      "reference": "PROJECT-STATUS.md#preview-4215-independent-review"
     }
   },
   "operational_health": {

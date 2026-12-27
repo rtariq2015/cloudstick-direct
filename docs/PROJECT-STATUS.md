@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T23:03:52Z (UTC). **Milestone:** Preview 42.15 website repairs and offline tests.
-**Overall status:** Both website fixes passed offline tests. The virtual Pi reached Accounts and restarted. A full comparison of the 16 GiB test drive matched. Keep your working card in place. This local build still needs independent review.
+**Updated:** 2026-12-27T23:39:50Z (UTC). **Milestone:** Preview 42.15 independent security and data integrity review.
+**Overall status:** The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `de351d15e7b2904b1271b3a36028cd6168fa895d` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `e4b92e2a7338aa4513c095b46a192f29c37d80bf` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local build and offline tests complete. Independent review pending. |
-| Completed tasks | Kept repair controls locked after a lost reply and added a read-only result check; Explained Guardian Wi-Fi switching before approval; Tested the packaged website, laptop app and clean virtual Pi installation |
-| Remaining tasks | Independent review; Supervised spare-card, USB, pairing and Filen checks; Upgrade and rollback testing |
+| Active tasks | Independent review complete. No physical test is in progress. |
+| Completed tasks | Verified both earlier website fixes and the selected fresh installation path; Rechecked all 258 kit entries, five packages and the complete card image; Ran the six focused suites and checked the saved guest results |
+| Remaining tasks | Supervised spare-card trial with sample files; Verify physical USB, laptop pairing and Filen recovery; Separately qualify upgrade and rollback for existing cards |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Application tests: 543 passed / 1 skipped; Packaged Link tests: 34 passed / 0 skipped; Virtual Pi stages: 3 passed / 0 skipped; Virtual lab helpers: 31 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Preview 42.15 kit manifest SHA-256 (9f0b0fa): Local tests passed. Independent review pending.; Independent review of 42.14 kit manifest SHA-256 (fa14bdd): Two low-severity website findings. Supervised spare-card tests with synthetic data only.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported.; Documentation draft before report (de351d1): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported. |
-| Outstanding defects and blockers | Independent review of this build is pending; Existing cards retain their old storage and service software; Real USB, cloud transfers, pairing and power-loss behavior remain unverified |
-| Raspberry Pi modified? | **No** — No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge. |
-| Required owner approvals | Independent review; Separate approval for live trials, card writes, software publication and merge |
-| Exact recommended next action | Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.15. |
-| Attempt budgets | Each fix passed its targeted checks. Earlier counters and historical results remain in the coordination record. |
+| Automated test results | Focused setup, backup, updater, laptop, maintenance and virtual lab tests: 362 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (e4b92e2): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
+| Raspberry Pi modified? | **No** — Offline review only. Physical Pi and working card untouched. |
+| Required owner approvals | Separate approval for hardware, live access, real transfers, software publication or merge; Confirm the target before writing a spare card |
+| Exact recommended next action | Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card. |
+| Suggested owner prompt | Prepare Preview 42.15 for a supervised spare-card test with sample files. Do not write the card yet. |
+| Attempt budgets | The first review ran read-only. The coordinator repeated it with web search explicitly disabled to satisfy the final evidence check. The product and the six test suites needed no retry. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,44 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.15 independent review
+
+2026-12-27T23:39:50Z · [Build record](#preview-4215-test-record) · [Previous review](#preview-4214-independent-review) · [Next steps](NEXT-STEPS.md)
+
+**The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope.** Ready for a separately approved, supervised trial on a spare card with sample files only.
+
+| 42.14 finding | 42.15 result | Evidence |
+| --- | --- | --- |
+| Repair buttons became available after a lost reply | Fixed | A lost reply or 30 pending checks kept all four repair buttons locked. The three shortcuts could not start another repair. Checking the result left the saved job and session unchanged. A late reply from the previous session could not clear the review. There was one submission and no repeat. |
+| The page implied Wi-Fi would stay connected | Fixed | A fresh test of both the Maintenance button and the Guardian shortcut showed the Wi-Fi warning. Cancelling either prompt sent no action. A simulated third connection failure confirmed that recovery can select another saved network. |
+
+All 362 focused tests passed on the first run, with no skips. They cover setup (92), backup (82), updater (50), laptop Link (34), maintenance and Home (73), and virtual Pi helpers (31). They overlap the original build tests. We also exercised 12 groups of setup and recovery cases, 13 browser cases, four browser and service checks, and five additional shortcut and session checks. These scenarios use simulated repairs.
+
+All 258 kit files and five packages matched the recorded candidate. Both the compressed and expanded image matched. The read-only filesystem check passed. Verification covered 247 product files, 302 ownership and permission entries, and 511 regular package files. The 79 saved build records matched. We rechecked the three earlier virtual stages, including setup reaching Accounts, SSH listening, backup preferences after reboot and both full 16 GiB drive hashes. Those hashes were identical. There was no new virtual boot in this review.
+
+The independent reviewer inspected the extracted code. The coordinator separately checked the card image, replayed synthetic scenarios and verified saved guest results. Checksums identify these local files. They do not authenticate a publisher. The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.
+
+No physical Pi, card write, live USB, real power cut, account sign-in, live pairing, Wi-Fi switch or Filen transfer was tested. The review does not approve a production deployment.
+
+Reviewer completed 2026-12-27T23:39:20Z. Coordinator verification completed 2026-12-27T23:39:42Z. The hashes identify the local candidate separately from this guide.
+
+| Reviewed item | SHA-256 |
+| --- | --- |
+| Kit manifest | `9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c` |
+| Compressed image | `88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86` |
+| Expanded image | `ef39e7a9aae0a3dca4e103d3b91f647a717baffc632f09cea2ac9bdf75c047ae` |
+| Installer and image patch | `15a25322240b77e8ce80b7d9660038bb5ec9c78223291336e9ed82486769ad54` |
+| SSH startup policy | `28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18` |
+| cloudstick-first-setup_0.7.0~rc42.15_arm64.deb | `e778e347970f77a3851680fe76156fdc784a9fcf5724146de359c3d399077721` |
+| cloudstick-installer_0.7.1~rc42.15_all.deb | `59a9523afe0c6871e41ddddea1098ffdfb82e542946285fef9f75973ea10a9d4` |
+| cloudstick-link_0.7.1~rc42.15_all.deb | `80e716ac1ee544f68474a988cb52777876ed4262fe5a2f715e8a5e29122e3fb4` |
+| cloudstick-installer_0.6.0+candidate3.fresh12_all.deb | `f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca` |
+| cloudstick-updater_0.7.1~rc42.15_arm64.deb | `4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590` |
+
+Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card. During the trial, check the Wi-Fi warning without switching networks. Verify laptop pairing and revocation, restart with a backup paused, then test a small sample backup. Download each sample from Filen and compare it with the original.
+
+The following entries describe the evidence and decisions at the time of each earlier report.
 
 ## Preview 42.15 test record
 
@@ -683,7 +721,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial. See [next steps](NEXT-STEPS.md).
+Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.15 tests](docs/PROJECT-STATUS.md#preview-4215-test-record) passed offline. Independent review comes before a supervised trial on a spare card.
+> **Keep your working card intact.** The [Preview 42.15 independent review](docs/PROJECT-STATUS.md#preview-4215-independent-review) supports a supervised test on a spare card with sample files. A real device still needs testing.
 
 ## Start here
 
@@ -17,13 +17,13 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.15
+## Preview 42.15 review
 
 **If the website loses a repair result**, use **Check result** to see what happened. The controls stay locked while the Pi is busy or the previous repair needs review. Checking never starts another repair.
 
 **Before you run Guardian**, the page explains that Wi-Fi recovery can move the Pi to a different saved network. You can cancel if you need to keep the current connection.
 
-The [test record](docs/PROJECT-STATUS.md#preview-4215-test-record) covers a fresh virtual Pi installation, a reboot, a full test drive comparison and the Linux laptop app. The standard updater keeps the old website files on existing cards. A full upgrade still needs separate testing.
+The [review](docs/PROJECT-STATUS.md#preview-4215-independent-review) confirmed both fixes. The [test record](docs/PROJECT-STATUS.md#preview-4215-test-record) covers a fresh virtual Pi installation, a reboot, a full test drive comparison and the Linux laptop app. The standard updater keeps the old website files on existing cards. A full upgrade still needs separate testing.
 
 ## How files are intended to move
 

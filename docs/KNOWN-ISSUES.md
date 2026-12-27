@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. See the [review record](PROJECT-STATUS.md#preview-4215-independent-review).
+
+The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.
+
+No physical Pi, card write, live USB, real power cut, account sign-in, live pairing, Wi-Fi switch or Filen transfer was tested. The review does not approve a production deployment.
+
 ## Preview 42.15 · 2026-12-27T23:03:52Z
 
 The two 42.14 website findings passed [offline checks](PROJECT-STATUS.md#preview-4215-test-record). Independent review of Preview 42.15 is pending.

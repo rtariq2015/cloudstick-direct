@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+The [independent review](PROJECT-STATUS.md#preview-4215-independent-review) confirmed the two 42.14 website fixes. All 362 focused tests passed on the first run, with no skips. They cover setup (92), backup (82), updater (50), laptop Link (34), maintenance and Home (73), and virtual Pi helpers (31). They overlap the original build tests. The kit, image and retained drive checks matched. No physical device or software was changed.
+
 ## Preview 42.15 · 2026-12-27T23:03:52Z
 
 [Preview 42.15](PROJECT-STATUS.md#preview-4215-test-record) adds **Check result** for uncertain repairs and explains when Guardian can change Wi-Fi networks. 543 application tests passed in eight suites. One administrator-only SD test was skipped. All 34 Linux laptop tests and the three selected virtual Pi stages passed. The test drive matched after reboot. No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge.

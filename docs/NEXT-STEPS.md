@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+[Preview 42.15 passed independent review for a fresh spare-card trial](PROJECT-STATUS.md#preview-4215-independent-review). Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card.
+
+During the trial, check the Wi-Fi warning without switching networks. Verify laptop pairing and revocation, restart with a backup paused, then test a small sample backup. Download each sample from Filen and compare it with the original.
+
+The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.
+
+**Suggested request**
+
+Prepare Preview 42.15 for a supervised spare-card test with sample files. Do not write the card yet.
+
 ## Preview 42.15 · 2026-12-27T23:03:52Z
 
 Both [website fixes and offline checks](PROJECT-STATUS.md#preview-4215-test-record) are complete. Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial.
