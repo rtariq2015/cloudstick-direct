@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+**Independent review pending.** The [42.11 tests](PROJECT-STATUS.md#preview-4211-test-record) cover the two concerns in 42.10. Both SSH starting states and drive preservation passed in the virtual lab.
+
+The laptop checks used the packaged Pi handlers with simulated communication. No live pairing, Orca registration or remote maintenance took place. The virtual Pi uses a modified board description, offline dependency checks and substitutes for the USB controller and cloud backup. The lab disables printing, which produced CUPS warnings on restart. These checks cannot confirm a real power cut, physical USB behavior, Wi-Fi, external SSH access, large catalogs or Filen uploads. Signed upgrades and rollback on hardware remain unverified.
+
+Link requires a paired, reachable Pi. A scheduled check alone cannot confirm a successful Guardian run. Website restart, Wi-Fi scan and update check require local approval. The earlier findings below remain as historical records.
+
 ## Preview 42.10 independent review · 2026-12-27T15:15:10Z
 
 The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) identified two medium concerns. The original SSH interruption cases passed.

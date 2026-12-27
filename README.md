@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Do not install Preview 42.10 yet.** The remote login repair passed the [virtual Pi tests](docs/PROJECT-STATUS.md#preview-4210-test-record). The [independent review](docs/PROJECT-STATUS.md#preview-4210-independent-review) found two medium issues. Hardware tests are still pending. Keep your working card and a separate backup. A fresh image erases the card you write it to. This page has no signed upgrade or software download.
+> **Keep your working card intact.** Preview 42.11 passed the [offline checks](docs/PROJECT-STATUS.md#preview-4211-test-record). The build still needs independent review before any approved physical test. A fresh image erases the card you choose. Keep a separate backup. This page offers no signed upgrade or software download.
 
 ## Start here
 
@@ -17,26 +17,18 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What the review found
+## What changed in Preview 42.11
 
-- If installation stops before the final step, Guardian can start trying to fix Wi-Fi before setup finishes. Accounts stayed locked in both interruption tests.
-- If the local backup list takes too long to refresh, you may see the previous list without a warning. All three delayed checks recovered. This list alone cannot tell you if Filen has your files.
+- Guardian waits for setup to finish. An interrupted setup keeps Accounts locked and restores the prior remote login setting.
+- The installer checks the drive before it starts scheduled refreshes. If the list of local backups goes out of date, the website keeps the previous list and shows a warning.
+- CloudStick Link has a Windows-style layout on Linux laptops. Overview shows service status and Guardian’s last reported result. In **Remote controls**, you can request a website restart, a scan for saved Wi-Fi networks or an update check. Each change needs your approval on the Pi.
+- Orca can use the same paired connection through the local MCP command. The laptop tests used simulated communication. A real connection still needs its own test.
 
-The four earlier cases passed their focused checks. We recommend fixing the two new issues before testing a spare card.
-
-## What changed in Preview 42.10
-
-If setup suddenly stops, CloudStick should leave remote login the way it found it. In our virtual tests, an existing SSH server stayed running. A server started by the installer stopped. Both returned to their original startup setting.
-
-- We repeated the interruption with remote login on and off, then checked each case again after a restart.
-- We compared the entire test drive before and after seven restarts. All seven copies matched.
-- All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
-
-If setup stops, leave your card intact and record the message you see. [The test report](docs/PROJECT-STATUS.md#preview-4210-test-record) describes the virtual lab. It cannot tell you whether your own Pi is healthy.
+All twelve virtual Pi stages passed. Seven full comparisons of the test drive matched. Read the [results, times and limitations](docs/PROJECT-STATUS.md#preview-4211-test-record) before planning a trial.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.10 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.11 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -49,7 +41,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.10 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.11 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

@@ -1,5 +1,13 @@
 # Project changelog
 
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+[Preview 42.11](PROJECT-STATUS.md#preview-4211-test-record) delayed Guardian and the first automatic drive refresh until their respective checks passed. It preserved the SSH startup preference after interruption and added a warning for an overdue or failed local backup list refresh.
+
+CloudStick Link is a separate Linux laptop app with Windows-style navigation. It uses the same private pairing as its local MCP connector. The overview separates a scheduled Guardian check from its last reported result. If a check fails or expires, the app clears the old readings and disables the maintenance controls. The laptop can ask to restart the local website, look for saved Wi-Fi networks or check for an update. Each request needs Review on the Pi within two minutes. Link checks the reply against the request it sent. It does not install updates, accept arbitrary commands or start a new SSH server.
+
+All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. 525 application tests passed across eight suites. One administrator-only case was skipped. Separate results include 25 laptop app tests, 16 virtual lab tests, 23 shell tests and 15 tooling tests with one skip. The inventory panel displayed nine sample states at each of two screen sizes. No software was installed on the physical Pi or laptop.
+
 ## Preview 42.10 independent review · 2026-12-27T15:15:10Z
 
 The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) found two medium concerns involving Guardian after an interrupted setup and the freshness of the local backup list. All 214 focused tests passed. The coordinator verified the saved results for both SSH starting states and seven full drive comparisons. No application files or devices changed. Upgrades and unattended use remain on hold.

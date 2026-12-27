@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T15:15:10Z (UTC). **Milestone:** Preview 42.10 independent security and data integrity review.
-**Overall status:** The SSH repair held in both interrupted setups. The independent reviewer found two medium issues and no high or critical issue in the paths reviewed. Guardian can start while setup is unfinished. An older local backup list can still appear available after a refresh fails. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
+**Updated:** 2026-12-27T16:56:03Z (UTC). **Milestone:** Preview 42.11 installer, laptop controls and virtual Pi tests.
+**Overall status:** All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. Keep the working card intact. The local test files still need an independent review before any separate spare-card trial.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `097ab3d01850a4b5f761abd2ffe54f3c89e13ceb` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Latest verified project commit | `9df425a1134de92ea94846c22ee2947459fdfd15` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Review complete. Awaiting the owner’s decision on local corrections. |
-| Completed tasks | Verified kit, packages and image against the saved build; Checked SSH startup and locked Accounts in both interruption records; Reproduced the two concerns in isolation and checked four earlier cases |
-| Remaining tasks | Reconcile Guardian with the final setup record; Diagnose inventory delays and report stale results; Repeat both interruption cases and simultaneous starts on corrected files |
+| Active tasks | Awaiting the owner’s decision on an independent review of these exact files |
+| Completed tasks | Held Guardian until installation succeeded; Made failed or stale local backup lists visible; Restored native SSH settings on both interrupted setups; Verified the drive before scheduling refreshes; Packaged and tested the Linux laptop app and its Orca connector offline |
+| Remaining tasks | Review Preview 42.11; Confirm device behavior on an approved spare card; Test private laptop pairing and Orca separately; Qualify signed upgrades and rollback |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Focused setup, backup and updater tests: 214 passed / 0 skipped; Earlier individual virtual Pi stages rechecked from records: 9 passed / 0 skipped; Earlier simultaneous starts, 3 initial timeouts and 3 later recoveries: 0 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.10 kit manifest SHA-256 (cdc1071): Two medium concerns. Only supervised spare-card testing is conditionally suitable. Upgrades and unattended use remain on hold.; Coordinator image verification SHA-256 (6688201): Image, embedded files and boot policy matched the local build. No release signature checked.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this update (097ab3d): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked.; When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed.; Signed upgrade and rollback, physical recovery and live backup remain unverified. |
-| Raspberry Pi modified? | **No** — Read-only package review, simulated local checks and inspection of saved test results. No physical Pi connection. |
-| Required owner approvals | Local changes and virtual tests; Separate approval for any physical trial, signed upgrade test, software publication or merge |
-| Exact recommended next action | Fix Guardian startup after an interrupted installation and make failed or overdue backup list refreshes visible. Repeat the virtual Pi checks before any physical trial. |
-| Suggested owner prompt | Fix both Preview 42.10 findings, build Preview 42.11 locally and test a fresh installation, interruptions, restarts and a delayed backup list on the virtual Pi. Leave my physical Pi and cards unchanged. |
-| Attempt budgets | One independent inspection completed after a workspace preflight stopped before launch. Six test groups passed after the local test setup was corrected. Previous attempt counts remain in force. |
+| Automated test results | Preview 42.11 application suites: 525 passed / 1 skipped; Laptop app and simulated connection: 25 passed / 0 skipped; Individual virtual Pi stages: 9 passed / 0 skipped; Simultaneous inventory checks: 3 passed / 0 skipped; Virtual lab helpers: 16 passed / 0 skipped; Tooling tests: 15 passed / 1 skipped; Shell tests: 23 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | 42.11 kit manifest SHA-256 (d117bed): Independent review pending for the local kit and image; Independent 42.10 review, kit manifest SHA-256 (cdc1071): Two medium concerns on the previous build. This review does not cover 42.11.; Manager draft (4dc2235): Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported.; Documentation draft before this update (9df425a): Draft skipped by CodeRabbit. No formal approval or Pullfrog run reported. |
+| Outstanding defects and blockers | Independent review pending; Behavior with a large local catalog and physical storage unverified; Live laptop pairing, Filen uploads, private remote access and signed upgrades untested on this build |
+| Raspberry Pi modified? | **No** — Only isolated virtual machines and synthetic tests. No physical device observation or change. |
+| Required owner approvals | Independent review of Preview 42.11; Separate approval for any installation, live test, release or merge |
+| Exact recommended next action | Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged. |
+| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.11. |
+| Attempt budgets | The owner approved the two local fixes, virtual tests and laptop app improvements. The two rejected candidates and their causes are retained separately. No existing attempt limits were reset. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,76 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.11 test record
+
+2026-12-27T16:56:03Z
+
+**All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection.** Keep the working card intact. The local test files still need an independent review before any separate spare-card trial.
+
+Setup saves its success record before turning on Guardian. If setup stops first, recovery removes the pending request. If cleanup stops after success, the Pi can finish the pending work without running the installation again. Both interrupted setups kept Accounts locked. The successful setup and the cleanup recovery both reached Accounts with Guardian enabled.
+
+We rejected the first local build. The original SSH server was still listening, but the Pi lost track of it when a second startup tool reloaded service settings. The corrected installer changes the native SSH startup setting without invoking the older helper. It checks the temporary file on disk even when the service manager has yet to load it. When SSH was already running, the interruption left the original process and listener in place. When setup started SSH, the interruption stopped it. Both tests restored the initial startup setting. Neither opened a listener or repeated installation on the next boot.
+
+The first storage check could run while a scheduled refresh briefly removed the drive from view. Setup now verifies the read-only mount and its backing image before scheduling refreshes. A wrong drive or a failed timer still stops setup.
+
+The local backup list now refreshes in one process with a 90-second limit. If a refresh fails, the previous list stays intact with a warning. A separate delay test showed the refresh in progress, forced a timeout, verified the old file byte for byte and confirmed the next successful refresh cleared the warning.
+
+All five automatic checks finished on the first attempt in 14.48–65.13 seconds. The slowest of the three simultaneous refreshes took 65.13 seconds. Two of the three exceeded the old 45-second limit. The job took 11.94–51.80 seconds to reach the catalog. Reading the empty test catalog took 1035–14827 milliseconds. Preview 42.10 timed out on all three simultaneous starts. These samples cannot isolate the exact cause of the old delays or predict the time needed for a large archive collection.
+
+### CloudStick Link for laptops
+
+CloudStick Link is a separate Linux laptop app with Windows-style navigation. It uses the same private pairing as its local MCP connector. The overview separates a scheduled Guardian check from its last reported result. If a check fails or expires, the app clears the old readings and disables the maintenance controls.
+
+The laptop can ask to restart the local website, look for saved Wi-Fi networks or check for an update. Each request needs Review on the Pi within two minutes. Link checks the reply against the request it sent. It does not install updates, accept arbitrary commands or start a new SSH server.
+
+The laptop tests cover pairing confirmation, lost replies, expired and declined requests, older diagnostic-only devices, startup without a saved connection and the MCP command. We checked 13 layouts from 770 × 550 through 1920 × 1080 and five preview screens at two widths. The same package built twice with identical contents.
+
+### Offline qualification
+
+Offline QEMU ARM64, four Cortex-A53 cores, 512 MiB, matching image kernel, adjusted Zero 2 W device tree, 64 GiB virtual card and 16 GiB synthetic drive. A fresh virtual 64 GiB card accepted the 16 GiB option. The full test drive matched byte for byte across seven restart comparisons. The local website responded, a paused backup stayed paused, and the updater stayed off without a release key.
+
+| Test | Completed UTC | Automatic refresh | Before catalog | Catalog |
+| --- | --- | ---: | ---: | ---: |
+| Prepare a blank card | 2026-12-27T16:05:06Z | — | — | — |
+| Interrupt with SSH running | 2026-12-27T16:12:02Z | — | — | — |
+| Restart after preserving SSH | 2026-12-27T16:15:13Z | — | — | — |
+| Interrupt with SSH initially off | 2026-12-27T16:21:20Z | — | — | — |
+| Restart after restoring SSH to off | 2026-12-27T16:25:03Z | — | — | — |
+| Finish a clean install | 2026-12-27T16:30:49Z | — | — | — |
+| Restart, local site and backup preference | 2026-12-27T16:36:26Z | 25.22 s | 20.15 s | 4398 ms |
+| Interrupt cleanup after success | 2026-12-27T16:42:00Z | — | — | — |
+| Restart, delay, timeout and refresh recovery | 2026-12-27T16:46:42Z | 14.48 s | 11.94 s | 1035 ms |
+| Simultaneous start 1 | 2026-12-27T16:54:07Z | 65.13 s | 51.80 s | 8767 ms |
+| Simultaneous start 2 | 2026-12-27T16:54:07Z | 44.91 s | 21.98 s | 14827 ms |
+| Simultaneous start 3 | 2026-12-27T16:54:10Z | 62.37 s | 48.36 s | 9731 ms |
+
+The time columns cover the first automatic check on each eligible boot. A dash means the test had no timing requirement. We injected the timeout separately.
+
+525 application tests passed across eight suites. One administrator-only case was skipped. Separate results include 25 laptop app tests, 16 virtual lab tests, 23 shell tests and 15 tooling tests with one skip. The inventory panel displayed nine sample states at each of two screen sizes. The 258 kit entries matched. The image matched after decompression. Checks covered 302 image entries and five package archives. ShellCheck reported no warnings. The changed Python file set introduced no new Ruff or Bandit findings compared with the previous sources. Existing findings remain.
+
+Two rejected local candidates exposed separate problems with SSH startup and the first storage check. We retained the failures outside the pass totals. A standalone SSH probe and the focused test groups are excluded from those totals. The host test launcher stopped during a guest run and while waiting for later stages. We checked each completed guest and its drive before continuing. We did not repeat the interruption. We corrected test imports, package paths and outdated test expectations before the final results.
+
+The laptop checks used the packaged Pi handlers with simulated communication. No live pairing, Orca registration or remote maintenance took place. The virtual Pi uses a modified board description, offline dependency checks and substitutes for the USB controller and cloud backup. The lab disables printing, which produced CUPS warnings on restart. These checks cannot confirm a real power cut, physical USB behavior, Wi-Fi, external SSH access, large catalogs or Filen uploads. Signed upgrades and rollback on hardware remain unverified.
+
+### Preview 42.11 local checksums
+
+| Local artifact | SHA-256 |
+| --- | --- |
+| kit manifest | `d117beda0d32d885e3bdd7c8ad81a186cc788aa92b02605660b4b2276cc73cfa` |
+| compressed image | `d3304065c42ee69dea26468b1e034733817c7762eabc1b3c642cd16b142b089a` |
+| image | `725ba348edf50a40877417f1710fa03f58dad6e622054aaddac728e401c9b81f` |
+| patch | `c66a3c1a165690b1201596e0793c2724868ec01abb9a7b847bf8f3eabbf83533` |
+| first boot policy | `28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18` |
+| cloudstick-link_0.7.1~rc42.11_all.deb | `5a0bb787b99686de4aba1afcb65439bda3f00071482aff077d6c18684669c662` |
+| cloudstick-first-setup_0.7.0~rc42.11_arm64.deb | `e90dc773fed7a94a5b527e1c4a0ca410daa015736e5a528cc0019f79d3fbbb19` |
+| cloudstick-updater_0.7.1~rc42.11_arm64.deb | `a4356d627b5789715099be5855b79a12b219e6389812b23ba15f806455a569ff` |
+| cloudstick-installer_0.7.1~rc42.11_all.deb | `32ff3d2ff5a2335e252d08baad8403e65cb56dc3133fe13ba7ca887981a74f96` |
+| cloudstick-installer_0.6.0+candidate3.fresh9_all.deb | `a64519d28a8a72d75e3a3d64af32bf655c7435271c1faede9277b062df6ad357` |
+
+[Technical results](PROJECT-STATUS.json) · [Outstanding checks](KNOWN-ISSUES.md)
+
+The following review and earlier test results are historical.
 
 ## Preview 42.10 independent review
 
@@ -249,7 +319,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Fix Guardian startup after an interrupted installation and make failed or overdue backup list refreshes visible. Repeat the virtual Pi checks before any physical trial. See [next steps](NEXT-STEPS.md).
+Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

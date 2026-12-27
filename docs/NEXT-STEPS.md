@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+**Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged.**
+
+Use the [tested checksums](PROJECT-STATUS.md#preview-4211-test-record). Check setup both before and after its final success record, native SSH recovery, the first drive check, stale backup lists, and the laptop’s handling of expired or mismatched requests. Use isolated fixtures. Review the changes against the two findings from 42.10.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.11.
+
+Keep installation, real accounts, Orca registration, physical testing, release and merge separate.
+
 ## Preview 42.10 independent review · 2026-12-27T15:15:10Z
 
 The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) is complete. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
