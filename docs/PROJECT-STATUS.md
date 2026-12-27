@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T18:15:47Z (UTC). **Milestone:** Preview 42.12 setup, recovery and laptop checks.
-**Overall status:** All five fixes passed their offline checks. The fresh installation reached Accounts, SSH recovered in both interruption tests and all seven full comparisons of the 16 GiB test drive matched. Keep the working card in place. This unsigned test build still needs independent review and a separate trial on a spare card.
+**Updated:** 2026-12-27T18:44:53Z (UTC). **Milestone:** Preview 42.12 independent security and data integrity review.
+**Overall status:** Three of the five previous findings are resolved in offline tests. SSH recovery held. Two medium issues remain in CloudStick Link. It can say the Pi is up to date when an older version is running, and it can forget an unfinished task after a restart. Keep the working card intact. The reviewer supports a supervised fresh spare-card test with sample data if separately approved. Hold upgrades, live Link and Orca pairing, and unattended use.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `734ddbcedbf09f7d42d88dca27e780b5064bb83c` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `babaf787034b2e76149917bd5a457fefbcd67f93` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local build and offline tests complete. Independent review pending. |
-| Completed tasks | Addressed the five findings from 42.11; Verified installation, SSH recovery and drive contents; Checked the website and packaged laptop app offline |
-| Remaining tasks | Independent review; Supervised spare-card, USB, pairing and Filen checks; Upgrade and rollback testing |
+| Active tasks | Review complete. Local fixes await approval. |
+| Completed tasks | Verified the candidate kit, image and saved virtual Pi evidence; Confirmed the setup, SSH and backup list fixes in the tested paths; Reproduced two medium Link issues in isolation |
+| Remaining tasks | Correct Home update reporting and preserve interrupted work across restarts; Repeat the virtual Pi and offline laptop checks; Qualify spare-card, USB, live pairing and Filen behavior separately; Test older-card upgrade and recovery |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Application tests: 529 passed / 1 skipped; Packaged Link tests: 28 passed / 0 skipped; Virtual Pi stages: 12 passed / 0 skipped; Virtual lab helpers: 18 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Preview 42.12 kit manifest SHA-256 (9289807): Local tests passed. Independent review pending.; Independent review of 42.11 kit manifest SHA-256 (d117bed): Four medium findings and one low finding. Conditional supervised spare-card testing only.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported.; Documentation draft before report (734ddbc): CodeRabbit skipped the draft. No Actions or Pullfrog run, formal review or approval reported. |
-| Outstanding defects and blockers | Existing cards retain their old storage software; Live transfers, pairing, recovery and real USB behavior remain unverified |
-| Raspberry Pi modified? | **No** — No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge. |
-| Required owner approvals | Independent review; Separate approval for live trials, card writes, software publication and merge |
-| Exact recommended next action | Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.12. |
-| Attempt budgets | A duplicate staging file and an initial boot partition offset were corrected before any guest boot. The initial static checks found test-code warnings. We fixed those and repeated the affected tests. The virtual cases use the same image and separate powered-down copies. Earlier attempt counts remain in force. |
+| Automated test results | Focused setup, backup, updater, Link, maintenance and lab tests: 295 passed / 0 skipped; Saved virtual stages rechecked from the build: 12 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.12 kit manifest SHA-256 (9289807): Three resolved in scope. Two medium issues remain in Link. Conditional supervised spare-card test only.; Coordinator image verification SHA-256 (ba983fe): Expanded image, filesystem and permissions checked. No release signature verified.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (babaf78): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Update status after failure or rollback (medium); Unfinished work after a restart (medium); Live pairing, physical USB, Filen transfer, storage migration and rollback remain unverified |
+| Raspberry Pi modified? | **No** — Offline review only. Physical Pi and working card untouched. |
+| Required owner approvals | Local fixes and offline tests; Separate approval for hardware trials, live pairing, real transfers, software publication or merge |
+| Exact recommended next action | Fix both Link issues locally and test Preview 42.13 on the virtual Pi and offline laptop before a hardware trial. |
+| Suggested owner prompt | Fix the two Preview 42.12 findings and test Preview 42.13 on the virtual Pi and laptop, using simulated connections. |
+| Attempt budgets | One staging retry created a missing temporary folder. The first reviewer launch stopped before inspection. An isolated local review directory with empty Git metadata allowed one completed review. All six focused suites passed on the first run. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,31 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.12 independent review
+
+2026-12-27T18:44:53Z · [Build record](#preview-4212-test-record) · [Previous review](#preview-4211-independent-review)
+
+**Three of the five previous findings are resolved in offline tests. SSH recovery held. Two medium issues remain in CloudStick Link. It can say the Pi is up to date when an older version is running, and it can forget an unfinished task after a restart.**
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Update status after failure or rollback | Link says “The Pi is up to date” even when CloudStick Home is still on the older version. |
+| Medium | Unfinished work after a restart | After a restart, Link can show the Pi as idle and let someone request another task while the previous outcome is unknown. |
+
+The interrupted task ran once in the test. The new request still needed approval on the Pi. No automatic repeat or unauthorized action was observed.
+
+**What held up** · Setup waits for the card to confirm the last write before starting Guardian or opening Accounts. Backup details marks an earlier list as previous after a restart. A page left open warns when a refresh fails and recovers when the next check succeeds.
+
+**Evidence** · The coordinator verified 258 kit files, five packages, both image hashes and 63 source entries. All 295 focused tests passed. Twelve additional groups of simulated failure checks matched the original results. Separate tests reproduced both medium findings. The saved results covered nine individual virtual stages and three simultaneous starts. SSH returned to its prior settings after each interruption. All seven saved pairs of full 16 GiB test-drive hashes matched. The five initial backup list checks used empty catalogs and finished in 12.96 to 64.39 seconds.
+
+**Decision** · Keep the working card intact. The reviewer supports a supervised fresh spare-card test with sample data if separately approved. Hold upgrades, live Link and Orca pairing, and unattended use. The updater keeps the installed storage software. Older cards still need a tested way to receive the storage fixes and roll back while preserving files, accounts, backup destination and pause settings.
+
+The independent reviewer inspected the extracted candidate and supplied evidence. The coordinator ran the focused tests and additional cases separately. The tests overlap the original build totals. [Structured results](PROJECT-STATUS.json) include the hashes, observation times and source references.
+
+This review used isolated test data, simulated connections and saved virtual Pi results. No new Pi boots, physical card writes, real pairing, USB or power-loss trials, Filen transfers or upgrade and rollback trials on an existing card took place. Current physical device health remains unknown.
+
+The build record below describes the earlier checks. This review updates its recommendation.
 
 ## Preview 42.12 test record
 
@@ -432,7 +457,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. See [next steps](NEXT-STEPS.md).
+Fix both Link issues locally and test Preview 42.13 on the virtual Pi and offline laptop before a hardware trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

@@ -1,5 +1,20 @@
 # Next steps and priorities
 
+## Preview 42.12 independent review · 2026-12-27T18:44:53Z
+
+The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) is complete. Keep the working card intact. The reviewer supports a supervised fresh spare-card test with sample data if separately approved. Hold upgrades, live Link and Orca pairing, and unattended use.
+
+Fix both Link issues locally and test Preview 42.13 on the virtual Pi and offline laptop before a hardware trial.
+
+1. **Update status after failure or rollback** · Keep protection against repeated attempts. Report the running Home version and the last outcome separately across the Pi, history, MCP and Link. Limit the message to Home.
+2. **Unfinished work after a restart** · Keep the unknown result for the same pairing across restarts. Block new requests until someone reviews that exact task on the Pi. Expire unused approvals. Never replay the task or let a revoked or replacement pairing acknowledge it.
+
+Repeat the cases with successful installation, failed activation, rollback, interrupted work before and after a simulated restart and changed pairing. Check that each operation runs at most once and that no earlier approval can be reused. Keep the existing SSH, drive identity, backup pause and recovery tests.
+
+The updater keeps the installed storage software. Older cards still need a tested way to receive the storage fixes and roll back while preserving files, accounts, backup destination and pause settings.
+
+**Suggested request** · Fix the two Preview 42.12 findings and test Preview 42.13 on the virtual Pi and laptop, using simulated connections.
+
 ## Preview 42.12 · 2026-12-27T18:15:47Z
 
 The owner authorized the five local fixes and virtual Pi and laptop checks. [Preview 42.12 passed those tests](PROJECT-STATUS.md#preview-4212-test-record).

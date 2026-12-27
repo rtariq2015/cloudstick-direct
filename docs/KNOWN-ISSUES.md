@@ -1,5 +1,18 @@
 # Known issues and evidence gaps
 
+## Preview 42.12 independent review · 2026-12-27T18:44:53Z
+
+The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) reproduced two medium issues in Preview 42.12. No automatic repeat or unauthorized action was observed.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Update status after failure or rollback | Link says “The Pi is up to date” even when CloudStick Home is still on the older version. |
+| Medium | Unfinished work after a restart | After a restart, Link can show the Pi as idle and let someone request another task while the previous outcome is unknown. |
+
+The updater keeps the installed storage software. Older cards still need a tested way to receive the storage fixes and roll back while preserving files, accounts, backup destination and pause settings.
+
+This review used isolated test data, simulated connections and saved virtual Pi results. No new Pi boots, physical card writes, real pairing, USB or power-loss trials, Filen transfers or upgrade and rollback trials on an existing card took place. Current physical device health remains unknown.
+
 ## Preview 42.12 · 2026-12-27T18:15:47Z
 
 The five findings from 42.11 have [offline fixes and tests](PROJECT-STATUS.md#preview-4212-test-record). Their independent recheck is pending. Earlier findings below apply to earlier builds.

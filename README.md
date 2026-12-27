@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** Preview 42.12 passed its [offline tests](docs/PROJECT-STATUS.md#preview-4212-test-record). Independent review and testing on real hardware are still ahead.
+> **Keep your working card intact.** The [Preview 42.12 review](docs/PROJECT-STATUS.md#preview-4212-independent-review) found two medium issues in CloudStick Link. Hold upgrades, live pairing and unattended use.
 
 ## Start here
 
@@ -17,15 +17,16 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.12
+## Preview 42.12 review
 
-The fresh virtual installation reached Accounts. Both interrupted installations restored the original SSH settings. Seven full checks of the test drive found no changes.
+The fresh virtual installation reached Accounts and SSH recovered after both interruptions. Guardian waited for the last setup step to be saved. Backup details warned about an old list and recovered after a failed refresh. All seven saved test-drive comparisons matched.
 
-- **Setup** waits for the card to confirm the last step before starting Guardian.
-- **Backup details** marks a list from an earlier startup as previous. An open page refreshes automatically and offers a retry if a request stalls.
-- **CloudStick Link** understands all five update replies. If a task loses its result, Link points you to **AI access → Review** on the Pi. You can acknowledge it without repeating the task.
+CloudStick Link is the separate Linux laptop app. It understands all five update replies. The [offline checks](docs/PROJECT-STATUS.md#preview-4212-test-record) used simulated communication. Two additional tests showed where Link can mislead you.
 
-Link is a separate Linux laptop app. Orca can use the same paired connection. The [laptop checks](docs/PROJECT-STATUS.md#preview-4212-test-record) used simulated communication. The current updater keeps the installed storage software, so an upgrade from an older card still needs separate testing.
+- **After a failed update or rollback**, Link can say the Pi is up to date while an older version of CloudStick Home is running.
+- **After a restart**, Link can forget an unfinished task. The test showed no automatic repeat. A new request still needed approval on the Pi.
+
+We recommend [fixing both issues](docs/NEXT-STEPS.md) before a supervised spare-card trial. The updater keeps the installed storage software. Older cards need a separate upgrade and recovery test.
 
 ## How files are intended to move
 
