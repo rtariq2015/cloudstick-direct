@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+[Preview 42.9](PROJECT-STATUS.md#preview-429-test-record) keeps an accepted pause, protects Guardian after completion, clears stale laptop checks and corrects SSH warnings. The application suites passed 505 tests. One administrator-only case was skipped. The count includes the new regression tests and excludes separate tooling and virtual checks. The seven core virtual stages covered a fresh installation, two injected failures and three restarts. The extra interruption test found another SSH recovery problem. No physical Pi or live account changed.
+
 ## Preview 42.8 independent review · 2026-12-27T12:53:38Z
 
 [Independent review](PROJECT-STATUS.md#preview-428-independent-review) completed. All four findings were reproduced with simulated services. The review covered 227 standard cases. 226 passed, including the corrected test fixture, and one administrator-only case was skipped. Additional failure simulations reproduced the findings. The earlier 496 application passes and seven virtual stages are separate build evidence. Do not add these counts together.

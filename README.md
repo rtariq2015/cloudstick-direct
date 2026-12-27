@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Hold upgrades and unattended use.** The [independent review](docs/PROJECT-STATUS.md#preview-428-independent-review) found four issues in Preview 42.8, including a backup that can restart after a pause. This is a local test build. The virtual Pi tests covered installation and recovery. They did not send any files to Filen. There is no 42.8 download or signed upgrade here. Keep your working card and a separate backup. Writing a fresh image erases the destination card.
+> **Do not install Preview 42.9.** The five targeted checks passed, but an [additional virtual Pi test](docs/PROJECT-STATUS.md#preview-429-test-record) found an SSH recovery issue. This page has no signed upgrade or software download. Keep your working card and a separate backup. Hold upgrades and unattended use. Writing a fresh image erases the destination card.
 
 ## Start here
 
@@ -17,19 +17,20 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.8
+## What changed in Preview 42.9
 
-The earlier virtual tests checked interrupted setup. The subsequent review found remaining problems.
+If remote login was already running and setup stops just before completion, its automatic startup setting can stay on until recovery. We are holding physical testing.
 
-- **Remote login.** If setup stops while turning on SSH, CloudStick tries to restore the previous setting. Check Setup if recovery is uncertain. Home can miss the warning when preferences fail.
-- **On the laptop.** Manager checks installation records. A failed connection can leave an earlier success visible. Run full diagnostics again before relying on **Continue**.
-- **On the Pi.** Setup distinguishes a stopped installation from one still working. A cleanup error can leave Guardian off after the completion checks pass.
+- A pause takes priority over an older backup setting during update recovery.
+- Guardian stays scheduled when final cleanup fails after a successful installation.
+- If a laptop check fails, run diagnostics again to unlock **Continue**.
+- Home shows remote login warnings even if it cannot read your preferences. The last setup step stays visible during normal cleanup.
 
 If setup stops, keep the card intact and record the message you see. Check [the current test results and limits](docs/PROJECT-STATUS.md) before retrying. The development report cannot tell you whether your own Pi is healthy.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.8 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.9 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -42,7 +43,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.8 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.9 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

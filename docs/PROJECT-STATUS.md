@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T12:53:38Z (UTC). **Milestone:** Preview 42.8 independent security and data integrity review complete.
-**Overall status:** Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.
+**Updated:** 2026-12-27T13:37:56Z (UTC). **Milestone:** Preview 42.9 local build and virtual Pi tests.
+**Overall status:** The four reported issues and the temporary SSH warning passed their targeted checks. An additional test failed because the SSH startup setting stayed on after an interruption. A later check found it off again. Keep Preview 42.9 off physical cards and hold upgrades.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `55a0f1a639dbf15562b39364586c59bc056b8369` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Latest verified project commit | `fe2b30f24949f4b294978e78bd6c4d5351f49aa6` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Awaiting owner decision on corrections |
-| Completed tasks | Verified the kit and image; Reviewed the packaged implementation independently; Reproduced four findings in isolation |
-| Remaining tasks | Protect a user pause and preserve Guardian; Refresh the laptop and Home status checks; Verify a corrected build and review it before moving forward |
+| Active tasks | Awaiting owner decision on the additional SSH recovery issue |
+| Completed tasks | Added a repeatable startup and interruption checklist; Protected a backup pause during update recovery; Kept Guardian active after setup cleanup errors; Corrected Continue and remote login messages; Tested the local build on three installation paths and two additional virtual copies |
+| Remaining tasks | Restore the original startup choice after an interrupted setup; Independently review the corrected build; Qualify signed upgrades and rollback separately; Seek separate approval before any hardware test |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Review suites with corrected fixture: 226 passed / 1 skipped; Earlier build, overlapping coverage: 496 passed / 1 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent 42.8 review, kit manifest SHA-256 (49e4d49): One high and three medium findings confirmed in simulation; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported; Earlier documentation draft (55a0f1a): Prior guide review covered documentation only. CodeRabbit skipped the draft. No Pullfrog run or formal approval reported |
-| Outstanding defects and blockers | Update recovery can request a restart after the user has paused backup; A final cleanup error can disable the Guardian timer even though setup has recorded success; A failed connection or monitoring check can leave Continue available from an earlier success; Home can hide the SSH recovery warning if preferences are unfinished or unreadable; Temporary SSH warning during cleanup; Signed upgrade and rollback unverified |
-| Raspberry Pi modified? | **No** — Offline review and simulations only. No current device health check. |
-| Required owner approvals | Local corrections and virtual tests; Separate permission for a physical trial or a merge |
-| Exact recommended next action | Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial. |
-| Suggested owner prompt | Fix the four Preview 42.8 review findings, correct the temporary SSH warning and test the next preview on the virtual Pi. Leave the working card and live accounts unchanged. |
-| Attempt budgets | The independent review completed once. One storage case passed after its core fixture was corrected. Existing limits and earlier receipts remain in force. |
+| Automated test results | Preview 42.9 application suites: 505 passed / 1 skipped; Core virtual Pi checks including two resumed checks: 7 passed / 0 skipped; Additional virtual Pi checks (1 failed during SSH recovery): 2 passed / 0 skipped; Tooling tests: 15 passed / 1 skipped; Shell tests: 23 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | 42.9 kit manifest SHA-256 (38e4024): Independent review pending for the local kit and image; Independent 42.8 review, kit manifest SHA-256 (49e4d49): Four findings reproduced on 42.8. The new candidate needs a separate review.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported; Documentation draft before this update (fe2b30f): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported |
+| Outstanding defects and blockers | An interrupted setup can leave automatic SSH startup enabled until recovery; Local archive inventory failed on simultaneous starts and needs timing checks; Independent review of the next corrected build pending; Signed upgrade and rollback unverified; Physical recovery and end-to-end cloud backup unverified on this candidate |
+| Raspberry Pi modified? | **No** — Isolated ARM emulation and synthetic data only. No current physical health check. |
+| Required owner approvals | Additional SSH recovery correction and local retest; Independent review of the corrected build; Separate approval for live tests, publication of software or merge |
+| Exact recommended next action | Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial. |
+| Suggested owner prompt | Fix the additional SSH recovery issue and test both SSH starting states on the virtual Pi. Keep the working card and live accounts unchanged. |
+| Attempt budgets | The owner authorized the four fixes, the temporary warning correction and local testing. Earlier receipts and attempt limits remain unchanged. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,61 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.9 test record
+
+Earlier tests caught damaged setup records. They missed a dropped connection after a good reading, a failure after completion and a pause during update recovery. The same pause test caused 42.8 to request a restart. On 42.9 backup stayed off.
+
+| Area | Why it happened | What changed and passed |
+| --- | --- | --- |
+| Filen backup | The updater used a saved running state after a pause. | The updater shares the account lock and checks the latest setting before starting backup. A paused service stayed off and an enabled one resumed. |
+| Guardian | An error after setup recorded success could turn off the timer. | Rollback stops at the completion marker. The timer stayed active through a cleanup failure and a restart. |
+| Laptop Manager | A lost connection left an old success on screen. | A failed connection or monitoring check clears Continue. A new successful installation check is required. |
+| Pi Home | Unreadable or unfinished preferences hid a genuine SSH warning. | The remote login warning takes priority in all three preference states. |
+| Installation progress | During cleanup, a saved receipt briefly looked like a failure. | The screen stays on the last setup step while cleanup is healthy. Accounts stay locked until the checks pass. |
+
+The application suites passed 505 tests. One administrator-only case was skipped. The count includes the new regression tests and excludes separate tooling and virtual checks. The virtual Pi prepared a 16 GiB drive on a 64 GiB virtual card. Two copies matched the prepared disk byte for byte. Normal setup preserved the running SSH process and opened Accounts. Interrupting setup before the completion marker left SSH off and Accounts locked after restart. Forcing a cleanup error after the marker left Guardian active. Accounts stayed locked while the service reported failure and opened after successful recovery on restart. The drive identity, size and selected setup record checksums survived the restarts. One status poll timed out during the forced cleanup error. The remaining checks passed in that same session before restarting.
+
+On an isolated copy with SSH already running and automatic startup off, we exercised the installed SSH startup code and recovery command in a test service. We interrupted the process after the change and before the final setup marker. The system reported that it needed to reload the settings. The recovery check refused to rely on them. SSH kept its process and the automatic startup setting stayed on at that point. On the next boot SSH remained inactive at inspection, Accounts stayed locked and the drive and setup records matched. After shutdown, the startup links and temporary SSH files were gone. The test does not establish when cleanup finished.
+
+The first local archive inventory failed during all three simultaneous restarts. The virtual Pi used for the cleanup test reported a timeout at about 46 seconds. The next scheduled run took about nine seconds and succeeded. The normal guest also recovered automatically. The interrupted guest shut down before the next refresh. A separate boot with one guest passed on the first scheduled run in about 17 seconds with no failed CloudStick units. These timings suggest resource contention. They do not establish the cause on a physical Pi. This local list does not confirm an upload to Filen.
+
+| Additional check | Result | Completed in UTC | Observation |
+| --- | --- | --- | --- |
+| Restart with one virtual Pi | passed | 2026-12-27T13:34:01Z | The scheduled archive inventory published a fresh report. The service list showed no failed CloudStick units. |
+| Interrupted SSH change with remote login already running | failed | 2026-12-27T13:31:09Z | The cleanup process returned an error while a service reload was pending. The original login process stayed up, but its next-start setting remained on at that point. |
+| Next boot after the SSH interruption | passed | 2026-12-27T13:36:59Z | On the next boot SSH remained inactive at inspection, Accounts stayed locked and the drive and setup records matched. After shutdown, the startup links and temporary SSH files were gone. The test does not establish when cleanup finished. |
+
+| Virtual Pi test | Completed in UTC |
+| --- | --- |
+| Fresh setup and 16 GiB selection | 2026-12-27T13:08:35Z |
+| Normal installation with SSH already running | 2026-12-27T13:19:34Z |
+| Interruption before completion | 2026-12-27T13:20:35Z |
+| Cleanup error after completion | 2026-12-27T13:20:09Z |
+| Normal restart and synthetic backup controls | 2026-12-27T13:28:38Z |
+| Restart after an interrupted installation | 2026-12-27T13:25:54Z |
+| Restart after a cleanup error | 2026-12-27T13:28:56Z |
+
+The virtual cards used the Preview 42.9 system files and the Pi kernel. QEMU emulated four Cortex-A53 cores and 512 MiB of memory using its Raspberry Pi 3 A+ model with a Zero 2 W device tree. Three guests started at once on the laptop. A separate boot ran alone. Real USB connections, card timing, Wi-Fi and power interruptions can behave differently.
+
+The kit passed 258 manifest checks. The offline image passed filesystem, package and ownership checks including 247 embedded product files and 302 image entries. The compressed image expanded to identical bytes. The local preview is unsigned. The independent review of the application remains pending. These checks identify the build and do not authenticate a release. The tests used emulated ARM hardware, a virtual USB controller and substitutes for online services. The test environment disabled printing and showed related CUPS warnings. The backup test used a local service that marked when it started. No physical Pi, live Filen transfer, signed upgrade, rollback or real power cut was tested.
+
+| Local artifact | SHA-256 |
+| --- | --- |
+| kit_manifest | `38e4024ce26a636c8a9eea4b53cbb83041339c4ad10bd295d054541411cc97d5` |
+| compressed_image | `b79763770754ba35e5ee7987d1d1ffa4dbc6feca977c6c9428045110d2e936b9` |
+| image | `bcdbd74f99e5066086ba17e91530f44ab3e321a8147917131e9d8ebc9c2f5f22` |
+| patch | `3e7267f6549794bff998c171a890c5534b76a0e719063f609939d77536a90b8d` |
+| first_boot_policy | `28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18` |
+| cloudstick-first-setup_0.7.0~rc42.9_arm64.deb | `c23f49e4eb84d2297f0f0713b7f2434c19d960315d51bd453c08bb08dc2b0797` |
+| cloudstick-updater_0.7.1~rc42.9_arm64.deb | `f9182e0571d6cc7e579678e4014bca33113dff2b8b4613932e1102945cd79ae1` |
+| cloudstick-link_0.7.1~rc42_all.deb | `ccd116ef7c32726a4dee801bfc94d826b55db73bac67bad3b0517a9921cb6db5` |
+| cloudstick-installer_0.7.1~rc42.9_all.deb | `d8eea5e8f012b346623a8bfdd5d74dd0ea68ad89a44e55406039cde7ef1e73cd` |
+| cloudstick-installer_0.6.0+candidate3.fresh8_all.deb | `c939bf243b01c720435b8ac56ec0ca599206fec45aad555aee880dc3b3d42575` |
+
+[Checks, commands and UTC completion times](PROJECT-STATUS.json) · [Known limits](KNOWN-ISSUES.md)
+
+The 42.8 review below describes the earlier build. Its findings guided the 42.9 tests.
 
 ## Preview 42.8 independent review
 
@@ -98,7 +153,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial. See [next steps](NEXT-STEPS.md).
+Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

@@ -1,5 +1,15 @@
 # Known issues and evidence gaps
 
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+**Hold physical testing and upgrades.** The [42.9 tests](PROJECT-STATUS.md#preview-429-test-record) passed for the four findings and the temporary SSH warning. The 42.8 findings below are historical.
+
+On an isolated copy with SSH already running and automatic startup off, we exercised the installed SSH startup code and recovery command in a test service. We interrupted the process after the change and before the final setup marker. The system reported that it needed to reload the settings. The recovery check refused to rely on them. SSH kept its process and the automatic startup setting stayed on at that point. On the next boot SSH remained inactive at inspection, Accounts stayed locked and the drive and setup records matched. After shutdown, the startup links and temporary SSH files were gone. The test does not establish when cleanup finished.
+
+The first local archive inventory failed during all three simultaneous restarts. The virtual Pi used for the cleanup test reported a timeout at about 46 seconds. The next scheduled run took about nine seconds and succeeded. The normal guest also recovered automatically. The interrupted guest shut down before the next refresh. A separate boot with one guest passed on the first scheduled run in about 17 seconds with no failed CloudStick units. These timings suggest resource contention. They do not establish the cause on a physical Pi. This local list does not confirm an upload to Filen. The tests used emulated ARM hardware, a virtual USB controller and substitutes for online services. The test environment disabled printing and showed related CUPS warnings. The backup test used a local service that marked when it started. No physical Pi, live Filen transfer, signed upgrade, rollback or real power cut was tested.
+
+Keep the working card intact. A spare image is a fresh installation and erases its destination. Signed upgrades and rollback require separate qualification.
+
 ## Preview 42.8 independent review · 2026-12-27T12:53:38Z
 
 **Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.**

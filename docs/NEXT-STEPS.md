@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+**Next decision** · Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial.
+
+When SSH starts out running with startup off, stop setup before the final marker and check the process and startup setting immediately and after a restart. Keep the service identity checks. Restoration after shutdown does not resolve the failure to restore the setting immediately. Repeat the same test with SSH initially stopped. Run individual boots before a separate timing stress test. Keep the [tested files](PROJECT-STATUS.md#preview-429-test-record) unchanged during review.
+
+**Suggested request** · Fix the additional SSH recovery issue and test both SSH starting states on the virtual Pi. Keep the working card and live accounts unchanged.
+
+Earlier requests to fix the four issues and the temporary warning are complete for the local candidate. No physical trial or software release is approved.
+
 ## Preview 42.8 independent review · 2026-12-27T12:53:38Z
 
 **Next decision** · Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial.
