@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Development preview.** Preview 42.8 is a local test build. The virtual Pi tests covered installation and recovery. They did not send any files to Filen. There is no 42.8 download or signed upgrade here. Keep your working card and a separate backup. Writing a fresh image erases the destination card.
+> **Hold upgrades and unattended use.** The [independent review](docs/PROJECT-STATUS.md#preview-428-independent-review) found four issues in Preview 42.8, including a backup that can restart after a pause. This is a local test build. The virtual Pi tests covered installation and recovery. They did not send any files to Filen. There is no 42.8 download or signed upgrade here. Keep your working card and a separate backup. Writing a fresh image erases the destination card.
 
 ## Start here
 
@@ -19,11 +19,11 @@
 
 ## What changed in Preview 42.8
 
-The latest tests focused on what happens when setup stops early.
+The earlier virtual tests checked interrupted setup. The subsequent review found remaining problems.
 
-- **Remote login.** If setup stops while turning on SSH, CloudStick tries to restore the previous setting. It warns you if it cannot confirm recovery.
-- **On the laptop.** Manager checks the current installation records before offering **Continue**.
-- **On the Pi.** Setup distinguishes a stopped installation from one still working. **Accounts** stays locked until the completion checks pass.
+- **Remote login.** If setup stops while turning on SSH, CloudStick tries to restore the previous setting. Check Setup if recovery is uncertain. Home can miss the warning when preferences fail.
+- **On the laptop.** Manager checks installation records. A failed connection can leave an earlier success visible. Run full diagnostics again before relying on **Continue**.
+- **On the Pi.** Setup distinguishes a stopped installation from one still working. A cleanup error can leave Guardian off after the completion checks pass.
 
 If setup stops, keep the card intact and record the message you see. Check [the current test results and limits](docs/PROJECT-STATUS.md) before retrying. The development report cannot tell you whether your own Pi is healthy.
 

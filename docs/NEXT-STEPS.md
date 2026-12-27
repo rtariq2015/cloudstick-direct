@@ -1,5 +1,18 @@
 # Next steps and priorities
 
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+**Next decision** · Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial.
+
+1. Protect an accepted pause during update recovery. Verify both the paused and normally running cases.
+2. Preserve Guardian after setup has recorded success. Verify service cleanup now and after a restart, including the case where SSH was already running.
+3. Clear stale laptop results after failed checks, keep real SSH warnings visible on Home and check that successful setup does not briefly report a failure.
+4. Repeat the [review cases](PROJECT-STATUS.md#preview-428-independent-review) and fresh virtual installation on matching artifacts. Keep signed upgrade, rollback and hardware qualification separate.
+
+**Suggested request** · Fix the four Preview 42.8 review findings, correct the temporary SSH warning and test the next preview on the virtual Pi. Leave the working card and live accounts unchanged.
+
+The earlier request to run the independent review has been completed.
+
 ## Preview 42.8 · 2026-12-27T12:36:56Z
 
 **Next decision for the owner** · Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks.

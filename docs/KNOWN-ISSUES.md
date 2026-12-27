@@ -1,5 +1,20 @@
 # Known issues and evidence gaps
 
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+**Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.**
+
+| Priority | Area | What can happen | Required check |
+| --- | --- | --- | --- |
+| High | Filen pause | Update recovery can request a restart after the user has paused backup. | Keep the latest user choice through an update, its cancellation and a restart. A paused backup must stay stopped. |
+| Medium | Guardian | A final cleanup error can disable the Guardian timer even though setup has recorded success. | Keep the timer consistent with the saved result. Repeat cleanup and check Guardian after restart. |
+| Medium | Laptop Manager | A failed connection or monitoring check can leave Continue available from an earlier success. | Require a fresh successful installation check after a connection failure. |
+| Medium | Pi Home | Home can hide the SSH recovery warning if preferences are unfinished or unreadable. | Show the warning even when preferences cannot load. Check the setup panel and Home together. |
+
+A separate usability check caught a brief false alarm. During successful setup both displays can report that SSH recovery is uncertain while cleanup is still running. Accounts stayed locked. The Pi cleared the warning on the next refresh. Keep a genuine recovery warning visible if cleanup fails.
+
+See the [review evidence](PROJECT-STATUS.md#preview-428-independent-review). The earlier drive readiness delay still has no confirmed cause. The review did not establish physical backup integrity or qualify updates.
+
 ## Preview 42.8 · 2026-12-27T12:36:56Z
 
 The three Preview 42.7 findings have local corrections and passed the [virtual checks](PROJECT-STATUS.md#preview-428-test-record). Independent security and data integrity review of 42.8 remains open.

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T12:36:56Z",
+  "updated_at": "2026-12-27T12:53:38Z",
   "development": {
-    "milestone": "Preview 42.8 passed fresh setup and interruption recovery on the virtual Pi",
-    "overall_status": "Three fixes tested locally. Independent review of this unsigned build is next. Hardware testing, upgrades and unattended use remain on hold.",
+    "milestone": "Preview 42.8 independent security and data integrity review complete",
+    "overall_status": "Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.",
     "source_version": {
-      "git_sha": "65eff17e05e1e4c3d65305f57f61457ec2088e90",
-      "sha_semantics": "Documentation baseline. PR 12 tracks the Manager branch separately. The local preview has its own checksums.",
+      "git_sha": "55a0f1a639dbf15562b39364586c59bc056b8369",
+      "sha_semantics": "Last verified documentation commit. The local application is identified by the separate kit and image checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
       "deployed_equivalence": "The preview was tested offline. The installed version and current health of any physical device are unknown.",
@@ -23,17 +23,29 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T12:29:24Z",
+        "verified_at": "2026-12-27T12:50:28Z",
         "scope": "Manager development draft. The 42.8 changes are local."
+      },
+      {
+        "number": 13,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/13",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-project-guide",
+        "verified_head_sha": "55a0f1a639dbf15562b39364586c59bc056b8369",
+        "verified_at": "2026-12-27T12:50:28Z",
+        "scope": "Reviewed project guide before this reporting update. No application changes."
       }
     ],
     "active_tasks": [
-      "Independent review of the local Preview 42.8 build is pending"
+      "Awaiting owner decision on corrections"
     ],
     "completed_work": [
-      "Recovered unfinished SSH changes in the tested cases",
-      "Checked laptop and Pi setup decisions against account access",
-      "Ran normal and interrupted virtual installations and restarts"
+      "Verified the kit and image",
+      "Reviewed the packaged implementation independently",
+      "Reproduced four findings in isolation"
     ],
     "component_status": [
       {
@@ -113,9 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Review the tested artifacts",
-      "Obtain separate approval before any spare-card trial",
-      "Qualify signed upgrades and recovery separately"
+      "Protect a user pause and preserve Guardian",
+      "Refresh the laptop and Home status checks",
+      "Verify a corrected build and review it before moving forward"
     ],
     "new_audit_findings": [
       {
@@ -153,21 +165,18 @@
     },
     "automated_tests": [
       {
-        "scope": "Preview 42.8 application tests including the Qt journey",
+        "scope": "Review suites with corrected fixture",
+        "total": 227,
+        "passed": 226,
+        "skipped": 1,
+        "failed": 0
+      },
+      {
+        "scope": "Earlier build, overlapping coverage",
         "total": 497,
         "passed": 496,
-        "failed": 0,
-        "skipped": 1
-      },
-      {
-        "scope": "Separate tooling checks",
-        "passed": 15,
-        "skipped": 1
-      },
-      {
-        "scope": "Shell tests",
-        "passed": 23,
-        "skipped": 0
+        "skipped": 1,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -773,32 +782,39 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent 42.7 review, kit digest",
-        "reviewed_sha": "8625d919ccd27e861fee174b1bc45aea7785cf001867ed471f87940f397d3b80",
-        "result": "Three findings informed the current fixes"
+        "reviewer": "Independent 42.8 review, kit manifest SHA-256",
+        "reviewed_sha": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
+        "result": "One high and three medium findings confirmed in simulation"
       },
       {
-        "reviewer": "CodeRabbit and Pullfrog, Manager draft",
+        "reviewer": "Manager draft",
         "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "result": "CodeRabbit skipped the draft. No Pullfrog run, workflow or formal review was reported for its current commit. No product approval for 42.8."
+        "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+      },
+      {
+        "reviewer": "Earlier documentation draft",
+        "reviewed_sha": "55a0f1a639dbf15562b39364586c59bc056b8369",
+        "result": "Prior guide review covered documentation only. CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
       }
     ],
     "defects_and_blockers": [
-      "Independent review pending",
-      "First readiness check stopped once before passing on the same boot",
-      "No signed upgrade or rollback qualification",
-      "Files can still change during a USB write"
+      "Update recovery can request a restart after the user has paused backup",
+      "A final cleanup error can disable the Guardian timer even though setup has recorded success",
+      "A failed connection or monitoring check can leave Continue available from an earlier success",
+      "Home can hide the SSH recovery warning if preferences are unfinished or unreadable",
+      "Temporary SSH warning during cleanup",
+      "Signed upgrade and rollback unverified"
     ],
     "required_owner_approvals": [
-      "Owner decision on the independent product review",
-      "Separate approval for merge or physical actions"
+      "Local corrections and virtual tests",
+      "Separate permission for a physical trial or a merge"
     ],
-    "next_action": "Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.8 using the local kit and image. Leave the physical Pi and cloud accounts unchanged.",
+    "next_action": "Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial.",
+    "suggested_owner_prompt": "Fix the four Preview 42.8 review findings, correct the temporary SSH warning and test the next preview on the virtual Pi. Leave the working card and live accounts unchanged.",
     "pi_modified": false,
-    "pi_activity": "Only disposable virtual cards were used for this work.",
-    "record_semantics": "Use the dated summary and preview_42_8 for this work. Previous issue counts, component observations, refreshes and approvals below retain their historical scope. Pull request 12 tracks the code draft. This reporting change has separate Git history.",
-    "attempt_budget_state": "One repeat of the first readiness check passed. One image correction followed the SSH socket finding. Fresh virtual tests covered the corrected image. Earlier limits and decisions still apply.",
+    "pi_activity": "Offline review and simulations only. No current device health check.",
+    "record_semantics": "The newest review takes precedence over the earlier virtual build result. Earlier test counts overlap. Development evidence does not establish device health. The two draft branches serve different purposes.",
+    "attempt_budget_state": "The independent review completed once. One storage case passed after its core fixture was corrected. Existing limits and earlier receipts remain in force.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1229,6 +1245,23 @@
         "updated_at": "2026-12-08T22:32:22.322695Z",
         "record": "https://github.com/rtariq2015/cloudstick-direct/blob/65eff17e05e1e4c3d65305f57f61457ec2088e90/docs/PROJECT-STATUS.json",
         "scope": "Previous main report, including its original validation results, historical reviews, approvals and closed pull requests."
+      },
+      "at_preview_42_8_build": {
+        "reviews": [
+          {
+            "reviewer": "Independent 42.7 review, kit digest",
+            "reviewed_sha": "8625d919ccd27e861fee174b1bc45aea7785cf001867ed471f87940f397d3b80",
+            "result": "Three findings informed the current fixes"
+          },
+          {
+            "reviewer": "CodeRabbit and Pullfrog, Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog run, workflow or formal review was reported for its current commit. No product approval for 42.8."
+          }
+        ],
+        "attempt_budget_state": "One repeat of the first readiness check passed. One image correction followed the SSH socket finding. Fresh virtual tests covered the corrected image. Earlier limits and decisions still apply.",
+        "overall_status": "Three fixes tested locally. Independent review of this unsigned build is next. Hardware testing, upgrades and unattended use remain on hold.",
+        "updated_at": "2026-12-27T12:36:56Z"
       }
     },
     "live_website_deployment": {
@@ -2333,9 +2366,68 @@
       },
       "limits": "Offline ARM emulation with a virtual USB controller, synthetic files and substitutes for online dependencies. No physical Pi, cloud transfer, signed upgrade, rollback or real power cut was tested.",
       "next": "Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks.",
-      "review_status": "No independent approval of the Preview 42.8 product.",
+      "review_status": "Reviewed with four confirmed findings. Hold upgrades and unattended use.",
       "record": "docs/PROJECT-STATUS.md#preview-428-test-record",
-      "documentation_baseline": "65eff17e05e1e4c3d65305f57f61457ec2088e90"
+      "documentation_baseline": "65eff17e05e1e4c3d65305f57f61457ec2088e90",
+      "review": {
+        "reported_at": "2026-12-27T12:53:38Z",
+        "source_read_completed_utc": "2026-12-27T12:47:07Z",
+        "verification_completed_utc": "2026-12-27T12:51:40Z",
+        "reviewed_kit_sha256": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
+        "image_sha256": "8959dc4b7ca7f0899d5dfb2cb0452153014c3bc7352fbb6b98c20842557144eb",
+        "report": "docs/PROJECT-STATUS.md#preview-428-independent-review",
+        "counts": {
+          "high": 1,
+          "medium": 3
+        },
+        "findings": [
+          {
+            "severity": "High",
+            "area": "Filen pause",
+            "impact": "Update recovery can request a restart after the user has paused backup.",
+            "acceptance": "Keep the latest user choice through an update, its cancellation and a restart. A paused backup must stay stopped."
+          },
+          {
+            "severity": "Medium",
+            "area": "Guardian",
+            "impact": "A final cleanup error can disable the Guardian timer even though setup has recorded success.",
+            "acceptance": "Keep the timer consistent with the saved result. Repeat cleanup and check Guardian after restart."
+          },
+          {
+            "severity": "Medium",
+            "area": "Laptop Manager",
+            "impact": "A failed connection or monitoring check can leave Continue available from an earlier success.",
+            "acceptance": "Require a fresh successful installation check after a connection failure."
+          },
+          {
+            "severity": "Medium",
+            "area": "Pi Home",
+            "impact": "Home can hide the SSH recovery warning if preferences are unfinished or unreadable.",
+            "acceptance": "Show the warning even when preferences cannot load. Check the setup panel and Home together."
+          }
+        ],
+        "additional_observation": "A separate usability check caught a brief false alarm. During successful setup both displays can report that SSH recovery is uncertain while cleanup is still running. Accounts stayed locked. The Pi cleared the warning on the next refresh. Keep a genuine recovery warning visible if cleanup fails.",
+        "scope": "The reviewer inspected the packaged code read-only. The coordinator reproduced all four findings with synthetic data and simulated services. No real upload, device connection, power cut, signed upgrade or physical recovery was attempted.",
+        "decisions": {
+          "spare": "Conditional diagnostic trial only, not authorized",
+          "existing_card": "Hold",
+          "unattended": "Hold"
+        },
+        "tests": {
+          "scope": "Review suites with corrected fixture",
+          "total": 227,
+          "passed": 226,
+          "skipped": 1,
+          "failed": 0
+        },
+        "suite_completed_utc": {
+          "backup": "2026-12-27T12:44:55Z",
+          "updater": "2026-12-27T12:44:48Z",
+          "sd_first_run": "2026-12-27T12:45:11Z",
+          "sd_corrected_case": "2026-12-27T12:45:47Z"
+        },
+        "limits": "Earlier virtual runs were inspected as build evidence. No physical power loss, live Filen transfer or signed rollback tested."
+      }
     }
   },
   "operational_health": {

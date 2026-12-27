@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+[Independent review](PROJECT-STATUS.md#preview-428-independent-review) completed. All four findings were reproduced with simulated services. The review covered 227 standard cases. 226 passed, including the corrected test fixture, and one administrator-only case was skipped. Additional failure simulations reproduced the findings. The earlier 496 application passes and seven virtual stages are separate build evidence. Do not add these counts together.
+
+Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet. No application, physical device or cloud account changed during this review.
+
 ## Preview 42.8 · 2026-12-27T12:36:56Z
 
 The fresh image preserves both SSH settings at first boot. The local installer now records unfinished SSH changes for recovery. Manager and the Pi check the current installation records before allowing Accounts. The desktop loads that check while the setup files are still available.

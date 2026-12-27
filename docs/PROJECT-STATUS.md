@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T12:36:56Z (UTC). **Milestone:** Preview 42.8 passed fresh setup and interruption recovery on the virtual Pi.
-**Overall status:** Three fixes tested locally. Independent review of this unsigned build is next. Hardware testing, upgrades and unattended use remain on hold.
+**Updated:** 2026-12-27T12:53:38Z (UTC). **Milestone:** Preview 42.8 independent security and data integrity review complete.
+**Overall status:** Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `65eff17e05e1e4c3d65305f57f61457ec2088e90` — Documentation baseline. PR 12 tracks the Manager branch separately. The local preview has its own checksums. |
-| Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main |
-| Active tasks | Independent review of the local Preview 42.8 build is pending |
-| Completed tasks | Recovered unfinished SSH changes in the tested cases; Checked laptop and Pi setup decisions against account access; Ran normal and interrupted virtual installations and restarts |
-| Remaining tasks | Review the tested artifacts; Obtain separate approval before any spare-card trial; Qualify signed upgrades and recovery separately |
+| Latest verified project commit | `55a0f1a639dbf15562b39364586c59bc056b8369` — Last verified documentation commit. The local application is identified by the separate kit and image checksums. |
+| Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
+| Active tasks | Awaiting owner decision on corrections |
+| Completed tasks | Verified the kit and image; Reviewed the packaged implementation independently; Reproduced four findings in isolation |
+| Remaining tasks | Protect a user pause and preserve Guardian; Refresh the laptop and Home status checks; Verify a corrected build and review it before moving forward |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Preview 42.8 application tests including the Qt journey: 496 passed / 1 skipped; Separate tooling checks: 15 passed / 1 skipped; Shell tests: 23 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent 42.7 review, kit digest (8625d91): Three findings informed the current fixes; CodeRabbit and Pullfrog, Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog run, workflow or formal review was reported for its current commit. No product approval for 42.8. |
-| Outstanding defects and blockers | Independent review pending; First readiness check stopped once before passing on the same boot; No signed upgrade or rollback qualification; Files can still change during a USB write |
-| Raspberry Pi modified? | **No** — Only disposable virtual cards were used for this work. |
-| Required owner approvals | Owner decision on the independent product review; Separate approval for merge or physical actions |
-| Exact recommended next action | Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.8 using the local kit and image. Leave the physical Pi and cloud accounts unchanged. |
-| Attempt budgets | One repeat of the first readiness check passed. One image correction followed the SSH socket finding. Fresh virtual tests covered the corrected image. Earlier limits and decisions still apply. |
+| Automated test results | Review suites with corrected fixture: 226 passed / 1 skipped; Earlier build, overlapping coverage: 496 passed / 1 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent 42.8 review, kit manifest SHA-256 (49e4d49): One high and three medium findings confirmed in simulation; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog run or formal approval reported; Earlier documentation draft (55a0f1a): Prior guide review covered documentation only. CodeRabbit skipped the draft. No Pullfrog run or formal approval reported |
+| Outstanding defects and blockers | Update recovery can request a restart after the user has paused backup; A final cleanup error can disable the Guardian timer even though setup has recorded success; A failed connection or monitoring check can leave Continue available from an earlier success; Home can hide the SSH recovery warning if preferences are unfinished or unreadable; Temporary SSH warning during cleanup; Signed upgrade and rollback unverified |
+| Raspberry Pi modified? | **No** — Offline review and simulations only. No current device health check. |
+| Required owner approvals | Local corrections and virtual tests; Separate permission for a physical trial or a merge |
+| Exact recommended next action | Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial. |
+| Suggested owner prompt | Fix the four Preview 42.8 review findings, correct the temporary SSH warning and test the next preview on the virtual Pi. Leave the working card and live accounts unchanged. |
+| Attempt budgets | The independent review completed once. One storage case passed after its core fixture was corrected. Existing limits and earlier receipts remain in force. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,27 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.8 independent review
+
+| Priority | Area | What can happen | Required check |
+| --- | --- | --- | --- |
+| High | Filen pause | Update recovery can request a restart after the user has paused backup. | Keep the latest user choice through an update, its cancellation and a restart. A paused backup must stay stopped. |
+| Medium | Guardian | A final cleanup error can disable the Guardian timer even though setup has recorded success. | Keep the timer consistent with the saved result. Repeat cleanup and check Guardian after restart. |
+| Medium | Laptop Manager | A failed connection or monitoring check can leave Continue available from an earlier success. | Require a fresh successful installation check after a connection failure. |
+| Medium | Pi Home | Home can hide the SSH recovery warning if preferences are unfinished or unreadable. | Show the warning even when preferences cannot load. Check the setup panel and Home together. |
+
+The reviewer inspected the packaged code read-only. The coordinator reproduced all four findings with synthetic data and simulated services. No real upload, device connection, power cut, signed upgrade or physical recovery was attempted.
+
+**What passed** · All 258 kit files matched the manifest. Five packages, the compressed and expanded image, 247 embedded product files and the permissions on 302 image entries checked out. The review used local checksums, read-only filesystem inspection and isolated Python, Qt and GTK checks.
+
+The review covered 227 standard cases. 226 passed, including the corrected test fixture, and one administrator-only case was skipped. Additional failure simulations reproduced the findings. The earlier 496 application passes and seven virtual stages are separate build evidence. Do not add these counts together. The review suites covered 71 backup, 46 updater and 110 installation cases. One case first used helper files instead of the required core files. It passed after all 30 fixture files were compared with the packaged core.
+
+A separate usability check caught a brief false alarm. During successful setup both displays can report that SSH recovery is uncertain while cleanup is still running. Accounts stayed locked. The Pi cleared the warning on the next refresh. Keep a genuine recovery warning visible if cleanup fails.
+
+A supervised test is suitable only for gathering evidence on a spare card with synthetic files, a local screen, an isolated network and updates off. Stop if a recovery warning appears. Keep the working card untouched. Separate owner approval is required.
+
+The reviewer checked the local kit at 2026-12-27T12:47:07Z. See [build identities](#preview-428-test-record) and [review details and times](PROJECT-STATUS.json). The test record below predates the independent review.
 
 ## Preview 42.8 test record
 
@@ -77,7 +98,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks. See [next steps](NEXT-STEPS.md).
+Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
