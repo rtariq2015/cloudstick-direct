@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Do not install Preview 42.9.** The five targeted checks passed, but an [additional virtual Pi test](docs/PROJECT-STATUS.md#preview-429-test-record) found an SSH recovery issue. This page has no signed upgrade or software download. Keep your working card and a separate backup. Hold upgrades and unattended use. Writing a fresh image erases the destination card.
+> **Do not install Preview 42.10 yet.** The remote login repair passed the [virtual Pi tests](docs/PROJECT-STATUS.md#preview-4210-test-record). Independent review and real hardware tests are still pending. Keep your working card and a separate backup. A fresh image erases the card you write it to. This page has no signed upgrade or software download.
 
 ## Start here
 
@@ -17,20 +17,19 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.9
+## What changed in Preview 42.10
 
-If remote login was already running and setup stops just before completion, its automatic startup setting can stay on until recovery. We are holding physical testing.
+If setup suddenly stops, CloudStick should leave remote login the way it found it. In our virtual tests, an existing SSH server stayed running. A server started by the installer stopped. Both returned to their original startup setting.
 
-- A pause takes priority over an older backup setting during update recovery.
-- Guardian stays scheduled when final cleanup fails after a successful installation.
-- If a laptop check fails, run diagnostics again to unlock **Continue**.
-- Home shows remote login warnings even if it cannot read your preferences. The last setup step stays visible during normal cleanup.
+- We repeated the interruption with remote login on and off, then checked each case again after a restart.
+- We compared the entire test drive before and after seven restarts. All seven copies matched.
+- All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
 
-If setup stops, keep the card intact and record the message you see. Check [the current test results and limits](docs/PROJECT-STATUS.md) before retrying. The development report cannot tell you whether your own Pi is healthy.
+If setup stops, leave your card intact and record the message you see. [The test report](docs/PROJECT-STATUS.md#preview-4210-test-record) describes the virtual lab. It cannot tell you whether your own Pi is healthy.
 
 ## How files are intended to move
 
-This diagram describes the design. Preview 42.9 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+This diagram describes the design. Preview 42.10 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
 
 ```mermaid
 flowchart LR
@@ -43,7 +42,7 @@ flowchart LR
 
 ## Intended use on a configured Pi
 
-These steps describe the usual workflow on a working installation. Preview 42.9 still needs separate testing on real equipment and with a live account.
+These steps describe the usual workflow on a working installation. Preview 42.10 still needs separate testing on real equipment and with a live account.
 
 1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
 2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.

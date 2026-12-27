@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.10 · 2026-12-27T14:57:30Z
+
+**Next decision** · Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.
+
+Review the [tested files](PROJECT-STATUS.md#preview-4210-test-record) by checksum. Check recovery with remote login on and off, changed service settings, locked Accounts, startup timing and the seven drive comparisons. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.10. Check SSH recovery, virtual Pi results, startup timing and storage preservation. Keep the physical Pi and accounts unchanged.
+
+Keep the working card intact. Hold physical installs and upgrades until review and separate approval. A signed upgrade and a recovery test require separate qualification.
+
 ## Preview 42.9 · 2026-12-27T13:37:56Z
 
 **Next decision** · Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial.

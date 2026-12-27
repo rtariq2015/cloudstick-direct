@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T13:37:56Z",
+  "updated_at": "2026-12-27T14:57:30Z",
   "development": {
-    "milestone": "Preview 42.9 local build and virtual Pi tests",
-    "overall_status": "The four reported issues and the temporary SSH warning passed their targeted checks. An additional test failed because the SSH startup setting stayed on after an interruption. A later check found it off again. Keep Preview 42.9 off physical cards and hold upgrades.",
+    "milestone": "Preview 42.10 SSH recovery and virtual Pi tests",
+    "overall_status": "Preview 42.10 restored the original remote login settings immediately after both simulated interruptions and kept them through restart. All nine individual virtual Pi stages passed. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. Keep the working card intact. Hold physical installs and upgrades until review and separate approval.",
     "source_version": {
-      "git_sha": "fe2b30f24949f4b294978e78bd6c4d5351f49aa6",
+      "git_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
       "sha_semantics": "Last verified documentation commit. The local application is identified by the separate kit and image checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,8 +23,8 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T13:24:23Z",
-        "scope": "Manager draft. The 42.9 application changes remain local."
+        "verified_at": "2026-12-27T14:57:21Z",
+        "scope": "Manager draft. The 42.10 application changes remain local."
       },
       {
         "number": 13,
@@ -34,20 +34,19 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "fe2b30f24949f4b294978e78bd6c4d5351f49aa6",
-        "verified_at": "2026-12-27T13:24:23Z",
+        "verified_head_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
+        "verified_at": "2026-12-27T14:57:21Z",
         "scope": "Project guide before this status update. Documentation only."
       }
     ],
     "active_tasks": [
-      "Awaiting owner decision on the additional SSH recovery issue"
+      "Awaiting the owner’s decision on an independent review of the local build"
     ],
     "completed_work": [
-      "Added a repeatable startup and interruption checklist",
-      "Protected a backup pause during update recovery",
-      "Kept Guardian active after setup cleanup errors",
-      "Corrected Continue and remote login messages",
-      "Tested the local build on three installation paths and two additional virtual copies"
+      "Reproduced the earlier failure on an isolated 42.9 installation",
+      "Restored the previous SSH startup setting on interruption",
+      "Tested both initial SSH states immediately and after reboot",
+      "Verified the virtual machine profile and seven full drive comparisons"
     ],
     "component_status": [
       {
@@ -127,10 +126,10 @@
       }
     ],
     "remaining_work": [
-      "Restore the original startup choice after an interrupted setup",
-      "Independently review the corrected build",
+      "Review the exact local files",
+      "Check startup timing on the target during an approved trial",
       "Qualify signed upgrades and rollback separately",
-      "Seek separate approval before any hardware test"
+      "Obtain approval before physical or live account testing"
     ],
     "new_audit_findings": [
       {
@@ -168,25 +167,32 @@
     },
     "automated_tests": [
       {
-        "scope": "Preview 42.9 application suites",
-        "total": 506,
-        "passed": 505,
+        "scope": "Preview 42.10 application suites",
+        "total": 517,
+        "passed": 516,
         "skipped": 1,
         "failed": 0
       },
       {
-        "scope": "Core virtual Pi checks including two resumed checks",
-        "total": 7,
-        "passed": 7,
+        "scope": "Individual virtual Pi stages",
+        "total": 9,
+        "passed": 9,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Additional virtual Pi checks (1 failed during SSH recovery)",
+        "scope": "Simultaneous inventory checks (3 initial timeouts, all recovered)",
         "total": 3,
-        "passed": 2,
+        "passed": 0,
         "skipped": 0,
-        "failed": 1
+        "failed": 3
+      },
+      {
+        "scope": "Virtual Pi helper tests",
+        "total": 10,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0
       },
       {
         "scope": "Tooling tests",
@@ -806,14 +812,14 @@
     },
     "reviews": [
       {
-        "reviewer": "42.9 kit manifest SHA-256",
-        "reviewed_sha": "38e4024ce26a636c8a9eea4b53cbb83041339c4ad10bd295d054541411cc97d5",
+        "reviewer": "42.10 kit manifest SHA-256",
+        "reviewed_sha": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
         "result": "Independent review pending for the local kit and image"
       },
       {
         "reviewer": "Independent 42.8 review, kit manifest SHA-256",
         "reviewed_sha": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
-        "result": "Four findings reproduced on 42.8. The new candidate needs a separate review."
+        "result": "Historical findings only. This review does not cover 42.10."
       },
       {
         "reviewer": "Manager draft",
@@ -822,28 +828,26 @@
       },
       {
         "reviewer": "Documentation draft before this update",
-        "reviewed_sha": "fe2b30f24949f4b294978e78bd6c4d5351f49aa6",
+        "reviewed_sha": "91aa27539991659ea9953e77c1698bfcac0e5d8b",
         "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
       }
     ],
     "defects_and_blockers": [
-      "An interrupted setup can leave automatic SSH startup enabled until recovery",
-      "Local archive inventory failed on simultaneous starts and needs timing checks",
-      "Independent review of the next corrected build pending",
+      "The local inventory needed a retry during simultaneous restarts",
+      "Independent review of 42.10 pending",
       "Signed upgrade and rollback unverified",
-      "Physical recovery and end-to-end cloud backup unverified on this candidate"
+      "Physical recovery, USB and live backup unverified on this build"
     ],
     "required_owner_approvals": [
-      "Additional SSH recovery correction and local retest",
-      "Independent review of the corrected build",
-      "Separate approval for live tests, publication of software or merge"
+      "Independent review of Preview 42.10",
+      "Separate approval for live tests, software publication or merge"
     ],
-    "next_action": "Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial.",
-    "suggested_owner_prompt": "Fix the additional SSH recovery issue and test both SSH starting states on the virtual Pi. Keep the working card and live accounts unchanged.",
+    "next_action": "Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.",
+    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.10. Check SSH recovery, virtual Pi results, startup timing and storage preservation. Keep the physical Pi and accounts unchanged.",
     "pi_modified": false,
     "pi_activity": "Isolated ARM emulation and synthetic data only. No current physical health check.",
-    "record_semantics": "The 42.9 build record supersedes the earlier action request. The 42.8 review is historical and does not approve 42.9. Device health remains separate.",
-    "attempt_budget_state": "The owner authorized the four fixes, the temporary warning correction and local testing. Earlier receipts and attempt limits remain unchanged.",
+    "record_semantics": "Preview 42.10 supersedes the request to fix the 42.9 SSH issue. Historical results are retained. Virtual results say nothing about current device health.",
+    "attempt_budget_state": "Owner approved the local SSH repair, virtual Pi improvements and retest. The failed startup archive preparation and correction remain recorded. Earlier attempt limits are unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -1337,6 +1341,77 @@
           "Signed upgrade and rollback unverified"
         ],
         "updated_at": "2026-12-27T12:53:38Z"
+      },
+      "at_preview_42_9": {
+        "reviews": [
+          {
+            "reviewer": "42.9 kit manifest SHA-256",
+            "reviewed_sha": "38e4024ce26a636c8a9eea4b53cbb83041339c4ad10bd295d054541411cc97d5",
+            "result": "Independent review pending for the local kit and image"
+          },
+          {
+            "reviewer": "Independent 42.8 review, kit manifest SHA-256",
+            "reviewed_sha": "49e4d49e063211dbb117f043fe35ce2c33296895026a2cc7024765226ef7ce75",
+            "result": "Four findings reproduced on 42.8. The new candidate needs a separate review."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+          },
+          {
+            "reviewer": "Documentation draft before this update",
+            "reviewed_sha": "fe2b30f24949f4b294978e78bd6c4d5351f49aa6",
+            "result": "CodeRabbit skipped the draft. No Pullfrog run or formal approval reported"
+          }
+        ],
+        "attempt_budget_state": "The owner authorized the four fixes, the temporary warning correction and local testing. Earlier receipts and attempt limits remain unchanged.",
+        "overall_status": "The four reported issues and the temporary SSH warning passed their targeted checks. An additional test failed because the SSH startup setting stayed on after an interruption. A later check found it off again. Keep Preview 42.9 off physical cards and hold upgrades.",
+        "automated_tests": [
+          {
+            "scope": "Preview 42.9 application suites",
+            "total": 506,
+            "passed": 505,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Core virtual Pi checks including two resumed checks",
+            "total": 7,
+            "passed": 7,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Additional virtual Pi checks (1 failed during SSH recovery)",
+            "total": 3,
+            "passed": 2,
+            "skipped": 0,
+            "failed": 1
+          },
+          {
+            "scope": "Tooling tests",
+            "total": 16,
+            "passed": 15,
+            "skipped": 1,
+            "failed": 0
+          },
+          {
+            "scope": "Shell tests",
+            "total": 23,
+            "passed": 23,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "An interrupted setup can leave automatic SSH startup enabled until recovery",
+          "Local archive inventory failed on simultaneous starts and needs timing checks",
+          "Independent review of the next corrected build pending",
+          "Signed upgrade and rollback unverified",
+          "Physical recovery and end-to-end cloud backup unverified on this candidate"
+        ],
+        "updated_at": "2026-12-27T13:37:56Z"
       }
     },
     "live_website_deployment": {
@@ -2695,6 +2770,201 @@
       "virtual_profile": "The virtual cards used the Preview 42.9 system files and the Pi kernel. QEMU emulated four Cortex-A53 cores and 512 MiB of memory using its Raspberry Pi 3 A+ model with a Zero 2 W device tree. Three guests started at once on the laptop. A separate boot ran alone. Real USB connections, card timing, Wi-Fi and power interruptions can behave differently.",
       "additional_finding": "On an isolated copy with SSH already running and automatic startup off, we exercised the installed SSH startup code and recovery command in a test service. We interrupted the process after the change and before the final setup marker. The system reported that it needed to reload the settings. The recovery check refused to rely on them. SSH kept its process and the automatic startup setting stayed on at that point. On the next boot SSH remained inactive at inspection, Accounts stayed locked and the drive and setup records matched. After shutdown, the startup links and temporary SSH files were gone. The test does not establish when cleanup finished.",
       "archive_inventory": "The first local archive inventory failed during all three simultaneous restarts. The virtual Pi used for the cleanup test reported a timeout at about 46 seconds. The next scheduled run took about nine seconds and succeeded. The normal guest also recovered automatically. The interrupted guest shut down before the next refresh. A separate boot with one guest passed on the first scheduled run in about 17 seconds with no failed CloudStick units. These timings suggest resource contention. They do not establish the cause on a physical Pi. This local list does not confirm an upload to Filen."
+    },
+    "preview_42_10": {
+      "suites": {
+        "Pi desktop": {
+          "total": 183,
+          "passed": 183,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:55:34Z"
+        },
+        "Card": {
+          "total": 17,
+          "passed": 17,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:55:35Z"
+        },
+        "Backup": {
+          "total": 82,
+          "passed": 82,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:56:38Z"
+        },
+        "Graphical backup": {
+          "total": 29,
+          "passed": 29,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:57:07Z"
+        },
+        "SD setup": {
+          "total": 123,
+          "passed": 122,
+          "skipped": 1,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:57:06Z"
+        },
+        "Manager diagnostics": {
+          "total": 16,
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:57:08Z"
+        },
+        "Qt journey": {
+          "total": 17,
+          "passed": 17,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:55:45Z"
+        },
+        "Updater": {
+          "total": 50,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0,
+          "completed_utc": "2026-12-27T13:57:10Z"
+        }
+      },
+      "additional_check_times_utc": {
+        "guardian": "2026-12-27T13:57:12Z",
+        "persistence": "2026-12-27T14:00:01Z",
+        "manager": "2026-12-27T13:57:11Z",
+        "headline-check": "2026-12-27T13:57:12Z",
+        "pause": "2026-12-27T13:57:12Z",
+        "refresh": "2026-12-27T13:57:13Z",
+        "transitions": "2026-12-27T13:57:12Z",
+        "desktop-parity": "2026-12-27T13:57:15Z",
+        "checklist": "2026-12-27T13:57:14Z",
+        "late-check": "2026-12-27T13:57:16Z",
+        "storage-check": "2026-12-27T13:57:16Z",
+        "gtk-parity": "2026-12-27T13:57:17Z",
+        "stages": "2026-12-27T13:55:46Z",
+        "properties": "2026-12-27T13:57:48Z",
+        "preset": "2026-12-27T13:57:06Z",
+        "shellcheck": "2026-12-27T13:57:50Z",
+        "bats": "2026-12-27T13:57:53Z",
+        "lint": "2026-12-27T13:57:09Z",
+        "offline_layouts": "2026-12-27T13:57:50Z",
+        "permissions": "2026-12-27T14:00:22Z",
+        "image": "2026-12-27T14:00:18Z",
+        "kit": "2026-12-27T14:00:21Z",
+        "lab-tests": "2026-12-27T14:55:19Z",
+        "vm-shell": "2026-12-27T13:53:20Z",
+        "lab-ruff": "2026-12-27T14:55:19Z",
+        "lab_bandit": "2026-12-27T14:55:20Z",
+        "reproduced_42_9": "2026-12-27T13:54:26Z",
+        "profile": "2026-12-27T14:03:19Z"
+      },
+      "virtual": {
+        "arm/setup64": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:00:13Z"
+        },
+        "running/interrupt": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:09:37Z"
+        },
+        "stopped/interrupt": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:19:51Z"
+        },
+        "arm/commissioning": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:29:15Z"
+        },
+        "cleanup/remove": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:40:55Z"
+        },
+        "arm/reboot": {
+          "result": "passed",
+          "inventory_seconds": 26.25,
+          "checked_utc": "2026-12-27T14:34:49Z",
+          "identical_drive_bytes": 17179869184
+        },
+        "cleanup/reboot": {
+          "result": "passed",
+          "inventory_seconds": 22.85,
+          "checked_utc": "2026-12-27T14:44:16Z",
+          "identical_drive_bytes": 17179869184
+        },
+        "running/reboot": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:12:52Z",
+          "identical_drive_bytes": 17179869184
+        },
+        "stopped/reboot": {
+          "result": "passed",
+          "checked_utc": "2026-12-27T14:23:00Z",
+          "identical_drive_bytes": 17179869184
+        }
+      },
+      "stress": {
+        "stress-1/stress": {
+          "result": "recovered after a failure",
+          "inventory_seconds": 8.07,
+          "checked_utc": "2026-12-27T14:55:36Z",
+          "identical_drive_bytes": 17179869184,
+          "first_inventory_result": "timeout",
+          "configured_timeout_seconds": 45,
+          "scheduled_retry_interval_seconds": 300
+        },
+        "stress-2/stress": {
+          "result": "recovered after a failure",
+          "inventory_seconds": 5.94,
+          "checked_utc": "2026-12-27T14:55:35Z",
+          "identical_drive_bytes": 17179869184,
+          "first_inventory_result": "timeout",
+          "configured_timeout_seconds": 45,
+          "scheduled_retry_interval_seconds": 300
+        },
+        "stress-3/stress": {
+          "result": "recovered after a failure",
+          "inventory_seconds": 7.21,
+          "checked_utc": "2026-12-27T14:55:35Z",
+          "identical_drive_bytes": 17179869184,
+          "first_inventory_result": "timeout",
+          "configured_timeout_seconds": 45,
+          "scheduled_retry_interval_seconds": 300
+        }
+      },
+      "artifacts": {
+        "kit_manifest": "cdc1071f138c5c33967e48700ced83312a73f4371d37084c3e34f76207924f20",
+        "compressed_image": "668820133187f06562cdc8d019f66071e996e5986c5ab188409c9543314bb777",
+        "image": "deabfd5121882684cef1b4de08a5ea92d05405ef2e935a1154fd2e2d56a45025",
+        "patch": "5680dab40fc8e031fc417a9554c27e56f534480bcf034df21bfc0b644d7a47b5",
+        "first_boot_policy": "28149187692fdf63927a5b5c7fb18ae3878f47f495e69194e76dee87388afe18",
+        "cloudstick-installer_0.7.1~rc42.10_all.deb": "1b03217ba7ae32041f9d815e43a0f38d6c550ec61a85b24e0396afa5370c0dd5",
+        "cloudstick-link_0.7.1~rc42_all.deb": "ccd116ef7c32726a4dee801bfc94d826b55db73bac67bad3b0517a9921cb6db5",
+        "cloudstick-first-setup_0.7.0~rc42.10_arm64.deb": "1c66253844e522e4102f433452d5d0d030740f3b8600b7fa26461edf5492bbfc",
+        "cloudstick-installer_0.6.0+candidate3.fresh8_all.deb": "c939bf243b01c720435b8ac56ec0ca599206fec45aad555aee880dc3b3d42575",
+        "cloudstick-updater_0.7.1~rc42.10_arm64.deb": "6f8d6dc756529d045d97211da47c1512e572a8a4d8a7b55ca3382fec00b45208"
+      },
+      "recorded_at": "2026-12-27T14:57:30Z",
+      "scope": "Preview 42.10 SSH recovery and virtual Pi tests",
+      "base": "Local build identified by checksums",
+      "result": "Preview 42.10 restored the original remote login settings immediately after both simulated interruptions and kept them through restart. All nine individual virtual Pi stages passed. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.",
+      "application_result": "516 application tests passed. One administrator-only case was skipped. Separate checks passed for all 10 virtual Pi helper tests, 23 shell tests and 15 tooling tests. One optional tooling test was skipped.",
+      "limits": "This was an offline software test. The lab used a simulated USB controller, substitutes for network dependencies and a local backup service. Printing was disabled, which produced CUPS warnings. A physical power loss, SD card timing, USB transfers, Wi-Fi, a remote login from a real laptop, live accounts, Filen uploads and downloads, signed upgrades and rollback remain unverified on this build.",
+      "next": "Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.",
+      "review_status": "Pending",
+      "record": "PROJECT-STATUS.md#preview-4210-test-record",
+      "cause": "In 42.9 the installer could leave remote login set to start at the next boot if setup stopped just before saving success. The operating system still had an older view of its settings. Recovery treated that mismatch as an unknown change and stopped too soon. A fresh 42.9 virtual install reproduced the failure.",
+      "fix": "The new recovery step checks the original service, the temporary setup rule, the running process and the startup files. If they match, it restores the previous startup choice without stopping or reloading the existing server. It checks the result before clearing the temporary files. Unrecognized changes still block this recovery path.",
+      "verification": "Each interruption killed the installer process before its final success marker. The installed cleanup service ran automatically. An existing SSH server kept the same process ID and listener. A server started by setup stopped. After restart neither test had a listener, neither repeated setup and both kept Accounts locked. The complete 16 GiB drive matched across each of seven restart comparisons.",
+      "regressions": "A normal installation reached Accounts. A failure after saving success kept Guardian scheduled and blocked Accounts until recovery. We also checked the local website, USB monitor, disabled updater without a release key, backup pause and resume, laptop status, and the warning during the last setup step.",
+      "test_notes": "An early test copy expanded shared startup files and ran out of memory before running setup. We preserved the shared files, confirmed the card still matched and added a size check. The lab also needed an output directory, the existing Python module path and the existing offline browser location. These preparation failures are excluded from the completed runs.",
+      "commands": "Host checks used python3 -B -m unittest, the existing project checks, Qt offscreen, GTK under Xvfb, offline Chromium, Bats, ShellCheck, Ruff, Bandit and sha256sum --check. The image checks used read-only filesystem inspection. The test runner used qemu-system-aarch64 -nic none, the installed service cleanup action, and checks of service state and listening ports. The lab compared complete drive hashes while the guests were off.",
+      "virtual_profile": "The lab compares the boot kernel with the candidate card and checks both the launcher and the system after boot. QEMU emulated four Cortex-A53 cores and 512 MiB of memory on its Raspberry Pi 3 A+ model. It used a modified Zero 2 W board description, a 64 GiB virtual card and 16 GiB of storage. The console, Bluetooth, mailbox, SDIO, USB and watchdog differ. Tests start the kernel directly and skip some system services.",
+      "archive_inventory": "All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.",
+      "inventory_initial_failures": 3,
+      "timing": "UTC file completion times for recorded checks. Inventory duration is the successful service job in seconds. Byte counts cover one whole synthetic drive per comparison.",
+      "artifact_check": "All 258 kit entries, five package payloads, 247 product files and compressed image passed their checks. The seven-file patch reproduced the assembled source changes without fuzzy matches. The comparison found no additional Ruff or Bandit findings. The application still has 12 earlier Ruff findings and 32 earlier low-severity Bandit findings. The new lab checks passed both tools."
     }
   },
   "operational_health": {

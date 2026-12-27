@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Preview 42.10 · 2026-12-27T14:57:30Z
+
+**Hold physical testing and upgrades.** The [42.10 results](PROJECT-STATUS.md#preview-4210-test-record) show that the 42.9 remote login failure was fixed in the virtual lab. Independent review is pending.
+
+All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
+
+This was an offline software test. The lab used a simulated USB controller, substitutes for network dependencies and a local backup service. Printing was disabled, which produced CUPS warnings. A physical power loss, SD card timing, USB transfers, Wi-Fi, a remote login from a real laptop, live accounts, Filen uploads and downloads, signed upgrades and rollback remain unverified on this build. Keep the working card intact. A fresh installation erases the destination card. The earlier results below are historical.
+
 ## Preview 42.9 · 2026-12-27T13:37:56Z
 
 **Hold physical testing and upgrades.** The [42.9 tests](PROJECT-STATUS.md#preview-429-test-record) passed for the four findings and the temporary SSH warning. The 42.8 findings below are historical.
