@@ -1,5 +1,19 @@
 # Next steps and priorities
 
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) is complete. Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files.
+
+Prepare a supervised spare-card trial with synthetic files. Keep website repairs out of that trial. Correct both website issues before relying on those controls.
+
+On a blank spare, verify setup reaches Accounts and compare the sample drive before and after a restart. Stop if the drive changes unexpectedly. Confirm the approved target before any write. Obtain separate permission before live pairing, a cloud transfer or any work on the existing card.
+
+Keep repair controls disabled after a dropped reply until a fresh check resolves the result. Explain Guardian’s possible network switch before confirmation. Test both paths offline.
+
+The ordinary updater preserves the older website and service files. Installing the desktop update alone cannot deliver the full repair fix to an existing card. Upgrade and rollback still need a separate preservation test.
+
+**Suggested request** · Prepare the Preview 42.14 spare-card test plan with sample files. Leave the working card alone and wait for my approval before writing any card.
+
 ## Preview 42.14 · 2026-12-27T21:49:07Z
 
 The three recovery fixes and [offline tests](PROJECT-STATUS.md#preview-4214-test-record) are complete. Review the exact Preview 42.14 packages and image independently for security and data integrity. Keep the working card unchanged.

@@ -1,5 +1,20 @@
 # Known issues and evidence gaps
 
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed two low-severity website issues. The earlier Home and Link cases passed and the new repair record survived simulated interruption.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Low | Repair buttons return too soon | After a lost reply or 30 unsuccessful status checks, all four buttons became available with no review panel. The service still blocked an unresolved repair. No automatic repeat occurred. |
+| Low | Guardian Wi-Fi notice is misleading | The website says these controls leave Wi-Fi alone. When recovery is enabled, Guardian can try another saved network. A simulated third failed check triggered a switch request. |
+
+If the website loses a reply, avoid clicking the repair again. Check diagnostics and lock and unlock Maintenance to retrieve any saved review. A network change can interrupt access.
+
+The ordinary updater preserves the older website and service files. Installing the desktop update alone cannot deliver the full repair fix to an existing card. Upgrade and rollback still need a separate preservation test.
+
+This was an offline review of an unsigned local build. No physical Pi, USB drive, live account or network setting changed. Real power loss, USB writes, privileged repair execution, live pairing, Orca access, Filen transfer and rollback on an existing card remain unverified. Keep real files and unattended use out of this test.
+
 ## Preview 42.14 · 2026-12-27T21:49:07Z
 
 The three issues from 42.13 passed [offline regression tests](PROJECT-STATUS.md#preview-4214-test-record). Independent review of the new build is pending.

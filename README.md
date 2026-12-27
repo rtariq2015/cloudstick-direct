@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** All three [Preview 42.14 fixes](docs/PROJECT-STATUS.md#preview-4214-test-record) passed offline tests. Independent review and physical testing are pending.
+> **Keep your working card intact.** The [Preview 42.14 review](docs/PROJECT-STATUS.md#preview-4214-independent-review) supports a supervised spare-card test with sample files. A working-card upgrade still needs testing.
 
 ## Start here
 
@@ -17,15 +17,16 @@
 | Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
 | Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
 
-## What changed in Preview 42.14
+## Preview 42.14 review
 
-[Three issues found in 42.13](docs/PROJECT-STATUS.md#preview-4213-independent-review) could leave you unsure whether an update or repair had finished.
+The [offline tests](docs/PROJECT-STATUS.md#preview-4214-test-record) confirmed that Home reports uncertainty when it cannot verify an update. CloudStick Link keeps interrupted requests on hold, even when you change laptops. A fresh installation also keeps the last unfinished website repair across a restart.
 
-- **Checking an update** · Home checks which copy is actually open. If the Pi cannot tell, you see a warning instead of an old success message.
-- **Reconnecting CloudStick Link** · The Pi remembers an interrupted request after a restart, pause or new pairing. Open **AI access** on the Pi and choose **Review**.
-- **Returning to the website** · Sign in to Maintenance, check what happened, then choose **Mark as reviewed**. This clears the warning without repeating the repair.
+The [independent review](docs/PROJECT-STATUS.md#preview-4214-independent-review) found two low-severity issues with the website.
 
-The [offline tests](docs/PROJECT-STATUS.md#preview-4214-test-record) covered a fresh installation, recovery and the Linux laptop app. Older cards still need a tested upgrade path for the website and service files.
+- **If a reply disappears**, the repair buttons can return too soon. Avoid repeating the repair. Check diagnostics, then lock and unlock Maintenance to see whether the last repair needs review.
+- **Run Guardian now** may try another saved Wi-Fi network when recovery is enabled. That can interrupt your connection.
+
+An ordinary update leaves older website files in place. A separate test must show that a full upgrade can preserve your files and settings.
 
 ## How files are intended to move
 

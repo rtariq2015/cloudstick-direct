@@ -1,5 +1,13 @@
 # Project changelog
 
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed the recovery changes on the fresh candidate. Dropped replies exposed misleading repair buttons. A simulated network switch contradicted the website’s Wi-Fi notice. Both findings are low severity.
+
+All 358 focused tests passed, including 34 laptop tests. All 258 kit files matched. The coordinator separately verified the five packages, the compressed and expanded SD image, 247 product files and 302 image entries and permissions. All 114 saved evidence checksums matched. The 12 recorded virtual Pi stages included three simultaneous starts. All seven pairs of full 16 GiB test-drive checksums matched. No virtual Pi was booted again during this review.
+
+Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files. No software or physical device changed.
+
 ## Preview 42.14 · 2026-12-27T21:49:07Z
 
 [Preview 42.14](PROJECT-STATUS.md#preview-4214-test-record) checks which copy of Home is running and remembers interrupted work on the Pi. Link and the website require review before another task can start.
