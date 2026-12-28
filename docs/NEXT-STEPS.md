@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.
+
+Suggested request — Confirm the signing method for this build and check that the paired Pi can receive it.
+
 ## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
 
 [Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.

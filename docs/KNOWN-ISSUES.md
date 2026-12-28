@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The standard procedure needs an independent offline signer. A temporary process on the receiving laptop shares its operating system and requires a separate decision.
+
 ## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
 
 [Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Neither delivery method has a verified release available. Both require trusted publisher keys and signed packages. The GitHub release list contained previews only at the recorded check.

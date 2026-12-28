@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The four package checks and the isolated signing preflight passed. A signed update and a real installation test are still pending. No device changes during signing preparation. No release key created or update sent.
+
 ## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
 
 [Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available. The owner authorized tool setup only. The change record is private. No application release was installed or published.
