@@ -1,5 +1,9 @@
 # Project changelog
 
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Reviewed the final pairing fixes](PROJECT-STATUS.md#final-pairing-review). The five original checks passed. Separate tests confirmed an upgrade risk if an older client is still pairing and a misleading message after a disk error. The installed apps were unchanged.
+
 ## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
 
 [Corrected all five pairing findings](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test) and reduced delays when opening panels. Both apps passed isolated laptop checks. The virtual Pi kept the sample data during an in-place update and passed the repeated checks.

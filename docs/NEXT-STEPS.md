@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Read the review](PROJECT-STATUS.md#final-pairing-review). Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions.
+
+Keep the current SD card. Finish or cancel any pairing, then close the old app before starting the updated one. Check both devices if the result is unclear.
+
+**Suggested request**
+
+Test the update and rollback on the virtual Pi and an isolated laptop profile. Keep the installed apps and SD card unchanged.
+
 ## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
 
 [Offline test results](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). Independently review the two corrected development packages before a supervised update on real devices.

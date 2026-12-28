@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** The [pairing fixes passed offline tests](docs/PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test), including an in-place update on the virtual Pi. The packages still need independent review. On 42.15, [use one Link window at a time](docs/NEXT-STEPS.md).
+> **Keep your current SD card.** The [final pairing review](docs/PROJECT-STATUS.md#final-pairing-review) supports a supervised trial. Finish or cancel any pairing and close all older Link windows before updating. [See the next steps](docs/NEXT-STEPS.md).
 
 ## Start here
 

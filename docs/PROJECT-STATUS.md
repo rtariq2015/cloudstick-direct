@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T01:33:52Z (UTC). **Milestone:** Pairing fixes and in-place update test.
-**Overall status:** All five pairing fixes passed offline. The virtual Pi upgraded from 42.15 and kept its sample data. The physical Pi and laptop installation are unchanged.
+**Updated:** 2026-12-28T01:45:54Z (UTC). **Milestone:** Final pairing review.
+**Overall status:** All five original fixes passed offline checks. The independent review supports a supervised trial with all older pairing windows closed.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `541ee4b48a3ebe18fac0720d33d22fc953efaa2c` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local testing complete. Awaiting independent review. |
-| Completed tasks | Corrected all five pairing findings; Reduced the time spent drawing panels; Tested both updated packages and retained sample files |
-| Remaining tasks | Review the final packages; Verify delivery and rollback before a physical trial |
+| Active tasks | Review complete. No installation in progress. |
+| Completed tasks | Matched the Pi and Link packages to the tested files; Checked all five original findings; Tested overlapping versions and interrupted saves |
+| Remaining tasks | Test installation and rollback offline; Correct the stale removal message in the next Link patch; Obtain separate approval for a supervised trial |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Pi package on laptop: 78 passed / 0 skipped; Link on laptop: 39 passed / 0 skipped; Same Pi checks repeated on ARM: 78 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Earlier independent Pi review (f089437): Covered the earlier build only. The corrected package needs a fresh review.; Earlier independent Link review (dde0da8): Covered the earlier build only. The corrected package needs a fresh review.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (a94d2b5): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | The corrected packages await independent review. Real device speed is unknown.; The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — Virtual Pi only. No real installation, device login or pairing change. |
-| Required owner approvals | Owner requested fixes and testing on the virtual Pi and laptop; Fresh independent review, installation on hardware, software publication and merge remain separate |
-| Exact recommended next action | Independently review the two corrected development packages before a supervised update on real devices. |
-| Suggested owner prompt | Run the independent security and data integrity review of the corrected CloudStick pairing screens and the faster display code. |
-| Attempt budgets | The first ARM run exceeded the display timeout in 22 checks. The second ran the same tests with the same deadlines after the rendering fix. Earlier failures remain recorded. |
+| Automated test results | Original pairing scenarios rechecked offline: 5 passed / 0 skipped; Earlier laptop run with the Pi and Link packages: 117 passed / 0 skipped; Earlier ARM repeats: 78 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of the Pi package (92e9796): Supervised trial only with older pairing windows closed.; Independent review of the Link package (b1b7d3d): Supervised trial only with older pairing windows closed.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (541ee4b): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating.; After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check.; The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
+| Raspberry Pi modified? | **No** — Offline review only. The physical Pi, SD card and installed laptop app were untouched. |
+| Required owner approvals | Owner requested this independent review; Update testing, hardware changes, software publication and merge are separate decisions |
+| Exact recommended next action | Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions. |
+| Suggested owner prompt | Test the update and rollback on the virtual Pi and an isolated laptop profile. Keep the installed apps and SD card unchanged. |
+| Attempt budgets | The fixed read-only reviewer completed on its first launch. Two local fixture setup errors were corrected before their checks ran. Previous build history is retained. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,43 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Final pairing review
+
+2026-12-28T01:45:54Z · [Original findings](#pairing-interface-review) · [Earlier test results](#pairing-fixes-and-in-place-update-test) · [Next steps](NEXT-STEPS.md)
+
+**All five original fixes passed offline checks. The independent review supports a supervised trial with all older pairing windows closed.** Keep the current SD card. This review did not install either app or authorize a release.
+
+### Before a supervised update
+
+1. Let any pairing finish or cancel it before sending the code. If the result is unclear, check both screens. Use **Revoke** on the Pi to stop unwanted access.
+2. Close every old CloudStick Link and pairing window before updating. Reopen only the updated app.
+3. Confirm that Link shows the expected Pi. If it does, choose **Check now**. Choosing **Enter a code** offers to remove the saved connection.
+
+### What the review found
+
+| Check | Result |
+|---|---|
+| Reopen a Pi invitation | The Pi warns that an earlier code may still work and offers **Revoke**. It hides the old code. |
+| Open two updated Link windows | Only one sent a pairing request. The other stopped before sending. |
+| Cancel as the Pi approves | Setup kept the warning visible and offered **Revoke**. It did not advance as if pairing had succeeded. |
+| Interrupt a save | The tested write failures left no partial or extra file. A late disk error after publication left one complete record and showed an unconfirmed result. |
+| Check the Pi identity | All groups fit on two lines at 800 × 600. Enter on the default **No**, Escape and closing the dialog declined. Selecting **Yes** approved. |
+
+**Medium risk during an upgrade.** The independent reviewer flagged an older window that can finish pairing after the new app saves a different Pi. The newer selection is then lost on the laptop. Eight offline sequences covered both completion orders, finishing first and canceling first with 42.15 and the first development build. Finishing or canceling the earlier pairing before switching versions prevented the overwrite. Two updated clients passed the separate concurrency check.
+
+**Low risk in the laptop display.** In a separate test, the laptop removed the pairing after confirmation, then reported a disk error while recording that change. The dashboard still said **Pairing saved**. Reopening Link showed the code entry screen. Status checks, requests and polls stopped before sending when the saved record was missing or different. The next Link patch should report uncertainty and refresh the dashboard. To end access on the Pi, choose **Revoke** there.
+
+### Review evidence
+
+The independent read-only review ran from 2026-12-28T01:40:56Z to 2026-12-28T01:42:58Z. It covered the packaged pairing code, shared display changes and their use in Setup. Separate checks verified archive hashes, package contents, the three confirmation dialogs and the results above. The 117 earlier laptop checks included the 78 Pi tests repeated on the virtual Pi. The earlier runs were verified against the same package checksums.
+
+| Local package | SHA-256 |
+|---|---|
+| Pi desktop 0.7.0~rc42.16~dev2 | 92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a |
+| Laptop Link 0.7.1~rc42.16~dev2 | b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa |
+
+The local development checkout is based on 423b768d9b64ccd10976400994bc43fb05f2f257. These packages are identified by the checksums above. The independent reviewer read the extracted files. Separate checks used simulated replies, temporary profiles and a virtual display. The earlier ARM test was verified from its records. Hardware, real pairing, backup transfers, automatic delivery, recovery after power loss and rollback remain unverified.
 
 ## Pairing fixes and in-place update test
 
@@ -830,7 +867,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Independently review the two corrected development packages before a supervised update on real devices. See [next steps](NEXT-STEPS.md).
+Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

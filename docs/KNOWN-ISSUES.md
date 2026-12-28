@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Review and recovery steps](PROJECT-STATUS.md#final-pairing-review). An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating. After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check. To end Pi access, choose **Revoke** on the Pi. Physical speed, delivery and rollback still need testing.
+
 ## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
 
 [The five fixes passed locally](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). The existing 42.15 kit is unchanged. The new packages await independent review. Network delays, physical device performance and recovery after an interrupted update remain unverified.

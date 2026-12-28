@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T01:33:52Z",
+  "updated_at": "2026-12-28T01:45:54Z",
   "development": {
-    "milestone": "Pairing fixes and in-place update test",
-    "overall_status": "All five pairing fixes passed offline. The virtual Pi upgraded from 42.15 and kept its sample data. The physical Pi and laptop installation are unchanged.",
+    "milestone": "Final pairing review",
+    "overall_status": "All five original fixes passed offline checks. The independent review supports a supervised trial with all older pairing windows closed.",
     "source_version": {
-      "git_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
+      "git_sha": "541ee4b48a3ebe18fac0720d33d22fc953efaa2c",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T01:29:30Z",
+        "verified_at": "2026-12-28T01:43:07Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
-        "verified_at": "2026-12-28T01:29:30Z",
-        "scope": "Documentation only. Head checked before this test report."
+        "verified_head_sha": "541ee4b48a3ebe18fac0720d33d22fc953efaa2c",
+        "verified_at": "2026-12-28T01:43:07Z",
+        "scope": "Documentation only. Head checked before this review report."
       }
     ],
     "active_tasks": [
-      "Local testing complete. Awaiting independent review."
+      "Review complete. No installation in progress."
     ],
     "completed_work": [
-      "Corrected all five pairing findings",
-      "Reduced the time spent drawing panels",
-      "Tested both updated packages and retained sample files"
+      "Matched the Pi and Link packages to the tested files",
+      "Checked all five original findings",
+      "Tested overlapping versions and interrupted saves"
     ],
     "component_status": [
       {
@@ -125,8 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Review the final packages",
-      "Verify delivery and rollback before a physical trial"
+      "Test installation and rollback offline",
+      "Correct the stale removal message in the next Link patch",
+      "Obtain separate approval for a supervised trial"
     ],
     "new_audit_findings": [
       {
@@ -164,21 +165,21 @@
     },
     "automated_tests": [
       {
-        "scope": "Pi package on laptop",
-        "passed": 78,
-        "total": 78,
+        "scope": "Original pairing scenarios rechecked offline",
+        "passed": 5,
+        "total": 5,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Link on laptop",
-        "passed": 39,
-        "total": 39,
+        "scope": "Earlier laptop run with the Pi and Link packages",
+        "passed": 117,
+        "total": 117,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Same Pi checks repeated on ARM",
+        "scope": "Earlier ARM repeats",
         "passed": 78,
         "total": 78,
         "failed": 0,
@@ -788,14 +789,14 @@
     },
     "reviews": [
       {
-        "reviewer": "Earlier independent Pi review",
-        "reviewed_sha": "f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c",
-        "result": "Covered the earlier build only. The corrected package needs a fresh review."
+        "reviewer": "Independent review of the Pi package",
+        "reviewed_sha": "92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a",
+        "result": "Supervised trial only with older pairing windows closed."
       },
       {
-        "reviewer": "Earlier independent Link review",
-        "reviewed_sha": "dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de",
-        "result": "Covered the earlier build only. The corrected package needs a fresh review."
+        "reviewer": "Independent review of the Link package",
+        "reviewed_sha": "b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa",
+        "result": "Supervised trial only with older pairing windows closed."
       },
       {
         "reviewer": "Manager draft",
@@ -804,25 +805,26 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
+        "reviewed_sha": "541ee4b48a3ebe18fac0720d33d22fc953efaa2c",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "The corrected packages await independent review. Real device speed is unknown.",
+      "An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating.",
+      "After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check.",
       "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
       "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
     ],
     "required_owner_approvals": [
-      "Owner requested fixes and testing on the virtual Pi and laptop",
-      "Fresh independent review, installation on hardware, software publication and merge remain separate"
+      "Owner requested this independent review",
+      "Update testing, hardware changes, software publication and merge are separate decisions"
     ],
-    "next_action": "Independently review the two corrected development packages before a supervised update on real devices.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of the corrected CloudStick pairing screens and the faster display code.",
+    "next_action": "Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions.",
+    "suggested_owner_prompt": "Test the update and rollback on the virtual Pi and an isolated laptop profile. Keep the installed apps and SD card unchanged.",
     "pi_modified": false,
-    "pi_activity": "Virtual Pi only. No real installation, device login or pairing change.",
-    "record_semantics": "The tests used temporary data, simulated connections and an offline ARM emulator. Physical device performance, live pairing, backups, automatic delivery, power loss and rollback remain unverified for these changes.",
-    "attempt_budget_state": "The first ARM run exceeded the display timeout in 22 checks. The second ran the same tests with the same deadlines after the rendering fix. Earlier failures remain recorded.",
+    "pi_activity": "Offline review only. The physical Pi, SD card and installed laptop app were untouched.",
+    "record_semantics": "The independent reviewer read the extracted files. Separate checks used simulated replies, temporary profiles and a virtual display. The earlier ARM test was verified from its records. Hardware, real pairing, backup transfers, automatic delivery, recovery after power loss and rollback remain unverified.",
+    "attempt_budget_state": "The fixed read-only reviewer completed on its first launch. Two local fixture setup errors were corrected before their checks ran. Previous build history is retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2305,6 +2307,61 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-28T01:07:43Z"
+      },
+      "at_pairing_fixes": {
+        "reviews": [
+          {
+            "reviewer": "Earlier independent Pi review",
+            "reviewed_sha": "f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c",
+            "result": "Covered the earlier build only. The corrected package needs a fresh review."
+          },
+          {
+            "reviewer": "Earlier independent Link review",
+            "reviewed_sha": "dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de",
+            "result": "Covered the earlier build only. The corrected package needs a fresh review."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "The first ARM run exceeded the display timeout in 22 checks. The second ran the same tests with the same deadlines after the rendering fix. Earlier failures remain recorded.",
+        "overall_status": "All five pairing fixes passed offline. The virtual Pi upgraded from 42.15 and kept its sample data. The physical Pi and laptop installation are unchanged.",
+        "automated_tests": [
+          {
+            "scope": "Pi package on laptop",
+            "passed": 78,
+            "total": 78,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Link on laptop",
+            "passed": 39,
+            "total": 39,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Same Pi checks repeated on ARM",
+            "passed": 78,
+            "total": 78,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "The corrected packages await independent review. Real device speed is unknown.",
+          "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+          "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
+        ],
+        "updated_at": "2026-12-28T01:33:52Z"
       }
     },
     "live_website_deployment": {
@@ -5741,6 +5798,68 @@
         "current_dashboard": 114.3
       },
       "limits": "The tests used temporary data, simulated connections and an offline ARM emulator. Physical device performance, live pairing, backups, automatic delivery, power loss and rollback remain unverified for these changes."
+    },
+    "pairing_dev2_review": {
+      "reported_at": "2026-12-28T01:45:54Z",
+      "evidence_verified_at": "2026-12-28T01:44:48Z",
+      "evidence_class": "Independent source and package review with separate offline functional checks",
+      "pi_deb_sha256": "92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a",
+      "link_deb_sha256": "b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa",
+      "worktree_base": "423b768d9b64ccd10976400994bc43fb05f2f257",
+      "reference": "PROJECT-STATUS.md#final-pairing-review",
+      "review": {
+        "start": "2026-12-28T01:40:56Z",
+        "end": "2026-12-28T01:42:58Z",
+        "verdict": "All five original fixes passed offline checks. The independent review supports a supervised trial with all older pairing windows closed.",
+        "source": "Extracted Pi and Link packages. The coordinator verified both archive checksums and 113 installed files."
+      },
+      "original_cases": [
+        {
+          "scope": "Reopening Pi access",
+          "observed_at": "2026-12-28T01:41:27Z",
+          "result": "pass"
+        },
+        {
+          "scope": "Competing new clients",
+          "observed_at": "2026-12-28T01:41:26Z",
+          "result": "pass"
+        },
+        {
+          "scope": "Cancel and approval",
+          "observed_at": "2026-12-28T01:41:27Z",
+          "result": "pass"
+        },
+        {
+          "scope": "Temporary file cleanup",
+          "observed_at": "2026-12-28T01:41:26Z",
+          "result": "pass"
+        },
+        {
+          "scope": "Full comparison and negative defaults",
+          "observed_at": "2026-12-28T01:41:30Z",
+          "result": "pass"
+        }
+      ],
+      "remaining": [
+        {
+          "severity": "medium",
+          "origin": "Earlier clients during upgrade. Independently reported for dev1 and reproduced with both earlier versions.",
+          "description": "An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating.",
+          "observed_at": "2026-12-28T01:43:45Z",
+          "unit": "synthetic sequences",
+          "count": 8,
+          "prior_laptop_package_sha256": "80e716ac1ee544f68474a988cb52777876ed4262fe5a2f715e8a5e29122e3fb4"
+        },
+        {
+          "severity": "low",
+          "origin": "Coordinator check of a late disk error after approved removal",
+          "description": "After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check.",
+          "observed_at": "2026-12-28T01:42:48Z",
+          "recheck_at": "2026-12-28T01:44:24Z",
+          "effect": "Six attempts to start a status check, a request or a poll with an absent or changed record stopped before sending."
+        }
+      ],
+      "limits": "The independent reviewer read the extracted files. Separate checks used simulated replies, temporary profiles and a virtual display. The earlier ARM test was verified from its records. Hardware, real pairing, backup transfers, automatic delivery, recovery after power loss and rollback remain unverified."
     }
   },
   "operational_health": {
