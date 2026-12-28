@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[The updated screens](PROJECT-STATUS.md#pairing-interface-preview) still need independent review and physical testing. Preview 42.15 still hides the code form when a pairing is saved. See [the current steps](NEXT-STEPS.md). A simulated pairing cannot confirm a real network connection or backup.
+
 ## Preview 42.15 card verification · 2026-12-28T00:04:39Z
 
 [Card verification passed](PROJECT-STATUS.md#preview-4215-card-verification). The first boot, storage creation, restart, USB, website, laptop connection and Filen round trip still need physical testing for this build. The ordinary updater keeps the old website. In-place delivery and rollback remain unverified.

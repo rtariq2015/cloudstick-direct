@@ -1,5 +1,9 @@
 # Project changelog
 
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[Updated the pairing screens locally](PROJECT-STATUS.md#pairing-interface-preview). The Pi shows a countdown and instructions for expired codes. Link offers an explicit way to enter a new code from Overview. All 106 focused tests passed.
+
 ## Preview 42.15 card verification · 2026-12-28T00:04:39Z
 
 Completed one approved write and [direct verification](PROJECT-STATUS.md#preview-4215-card-verification) of the reviewed Preview 42.15 image. All 5,821,693,952 image bytes matched by SHA-256. No Pi boot or software release occurred.

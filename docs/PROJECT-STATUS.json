@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T00:04:39Z",
+  "updated_at": "2026-12-28T00:48:46Z",
   "development": {
-    "milestone": "Preview 42.15 card verification",
-    "overall_status": "Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.",
+    "milestone": "Pairing interface preview",
+    "overall_status": "The local Pi and laptop apps now use matching steps for pairing. All 106 focused tests passed. The existing Preview 42.15 kit is unchanged.",
     "source_version": {
-      "git_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
+      "git_sha": "9b05de57e2e58a86a913b192dd90bba4e0d95532",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T23:59:55Z",
+        "verified_at": "2026-12-28T00:46:43Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
-        "verified_at": "2026-12-27T23:59:55Z",
-        "scope": "Documentation only. Head checked before the card verification report."
+        "verified_head_sha": "9b05de57e2e58a86a913b192dd90bba4e0d95532",
+        "verified_at": "2026-12-28T00:46:43Z",
+        "scope": "Documentation only. Head checked before the pairing report."
       }
     ],
     "active_tasks": [
-      "Ready for supervised first start. Setup on the physical Pi is still pending."
+      "Local interface ready for review"
     ],
     "completed_work": [
-      "Verified the spare kit and expanded image",
-      "Wrote and flushed the approved card once",
-      "Matched all image bytes by SHA-256 on direct readback and confirmed the card was unmounted"
+      "Added numbered fields and clearer time limits",
+      "Added Enter a code to Overview with a separate decision before removing a saved pairing",
+      "Verified the offline guide and mixed-version pairing messages"
     ],
     "component_status": [
       {
@@ -125,10 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Verify first boot, installation through Accounts and service startup on hardware",
-      "Test USB using sample files",
-      "Verify pairing, revocation and a paused backup restart, then compare a Filen download",
-      "Qualify upgrades and rollback for existing cards separately"
+      "Independently review both local packages",
+      "Check real pairing, service status and backup recovery in an approved physical trial",
+      "Validate existing-card updates and rollback separately"
     ],
     "new_audit_findings": [
       {
@@ -166,23 +165,16 @@
     },
     "automated_tests": [
       {
-        "scope": "Spare kit checksums",
-        "passed": 11,
-        "total": 11,
+        "scope": "Pi pairing and maintenance",
+        "passed": 69,
+        "total": 69,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Expanded image and partition fit",
-        "passed": 1,
-        "total": 1,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Direct full image readback",
-        "passed": 1,
-        "total": 1,
+        "scope": "Linux laptop Link",
+        "passed": 37,
+        "total": 37,
         "failed": 0,
         "skipped": 0
       }
@@ -790,12 +782,12 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent review of 42.15 kit manifest SHA-256",
+        "reviewer": "Earlier 42.15 kit review",
         "reviewed_sha": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
-        "result": "The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only."
+        "result": "Passed for the reviewed kit only. Independent review of the new interface is pending."
       },
       {
-        "reviewer": "Image verification",
+        "reviewer": "Earlier 42.15 image verification",
         "reviewed_sha": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
         "result": "Saved compressed and expanded image hashes matched."
       },
@@ -806,7 +798,7 @@
       },
       {
         "reviewer": "Documentation draft before this report",
-        "reviewed_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
+        "reviewed_sha": "9b05de57e2e58a86a913b192dd90bba4e0d95532",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
@@ -815,15 +807,15 @@
       "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
     ],
     "required_owner_approvals": [
-      "One approved card write completed. No repeat write authorized",
-      "Separate approval for live operations, account access, real transfers, software publication and merge"
+      "Local pairing improvements requested",
+      "Separate approval for hardware changes, account operations, software publication and merge"
     ],
-    "next_action": "With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.",
-    "suggested_owner_prompt": "Walk me through the first start of Preview 42.15 with USB data unplugged.",
+    "next_action": "Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations.",
+    "suggested_owner_prompt": "Review the new CloudStick Link and Pi pairing screens for security and data integrity, including the saved pairing and expiry paths.",
     "pi_modified": false,
-    "pi_activity": "The approved card was rewritten on the laptop. The physical Pi was not accessed or booted.",
-    "record_semantics": "The 362 focused tests, three virtual stages and prior review refer to the same image or kit. They were not rerun for this card write. Physical device health remains unknown.",
-    "attempt_budget_state": "One approved write and one full readback completed. Prior attempt counts remain unchanged.",
+    "pi_activity": "All changes stayed on the development laptop. Device health remains unverified.",
+    "record_semantics": "These checks used synthetic data and simulated connections on a Linux laptop. No Pi access, real pairing, credential changes, installation or release occurred. The earlier 42.15 review covers only that kit.",
+    "attempt_budget_state": "The first layout check exposed a narrow button. The second passed. The first Pi test run had one outdated layout assertion. The corrected suite passed. Existing counters are retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2153,6 +2145,60 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-27T23:51:51Z"
+      },
+      "at_preview_42_15_card": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of 42.15 kit manifest SHA-256",
+            "reviewed_sha": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
+            "result": "The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only."
+          },
+          {
+            "reviewer": "Image verification",
+            "reviewed_sha": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
+            "result": "Saved compressed and expanded image hashes matched."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Documentation draft before this report",
+            "reviewed_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "One approved write and one full readback completed. Prior attempt counts remain unchanged.",
+        "overall_status": "Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.",
+        "automated_tests": [
+          {
+            "scope": "Spare kit checksums",
+            "passed": 11,
+            "total": 11,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Expanded image and partition fit",
+            "passed": 1,
+            "total": 1,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Direct full image readback",
+            "passed": 1,
+            "total": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+          "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
+        ],
+        "updated_at": "2026-12-28T00:04:39Z"
       }
     },
     "live_website_deployment": {
@@ -5446,6 +5492,38 @@
       "boot_verified": false,
       "limits": "This verifies only the image on the card. No Pi boot, account setup, USB transfer, pairing, update or cloud backup was tested in this step.",
       "reference": "PROJECT-STATUS.md#preview-4215-card-verification"
+    },
+    "pairing_ui_preview": {
+      "reported_at": "2026-12-28T00:48:46Z",
+      "evidence_checked_at": "2026-12-28T00:47:32Z",
+      "evidence_class": "Offline application tests on extracted development packages",
+      "pi_deb_sha256": "f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c",
+      "link_deb_sha256": "dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de",
+      "base_commit": "423b768d9b64ccd10976400994bc43fb05f2f257",
+      "tests": [
+        {
+          "scope": "Pi pairing and maintenance",
+          "passed": 69,
+          "total": 69,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Linux laptop Link",
+          "passed": 37,
+          "total": 37,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "layouts_checked": 21,
+      "setup_return_paths": 3,
+      "pairing_combinations": 3,
+      "guide_screens": 8,
+      "guide_viewports": 2,
+      "independent_review": "pending",
+      "limits": "These checks used synthetic data and simulated connections on a Linux laptop. No Pi access, real pairing, credential changes, installation or release occurred. The earlier 42.15 review covers only that kit.",
+      "reference": "PROJECT-STATUS.md#pairing-interface-preview"
     }
   },
   "operational_health": {

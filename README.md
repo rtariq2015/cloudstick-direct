@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Preview 42.15 is ready for its first start on the Pi.** The [test card passed full image verification](docs/PROJECT-STATUS.md#preview-4215-card-verification). Keep USB data disconnected during setup. Physical boot and backup tests are pending.
+> **Pairing a laptop?** Your Pi displays the code. Type it in CloudStick Link on your laptop. [Preview 42.15 instructions](docs/NEXT-STEPS.md) explain what to do if a Pi is already saved. The [new pairing screens](docs/PROJECT-STATUS.md#pairing-interface-preview) passed local tests and await review.
 
 ## Start here
 

@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[Local test results](PROJECT-STATUS.md#pairing-interface-preview). Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations.
+
+**Using Preview 42.15 now**
+
+The Pi displays the code. Enter it in CloudStick Link on the laptop. If Link already shows a saved Pi, use **Check now** for that Pi. Only use **Forget pairing** to remove an old connection you no longer need. Revoke access on the old Pi first if available. Get a fresh code if the previous one was shared or expired. Compare both full lines before approving. Pairing is optional for backups.
+
+**Suggested request**
+
+Review the new CloudStick Link and Pi pairing screens for security and data integrity, including the saved pairing and expiry paths.
+
 ## Preview 42.15 card verification · 2026-12-28T00:04:39Z
 
 [The card passed full image verification](PROJECT-STATUS.md#preview-4215-card-verification). With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.

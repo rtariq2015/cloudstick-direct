@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T00:04:39Z (UTC). **Milestone:** Preview 42.15 card verification.
-**Overall status:** Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.
+**Updated:** 2026-12-28T00:48:46Z (UTC). **Milestone:** Pairing interface preview.
+**Overall status:** The local Pi and laptop apps now use matching steps for pairing. All 106 focused tests passed. The existing Preview 42.15 kit is unchanged.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `e30218494bf71c85b20d991c73e3f064419dd65c` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `9b05de57e2e58a86a913b192dd90bba4e0d95532` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Ready for supervised first start. Setup on the physical Pi is still pending. |
-| Completed tasks | Verified the spare kit and expanded image; Wrote and flushed the approved card once; Matched all image bytes by SHA-256 on direct readback and confirmed the card was unmounted |
-| Remaining tasks | Verify first boot, installation through Accounts and service startup on hardware; Test USB using sample files; Verify pairing, revocation and a paused backup restart, then compare a Filen download; Qualify upgrades and rollback for existing cards separately |
+| Active tasks | Local interface ready for review |
+| Completed tasks | Added numbered fields and clearer time limits; Added Enter a code to Overview with a separate decision before removing a saved pairing; Verified the offline guide and mixed-version pairing messages |
+| Remaining tasks | Independently review both local packages; Check real pairing, service status and backup recovery in an approved physical trial; Validate existing-card updates and rollback separately |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Spare kit checksums: 11 passed / 0 skipped; Expanded image and partition fit: 1 passed / 0 skipped; Direct full image readback: 1 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (e302184): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Automated test results | Pi pairing and maintenance: 69 passed / 0 skipped; Linux laptop Link: 37 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Earlier 42.15 kit review (9f0b0fa): Passed for the reviewed kit only. Independent review of the new interface is pending.; Earlier 42.15 image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (9b05de5): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
 | Outstanding defects and blockers | The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — The approved card was rewritten on the laptop. The physical Pi was not accessed or booted. |
-| Required owner approvals | One approved card write completed. No repeat write authorized; Separate approval for live operations, account access, real transfers, software publication and merge |
-| Exact recommended next action | With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist. |
-| Suggested owner prompt | Walk me through the first start of Preview 42.15 with USB data unplugged. |
-| Attempt budgets | One approved write and one full readback completed. Prior attempt counts remain unchanged. |
+| Raspberry Pi modified? | **No** — All changes stayed on the development laptop. Device health remains unverified. |
+| Required owner approvals | Local pairing improvements requested; Separate approval for hardware changes, account operations, software publication and merge |
+| Exact recommended next action | Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations. |
+| Suggested owner prompt | Review the new CloudStick Link and Pi pairing screens for security and data integrity, including the saved pairing and expiry paths. |
+| Attempt budgets | The first layout check exposed a narrow button. The second passed. The first Pi test run had one outdated layout assertion. The corrected suite passed. Existing counters are retained. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,28 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Pairing interface preview
+
+2026-12-28T00:48:46Z · [Preview 42.15 card record](#preview-4215-card-verification) · [Next steps](NEXT-STEPS.md)
+
+**The local Pi and laptop apps now use matching steps for pairing. All 106 focused tests passed. The existing Preview 42.15 kit is unchanged.**
+
+On the Pi, Remote help explains how to skip pairing. AI access displays the address and code in laptop entry order, shows minutes and seconds left and hides an expired code. Both lines of the fingerprint stay visible for comparison. Link now offers **Enter a code** on Overview. It asks before removing the saved pairing and checks whether that file changed. Short codes and malformed addresses get a local explanation before any connection attempt.
+
+### Offline checks
+
+- At 2026-12-28T00:47:32Z, the extracted packages passed 69 Pi tests and 37 laptop tests with no skips. The Xvfb runs used Python unittest with the test_direct_ui, test_direct_link, test_maintenance and test_link_app suites. The first Pi run had one assertion tied to the old two-row layout. Its replacement checks visibility, width, overlap and window bounds at 710 × 400.
+- The second layout pass covered 21 window and state combinations up to 1920 × 1080. The first pass found a squeezed button on a narrow Remote controls page. Enter a code now appears on Overview. Setup returned after cancellation, approval and an error.
+- Simulated pairing passed with a 42.15 Pi and new Link, a new Pi app and 42.15 Link, and both new apps. The checks covered refusal, approval, saved access and single use. Network and certificate exchange were simulated. The offline guide displayed eight sample screens at two browser sizes.
+- Ruff found no issues. Bandit reported the same 13 low-severity process-launch warnings in application and build files as before.
+
+| Local development package | SHA-256 |
+|---|---|
+| Pi desktop | f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c |
+| Laptop Link | dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de |
+
+These checks used synthetic data and simulated connections on a Linux laptop. No Pi access, real pairing, credential changes, installation or release occurred. The earlier 42.15 review covers only that kit.
 
 ## Preview 42.15 card verification
 
@@ -748,7 +770,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist. See [next steps](NEXT-STEPS.md).
+Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
