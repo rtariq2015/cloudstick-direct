@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.
+
+Suggested request — Plan a permanent Install button in Link with sign-in, delivery checks and a clear result if recovery is needed.
+
 ## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
 
 [Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.

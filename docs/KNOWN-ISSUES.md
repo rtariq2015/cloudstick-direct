@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries. Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key.
+
 ## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
 
 [Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The standard procedure needs an independent offline signer. A temporary process on the receiving laptop shares its operating system and requires a separate decision.

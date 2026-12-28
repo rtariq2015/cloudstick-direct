@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T21:04:15Z (UTC). **Milestone:** Preview 42.16 dev13 signing readiness.
-**Overall status:** The four package checks and the isolated signing preflight passed. A signed update and a real installation test are still pending.
+**Updated:** 2026-12-28T21:34:05Z (UTC). **Milestone:** Preview 42.16 dev13 supervised installation.
+**Overall status:** One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `a43e8acdaee624874609d84a71423f24851fb1fc` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `4fb969271b8d98a775eece53a020a51457ad0ac2` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Resolve where to sign the first private update. |
-| Completed tasks | Verified the four package checksums and isolated preflight. |
-| Remaining tasks | Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.; Keep the signed file private and check the destination before delivery. |
+| Active tasks | The laptop Install button worked for this test only. A permanent option in Link remains open. |
+| Completed tasks | Created a private update containing the two reviewed application packages and both recovery packages. The laptop reader and a local copy of the Pi reader accepted the signature, version and package checksums. |
+| Remaining tasks | Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.; Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key. |
 | Source reconciliation | The local dev13 packages are identified by checksums. No deployed Git revision inferred. |
-| Automated test results | Package integrity: 4 passed / 0 skipped; Isolated signing preflight: 1 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent security review (21d0a10): No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory.; Independent data integrity review (21d0a10): No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory.; Offline signing requirements review (4ab1de4): Confirmed the separate signing environment and the need for a verified public key on both devices. The initial review did not start. The second invocation completed.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (a43e8ac): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | The standard procedure needs an independent offline signer. A temporary process on the receiving laptop shares its operating system and requires a separate decision.; The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.; Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
-| Raspberry Pi modified? | **No** — No device changes during signing preparation. No release key created or update sent. |
-| Required owner approvals | The owner requested a signed manual update test. The decision on a temporary signing exception is pending. |
-| Exact recommended next action | Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result. |
-| Suggested owner prompt | Confirm the signing method for this build and check that the paired Pi can receive it. |
-| Attempt budgets | One preparation. No live signing, transfer or installation attempt. |
+| Automated test results | Package integrity: 4 passed / 0 skipped; Isolated signing preflight: 1 passed / 0 skipped; Synthetic history with old and new readers: 3 passed / 0 skipped; Signed file verification: 2 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent security review (21d0a10): No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory.; Independent data integrity review (21d0a10): No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory.; Offline signing requirements review (4ab1de4): Confirmed the separate signing environment and the need for a verified public key on both devices. The initial review did not start. The second invocation completed.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (4fb9692): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries.; The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.; The tested update installs the dev10 application and installer from a specific starting pair, the 42.15 installer and dev4 desktop. Link and the updater use dev13. Other starting versions remain unverified.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
+| Raspberry Pi modified? | **Yes** |
+| Required owner approvals | One-time approvals covered signing, supervised delivery and installation. A future release requires separate approval. |
+| Exact recommended next action | Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting. |
+| Suggested owner prompt | Plan a permanent Install button in Link with sign-in, delivery checks and a clear result if recovery is needed. |
+| Attempt budgets | One build and one installation test. No further attempt authorized. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,18 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev13 supervised installation
+
+2026-12-28T21:34:05Z · [Signing preparation](#preview-4216-dev13-signing-readiness) · [Dated evidence](PROJECT-STATUS.json)
+
+**One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery.**
+
+Created a private update containing the two reviewed application packages and both recovery packages. The laptop reader and a local copy of the Pi reader accepted the signature, version and package checksums.
+
+The two offline reader checks used the same file and public verification key on the laptop. They do not establish a successful transfer, installation, hardware rollback or upload.
+
+The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.
 
 ## Preview 42.16 dev13 signing readiness
 
@@ -1479,7 +1491,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result. See [next steps](NEXT-STEPS.md).
+Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

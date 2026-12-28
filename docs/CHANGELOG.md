@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery. The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.
+
 ## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
 
 [Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The four package checks and the isolated signing preflight passed. A signed update and a real installation test are still pending. No device changes during signing preparation. No release key created or update sent.

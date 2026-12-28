@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T21:04:15Z",
+  "updated_at": "2026-12-28T21:34:05Z",
   "development": {
-    "milestone": "Preview 42.16 dev13 signing readiness",
-    "overall_status": "The four package checks and the isolated signing preflight passed. A signed update and a real installation test are still pending.",
+    "milestone": "Preview 42.16 dev13 supervised installation",
+    "overall_status": "One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery.",
     "source_version": {
-      "git_sha": "a43e8acdaee624874609d84a71423f24851fb1fc",
+      "git_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -34,16 +34,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "a43e8acdaee624874609d84a71423f24851fb1fc",
-        "verified_at": "2026-12-28T21:02:50Z",
+        "verified_head_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
+        "verified_at": "2026-12-28T21:06:02Z",
         "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Resolve where to sign the first private update."
+      "The laptop Install button worked for this test only. A permanent option in Link remains open."
     ],
     "completed_work": [
-      "Verified the four package checksums and isolated preflight."
+      "Created a private update containing the two reviewed application packages and both recovery packages. The laptop reader and a local copy of the Pi reader accepted the signature, version and package checksums."
     ],
     "component_status": [
       {
@@ -123,8 +123,8 @@
       }
     ],
     "remaining_work": [
-      "Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.",
-      "Keep the signed file private and check the destination before delivery."
+      "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
+      "Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key."
     ],
     "new_audit_findings": [
       {
@@ -172,6 +172,20 @@
         "scope": "Isolated signing preflight",
         "passed": 1,
         "total": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Synthetic history with old and new readers",
+        "passed": 3,
+        "total": 3,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Signed file verification",
+        "passed": 2,
+        "total": 2,
         "skipped": 0,
         "failed": 0
       }
@@ -800,14 +814,14 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "a43e8acdaee624874609d84a71423f24851fb1fc",
+        "reviewed_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "The standard procedure needs an independent offline signer. A temporary process on the receiving laptop shares its operating system and requires a separate decision.",
+      "Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries.",
       "The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.",
-      "Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.",
+      "The tested update installs the dev10 application and installer from a specific starting pair, the 42.15 installer and dev4 desktop. Link and the updater use dev13. Other starting versions remain unverified.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
       "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
@@ -822,14 +836,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "The owner requested a signed manual update test. The decision on a temporary signing exception is pending."
+      "One-time approvals covered signing, supervised delivery and installation. A future release requires separate approval."
     ],
-    "next_action": "Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.",
-    "suggested_owner_prompt": "Confirm the signing method for this build and check that the paired Pi can receive it.",
-    "pi_modified": false,
-    "pi_activity": "No device changes during signing preparation. No release key created or update sent.",
-    "record_semantics": "Local checks cover the files and the signing environment. They do not establish transfer, installation, physical recovery or live backup health.",
-    "attempt_budget_state": "One preparation. No live signing, transfer or installation attempt.",
+    "next_action": "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
+    "suggested_owner_prompt": "Plan a permanent Install button in Link with sign-in, delivery checks and a clear result if recovery is needed.",
+    "pi_modified": true,
+    "pi_activity": "The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.",
+    "record_semantics": "The two offline reader checks used the same file and public verification key on the laptop. They do not establish a successful transfer, installation, hardware rollback or upload.",
+    "attempt_budget_state": "One build and one installation test. No further attempt authorized.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -11611,7 +11625,7 @@
       "next_action": "Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved."
     },
     "manual_4216_dev13": {
-      "reported_at": "2026-12-28T21:04:15Z",
+      "reported_at": "2026-12-28T21:34:05Z",
       "inventory_sha256": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
       "observations": [
         {
@@ -11631,9 +11645,37 @@
           "total": 1,
           "units": "checks",
           "limits": "Local checks cover the files and the signing environment. They do not establish transfer, installation, physical recovery or live backup health."
+        },
+        {
+          "observed_at": "2026-12-28T21:10:27Z",
+          "evidence_class": "Local offline checks",
+          "command": "Read the final private bundle with both package readers",
+          "passed": 2,
+          "total": 2,
+          "units": "readers",
+          "limits": "The two offline reader checks used the same file and public verification key on the laptop. They do not establish a successful transfer, installation, hardware rollback or upload."
+        },
+        {
+          "observed_at": "2026-12-28T21:30:03.098305+00:00",
+          "evidence_class": "Supervised physical test",
+          "command": "Check the signed updater result against the package acceptance criteria",
+          "units": "installations",
+          "passed": 1,
+          "total": 1,
+          "limits": "One supervised private update. Standard delivery, off-site access, physical rollback and new cloud uploads remain unverified."
+        },
+        {
+          "observed_at": "2026-12-28T21:31:44Z",
+          "evidence_class": "Synthetic history",
+          "command": "Compare both history readers with one shared and two newer activity labels",
+          "units": "scenarios",
+          "passed": 3,
+          "total": 3,
+          "limits": "The older reader hid history for both newer labels. The newer reader accepted all three. Synthetic data only."
         }
       ],
-      "next_action": "Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result."
+      "next_action": "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
+      "signed_check_utc": "2026-12-28T21:10:27Z"
     }
   },
   "operational_health": {
