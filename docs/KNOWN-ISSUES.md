@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[All three dev3 findings passed the new checks](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Close older Link windows before changing versions. The window check covers standard Linux launchers. A sudden stop during a save can leave an empty pairing entry. Check access on the Pi, choose **Revoke** there to end permission and remove the local entry in Link before pairing again. Independent review of dev4, live delivery and a physical trial remain open.
+
 ## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
 
 [See the three findings and recovery steps](PROJECT-STATUS.md#preview-4216-dev3-independent-review). An older Link window opened during the final save can replace the new selection. An expired session can retry a pending request to the old Pi during a local pairing change. A complete but unconfirmed save can block a fresh code until Link is reopened and the saved connection removed. Use one version at a time. Revoke on the Pi to end access.

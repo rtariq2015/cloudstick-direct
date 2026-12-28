@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[Read the fixes and test results](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing.
+
+Keep the current SD card. Finish any pairing or pending requests and close all Link windows before a future update. The test packages are local. A live update needs a verified release and separate approval.
+
+Suggested request — Review the Preview 42.16 dev4 Pi and CloudStick Link packages independently for security and data integrity.
+
 ## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
 
 [Read the independent review](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Before wider use, stop retries when the saved Pi changes, keep old and new Link windows separate during updates and explain recovery after an interrupted save.

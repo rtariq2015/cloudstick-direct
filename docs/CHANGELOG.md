@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[Fixed three pairing issues](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). An older window can no longer take over the tested save. Orca stops retrying after a change of Pi. Link offers **Review saved pairing** after a save error. All 178 laptop tests passed and the 85 Pi tests passed again on ARM. Tested updates in both directions and automatic recovery from a failed final check on the virtual Pi. No physical changes.
+
 ## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
 
 [Reviewed the exact dev3 packages](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Verified the archive checksums and earlier test records. Confirmed the removal screen fix and reproduced a narrow overlap with older versions, a pending connector retry and unclear interrupted-save guidance. No software or hardware change.
