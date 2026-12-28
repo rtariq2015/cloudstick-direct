@@ -1,4 +1,7 @@
 [Unit]
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
 Description=CloudStick Direct Modern Interface
 After=network.target
 
@@ -8,8 +11,8 @@ User=pi
 Group=pi
 Environment=CLOUDSTICK_SHARED_FOLDER=qualification
 ExecStart=/usr/bin/python3 /home/pi/cloudstick-direct-v2/server.py
-Restart=on-failure
-RestartSec=5
+Restart=always
+RestartSec=10s
 NoNewPrivileges=true
 UMask=0077
 

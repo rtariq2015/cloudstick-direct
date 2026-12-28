@@ -55,7 +55,7 @@ def run(*args, timeout=20, budget=None, rollback=False, minimum_timeout=0):
             args, capture_output=True,
             text=True, timeout=timeout
         )
-        return p.returncode, p.stdout.strip()
+        return p.returncode, p.stdout.removesuffix("\n")
     except (OSError, subprocess.TimeoutExpired):
         return 1, ""
 
@@ -97,6 +97,11 @@ def candidate_uuid(ssid, budget=None):
     if rc:
         return None
 
+    # nmcli -g emits one escaped field. Compare its canonical wire form
+    # without trimming significant spaces or accepting extra fields/rows.
+    if not ssid or "\n" in ssid or "\r" in ssid:
+        return None
+    escaped_ssid = ssid.replace("\\", "\\\\").replace(":", "\\:")
     matches = []
 
     for line in output.splitlines():
@@ -122,7 +127,7 @@ def candidate_uuid(ssid, budget=None):
             "connection", "show", uuid, budget=budget
         )
 
-        if rc1 == rc2 == 0 and name == ssid and auto == "yes":
+        if rc1 == rc2 == 0 and name == escaped_ssid and auto == "yes":
             matches.append(uuid)
 
     return matches[0] if len(matches) == 1 else None
@@ -169,6 +174,38 @@ def self_test():
     assert ready(3, 300)
     print("V152_CONTROLLER_SELF_TEST_PASS")
 
+
+
+def disconnected(state, now, execute, budget, run, save):
+    if not execute:
+        return "WAIT_FOR_NETWORKMANAGER"
+    rc, raw = run("/usr/bin/env", "LC_ALL=C", "/usr/bin/nmcli", "-g",
+                  "GENERAL.STATE,GENERAL.AUTOCONNECT", "device", "show", "wlan0",
+                  timeout=5, budget=budget)
+    lines = raw.splitlines()
+    if rc or len(lines) != 2 or lines[0].split(" ")[0] != "30" or lines[1] != "yes":
+        return "WAIT_FOR_NETWORKMANAGER"
+    # Do not count an earlier connected-state failure toward a later failover.
+    state["failures"] = 0
+    state.pop("last_observation", None)
+    state.pop("observation_reason", None)
+    first = state.get("disconnected_at")
+    if first is None:
+        state["disconnected_at"] = now
+        save(state)
+        return "WIFI_DISCONNECTED: waiting for automatic reconnect"
+    if state.get("scans", 0) >= 2:
+        return "WIFI_DISCONNECTED: check Wi-Fi settings or sign-in"
+    if now - first < 45 or now - state.get("last_scan", -300) < 300:
+        return "WAIT_FOR_NETWORKMANAGER"
+    state["last_scan"] = now
+    state["scans"] = state.get("scans", 0) + 1
+    save(state)
+    rc, _ = run("/usr/bin/nmcli", "device", "wifi", "rescan", "ifname", "wlan0",
+                timeout=10, budget=budget)
+    return "WIFI_SCAN_UNAVAILABLE" if rc else "WIFI_SCAN_REQUESTED"
+
+
 def main():
     try:
         control(Budget())
@@ -195,8 +232,13 @@ def control(budget):
         previous = active_uuid(budget)
 
         if not previous:
-            print("WAIT_FOR_NETWORKMANAGER")
+            print(disconnected(state, now, execute, budget, run, save))
             return
+
+        if execute and "disconnected_at" in state:
+            state.pop("disconnected_at")
+            state.pop("scans", None)
+            save(state)
 
         if state.get("connection") != previous:
             state["failures"] = 0

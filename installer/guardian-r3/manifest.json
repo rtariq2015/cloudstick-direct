@@ -1,0 +1,238 @@
+{
+  "etc/systemd/system/apt-daily-upgrade.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/apt-daily.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-backup-status.service": {
+    "mode": 420,
+    "sha256": "570d42fbbb8b2f5b6739aa4ef6ad2d361a11dda481245dffa20773152fa17604"
+  },
+  "etc/systemd/system/cloudstick-backup-status.timer": {
+    "mode": 420,
+    "sha256": "dad7df2d07779d032e99486300ff15eaa41a71fe2177b764a60ca4f107ce2ff1"
+  },
+  "etc/systemd/system/cloudstick-clock.service": {
+    "mode": 420,
+    "sha256": "d06f948ead28f7a8c0c66605d5231e9bcbbae8d2c8a94dac321d67e815a784cd"
+  },
+  "etc/systemd/system/cloudstick-clock.service.d/guardian.conf": {
+    "mode": 420,
+    "sha256": "e9c23bd03e6adec880a7591b1c680c5bff370e54df92c65b4c3e327700b4a2b3"
+  },
+  "etc/systemd/system/cloudstick-clock.timer": {
+    "mode": 420,
+    "sha256": "3e172b76b85a9582596b67ef314ec86f40c34d2faf8b269c2b46439297b6584c"
+  },
+  "etc/systemd/system/cloudstick-clock.timer.d/interval.conf": {
+    "mode": 420,
+    "sha256": "d88839a4c9ee9feb1296ffa397e3e71182169b9d3163493ebfa91e2906a4ca82"
+  },
+  "etc/systemd/system/cloudstick-direct-refresh.service": {
+    "mode": 420,
+    "sha256": "9c58f83912fca0092a23218fc228c64a561dc4018fd8076b7fad35a481a98aba"
+  },
+  "etc/systemd/system/cloudstick-direct-refresh.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-direct-refresh.timer": {
+    "mode": 420,
+    "sha256": "67fcdde1f69956afbe482d3a066ef3762c89dddf4e1129038fe74f10595c24fe"
+  },
+  "etc/systemd/system/cloudstick-direct-ui.service": {
+    "mode": 420,
+    "sha256": "82c37f13d3db29fbe28d49deed4170dd9197c7c982ae4f53d0d00f6b771f0e28"
+  },
+  "etc/systemd/system/cloudstick-filen-usb.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-gadget.service": {
+    "mode": 420,
+    "sha256": "951e10fd037ae5c8390175b12056394626e7cbbcdcb1be374e8b23569dfe8f90"
+  },
+  "etc/systemd/system/cloudstick-gadget.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-gadget.service.d/desktop-pause.conf": {
+    "mode": 420,
+    "sha256": "b135882847d06587aee1ea886bf177cedbced1c1eec05f74f57caedccc64fa36"
+  },
+  "etc/systemd/system/cloudstick-guardian.service": {
+    "mode": 420,
+    "sha256": "948e3df2bb313277b89e006a926a0f820871790acd191360f739977c099ce0ff"
+  },
+  "etc/systemd/system/cloudstick-guardian.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-guardian.service.d/recovery.conf": {
+    "mode": 420,
+    "sha256": "3dbd3149f0fea5dc2aa0a659b30ed76b123e41bd0f7458a2397c5a497bf004ff"
+  },
+  "etc/systemd/system/cloudstick-guardian.service.d/wifi-timeout.conf": {
+    "mode": 420,
+    "sha256": "76bf68c075f4f519770085b67ccd7e8e4a0c1a87a494a4c360c24db9dd388fa3"
+  },
+  "etc/systemd/system/cloudstick-guardian.timer": {
+    "mode": 420,
+    "sha256": "c96d8d8356e182849d771ed82746c2201bed6b85e844bd139b999c34d1c4e093"
+  },
+  "etc/systemd/system/cloudstick-maintenance.service": {
+    "mode": 420,
+    "sha256": "71479910f7b36e678dcc010ce677da76094efa7888f31b42b298296d5f1993d5"
+  },
+  "etc/systemd/system/cloudstick-maintenance.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/cloudstick-maintenance.socket": {
+    "mode": 420,
+    "sha256": "fd18026b055e112171c6c78b69d767e51e569c4e2f62d844f8e0e5a2487521ed"
+  },
+  "etc/systemd/system/cloudstick-radio.service": {
+    "mode": 420,
+    "sha256": "7b3963e607b111aff8327b4f373d6306e69fed178e4ab34b5b8af05ecf8839e8"
+  },
+  "etc/systemd/system/cloudstick-radio.timer": {
+    "mode": 420,
+    "sha256": "30ff34a522a9d3890cbf1d5c5769993a5921c915323d57c1e1a7537795dbd601"
+  },
+  "etc/systemd/system/cloudstick-sd-finalize.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/systemd/system/packagekit.service.d/90-radio.conf": {
+    "mode": 420,
+    "sha256": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59"
+  },
+  "etc/tmpfiles.d/cloudstick-direct.conf": {
+    "mode": 420,
+    "sha256": "8c0b097b030ef854e90fa2a5d864bbbb99294ae2812e3d3034405f448ec48233"
+  },
+  "home/pi/cloudstick-direct-v2/server.py": {
+    "mode": 420,
+    "sha256": "5f6e927c71b200fcb74ef4c6e10dc0c23d6e3a0f837e8121ff6f26780200af87"
+  },
+  "opt/cloudstick-guardian/guardian.py": {
+    "mode": 420,
+    "sha256": "715f73c54a99ea8986d8168d3d751e7681a9e8cf0a82855a20c12be0d2c7eef3"
+  },
+  "opt/cloudstick-guardian/radio_recovery.py": {
+    "mode": 420,
+    "sha256": "d867cf61186f9c953ff38c9be835ca11ed045325a879fb422e6efa2c3f6abef0"
+  },
+  "opt/cloudstick-guardian/storage_manager.py": {
+    "mode": 420,
+    "sha256": "b08a76a215a9d2f13c1d2227fc36d73c5225ed5a27c51abce0ef47cb9453889d"
+  },
+  "opt/cloudstick-guardian/web_auth.py": {
+    "mode": 420,
+    "sha256": "3e11a8fff785a88250e2b74620e654b43d5ff5a82b417eb7c0a2f991f25ceefc"
+  },
+  "opt/cloudstick-guardian/wifi_controller.py": {
+    "mode": 420,
+    "sha256": "af2ebe9fc04878dd22443a3bfe58fb740da9865b158364a698e99cf571971f6d"
+  },
+  "opt/cloudstick-guardian/wifi_decision.py": {
+    "mode": 420,
+    "sha256": "d929f7ca6c3e0ea147b0fa1d45b3db1e32a6c5ddc4535b6d47360d88293489dc"
+  },
+  "opt/cloudstick-guardian/wifi_selection.py": {
+    "mode": 420,
+    "sha256": "53568d4143c6d3f24875b2a7a899adcd2f38d3e05ddf035f9e9cc7c0378192e4"
+  },
+  "opt/cloudstick-maintenance/server.py": {
+    "mode": 420,
+    "sha256": "58a3ff95e68db2cce0fec9fd7f7a59e43a3c6aafbf92aa242341f7c573a33c88"
+  },
+  "opt/cloudstick-storage/CloudStick_Storage_Stage04.py": {
+    "mode": 420,
+    "sha256": "a50e51f0b9384c49c51e7b32c044a75dcafab00f1cc5357bfbe8a376af6d54b6"
+  },
+  "opt/cloudstick-storage/CloudStick_Storage_Stage07.py": {
+    "mode": 420,
+    "sha256": "21bf1c77b078e2ba50958b3f5481b6e70ae9887ebbd8d7141b093f9b6889a8b7"
+  },
+  "opt/cloudstick-storage/CloudStick_Storage_Stage09.py": {
+    "mode": 420,
+    "sha256": "e96ec08ca36af82c99caa0bb4c156fb8df851d6b6229366b6b08514a5d8e63ff"
+  },
+  "opt/cloudstick-storage/backup-release-v1/backup_executor.py": {
+    "mode": 420,
+    "sha256": "5ab79e991dc2ab84c0dc364d298ff8feb0ece0dd083db94f5baaec11d2a18f9d"
+  },
+  "opt/cloudstick-storage/backup-release-v1/backup_executor_pins.json": {
+    "mode": 420,
+    "sha256": "3c16772d799264111ed88ea1bdfa6df5c236d2db978e41bc2c1b7172e92034b4"
+  },
+  "opt/cloudstick-storage/backup-release-v1/file_backup.py": {
+    "mode": 420,
+    "sha256": "1cf14efaf661fa8dbd7400ff777e8a550ed3600ddc3b3976e51dac1439e1db58"
+  },
+  "opt/cloudstick-storage/backup-release-v1/test_integration.py": {
+    "mode": 420,
+    "sha256": "d1484682fdafffede62b6a6fa50e422e86d58e3e9b413d6aea889567eb1d2119"
+  },
+  "opt/cloudstick-storage/backup_catalog.py": {
+    "mode": 420,
+    "sha256": "6ad95d9535d6feb03676e42c8041b0bd98602384d7554753790045220d075a24"
+  },
+  "opt/cloudstick-storage/coordinator.py": {
+    "mode": 420,
+    "sha256": "1b1342a0962e18f09d4758ed2fe219b6f6e710a87f16fa62be755e0bf83e6173"
+  },
+  "opt/cloudstick-storage/file_backup.py": {
+    "mode": 420,
+    "sha256": "8b7336e3a971128d0db01b75bc397066e99d6453d31ce1400a867dcfd88630df"
+  },
+  "opt/cloudstick-storage/publish_backup_status.py": {
+    "mode": 420,
+    "sha256": "73d0b24a88a6caab06ec5baae79296bfab072dca44ac01ec35de46893032928c"
+  },
+  "opt/cloudstick-storage/restore-release-v1/candidate_core.py": {
+    "mode": 420,
+    "sha256": "e8f1859cbc7c2180e89ca4eaebe5ef499f08f3fac76445a18964b3b40fe618de"
+  },
+  "opt/cloudstick-storage/restore-release-v1/pins.json": {
+    "mode": 420,
+    "sha256": "6debbf636ccf2511e57198fbd99f7c0b463f66e504c179363f3034b51ad78c62"
+  },
+  "opt/cloudstick-storage/restore-release-v1/restore_candidate.py": {
+    "mode": 420,
+    "sha256": "23c09fe43fc4f0b6cdaeedb8facc683fda12b8167d03b3a8fc712a0d6e6099fe"
+  },
+  "opt/cloudstick-storage/restore-release-v1/test_candidate.py": {
+    "mode": 420,
+    "sha256": "d626daf7c1d05e1f635381564f3069b6175727b0bd732e8ee1d0e334e4986f44"
+  },
+  "opt/cloudstick-storage/storage_core.py": {
+    "mode": 420,
+    "sha256": "1828e95f68473ed22e01324872f7f7136af616379f12a60425e745b5dbb6fd88"
+  },
+  "opt/cloudstick/desktop_mode.py": {
+    "mode": 420,
+    "sha256": "8b32ee432fd654cfe5f1a00d9e996524b9a2b4f315d9d6725d248ddb8c8484ff"
+  },
+  "usr/local/lib/cloudstick/clock_recovery.py": {
+    "mode": 420,
+    "sha256": "1cad0c9dfb176c3b98d3fe23d9984ce93a2bdf4abf525894e124d994fe0ae57a"
+  },
+  "usr/local/lib/cloudstick/publish_clock.py": {
+    "mode": 420,
+    "sha256": "5158de5bed449d478b392b9694fd0de8a5c82f2a22df9b5d179b6bdcdae07fc3"
+  },
+  "usr/local/sbin/cloudstick-direct-refresh": {
+    "mode": 493,
+    "sha256": "786a4ca80cde4ee78d1d5ed9dad530821c8ae9af934250a113d249982d411767"
+  },
+  "usr/local/sbin/cloudstick-maintenance": {
+    "mode": 493,
+    "sha256": "24c65d0c49b07f3a9836d03b25750c7f2f747a2565177011e7acf0f996246bf8"
+  }
+}

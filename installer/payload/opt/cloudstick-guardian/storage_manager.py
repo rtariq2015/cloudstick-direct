@@ -4,6 +4,8 @@ import os
 import shutil
 import stat
 import subprocess
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 GIB = 1024**3
@@ -32,7 +34,51 @@ def run(*args):
         return 1, ""
 
 
+# Five minute interval, thirty seconds of timer coalescing and a bounded
+# ninety second publication. A missed cycle needs a visible warning.
+INVENTORY_MAX_AGE = 300 + 30 + 90
+
+
+def refresh_result():
+    code, text = run("/usr/bin/systemctl", "show", "--no-pager",
+                     "--property=LoadState,ActiveState,Result",
+                     "cloudstick-backup-status.service")
+    if code:
+        return "unknown"
+    values = dict(line.split("=", 1) for line in text.splitlines() if "=" in line)
+    if values.get("LoadState") != "loaded":
+        return "unknown"
+    if values.get("ActiveState") == "failed" or values.get("Result") not in (None, "success"):
+        return "failed"
+    if values.get("ActiveState") in ("activating", "active"):
+        return "refreshing"
+    if values.get("ActiveState") == "inactive" and values.get("Result") == "success":
+        return "current"
+    return "unknown"
+
+
+def snapshot_state(data, refresh, age):
+    # Never promote a previous boot's snapshot on the default "success"
+    # value of a oneshot service that has not yet run. Keep the counts.
+    if refresh == "failed":
+        return refresh
+    try:
+        boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        if not boot or data.get("boot_id") != boot:
+            return "previous"
+        checked = data.get("checked_boottime")
+        if type(checked) not in (int, float):
+            return "unknown"
+        elapsed = time.clock_gettime(time.CLOCK_BOOTTIME) - checked
+    except (OSError, ValueError, OverflowError):
+        return "unknown"
+    if not (0 <= elapsed <= INVENTORY_MAX_AGE and -5 <= age <= INVENTORY_MAX_AGE):
+        return "stale"
+    return refresh
+
+
 def backup_status():
+    refresh = refresh_result()
     path = Path(
         "/var/lib/cloudstick-public-status/backup-status.json"
     )
@@ -53,8 +99,15 @@ def backup_status():
         if d.get("version") != 1:
             raise ValueError("Unknown status version")
 
+        stamp = datetime.fromisoformat(d["updated_at"])
+        if stamp.tzinfo is None:
+            raise ValueError("Missing time zone")
+        age = (datetime.now(UTC) - stamp).total_seconds()
+        refresh = snapshot_state(d, refresh, age)
         result = {
-            "available": True,
+            "available": refresh == "current",
+            "has_snapshot": True,
+            "refresh_state": refresh,
             "updated_at": d["updated_at"],
             "snapshot_only": True,
             "backup_mode": "local_console_only",
@@ -76,9 +129,11 @@ def backup_status():
 
         return result
 
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, AttributeError, RecursionError):
         return {
             "available": False,
+            "has_snapshot": False,
+            "refresh_state": refresh if refresh != "current" else "unavailable",
             "restore_enabled": False
         }
 

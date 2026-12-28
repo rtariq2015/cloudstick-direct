@@ -1,6 +1,9 @@
 import hashlib
 import hmac
 import json
+import os
+import math
+import re
 import secrets
 import socket
 import select
@@ -14,6 +17,11 @@ AUTH = json.loads(Path(
 ).read_text())
 
 STATE = Path("/run/cloudstick-maintenance-state")
+
+# Only repair evidence survives restart. Passwords, sessions and rate limits
+# remain in the private runtime directory.
+JOBS = Path("/var/lib/cloudstick-repair-jobs")
+BOOT = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
 ALLOWED = {
     "refresh": "cloudstick-direct-refresh.timer",
@@ -44,6 +52,71 @@ def save_state(name, data):
         tmp = STATE / (name + ".tmp")
         tmp.write_text(json.dumps(data))
         tmp.replace(STATE / name)
+
+def load_job():
+    """Treat only a missing job in an available directory as empty."""
+    with state_lock:
+        try:
+            job = json.loads((JOBS / "job.json").read_text())
+        except FileNotFoundError:
+            if not JOBS.is_dir():
+                raise
+            return {}
+        if (not isinstance(job, dict) or not isinstance(job.get("id"), str)
+                or not re.fullmatch("[0-9a-f]{48}", job["id"])
+                or job.get("state") not in ("pending", "unknown", "reviewed", "failed", "success")
+                or not isinstance(job.get("boot"), str) or not job["boot"]
+                or not isinstance(job.get("created"), (float, int))
+                or not math.isfinite(job["created"]) or job["created"] < 0
+                or job.get("verb") not in ("restart", "start")
+                or job.get("unit") not in (ALLOWED if job["verb"] == "restart" else START_ALLOWED).values()):
+            raise ValueError("Invalid repair record")
+        return job
+
+
+def sync_path(path, flags):
+    fd = os.open(path, os.O_RDONLY | flags | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def save_job(job):
+    with state_lock:
+        tmp = JOBS / "job.tmp"
+        tmp.write_text(json.dumps(job))
+        sync_path(tmp, 0)
+        tmp.replace(JOBS / "job.json")
+        sync_path(JOBS, os.O_DIRECTORY)
+        sync_path(JOBS.parent, os.O_DIRECTORY)
+
+
+def running():
+    return active_job is not None and active_job.is_alive()
+
+
+def recovery(job):
+    if not job or job["state"] not in ("pending", "unknown") or running():
+        return None
+    services = ALLOWED if job["verb"] == "restart" else START_ALLOWED
+    service = next(key for key, unit in services.items() if job["unit"] == unit)
+    return {"job": job["id"], "service": service,
+            "message": "We lost the result of a repair. Check what happened before continuing."}
+
+
+def repair_snapshot(expected=None):
+    """Report the current hold without submitting, approving or extending a repair."""
+    with state_lock:
+        job = load_job()
+        if running():
+            return {"busy": True, "recovery": None}
+        snapshot = {"busy": False, "recovery": recovery(job)}
+        if (job and expected == job["id"]
+                and job["state"] in ("success", "failed", "reviewed")):
+            snapshot["outcome"] = job["state"]
+        return snapshot
+
 
 def authorized(password):
     now = time.monotonic()
@@ -119,6 +192,7 @@ def request(data):
         return 200, {
             "message": "Maintenance unlocked",
             "session": token,
+            **repair_snapshot(),
             "expiresIn": SESSION_SECONDS
         }, None
 
@@ -143,8 +217,11 @@ def request(data):
     if action == "support":
         return 200, {"authorized": True}, None
 
+    if action == "check_repair":
+        return 200, repair_snapshot(data.get("job")), None
+
     if action == "status":
-        job = read_state("job.json", {})
+        job = load_job()
         token = data.get("job", "")
 
         if not isinstance(token, str) or not token:
@@ -153,7 +230,20 @@ def request(data):
         if not hmac.compare_digest(token, job.get("id", "")):
             return 404, {"message": "Job not found"}, None
 
+        hold = recovery(job)
+        if hold:
+            return 200, {"state": "unknown", "recovery": hold, "message": hold["message"]}, None
         return 200, job, None
+
+    if action == "review":
+        with state_lock:
+            job = load_job()
+            hold = recovery(job)
+            if not hold or data.get("job") != hold["job"]:
+                return 409, {"message": "The repair changed. Check again."}, None
+            job.update(state="reviewed", message="Result still unknown. No repair was repeated.")
+            save_job(job)
+            return 200, {"message": job["message"]}, None
 
     allowed = (
         ALLOWED if action == "restart"
@@ -169,9 +259,11 @@ def request(data):
         return 429, {"message": "A maintenance repair is still running"}, None
 
     now = time.monotonic()
-    previous = read_state("job.json", {})
-
-    if now - previous.get("created", -1000) < 30:
+    previous = load_job()
+    hold = recovery(previous)
+    if hold:
+        return 409, {"message": hold["message"], "recovery": hold}, None
+    if previous.get("boot") == BOOT and now - previous["created"] < 30:
         return 429, {
             "message": "Please allow 30 seconds between repairs"
         }, None
@@ -181,11 +273,12 @@ def request(data):
         "unit": allowed[data["service"]],
         "verb": action,
         "created": now,
+        "boot": BOOT,
         "state": "pending",
         "message": "Maintenance request accepted"
     }
 
-    save_state("job.json", job)
+    save_job(job)
     return 202, job, job
 
 def repair(job):
@@ -221,8 +314,8 @@ def repair(job):
             )
 
     except (OSError, subprocess.TimeoutExpired):
-        job["state"] = "failed"
-        job["message"] = "Restart timed out or failed."
+        job["state"] = "unknown"
+        job["message"] = "Repair result unknown. Check diagnostics before continuing."
 
 
     print(
@@ -230,16 +323,15 @@ def repair(job):
         job["unit"], job.get("verb", "restart"),
         job["state"], flush=True
     )
-    save_state("job.json", job)
+    save_job(job)
 
 def run_repair(job):
     try:
         repair(job)
     except Exception:
-        # Unexpected worker failures must not leave accepted intent pending.
-        job["state"] = "failed"
-        job["message"] = "Maintenance worker failed. Check through SSH."
-        save_state("job.json", job)
+        # Never replace a durable claim with an invented failure. After
+        # the worker exits the owner can review it, even after a reboot.
+        print("Repair outcome unconfirmed", flush=True)
 
 listener = socket.socket(fileno=3)
 
@@ -263,7 +355,10 @@ try:
                     continue
 
                 data = json.loads(raw)
-                code, result, job = request(data)
+                try:
+                    code, result, job = request(data)
+                except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+                    code, result, job = 503, {"message": "Cannot verify the repair record. Check storage."}, None
 
                 conn.sendall(json.dumps({
                     "code": code,
@@ -282,7 +377,7 @@ try:
             except Exception:
                 job["state"] = "failed"
                 job["message"] = "Maintenance worker could not start."
-                save_state("job.json", job)
+                save_job(job)
 finally:
     if active_job is not None and active_job.ident is not None:
         active_job.join()

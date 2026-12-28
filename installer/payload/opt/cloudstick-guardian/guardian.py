@@ -1,6 +1,7 @@
 
 #!/usr/bin/env python3
 
+import os
 import subprocess
 import json
 from pathlib import Path
@@ -23,11 +24,59 @@ def run(*args, timeout=10):
 def report(message):
     print(message, flush=True)
 
+
+
+def check_units(run, report):
+    for label, unit in (("Website", "cloudstick-direct-ui.service"),
+                        ("Filen", "cloudstick-filen-usb.service"),
+                        ("Tailscale", "tailscaled.service")):
+        rc, output = run("/usr/bin/systemctl", "show", unit,
+                         "--property=LoadState,ActiveState,SubState,Result,NRestarts", timeout=4)
+        fields = dict(line.split("=", 1) for line in output.splitlines() if "=" in line)
+        active = fields.get("ActiveState")
+        if rc:
+            message = "status unavailable"
+        elif fields.get("LoadState") == "not-found":
+            message = "not installed"
+        elif fields.get("LoadState") != "loaded":
+            message = "unit unavailable"
+        elif active == "failed":
+            message = ("restart limit reached, check service logs"
+                       if fields.get("Result") == "start-limit-hit" else "failed, check service logs")
+        elif active == "activating" and fields.get("SubState") == "auto-restart":
+            message = "retry pending"
+        elif active == "active" and fields.get("SubState") == "running":
+            message = "running"
+        elif active == "inactive":
+            message = "inactive"
+        else:
+            message = "changing or unknown"
+        count = fields.get("NRestarts", "")
+        if (not rc and fields.get("LoadState") == "loaded" and active in ("active", "failed")
+                and count.isdecimal() and len(count) <= 10 and int(count)):
+            message += f" · {int(count)} automatic restart requests"
+        report(label + " service: " + message)
+
+
+def check_local(run, report, target):
+    rc, code = run("curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}",
+                   "--max-time", "5", target + "/")
+    if rc == 0 and code == "200":
+        report("Local website: healthy")
+    elif rc == 0 and code == "503":
+        report("Local website responding: storage or page temporarily unavailable")
+    else:
+        report("Local CloudStick website unavailable")
+
+
 def main():
+    check_units(run, report)
+    # Match the exact enabled value reported by website diagnostics.
+    flags = ("--apply",) if os.environ.get("GUARDIAN_RECOVERY") == "1" else ()
     rc, output = run(
         "/usr/bin/python3", "-I",
         "/opt/cloudstick-guardian/wifi_controller.py",
-        "--apply", timeout=150
+        *flags, timeout=150
     )
 
     report("Wi-Fi controller: " + output[:500])
@@ -35,17 +84,7 @@ def main():
     if rc:
         report("Wi-Fi controller unavailable")
 
-    rc, local = run(
-        "curl", "-sS", "-o", "/dev/null",
-        "-w", "%{http_code}",
-        "--max-time", "5", TARGET + "/"
-    )
-
-    if rc or local != "200":
-        report("Local CloudStick website unavailable")
-        return
-
-    report("Local website: healthy")
+    check_local(run, report, TARGET)
 
     rc, clock = run(
         "timedatectl", "show",
@@ -132,21 +171,22 @@ def publish_public_probe():
     import time
     import tempfile
 
-    started = time.monotonic()
-
-    rc, code = run(
-        "curl", "-sS", "-o", "/dev/null",
-        "-w", "%{http_code}",
-        "--max-time", "5", PUBLIC + "/",
-        timeout=7
-    )
-
+    skipped = PUBLIC == ("https://" + "cloudstick.invalid")
+    code = elapsed = None
+    ok = False
+    if not skipped:
+        started = time.monotonic()
+        rc, code = run(
+            "curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}",
+            "--max-time", "5", PUBLIC + "/", timeout=7
+        )
+        elapsed = round((time.monotonic() - started) * 1000)
+        ok = rc == 0 and code == "401"
     result = {
+        "skipped": skipped,
         "http_code": code,
-        "ok": rc == 0 and code == "401",
-        "response_ms": round(
-            (time.monotonic() - started) * 1000
-        ),
+        "ok": ok,
+        "response_ms": elapsed,
         "checked_monotonic": time.monotonic(),
         "boot_id": Path(
             "/proc/sys/kernel/random/boot_id"
@@ -169,7 +209,10 @@ def publish_public_probe():
         if os.path.exists(name):
             os.unlink(name)
 
-    report("Public probe: " + json.dumps(result))
+    if skipped:
+        report("Public check skipped: no public address set")
+    else:
+        report("Public probe: " + json.dumps(result))
 
 
 if __name__ == "__main__":
