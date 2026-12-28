@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Review the exact dev7 packages and the separate updater installation step before planning a supervised spare-device check. Keep the working card intact.
+
+Suggested request — Review the dev7 upgrade and rollback packages for physical testing. Leave the working Pi unchanged.
+
 ## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
 
 [Update and rollback](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Fix the upgrade so it verifies the original installation and updates the matching card files, USB monitor and backup worker together. Retest on the virtual Pi before any hardware update.

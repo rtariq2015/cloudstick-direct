@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages. Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only.
+
 ## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Preview 42.16 dev6 rejects the original 42.15 installation record after the updater changes the software version. The updater reverted the change. The two packages leave the older USB monitor, setup scripts and card recovery copies in place. The old setup scripts cannot use the new website action. A matching monitor is required for the new backup worker.

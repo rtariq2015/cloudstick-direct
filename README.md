@@ -2,10 +2,10 @@
 
 CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your computer, browse a chosen folder on a password-protected website, and optionally back up the drive to Filen.
 
-[Start here](docs/START-HERE.md) · [Update test](docs/PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · [Known issues](docs/KNOWN-ISSUES.md)
+[Start here](docs/START-HERE.md) · [Update test](docs/PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · [Known issues](docs/KNOWN-ISSUES.md)
 
 > [!IMPORTANT]
-> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. The newest development build failed its upgrade check.
+> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Preview 42.16 dev7 passed an offline test on a virtual Pi. It has not been tested on a physical Pi.
 
 ## Which version should I use?
 
@@ -13,7 +13,7 @@ CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your 
 | --- | --- |
 | Already using CloudStick | Keep the version that works. Open **CloudStick Home** on the Pi or **Applications → CloudStick Link** on your Linux laptop. |
 | Checking the previous trial | The last supervised app test used **42.15 setup with 42.16 dev4 desktop apps**. [See what changed](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update). |
-| Looking at **42.16 dev6** | **Skip this update.** It failed on the virtual Pi. The previous software came back automatically and the two queued test files survived a restart. |
+| Comparing test versions | Skip **dev6**. **Dev7** passed the [upgrade and rollback trial](docs/PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) with the new updater installed first. Keep your current installation. |
 | Starting fresh | Wait for a matching release and [follow the spare-card guide](docs/START-HERE.md#what-to-download). Writing a card erases it. |
 
 ## What do you want to do?

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Preview 42.16 dev7 passed the in-place upgrade and automatic rollback tests on one virtual Pi card. Neither step required formatting. Offline testing only. No physical Pi, real USB drive, web service or cloud account was accessed or modified.
+
 ## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
 
 [Update and rollback](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · The upgrade to 42.16 dev6 failed its final check on the virtual Pi. Automatic rollback passed, including a restart on the same card. Keep the existing installation. The physical Pi, SD card, USB equipment, Filen and public website were untouched.
