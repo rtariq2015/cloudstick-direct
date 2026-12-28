@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T05:01:31Z",
+  "updated_at": "2026-12-28T11:54:42Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 folder backup test",
-    "overall_status": "All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.",
+    "milestone": "Preview 42.16 dev4 website check",
+    "overall_status": "Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.",
     "source_version": {
-      "git_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
+      "git_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T04:57:58Z",
+        "verified_at": "2026-12-28T11:51:54Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,19 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
-        "verified_at": "2026-12-28T04:57:58Z",
-        "scope": "Documentation only. Head checked before the folder test and guide update."
+        "verified_head_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
+        "verified_at": "2026-12-28T11:51:54Z",
+        "scope": "Documentation only. Head checked before the website report."
       }
     ],
     "active_tasks": [
-      "Backup verification complete. The installation guide is ready for the documentation draft. Release files remain local for review."
+      "Stopped after the approved sessions. No automatic login remains."
     ],
     "completed_work": [
-      "Compared five automatic backups at their original paths",
-      "Checked Guardian, the queue, service status and paired Link",
-      "Rebuilt both desktop apps and tested a fresh offline image and restart",
-      "Prepared a setup guide and a clean download folder"
+      "Compared all 51 installer files and permissions with the original package in isolation",
+      "Verified the site with a synthetic sign-in and sample download",
+      "Checked local service status through Link"
     ],
     "component_status": [
       {
@@ -126,8 +125,9 @@
       }
     ],
     "remaining_work": [
-      "Review the combined image, third-party distribution terms and recovery limits before distribution",
-      "Check the combined image on an approved spare card before releasing it"
+      "Identify the final connection error before considering another session",
+      "Verify the public route, sign-in and download separately if authorized",
+      "Keep the combined image under review until approved for a spare-card trial"
     ],
     "new_audit_findings": [
       {
@@ -165,65 +165,30 @@
     },
     "automated_tests": [
       {
-        "scope": "Automatic copies and independent download comparisons",
-        "passed": 5,
-        "total": 5,
+        "scope": "Website setup and Tailscale activation unit tests",
+        "passed": 16,
+        "total": 16,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Service and timer checks",
-        "passed": 11,
-        "total": 11,
+        "scope": "Local HTTP checks with synthetic data",
+        "passed": 6,
+        "total": 6,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Scheduled jobs",
-        "passed": 4,
-        "total": 4,
+        "scope": "Changed source files rejected before and after address substitution",
+        "passed": 6,
+        "total": 6,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Final read-only Link calls",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Rebuilt app contents and permissions",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Isolated Pi app tests",
-        "passed": 85,
-        "total": 85,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Isolated laptop tests",
-        "passed": 43,
-        "total": 43,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Offline ARM guest stages",
+        "scope": "Temporary startup wait cleanup simulations",
         "passed": 3,
         "total": 3,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Full virtual drive comparison",
-        "passed": 1,
-        "total": 1,
         "skipped": 0,
         "failed": 0
       }
@@ -847,30 +812,31 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
+        "reviewed_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
         "reviewer": "Independent guide review",
         "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
-        "result": "No blocking findings in the documentation diff. Separate from package or image approval."
+        "result": "Earlier guide diff only. No new independent review of this status update."
       }
     ],
     "defects_and_blockers": [
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
-      "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing."
+      "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.",
+      "The public login and public download remain unverified. The connection exit code does not identify the cause."
     ],
     "required_owner_approvals": [
-      "Owner approved one supervised login, five real test backups and a read-only website status check",
-      "Public access changes, software release and merge require separate decisions"
+      "Two initial sessions and one explicit owner exception were consumed",
+      "No further session authorized"
     ],
-    "next_action": "Keep the working card. Review the new combined image and staged downloads separately before any public software release.",
-    "suggested_owner_prompt": "Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged.",
-    "pi_modified": true,
-    "pi_activity": "One supervised connection checked the existing setup. Five new samples were retained on USB and in Filen. No settings change, reboot of the physical device or software deployment.",
-    "record_semantics": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed.",
-    "attempt_budget_state": "One approved login and one five-file batch. No repeat or new login authorized.",
+    "next_action": "Review the last connection error before any further setup. Keep the working card intact.",
+    "suggested_owner_prompt": "Review the connection failure using the sanitized error message only. Do not connect again.",
+    "pi_modified": false,
+    "pi_activity": "No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result.",
+    "record_semantics": "Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place.",
+    "attempt_budget_state": "Two supervised attempts stopped. The owner granted a one-time exception. The last connection closed without a remote result.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2900,6 +2866,110 @@
         "record_semantics": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore.",
         "next_action": "Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.",
         "updated_at": "2026-12-28T04:25:43Z"
+      },
+      "at_dev4_folder_backup": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Independent guide review",
+            "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+            "result": "No blocking findings in the documentation diff. Separate from package or image approval."
+          }
+        ],
+        "overall_status": "All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.",
+        "attempt_budget_state": "One approved login and one five-file batch. No repeat or new login authorized.",
+        "automated_tests": [
+          {
+            "scope": "Automatic copies and independent download comparisons",
+            "passed": 5,
+            "total": 5,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Service and timer checks",
+            "passed": 11,
+            "total": 11,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Scheduled jobs",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Final read-only Link calls",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Rebuilt app contents and permissions",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Isolated Pi app tests",
+            "passed": 85,
+            "total": 85,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Isolated laptop tests",
+            "passed": 43,
+            "total": 43,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Offline ARM guest stages",
+            "passed": 3,
+            "total": 3,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Full virtual drive comparison",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing."
+        ],
+        "record_semantics": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed.",
+        "next_action": "Keep the working card. Review the new combined image and staged downloads separately before any public software release.",
+        "updated_at": "2026-12-28T05:01:31Z"
       }
     },
     "live_website_deployment": {
@@ -7195,6 +7265,39 @@
       "local_image_sha256": "c1b28271b98e5a8d2dc965926db7ff49328672d50d27add6c52c7eec7b623942",
       "release_status": "Unpublished local test candidate",
       "limits": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed."
+    },
+    "dev4_website_check": {
+      "reported_at": "2026-12-28T11:54:42Z",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T11:12:03Z",
+          "evidence_class": "Supervised preflight",
+          "observation": "The first comparison checked account templates instead of the original card package. It stopped before administrator access."
+        },
+        {
+          "observed_at": "2026-12-28T11:23:39Z",
+          "evidence_class": "Supervised preflight",
+          "observation": "A local permission comparison stopped before any administrator action."
+        },
+        {
+          "observed_at": "2026-12-28T11:50:52Z",
+          "evidence_class": "Connection result",
+          "observation": "The final supervised connection exited before it returned a remote check. The reason is unknown. No administrator action was reported."
+        },
+        {
+          "observed_at": "2026-12-28T11:51:09Z",
+          "evidence_class": "Dated read-only Link check",
+          "observation": "The local site and Tailscale service were running. These readings cannot verify a public route."
+        },
+        {
+          "observed_at": "2026-12-28T11:53:41Z",
+          "evidence_class": "Read-only private network check",
+          "observation": "A separate read-only Tailscale check confirmed the test device was reachable through the private network. The laptop could not verify the Pi’s individual public sharing permissions."
+        }
+      ],
+      "evidence_class": "Supervised test and separate offline checks. No live status implied.",
+      "detail": "For a new card, check the website and Guardian against the package that created them. The later account package contains different templates. Check the account helper separately. The first comparison stopped before making changes. An isolated check accepted the original card files and the expected address change. The second device check used a local copy with more restrictive file permissions and stopped. Comparing all 51 files directly with their packaged contents and permission records resolved that error in a local test.\n\nThe installed setup tool requires the USB data connection to be unplugged during initial activation. Everyday use allows the computer to stay connected after setup. The website uses the read-only view of USB storage. Eject the drive safely after saving files so the computer finishes writing.\n\nThe last connection closed before reporting the first check. Link subsequently reported the local website, Tailscale, USB monitoring and Filen running, and the most recent Guardian check passed. These readings cannot verify a public website. A separate read-only Tailscale check confirmed the test device was reachable through the private network. The laptop could not verify the Pi’s individual public sharing permissions.",
+      "limits": "Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place."
     }
   },
   "operational_health": {

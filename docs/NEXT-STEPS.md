@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
+
+[Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Review the last connection error before any further setup. Keep the working card intact.
+
+Suggested request — Review the connection failure using the sanitized error message only. Do not connect again.
+
 ## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
 
 [Folder backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · Keep the working card. Review the new combined image and staged downloads separately before any public software release.

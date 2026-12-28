@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
+
+[Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified. No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result.
+
 ## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
 
 [Five-file backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared. One supervised connection checked the existing setup. Five new samples were retained on USB and in Filen. No settings change, reboot of the physical device or software deployment.

@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T05:01:31Z (UTC). **Milestone:** Preview 42.16 dev4 folder backup test.
-**Overall status:** All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.
+**Updated:** 2026-12-28T11:54:42Z (UTC). **Milestone:** Preview 42.16 dev4 website check.
+**Overall status:** Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `5904b3cc5bf853a3096715f4ac5170298490c813` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `36239615186d51ffb11fa2ea26019f550c65437a` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Backup verification complete. The installation guide is ready for the documentation draft. Release files remain local for review. |
-| Completed tasks | Compared five automatic backups at their original paths; Checked Guardian, the queue, service status and paired Link; Rebuilt both desktop apps and tested a fresh offline image and restart; Prepared a setup guide and a clean download folder |
-| Remaining tasks | Review the combined image, third-party distribution terms and recovery limits before distribution; Check the combined image on an approved spare card before releasing it |
+| Active tasks | Stopped after the approved sessions. No automatic login remains. |
+| Completed tasks | Compared all 51 installer files and permissions with the original package in isolation; Verified the site with a synthetic sign-in and sample download; Checked local service status through Link |
+| Remaining tasks | Identify the final connection error before considering another session; Verify the public route, sign-in and download separately if authorized; Keep the combined image under review until approved for a spare-card trial |
 | Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
-| Automated test results | Automatic copies and independent download comparisons: 5 passed / 0 skipped; Service and timer checks: 11 passed / 0 skipped; Scheduled jobs: 4 passed / 0 skipped; Final read-only Link calls: 4 passed / 0 skipped; Rebuilt app contents and permissions: 2 passed / 0 skipped; Isolated Pi app tests: 85 passed / 0 skipped; Isolated laptop tests: 43 passed / 0 skipped; Offline ARM guest stages: 3 passed / 0 skipped; Full virtual drive comparison: 1 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (5904b3c): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): No blocking findings in the documentation diff. Separate from package or image approval. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing. |
-| Raspberry Pi modified? | **Yes** |
-| Required owner approvals | Owner approved one supervised login, five real test backups and a read-only website status check; Public access changes, software release and merge require separate decisions |
-| Exact recommended next action | Keep the working card. Review the new combined image and staged downloads separately before any public software release. |
-| Suggested owner prompt | Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged. |
-| Attempt budgets | One approved login and one five-file batch. No repeat or new login authorized. |
+| Automated test results | Website setup and Tailscale activation unit tests: 16 passed / 0 skipped; Local HTTP checks with synthetic data: 6 passed / 0 skipped; Changed source files rejected before and after address substitution: 6 passed / 0 skipped; Temporary startup wait cleanup simulations: 3 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (3623961): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.; The public login and public download remain unverified. The connection exit code does not identify the cause. |
+| Raspberry Pi modified? | **No** — No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result. |
+| Required owner approvals | Two initial sessions and one explicit owner exception were consumed; No further session authorized |
+| Exact recommended next action | Review the last connection error before any further setup. Keep the working card intact. |
+| Suggested owner prompt | Review the connection failure using the sanitized error message only. Do not connect again. |
+| Attempt budgets | Two supervised attempts stopped. The owner granted a one-time exception. The last connection closed without a remote result. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 website check
+
+2026-12-28T11:52:11Z · [Earlier backup check](#preview-4216-dev4-folder-backup-test) · [Dated evidence](PROJECT-STATUS.json)
+
+**Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.**
+
+For a new card, check the website and Guardian against the package that created them. The later account package contains different templates. Check the account helper separately. The first comparison stopped before making changes. An isolated check accepted the original card files and the expected address change. The second device check used a local copy with more restrictive file permissions and stopped. Comparing all 51 files directly with their packaged contents and permission records resolved that error in a local test.
+
+The installed setup tool requires the USB data connection to be unplugged during initial activation. Everyday use allows the computer to stay connected after setup. The website uses the read-only view of USB storage. Eject the drive safely after saving files so the computer finishes writing.
+
+The last connection closed before reporting the first check. Link subsequently reported the local website, Tailscale, USB monitoring and Filen running, and the most recent Guardian check passed. These readings cannot verify a public website. A separate read-only Tailscale check confirmed the test device was reachable through the private network. The laptop could not verify the Pi’s individual public sharing permissions.
+
+Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place.
 
 ## Preview 42.16 dev4 folder backup test
 
@@ -1020,7 +1034,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Keep the working card. Review the new combined image and staged downloads separately before any public software release. See [next steps](NEXT-STEPS.md).
+Review the last connection error before any further setup. Keep the working card intact. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
