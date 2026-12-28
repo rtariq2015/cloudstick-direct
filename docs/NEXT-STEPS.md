@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Correct the recovery history and Link transfer messages. Retest interrupted recovery, both sides of the send decision and closing the window during a transfer before a physical trial.
+
+Suggested request — Fix the three review findings and test Preview 42.16 dev13 on the virtual Pi and laptop. Leave the installed apps and physical Pi unchanged.
+
 ## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · Plan the first supervised private update. Verify the starting versions, recovery copies, publisher and login method before requesting separate approval for setup and hardware testing.
