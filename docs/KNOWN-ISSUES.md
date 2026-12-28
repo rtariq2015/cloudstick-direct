@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.
+
 ## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
 
 [Delivery requirements](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.

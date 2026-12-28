@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T18:08:01Z (UTC). **Milestone:** Preview 42.16 dev10 update readiness.
-**Overall status:** The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update.
+**Updated:** 2026-12-28T18:47:16Z (UTC). **Milestone:** Preview 42.16 dev11 private update.
+**Overall status:** The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `1082cbaf8c87f7ddafff76cc408b4cc18de52658` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `8c1d57088563427092933e32a420c2a4643e1b2f` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Waiting for a signed update and trusted delivery. |
-| Completed tasks | Compared the reviewed package hashes, checked versions and examined the release channel. |
-| Remaining tasks | Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.; Confirm a complete upgrade and recovery on hardware. |
-| Source reconciliation | Only the local packages were matched to the reviewed inventory. The installed files on the Pi remain unverified. |
-| Automated test results | Local package SHA-256 comparisons: 6 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent offline delivery review (9458427): GitHub delivery, a trusted publisher, a signed offer and the separate updater are required. No supported local package import was found.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (1082cba): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
-| Raspberry Pi modified? | **No** — Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test. |
-| Required owner approvals | In-place update requested. Signing, software publication, administrator access and hardware operations remain separately controlled. |
-| Exact recommended next action | Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval. |
-| Suggested owner prompt | Plan a private, signed update option for dev10. The current updater would need changes to support it. Keep the live Pi unchanged. |
-| Attempt budgets | Two diagnostic reads including a local result handling correction. No SSH connection or installation attempted. Earlier limits remain in effect. |
+| Active tasks | Local development and virtual tests complete. Hardware setup awaits approval. |
+| Completed tasks | Preview 42.16 dev11 is the version of CloudStick Link and the Pi updater. Together they deliver a signed file that upgrades the 42.15 installer and 42.16 dev4 desktop to the reviewed 42.16 dev10 installer and desktop. The file also includes both earlier versions for recovery. Link checks the file before sending it. The Pi checks it again and waits for local approval.; Checked rollback, a fresh signed revision, restart and preservation of test data. |
+| Remaining tasks | Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.; Verify the supervised update and backup behavior on hardware. |
+| Source reconciliation | The local dev11 packages are identified by checksums. The installed versions on hardware remain unverified. |
+| Automated test results | Updater regression tests: 76 passed / 0 skipped; Link regression tests: 48 passed / 0 skipped; Private delivery checks: 13 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent offline private delivery review (b48cb6c): The final checks are inside the installation lock. No further confirmed correctness or data-loss problem in the reviewed scope. Reviewed SHA identifies the local source inventory.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (8c1d570): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
+| Raspberry Pi modified? | **No** — Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release. |
+| Required owner approvals | Local build and virtual testing authorized. Real signing and trust setup, privileged installation and physical testing remain separate. |
+| Exact recommended next action | Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware. |
+| Suggested owner prompt | Prepare a supervised first-use plan for the private update. Include how to verify the signer, paired Pi and recovery copies. Leave the hardware unchanged. |
+| Attempt budgets | Two lab builds. The second included the reviewed locking fix. Initial test fixture and display harness issues were corrected within two attempts. Earlier limits retained. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev11 private update
+
+2026-12-28T18:47:16Z · [Previous checks](#preview-4216-dev10-update-readiness) · [Dated evidence](PROJECT-STATUS.json)
+
+**The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data.**
+
+Preview 42.16 dev11 is the version of CloudStick Link and the Pi updater. Together they deliver a signed file that upgrades the 42.15 installer and 42.16 dev4 desktop to the reviewed 42.16 dev10 installer and desktop. The file also includes both earlier versions for recovery. Link checks the file before sending it. The Pi checks it again and waits for local approval.
+
+All 137 local tests passed. The two screens showed matching file IDs. The virtual Pi rejected changed files and repeat attempts. It preserved two queued backup files, pairing, the drive image and partition layout through rollback and restart. An independent reviewer identified a brief gap between installation and verification. The revised updater keeps other installation work out until verification finishes. The final lab trial checked that protection.
+
+The lab used temporary test signers and real ARM64 package installation. The SSH connection, graphical administrator prompt, USB state, service workloads and cloud destination were simulated. No physical deployment or live backup was verified.
+
+A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.
 
 ## Preview 42.16 dev10 update readiness
 
@@ -1281,7 +1295,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval. See [next steps](NEXT-STEPS.md).
+Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

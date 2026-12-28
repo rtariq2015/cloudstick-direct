@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T18:08:01Z",
+  "updated_at": "2026-12-28T18:47:16Z",
   "development": {
-    "milestone": "Preview 42.16 dev10 update readiness",
-    "overall_status": "The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update.",
+    "milestone": "Preview 42.16 dev11 private update",
+    "overall_status": "The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data.",
     "source_version": {
-      "git_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
+      "git_sha": "8c1d57088563427092933e32a420c2a4643e1b2f",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "Only the local packages were matched to the reviewed inventory. The installed files on the Pi remain unverified.",
+      "deployed_equivalence": "The local dev11 packages are identified by checksums. The installed versions on hardware remain unverified.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T18:06:58Z",
+        "verified_at": "2026-12-28T18:47:16Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,16 +34,17 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
-        "verified_at": "2026-12-28T18:06:58Z",
-        "scope": "Documentation only. Head checked before this review report."
+        "verified_head_sha": "8c1d57088563427092933e32a420c2a4643e1b2f",
+        "verified_at": "2026-12-28T18:47:16Z",
+        "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Waiting for a signed update and trusted delivery."
+      "Local development and virtual tests complete. Hardware setup awaits approval."
     ],
     "completed_work": [
-      "Compared the reviewed package hashes, checked versions and examined the release channel."
+      "Preview 42.16 dev11 is the version of CloudStick Link and the Pi updater. Together they deliver a signed file that upgrades the 42.15 installer and 42.16 dev4 desktop to the reviewed 42.16 dev10 installer and desktop. The file also includes both earlier versions for recovery. Link checks the file before sending it. The Pi checks it again and waits for local approval.",
+      "Checked rollback, a fresh signed revision, restart and preservation of test data."
     ],
     "component_status": [
       {
@@ -123,8 +124,8 @@
       }
     ],
     "remaining_work": [
-      "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.",
-      "Confirm a complete upgrade and recovery on hardware."
+      "Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.",
+      "Verify the supervised update and backup behavior on hardware."
     ],
     "new_audit_findings": [
       {
@@ -162,9 +163,23 @@
     },
     "automated_tests": [
       {
-        "scope": "Local package SHA-256 comparisons",
-        "passed": 6,
-        "total": 6,
+        "scope": "Updater regression tests",
+        "passed": 76,
+        "total": 76,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Link regression tests",
+        "passed": 48,
+        "total": 48,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Private delivery checks",
+        "passed": 13,
+        "total": 13,
         "skipped": 0,
         "failed": 0
       }
@@ -772,9 +787,9 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent offline delivery review",
-        "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
-        "result": "GitHub delivery, a trusted publisher, a signed offer and the separate updater are required. No supported local package import was found."
+        "reviewer": "Independent offline private delivery review",
+        "reviewed_sha": "b48cb6c1a3436f8518264e123ac784dd99c17e85a1be20df03eeaf1c53cb7cb1",
+        "result": "The final checks are inside the installation lock. No further confirmed correctness or data-loss problem in the reviewed scope. Reviewed SHA identifies the local source inventory."
       },
       {
         "reviewer": "Manager draft",
@@ -783,12 +798,12 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
+        "reviewed_sha": "8c1d57088563427092933e32a420c2a4643e1b2f",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.",
+      "A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
       "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
@@ -803,14 +818,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "In-place update requested. Signing, software publication, administrator access and hardware operations remain separately controlled."
+      "Local build and virtual testing authorized. Real signing and trust setup, privileged installation and physical testing remain separate."
     ],
-    "next_action": "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.",
-    "suggested_owner_prompt": "Plan a private, signed update option for dev10. The current updater would need changes to support it. Keep the live Pi unchanged.",
+    "next_action": "Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.",
+    "suggested_owner_prompt": "Prepare a supervised first-use plan for the private update. Include how to verify the signer, paired Pi and recovery copies. Leave the hardware unchanged.",
     "pi_modified": false,
-    "pi_activity": "Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test.",
-    "record_semantics": "The earlier virtual Pi results remain historical. This check covered package identity and delivery requirements. It does not verify the files installed on hardware, current device health or recovery on the physical Pi.",
-    "attempt_budget_state": "Two diagnostic reads including a local result handling correction. No SSH connection or installation attempted. Earlier limits remain in effect.",
+    "pi_activity": "Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release.",
+    "record_semantics": "The lab used temporary test signers and real ARM64 package installation. The SSH connection, graphical administrator prompt, USB state, service workloads and cloud destination were simulated. No physical deployment or live backup was verified.",
+    "attempt_budget_state": "Two lab builds. The second included the reviewed locking fix. Initial test fixture and display harness issues were corrected within two attempts. Earlier limits retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -4629,6 +4644,54 @@
         "record_semantics": "The tested path starts with the 42.15 installer and dev4 Pi desktop. The signed application offer covers the old and new application pairs. It does not cover installation of the updater itself. Verify that package separately first. The update waits for the backup queue to clear. Restoring 42.15 confirms the old backup process started, so check its next backup separately.\n\nThe lab used temporary test files, simulated USB and Filen, and a separate empty queue for the upgrade. Real hardware startup, USB timing, cloud delivery and manual downgrades after new writes remain unverified. Keep the working card and recovery copies.",
         "next_action": "Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.",
         "updated_at": "2026-12-28T17:31:31Z"
+      },
+      "before_private_update_dev11": {
+        "reviews": [
+          {
+            "reviewer": "Independent offline delivery review",
+            "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+            "result": "GitHub delivery, a trusted publisher, a signed offer and the separate updater are required. No supported local package import was found."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update.",
+        "attempt_budget_state": "Two diagnostic reads including a local result handling correction. No SSH connection or installation attempted. Earlier limits remain in effect.",
+        "automated_tests": [
+          {
+            "scope": "Local package SHA-256 comparisons",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.",
+          "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
+          "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.",
+          "A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.",
+          "An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.",
+          "Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.",
+          "The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.",
+          "The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.",
+          "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
+        ],
+        "record_semantics": "The earlier virtual Pi results remain historical. This check covered package identity and delivery requirements. It does not verify the files installed on hardware, current device health or recovery on the physical Pi.",
+        "next_action": "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.",
+        "updated_at": "2026-12-28T18:08:01Z"
       }
     },
     "live_website_deployment": {
@@ -10075,6 +10138,76 @@
         }
       ],
       "next_action": "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval."
+    },
+    "private_update_dev11": {
+      "reported_at": "2026-12-28T18:47:16Z",
+      "inventory_sha256": "b48cb6c1a3436f8518264e123ac784dd99c17e85a1be20df03eeaf1c53cb7cb1",
+      "package_sha256": {
+        "cloudstick-link_0.7.1~rc42.16~dev11_all.deb": "160ea8d252f369f78c303689de8feb21e1497d578c815e2bb0c47c1f9632c853",
+        "cloudstick-updater_0.7.1~rc42.16~dev11_arm64.deb": "18bd6c54d7cd6f8c3ad190014633f2f60f5af5697965979e0724a0bd09de11bd"
+      },
+      "observations": [
+        {
+          "observed_at": "2026-12-28T18:36:48Z",
+          "evidence_class": "Offline local suite",
+          "command": "unittest for device_update, migration_guard, updater_hooks, verify_product and companions",
+          "passed": 76,
+          "total": 76,
+          "units": "tests",
+          "limits": "Synthetic data only."
+        },
+        {
+          "observed_at": "2026-12-28T18:36:54Z",
+          "evidence_class": "Offline local suite",
+          "command": "test_link_app under Xvfb",
+          "passed": 48,
+          "total": 48,
+          "units": "tests",
+          "limits": "Synthetic data only."
+        },
+        {
+          "observed_at": "2026-12-28T18:36:08Z",
+          "evidence_class": "Offline local suite",
+          "command": "unittest test_private_update",
+          "passed": 13,
+          "total": 13,
+          "units": "tests",
+          "limits": "Synthetic data only."
+        },
+        {
+          "observed_at": "2026-12-28T18:38:18Z",
+          "evidence_class": "Local Xvfb screens",
+          "command": "Link and Pi review screen test",
+          "laptop_sizes": 3,
+          "pi_sizes": 2,
+          "units": "window sizes",
+          "result": "Same file ID, decline and confirm paths verified.",
+          "limits": "Simulated SSH and administrator prompt."
+        },
+        {
+          "observed_at": "2026-12-28T18:45:10Z",
+          "evidence_class": "Offline ARM64 virtual Pi",
+          "command": "Signed local receiver and installer trial with a deliberate validation failure followed by a higher revision",
+          "result": "Recovery and update verified. Invalid transfer and repeated revision refused. Final verification kept the installation lock.",
+          "queued_files": 2,
+          "units": "synthetic backup files",
+          "limits": "The lab used temporary test signers and real ARM64 package installation. The SSH connection, graphical administrator prompt, USB state, service workloads and cloud destination were simulated. No physical deployment or live backup was verified."
+        },
+        {
+          "observed_at": "2026-12-28T18:47:04Z",
+          "evidence_class": "Same virtual card, new boot",
+          "command": "Restart validation of packages, data, backup retry, conflict handling and history",
+          "result": "New versions persisted, queue integrity and test pairing preserved, earlier versions retained, unrelated file unchanged.",
+          "limits": "The lab used temporary test signers and real ARM64 package installation. The SSH connection, graphical administrator prompt, USB state, service workloads and cloud destination were simulated. No physical deployment or live backup was verified."
+        },
+        {
+          "observed_at": "2026-12-28T18:39:26Z",
+          "evidence_class": "Independent offline source inspection",
+          "result": "The final checks are inside the installation lock. No further confirmed correctness or data-loss problem in the reviewed scope.",
+          "limits": "Packaged source only. Does not certify deployment or hardware."
+        }
+      ],
+      "next_action": "Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware."
     }
   },
   "operational_health": {

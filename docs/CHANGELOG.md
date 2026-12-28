@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data. Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release.
+
 ## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
 
 [Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update. Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test.

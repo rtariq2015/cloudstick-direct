@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.
+
+Suggested request — Prepare a supervised first-use plan for the private update. Include how to verify the signer, paired Pi and recovery copies. Leave the hardware unchanged.
+
 ## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
 
 [Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.
