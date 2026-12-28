@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial.
+
+Suggested request — Fix the three dev11 review findings and repeat the private update and recovery tests on the virtual Pi and laptop. Keep the physical Pi unchanged.
+
 ## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.

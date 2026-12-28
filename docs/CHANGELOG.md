@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Two independent reviewers found one medium and two low issues. The offline checks with synthetic data showed no unauthorized installation or loss of test data. Resolve the recovery warning before a physical trial. Offline review only. No hardware login, application change, real signing setup, live backup or release.
+
 ## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data. Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release.

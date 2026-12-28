@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T18:47:16Z (UTC). **Milestone:** Preview 42.16 dev11 private update.
-**Overall status:** The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data.
+**Updated:** 2026-12-28T18:55:42Z (UTC). **Milestone:** Preview 42.16 dev11 independent review.
+**Overall status:** Two independent reviewers found one medium and two low issues. The offline checks with synthetic data showed no unauthorized installation or loss of test data. Resolve the recovery warning before a physical trial.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `8c1d57088563427092933e32a420c2a4643e1b2f` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `204a708ee455decd837f494fd401c8bd3cb6f826` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local development and virtual tests complete. Hardware setup awaits approval. |
-| Completed tasks | Preview 42.16 dev11 is the version of CloudStick Link and the Pi updater. Together they deliver a signed file that upgrades the 42.15 installer and 42.16 dev4 desktop to the reviewed 42.16 dev10 installer and desktop. The file also includes both earlier versions for recovery. Link checks the file before sending it. The Pi checks it again and waits for local approval.; Checked rollback, a fresh signed revision, restart and preservation of test data. |
-| Remaining tasks | Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.; Verify the supervised update and backup behavior on hardware. |
+| Active tasks | Independent review complete. Corrections pending. |
+| Completed tasks | The reviewers examined the dev11 Link and updater packages with the dev10 application pair, earlier updater and two recovery packages. All seven archives matched their recorded hashes. Both readers rejected changed files, a different signer, expired offers and public offers in the private workflow.; Confirmed stale history after a failed restore and reproduced the review window stall. |
+| Remaining tasks | Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial.; Verify first-use setup under separate approval. |
 | Source reconciliation | The local dev11 packages are identified by checksums. The installed versions on hardware remain unverified. |
-| Automated test results | Updater regression tests: 76 passed / 0 skipped; Link regression tests: 48 passed / 0 skipped; Private delivery checks: 13 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent offline private delivery review (b48cb6c): The final checks are inside the installation lock. No further confirmed correctness or data-loss problem in the reviewed scope. Reviewed SHA identifies the local source inventory.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (8c1d570): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
-| Raspberry Pi modified? | **No** — Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release. |
-| Required owner approvals | Local build and virtual testing authorized. Real signing and trust setup, privileged installation and physical testing remain separate. |
-| Exact recommended next action | Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware. |
-| Suggested owner prompt | Prepare a supervised first-use plan for the private update. Include how to verify the signer, paired Pi and recovery copies. Leave the hardware unchanged. |
-| Attempt budgets | Two lab builds. The second included the reviewed locking fix. Initial test fixture and display harness issues were corrected within two attempts. Earlier limits retained. |
+| Automated test results | Offline signed file checks: 20 passed / 0 skipped; Synthetic queue handoff: 4 passed / 0 skipped; Kit, service and pause checks: 10 passed / 0 skipped; Successful recovery scenarios: 3 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent offline security review (aa71ecb): Two low findings. No security blocker identified in scope. SHA identifies the combined inventory.; Independent offline data integrity review (aa71ecb): One medium issue with recovery status. No confirmed data loss in scope. SHA identifies the combined inventory.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (204a708): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Medium — Rollback failure can leave the history on “Installing”. If both installation and restoration fail, the journal retains the restore step and services stay paused. The private window says the result is unconfirmed and points to a stale history. Low — The review window can stop responding. An unexpected file validation error can leave the Pi window waiting with its controls disabled. Installation has not started. Low — The SSH login instructions omit a requirement. A working terminal login may rely on a custom key selected only by SSH configuration. Link ignores that configuration and cannot prompt for a password.; A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
+| Raspberry Pi modified? | **No** — Offline review only. No hardware login, application change, real signing setup, live backup or release. |
+| Required owner approvals | Review authorized. Corrections, trust provisioning and physical testing are separate. |
+| Exact recommended next action | Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial. |
+| Suggested owner prompt | Fix the three dev11 review findings and repeat the private update and recovery tests on the virtual Pi and laptop. Keep the physical Pi unchanged. |
+| Attempt budgets | Two independent read-only reviews. The GUI and interruption fixtures each needed one harness adjustment. No product repair or live attempt. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,32 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev11 independent review
+
+2026-12-28T18:55:42Z · [Previous test](#preview-4216-dev11-private-update) · [Evidence and source references](PROJECT-STATUS.json)
+
+**Two independent reviewers found one medium and two low issues. The offline checks with synthetic data showed no unauthorized installation or loss of test data. Resolve the recovery warning before a physical trial.**
+
+The reviewers examined the dev11 Link and updater packages with the dev10 application pair, earlier updater and two recovery packages. All seven archives matched their recorded hashes. Both readers rejected changed files, a different signer, expired offers and public offers in the private workflow.
+
+**Medium — Rollback failure can leave the history on “Installing”**
+
+If both installation and restoration fail, the journal retains the restore step and services stay paused. The private window says the result is unconfirmed and points to a stale history. Report that recovery needs attention before releasing the lock. Keep the saved state and service hold. Test failed restoration and subsequent recovery.
+
+**Low — The review window can stop responding**
+
+An unexpected file validation error can leave the Pi window waiting with its controls disabled. Installation has not started. Validate metadata types and ensure background checks always report a result. Test that the window can close and another file can be chosen.
+
+**Low — The SSH login instructions omit a requirement**
+
+A working terminal login may rely on a custom key selected only by SSH configuration. Link ignores that configuration and cannot prompt for a password. Explain the default key or accessible agent requirement and show a clear readiness message while retaining host verification.
+
+**What the tests cover**
+
+The synthetic backup queue retained pending bytes through a version change and back. The new worker kept the previous copy in History. Three simulated recovery scenarios restored the expected status and installation record. A fourth case reproduced the stale status when restoration itself failed. The successful checks above exclude the open findings.
+
+These checks used temporary signing identities and synthetic data. Package and service operations in the interruption tests were simulated. The earlier virtual Pi restart used a confirmed update and test services with an empty active queue. Abrupt power loss, real SSH login, administrator approval, USB and live Filen behavior remain unverified.
 
 ## Preview 42.16 dev11 private update
 
@@ -1295,7 +1321,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware. See [next steps](NEXT-STEPS.md).
+Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

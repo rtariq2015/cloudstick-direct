@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Medium — Rollback failure can leave the history on “Installing”. If both installation and restoration fail, the journal retains the restore step and services stay paused. The private window says the result is unconfirmed and points to a stale history. Low — The review window can stop responding. An unexpected file validation error can leave the Pi window waiting with its controls disabled. Installation has not started. Low — The SSH login instructions omit a requirement. A working terminal login may rely on a custom key selected only by SSH configuration. Link ignores that configuration and cannot prompt for a password.
+
 ## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.
