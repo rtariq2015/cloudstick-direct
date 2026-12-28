@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Preview 42.16 dev6 rejects the original 42.15 installation record after the updater changes the software version. The updater reverted the change. The two packages leave the older USB monitor, setup scripts and card recovery copies in place. The old setup scripts cannot use the new website action. A matching monitor is required for the new backup worker.
+
 ## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Use one writer per backup folder. Another client can modify data between separate cloud checks and writes. The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.

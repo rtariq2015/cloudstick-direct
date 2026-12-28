@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Fix the upgrade so it verifies the original installation and updates the matching card files, USB monitor and backup worker together. Retest on the virtual Pi before any hardware update.
+
+Suggested request — Fix the in-place update and recovery issues. Test upgrade, restart and rollback on the same virtual card without formatting it. Leave the physical Pi unchanged.
+
 ## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
 
 [Backup checks](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Prove in-place upgrade and rollback for the card scripts, installed monitor, backup worker and services on the virtual Pi before physical testing.

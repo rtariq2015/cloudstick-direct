@@ -2,11 +2,17 @@
 
 [What to download](#what-to-download) · [Fresh card](#start-with-a-spare-card) · [Automatic backup](#check-your-first-backup) · [Link](#connect-your-laptop) · [Website](#open-your-website)
 
-**Already have a working CloudStick? Keep your card.** An app update replaces software. Writing an SD image erases the selected card. The 42.16 dev4 trial updated the Pi desktop and Linux laptop app on a 42.15 setup. It did not update every background service.
+## Already have a working CloudStick?
+
+**Keep your card and recovery copies.** To see your backup progress, open **CloudStick Home → Backup details** on the Pi. To check a paired Pi from your laptop, open **Applications → CloudStick Link → Check now**.
+
+The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. The **dev6** update failed its [virtual Pi test](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback). The test Pi automatically returned to the earlier version. Keep using the version that works for you.
 
 ## What to download
 
-This is a preview for supervised testing with sample files. The new downloads are still being checked. Wait until a matching preview appears under [GitHub Releases](https://github.com/rtariq2015/cloudstick-direct/releases). Open the release and look under **Assets**. GitHub’s automatic source archives are for developers.
+**For now, wait.** The [GitHub release list](https://github.com/rtariq2015/cloudstick-direct/releases) has older previews. There is no matching release for this guide yet. Avoid the automatic source archives and files from other previews.
+
+When a matching supervised preview is available, open its **Assets** list. Use the file for your device and follow the instructions for that exact version. The steps below are for a spare card and sample files.
 
 | Your situation | What to look for |
 | --- | --- |
@@ -17,6 +23,8 @@ This is a preview for supervised testing with sample files. The new downloads ar
 Before using a download, compare its SHA-256 checksum with the matching entry in **SHA256SUMS**. A checksum is a long code for the file. Every character must match. A match checks the downloaded bytes against that list. It does not independently prove who published the files.
 
 ## Start with a spare card
+
+Only start after you have the matching image and have checked its checksum. Skip these steps if you already have a working card.
 
 You need a Raspberry Pi Zero 2 W, a screen and keyboard, separate power, trusted Wi-Fi and an empty spare microSD card. A 64 GB spare lets you try a 16 GiB USB drive. Keep the working card somewhere safe.
 
