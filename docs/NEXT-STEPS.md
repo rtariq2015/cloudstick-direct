@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+[The card passed full image verification](PROJECT-STATUS.md#preview-4215-card-verification). With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.
+
+Keep the Pi powered while setup finishes. Wait for Installation 100% complete and Connect your accounts. Stop if setup shows an error. A pause at 33% or 66% can occur while a stage is running. Leave sign-in, pairing and USB and cloud tests for separately approved steps.
+
+**Suggested request**
+
+Walk me through the first start of Preview 42.15 with USB data unplugged.
+
 ## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
 
 The [spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) is ready. Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write.

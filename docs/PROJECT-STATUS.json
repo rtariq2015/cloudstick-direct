@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-27T23:51:51Z",
+  "updated_at": "2026-12-28T00:04:39Z",
   "development": {
-    "milestone": "Preview 42.15 spare card preparation",
-    "overall_status": "The reviewed fresh image, offline checklist and sample files are ready for a supervised test on a spare card. No card was written. Physical testing is pending.",
+    "milestone": "Preview 42.15 card verification",
+    "overall_status": "Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.",
     "source_version": {
-      "git_sha": "a9668a1c3ae744e22697de818f793501ed8f8fba",
+      "git_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-27T23:50:30Z",
+        "verified_at": "2026-12-27T23:59:55Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "a9668a1c3ae744e22697de818f793501ed8f8fba",
-        "verified_at": "2026-12-27T23:50:30Z",
-        "scope": "Documentation only. Head checked before the spare card report."
+        "verified_head_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
+        "verified_at": "2026-12-27T23:59:55Z",
+        "scope": "Documentation only. Head checked before the card verification report."
       }
     ],
     "active_tasks": [
-      "Awaiting identification of the intended spare. No physical trial in progress."
+      "Ready for supervised first start. Setup on the physical Pi is still pending."
     ],
     "completed_work": [
-      "Matched the original kit and image to the review record",
-      "Prepared a five-part guide and four synthetic files",
-      "Verified the spare kit and tested the offline file checker"
+      "Verified the spare kit and expanded image",
+      "Wrote and flushed the approved card once",
+      "Matched all image bytes by SHA-256 on direct readback and confirmed the card was unmounted"
     ],
     "component_status": [
       {
@@ -125,10 +125,10 @@
       }
     ],
     "remaining_work": [
-      "Verify the target and obtain separate erase approval",
-      "Run the supervised spare card trial with samples",
-      "Verify laptop pairing, backup pause and Filen download separately",
-      "Qualify updates and rollback for existing cards"
+      "Verify first boot, installation through Accounts and service startup on hardware",
+      "Test USB using sample files",
+      "Verify pairing, revocation and a paused backup restart, then compare a Filen download",
+      "Qualify upgrades and rollback for existing cards separately"
     ],
     "new_audit_findings": [
       {
@@ -166,13 +166,6 @@
     },
     "automated_tests": [
       {
-        "scope": "Original kit checksums",
-        "passed": 258,
-        "total": 258,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
         "scope": "Spare kit checksums",
         "passed": 11,
         "total": 11,
@@ -180,16 +173,16 @@
         "skipped": 0
       },
       {
-        "scope": "Distinct folder comparison cases",
-        "passed": 7,
-        "total": 7,
+        "scope": "Expanded image and partition fit",
+        "passed": 1,
+        "total": 1,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Guide and library viewport checks",
-        "passed": 4,
-        "total": 4,
+        "scope": "Direct full image readback",
+        "passed": 1,
+        "total": 1,
         "failed": 0,
         "skipped": 0
       }
@@ -813,7 +806,7 @@
       },
       {
         "reviewer": "Documentation draft before this report",
-        "reviewed_sha": "a9668a1c3ae744e22697de818f793501ed8f8fba",
+        "reviewed_sha": "e30218494bf71c85b20d991c73e3f064419dd65c",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
@@ -822,15 +815,15 @@
       "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
     ],
     "required_owner_approvals": [
-      "Separate approval for hardware, live access, real transfers, software publication or merge",
-      "Confirm the target before writing a spare card"
+      "One approved card write completed. No repeat write authorized",
+      "Separate approval for live operations, account access, real transfers, software publication and merge"
     ],
-    "next_action": "Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write.",
-    "suggested_owner_prompt": "Check the intended spare card for Preview 42.15. Do not erase or write it yet.",
+    "next_action": "With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.",
+    "suggested_owner_prompt": "Walk me through the first start of Preview 42.15 with USB data unplugged.",
     "pi_modified": false,
-    "pi_activity": "Local kit preparation only. No Pi changes, writes to removable media or cloud transfers.",
-    "record_semantics": "Counts describe offline file and browser checks. The 362 focused tests and three virtual stages are earlier evidence. Current physical health is unknown.",
-    "attempt_budget_state": "First assembly and final validation passed. Earlier review and hardware attempt records are preserved.",
+    "pi_activity": "The approved card was rewritten on the laptop. The physical Pi was not accessed or booted.",
+    "record_semantics": "The 362 focused tests, three virtual stages and prior review refer to the same image or kit. They were not rerun for this card write. Physical device health remains unknown.",
+    "attempt_budget_state": "One approved write and one full readback completed. Prior attempt counts remain unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2099,6 +2092,67 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-27T23:39:50Z"
+      },
+      "at_preview_42_15_spare": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of 42.15 kit manifest SHA-256",
+            "reviewed_sha": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
+            "result": "The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only."
+          },
+          {
+            "reviewer": "Image verification",
+            "reviewed_sha": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
+            "result": "Saved compressed and expanded image hashes matched."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Documentation draft before this report",
+            "reviewed_sha": "a9668a1c3ae744e22697de818f793501ed8f8fba",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "First assembly and final validation passed. Earlier review and hardware attempt records are preserved.",
+        "overall_status": "The reviewed fresh image, offline checklist and sample files are ready for a supervised test on a spare card. No card was written. Physical testing is pending.",
+        "automated_tests": [
+          {
+            "scope": "Original kit checksums",
+            "passed": 258,
+            "total": 258,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Spare kit checksums",
+            "passed": 11,
+            "total": 11,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Distinct folder comparison cases",
+            "passed": 7,
+            "total": 7,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Guide and library viewport checks",
+            "passed": 4,
+            "total": 4,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+          "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
+        ],
+        "updated_at": "2026-12-27T23:51:51Z"
       }
     },
     "live_website_deployment": {
@@ -5376,6 +5430,22 @@
       ],
       "limits": "No fresh virtual boot, physical installation, USB transfer, service change, pairing, account sign-in or real backup was performed in this step. Use the fresh spare image to test the website fixes. The ordinary updater preserves the existing website. Upgrade and rollback on an existing card remain unverified.",
       "reference": "PROJECT-STATUS.md#preview-4215-spare-card-preparation"
+    },
+    "preview_42_15_card": {
+      "reported_at": "2026-12-28T00:04:39Z",
+      "evidence_class": "Physical test media on the laptop",
+      "reviewed_manifest_sha256": "9f0b0fa2102a06f3badcbe228ea9aef5d93620748809926eeec42f4c0ada1f1c",
+      "source_checked_at": "2026-12-27T23:57:15Z",
+      "write_synced_at": "2026-12-28T00:03:06Z",
+      "readback_completed_at": "2026-12-28T00:04:20Z",
+      "written_image_bytes": 5821693952,
+      "verified_image_bytes": 5821693952,
+      "expanded_image_sha256": "ef39e7a9aae0a3dca4e103d3b91f647a717baffc632f09cea2ac9bdf75c047ae",
+      "compressed_image_sha256": "88bdd0a8dfee10e3dedd5d988df1960f1298600469154fd37e86b5ce36d4af86",
+      "matched": true,
+      "boot_verified": false,
+      "limits": "This verifies only the image on the card. No Pi boot, account setup, USB transfer, pairing, update or cloud backup was tested in this step.",
+      "reference": "PROJECT-STATUS.md#preview-4215-card-verification"
     }
   },
   "operational_health": {

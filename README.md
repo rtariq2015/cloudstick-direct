@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your working card intact.** The [Preview 42.15 spare card kit](docs/PROJECT-STATUS.md#preview-4215-spare-card-preparation) is ready for supervised testing with sample files. Confirm the spare before approving any write. Physical testing is pending.
+> **Preview 42.15 is ready for its first start on the Pi.** The [test card passed full image verification](docs/PROJECT-STATUS.md#preview-4215-card-verification). Keep USB data disconnected during setup. Physical boot and backup tests are pending.
 
 ## Start here
 

@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+[Card verification passed](PROJECT-STATUS.md#preview-4215-card-verification). The first boot, storage creation, restart, USB, website, laptop connection and Filen round trip still need physical testing for this build. The ordinary updater keeps the old website. In-place delivery and rollback remain unverified.
+
 ## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
 
 The [offline checks](PROJECT-STATUS.md#preview-4215-spare-card-preparation) passed. A physical boot, USB file comparison, pairing and Filen restore still need verification. Use the fresh spare image to test the website fixes. The ordinary updater preserves the existing website. Upgrade and rollback on an existing card remain unverified.

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+Completed one approved write and [direct verification](PROJECT-STATUS.md#preview-4215-card-verification) of the reviewed Preview 42.15 image. All 5,821,693,952 image bytes matched by SHA-256. No Pi boot or software release occurred.
+
 ## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
 
 Prepared the [local spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) with an offline checklist, a copy checker and four sample files. All 258 original kit entries and the five included packages matched the independent review record. The compressed image, all 5,821,693,952 expanded bytes and both partition boundaries matched. All 11 files listed for the spare kit passed their checks. No software release, card write or hardware trial occurred.

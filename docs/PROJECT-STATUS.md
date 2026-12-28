@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-27T23:51:51Z (UTC). **Milestone:** Preview 42.15 spare card preparation.
-**Overall status:** The reviewed fresh image, offline checklist and sample files are ready for a supervised test on a spare card. No card was written. Physical testing is pending.
+**Updated:** 2026-12-28T00:04:39Z (UTC). **Milestone:** Preview 42.15 card verification.
+**Overall status:** Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `a9668a1c3ae744e22697de818f793501ed8f8fba` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `e30218494bf71c85b20d991c73e3f064419dd65c` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Awaiting identification of the intended spare. No physical trial in progress. |
-| Completed tasks | Matched the original kit and image to the review record; Prepared a five-part guide and four synthetic files; Verified the spare kit and tested the offline file checker |
-| Remaining tasks | Verify the target and obtain separate erase approval; Run the supervised spare card trial with samples; Verify laptop pairing, backup pause and Filen download separately; Qualify updates and rollback for existing cards |
+| Active tasks | Ready for supervised first start. Setup on the physical Pi is still pending. |
+| Completed tasks | Verified the spare kit and expanded image; Wrote and flushed the approved card once; Matched all image bytes by SHA-256 on direct readback and confirmed the card was unmounted |
+| Remaining tasks | Verify first boot, installation through Accounts and service startup on hardware; Test USB using sample files; Verify pairing, revocation and a paused backup restart, then compare a Filen download; Qualify upgrades and rollback for existing cards separately |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Original kit checksums: 258 passed / 0 skipped; Spare kit checksums: 11 passed / 0 skipped; Distinct folder comparison cases: 7 passed / 0 skipped; Guide and library viewport checks: 4 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (a9668a1): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Automated test results | Spare kit checksums: 11 passed / 0 skipped; Expanded image and partition fit: 1 passed / 0 skipped; Direct full image readback: 1 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of 42.15 kit manifest SHA-256 (9f0b0fa): The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. Ready for a separately approved, supervised trial on a spare card with sample files only.; Image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (e302184): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
 | Outstanding defects and blockers | The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — Local kit preparation only. No Pi changes, writes to removable media or cloud transfers. |
-| Required owner approvals | Separate approval for hardware, live access, real transfers, software publication or merge; Confirm the target before writing a spare card |
-| Exact recommended next action | Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write. |
-| Suggested owner prompt | Check the intended spare card for Preview 42.15. Do not erase or write it yet. |
-| Attempt budgets | First assembly and final validation passed. Earlier review and hardware attempt records are preserved. |
+| Raspberry Pi modified? | **No** — The approved card was rewritten on the laptop. The physical Pi was not accessed or booted. |
+| Required owner approvals | One approved card write completed. No repeat write authorized; Separate approval for live operations, account access, real transfers, software publication and merge |
+| Exact recommended next action | With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist. |
+| Suggested owner prompt | Walk me through the first start of Preview 42.15 with USB data unplugged. |
+| Attempt budgets | One approved write and one full readback completed. Prior attempt counts remain unchanged. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,19 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.15 card verification
+
+2026-12-28T00:04:39Z · [Preparation](#preview-4215-spare-card-preparation) · [Review and image hashes](#preview-4215-independent-review) · [Next steps](NEXT-STEPS.md)
+
+**Preview 42.15 was written to the approved test card. A direct read of the entire image matched the reviewed copy. First start on the Pi is pending.**
+
+- At 2026-12-27T23:57:15Z, all 11 entries passed `sha256sum -c KIT.sha256`. The expanded image hash and partition layout also matched.
+- The single approved write finished syncing at 2026-12-28T00:03:06Z. Direct readback of all 5,821,693,952 image bytes finished at 2026-12-28T00:04:20Z. The SHA-256 matched `ef39e7a9aae0a3dca4e103d3b91f647a717baffc632f09cea2ac9bdf75c047ae`. The writer closed and the card was unmounted. This check covers the written image range only.
+
+This verifies only the image on the card. No Pi boot, account setup, USB transfer, pairing, update or cloud backup was tested in this step. A fresh installation is separate from an upgrade of an existing card.
+
+With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.
 
 ## Preview 42.15 spare card preparation
 
@@ -735,7 +748,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write. See [next steps](NEXT-STEPS.md).
+With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
