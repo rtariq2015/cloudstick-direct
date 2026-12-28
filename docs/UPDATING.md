@@ -1,0 +1,40 @@
+# Update an existing Pi from your laptop
+
+[Home](../README.md) · [How to pair](START-HERE.md#6-pair-your-laptop) · [Build and compatibility](../release/README.md)
+
+**Keep your SD card in place.** An in-place update replaces supported software on the existing card. Writing a fresh card is a separate process. Never use Raspberry Pi Imager for a routine app update.
+
+**There is no signed upgrade to this test build yet.** The example screen shows an earlier test file. The numbers in the picture do not identify a download. Wait for a signed release that explicitly lists your current version and the version you want.
+
+## What gets updated?
+
+| What you want | How it works |
+| --- | --- |
+| Update the Pi from the laptop | Link checks a signed file and can ask the Pi to install it. One update can contain several Pi components. Only the parts listed in that release change. |
+| Update through GitHub | A configured Pi updater can check a trusted release channel for signed packages. Uploading source to a branch does not update anyone's Pi. Scheduled installation is a separate setting. |
+| Update the laptop app | Install the matching Link package through the laptop software installer. Installing a Pi update leaves Link alone. |
+| Update the website | Check whether the release includes the website. Changing the website software and making the website public are separate decisions. |
+
+## Before leaving home
+
+- Pair Link using a private address you can reach from where you will be. For remote use, test with both devices on your private Tailscale network. A public website is unnecessary.
+- Check that the Pi has a compatible updater, both recovery services and a verified recovery copy. Both machines need the publisher's trusted **public** verification key. Your laptop needs a separately verified SSH identity for this Pi. This lets it check which Pi will receive the file. A working dashboard alone cannot confirm setup for updates.
+- Get help if trust or recovery setup is missing. The publisher handles signing. Keep passwords, signing secrets and pairing codes out of messages. Stop if a fingerprint changes unexpectedly.
+- Plan for an idle drive. Safely eject it on the attached computer, disconnect only USB data and leave the Pi powered and online. Let backups finish. If you are away and the Pi reports a busy or connected drive, postpone the update.
+
+## Install from Link
+
+![Private update with a sample signed file. Choose file is on the left and Install on Pi is on the right.](images/install.png)
+
+1. On the laptop open **CloudStick Link → Check now**. Confirm the intended Pi. If a previous update still needs attention, resolve that first.
+2. Open **Private update → Choose file…** and select the approved **CloudStick.csupdate**. Check the version, revision and file ID against its release instructions. If the signature check fails, stop.
+3. Choose **Install on Pi**. Review the address and version. Confirm on the laptop. Type the Pi password only at the sign-in or administrator prompts in the laptop terminal. Hidden typing is normal. Leave both windows open. Backup and USB services may pause during installation.
+4. Wait for **Update verified**. Reopen Home and choose **Check now** on the laptop. Check the expected version, Guardian's latest result and backup status. Test a sample file before putting the drive back into normal use.
+
+Prefer to finish at the Pi? **Send only** needs a saved login key. It puts the file in the Pi's inbox. Open **Raspberry menu → System Tools → CloudStick – Review update** there. Verify the file ID, version and revision, then choose **Install on this Pi** once.
+
+## Understand the result
+
+- **Previous version restored** means the Pi returned to the earlier software. Keep the recovery files and check what failed.
+- **Delivery uncertain** means the laptop did not receive a complete answer. Check the inbox and history on the Pi before using **Check now → Review transfer**. Reviewing a transfer records what you checked. It cannot approve or retry an installation.
+- **Install result unknown** or **recovery needs attention** means stop. Leave the Pi powered and check its saved update history. Do not resend, erase the card or keep pressing Install. Ask for help if the result remains unclear.

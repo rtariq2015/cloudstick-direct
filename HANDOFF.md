@@ -1,5 +1,7 @@
 # CloudStick Direct handoff
 
+For the current build use the [project status](docs/PROJECT-STATUS.md) and [setup guide](docs/START-HERE.md). The dated observations below are historical.
+
 ## 2026-12-06T23:44:23.037228Z — HTTP installation complete
 
 **Cooperative HTTP is installed.** Owner manual checksum-verified installation returned INSTALLED and retained backups. Separate unprivileged read-back at **2026-12-06T23:43:17Z** matched both installed hashes to the receipt, passed syntax, confirmed original folder permissions and website active/running with expected HEAD401/authentication challenge. Only the website restarted; USB, storage image, mounts, network, Funnel and credentials were unchanged. Selected-file verification is not authenticated-download, timing fault-injection or full hardware acceptance. Connected/writable USB residual risk and cooperative HTTP exclusions remain. Earlier failed updater packages/rollback and all counters are preserved; no new application test suite was run for this report. CodeRabbit prior draft skip/Pullfrog non-invocation remain unchanged; fixed source and scoped helper reviews supply the recorded acceptance. No active PR; PR4 merged. Next proposed work is bounded completion of the existing fresh installer for a spare SD card, then separately approved qualification/release. Suggested owner prompt: “Let us scope the existing installer for a spare SD card.”

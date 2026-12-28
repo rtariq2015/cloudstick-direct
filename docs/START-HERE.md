@@ -1,0 +1,103 @@
+# Set up CloudStick, step by step
+
+[Home](../README.md) · [Accounts](#4-connect-your-accounts) · [Test a backup](#5-check-your-first-backup) · [Laptop](#6-pair-your-laptop) · [Updates](UPDATING.md)
+
+**Already using CloudStick?** Leave the card in the Pi. Go straight to [Accounts](#4-connect-your-accounts), [laptop pairing](#6-pair-your-laptop) or [updates](UPDATING.md).
+
+**Starting from scratch?** Wait for a release with a matching Zero 2 W card image. This test build has no approved download yet. Do not mix files from older previews. Pictures show the application running with sample data.
+
+## 1. Start with a spare card
+
+You will need a Raspberry Pi Zero 2 W, a monitor and keyboard, a power supply, a USB data cable, a trusted Wi-Fi network and a spare microSD card with a reader. A 64 GB spare gives you room to try a 16 GiB USB drive. Set your working card aside.
+
+| File in a matching release | Purpose |
+| --- | --- |
+| Zero 2 W image ending in **.img.xz** | Prepare a blank spare card. Writing the image erases the selected card. |
+| **cloudstick-link** ending in **_all.deb** | Install Link on a compatible Debian-based Linux laptop with Python 3.11 or later. |
+| **CloudStick.csupdate** | Update a supported existing Pi after checking compatibility. |
+
+1. Check that your release lists the right Pi model and file. Follow its instructions to check the download against its published checksum. A checksum is a way to catch a damaged or different file. Stop if it differs.
+2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html). Choose **Zero 2 W** and **Use custom**. Select the matching image. Double-check the card reader and capacity. Never select the computer disk or the CLOUDSTICK drive.
+3. Skip OS customization for this setup. Write the spare and let verification finish. Eject it safely, then put it in the powered-off Pi.
+4. Connect the screen, keyboard and separate power. **Leave the USB data cable out** until setup and account connection finish. During welcome, create the user **pi**, set a private login password and join Wi-Fi.
+
+## 2. Choose your services and drive
+
+In **CloudStick Setup → Network**, give the Pi a name you will recognize. Pick a different name for each Pi. Select **Filen backup** for online copies and **Tailscale remote access** to reach the Pi away from home. Choose both if you want both. Leave both unchecked for a local website only. Select **Next**.
+
+![Choose an available USB drive size and the folder to show on the website](images/drive.png)
+
+In **Storage & login**, pick an available size. Start with **16 GiB** if it is offered. The size is the space your computer will see as a USB drive. The Pi keeps 10.25 GiB in reserve. Grey options are unavailable. Leave the suggested USB folder or choose a short name like **Trip**. Use letters, digits, underscores or hyphens. This folder controls what appears on the website.
+
+![The empty website login form with separate website and recovery passwords](images/login.png)
+
+Choose a website username and two different passwords, each 12–256 characters. Store them securely. You will use the website password to browse files. Save the recovery password for regaining access. Keep your Pi login and Filen account separate.
+
+## 3. Prepare the Pi once
+
+1. Select **Review**. Check the name, size, folder and chosen services. Preparation also enables USB, Guardian Wi-Fi recovery and SSH, which allows network sign-in.
+2. If you want the Pi to restart itself, select **Restart automatically after preparation**. You have 30 seconds to cancel the automatic restart. Otherwise follow the restart prompt.
+3. Select **Prepare this Pi** once. Give your Pi login password only to the Pi's own prompt. Leave power connected and USB data unplugged.
+4. Let setup resume after the restart. The bar counts three completed jobs. **33%** means the first finished and storage or backup setup may still be running. The last job starts USB monitoring. Speed depends on your card and network.
+5. Continue at **Installation 100% complete**. If you see an error, keep the card intact. Record the exact message without including passwords or codes. Avoid repeating preparation or pulling power.
+
+## 4. Connect your accounts
+
+Choose **Finish later** to postpone sign-in. Return through **CloudStick Home → Accounts**. Only sign in to services you want to use.
+
+![Accounts screen with Manage Filen, Connect for Tailscale and Set up website](images/accounts.png)
+
+### Filen backup
+
+1. Have your [Filen account](https://filen.io/) ready. Choose **Manage Filen**. If the screen says Filen is not installed, check which services you selected during setup. Sign-in requires the Filen software.
+2. Read the warning first. Automatic backup saves account credentials **unencrypted on the Pi**. Anyone with sufficient access to the Pi or card could use them. Secure the device and only proceed if you accept this. Enter your email and password on the Pi and the extra sign-in code if requested.
+3. Pick an empty Filen folder or choose **New folder**. Use a separate destination per Pi, for example **DeskPi** or **TravelPi**. Use a simple name of 1–64 letters, digits, underscores or hyphens. Select **Check folder**. If asked for an existing folder, enter its exact name.
+4. Check the account and destination before approving. **All eligible files on the USB drive** can be uploaded automatically, including those outside the website folder, and backup resumes after restarts. Use only harmless test files for now.
+
+![Filen folder picker with the sample account and New folder option](images/folder.png)
+
+### Tailscale for private access
+
+Select **Tailscale → Connect**. Open the link or scan the code on your phone. Sign in and approve the intended Pi. On your laptop, sign in to the same private Tailscale network. Check that both devices appear in your account. For access only at home, you can pair on your trusted local Wi-Fi instead.
+
+### Optional public website
+
+Leave this private for normal backups or remote use of Link. If you want people to reach a website sign-in page through a browser, [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) makes that page public. It may require permission from the Tailscale account administrator.
+
+![Public website confirmation showing a sample address and the Keep private choice](images/publish.png)
+
+1. With USB data unplugged and only test files on the drive, select **Set up website**. Check the address. Choose **Keep private** to cancel.
+2. Select **Publish website** only if anyone on the internet may reach the sign-in page. The link can stay on after a restart. Keep maintenance private.
+3. Approve any Tailscale permission request for your Pi. Leave the window open while the address is checked. Wait for **Your website is ready**. If setup cannot confirm the result, check the website status before trying again.
+4. Select **Copy link** or **Open website**. Use the website username and website password from step 2. In a private browser window, make sure you see a sign-in prompt before any files. Check a sample in your chosen website folder. Return to **Accounts → Check website** for a fresh check. If files are visible before sign-in, stop using the site and have sharing turned off immediately.
+
+## 5. Check your first backup
+
+1. Keep the Pi powered. Connect the USB data cable to the computer. Wait for the **CLOUDSTICK** drive.
+2. Keep the originals on the computer. Copy two small sample files into different folders on the drive. Try **Trip/day.txt** and **Notes/todo.txt**. Open each copy to make sure it contains what you expect.
+3. Close the files and use the computer's **Eject** command. Wait for the computer to confirm. Leave the Pi powered and online. Ordinary use does not require a power cycle.
+4. Open **Home → Backup details**. Give the Pi a few minutes to scan, upload and check the files. A running service or an empty queue alone cannot tell you whether a particular file arrived.
+5. Sign in to Filen and open your chosen destination. Under **Current**, find both folders. Download the copies to another folder and compare their contents with the originals. Keep the originals until you are satisfied. If anything is skipped, missing or retained for review, keep both copies and check the warning before deleting anything.
+
+## 6. Pair your laptop
+
+1. On a compatible Linux laptop, open the matching **cloudstick-link** package in the software installer and choose **Install**. Once installed, use **Applications → CloudStick Link**. If you already have Link, open it first. No terminal or Python script is needed to open the app.
+2. On the Pi, open **Remote help** during setup or from Settings. Open **AI access**, choose **Local** for your home network or **Tailscale** for private access away, and choose **Pair laptop**. Review the access request.
+3. **Type the code on your laptop.** Choose **Enter a code** if needed. Enter the address from the Pi and the eight digits from its current countdown. Select **Pair this laptop**. Keep the code private. If the timer expires or both attempts are used, cancel pairing on the Pi and get a fresh code.
+
+![CloudStick Link on the laptop with separate address and eight-digit code fields](images/pair-laptop.png)
+
+4. Compare every group of the long fingerprint on both screens. It identifies the device. Stop if any part differs. Approve only your own laptop on the Pi. Look for **Enabled** on the Pi and a successful connection in Link.
+5. In Link choose **Check now**. Read the time beside the result. **Scheduled** tells you when Guardian is meant to run. **Last result** tells you what actually happened. **No recent report** means the result is unknown. Pairing allows diagnostics. Maintenance needs separate approval.
+
+Only one laptop can be paired at a time. Use **Pause** on the Pi for a break or **Revoke** to remove access. Use [the update guide](UPDATING.md) before attempting an installation.
+
+## If something stops
+
+| What you see | What to try |
+| --- | --- |
+| Card check failed | Read the exact error. Check the available size. Leave the card as it is if space looks sufficient. |
+| Pairing counts down | Switch to Link on the laptop. Enter the code there. Make sure both devices can reach each other. Guest networks may isolate them. |
+| Filen says the folder is in use | Choose a new empty destination. Leave existing backups where they are. |
+| Website is running but no public link appears | Local access and public sharing are separate. Check Tailscale and the result of **Set up website**. |
+| Wrong identity, unknown install result or recovery warning | Stop, keep power connected and check the Pi's saved result. Do not accept a changed identity or send the update again. |
