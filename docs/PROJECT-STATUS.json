@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T04:25:43Z",
+  "updated_at": "2026-12-28T05:01:31Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 restart and backup check",
-    "overall_status": "The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.",
+    "milestone": "Preview 42.16 dev4 folder backup test",
+    "overall_status": "All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.",
     "source_version": {
-      "git_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
+      "git_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T04:25:37Z",
+        "verified_at": "2026-12-28T04:57:58Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,19 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
-        "verified_at": "2026-12-28T04:25:37Z",
-        "scope": "Documentation only. Head checked before the restart test report."
+        "verified_head_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
+        "verified_at": "2026-12-28T04:57:58Z",
+        "scope": "Documentation only. Head checked before the folder test and guide update."
       }
     ],
     "active_tasks": [
-      "Supervised restart and backup check complete."
+      "Backup verification complete. The installation guide is ready for the documentation draft. Release files remain local for review."
     ],
     "completed_work": [
-      "Verified a new boot and automatic startup of 11 components",
-      "Confirmed scheduled checks and read-only Link access",
-      "Compared a newly backed-up USB file with its Filen download"
+      "Compared five automatic backups at their original paths",
+      "Checked Guardian, the queue, service status and paired Link",
+      "Rebuilt both desktop apps and tested a fresh offline image and restart",
+      "Prepared a setup guide and a clean download folder"
     ],
     "component_status": [
       {
@@ -125,8 +126,8 @@
       }
     ],
     "remaining_work": [
-      "Check the appearance of the reopened Home screen",
-      "Review the known pairing and rollback limits before wider distribution"
+      "Review the combined image, third-party distribution terms and recovery limits before distribution",
+      "Check the combined image on an approved spare card before releasing it"
     ],
     "new_audit_findings": [
       {
@@ -164,63 +165,63 @@
     },
     "automated_tests": [
       {
-        "scope": "Synthetic comparison cases",
-        "passed": 6,
-        "total": 6,
+        "scope": "Automatic copies and independent download comparisons",
+        "passed": 5,
+        "total": 5,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Changed boot ID",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Automatic startup checks",
+        "scope": "Service and timer checks",
         "passed": 11,
         "total": 11,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Completed scheduled jobs",
+        "scope": "Scheduled jobs",
         "passed": 4,
         "total": 4,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Installed desktop files",
-        "passed": 71,
-        "total": 71,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Backup software files",
-        "passed": 11,
-        "total": 11,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Installed laptop files",
-        "passed": 42,
-        "total": 42,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Final read-only connector calls",
+        "scope": "Final read-only Link calls",
         "passed": 4,
         "total": 4,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Automatic backup and byte comparison",
+        "scope": "Rebuilt app contents and permissions",
+        "passed": 2,
+        "total": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Isolated Pi app tests",
+        "passed": 85,
+        "total": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Isolated laptop tests",
+        "passed": 43,
+        "total": 43,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Offline ARM guest stages",
+        "passed": 3,
+        "total": 3,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Full virtual drive comparison",
         "passed": 1,
         "total": 1,
         "skipped": 0,
@@ -846,25 +847,30 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
+        "reviewed_sha": "5904b3cc5bf853a3096715f4ac5170298490c813",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+      },
+      {
+        "reviewer": "Independent guide review",
+        "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+        "result": "No blocking findings in the documentation diff. Separate from package or image approval."
       }
     ],
     "defects_and_blockers": [
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
-      "The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network."
+      "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing."
     ],
     "required_owner_approvals": [
-      "Owner approved the restart, supervised logins, one replacement sign-in and one new test file",
-      "No further live changes, release or merge authorized"
+      "Owner approved one supervised login, five real test backups and a read-only website status check",
+      "Public access changes, software release and merge require separate decisions"
     ],
-    "next_action": "Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.",
-    "suggested_owner_prompt": "Check the updated Home and Link screens and explain any remaining warnings.",
+    "next_action": "Keep the working card. Review the new combined image and staged downloads separately before any public software release.",
+    "suggested_owner_prompt": "Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged.",
     "pi_modified": true,
-    "pi_activity": "One supervised restart and one new backup. Both test copies were retained. No formatting, configuration change or new pairing.",
-    "record_semantics": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore.",
-    "attempt_budget_state": "The first prompt expired before sign-in. One approved replacement requested the only restart. The reserved verification session checked the result.",
+    "pi_activity": "One supervised connection checked the existing setup. Five new samples were retained on USB and in Filen. No settings change, reboot of the physical device or software deployment.",
+    "record_semantics": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed.",
+    "attempt_budget_state": "One approved login and one five-file batch. No repeat or new login authorized.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2795,6 +2801,105 @@
         "record_semantics": "The trial verified the installed software, menu launch, repeated local status checks and read-only communication. It did not test a new backup, recovery on the physical devices, a reboot, automatic delivery or a fresh pairing.",
         "next_action": "Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution.",
         "updated_at": "2026-12-28T03:53:16Z"
+      },
+      "at_dev4_restart": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.",
+        "attempt_budget_state": "The first prompt expired before sign-in. One approved replacement requested the only restart. The reserved verification session checked the result.",
+        "automated_tests": [
+          {
+            "scope": "Synthetic comparison cases",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Changed boot ID",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Automatic startup checks",
+            "passed": 11,
+            "total": 11,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Completed scheduled jobs",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Installed desktop files",
+            "passed": 71,
+            "total": 71,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Backup software files",
+            "passed": 11,
+            "total": 11,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Installed laptop files",
+            "passed": 42,
+            "total": 42,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Final read-only connector calls",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Automatic backup and byte comparison",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network."
+        ],
+        "record_semantics": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore.",
+        "next_action": "Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.",
+        "updated_at": "2026-12-28T04:25:43Z"
       }
     },
     "live_website_deployment": {
@@ -6991,6 +7096,105 @@
         }
       ],
       "limits": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore."
+    },
+    "dev4_folder_backup": {
+      "reported_at": "2026-12-28T05:01:31Z",
+      "evidence_class": "Dated supervised test of one existing setup. No current device health inferred.",
+      "observations": [
+        {
+          "time": "2026-12-28T04:39:05Z",
+          "check": "Initial Link status",
+          "passed": 4,
+          "unit": "read-only calls"
+        },
+        {
+          "time": "2026-12-28T04:39:46Z",
+          "check": "Exclusive write and USB readback",
+          "passed": 5,
+          "unit": "sample files",
+          "bytes": 65755,
+          "directories": 5
+        },
+        {
+          "time": "2026-12-28T04:49:41Z",
+          "check": "Automatic worker and path checks",
+          "passed": 5,
+          "unit": "files"
+        },
+        {
+          "time": "2026-12-28T04:49:42Z",
+          "check": "Pi read-only view",
+          "passed": 5,
+          "unit": "files"
+        },
+        {
+          "time": "2026-12-28T04:50:36Z",
+          "check": "Separate Filen downloads compared to USB content by expected path",
+          "passed": 5,
+          "unit": "files"
+        },
+        {
+          "time": "2026-12-28T04:50:36Z",
+          "check": "Queue idle with unchanged worker",
+          "passed": 1,
+          "unit": "queue"
+        },
+        {
+          "time": "2026-12-28T04:50:45Z",
+          "check": "systemctl and scheduled jobs",
+          "passed": 11,
+          "unit": "services, timers and sockets",
+          "successful_jobs": 4
+        },
+        {
+          "time": "2026-12-28T04:50:49Z",
+          "check": "Link after backup",
+          "passed": 4,
+          "unit": "read-only calls"
+        }
+      ],
+      "offline_checks": [
+        {
+          "time": "2026-12-28T04:47:36Z",
+          "check": "Rebuilt and extracted desktop packages",
+          "passed": 2,
+          "unit": "packages"
+        },
+        {
+          "time": "2026-12-28T04:48:48Z",
+          "check": "App tests with an isolated desktop",
+          "passed": 128,
+          "unit": "tests"
+        },
+        {
+          "time": "2026-12-28T04:49:04Z",
+          "check": "Clean virtual card and desktop",
+          "passed": 1,
+          "unit": "offline verification"
+        },
+        {
+          "time": "2026-12-28T04:54:40Z",
+          "check": "Offline installation to Accounts",
+          "passed": 1,
+          "unit": "offline verification"
+        },
+        {
+          "time": "2026-12-28T05:01:26Z",
+          "check": "Restart and service checks",
+          "passed": 1,
+          "unit": "offline verification"
+        },
+        {
+          "time": "2026-12-28T05:01:26Z",
+          "check": "Comparison of the full simulated 16 GiB drive",
+          "passed": 1,
+          "unit": "offline verification"
+        }
+      ],
+      "guide_diff_sha256": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+      "local_image_sha256": "c1b28271b98e5a8d2dc965926db7ff49328672d50d27add6c52c7eec7b623942",
+      "release_status": "Unpublished local test candidate",
+      "limits": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed."
     }
   },
   "operational_health": {

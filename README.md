@@ -1,73 +1,57 @@
 # CloudStick Direct
 
-**CloudStick Direct is designed to turn a Raspberry Pi Zero 2 W into a USB drive.** The project includes a password-protected website for browsing files and an optional backup service for Filen.
+CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your computer, browse a chosen folder on a password-protected website, and optionally back up the drive to Filen.
 
-[Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
+[Setup guide](docs/START-HERE.md) · [Releases](https://github.com/rtariq2015/cloudstick-direct/releases) · [Test results](docs/PROJECT-STATUS.md) · [Known issues](docs/KNOWN-ISSUES.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** The [supervised dev4 update](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update) passed the installation and connection checks on both devices. Open CloudStick Link from Applications. Use one Link window at a time when changing versions. [Read the recovery limits](docs/KNOWN-ISSUES.md).
+> **Preview 42.16 dev4 is a supervised test build.** Keep your working SD card. The desktop update was tested on a 42.15 installation. The combined image for a fresh card is still under review. No new public software release has been published.
 
-## Start here
+## What do you want to do?
 
-| I want to… | Where to start |
-|---|---|
-| Understand what is ready | Check [the latest project update](docs/PROJECT-STATUS.md#latest-project-update-for-chatgpt) and [remaining risks](docs/KNOWN-ISSUES.md). |
-| Protect a working Pi | Read [recovery guidance](docs/RECOVERY.md) before making changes. Never run the fresh installer on a working card. |
-| Understand automatic backup | Read [how Filen backup works](docs/FILEN-AUTOMATIC-BACKUP.md). A running service alone cannot confirm that a file reached the cloud. |
-| Review installation | Read [installation prerequisites](docs/INSTALLATION.md) for the repository baseline. The [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) has its own development history. |
-| Contribute a fix | Start with [the architecture](docs/ARCHITECTURE.md), [test guide](docs/TESTING.md) and [security boundaries](docs/SECURITY.md). Use synthetic files. |
+| Goal | Open this |
+| --- | --- |
+| Set up a spare card | [Fresh installation guide](docs/START-HERE.md#start-with-a-spare-card) |
+| Check that files reached the cloud | [Verify your first backup](docs/START-HERE.md#check-your-first-backup) |
+| Check the Pi from a Linux laptop | [Pair CloudStick Link](docs/START-HERE.md#connect-your-laptop) |
+| See files in a browser | [Website login and optional public access](docs/START-HERE.md#open-your-website) |
+| Protect an existing installation | [Recovery and rollback limits](docs/KNOWN-ISSUES.md) |
 
-## Preview 42.15 review
+## What the latest backup test showed
 
-**If the website loses a repair result**, use **Check result** to see what happened. The controls stay locked while the Pi is busy or the previous repair needs review. Checking never starts another repair.
+On a physical Pi, CloudStick automatically copied five sample files into their original folder paths. Two files had the same name and different contents. All five downloads matched the originals byte for byte, and the queue cleared. Guardian passed. This test covered small files on one installation. Keep a separate copy of important data.
 
-**Before you run Guardian**, the page explains that Wi-Fi recovery can move the Pi to a different saved network. You can cancel if you need to keep the current connection.
+[Five-file test](docs/PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · [Earlier restart test](docs/PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check)
 
-The [review](docs/PROJECT-STATUS.md#preview-4215-independent-review) confirmed both fixes. The [test record](docs/PROJECT-STATUS.md#preview-4215-test-record) covers a fresh virtual Pi installation, a reboot, a full test drive comparison and the Linux laptop app. The standard updater keeps the old website files on existing cards. A full upgrade still needs separate testing.
+## Find the right app
 
-## How files are intended to move
+**CloudStick Home** runs on the Pi. Open **Backup details** to check progress or **Accounts** to manage connected services.
 
-This diagram describes the design. Preview 42.15 used offline substitutes for online services. A real Filen upload, download and file comparison remain unverified for this build.
+**CloudStick Link** runs on the laptop. Open it from Applications to check a paired Pi and request help. Enter the pairing code on the laptop. Keep the code private and compare both lines on the two screens before approving.
 
-```mermaid
-flowchart LR
-    A[Computer] -->|Writes over USB| B[Storage on the Pi]
-    B -->|Read only| C[CloudStick website]
-    C -->|Browse or download| D[Signed-in user]
-    B -->|Read only| E[Backup service]
-    E -->|One-way copy| F[Filen folder]
-```
+![CloudStick Link on a laptop with empty fields for the Pi address and code](docs/cloudstick-link.png)
 
-## Intended use on a configured Pi
-
-These steps describe the usual workflow on a working installation. Preview 42.15 still needs separate testing on real equipment and with a live account.
-
-1. Save files to the CloudStick drive from the connected computer. Wait for copying to finish.
-2. To download a file, open your private website address and sign in. Choose one file or select several for a ZIP.
-3. If Filen backup is enabled, check the destination folder and verify important copies before relying on them.
-
-The website and backup service are designed to work independently. The design allows private access through Tailscale and leaves public sharing optional. The offline checks did not test remote access through Tailscale.
-
-Files can change during a USB write. Keep recovery copies on separate storage.
+**CloudStick Direct Manager** is a separate setup tool. It can review public website access on a prepared device. Filen backups and Link work without publishing your website.
 
 <details>
 <summary>See the website on desktop and mobile</summary>
 
-![Historical CloudStick website with file browsing and download controls](docs/website-review/overview-desktop.png)
+![CloudStick website showing sample folders and download controls](docs/website-review/overview-desktop.png)
 
 [Desktop storage view](docs/website-review/storage-desktop.png) · [Mobile storage view](docs/website-review/storage-mobile.png)
 
-These sanitized views come from the [December 6 website review](docs/EXTERNAL-WEBSITE-REVIEW.md). The preview installer and live device state are separate.
+These are examples from the [December 6 website review](docs/EXTERNAL-WEBSITE-REVIEW.md).
 
 </details>
 
-## Project map
+## Project files
 
-| Area | Source or evidence |
-|---|---|
-| Pi services, storage and Guardian | [Application payload](installer/payload) · [Consolidated baseline](docs/CONSOLIDATED-BASELINE.md) |
-| Setup and recovery | [Installer source](installer) · [Deployment guidance](docs/DEPLOYMENT.md) · [Disabled reference](reference/activation) |
-| Verification | [Local tests](tests) · [File coverage](docs/BASELINE.md) · [Readiness and limits](docs/VERIFIED-READINESS.md) |
-| Progress | [Human-readable status](docs/PROJECT-STATUS.md) · [Structured report](docs/PROJECT-STATUS.json) · [Reporting rules](docs/STATUS-INTEGRATION.md) |
+| Area | Resources |
+| --- | --- |
+| Development | [Installer baseline](installer) · [Pi services](installer/payload) · [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) |
+| Verification | [Tests](docs/TESTING.md) · [Security](docs/SECURITY.md) · [Automatic backup](docs/FILEN-AUTOMATIC-BACKUP.md) |
+| Progress | [Next steps](docs/NEXT-STEPS.md) · [Change history](docs/CHANGELOG.md) · [Structured status](docs/PROJECT-STATUS.json) |
 
-Use CloudStick only with the permission of the equipment owner and network operator. Keep passwords, pairing codes, addresses, personal data, real USB images and raw logs out of issues and pull requests.
+This branch contains documentation and historical source. Use the matching assets under Releases when available. The branch’s source archive alone cannot recreate the tested preview.
+
+Use only devices and networks you are authorized to manage. Keep credentials, addresses, real files, device images and diagnostic logs out of issues and pull requests.

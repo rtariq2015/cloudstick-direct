@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Folder backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · Keep the working card. Review the new combined image and staged downloads separately before any public software release.
+
+Suggested request — Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged.
+
 ## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
 
 [Restart and backup check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.

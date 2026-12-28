@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Five-file backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared. One supervised connection checked the existing setup. Five new samples were retained on USB and in Filen. No settings change, reboot of the physical device or software deployment.
+
 ## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
 
 [Supervised restart check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte. Both test copies were retained. No formatting, configuration change or new pairing.

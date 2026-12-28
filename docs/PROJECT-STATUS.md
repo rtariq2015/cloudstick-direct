@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T04:25:43Z (UTC). **Milestone:** Preview 42.16 dev4 restart and backup check.
-**Overall status:** The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.
+**Updated:** 2026-12-28T05:01:31Z (UTC). **Milestone:** Preview 42.16 dev4 folder backup test.
+**Overall status:** All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `40eae9473d22b196a4730106ed5a2061b130b38e` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `5904b3cc5bf853a3096715f4ac5170298490c813` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Supervised restart and backup check complete. |
-| Completed tasks | Verified a new boot and automatic startup of 11 components; Confirmed scheduled checks and read-only Link access; Compared a newly backed-up USB file with its Filen download |
-| Remaining tasks | Check the appearance of the reopened Home screen; Review the known pairing and rollback limits before wider distribution |
+| Active tasks | Backup verification complete. The installation guide is ready for the documentation draft. Release files remain local for review. |
+| Completed tasks | Compared five automatic backups at their original paths; Checked Guardian, the queue, service status and paired Link; Rebuilt both desktop apps and tested a fresh offline image and restart; Prepared a setup guide and a clean download folder |
+| Remaining tasks | Review the combined image, third-party distribution terms and recovery limits before distribution; Check the combined image on an approved spare card before releasing it |
 | Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
-| Automated test results | Synthetic comparison cases: 6 passed / 0 skipped; Changed boot ID: 1 passed / 0 skipped; Automatic startup checks: 11 passed / 0 skipped; Completed scheduled jobs: 4 passed / 0 skipped; Installed desktop files: 71 passed / 0 skipped; Backup software files: 11 passed / 0 skipped; Installed laptop files: 42 passed / 0 skipped; Final read-only connector calls: 4 passed / 0 skipped; Automatic backup and byte comparison: 1 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (40eae94): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network. |
+| Automated test results | Automatic copies and independent download comparisons: 5 passed / 0 skipped; Service and timer checks: 11 passed / 0 skipped; Scheduled jobs: 4 passed / 0 skipped; Final read-only Link calls: 4 passed / 0 skipped; Rebuilt app contents and permissions: 2 passed / 0 skipped; Isolated Pi app tests: 85 passed / 0 skipped; Isolated laptop tests: 43 passed / 0 skipped; Offline ARM guest stages: 3 passed / 0 skipped; Full virtual drive comparison: 1 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (5904b3c): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): No blocking findings in the documentation diff. Separate from package or image approval. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing. |
 | Raspberry Pi modified? | **Yes** |
-| Required owner approvals | Owner approved the restart, supervised logins, one replacement sign-in and one new test file; No further live changes, release or merge authorized |
-| Exact recommended next action | Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout. |
-| Suggested owner prompt | Check the updated Home and Link screens and explain any remaining warnings. |
-| Attempt budgets | The first prompt expired before sign-in. One approved replacement requested the only restart. The reserved verification session checked the result. |
+| Required owner approvals | Owner approved one supervised login, five real test backups and a read-only website status check; Public access changes, software release and merge require separate decisions |
+| Exact recommended next action | Keep the working card. Review the new combined image and staged downloads separately before any public software release. |
+| Suggested owner prompt | Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged. |
+| Attempt budgets | One approved login and one five-file batch. No repeat or new login authorized. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,18 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 folder backup test
+
+2026-12-28T05:01:31Z · [Earlier restart](#preview-4216-dev4-restart-and-backup-check) · [Dated evidence](PROJECT-STATUS.json)
+
+**All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared.**
+
+The laptop saved five files totaling 65,755 bytes across five directories, then safely ejected the drive. The Pi read the source in read-only mode. CloudStick completed the copies in about ten minutes. The check downloaded only those five files by their expected paths and compared the contents. The same backup process stayed active. Guardian passed, all 11 selected services, timers and sockets were running, and the final Link checks passed.
+
+**Separate offline check.** The Pi desktop and Link packages rebuilt from the selected sources with matching extracted contents and permissions. The rebuilt apps passed 85 Pi and 43 laptop tests. An offline virtual Pi installed the 42.15 base with the dev4 desktop, reached Accounts and restarted. The full 16 GiB simulated USB drive matched before and after the restart.
+
+This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed.
 
 ## Preview 42.16 dev4 restart and backup check
 
@@ -1008,7 +1020,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout. See [next steps](NEXT-STEPS.md).
+Keep the working card. Review the new combined image and staged downloads separately before any public software release. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

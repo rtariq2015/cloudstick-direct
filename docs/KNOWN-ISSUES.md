@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.
+
 ## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network.
