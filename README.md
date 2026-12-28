@@ -1,106 +1,66 @@
 # CloudStick Direct
 
-**USB storage, protected remote access and automatic cloud backup.**
+CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your computer, browse a chosen folder on a password-protected website, and optionally back up the drive to Filen.
 
-CloudStick Direct turns a Raspberry Pi Zero 2 W into conventional writable USB storage with authenticated, read-only browser access. The computer saves normally; authorized users browse and download individual files or ZIPs without client software.
+[Start here](docs/START-HERE.md) · [Latest review](docs/PROJECT-STATUS.md#preview-4216-dev10-independent-review) · [Known issues](docs/KNOWN-ISSUES.md)
 
-[Current status](docs/PROJECT-STATUS.md) · [Already done](docs/PROJECT-STATUS.md#completed-work-and-component-status) · [Focus next](docs/NEXT-STEPS.md) · [Known limits](docs/KNOWN-ISSUES.md)
+> [!IMPORTANT]
+> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Preview 42.16 dev10 passed its independent offline review. A supervised spare-card test is still pending.
 
-[Verified readiness](docs/VERIFIED-READINESS.md): the bounded device baseline,
-ShellCheck/Bats configuration and existing-agent SSH recovery are documented with
-their limits. Actual Orca-restart local recovery passed; Decision Gate's idle-turn
-button-only continuation remains unsupported. The existing spare-SD installer is
-the next proposed development scope, with no production deployment implied.
+## Which version should I use?
 
-> The owner-accepted provisional source baseline is on main. This is a development project, not a production release. USB stays connected and writable; reads during host writes can remain inconsistent despite safeguards.
+| Where you are | What to do |
+| --- | --- |
+| Already using CloudStick | Keep the version that works. Open **CloudStick Home** on the Pi or **Applications → CloudStick Link** on your Linux laptop. |
+| Checking the previous trial | The last supervised app test used **42.15 setup with 42.16 dev4 desktop apps**. [See what changed](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update). |
+| Comparing test versions | Skip **dev6 through dev9**. The [dev10 review](docs/PROJECT-STATUS.md#preview-4216-dev10-independent-review) covers the separate updater and the two apps. Keep your working installation. |
+| Starting fresh | Wait for a matching release and [follow the spare-card guide](docs/START-HERE.md#what-to-download). Writing a card erases it. |
 
-## Current working architecture
+## What do you want to do?
 
-CloudStick Direct now operates with two independent functions:
+| Goal | Open this |
+| --- | --- |
+| Set up a spare card | [Fresh installation guide](docs/START-HERE.md#start-with-a-spare-card) |
+| Check that files reached the cloud | [Verify your first backup](docs/START-HERE.md#check-your-first-backup) |
+| Check the Pi from a Linux laptop | [Pair CloudStick Link](docs/START-HERE.md#connect-your-laptop) |
+| See files in a browser | [Website login and optional public access](docs/START-HERE.md#open-your-website) |
+| Protect an existing installation | [Recovery and rollback limits](docs/KNOWN-ISSUES.md) |
 
-- CloudStick website: protected file browsing and downloads through Tailscale.
-- Native Filen: automatic one-way backup of new and modified USB files.
+## What the earlier physical backup test showed
 
-Filen uses its own persistent synchronization state, a 60-second debounce
-and a five-minute periodic scan. The website does not control Filen.
+On a physical Pi, CloudStick automatically copied five sample files into their original folder paths. Two files had the same name and different contents. All five downloads matched the originals byte for byte, and the queue cleared. Guardian passed. This test covered small files on one installation. Keep a separate copy of important data.
 
-Rclone has been removed from the reference Pi.
+[Five-file test](docs/PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · [Earlier restart test](docs/PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check)
 
-See [Consolidated baseline](docs/CONSOLIDATED-BASELINE.md)
-and [Automatic Filen backup](docs/FILEN-AUTOMATIC-BACKUP.md).
+## Find the right app
 
-The automatic service has passed generated-file testing.
-Full scanner, reboot and large-file qualification remains pending.
+**CloudStick Home** runs on the Pi. Open **Backup details** to check progress or **Accounts** to manage connected services.
 
-## See the existing website
+**CloudStick Link** runs on the laptop. Open it from Applications to check a paired Pi and request help. Enter the pairing code on the laptop. Keep the code private and compare both lines on the two screens before approving.
 
-![CloudStick Direct overview — sanitized December 6 observation](docs/website-review/overview-desktop.png)
+![CloudStick Link on a laptop with empty fields for the Pi address and code](docs/cloudstick-link.png)
 
-A dated screenshot, not live health telemetry.
+**CloudStick Direct Manager** is a separate setup tool. It can review public website access on a prepared device. Filen backups and Link work without publishing your website.
 
 <details>
-<summary>Storage Manager on desktop and mobile</summary>
+<summary>See the website on desktop and mobile</summary>
 
-![Storage Manager desktop](docs/website-review/storage-desktop.png)
+![CloudStick website showing sample folders and download controls](docs/website-review/overview-desktop.png)
 
-<img src="docs/website-review/storage-mobile.png" alt="Storage Manager mobile" width="320">
+[Desktop storage view](docs/website-review/storage-desktop.png) · [Mobile storage view](docs/website-review/storage-mobile.png)
+
+These are examples from the [December 6 website review](docs/EXTERNAL-WEBSITE-REVIEW.md).
 
 </details>
 
-## Everyday use
+## Project files
 
-1. Connect the configured, powered Pi to an authorized USB host.
-2. Save files using the normal USB-storage workflow.
-3. Open the privately configured website address and sign in.
-4. Browse Files, download individually, or select files for a ZIP.
+| Area | Resources |
+| --- | --- |
+| Development | [Installer baseline](installer) · [Pi services](installer/payload) · [Manager draft](https://github.com/rtariq2015/cloudstick-direct/pull/12) |
+| Verification | [Tests](docs/TESTING.md) · [Security](docs/SECURITY.md) · [Automatic backup](docs/FILEN-AUTOMATIC-BACKUP.md) |
+| Progress | [Next steps](docs/NEXT-STEPS.md) · [Change history](docs/CHANGELOG.md) · [Structured status](docs/PROJECT-STATUS.json) |
 
-Stored files are read-only through the website. Normal USB stays writable; safe release/disconnection is for offline maintenance, not an everyday download requirement.
+This guide branch contains documentation and historical source. Its source archive alone cannot recreate the tested preview. For development, check [project status](docs/PROJECT-STATUS.md) and the package checksums in [the test record](docs/PROJECT-STATUS.json) before choosing files. A higher version number alone does not mean an update is ready.
 
-## What is already done
-
-- Existing website, browsing, authentication, diagnostics and conventional USB architecture preserved.
-- Source/installer consolidated; 13 Pi-source corrections and 1 installer correction completed.
-- Partial input/download safeguards installed; normal individual and one-file ZIP checks passed.
-- Historical disposable backup/restore, reconstruction, rollback/service/timer/rehearsal and one-time 4 → 16 GiB expansion recorded as completed within their scopes.
-- Recorded local application refresh: **135 passed, 1 root-only skip**, tied to its dated source scope. [Commands, versions and limits](docs/TESTING.md).
-- All 49 selected payload files reviewed; latest bounded device snapshot accounts for 43 hashes, while 6 protected paths remain unread. [Dated baseline and coverage](docs/PHYSICAL-DEVICE-INTELLIGENCE.md).
-
-## What needs attention
-
-The ZIP response, redirect-verification and [cooperative HTTP deadline](docs/HTTP-COOPERATIVE-PROPOSAL.md) fixes are merged and installed on the reference Pi, with dated selected-file and service observations. The HTTP budget is cooperative, with documented blocking-I/O/scheduling exclusions. Writable-FAT consistency remains an accepted operating limitation for connected/writable use. Full-workflow and fresh-device qualification gaps are recorded separately; a dated observation is not current live health.
-
-See [focus](docs/NEXT-STEPS.md) and [findings](docs/KNOWN-ISSUES.md). Completed labs are not automatically repeated.
-
-## How the pieces fit
-
-```mermaid
-flowchart LR
-    A[Authorized USB host] -->|Writes files| B[Pi USB storage]
-    B -->|Read-only view| C[Authenticated website]
-    C -->|HTTPS through Tailscale Funnel| D[Authorized browser]
-    B -->|Read-only view| E[Native Filen backup]
-    E --> F[Filen cloud storage]
-```
-
-Original files stay on the Pi, with independent Filen cloud backup. Funnel provides remote access, not cloud backup. Local locks/remounts and file-change checks cannot guarantee a coherent snapshot while the host writes.
-
-## Source and documentation
-
-| Location | Purpose |
-|---|---|
-| [installer/payload](installer/payload) | Existing application/services/Guardian/storage/maintenance source |
-| [installer](installer) | Development installer/staging/provisioning/verifier |
-| [tests](tests) | Isolated focused regressions |
-| [reference/activation](reference/activation) | Disabled activation reference and disposable tests |
-| [Status](docs/PROJECT-STATUS.md) / [JSON](docs/PROJECT-STATUS.json) | Done, focus, versions and dated observations |
-| [Architecture](docs/ARCHITECTURE.md) / [baseline](docs/BASELINE.md) | Interactions, provenance and file coverage |
-| [Testing](docs/TESTING.md) / [changelog](docs/CHANGELOG.md) | Current results and completed historical work |
-| [Installation](docs/INSTALLATION.md) / [recovery](docs/RECOVERY.md) | Prerequisites, boundaries and recovery guidance |
-
-## Installation and maintenance
-
-Do not run the fresh-device installer on an existing working Pi. Read installation/deployment instructions first. Full desktop helpers, current restoration activation and fresh-device qualification have explicit limits. A same-card backup cannot protect against card failure.
-
-## Privacy and authorized use
-
-Use only with equipment-owner and network-operator authorization. Keep credentials, private endpoints, patient information, actual USB contents/images and confidential logs out of GitHub. Use synthetic fixtures. GitHub reports no live device control; no AI integration or new reporting service is installed.
+Use only devices and networks you are authorized to manage. Keep credentials, addresses, real files, device images and diagnostic logs out of issues and pull requests.

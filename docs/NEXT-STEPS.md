@@ -1,5 +1,487 @@
 # Next steps and priorities
 
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · Review the final Link package and the handling of interrupted transfers before authorizing a supervised hardware test.
+
+Suggested request — Review the dev14 laptop installer and its update safeguards without making any device changes.
+
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.
+
+Suggested request — Plan a permanent Install button in Link with sign-in, delivery checks and a clear result if recovery is needed.
+
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · Confirm an approved signing environment before creating a release. Then verify both trust records, delivery through Link and the separate installation result.
+
+Suggested request — Confirm the signing method for this build and check that the paired Pi can receive it.
+
+## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
+
+[Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.
+
+Suggested request — Prepare a signing and verification plan for GitHub and manual delivery. Do not publish or install an update.
+
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.
+
+Suggested request — Prepare an in-place setup plan for the updater and Link without changing either device.
+
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Wait for a decision on the pending read-only login request. Check the installed files and recovery status only after explicit approval.
+
+Suggested request — Review the pending login request before any protected checks. Keep the SD card intact.
+
+## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
+
+[Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · Obtain approval for a verified read-only check of the Pi. Confirm the installed files, update revision, queue, free space and recovery readiness before any signing or change.
+
+Suggested request — Prepare the read-only Pi check for approval. Do not install, restart or format anything.
+
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing.
+
+Suggested request — Prepare the one-time private update checklist for my Pi and laptop. Leave the installed programs and SD card unchanged.
+
+## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.
+
+Suggested request — Prepare the one-time setup checklist for the private update and explain what I will see. Leave both devices unchanged.
+
+## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Correct the recovery history and Link transfer messages. Retest interrupted recovery, both sides of the send decision and closing the window during a transfer before a physical trial.
+
+Suggested request — Fix the three review findings and test Preview 42.16 dev13 on the virtual Pi and laptop. Leave the installed apps and physical Pi unchanged.
+
+## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · Plan the first supervised private update. Verify the starting versions, recovery copies, publisher and login method before requesting separate approval for setup and hardware testing.
+
+Suggested request — Prepare the one-time setup checklist for the private update and explain what I will see. Leave both devices unchanged.
+
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial.
+
+Suggested request — Fix the three dev11 review findings and repeat the private update and recovery tests on the virtual Pi and laptop. Keep the physical Pi unchanged.
+
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · Review the one-time setup and recovery plan for the two dev11 packages, trusted publisher and paired SSH identity. Obtain approval before provisioning or testing hardware.
+
+Suggested request — Prepare a supervised first-use plan for the private update. Include how to verify the signer, paired Pi and recovery copies. Leave the hardware unchanged.
+
+## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
+
+[Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.
+
+Suggested request — Plan a private, signed update option for dev10. The current updater would need changes to support it. Keep the live Pi unchanged.
+
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.
+
+Suggested request — Prepare the supervised spare-card test plan for Preview 42.16 dev10, including recovery and backup checks. Leave the working Pi unchanged.
+
+## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
+
+[Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Run the full independent security and data integrity review of dev10 before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev10, including the separate updater, without changing the live Pi.
+
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Fix the missing backup messages first. Add checks for incomplete manual installs and customized startup settings. Repeat the offline update, rollback and diagnostic checks before physical testing.
+
+Suggested request — Fix the three dev9 review findings and test the next preview on the virtual Pi, including the diagnostic history, installation checks and rollback. Leave the physical Pi unchanged.
+
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Run a full independent security and data integrity review of dev9 before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev9, including the separate updater, without changing the live Pi.
+
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Fix the two updater findings and repeat the offline virtual Pi upgrade, rollback and backup checks. Leave the working Pi unchanged.
+
+Suggested request — Fix both dev8 update issues and test the next preview on the virtual Pi, including the old updater and a backup worker that stops during startup.
+
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev8, including the updater, without changing the live Pi.
+
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged.
+
+Suggested request — Fix the backup retry issue in dev7 and test it on the virtual Pi, including an edit before the previous upload is confirmed.
+
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Review the exact dev7 packages and the separate updater installation step before planning a supervised spare-device check. Keep the working card intact.
+
+Suggested request — Review the dev7 upgrade and rollback packages for physical testing. Leave the working Pi unchanged.
+
+## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Fix the upgrade so it verifies the original installation and updates the matching card files, USB monitor and backup worker together. Retest on the virtual Pi before any hardware update.
+
+Suggested request — Fix the in-place update and recovery issues. Test upgrade, restart and rollback on the same virtual card without formatting it. Leave the physical Pi unchanged.
+
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Backup checks](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Prove in-place upgrade and rollback for the card scripts, installed monitor, backup worker and services on the virtual Pi before physical testing.
+
+Suggested request — Fix the in-place upgrade and service recovery path, then test upgrade, restart and rollback on the virtual Pi. Leave the physical Pi alone.
+
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability.
+
+Suggested request — Fix the two backup integrity gaps first and demonstrate them with offline interrupted-copy and conflicting-file tests. Keep my Pi unchanged.
+
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Review the dev5 installer and desktop packages together before testing publication on a spare Pi.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev5 website setup.
+
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.
+
+Suggested request — Help me verify a signed-in download using a test file without sharing my password.
+
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check.
+
+Suggested request — Review the pending decision for one controlled restart and a supervised website check.
+
+## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
+
+[Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Review the last connection error before any further setup. Keep the working card intact.
+
+Suggested request — Review the connection failure using the sanitized error message only. Do not connect again.
+
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Folder backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · Keep the working card. Review the new combined image and staged downloads separately before any public software release.
+
+Suggested request — Review the combined preview image and download package for a supervised spare-card trial. Keep the working card unchanged.
+
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Restart and backup check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.
+
+Suggested request — Check the updated Home and Link screens and explain any remaining warnings.
+
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Supervised update complete](PROJECT-STATUS.md#preview-4216-dev4-supervised-update) · Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. Use one Link window when changing versions. Keep both recovery packages.
+
+Suggested request — Check the updated pairing screens and explain any warnings before planning a wider rollout.
+
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Read the independent review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device.
+
+Before any approved trial, finish pending requests, close Link and stop the old connector. Use one Link window when reopening and check the saved Pi. Keep the verified 42.15 packages available. The trial has not been authorized.
+
+Suggested request — Prepare the supervised dev4 update and rollback plan. Keep my current SD card and leave both devices unchanged.
+
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[Read the fixes and test results](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing.
+
+Keep the current SD card. Finish any pairing or pending requests and close all Link windows before a future update. The test packages are local. A live update needs a verified release and separate approval.
+
+Suggested request — Review the Preview 42.16 dev4 Pi and CloudStick Link packages independently for security and data integrity.
+
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[Read the independent review](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Before wider use, stop retries when the saved Pi changes, keep old and new Link windows separate during updates and explain recovery after an interrupted save.
+
+For supervised testing, finish all pairing and pending requests first. Close both versions of Link, then open just the intended version. Leave Orca idle when switching connections. Confirm the saved Pi before sending requests. Hardware testing requires separate approval.
+
+Suggested request — Address the three review findings and repeat the affected offline tests. Keep the physical Pi, SD card and installed laptop app unchanged.
+
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Read the update and rollback results](PROJECT-STATUS.md#pairing-update-and-rollback). Review the exact Pi and Link development packages before a supervised update on real devices.
+
+Before switching versions, finish or cancel pairing and close all Link windows. Keep the SD card. After reopening Link, check the saved Pi before starting a new pairing. The original 42.15 packages remain available for recovery.
+
+Suggested request — Run the independent security and data integrity review of the 42.16 dev3 update and rollback fixes.
+
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Read the review](PROJECT-STATUS.md#final-pairing-review). Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions.
+
+Keep the current SD card. Finish or cancel any pairing, then close the old app before starting the updated one. Check both devices if the result is unclear.
+
+**Suggested request**
+
+Test the update and rollback on the virtual Pi and an isolated laptop profile. Keep the installed apps and SD card unchanged.
+
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[Offline test results](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). Independently review the two corrected development packages before a supervised update on real devices.
+
+Keep the existing 42.15 card. While using the older app, open only one Link window at a time. If you cancel as the laptop connects, check the Pi and choose **Revoke** if access is still on.
+
+**Suggested request**
+
+Run the independent security and data integrity review of the corrected CloudStick pairing screens and the faster display code.
+
+## Pairing interface review · 2026-12-28T01:07:43Z
+
+[Review results](PROJECT-STATUS.md#pairing-interface-review). Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial.
+
+For an existing installation, use one Link window at a time. If you cancel during approval, return to **Settings → Remote help** and check the state on the Pi. Choose **Revoke** there if you want to end access. Pairing is optional for backups.
+
+**Suggested request**
+
+Fix the three pairing blockers, clean up failed saves and make the comparison lines match. Retest on the virtual Pi and laptop before another independent review.
+
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[Local test results](PROJECT-STATUS.md#pairing-interface-preview). Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations.
+
+**Using Preview 42.15 now**
+
+The Pi displays the code. Enter it in CloudStick Link on the laptop. If Link already shows a saved Pi, use **Check now** for that Pi. Only use **Forget pairing** to remove an old connection you no longer need. Revoke access on the old Pi first if available. Get a fresh code if the previous one was shared or expired. Compare both full lines before approving. Pairing is optional for backups.
+
+**Suggested request**
+
+Review the new CloudStick Link and Pi pairing screens for security and data integrity, including the saved pairing and expiry paths.
+
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+[The card passed full image verification](PROJECT-STATUS.md#preview-4215-card-verification). With the Pi powered off, insert the verified card. Leave the USB data cable unplugged. Apply power through PWR IN and follow First start in the local checklist.
+
+Keep the Pi powered while setup finishes. Wait for Installation 100% complete and Connect your accounts. Stop if setup shows an error. A pause at 33% or 66% can occur while a stage is running. Leave sign-in, pairing and USB and cloud tests for separately approved steps.
+
+**Suggested request**
+
+Walk me through the first start of Preview 42.15 with USB data unplugged.
+
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+The [spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) is ready. Set the working card aside. Connect only the intended spare and request a read-only check. Confirm the exact target and approve erasing it separately before any write.
+
+After a separately approved write and readback, check that setup reaches Accounts, the selected drive survives a restart, and the Guardian warning appears before any Wi-Fi change. Compare the three website downloads with the sample files. Stop on any mismatch. Reserve pairing, revocation and the paused backup restart and Filen round trip for separate approval.
+
+**Suggested request**
+
+Check the intended spare card for Preview 42.15. Do not erase or write it yet.
+
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+[Preview 42.15 passed independent review for a fresh spare-card trial](PROJECT-STATUS.md#preview-4215-independent-review). Prepare the Preview 42.15 spare-card test plan with sample files. Keep the working card intact and obtain separate approval before writing any card.
+
+During the trial, check the Wi-Fi warning without switching networks. Verify laptop pairing and revocation, restart with a backup paused, then test a small sample backup. Download each sample from Filen and compare it with the original.
+
+The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.
+
+**Suggested request**
+
+Prepare Preview 42.15 for a supervised spare-card test with sample files. Do not write the card yet.
+
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+Both [website fixes and offline checks](PROJECT-STATUS.md#preview-4215-test-record) are complete. Run the independent security and data integrity review of the exact Preview 42.15 kit and image before a physical trial.
+
+Check that a missing response, sign-in during a pending repair and an unrelated result cannot cause a repeat or a false success. Verify that the Guardian warning explains what may disconnect and that cancelling sends no action. Compare the kit and image with the recorded checksums.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.15.
+
+After review, request separate approval for a supervised spare-card trial. Use sample files and verify a downloaded Filen copy against its original.
+
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) is complete. Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files.
+
+Prepare a supervised spare-card trial with synthetic files. Keep website repairs out of that trial. Correct both website issues before relying on those controls.
+
+On a blank spare, verify setup reaches Accounts and compare the sample drive before and after a restart. Stop if the drive changes unexpectedly. Confirm the approved target before any write. Obtain separate permission before live pairing, a cloud transfer or any work on the existing card.
+
+Keep repair controls disabled after a dropped reply until a fresh check resolves the result. Explain Guardian’s possible network switch before confirmation. Test both paths offline.
+
+The ordinary updater preserves the older website and service files. Installing the desktop update alone cannot deliver the full repair fix to an existing card. Upgrade and rollback still need a separate preservation test.
+
+**Suggested request** · Prepare the Preview 42.14 spare-card test plan with sample files. Leave the working card alone and wait for my approval before writing any card.
+
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+The three recovery fixes and [offline tests](PROJECT-STATUS.md#preview-4214-test-record) are complete. Review the exact Preview 42.14 packages and image independently for security and data integrity. Keep the working card unchanged.
+
+Check Home after a failed save. Confirm that a pause or new pairing cannot bypass review. Interrupt an offline website repair, restart the process and guest, and confirm that stale approvals cannot release a new task. Compare the full test drive before and after recovery.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.14.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) is complete. Keep the working card intact. The reviewer supports only a separately approved, supervised setup and storage test on a fresh spare card with disposable files. Hold general release, upgrades, live Link with Orca and unattended use.
+
+Fix all three recovery issues, then test Preview 42.14 on the virtual Pi and offline laptop before another independent review.
+
+1. **Wrong Home version after a failed save** · Confirm the running Home version directly. When that cannot be verified, show “Version unconfirmed” everywhere. Keep automatic retries blocked for versions already tried.
+2. **Link forgets an unfinished task when access changes** · Keep the unfinished task on the Pi until the owner reviews that exact task. Cut off access immediately, keep prior approvals invalid and keep the old details private from a newly paired laptop.
+3. **The local website forgets an unfinished repair** · Save the repair record before starting. Keep it through restarts, block new repairs until the owner reviews any unknown result and keep sign-in sessions temporary.
+
+Repeat the failed fallback save, pause during a task, lost results across restarts, removal and new pairing, and the local website restart after the waiting period. Check that every task runs at most once. Verify the original setup, SSH, drive identity and backup protections again.
+
+The updater keeps the installed storage software. Older cards still need a tested upgrade and rollback path that preserves files, accounts, the backup destination and the backup setting.
+
+**Suggested request** · Fix the three Preview 42.13 findings and test Preview 42.14 on the virtual Pi and laptop with synthetic data only. Leave my physical Pi and working card unchanged.
+
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+The two Link fixes and [offline tests](PROJECT-STATUS.md#preview-4213-test-record) are complete. Review the exact Preview 42.13 packages and image independently for security and data integrity. Keep the working card unchanged.
+
+Check the installed Home version after success, failure and rollback. Verify that stale reviews cannot release an interrupted task and that a fresh approval is required before another action. Recheck SSH recovery and drive preservation.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.13.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
+## Preview 42.12 independent review · 2026-12-27T18:44:53Z
+
+The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) is complete. Keep the working card intact. The reviewer supports a supervised fresh spare-card test with sample data if separately approved. Hold upgrades, live Link and Orca pairing, and unattended use.
+
+Fix both Link issues locally and test Preview 42.13 on the virtual Pi and offline laptop before a hardware trial.
+
+1. **Update status after failure or rollback** · Keep protection against repeated attempts. Report the running Home version and the last outcome separately across the Pi, history, MCP and Link. Limit the message to Home.
+2. **Unfinished work after a restart** · Keep the unknown result for the same pairing across restarts. Block new requests until someone reviews that exact task on the Pi. Expire unused approvals. Never replay the task or let a revoked or replacement pairing acknowledge it.
+
+Repeat the cases with successful installation, failed activation, rollback, interrupted work before and after a simulated restart and changed pairing. Check that each operation runs at most once and that no earlier approval can be reused. Keep the existing SSH, drive identity, backup pause and recovery tests.
+
+The updater keeps the installed storage software. Older cards still need a tested way to receive the storage fixes and roll back while preserving files, accounts, backup destination and pause settings.
+
+**Suggested request** · Fix the two Preview 42.12 findings and test Preview 42.13 on the virtual Pi and laptop, using simulated connections.
+
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+The owner authorized the five local fixes and virtual Pi and laptop checks. [Preview 42.12 passed those tests](PROJECT-STATUS.md#preview-4212-test-record).
+
+Review the exact Preview 42.12 packages and image independently for security and data integrity. Keep the working card unchanged. Recheck the final setup write, SSH and Guardian recovery, the backup list after restart and on an open page, and both laptop changes.
+
+**Suggested request**
+
+Run the independent security and data integrity review of Preview 42.12.
+
+After review, request approval for a supervised spare-card trial with sample files. Confirm laptop pairing and revocation, compare a Filen download with its original, then qualify upgrade and rollback separately.
+
+## Preview 42.11 independent review · 2026-12-27T17:13:35Z
+
+The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) is complete. Keep the working card intact. Hold upgrades, routine live pairing and unattended use. The reviewer would allow a separately approved, supervised test on a disposable spare card with synthetic files. We recommend fixing the five issues first.
+
+Fix the five findings locally and repeat the interruption, recovery, backup list and laptop checks on Preview 42.12 before physical testing.
+
+1. **Saving setup progress** · Inject a write confirmation error with SSH skipped, successful and interrupted. Keep Guardian and Accounts waiting until the record is confirmed. Recover once without repeating installation or changing the drive.
+2. **Backup list after a restart** · Retain a recent snapshot across a failed check and restart. Label it as previous until a new check succeeds. Verify the result even when the clock changes.
+3. **Backup list on an open page** · Leave the page open past seven minutes. Recheck while visible, show stale data clearly, and let a timed-out request finish with a useful retry option.
+4. **Update results in Link** · Make the Pi, history and laptop agree on all five replies. Distinguish an available update, an up-to-date device, a queued update, an unconfirmed result and a missing update source. Verify normal checks still work after each.
+5. **Interrupted maintenance** · Interrupt the handler before the result is saved. Detect abandoned work, show that the outcome is unknown and require local review. Never repeat an action automatically.
+
+Keep the existing tests for SSH, drive identity, backup pause, user approval and rollback. Test a fresh card separately from an upgrade. The existing updater preserves the installed storage software. Installing the general helper alone would leave an older card without the new backup list behavior. Moving this change to an existing card needs a separate migration and rollback test with the drive, accounts, destination and pause setting preserved.
+
+**Suggested request** · Fix the five Preview 42.11 findings, build Preview 42.12 and test it on the virtual Pi and in the offline laptop lab. Keep my physical Pi, cards and accounts unchanged.
+
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+**Review the exact Preview 42.11 kit and image independently for security and data integrity. Keep the working card unchanged.**
+
+Use the [tested checksums](PROJECT-STATUS.md#preview-4211-test-record). Check setup both before and after its final success record, native SSH recovery, the first drive check, stale backup lists, and the laptop’s handling of expired or mismatched requests. Use isolated fixtures. Review the changes against the two findings from 42.10.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.11.
+
+Keep installation, real accounts, Orca registration, physical testing, release and merge separate.
+
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) is complete. Keep the working card unchanged. Hold upgrades and unattended use. The reviewer would allow a supervised trial on a spare card with synthetic files only after separate approval. We recommend correcting both issues first.
+
+1. On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage.
+2. Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts.
+3. Verify the corrected kit and repeat the four checks from the previous review. Keep synthetic files and service substitutes in the virtual Pi.
+
+**Suggested request** · Fix both Preview 42.10 findings, build Preview 42.11 locally and test a fresh installation, interruptions, restarts and a delayed backup list on the virtual Pi. Leave my physical Pi and cards unchanged.
+
+## Preview 42.10 · 2026-12-27T14:57:30Z
+
+**Next decision** · Request an independent security and data integrity review of the exact Preview 42.10 kit and image before any spare-card trial.
+
+Review the [tested files](PROJECT-STATUS.md#preview-4210-test-record) by checksum. Check recovery with remote login on and off, changed service settings, locked Accounts, startup timing and the seven drive comparisons. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.10. Check SSH recovery, virtual Pi results, startup timing and storage preservation. Keep the physical Pi and accounts unchanged.
+
+Keep the working card intact. Hold physical installs and upgrades until review and separate approval. A signed upgrade and a recovery test require separate qualification.
+
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+**Next decision** · Correct the interrupted SSH change with remote login already running. Retest both starting states, then independently review the corrected build before a physical trial.
+
+When SSH starts out running with startup off, stop setup before the final marker and check the process and startup setting immediately and after a restart. Keep the service identity checks. Restoration after shutdown does not resolve the failure to restore the setting immediately. Repeat the same test with SSH initially stopped. Run individual boots before a separate timing stress test. Keep the [tested files](PROJECT-STATUS.md#preview-429-test-record) unchanged during review.
+
+**Suggested request** · Fix the additional SSH recovery issue and test both SSH starting states on the virtual Pi. Keep the working card and live accounts unchanged.
+
+Earlier requests to fix the four issues and the temporary warning are complete for the local candidate. No physical trial or software release is approved.
+
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+**Next decision** · Fix the four findings on a local candidate, starting with the Filen pause. Repeat the failure cases and the virtual Pi restart checks before any physical trial.
+
+1. Protect an accepted pause during update recovery. Verify both the paused and normally running cases.
+2. Preserve Guardian after setup has recorded success. Verify service cleanup now and after a restart, including the case where SSH was already running.
+3. Clear stale laptop results after failed checks, keep real SSH warnings visible on Home and check that successful setup does not briefly report a failure.
+4. Repeat the [review cases](PROJECT-STATUS.md#preview-428-independent-review) and fresh virtual installation on matching artifacts. Keep signed upgrade, rollback and hardware qualification separate.
+
+**Suggested request** · Fix the four Preview 42.8 review findings, correct the temporary SSH warning and test the next preview on the virtual Pi. Leave the working card and live accounts unchanged.
+
+The earlier request to run the independent review has been completed.
+
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+**Next decision for the owner** · Review the matched 42.8 kit and unbooted image, including interrupted SSH changes and when Accounts unlocks.
+
+1. Check the [test record](PROJECT-STATUS.md#preview-428-test-record) and confirm the reviewer has the same artifacts.
+2. Review the three corrections, including starts interrupted before completion and earlier success records that no longer apply.
+3. Use the findings to decide whether to authorize a supervised test on a spare card. Keep working cards unchanged. A signed upgrade and rollback require separate evidence.
+
+**Suggested request** · Run the independent security and data integrity review of Preview 42.8 using the local kit and image. Leave the physical Pi and cloud accounts unchanged.
+
+The Manager draft and the local build are separate. Merging a documentation update does not ship the installer.
+
+### Checks to repeat when setup changes
+
+- Record the source, kit and image checksums together. Use separate disposable copies for normal setup and interrupted setup.
+- On a clean boot, check both ways SSH can accept connections. Verify a previously running SSH service keeps its original process during successful setup.
+- Stop installation before the final success record, restart and check the same drive is present, remote login is back to its earlier state and Accounts is still locked.
+- On a successful restart, verify setup ran only once, services started and Accounts opened. Keep virtual test results separate from physical tests and cloud transfer checks.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## Current priority — December 8, 2026
 
 - Manual Raspberry Pi cleanup completed.
@@ -268,3 +750,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>
