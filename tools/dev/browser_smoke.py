@@ -74,13 +74,15 @@ def main():
                     for name in ['Overview', 'Diagnostics', 'USB & Storage', 'Settings', 'Files']:
                         if width < 851:
                             page.get_by_label('Toggle navigation', exact=True).click()
+                        if name == 'Diagnostics':
+                            page.get_by_text('More tools', exact=True).click()
                         page.get_by_role('button', name=name, exact=True).click()
                         if name == 'USB & Storage':
                             page.get_by_role('button', name='Refresh storage status', exact=True).click(timeout=4000)
                             page.get_by_text('Device recovery copies', exact=True).wait_for(timeout=4000)
                             page.get_by_text('Filen cloud backup', exact=False).wait_for(timeout=4000)
                         if name == 'Overview':
-                            page.get_by_text('Device status unavailable.', exact=True).wait_for()
+                            page.get_by_text('Device status unavailable. Refresh to retry.', exact=True).wait_for()
                         if name == 'Diagnostics':
                             page.get_by_role('button', name='Run All System Tests', exact=True).click()
                             page.get_by_text('2 / 2 checks passed', exact=True).wait_for()

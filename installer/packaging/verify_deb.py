@@ -212,6 +212,11 @@ def sd_admission(version, source_commit=None):
     that same archive. The laptop helper and native startup runtime have their own
     installed-file admission; the accepted Pi package has a separate pinned digest.
     """
+    # Card scripts pin the resulting archive. Later documentation or recipe
+    # commits must not silently change its bytes. The recipe verifies the
+    # complete package digest before it can enter a card kit.
+    if not source_commit and version == '0.7.1~rc42.16~dev15':
+        source_commit = 'e129aef19ddb3d3483416d8c5f43ced666abfc1f'
     source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
     require(re.fullmatch(r'[a-f0-9]{40}', source_commit), 'Invalid source identity')
     manifest = package_manifest()
