@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.
+
 ## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Medium — A successful restore can still show a recovery warning. The Pi can finish recovery and save the result internally, then stop before it updates the history shown on screen. In simulation the warning survived both startup checks and a repeat submission. No additional installation ran. Medium — Link offers to send an update it will block. After the user reviews an interrupted maintenance request on the Pi, Send to Pi can become available while the transfer still refuses to start. Link suggests checking the inbox and login even though it sent nothing. Low — Closing Link can hide the transfer result. An approved transfer can finish after the Link window closes. The user loses sight of the receipt. Installing the file still requires approval on the Pi.

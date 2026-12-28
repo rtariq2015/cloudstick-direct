@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.
+
+Suggested request — Prepare the one-time setup checklist for the private update and explain what I will see. Leave both devices unchanged.
+
 ## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Correct the recovery history and Link transfer messages. Retest interrupted recovery, both sides of the send decision and closing the window during a transfer before a physical trial.
