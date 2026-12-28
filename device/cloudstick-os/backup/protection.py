@@ -220,6 +220,7 @@ class Backup:
                 marker.touch(mode=0o600, exist_ok=False)
                 sync_dir(self.state)
             self._recover_scratch()
+            self.retained = self.unindexed
         except BaseException:
             self.close()
             raise
@@ -326,7 +327,10 @@ class Backup:
 
     def progress(self, stage, stats=None):
         if self.reporter:
-            self.reporter(stage, {**self.counts(), **self.recovery_status()}, stats)
+            # Reuse the directory inventory for intermediate progress. A full
+            # storage walk per transfer can dominate work on a small Pi.
+            counts = {**self.counts(), **self.fault_counts(), "unindexed": self.retained}
+            self.reporter(stage, counts, stats)
 
     def scan(self, source, validate, expected=None):
         """validate(fd) verifies the mount. expected is optional trusted host evidence."""
@@ -362,7 +366,8 @@ class Backup:
         finally:
             os.close(root)
         self.observed = {k: v for k, v in self.observed.items() if v[0] == epoch}
-        warning = (self.unindexed, stats["full"])
+        self.retained = self.unindexed
+        warning = (self.retained, stats["full"])
         if warning != self.last_warning:
             print(f"Backup storage: retained entries={warning[0]}, waiting for space={warning[1]}", flush=True)
             self.last_warning = warning
@@ -472,11 +477,14 @@ class Backup:
         self.observed[rel] = (self.epoch, signature, current, stamp, True, stamp)
         return "queued" if stage else "known"
 
-    def recovery_status(self):
+    def fault_counts(self):
         damaged, exhausted = self.db.execute(
             "SELECT count(*),count(CASE WHEN repairs>=1 THEN 1 END) FROM faults WHERE damaged=1"
         ).fetchone()
-        return {"damaged": damaged, "repair_exhausted": exhausted, "unindexed": self.unindexed}
+        return {"damaged": damaged, "repair_exhausted": exhausted}
+
+    def recovery_status(self):
+        return {**self.fault_counts(), "unindexed": self.unindexed}
 
     def counts(self):
         total, queued = self.db.execute("SELECT count(*), count(blob) FROM jobs").fetchone()

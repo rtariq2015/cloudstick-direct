@@ -65,6 +65,11 @@ class Recovery(unittest.TestCase):
         extra = self.state / "copy-orphan"
         extra.write_bytes(b"preserve")
         self.q = self.open()
+        rows = []
+        self.q.reporter = lambda stage, counts, stats: rows.append(counts)
+        self.scan()
+        self.q.progress("verified")
+        self.assertEqual([row['unindexed'] for row in rows], [1, 1])
         self.assertEqual(self.q.recovery_status()["unindexed"], 1)
         self.assertEqual(extra.read_bytes(), b"preserve")
 

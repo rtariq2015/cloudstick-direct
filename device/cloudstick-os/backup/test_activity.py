@@ -75,6 +75,9 @@ class Activity(unittest.TestCase):
         self.assertIn('1 out of retries', read()['queue'])
         report('verified', dict(latest, damaged=0, repair_exhausted=0))
         self.assertEqual(read()['activity'], 'Last transfer verified')
+        report('idle', dict(pending_versions=0, verified_versions=0, unindexed=2))
+        self.assertEqual(read()['activity'], 'Check backup storage')
+        self.assertIn('2 retained for review', read()['queue'])
 
     def test_display(self):
         with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1] / 'firstboot'), *sys.path]):

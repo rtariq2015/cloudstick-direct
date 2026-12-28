@@ -683,7 +683,9 @@ class Setup:
             ask('Approve', lambda: send('approve'))
             return
         if kind == 'confirm' and detail == 'Sign in to Filen on this Pi?':
-            self.begin(3, 'Sign in to Filen', 'Use your Filen account. We’ll ask for a code only if needed.')
+            self.begin(3, 'Sign in to Filen',
+                       'This Pi saves your Filen login in an unencrypted file for automatic backup. '
+                       'Anyone who can read that file can access your account.')
             email = self.field('Email address')
             password = self.field('Filen password', secret=True)
 

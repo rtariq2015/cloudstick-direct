@@ -1,5 +1,6 @@
 """Rebuild the reviewed Linux candidate in an empty directory. Never install it."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -33,6 +34,11 @@ def build(destination):
     if os.geteuid() == 0:
         raise SystemExit('Use a regular account.')
     names = {key: f'{key}_{version}_{arch}.deb' for key, (version, arch) in KIT.items()}
+    info = json.loads((ROOT / 'installer/product.json').read_bytes())
+    version = KIT['cloudstick-installer'][0]
+    label = version.replace('~rc', '-preview.').replace('~dev', '-dev')
+    if (info.get('channel'), info.get('version'), info.get('debian_version')) != ('local', label, version):
+        raise ValueError('This recipe requires a matching local build identity')
     expected = hashes()
     if set(expected) != {CORE, *names.values()}:
         raise ValueError('Package set differs from the release recipe')

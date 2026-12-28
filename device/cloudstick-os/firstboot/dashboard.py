@@ -88,9 +88,17 @@ def activity(service, boot, path=ACTIVITY):
         if (type(damaged) is not int or type(exhausted) is not int
                 or not 0 <= exhausted <= damaged <= min(pending, blocked)):
             return unknown
-        if damaged:
+        retained = data.get('unindexed', 0)
+        if type(retained) is not int or not 0 <= retained < 10**9:
+            return unknown
+        if damaged or retained:
+            summary = [f'{pending} pending']
+            if damaged:
+                summary.extend([f'{damaged} damaged', f'{exhausted} out of retries'])
+            if retained:
+                summary.append(f'{retained} retained for review')
             return {'activity': 'Check backup storage', 'versions': str(verified),
-                    'queue': f'{pending} pending · {damaged} damaged · {exhausted} out of retries'}
+                    'queue': ' · '.join(summary)}
         phase = PHASES[data['stage']]
         if data['stage'] == 'idle':
             if blocked:

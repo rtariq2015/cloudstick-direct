@@ -19,6 +19,8 @@ from release_auth import canonical
 
 def prepare(package, destination, *, qt_python=None):
     info = json.loads((ROOT/'installer/product.json').read_bytes())
+    if info.get('channel') == 'local':
+        raise ValueError('This card kit uses tools/build_candidate.py. Legacy Manager publication is disabled.')
     verify_deb.require(set(info)=={'schema','product','version','debian_version','channel','desktop_runtime'}
                        and info['schema']==1 and info['product']=='CloudStick Direct'
                        and info['desktop_runtime']==DESKTOP_RUNTIME,'Invalid product source identity')

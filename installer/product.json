@@ -3,7 +3,7 @@
   "product": "CloudStick Direct",
   "version": "0.7.1-preview.42.16-dev15",
   "debian_version": "0.7.1~rc42.16~dev15",
-  "channel": "preview",
+  "channel": "local",
   "desktop_runtime": {
     "python": "3.12",
     "pyside6": "6.12.1",
