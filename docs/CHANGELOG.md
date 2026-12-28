@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · Two independent reviewers found no blocking security or data integrity issue in the supported dev13 private update. All 153 regression tests passed again. The three issues from dev12 stayed fixed in the scenarios tested. No physical Pi access, installed application changes, live backups, software release or SD card formatting.
+
 ## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · The local dev13 build fixes all three issues from the dev12 review. All 153 regression tests passed. The virtual Pi restored the previous version, repaired the interrupted history message and kept a later update after restarting on the same virtual card. Local test builds and isolated virtual Pi only. No live device access, change to the installed laptop app, SD card formatting or software release.

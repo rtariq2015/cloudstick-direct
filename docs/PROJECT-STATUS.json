@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T19:41:09Z",
+  "updated_at": "2026-12-28T19:52:46Z",
   "development": {
-    "milestone": "Preview 42.16 dev13 private update fixes",
-    "overall_status": "The local dev13 build fixes all three issues from the dev12 review. All 153 regression tests passed. The virtual Pi restored the previous version, repaired the interrupted history message and kept a later update after restarting on the same virtual card.",
+    "milestone": "Preview 42.16 dev13 independent review",
+    "overall_status": "Two independent reviewers found no blocking security or data integrity issue in the supported dev13 private update. All 153 regression tests passed again. The three issues from dev12 stayed fixed in the scenarios tested.",
     "source_version": {
-      "git_sha": "f26713b997eec5f75fbc544f6394cfeaa9ff6fba",
+      "git_sha": "5a3e1a41d4d717b8cdd387dfe5087081bccaba13",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T19:34:59Z",
+        "verified_at": "2026-12-28T19:50:56Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,17 +34,17 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "f26713b997eec5f75fbc544f6394cfeaa9ff6fba",
-        "verified_at": "2026-12-28T19:34:59Z",
+        "verified_head_sha": "5a3e1a41d4d717b8cdd387dfe5087081bccaba13",
+        "verified_at": "2026-12-28T19:50:56Z",
         "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Local development and virtual tests complete. Hardware setup awaits approval."
+      "Independent review complete. Physical qualification remains separate."
     ],
     "completed_work": [
-      "Dev13 updates the laptop app CloudStick Link and the Pi updater. The signed test file contains the unchanged dev10 installer and desktop. The Pi can finish recording the result of a recovery without running the installation again. Link now checks the same task status on screen and before sending. If the previous result is unclear, you check the Pi and review that task separately before confirming a transfer. Link stays open during a transfer and shows the last receipt when reopened with the same pairing. A receipt confirms delivery only. Installation still needs approval on the Pi.",
-      "Checked rollback, a fresh signed revision, restart and preservation of test data."
+      "The coordinator verified seven package checksums and reran the offline tests. Separate reviewers inspected the same extracted files. Dev13 covers Link and the Pi updater. The signed test file carries the dev10 installer and desktop, with the 42.15 installer and dev4 desktop for recovery.",
+      "Tested interrupted recovery, review before transfer, receipt after reopening and nonempty backup queues."
     ],
     "component_status": [
       {
@@ -124,8 +124,7 @@
       }
     ],
     "remaining_work": [
-      "Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.",
-      "Verify the supervised update and backup behavior on hardware."
+      "Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing."
     ],
     "new_audit_findings": [
       {
@@ -163,14 +162,63 @@
     },
     "automated_tests": [
       {
-        "scope": "Updater and private file tests",
+        "scope": "Offline signed file checks",
+        "passed": 20,
+        "total": 20,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Synthetic queue handoff",
+        "passed": 4,
+        "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Kit, service and pause checks",
+        "passed": 10,
+        "total": 10,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Recovery and retry protections",
+        "passed": 5,
+        "total": 5,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Recovery history",
+        "passed": 3,
+        "total": 3,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Review and receipt",
+        "passed": 4,
+        "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Nonempty queue",
+        "passed": 2,
+        "total": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Pi updater",
         "passed": 99,
         "total": 99,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Link under Xvfb",
+        "scope": "CloudStick Link",
         "passed": 54,
         "total": 54,
         "skipped": 0,
@@ -780,14 +828,14 @@
     },
     "reviews": [
       {
-        "reviewer": "First scoped inspection",
-        "reviewed_sha": "abce77b3bc6bce7cb7a34b6a3dd85332c7be0414ff49abeb15dd6df02fb0a245",
-        "result": "Identified a missing directory sync if the last history entry was already visible. SHA identifies the initial inventory."
+        "reviewer": "Independent security review",
+        "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+        "result": "No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory."
       },
       {
-        "reviewer": "Final scoped inspection",
-        "reviewed_sha": "f603b7923e1db963f93c209fac8a55fab7ed5c68ff80a147749dda9caed65d13",
-        "result": "No further issue identified in the final history sync and clearing of old task warnings. SHA identifies the final inventory."
+        "reviewer": "Independent data integrity review",
+        "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+        "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory."
       },
       {
         "reviewer": "Manager draft",
@@ -796,11 +844,12 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "f26713b997eec5f75fbc544f6394cfeaa9ff6fba",
+        "reviewed_sha": "5a3e1a41d4d717b8cdd387dfe5087081bccaba13",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
+      "The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.",
       "Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
       "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
@@ -816,14 +865,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "Local build and virtual testing authorized. Real signing and trust setup, privileged installation and physical testing remain separate."
+      "Review authorized. Signing, trust provisioning and physical testing are separate."
     ],
-    "next_action": "Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.",
-    "suggested_owner_prompt": "Prepare the one-time setup checklist for the private update and explain what I will see. Leave both devices unchanged.",
+    "next_action": "Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing.",
+    "suggested_owner_prompt": "Prepare the one-time private update checklist for my Pi and laptop. Leave the installed programs and SD card unchanged.",
     "pi_modified": false,
-    "pi_activity": "Local test builds and isolated virtual Pi only. No live device access, change to the installed laptop app, SD card formatting or software release.",
-    "record_semantics": "The lab used disposable signing keys, real ARM64 package installation and an explicit recovery run. We simulated SSH, administrator approval, USB and cloud access. Test services were started explicitly. A physical power loss, real login and live backup remain untested.",
-    "attempt_budget_state": "Two local candidates with one virtual update trial and one restart each. Each simulated first restore failed deliberately. The second succeeded. No live attempts.",
+    "pi_activity": "No physical Pi access, installed application changes, live backups, software release or SD card formatting.",
+    "record_semantics": "The two independent reviews were read-only source inspections. The coordinator ran offline tests with temporary signing keys, simulated connections and synthetic files. Saved ARM64 test records were verified without booting another guest. Real USB activity, cloud transfers, physical power loss, publisher setup and device login remain untested in this review.",
+    "attempt_budget_state": "Two independent read-only reviews. Each reviewer ran once. No product repair or live attempt.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -4957,6 +5006,66 @@
         "record_semantics": "The review used isolated local copies, temporary test signers, synthetic data and simulated transfers, package operations and services. We checked the earlier dev12 virtual restart evidence without repeating the boot. It used explicitly started test services and an empty active worker queue. A separate synthetic queue held pending files. Real power loss, startup ordering, SSH login, administrator approval, USB and live Filen behavior remain unverified.",
         "next_action": "Correct the recovery history and Link transfer messages. Retest interrupted recovery, both sides of the send decision and closing the window during a transfer before a physical trial.",
         "updated_at": "2026-12-28T19:18:17Z"
+      },
+      "before_review_4216_dev13": {
+        "reviews": [
+          {
+            "reviewer": "First scoped inspection",
+            "reviewed_sha": "abce77b3bc6bce7cb7a34b6a3dd85332c7be0414ff49abeb15dd6df02fb0a245",
+            "result": "Identified a missing directory sync if the last history entry was already visible. SHA identifies the initial inventory."
+          },
+          {
+            "reviewer": "Final scoped inspection",
+            "reviewed_sha": "f603b7923e1db963f93c209fac8a55fab7ed5c68ff80a147749dda9caed65d13",
+            "result": "No further issue identified in the final history sync and clearing of old task warnings. SHA identifies the final inventory."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "f26713b997eec5f75fbc544f6394cfeaa9ff6fba",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The local dev13 build fixes all three issues from the dev12 review. All 153 regression tests passed. The virtual Pi restored the previous version, repaired the interrupted history message and kept a later update after restarting on the same virtual card.",
+        "attempt_budget_state": "Two local candidates with one virtual update trial and one restart each. Each simulated first restore failed deliberately. The second succeeded. No live attempts.",
+        "automated_tests": [
+          {
+            "scope": "Updater and private file tests",
+            "passed": 99,
+            "total": 99,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Link under Xvfb",
+            "passed": 54,
+            "total": 54,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.",
+          "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
+          "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.",
+          "A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.",
+          "An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.",
+          "Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.",
+          "The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.",
+          "The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.",
+          "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
+        ],
+        "record_semantics": "The lab used disposable signing keys, real ARM64 package installation and an explicit recovery run. We simulated SSH, administrator approval, USB and cloud access. Test services were started explicitly. A physical power loss, real login and live backup remain untested.",
+        "next_action": "Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.",
+        "updated_at": "2026-12-28T19:41:09Z"
       }
     },
     "live_website_deployment": {
@@ -10951,6 +11060,154 @@
         }
       ],
       "next_action": "Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test."
+    },
+    "review_4216_dev13": {
+      "reported_at": "2026-12-28T19:52:46Z",
+      "inventory_sha256": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+      "packages": {
+        "link.deb": "1b3019a8bbae97c87016a92a2a3caf9a62abb7a5c7994238306a6cc4aa13d901",
+        "new-desktop.deb": "8bb216476fafdbef89289ddc3b44f34e8830f398210c1820a8b7ed4d9c52ef45",
+        "new-helper.deb": "5b722cbb7e843127888d267516616b16de482c2ab4392ca8ae60d4803184d545",
+        "old-desktop.deb": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+        "old-helper.deb": "59a9523afe0c6871e41ddddea1098ffdfb82e542946285fef9f75973ea10a9d4",
+        "updater.deb": "4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590",
+        "upgrade-updater.deb": "95feb4c0217c8b07a8a64a6ee6d62fffe8ac44e9a277ba9fb89cbffec1aa2f71"
+      },
+      "findings": [],
+      "observations": [
+        {
+          "observed_at": "2026-12-28T19:50:09Z",
+          "evidence_class": "Local offline checks",
+          "command": "private-check.py with separate Link and Pi reader processes",
+          "passed": 20,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:07Z",
+          "evidence_class": "Local offline checks",
+          "command": "cross-queue.py with old and new workers",
+          "passed": 4,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:07Z",
+          "evidence_class": "Local offline checks",
+          "command": "recovery-checks.py",
+          "passed": 10,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:08Z",
+          "evidence_class": "Local offline checks",
+          "command": "recovery-outcomes.py with simulated package and service calls",
+          "passed": 5,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:08Z",
+          "evidence_class": "Local offline checks",
+          "command": "post-recovery.py with simulated interruption and unavailable output",
+          "passed": 3,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:17Z",
+          "evidence_class": "Local offline checks",
+          "command": "send-state.py on two desktop versions under Xvfb",
+          "passed": 4,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:51:55Z",
+          "evidence_class": "Local offline checks",
+          "command": "pending.py with one isolated database per worker version",
+          "passed": 2,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:49:51Z",
+          "evidence_class": "Local offline checks",
+          "command": "unittest with packaged updater and offline fixtures",
+          "passed": 99,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:49:55Z",
+          "evidence_class": "Local offline checks",
+          "command": "test_link_app under Xvfb against packaged Link",
+          "passed": 54,
+          "units": "positive assertions or scenarios",
+          "limits": "Local fixtures. No hardware access."
+        },
+        {
+          "observed_at": "2026-12-28T19:49:11Z",
+          "evidence_class": "Local package comparison",
+          "command": "SHA-256 and dpkg-deb extraction against recorded inventories",
+          "matches": 7,
+          "units": "archives",
+          "limits": "Local artifacts only."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:11Z",
+          "evidence_class": "Offline format checks",
+          "command": "metadata.py and compatibility.py",
+          "result": "Each reader rejected the same 100 invalid samples and a private file targeting dev12. Both accepted the previous public format.",
+          "units": "shared examples",
+          "total": 100,
+          "passed": 100,
+          "limits": "Test signer and generated records only."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:28Z",
+          "evidence_class": "Local Xvfb simulation",
+          "command": "gui-flow.py and login-message.py",
+          "result": "Link and the Pi matched file IDs. Cancel, confirm, error messages and an unconfirmed delivery behaved as expected.",
+          "laptop_sizes": 3,
+          "pi_sizes": 2,
+          "units": "window sizes",
+          "limits": "Simulated SSH and administrator prompts."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:15Z",
+          "evidence_class": "Offline GUI and command inspection",
+          "command": "app-check.py under Xvfb",
+          "result": "The review screen recovered from validation and worker startup errors. Login instructions matched key requirements.",
+          "limits": "No real login, administrator prompt or actual Pi."
+        },
+        {
+          "observed_at": "2026-12-28T19:49:48Z",
+          "evidence_class": "Prior local evidence verification",
+          "command": "baseline.py",
+          "result": "Verified 22 previous evidence digests, including the ARM64 update and same-card restart logs.",
+          "limits": "Historical lab evidence. The service fixture had an empty queue. Separate synthetic tests used populated queues."
+        },
+        {
+          "observed_at": "2026-12-28T19:50:56Z",
+          "evidence_class": "Independent security review",
+          "result": "No blocker identified in file validation, paired delivery, receipt handling or separate installation approval.",
+          "limits": "Read-only source inspection of the supported private workflow."
+        },
+        {
+          "observed_at": "2026-12-28T19:51:11Z",
+          "evidence_class": "Independent data integrity review",
+          "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback.",
+          "limits": "Read-only source inspection. No physical rollback or device sign-off."
+        }
+      ],
+      "source_references": [
+        "delivery.py lines 64–129 and start.py lines 326–405, 434–450",
+        "private_install.py lines 24–66 and device_update.py lines 214–264, 359–447, 612–637 and 731–749",
+        "private_bundle.py lines 18–66 and companions.py line 104"
+      ],
+      "next_action": "Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing."
     }
   },
   "operational_health": {

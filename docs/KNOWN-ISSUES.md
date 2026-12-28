@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.
+
 ## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.

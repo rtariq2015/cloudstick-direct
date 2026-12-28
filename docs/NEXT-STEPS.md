@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing.
+
+Suggested request — Prepare the one-time private update checklist for my Pi and laptop. Leave the installed programs and SD card unchanged.
+
 ## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
 
 [Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Prepare the one-time checklist for a supervised private update. Verify the starting versions, publisher, login method and recovery copies before seeking approval for a physical test.
