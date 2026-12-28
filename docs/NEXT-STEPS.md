@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Backup checks](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Prove in-place upgrade and rollback for the card scripts, installed monitor, backup worker and services on the virtual Pi before physical testing.
+
+Suggested request — Fix the in-place upgrade and service recovery path, then test upgrade, restart and rollback on the virtual Pi. Leave the physical Pi alone.
+
 ## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
 
 [Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability.

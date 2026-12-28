@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Use one writer per backup folder. Another client can modify data between separate cloud checks and writes. The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.
+
 ## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Automatic backup can verify a partial file after a long pause. Transfer verification alone cannot prove the host has finished writing. An untracked same-name cloud file may be replaced without a verified history copy. Actual provider collision behavior is unverified. The package updater omits the separate card scripts and deployed recovery copies. The old card rejects the new website action. Service resume failures can require intervention after a package update. An interrupted restore also stops for help. Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead. A shared website login cooldown can briefly delay other visitors. This behavior predates dev5. An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.

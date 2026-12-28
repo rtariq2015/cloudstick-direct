@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Backup checks](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Both backup fixes passed the offline virtual Pi tests. The physical Pi is unchanged. No physical Pi, USB drive, live website or cloud account was accessed or changed.
+
 ## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
 
 [Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable. No physical Pi, USB drive, live website, credential or cloud account was accessed or changed.
