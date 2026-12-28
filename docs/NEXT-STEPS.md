@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Wait for a decision on the pending read-only login request. Check the installed files and recovery status only after explicit approval.
+
+Suggested request — Review the pending login request before any protected checks. Keep the SD card intact.
+
 ## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
 
 [Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · Obtain approval for a verified read-only check of the Pi. Confirm the installed files, update revision, queue, free space and recovery readiness before any signing or change.

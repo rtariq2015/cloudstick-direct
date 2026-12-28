@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Readiness still depends on verified installed files, idle backups, USB disconnection, the last update revision and recovery settings. The private route also requires the matching Link and updater, trusted public keys and an approved signature.
+
 ## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
 
 [Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · A production signature, device verification and first-use provisioning remain necessary. Confirm both recovery services are installed, enabled and loaded even when scheduled updates are off. Preserve the existing update schedule.

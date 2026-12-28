@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Local update and recovery files passed integrity checks. Installation remains on hold. Readiness checks only. No installation, restart, formatting, configuration changes or cloud tests.
+
 ## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
 
 [Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · The in-place update materials and recovery copies are ready for a supervised check. No production update has been signed, installed or released. Local preparation only. No physical Pi connection, software installation, reboot, format, public sharing change or live cloud test.
