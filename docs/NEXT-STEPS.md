@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Local source `f967e9abe971c4be87687734e03faff1242a8415`. Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files.
+
+Suggested request — Review the saved dev15 updater changes and prepare a spare-card test plan. Leave the working Pi alone.
+
 ## CloudStick Direct release preparation · 2026-12-28T22:29:10Z
 
 [Draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) · [Build and audit](../release/README.md)

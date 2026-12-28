@@ -9,8 +9,8 @@
 | Pi desktop and first setup | dev15, arm64 | Setup, Home, accounts and card workflow |
 | Installer helper | dev15, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh13, all | Internal input for a new device |
-| Pi updater | dev15, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev14, all | Linux laptop app with Install on Pi, unchanged and verified by hash |
+| Pi updater | dev15.1, arm64 | Signed update checks and recovery |
+| CloudStick Link | dev15, all | Linux laptop app with Install on Pi and the matching version check |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
@@ -23,9 +23,32 @@ python3 -IB tools/build_candidate.py ../cloudstick-verify
 (cd ../cloudstick-verify/packages && sha256sum -c -) < release/SHA256SUMS
 ```
 
-The [builder](../tools/build_candidate.py) requires matching package identities, first-boot pins, a fixed set of filenames and exact hashes. It collects packages only after all five match. Changing source requires deliberately reviewing and regenerating the affected pins. Never overwrite the expected hashes to hide a mismatch. The old Manager publisher rejects this local product identity.
+The [builder](../tools/build_candidate.py) requires matching package identities, first-boot pins, a fixed set of filenames and exact hashes. The [compatibility check](../tools/verify_update_kit.py) then compares both update readers, the two new package identities, the card files and the USB monitor. The builder only makes the output directory of packages available after those checks pass. Changing source requires deliberately reviewing and regenerating the affected pins. Never overwrite the expected hashes to hide a mismatch. The old Manager publisher rejects this local product identity.
 
-## Review and test record
+## Local upgrade and fresh installation checks
+
+The tested source is `f967e9abe971c4be87687734e03faff1242a8415`. A clean rebuild matched all five checksums. Older dev15 lab outputs can have different contents under similar filenames. Use the full [manifest](SHA256SUMS) to identify this set. These are offline tests with disposable files and a test publisher. There is no production signature.
+
+| Test | What the virtual Pi demonstrated |
+| --- | --- |
+| Starting point | A 42.15 base with the dev10 helper and desktop kept its completed update record when the installer replaced the dev13 updater with dev15.1. |
+| Failed upgrade | The test rejected dev15 after installation and then interrupted the first recovery attempt. The Pi held the services, reported recovery was needed and refused another install. Recovery restored the dev10 packages, card files and original setup record. An interrupted history write finished without reinstalling anything. |
+| In-place upgrade | After restarting the restored card, the Pi refused to replay the failed file. A higher revision installed dev15. The Pi checked the package contents, read back the setup record and reopened the test queue before confirming the result. Another guest boot verified the installed files again. |
+| Data preservation | The same virtual card retained its partition identities, sample drive, nested files, access record, queue contents and previous recovery copy. The checks compared bytes and file metadata. |
+| Fresh installation | A separate blank setup on the offline Pi OS fixture used the fresh13 base, created a 16 GiB drive and unlocked Accounts. The next boot kept setup complete. The local website responded and CloudStick services passed. Installing the updater separately left scheduling off. |
+| Laptop | The packaged Linux Link verified all four files and showed dev15 for approval. It refused incomplete and altered copies. The public channel manifest was checked offline. |
+
+The ARM64 lab used four virtual CPUs, 512 MiB of RAM and disposable 64 GiB virtual cards. It used real Debian package installation and service management. Network connections were disabled. The lab substituted test services, USB state and consent for hardware and interactive sign-in. A recovery interruption inside the program does not establish what would happen if power were cut during a write.
+
+Two test setup problems were corrected. After rollback, a previous test file occupied the next output name. The forward test used an empty directory after restarting the restored card. The clean-install restart check was repeated from its saved image with the missing signed Home samples included. The final Home check covered success, failed startup, fallback and interrupted status saving. The isolated boot also logged a printer service warning with printing disabled.
+
+Selected Python suites passed 685 tests, including 104 updater, 146 setup, 67 packaged Link, 21 card, 112 backup, 173 desktop, 26 USB, 5 website and 31 lab checks. The property run passed 15 tests and 17 subtests with one skip. The website and illustrated guide passed two offline viewport checks each. The focused source review found no blocking defect in the transition, rollback and receipt checks.
+
+The focused Python scans reported eight Ruff notices and 23 low-severity Bandit findings. Two additional low-severity warnings concern the build check invoking the fixed Debian extraction tool with explicit arguments on packages already checked against the manifest. These scans cover the changed Python files only.
+
+## Earlier source review and tests
+
+The following results refer to the earlier draft. The package checksums above identify the revised local build.
 
 Application revision **b006d0684188b2eb6ce8c3b2b98ac1315d814d80**. The December 28, 2026 review covered installation, data handling, the website, remote access and recovery. Screens in the guide use synthetic data. No live customer files, account sign-in, device connection or installation was part of this run.
 
@@ -63,6 +86,6 @@ Independent source review of earlier working snapshots identified the defects ab
 ### Before a first official release
 
 1. Resolve or document the remaining static findings and verify external component provenance and distribution permissions.
-2. Assemble a matching spare-card image, boot it in the virtual Pi and exercise interrupted setup and recovery. Verify on a spare physical card with sample data, including USB eject, upload and download comparison, private access and optional website sign-in.
-3. Qualify an upgrade from the actual supported starting state. The [private update allowlist](../device/cloudstick-os/automation/private_bundle.py) describes only the earlier 42.15 helper plus dev4 desktop to dev10 transition. It cannot deliver dev15. Test installation, rollback and power interruption with the matching recovery set before signing.
+2. Test a distributable image on a spare physical card with sample data, including USB eject, upload and download comparison, private access and optional website sign-in.
+3. Verify the [specific upgrade and recovery files](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) against the intended installation. Use matching update tools. Test with the actual hardware and check recovery after power loss on expendable media.
 4. Verify fresh installation and upgrade instructions from the published assets. Publish signed artifacts only after review, hardware acceptance and owner approval. Retain recovery files independently of the public download page.

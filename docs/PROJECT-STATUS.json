@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T22:29:10Z",
+  "updated_at": "2026-12-28T22:56:42Z",
   "development": {
-    "milestone": "CloudStick Direct release preparation",
-    "overall_status": "The source and illustrated guides for the dev15 test set are in draft PR #14. Five package hashes matched from a clean source snapshot. No stable release or general upgrade is ready.",
+    "milestone": "CloudStick 42.16 dev15 upgrade and recovery",
+    "overall_status": "The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed.",
     "source_version": {
-      "git_sha": "dc4eed1ee43bb4d33bf5c02449373e9c8d4ea30d",
-      "sha_semantics": "Verified source and guide head before this reporting commit.",
+      "git_sha": "f967e9abe971c4be87687734e03faff1242a8415",
+      "sha_semantics": "Local tested source before reporting. It is ahead of the last observed draft.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Separate local test build. No device version inferred.",
-      "latest_application_commit": "b006d0684188b2eb6ce8c3b2b98ac1315d814d80"
+      "deployed_equivalence": "No deployed identity or current health inferred.",
+      "latest_application_commit": "f967e9abe971c4be87687734e03faff1242a8415"
     },
     "pull_requests": [
       {
@@ -22,16 +22,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
-        "verified_head_sha": "dc4eed1ee43bb4d33bf5c02449373e9c8d4ea30d",
-        "verified_at": "2026-12-28T22:28:06Z",
-        "scope": "Consolidated source, tests and illustrated guides only."
+        "verified_head_sha": "c702bb9f121786570f8e9d5509f383af4576559a",
+        "verified_at": "2026-12-28T22:29:50Z",
+        "scope": "Earlier draft only. No publication of this local correction."
       }
     ],
     "active_tasks": [
-      "Source draft awaiting review and release qualification."
+      "Local verification complete. No active deployment."
     ],
     "completed_work": [
-      "Aligned desktop and first-boot inputs, kept backup warnings visible, distinguished name conflicts, reduced repeated directory checks and checked local metadata before updates. Added clearer account consent and an illustrated setup and update guide."
+      "Updated the Pi updater and Link to check the same software and recovery files. Kept the original installation record valid across upgrades. Added a build check and a backup queue check before recovery can report success."
     ],
     "component_status": [
       {
@@ -111,8 +111,8 @@
       }
     ],
     "remaining_work": [
-      "The current signed update path covers an earlier version pair. A dev15 migration, recovery packages, matching boot image and interrupted setup tests are still needed. Selected tests passed. Static scan warnings remain.",
-      "Check third-party distribution rights, signed assets, physical USB ejection, backup read-back and remote sign-in."
+      "Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.",
+      "Review static findings and redistribution rights. Test real USB ejection and backup read-back separately."
     ],
     "new_audit_findings": [
       {
@@ -144,29 +144,29 @@
       "bandit_low": 611,
       "bandit_medium": 73,
       "bandit_high": 0,
-      "scope": "Automated findings including tests. Triage pending."
+      "scope": "Historical whole-tree scan before the updater revision. See the focused checks in the build report."
     },
     "automated_tests": [
       {
-        "scope": "Selected offline Python tests",
-        "passed": 650,
-        "total": 650,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Shell cases",
-        "passed": 23,
-        "total": 23,
-        "failed": 0,
-        "skipped": 0
+        "scope": "Selected Python tests",
+        "passed": 685,
+        "total": 685,
+        "skipped": 0,
+        "failed": 0
       },
       {
         "scope": "Property tests",
         "passed": 15,
         "total": 16,
-        "failed": 0,
-        "skipped": 1
+        "skipped": 1,
+        "failed": 0
+      },
+      {
+        "scope": "Offline browser widths",
+        "passed": 2,
+        "total": 2,
+        "skipped": 0,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -772,30 +772,29 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent source check",
-        "reviewed_sha": "b006d0684188b2eb6ce8c3b2b98ac1315d814d80",
-        "result": "No disclosure blocker found in inspected source for a draft. Excluded opaque binaries and minified libraries. No runtime or release approval."
+        "reviewer": "Independent transition review",
+        "reviewed_sha": "f967e9abe971c4be87687734e03faff1242a8415",
+        "result": "No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval."
       },
       {
-        "reviewer": "GitHub draft before the status update",
-        "reviewed_sha": "dc4eed1ee43bb4d33bf5c02449373e9c8d4ea30d",
-        "result": "CodeRabbit skipped this draft. No Actions or Pullfrog runs, formal reviews or approval observed."
+        "reviewer": "Earlier draft only",
+        "reviewed_sha": "c702bb9f121786570f8e9d5509f383af4576559a",
+        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review."
       }
     ],
     "defects_and_blockers": [
-      "The current signed update path covers an earlier version pair. A dev15 migration, recovery packages, matching boot image and interrupted setup tests are still needed. Selected tests passed. Static scan warnings remain.",
-      "Reconcile unknown installation results before retrying. Keep previous versions and recovery files.",
-      "No general installer recovery claim or signed dev15 update. Hardware behavior remains unverified."
+      "Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.",
+      "Keep older packages and recovery copies until release acceptance. Resolve unknown results before repeating an install."
     ],
     "required_owner_approvals": [
-      "Source draft requested. Owner review required before merge and release. Separate approval needed for live device or destructive changes."
+      "Local fixes and virtual testing were requested. Physical testing, installation, publication and merge remain separate."
     ],
-    "next_action": "Prepare the exact supported upgrade and recovery set and the matching card image. Verify installation, interrupted setup and rollback in disposable virtual Pi copies before any physical test.",
-    "suggested_owner_prompt": "Build and test the dev15 upgrade, rollback and fresh setup on the virtual Pi only. Keep my working Pi and SD card unchanged.",
+    "next_action": "Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files.",
+    "suggested_owner_prompt": "Review the saved dev15 updater changes and prepare a spare-card test plan. Leave the working Pi alone.",
     "pi_modified": false,
-    "pi_activity": "Local development and isolated testing only.",
-    "record_semantics": "Offline validation only. No current guest boot, physical Pi, live accounts, actual update or public website test. The Linux laptop package is dev14. Existing installed versions and current device health are unknown.",
-    "attempt_budget_state": "Two source correction passes recorded. Previous task limits retained. No new live attempts.",
+    "pi_activity": "All changes and checks were local or inside disposable guests.",
+    "record_semantics": "ARM64 emulation with real package installation and systemd. The update used synthetic authorization, a test publisher, a simulated disconnected drive and stand-in services. No live SSH, physical cable, online Filen, Tailscale, public website or abrupt power loss test.",
+    "attempt_budget_state": "One test setup correction each for the release output directory and missing Home samples. Earlier limits preserved. No live actions.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -11926,6 +11925,154 @@
         "sh tools/dev/check.sh properties",
         "sh tools/dev/check.sh bats",
         "python3 -B tools/render_project_status.py --check"
+      ]
+    },
+    "dev15_upgrade_lab": {
+      "source": "f967e9abe971c4be87687734e03faff1242a8415",
+      "package_manifest_sha256": "7459d28f44df95b957951d169e549b24e4a600ec2331135eadd98c90e919c454",
+      "reference": "release/README.md",
+      "review_completed_at": "2026-12-28T22:45:23Z",
+      "review_manifest_sha256": "a4acb2177231cd09275e4068c23d07f5410c8b261a0d42a51f16642a175d375a",
+      "observations": {
+        "source": "f967e9abe971c4be87687734e03faff1242a8415",
+        "python": {
+          "updater": {
+            "passed": 104,
+            "observed_at": "2026-12-28T22:46:56Z",
+            "sha256": "9a377636b81ef690583052de0f9a45001c225df5ccfca490bdf17daec13fc95b"
+          },
+          "setup": {
+            "passed": 146,
+            "observed_at": "2026-12-28T22:47:06Z",
+            "sha256": "db09e1fc1e282802ea6c6eb4ce705fb00a8160aa7f88ec8f6114563ce992ba7c"
+          },
+          "laptop": {
+            "passed": 67,
+            "observed_at": "2026-12-28T22:47:13Z",
+            "sha256": "85027ba11e7bcc170c06b5f00d28a7d964f30beebf51cdfbd8d449cb453b3dc6"
+          },
+          "card": {
+            "passed": 21,
+            "observed_at": "2026-12-28T22:47:15Z",
+            "sha256": "22e060310016986230dd119b0149e154d4ee88ccf7590a7189da9c7780e51ad0"
+          },
+          "backup": {
+            "passed": 112,
+            "observed_at": "2026-12-28T22:50:12Z",
+            "sha256": "cca9ab56d00b1bc10170a4c10fab5b997ff3abbf3847bde00bf59aecf6a4601c"
+          },
+          "usb": {
+            "passed": 26,
+            "observed_at": "2026-12-28T22:50:23Z",
+            "sha256": "3cffe49302d265c68d97f4da52d5545ab4f0f6e0bf00165ff239e3a339bddbaf"
+          },
+          "website": {
+            "passed": 5,
+            "observed_at": "2026-12-28T22:50:23Z",
+            "sha256": "357761de973a080051958068d7b5f0deecdc3b826c553a14de7fe86480760eff"
+          },
+          "labfull": {
+            "passed": 31,
+            "observed_at": "2026-12-28T22:51:18Z",
+            "sha256": "b696a7f749143e80cccaafd4e4e246634d7d3cff2e6237657a63ea7bb7a4273a"
+          },
+          "desktop": {
+            "passed": 173,
+            "observed_at": "2026-12-28T22:50:22Z",
+            "sha256": "d9ef3e75a34e2fca8d69b32cfe211d8ffb86c21c48eb53dddda2f2285b8befbe"
+          }
+        },
+        "lab": {
+          "arm/baseline": {
+            "observed_at": "2026-12-28T22:41:00Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "c2940c34ca1f8af2505be7be9ec6a35431eb2ea3275d17fc004a56ec8b036b83",
+            "result": "passed"
+          },
+          "fresh/install": {
+            "observed_at": "2026-12-28T22:39:21Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "16cb34a958912bf67e8811811d9ff3934478ad00479e9e40147aab79c55dea1a",
+            "result": "passed"
+          },
+          "fresh/commission": {
+            "observed_at": "2026-12-28T22:46:16Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "6c9827f21dd977353b0ea6a8b5e6d83a1155204f19fb5230ffa27eb203100ef0",
+            "result": "passed"
+          },
+          "upgrade/migrate": {
+            "observed_at": "2026-12-28T22:47:51Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "adb3eab791bd3b89de7d1ced19b12c2c5811d17010f7c85a988a5f2bb499fe91",
+            "result": "Rollback verified, then fixture stopped before next offer. Forward release tested after guest restart in an empty signing directory."
+          },
+          "upgrade/forward": {
+            "observed_at": "2026-12-28T22:54:25Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "4e33c84dd513017a24d892560822585ffde6e85848de7b9ce92e65bdd13c0cd2",
+            "result": "passed"
+          },
+          "fresh/final": {
+            "observed_at": "2026-12-28T22:56:01Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "6d1a7100788ee7b9abfad12a1620f2c251178ca70b9e9a8a571aea9555b712d1",
+            "result": "passed",
+            "inventory_seconds": 42.24,
+            "before_catalog_seconds": 35.61,
+            "catalog_ms": 4832
+          },
+          "upgrade/restart": {
+            "observed_at": "2026-12-28T22:56:34Z",
+            "evidence_class": "isolated ARM64 guest",
+            "sha256": "b5f42c8f65680a7cca73a2945a5aceba145311566490f3e7961a10545f41bd00",
+            "result": "passed"
+          }
+        },
+        "desktop_trial2.log": {
+          "observed_at": "2026-12-28T22:45:57Z",
+          "sha256": "6e7c570c868a60d64990c55e6be87fe38e93b2d7765031c00ac640c7f39eb21e"
+        },
+        "guide-test.log": {
+          "observed_at": "2026-12-28T22:53:18Z",
+          "sha256": "bfb563fe3ec17604ad305538cb63d74052b94848d9c4150bb3f80bdbf40d0b42"
+        },
+        "properties.out": {
+          "observed_at": "2026-12-28T22:43:23Z",
+          "sha256": "8964abd95b844b88763add2166b8f122a5c08c33a41c6df0a4ff2e6ed35ddeb6"
+        },
+        "browser.out": {
+          "observed_at": "2026-12-28T22:43:26Z",
+          "sha256": "ac70f4d07180b2210212c5f06f053b4fb66ef64be936fd1eee042a970b13760c"
+        },
+        "from-source.log": {
+          "observed_at": "2026-12-28T22:52:21Z",
+          "sha256": "f349dfe8d77be25371bdd91ebf2eb82fd8823f132f6f81b12cfd6dd5cec8ba29"
+        }
+      },
+      "limits": "ARM64 emulation with real package installation and systemd. The update used synthetic authorization, a test publisher, a simulated disconnected drive and stand-in services. No live SSH, physical cable, online Filen, Tailscale, public website or abrupt power loss test.",
+      "commands": [
+        "python3 -IB tools/build_candidate.py NEW_DIRECTORY",
+        "python3 -B -m unittest discover (isolated suites and selected test modules)",
+        "sh tools/dev/check.sh properties",
+        "sh tools/dev/check.sh browser",
+        "python3 -B tools/render_project_status.py --check"
+      ],
+      "additional_checks": [
+        {
+          "scope": "Ruff",
+          "result": "8 notices, no added categories",
+          "observed_at": "2026-12-28T22:52:00Z",
+          "evidence_class": "local focused static check",
+          "sha256": "612c52d2c802a2240e91917e3a859dcbab2add62e856aeff4d93d469efe8bbe5"
+        },
+        {
+          "scope": "Bandit",
+          "result": "23 low, no medium or high",
+          "observed_at": "2026-12-28T22:52:01Z",
+          "evidence_class": "local focused static check",
+          "sha256": "370b8cc1496ba342d28e7dc9ae496dbc47dd3f1823c4e3a072f2e7065ae748a8"
+        }
       ]
     }
   },

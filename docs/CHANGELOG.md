@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Local source `f967e9abe971c4be87687734e03faff1242a8415`. Updated the Pi updater and Link to check the same software and recovery files. Kept the original installation record valid across upgrades. Added a build check and a backup queue check before recovery can report success. The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed. All five packages rebuilt byte for byte. 685 selected tests passed.
+
 ## CloudStick Direct release preparation · 2026-12-28T22:29:10Z
 
 [Draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) · [Build and audit](../release/README.md)

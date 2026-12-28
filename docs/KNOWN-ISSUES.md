@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Local source `f967e9abe971c4be87687734e03faff1242a8415`. Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance. Earlier results below are historical. The lab does not prove device readiness.
+
 ## CloudStick Direct release preparation · 2026-12-28T22:29:10Z
 
 [Draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) · [Build and audit](../release/README.md)

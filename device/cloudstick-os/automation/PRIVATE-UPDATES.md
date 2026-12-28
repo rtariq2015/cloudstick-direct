@@ -1,8 +1,10 @@
-# Remote installation with CloudStick Link 42.16 dev14
+# Remote installation with CloudStick Link 42.16 dev15
 
 CloudStick Link can install a signed file on a paired Pi from the laptop. You can also send a file for approval later on the Pi. Neither option turns on automatic updates. These instructions cover the Linux laptop package.
 
-This build pairs **Link dev14** with the existing **dev13 Pi updater**. The supported file carries the reviewed **dev10** desktop and installer in the signed update file. The supported starting point is the 42.15 installer with the 42.16 dev4 desktop and matching companion files. Keep the original installation and recovery packages until the change has been checked. This feature does not format a card or install an operating system.
+**Test build only.** Link dev15 and the dev15.1 Pi updater understand the same four packages. The supported starting point is the dev10 desktop and helper on the original 42.15 base with the matching card files. Two packages install the dev15 desktop and helper. The other two restore dev10 if installation fails. The original base stays on the card. A fresh dev15 installation uses a different base.
+
+The signed file cannot upgrade Link or the updater itself. Prepare those tools separately before sending it. Keep the previous tools and recovery files. Never switch update tools while recovery is pending. There is no signed production download for this build.
 
 ## Once both devices are prepared
 
@@ -18,7 +20,7 @@ The updater saves a final result before it writes the visible history. If it sto
 
 ## One-time preparation for an operator
 
-- An older updater cannot load this file. Separately verify and install the dev13 updater and dev14 Link packages through the approved process. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
+- An older updater cannot load this file. Separately verify and install the dev15.1 updater and dev15 Link packages through the approved process. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
 - Use a dedicated offline Ed25519 signing key. Provision its verified **public** part on both machines at `/etc/cloudstick-private-release.pub` as a single `ssh-ed25519 BASE64` line without a comment. All trust files and their parent directories must be root-owned and protected from group and other writes. Keep the secret signing key off both systems.
 - Verify the paired TLS certificate and Pi SSH host key independently. On the laptop, provision `/etc/cloudstick-link/private-hosts` with one exact entry per pairing in this format, with spaces between fields and no trailing comment.
 

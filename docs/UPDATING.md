@@ -4,7 +4,9 @@
 
 **Keep your SD card in place.** An in-place update replaces supported software on the existing card. Writing a fresh card is a separate process. Never use Raspberry Pi Imager for a routine app update.
 
-**There is no signed upgrade to this test build yet.** The example screen shows an earlier test file. The numbers in the picture do not identify a download. Wait for a signed release that explicitly lists your current version and the version you want.
+**Wait for a signed release before using this on a real Pi.** The screen below uses sample data. This test covers upgrading 42.16 dev10 to dev15 on a Pi originally set up with 42.15. It needs **CloudStick Link dev15** on the laptop and **Pi updater dev15.1** on the Pi first. Older tools will refuse the new file.
+
+If installation fails, CloudStick can restore the previous Pi apps. Keep the recovery files. If you see **Recovery required**, stop and check the Pi before trying another update.
 
 ## What gets updated?
 

@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T22:29:10Z (UTC). **Milestone:** CloudStick Direct release preparation.
-**Overall status:** The source and illustrated guides for the dev15 test set are in draft PR #14. Five package hashes matched from a clean source snapshot. No stable release or general upgrade is ready.
+**Updated:** 2026-12-28T22:56:42Z (UTC). **Milestone:** CloudStick 42.16 dev15 upgrade and recovery.
+**Overall status:** The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `dc4eed1ee43bb4d33bf5c02449373e9c8d4ea30d` — Verified source and guide head before this reporting commit. |
+| Latest verified project commit | `f967e9abe971c4be87687734e03faff1242a8415` — Local tested source before reporting. It is ahead of the last observed draft. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Source draft awaiting review and release qualification. |
-| Completed tasks | Aligned desktop and first-boot inputs, kept backup warnings visible, distinguished name conflicts, reduced repeated directory checks and checked local metadata before updates. Added clearer account consent and an illustrated setup and update guide. |
-| Remaining tasks | The current signed update path covers an earlier version pair. A dev15 migration, recovery packages, matching boot image and interrupted setup tests are still needed. Selected tests passed. Static scan warnings remain.; Check third-party distribution rights, signed assets, physical USB ejection, backup read-back and remote sign-in. |
-| Source reconciliation | Separate local test build. No device version inferred. |
-| Automated test results | Selected offline Python tests: 650 passed / 0 skipped; Shell cases: 23 passed / 0 skipped; Property tests: 15 passed / 1 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent source check (b006d06): No disclosure blocker found in inspected source for a draft. Excluded opaque binaries and minified libraries. No runtime or release approval.; GitHub draft before the status update (dc4eed1): CodeRabbit skipped this draft. No Actions or Pullfrog runs, formal reviews or approval observed. |
-| Outstanding defects and blockers | The current signed update path covers an earlier version pair. A dev15 migration, recovery packages, matching boot image and interrupted setup tests are still needed. Selected tests passed. Static scan warnings remain.; Reconcile unknown installation results before retrying. Keep previous versions and recovery files.; No general installer recovery claim or signed dev15 update. Hardware behavior remains unverified. |
-| Raspberry Pi modified? | **No** — Local development and isolated testing only. |
-| Required owner approvals | Source draft requested. Owner review required before merge and release. Separate approval needed for live device or destructive changes. |
-| Exact recommended next action | Prepare the exact supported upgrade and recovery set and the matching card image. Verify installation, interrupted setup and rollback in disposable virtual Pi copies before any physical test. |
-| Suggested owner prompt | Build and test the dev15 upgrade, rollback and fresh setup on the virtual Pi only. Keep my working Pi and SD card unchanged. |
-| Attempt budgets | Two source correction passes recorded. Previous task limits retained. No new live attempts. |
+| Active tasks | Local verification complete. No active deployment. |
+| Completed tasks | Updated the Pi updater and Link to check the same software and recovery files. Kept the original installation record valid across upgrades. Added a build check and a backup queue check before recovery can report success. |
+| Remaining tasks | Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.; Review static findings and redistribution rights. Test real USB ejection and backup read-back separately. |
+| Source reconciliation | No deployed identity or current health inferred. |
+| Automated test results | Selected Python tests: 685 passed / 0 skipped; Property tests: 15 passed / 1 skipped; Offline browser widths: 2 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
+| Outstanding defects and blockers | Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.; Keep older packages and recovery copies until release acceptance. Resolve unknown results before repeating an install. |
+| Raspberry Pi modified? | **No** — All changes and checks were local or inside disposable guests. |
+| Required owner approvals | Local fixes and virtual testing were requested. Physical testing, installation, publication and merge remain separate. |
+| Exact recommended next action | Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files. |
+| Suggested owner prompt | Review the saved dev15 updater changes and prepare a spare-card test plan. Leave the working Pi alone. |
+| Attempt budgets | One test setup correction each for the release output directory and missing Home samples. Earlier limits preserved. No live actions. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Local source `f967e9abe971c4be87687734e03faff1242a8415`. The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed. ARM64 emulation with real package installation and systemd. The update used synthetic authorization, a test publisher, a simulated disconnected drive and stand-in services. No live SSH, physical cable, online Filen, Tailscale, public website or abrupt power loss test.
 
 ## CloudStick Direct release preparation
 
@@ -1511,7 +1517,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Prepare the exact supported upgrade and recovery set and the matching card image. Verify installation, interrupted setup and rollback in disposable virtual Pi copies before any physical test. See [next steps](NEXT-STEPS.md).
+Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 
