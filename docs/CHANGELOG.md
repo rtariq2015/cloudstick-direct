@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
+
+[Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update. Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test.
+
 ## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending. No physical Pi access, installation on hardware, live account access, cloud upload, reboot or software release.

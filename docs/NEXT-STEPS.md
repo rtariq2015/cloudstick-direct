@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
+
+[Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.
+
+Suggested request — Plan a private, signed update option for dev10. The current updater would need changes to support it. Keep the live Pi unchanged.
+
 ## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.

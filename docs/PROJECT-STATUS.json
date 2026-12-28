@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T17:31:31Z",
+  "updated_at": "2026-12-28T18:08:01Z",
   "development": {
-    "milestone": "Preview 42.16 dev10 independent review",
-    "overall_status": "The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending.",
+    "milestone": "Preview 42.16 dev10 update readiness",
+    "overall_status": "The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update.",
     "source_version": {
-      "git_sha": "917c692b2e98193e1a1a1d078b7a8743ccece318",
+      "git_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "The checksums below identify local dev10 test packages. The physical installation was not checked.",
+      "deployed_equivalence": "Only the local packages were matched to the reviewed inventory. The installed files on the Pi remain unverified.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T17:27:24Z",
+        "verified_at": "2026-12-28T18:06:58Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "917c692b2e98193e1a1a1d078b7a8743ccece318",
-        "verified_at": "2026-12-28T17:27:24Z",
+        "verified_head_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
+        "verified_at": "2026-12-28T18:06:58Z",
         "scope": "Documentation only. Head checked before this review report."
       }
     ],
     "active_tasks": [
-      "Offline review complete. Awaiting approval for supervised testing on a spare card."
+      "Waiting for a signed update and trusted delivery."
     ],
     "completed_work": [
-      "The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending.",
-      "195 review checks passed, including 128 simulated backup sequences. Four isolated reviewers covered release checks, interrupted updates, backup integrity and the Pi desktop.",
-      "Matched the six archives to the earlier virtual trial and verified 42 saved evidence records. No application code changed."
+      "Compared the reviewed package hashes, checked versions and examined the release channel."
     ],
     "component_status": [
       {
@@ -125,7 +123,8 @@
       }
     ],
     "remaining_work": [
-      "Confirm the spare card, starting versions, rollback copies and separate updater source. Test physical USB and a real backup with synthetic files under supervision after approval."
+      "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.",
+      "Confirm a complete upgrade and recovery on hardware."
     ],
     "new_audit_findings": [
       {
@@ -163,107 +162,9 @@
     },
     "automated_tests": [
       {
-        "scope": "Trial package identities",
+        "scope": "Local package SHA-256 comparisons",
         "passed": 6,
         "total": 6,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Runtime, embedded components, USB monitor and updater hooks",
-        "passed": 6,
-        "total": 6,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Disposable test publisher, expiry and changed files",
-        "passed": 7,
-        "total": 7,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Reference card inventories, USB monitors and units",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "When the earlier and new backup workers agree to pause",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Warning after a simulated monitor restart failure, then stopping after the second failure",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Reading a queue created by 42.15 and completing its pending file",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Missed upload confirmation and two controls",
-        "passed": 3,
-        "total": 3,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Simulated edits, reconnects and repeat content",
-        "passed": 128,
-        "total": 128,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Signed offer, old updater refusal, deferral and replay protection",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Backup readiness, service state changes and resume handling",
-        "passed": 13,
-        "total": 13,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Standard setup and three custom startup settings",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Incomplete installation with matching versions",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Activity history on both desktop versions",
-        "passed": 6,
-        "total": 6,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Real settings directories with empty, active and disabled startup rules",
-        "passed": 3,
-        "total": 3,
         "skipped": 0,
         "failed": 0
       }
@@ -871,24 +772,9 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent release security and updater review",
+        "reviewer": "Independent offline delivery review",
         "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
-        "result": "No blocker for the supported upgrade order. The updater must come from a separately trusted source. The signed application offer does not authenticate the updater itself."
-      },
-      {
-        "reviewer": "Independent upgrade and recovery review",
-        "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
-        "result": "No integrity blocker found during the supported upgrade and automatic rollback. Installation can wait indefinitely for pending backups. A restored 42.15 worker only reports process status."
-      },
-      {
-        "reviewer": "Independent backup and USB review",
-        "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
-        "result": "No blocker found for one writer per backup folder. The reviewer also checked 11 in-memory cases. An older unresolved upload may need manual checking."
-      },
-      {
-        "reviewer": "Independent Pi desktop and privacy review",
-        "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
-        "result": "No blocker found in the diagnostic history, saved pairing, maintenance approvals or website consent. Status messages alone cannot verify copies in Filen."
+        "result": "GitHub delivery, a trusted publisher, a signed offer and the separate updater are required. No supported local package import was found."
       },
       {
         "reviewer": "Manager draft",
@@ -897,12 +783,12 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "917c692b2e98193e1a1a1d078b7a8743ccece318",
+        "reviewed_sha": "1082cbaf8c87f7ddafff76cc408b4cc18de52658",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Dev10 is ready for a supervised spare-card trial. Keep the working card and original recovery copies. Verify the installed starting versions and the separate updater package before changing anything. Physical USB and real Filen results remain unknown.",
+      "No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
       "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
@@ -917,14 +803,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "Independent offline review and standing draft status reporting. Application changes, deployment, real cloud activity, software publication and merge require separate approval."
+      "In-place update requested. Signing, software publication, administrator access and hardware operations remain separately controlled."
     ],
-    "next_action": "Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.",
-    "suggested_owner_prompt": "Prepare the supervised spare-card test plan for Preview 42.16 dev10, including recovery and backup checks. Leave the working Pi unchanged.",
+    "next_action": "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval.",
+    "suggested_owner_prompt": "Plan a private, signed update option for dev10. The current updater would need changes to support it. Keep the live Pi unchanged.",
     "pi_modified": false,
-    "pi_activity": "No physical Pi access, installation on hardware, live account access, cloud upload, reboot or software release.",
-    "record_semantics": "The tested path starts with the 42.15 installer and dev4 Pi desktop. The signed application offer covers the old and new application pairs. It does not cover installation of the updater itself. Verify that package separately first. The update waits for the backup queue to clear. Restoring 42.15 confirms the old backup process started, so check its next backup separately.\n\nThe lab used temporary test files, simulated USB and Filen, and a separate empty queue for the upgrade. Real hardware startup, USB timing, cloud delivery and manual downgrades after new writes remain unverified. Keep the working card and recovery copies.",
-    "attempt_budget_state": "One isolated review per area. The coordinator verified the prior virtual Pi trial against its recorded hashes and ran fresh checks of the six extracted packages. Earlier limits and attempts are unchanged.",
+    "pi_activity": "Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test.",
+    "record_semantics": "The earlier virtual Pi results remain historical. This check covered package identity and delivery requirements. It does not verify the files installed on hardware, current device health or recovery on the physical Pi.",
+    "attempt_budget_state": "Two diagnostic reads including a local result handling correction. No SSH connection or installation attempted. Earlier limits remain in effect.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -4582,6 +4468,167 @@
         "record_semantics": "The lab simulated USB, service workloads and Filen storage. The test started the service fixtures and triggered follow-up checks directly. Diagnostic history records sampled changes. Older readers cannot display the two new labels. Automatic rollback was tested before confirmation. Manual downgrades after recording new events or writing new cloud files, live uploads, physical USB operation and automatic delivery of the separate updater remain unverified. The two independent inspections covered only the changed behavior.",
         "next_action": "Run the full independent security and data integrity review of dev10 before physical testing. Keep the working Pi unchanged.",
         "updated_at": "2026-12-28T17:01:08Z"
+      },
+      "at_review_4216_dev10": {
+        "reviews": [
+          {
+            "reviewer": "Independent release security and updater review",
+            "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+            "result": "No blocker for the supported upgrade order. The updater must come from a separately trusted source. The signed application offer does not authenticate the updater itself."
+          },
+          {
+            "reviewer": "Independent upgrade and recovery review",
+            "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+            "result": "No integrity blocker found during the supported upgrade and automatic rollback. Installation can wait indefinitely for pending backups. A restored 42.15 worker only reports process status."
+          },
+          {
+            "reviewer": "Independent backup and USB review",
+            "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+            "result": "No blocker found for one writer per backup folder. The reviewer also checked 11 in-memory cases. An older unresolved upload may need manual checking."
+          },
+          {
+            "reviewer": "Independent Pi desktop and privacy review",
+            "reviewed_sha": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+            "result": "No blocker found in the diagnostic history, saved pairing, maintenance approvals or website consent. Status messages alone cannot verify copies in Filen."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "917c692b2e98193e1a1a1d078b7a8743ccece318",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending.",
+        "attempt_budget_state": "One isolated review per area. The coordinator verified the prior virtual Pi trial against its recorded hashes and ran fresh checks of the six extracted packages. Earlier limits and attempts are unchanged.",
+        "automated_tests": [
+          {
+            "scope": "Trial package identities",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Runtime, embedded components, USB monitor and updater hooks",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Disposable test publisher, expiry and changed files",
+            "passed": 7,
+            "total": 7,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Reference card inventories, USB monitors and units",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "When the earlier and new backup workers agree to pause",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Warning after a simulated monitor restart failure, then stopping after the second failure",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Reading a queue created by 42.15 and completing its pending file",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Missed upload confirmation and two controls",
+            "passed": 3,
+            "total": 3,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simulated edits, reconnects and repeat content",
+            "passed": 128,
+            "total": 128,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Signed offer, old updater refusal, deferral and replay protection",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Backup readiness, service state changes and resume handling",
+            "passed": 13,
+            "total": 13,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Standard setup and three custom startup settings",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Incomplete installation with matching versions",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Activity history on both desktop versions",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Real settings directories with empty, active and disabled startup rules",
+            "passed": 3,
+            "total": 3,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Dev10 is ready for a supervised spare-card trial. Keep the working card and original recovery copies. Verify the installed starting versions and the separate updater package before changing anything. Physical USB and real Filen results remain unknown.",
+          "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
+          "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.",
+          "A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.",
+          "An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.",
+          "Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.",
+          "The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.",
+          "The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.",
+          "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
+        ],
+        "record_semantics": "The tested path starts with the 42.15 installer and dev4 Pi desktop. The signed application offer covers the old and new application pairs. It does not cover installation of the updater itself. Verify that package separately first. The update waits for the backup queue to clear. Restoring 42.15 confirms the old backup process started, so check its next backup separately.\n\nThe lab used temporary test files, simulated USB and Filen, and a separate empty queue for the upgrade. Real hardware startup, USB timing, cloud delivery and manual downgrades after new writes remain unverified. Keep the working card and recovery copies.",
+        "next_action": "Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.",
+        "updated_at": "2026-12-28T17:31:31Z"
       }
     },
     "live_website_deployment": {
@@ -9998,6 +10045,36 @@
       "detail": "**What changed since dev9**\n\n- After a verified backup, a new conflict or a wait for safe eject replaces the old success message in the diagnostic summary. Only the conflict appears as a problem.\n- When the version numbers match but the installation record is missing, the updater stops. Installing the two apps by hand does not complete the upgrade.\n- Setup preserves local startup settings. A blocked update service or a condition that could prevent recovery stops setup. With the condition disabled in a temporary test folder, setup restored the original record.\n\nThe backup review found no unintended overwrite or lost data in the tested single-writer cases. An unrelated replacement stayed intact and the conflicting job remained queued. The desktop review confirmed that pairing, maintenance and public sharing still require their respective permissions.",
       "evidence": "All 192 checks comparable to dev9 passed, including the five that previously failed. Three additional checks used real temporary settings folders. That makes 195 passing checks in this review. The total includes 128 simulated backup sequences with interrupted transfers, edits, reconnects and repeated content. The tests also checked an older backup queue and verified that another file stayed intact. The old updater declined the new offer. A different test publisher, expired offer and four altered copies all failed validation as expected.\n\nFour isolated reviewers examined the same six package trees. Their source inspections and in-memory checks are separate from the 195. The earlier 254 unit tests and two-boot virtual trial are separate evidence. This review checked the saved records and package identities without repeating the entire trial.",
       "limits": "The tested path starts with the 42.15 installer and dev4 Pi desktop. The signed application offer covers the old and new application pairs. It does not cover installation of the updater itself. Verify that package separately first. The update waits for the backup queue to clear. Restoring 42.15 confirms the old backup process started, so check its next backup separately.\n\nThe lab used temporary test files, simulated USB and Filen, and a separate empty queue for the upgrade. Real hardware startup, USB timing, cloud delivery and manual downgrades after new writes remain unverified. Keep the working card and recovery copies."
+    },
+    "delivery_4216_dev10": {
+      "reported_at": "2026-12-28T18:08:01Z",
+      "inventory_sha256": "94584273675170fccade24437fb19fb46bfe90a7a889f8e64a590e9db11e5b10",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T18:06:12Z",
+          "evidence_class": "GitHub release metadata",
+          "command": "gh api --paginate repos/{owner}/{repo}/releases",
+          "release_entries": 10,
+          "stable_releases": 0,
+          "v2_offers": 0,
+          "limits": "Repository release channel at observation time only."
+        },
+        {
+          "observed_at": "2026-12-28T18:06:45Z",
+          "evidence_class": "Offline package inspection",
+          "command": "SHA-256 comparison and dpkg-deb -f for package identity and version",
+          "matches": 6,
+          "total": 6,
+          "limits": "The earlier virtual Pi results remain historical. This check covered package identity and delivery requirements. It does not verify the files installed on hardware, current device health or recovery on the physical Pi."
+        },
+        {
+          "observed_at": "2026-12-28T18:02:15Z",
+          "evidence_class": "Independent offline review",
+          "result": "GitHub delivery, a trusted publisher, a signed offer and the separate updater are required. No supported local package import was found.",
+          "limits": "Reviewed package inventory only."
+        }
+      ],
+      "next_action": "Prepare a trusted delivery path for the reviewed package set. Validate it on the virtual Pi before checking the physical installation, backup queue, USB disconnect and rollback copies under separate approval."
     }
   },
   "operational_health": {
