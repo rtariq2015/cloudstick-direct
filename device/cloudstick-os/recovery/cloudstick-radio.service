@@ -1,0 +1,18 @@
+[Unit]
+Description=CloudStick Guardian radio recovery
+After=NetworkManager.service cloudstick-guardian.service
+
+[Service]
+Type=oneshot
+Environment=LC_ALL=C GUARDIAN_DRIVER_RESET=no GUARDIAN_REBOOT=no
+ExecStart=/usr/bin/python3 -IB /opt/cloudstick-guardian/radio_recovery.py
+ExecStopPost=/usr/bin/python3 -IB /opt/cloudstick-guardian/radio_recovery.py --restore-only
+StateDirectory=cloudstick-radio
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=60
+TimeoutStopSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full

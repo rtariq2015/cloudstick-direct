@@ -1,0 +1,109 @@
+"""Public first-boot phases only. A phase never authorizes setup or proves success."""
+import json
+import subprocess
+from pathlib import Path
+
+import card_completion
+
+STATUS = Path('/var/lib/cs-direct-firstboot-status/status.json')
+BOOT = Path('/proc/sys/kernel/random/boot_id')
+STARTUP = Path('/run/cloudstick-startup.json')
+MESSAGES = {
+    'connecting': 'Checking Internet access. Use Wi-Fi sign-in if this network requires it.',
+    'offline': 'Setup has not started. Connect to the Internet and restart from the desktop.',
+    'checking': 'Checking the prepared card before installation.',
+    'updater-timeout': 'System updates are still busy. Installation has not started. Once updates finish, restart from the desktop.',
+    'packages': 'Step 1 of 3 · Installing the base software.',
+    'commissioning': 'Step 2 of 3 · Preparing storage, local services and backup software.',
+    'account-runtime': 'Step 3 of 3 · Installing account tools and USB monitoring.',
+    'ssh-error': 'Setup stopped while starting remote login (SSH). Keep this card intact for recovery.',
+    'ssh-unconfirmed': 'Setup stopped. Remote login (SSH) may still be on. Check it on this Pi before continuing.',
+    'package-busy': 'System updates stayed busy. Setup stopped. Preserve the card for recovery.',
+    'package-error': 'Package installation failed. Preserve the card. Do not replay setup.',
+    'waiting-packages': 'Waiting for the system updater to finish. Setup will continue automatically.',
+    'recovery-required': 'Setup stopped. Keep the card intact. Do not restart or repeat setup.',
+    'check': 'Setup could not be confirmed. Keep the card intact and check the installer.',
+}
+
+
+INSTALL_STEPS = ('packages', 'commissioning', 'account-runtime')
+for step in INSTALL_STEPS:
+    MESSAGES[step] += ' Do not restart during setup.'
+    MESSAGES['interrupted-' + step] = (
+        'Setup was interrupted after ' + MESSAGES[step].split(' · ')[0].lower()
+        + ' began. Keep this card for recovery. Do not restart or repeat setup.'
+    )
+
+
+def command(argv):
+    try:
+        return subprocess.run(argv, check=True, text=True, capture_output=True,
+                              stdin=subprocess.DEVNULL, timeout=3,
+                              env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'}).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ''
+
+
+def installation(receipt):
+    """Use the exact account gate for the panel and Home, including recovery warnings."""
+    version = command(['/usr/bin/dpkg-query', '-W', '-f=${Version}', 'cloudstick-installer'])
+    evidence = card_completion.installation_receipt(version)
+    stage = card_completion.first_boot_status(evidence, command)
+    if stage == 'locally-installed':
+        return 'ready'
+    # A valid receipt may already exist while remote login cleanup is running.
+    if stage in ('account-runtime', 'package-busy', 'package-error', 'ssh-error', 'ssh-unconfirmed'):
+        return stage
+    if receipt.exists():
+        return 'recovery-required'
+    if not STATUS.exists():
+        return preliminary(stage)
+    if stage in INSTALL_STEPS or stage == 'waiting-packages':
+        return stage
+    if stage == 'recovery-required':
+        # Keep the last known step, but never represent it as active.
+        last = hint(STATUS)
+        return 'interrupted-' + last if last in INSTALL_STEPS else stage
+    return 'check'
+
+
+def committed(receipt):
+    return installation(receipt) == 'ready'
+
+
+def hint(path):
+    try:
+        with path.open('rb') as stream:
+            data = json.loads(stream.read(513))
+        if (not isinstance(data, dict) or data.get('schema') != 1
+                or data.get('boot') != BOOT.read_text().strip()):
+            return 'check'
+        return data.get('phase') if isinstance(data.get('phase'), str) else 'check'
+    except (OSError, ValueError, RecursionError):
+        return 'check'
+
+
+def preliminary(stage):
+    if not STARTUP.exists():
+        # A freshly prepared card needs its first restart before the unit loads.
+        return 'pending' if stage == 'unavailable' else ('checking' if stage == 'waiting' else 'check')
+    name = hint(STARTUP)
+    if name in ('offline', 'updater-timeout'):
+        return name
+    if stage == 'waiting' and name in ('checking', 'connecting', 'waiting-packages'):
+        return name
+    return 'check'
+
+
+def guide(stage):
+    """Only a local completion receipt fills all three installation segments."""
+    if stage == 'new':
+        return 'Storage and passwords', 0
+    if stage == 'ready':
+        return 'Connect accounts', 3
+    if stage in INSTALL_STEPS:
+        index = INSTALL_STEPS.index(stage)
+        return ('Installing software', 'Preparing storage', 'Finishing setup')[index], index
+    if stage in ('checking', 'pending', 'connecting', 'waiting-packages'):
+        return 'Checking startup', 0
+    return 'Setup needs attention', 0

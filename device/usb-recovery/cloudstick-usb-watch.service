@@ -1,0 +1,22 @@
+[Unit]
+Description=CloudStick USB link and safe-eject monitor
+After=cloudstick-gadget.service
+ConditionPathExists=/sys/class/udc
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/cloudstick-usb/usb_watch.py --watch
+RuntimeDirectory=cloudstick-usb-watch
+RuntimeDirectoryMode=0755
+UMask=0022
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectHome=yes
+ProtectSystem=full
+KillMode=mixed
+TimeoutStopSec=infinity
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,50 @@
+"""Fixed command for a paired Pi with the existing private updater installed."""
+import re
+import shlex
+
+RECEIVER = '/usr/bin/python3 -ISB /usr/lib/cloudstick-updater/private_review.py --receive'
+RESULTS = {
+    'confirmed': 'Update verified. Reopen CloudStick Home to use the new version.',
+    'current': 'The Pi verified that this version is already installed.',
+    'recovered': 'The Pi restored the earlier version. Check update history before trying again.',
+    'waiting': 'The Pi is busy. Finish backups and safely disconnect USB data before trying again.',
+    'busy': 'An update is already running. Wait for it to finish.',
+    'replay': 'This revision was already processed. Check update history for the result.',
+    'recovery-disabled': 'The Pi needs its startup recovery services before it can update.',
+    'recovery-required': 'Recovery needs attention. Keep power on and USB data unplugged. Get help before retrying.',
+    'blocked': 'The installed files need review. Check the Pi before updating.',
+    'unconfirmed': 'Install result unknown. Check the Pi’s update history before retrying.',
+}
+SUCCESS = ('confirmed', 'current')
+
+# Runs as the ordinary Pi user. Only the installed updater receives administrator
+# rights. Its own signature, revision, idle and recovery checks remain mandatory.
+# sudo reads from the controlling terminal. Its stdin is exclusively package bytes.
+REVIEW = """import subprocess,sys
+sys.path.insert(0,'/usr/lib/cloudstick-updater')
+import private_review as review
+digest=sys.argv[1]
+blob,_,actual=review.inspect_file(review.inbox()/(digest+'.csupdate'))
+if actual!=digest:
+    raise SystemExit(2)
+out=subprocess.run(['/usr/bin/sudo','-k','-p','CloudStick administrator password: ','--',
+                    '/usr/bin/python3','-ISB',review.INSTALL,digest],
+                   input=blob,stdout=subprocess.PIPE,check=False)
+if out.returncode not in (0,1) or out.stdout not in [(k+'\\n').encode() for k in review.RESULTS]:
+    raise SystemExit(2)
+print('CLOUDSTICK',digest,out.stdout.decode().strip(),flush=True)
+raise SystemExit(out.returncode)
+"""
+
+
+def install_command(digest):
+    if not re.fullmatch('[0-9a-f]{64}', digest):
+        raise ValueError
+    return shlex.join(['/usr/bin/python3', '-ISB', '-c', REVIEW, digest])
+
+
+def result(line, code, digest):
+    for tag in RESULTS:
+        if line == f'CLOUDSTICK {digest} {tag}'.encode() and code == (0 if tag in SUCCESS else 1):
+            return tag
+    return 'unconfirmed'

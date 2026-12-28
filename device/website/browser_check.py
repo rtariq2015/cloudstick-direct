@@ -84,7 +84,7 @@ def check(browser, width, height):
         page.keyboard.press("Escape")
         expect(button("Toggle navigation")).to_be_focused()
         button("Toggle navigation").click()
-    drive = "Available · read-only"
+    drive = "Available for browsing"
     if preview30:
         tools = page.get_by_text("More tools", exact=True)
         tools.click()

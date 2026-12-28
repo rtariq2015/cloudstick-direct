@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover an interrupted CloudStick upgrade from the local backup
+After=local-fs.target
+Before=cloudstick-usb-watch.service cloudstick-filen-usb.service cloudstick-gadget.service cloudstick-direct-refresh.service cloudstick-observe.service cloudstick-observe.timer
+ConditionPathExists=/var/lib/cloudstick-updater/transaction.json
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -ISB /usr/lib/cloudstick-updater/device_update.py --recover
+TimeoutStartSec=20min
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=CloudStick first setup on the isolated virtual display
+After=local-fs.target
+StartLimitIntervalSec=300
+StartLimitBurst=2
+ConditionPathExists=/usr/bin/Xvfb
+
+[Service]
+User=pi
+Group=pi
+RuntimeDirectory=cloudstick-setup-lab
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/python3 -IB /usr/lib/cloudstick-first-setup/lab_display.py
+NoNewPrivileges=yes
+ProtectSystem=full
+UMask=0077
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

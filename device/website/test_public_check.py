@@ -1,7 +1,6 @@
-"""Offline regression checks using the pinned Preview 41.5 payload."""
+"""Offline regression checks using the current fresh core inputs."""
 import ast
 import json
-import os
 import runpy
 import tempfile
 import textwrap
@@ -11,17 +10,17 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from public_check import render
 
 PLACEHOLDER = 'https://cloudstick.invalid'
 CONFIGURED = 'https://test.example'
 
 
-@unittest.skipUnless(os.environ.get('PREVIEW415_PAYLOAD'), 'Set PREVIEW415_PAYLOAD')
 class PublicCheck(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.guardian, cls.server = (v.decode() for v in render(os.environ['PREVIEW415_PAYLOAD']).values())
+        installer = Path(__file__).resolve().parents[2] / 'installer'
+        cls.guardian = (installer / 'guardian-r3/payload/opt/cloudstick-guardian/guardian.py').read_text()
+        cls.server = (installer / 'payload/home/pi/cloudstick-direct-v2/server.py').read_text()
 
     def publish(self, origin, rc=0, code='401'):
         with tempfile.TemporaryDirectory() as temp:

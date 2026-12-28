@@ -34,11 +34,36 @@ class CatalogVerification(unittest.TestCase):
 
     def changed_stat(self, **changes):
         before = self.archive.stat()
-        fields = {name: getattr(before, name) for name in dir(before) if name.startswith('st_')}
-        fields.update(changes)
-        names = ("st_mode", "st_ino", "st_dev", "st_nlink", "st_uid",
-                 "st_gid", "st_size", "st_atime", "st_mtime", "st_ctime")
-        return before, os.stat_result([fields[name] for name in names], fields)
+        names = (
+            "st_mode", "st_ino", "st_dev",
+            "st_nlink", "st_uid", "st_gid",
+            "st_size", "st_atime", "st_mtime",
+            "st_ctime",
+        )
+
+        values = list(before)
+
+        extra = {
+            "st_atime_ns": before.st_atime_ns,
+            "st_mtime_ns": before.st_mtime_ns,
+            "st_ctime_ns": before.st_ctime_ns,
+        }
+
+        for name, value in changes.items():
+            if name in names:
+                values[names.index(name)] = value
+
+            elif name in extra:
+                extra[name] = value
+
+            else:
+                raise ValueError(
+                    "Unsupported synthetic stat field"
+                )
+
+        return before, os.stat_result(
+            values, extra
+        )
 
     def test_atime_only_change(self):
         before = self.archive.stat()

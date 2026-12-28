@@ -1,13 +1,15 @@
 """Offline public UI literals with synthetic markup and intercepted API responses."""
 import ast
 import json
+import runpy
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-tree = ast.parse((ROOT / 'installer/payload/home/pi/cloudstick-direct-v2/server.py').read_text())
+website_labels = runpy.run_path(str(ROOT / 'installer/setup/website_origin.py'))['website_labels']
+tree = ast.parse(website_labels((ROOT / 'installer/payload/home/pi/cloudstick-direct-v2/server.py').read_bytes()))
 literals = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
             if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
             and n.targets[0].id in ('STYLE', 'SCRIPT')}
@@ -48,7 +50,11 @@ def main():
                             {'name': 'SYNTHETIC', 'ok': True, 'status': 'fixture only'},
                             {'name': 'Funnel endpoint', 'ok': True,
                              'status': 'SYNTHETIC Tailscale Funnel protected probe: HTTP 401'}])
-                    elif action in ('health', 'storage-manager'):
+                    elif action == 'storage-manager':
+                        request.fulfill(json={'current_capacity_gib': 1, 'available_sd_gib': 4,
+                                              'reserve_gib': 2, 'usb_host_detached': True,
+                                              'capacity_options': [], 'backup_status': {'available': False}})
+                    elif action == 'health':
                         request.fulfill(status=503, json={})
                     elif not url.query and url.path == '/':
                         request.fulfill(content_type='text/html', body=HTML)
@@ -69,6 +75,10 @@ def main():
                         if width < 851:
                             page.get_by_label('Toggle navigation', exact=True).click()
                         page.get_by_role('button', name=name, exact=True).click()
+                        if name == 'USB & Storage':
+                            page.get_by_role('button', name='Refresh storage status', exact=True).click(timeout=4000)
+                            page.get_by_text('Device recovery copies', exact=True).wait_for(timeout=4000)
+                            page.get_by_text('Filen cloud backup', exact=False).wait_for(timeout=4000)
                         if name == 'Overview':
                             page.get_by_text('Device status unavailable.', exact=True).wait_for()
                         if name == 'Diagnostics':

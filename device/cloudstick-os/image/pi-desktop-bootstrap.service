@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare CloudStick Home from the offline image
+After=local-fs.target
+Before=display-manager.service apt-daily.service apt-daily-upgrade.service
+ConditionPathIsDirectory=/opt/cloudstick-image
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/cloudstick-image
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/bin/sh /usr/share/cloudstick-image-prepare
+TimeoutStartSec=15min
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
