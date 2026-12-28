@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · After an uncertain installation or pending recovery, Link has no automatic way to reconcile the result. Check the update history before any further action. Reviewing a delivery cannot clear an installation hold.
+
 ## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
 
 [Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries. Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key.

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T21:34:05Z",
+  "updated_at": "2026-12-28T21:55:13Z",
   "development": {
-    "milestone": "Preview 42.16 dev13 supervised installation",
-    "overall_status": "One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery.",
+    "milestone": "Link 42.16 dev14 remote installation",
+    "overall_status": "CloudStick Link now includes Install on Pi. The local Linux package passed laptop checks and the update command passed virtual Pi tests.",
     "source_version": {
-      "git_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
+      "git_sha": "ea6c18f8b2d36eac69602d0213f4d587c68e785a",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "The local dev13 packages are identified by checksums. No deployed Git revision inferred.",
+      "deployed_equivalence": "The local Link package is identified by checksum. No deployment or deployed Git revision inferred.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -34,16 +34,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
-        "verified_at": "2026-12-28T21:06:02Z",
+        "verified_head_sha": "ea6c18f8b2d36eac69602d0213f4d587c68e785a",
+        "verified_at": "2026-12-28T21:51:50Z",
         "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "The laptop Install button worked for this test only. A permanent option in Link remains open."
+      "Local test build complete. No deployment in progress."
     ],
     "completed_work": [
-      "Created a private update containing the two reviewed application packages and both recovery packages. The laptop reader and a local copy of the Pi reader accepted the signature, version and package checksums."
+      "Added remote installation, laptop sign-in, receipt checks and result reporting. Kept Send only and added a separate check for unconfirmed transfers."
     ],
     "component_status": [
       {
@@ -123,8 +123,7 @@
       }
     ],
     "remaining_work": [
-      "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
-      "Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key."
+      "Review the final Link package and the handling of interrupted transfers before authorizing a supervised hardware test."
     ],
     "new_audit_findings": [
       {
@@ -162,32 +161,46 @@
     },
     "automated_tests": [
       {
-        "scope": "Package integrity",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Linux laptop",
+        "passed": 67,
+        "total": 67,
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Isolated signing preflight",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Local regression",
+        "passed": 99,
+        "total": 99,
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Synthetic history with old and new readers",
-        "passed": 3,
-        "total": 3,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Signed file verification",
+        "scope": "Linux terminal",
         "passed": 2,
         "total": 2,
-        "skipped": 0,
-        "failed": 0
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Virtual Pi",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Virtual Pi restart",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Tooling",
+        "passed": 15,
+        "total": 16,
+        "failed": 0,
+        "skipped": 1
       }
     ],
     "test_refresh": {
@@ -793,33 +806,18 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent security review",
-        "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
-        "result": "No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory."
-      },
-      {
-        "reviewer": "Independent data integrity review",
-        "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
-        "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory."
-      },
-      {
-        "reviewer": "Offline signing requirements review",
-        "reviewed_sha": "4ab1de40776912c2c4c2f0ff2b66a518eda3acbde1cac141e4cb8c3935c42bec",
-        "result": "Confirmed the separate signing environment and the need for a verified public key on both devices. The initial review did not start. The second invocation completed."
-      },
-      {
-        "reviewer": "Manager draft",
-        "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+        "reviewer": "Independent targeted source review before transfer review changes",
+        "reviewed_sha": "d9ae29445e53737595b33f44677be69b1097697914aa219d3e8b8a5f02fe29c4",
+        "result": "Found a gap in review of uncertain transfers. Added a separate review step and regression tests afterward. Inventory digest identifies the reviewed snapshot. The final change has no independent approval."
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "4fb969271b8d98a775eece53a020a51457ad0ac2",
+        "reviewed_sha": "ea6c18f8b2d36eac69602d0213f4d587c68e785a",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries.",
+      "After an uncertain installation or pending recovery, Link has no automatic way to reconcile the result. Check the update history before any further action. Reviewing a delivery cannot clear an installation hold.",
       "The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.",
       "The tested update installs the dev10 application and installer from a specific starting pair, the 42.15 installer and dev4 desktop. Link and the updater use dev13. Other starting versions remain unverified.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
@@ -836,14 +834,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "One-time approvals covered signing, supervised delivery and installation. A future release requires separate approval."
+      "Local development and isolated testing approved. System installation, live access and software publication require separate approval."
     ],
-    "next_action": "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
-    "suggested_owner_prompt": "Plan a permanent Install button in Link with sign-in, delivery checks and a clear result if recovery is needed.",
-    "pi_modified": true,
-    "pi_activity": "The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.",
-    "record_semantics": "The two offline reader checks used the same file and public verification key on the laptop. They do not establish a successful transfer, installation, hardware rollback or upload.",
-    "attempt_budget_state": "One build and one installation test. No further attempt authorized.",
+    "next_action": "Review the final Link package and the handling of interrupted transfers before authorizing a supervised hardware test.",
+    "suggested_owner_prompt": "Review the dev14 laptop installer and its update safeguards without making any device changes.",
+    "pi_modified": false,
+    "pi_activity": "Isolated virtual Pi only.",
+    "record_semantics": "Testing used synthetic files, an offline SSH peer and a separate isolated ARM guest with simulated administrator approval, USB state and services. No live remote installation, off-site connection or cloud upload was tested in this milestone.",
+    "attempt_budget_state": "Testing is complete. No live attempts authorized.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -11675,7 +11673,97 @@
         }
       ],
       "next_action": "Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.",
-      "signed_check_utc": "2026-12-28T21:10:27Z"
+      "signed_check_utc": "2026-12-28T21:10:27Z",
+      "review_record": [
+        {
+          "reviewer": "Independent security review",
+          "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+          "result": "No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory."
+        },
+        {
+          "reviewer": "Independent data integrity review",
+          "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+          "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory."
+        },
+        {
+          "reviewer": "Offline signing requirements review",
+          "reviewed_sha": "4ab1de40776912c2c4c2f0ff2b66a518eda3acbde1cac141e4cb8c3935c42bec",
+          "result": "Confirmed the separate signing environment and the need for a verified public key on both devices. The initial review did not start. The second invocation completed."
+        },
+        {
+          "reviewer": "Manager draft",
+          "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+          "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+        }
+      ]
+    },
+    "link_dev14": {
+      "package_sha256": "d776a8f34ea33d72c2161447a7c56e9e10a5db427f096c12944cca033790bccf",
+      "source_inventory_sha256": "a704d0385bc0ab5e566da018675c895db027d2acbd2d5d91c487326c4abef65e",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T21:54:14Z",
+          "evidence_class": "Linux laptop",
+          "command": "Run test_link_app against the extracted Link package under Xvfb",
+          "units": "tests",
+          "passed": 67,
+          "total": 67,
+          "skipped": 0,
+          "limits": "Isolated home and synthetic pairing. Covers consent, interrupted transfers, receipt validation and UI locks."
+        },
+        {
+          "observed_at": "2026-12-28T21:47:42Z",
+          "evidence_class": "Local regression",
+          "command": "Run the six existing offline updater suites",
+          "units": "tests",
+          "passed": 99,
+          "total": 99,
+          "skipped": 0,
+          "limits": "No live services or cloud access."
+        },
+        {
+          "observed_at": "2026-12-28T21:54:16Z",
+          "evidence_class": "Linux terminal",
+          "command": "Exercise one pinned SSH connection over pipes with a matching test identity and reject a different identity",
+          "units": "scenarios",
+          "passed": 2,
+          "total": 2,
+          "skipped": 0,
+          "limits": "No network, real password or live SSH server. The test replaces the network endpoint."
+        },
+        {
+          "observed_at": "2026-12-28T21:50:50Z",
+          "evidence_class": "Virtual Pi",
+          "command": "Check the signed command, guarded rollback and installation in an isolated ARM guest",
+          "units": "runs",
+          "passed": 1,
+          "total": 1,
+          "skipped": 0,
+          "limits": "Testing used synthetic files, an offline SSH peer and a separate isolated ARM guest with simulated administrator approval, USB state and services. No live remote installation, off-site connection or cloud upload was tested in this milestone."
+        },
+        {
+          "observed_at": "2026-12-28T21:52:48Z",
+          "evidence_class": "Virtual Pi",
+          "command": "Start again on the same virtual card and verify packages, sample files, queue and saved pairing",
+          "units": "runs",
+          "passed": 1,
+          "total": 1,
+          "skipped": 0,
+          "limits": "Testing used synthetic files, an offline SSH peer and a separate isolated ARM guest with simulated administrator approval, USB state and services. No live remote installation, off-site connection or cloud upload was tested in this milestone."
+        },
+        {
+          "observed_at": "2026-12-28T21:48:42Z",
+          "evidence_class": "Tooling",
+          "command": "Run the offline tooling property tests with the existing browser cache",
+          "units": "tests",
+          "passed": 15,
+          "total": 16,
+          "skipped": 1,
+          "limits": "Native positive control was not selected. No new tooling installed."
+        }
+      ],
+      "static_checks": "No new Ruff findings. Six low severity Bandit notices for subprocess calls and imports. Fixed commands and terminal handling reviewed.",
+      "test_notes": "Two synthetic test data errors were corrected. The browser guard used the existing compatible cache. The isolated terminal test started its display before its desktop session. The first virtual run was checked from the guest output after the outer command ended."
     }
   },
   "operational_health": {

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · CloudStick Link now includes Install on Pi. The local Linux package passed laptop checks and the update command passed virtual Pi tests. Testing used synthetic files, an offline SSH peer and a separate isolated ARM guest with simulated administrator approval, USB state and services. No live remote installation, off-site connection or cloud upload was tested in this milestone.
+
 ## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
 
 [Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery. The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.

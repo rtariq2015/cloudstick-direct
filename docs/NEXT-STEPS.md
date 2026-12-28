@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · Review the final Link package and the handling of interrupted transfers before authorizing a supervised hardware test.
+
+Suggested request — Review the dev14 laptop installer and its update safeguards without making any device changes.
+
 ## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
 
 [Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Design a permanent Install button for future updates in Link. Include delivery checks, progress, recovery and compatible history reporting.
