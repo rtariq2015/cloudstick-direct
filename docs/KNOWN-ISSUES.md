@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified.
+
 ## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The USB controller remained configured. The reason the built-in recovery tool stopped is unknown. The public login and download have not been verified.

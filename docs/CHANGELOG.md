@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The public test website required a password on both devices and again after the setup connection closed. The Pi restarted once. The website address and the matching Guardian setting were saved after backup. The website restarted and the temporary delay was removed. No formatting or file transfer was requested. The owner enabled persistent public access to the password-protected test website.
+
 ## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
 
 [Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The website remains private. A suspended USB connection blocked the public setup checks. The USB recovery tool ran. A USB service restart was not confirmed. The Pi did not reboot and the website was unchanged.

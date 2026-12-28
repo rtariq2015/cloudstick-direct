@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.
+
+Suggested request — Help me verify a signed-in download using a test file without sharing my password.
+
 ## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
 
 [Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check.
