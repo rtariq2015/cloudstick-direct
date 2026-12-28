@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T11:54:42Z",
+  "updated_at": "2026-12-28T12:47:24Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 website check",
-    "overall_status": "Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.",
+    "milestone": "Preview 42.16 dev4 public access",
+    "overall_status": "The website remains private. A suspended USB connection blocked the public setup checks.",
     "source_version": {
-      "git_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
+      "git_sha": "6f8b5558abfc02eee0922978314385c194eca148",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T11:51:54Z",
+        "verified_at": "2026-12-28T12:47:24Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,19 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
-        "verified_at": "2026-12-28T11:51:54Z",
+        "verified_head_sha": "6f8b5558abfc02eee0922978314385c194eca148",
+        "verified_at": "2026-12-28T12:47:24Z",
         "scope": "Documentation only. Head checked before the website report."
       }
     ],
     "active_tasks": [
-      "Stopped after the approved sessions. No automatic login remains."
+      "The Pi still reported the drive as loaded after the separate USB check."
     ],
     "completed_work": [
-      "Compared all 51 installer files and permissions with the original package in isolation",
-      "Verified the site with a synthetic sign-in and sample download",
-      "Checked local service status through Link"
+      "Verified the local sign-in prompt and empty routes",
+      "Rechecked service health through Link",
+      "Tested conditional USB recovery in isolation",
+      "Verified that the USB controller still reported the drive as loaded after the recovery tool stopped"
     ],
     "component_status": [
       {
@@ -125,9 +126,9 @@
       }
     ],
     "remaining_work": [
-      "Identify the final connection error before considering another session",
-      "Verify the public route, sign-in and download separately if authorized",
-      "Keep the combined image under review until approved for a spare-card trial"
+      "Check for a clean startup with the USB data cable disconnected",
+      "Verify public access only after confirming safe storage",
+      "Review the combined image separately"
     ],
     "new_audit_findings": [
       {
@@ -165,30 +166,58 @@
     },
     "automated_tests": [
       {
-        "scope": "Website setup and Tailscale activation unit tests",
-        "passed": 16,
-        "total": 16,
+        "scope": "Laptop connection error categories with simulated messages",
+        "passed": 5,
+        "total": 5,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Local HTTP checks with synthetic data",
+        "scope": "Simulated USB recovery scenarios",
+        "passed": 11,
+        "total": 11,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Offline HTTP checks with synthetic credentials and test data",
         "passed": 6,
         "total": 6,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Changed source files rejected before and after address substitution",
+        "scope": "Modified source cases rejected in isolation",
         "passed": 6,
         "total": 6,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Temporary startup wait cleanup simulations",
+        "scope": "Temporary wait cleanup simulations",
         "passed": 3,
         "total": 3,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Read-only Link calls after setup stopped",
+        "passed": 4,
+        "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Read-only Link calls after the separate USB check",
+        "passed": 4,
+        "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Isolated startup scenarios with simulated storage and service checks",
+        "passed": 13,
+        "total": 13,
         "skipped": 0,
         "failed": 0
       }
@@ -812,7 +841,7 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
+        "reviewed_sha": "6f8b5558abfc02eee0922978314385c194eca148",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
@@ -825,18 +854,18 @@
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
       "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.",
-      "The public login and public download remain unverified. The connection exit code does not identify the cause."
+      "The USB controller remained configured. The reason the built-in recovery tool stopped is unknown. The public login and download have not been verified."
     ],
     "required_owner_approvals": [
-      "Two initial sessions and one explicit owner exception were consumed",
-      "No further session authorized"
+      "Both additional supervised logins have been consumed",
+      "A normal restart and another login require a separate decision"
     ],
-    "next_action": "Review the last connection error before any further setup. Keep the working card intact.",
-    "suggested_owner_prompt": "Review the connection failure using the sanitized error message only. Do not connect again.",
+    "next_action": "Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check.",
+    "suggested_owner_prompt": "Review the pending decision for one controlled restart and a supervised website check.",
     "pi_modified": false,
-    "pi_activity": "No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result.",
-    "record_semantics": "Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place.",
-    "attempt_budget_state": "Two supervised attempts stopped. The owner granted a one-time exception. The last connection closed without a remote result.",
+    "pi_activity": "The USB recovery tool ran. A USB service restart was not confirmed. The Pi did not reboot and the website was unchanged.",
+    "record_semantics": "Local tests used the original card and installer packages. They covered a busy queue, failed recovery, altered files, a sample sign-in and download, and removal of a temporary startup delay. These simulations cannot establish live USB recovery or public access. The laptop records connection error categories without saving raw terminal output. No application release or merge took place. The startup tests exercised both a skipped restart and blocked restarts. No live restart was requested by the checks.",
+    "attempt_budget_state": "Two initial attempts, two one-time owner exceptions and a separate USB recovery login were consumed. No automatic retry.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2970,6 +2999,76 @@
         "record_semantics": "This was a dated check of small files on one updated device. It did not test interrupted or large transfers, a full restore or public access. The new image used an offline ARM guest with simulated services. A review of the guide does not qualify the software for public distribution. The virtual profile disables printing. Its two CUPS warnings were confined to the guest. No CloudStick units failed.",
         "next_action": "Keep the working card. Review the new combined image and staged downloads separately before any public software release.",
         "updated_at": "2026-12-28T05:01:31Z"
+      },
+      "at_dev4_website_check": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "36239615186d51ffb11fa2ea26019f550c65437a",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Independent guide review",
+            "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+            "result": "Earlier guide diff only. No new independent review of this status update."
+          }
+        ],
+        "overall_status": "Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.",
+        "attempt_budget_state": "Two supervised attempts stopped. The owner granted a one-time exception. The last connection closed without a remote result.",
+        "automated_tests": [
+          {
+            "scope": "Website setup and Tailscale activation unit tests",
+            "passed": 16,
+            "total": 16,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Local HTTP checks with synthetic data",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Changed source files rejected before and after address substitution",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Temporary startup wait cleanup simulations",
+            "passed": 3,
+            "total": 3,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "The public login and public download remain unverified. The connection exit code does not identify the cause."
+        ],
+        "record_semantics": "Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place.",
+        "next_action": "Review the last connection error before any further setup. Keep the working card intact.",
+        "updated_at": "2026-12-28T11:54:42Z"
       }
     },
     "live_website_deployment": {
@@ -7298,6 +7397,34 @@
       "evidence_class": "Supervised test and separate offline checks. No live status implied.",
       "detail": "For a new card, check the website and Guardian against the package that created them. The later account package contains different templates. Check the account helper separately. The first comparison stopped before making changes. An isolated check accepted the original card files and the expected address change. The second device check used a local copy with more restrictive file permissions and stopped. Comparing all 51 files directly with their packaged contents and permission records resolved that error in a local test.\n\nThe installed setup tool requires the USB data connection to be unplugged during initial activation. Everyday use allows the computer to stay connected after setup. The website uses the read-only view of USB storage. Eject the drive safely after saving files so the computer finishes writing.\n\nThe last connection closed before reporting the first check. Link subsequently reported the local website, Tailscale, USB monitoring and Filen running, and the most recent Guardian check passed. These readings cannot verify a public website. A separate read-only Tailscale check confirmed the test device was reachable through the private network. The laptop could not verify the Pi’s individual public sharing permissions.",
       "limits": "Local tests ran with `python3 -B -m unittest test_website_origin test_tailscale_activate`. Separate checks used synthetic credentials and a sample download. They covered authorization failures, correct file contents and refusal of remote maintenance. The real website password and file contents stayed out of these checks. No new software release, merge or independent review took place."
+    },
+    "dev4_public_access": {
+      "reported_at": "2026-12-28T12:47:24Z",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T12:25:30Z",
+          "evidence_class": "Supervised website preflight",
+          "observation": "Host, package, sign-in protection and empty Tailscale routes checked. USB disconnection was not confirmed. Setup stopped before administrator access."
+        },
+        {
+          "observed_at": "2026-12-28T12:25:57Z",
+          "evidence_class": "Read-only Link check",
+          "observation": "The local website, USB monitor, Filen and Tailscale reported running. Guardian reported a successful last check."
+        },
+        {
+          "observed_at": "2026-12-28T12:37:11Z",
+          "evidence_class": "Supervised recovery check",
+          "observation": "The USB controller remained configured with the connection suspended and media loaded. The recovery tool stopped without confirming a reset. Website setup did not start."
+        },
+        {
+          "observed_at": "2026-12-28T12:37:27Z",
+          "evidence_class": "Read-only Link check",
+          "observation": "Guardian had passed. Filen, the USB monitor, the local website and Tailscale reported running."
+        }
+      ],
+      "evidence_class": "Supervised test and separate offline checks. No live status implied.",
+      "detail": "The supervised login worked. The laptop checked 51 installer files and confirmed that the local website required sign-in. The Pi reported no existing Tailscale Serve or Funnel routes. The USB check ran 18 times over about 85 seconds. It could not confirm that the controller was detached, so setup stopped before requesting administrator privileges.\n\nThe owner confirmed the data cable was unplugged. The laptop recorded a safe unmount and could no longer see the drive. These observations do not establish the controller state. The Pi’s recovery tool can check for a suspended connection. It requires a separate confirmation before restarting the USB service. The existing drive and website checks still apply.\n\nA separate authorized login confirmed that the Pi still reported the drive as loaded on a suspended USB connection. CloudStick’s built-in recovery tool stopped and did not identify which condition blocked it. The controller state was unchanged at the next reading. Website activation did not start during that session.",
+      "limits": "Local tests used the original card and installer packages. They covered a busy queue, failed recovery, altered files, a sample sign-in and download, and removal of a temporary startup delay. These simulations cannot establish live USB recovery or public access. The laptop records connection error categories without saving raw terminal output. No application release or merge took place. The startup tests exercised both a skipped restart and blocked restarts. No live restart was requested by the checks."
     }
   },
   "operational_health": {

@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The USB controller remained configured. The reason the built-in recovery tool stopped is unknown. The public login and download have not been verified.
+
 ## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev4-website-check) · The public login and public download remain unverified. The connection exit code does not identify the cause.

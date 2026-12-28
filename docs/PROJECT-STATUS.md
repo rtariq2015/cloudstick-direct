@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T11:54:42Z (UTC). **Milestone:** Preview 42.16 dev4 website check.
-**Overall status:** Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified.
+**Updated:** 2026-12-28T12:47:24Z (UTC). **Milestone:** Preview 42.16 dev4 public access.
+**Overall status:** The website remains private. A suspended USB connection blocked the public setup checks.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `36239615186d51ffb11fa2ea26019f550c65437a` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `6f8b5558abfc02eee0922978314385c194eca148` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Stopped after the approved sessions. No automatic login remains. |
-| Completed tasks | Compared all 51 installer files and permissions with the original package in isolation; Verified the site with a synthetic sign-in and sample download; Checked local service status through Link |
-| Remaining tasks | Identify the final connection error before considering another session; Verify the public route, sign-in and download separately if authorized; Keep the combined image under review until approved for a spare-card trial |
+| Active tasks | The Pi still reported the drive as loaded after the separate USB check. |
+| Completed tasks | Verified the local sign-in prompt and empty routes; Rechecked service health through Link; Tested conditional USB recovery in isolation; Verified that the USB controller still reported the drive as loaded after the recovery tool stopped |
+| Remaining tasks | Check for a clean startup with the USB data cable disconnected; Verify public access only after confirming safe storage; Review the combined image separately |
 | Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
-| Automated test results | Website setup and Tailscale activation unit tests: 16 passed / 0 skipped; Local HTTP checks with synthetic data: 6 passed / 0 skipped; Changed source files rejected before and after address substitution: 6 passed / 0 skipped; Temporary startup wait cleanup simulations: 3 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (3623961): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.; The public login and public download remain unverified. The connection exit code does not identify the cause. |
-| Raspberry Pi modified? | **No** — No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result. |
-| Required owner approvals | Two initial sessions and one explicit owner exception were consumed; No further session authorized |
-| Exact recommended next action | Review the last connection error before any further setup. Keep the working card intact. |
-| Suggested owner prompt | Review the connection failure using the sanitized error message only. Do not connect again. |
-| Attempt budgets | Two supervised attempts stopped. The owner granted a one-time exception. The last connection closed without a remote result. |
+| Automated test results | Laptop connection error categories with simulated messages: 5 passed / 0 skipped; Simulated USB recovery scenarios: 11 passed / 0 skipped; Offline HTTP checks with synthetic credentials and test data: 6 passed / 0 skipped; Modified source cases rejected in isolation: 6 passed / 0 skipped; Temporary wait cleanup simulations: 3 passed / 0 skipped; Read-only Link calls after setup stopped: 4 passed / 0 skipped; Read-only Link calls after the separate USB check: 4 passed / 0 skipped; Isolated startup scenarios with simulated storage and service checks: 13 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (6f8b555): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.; The USB controller remained configured. The reason the built-in recovery tool stopped is unknown. The public login and download have not been verified. |
+| Raspberry Pi modified? | **No** — The USB recovery tool ran. A USB service restart was not confirmed. The Pi did not reboot and the website was unchanged. |
+| Required owner approvals | Both additional supervised logins have been consumed; A normal restart and another login require a separate decision |
+| Exact recommended next action | Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check. |
+| Suggested owner prompt | Review the pending decision for one controlled restart and a supervised website check. |
+| Attempt budgets | Two initial attempts, two one-time owner exceptions and a separate USB recovery login were consumed. No automatic retry. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 public access
+
+2026-12-28T12:47:24Z · [Previous setup check](#preview-4216-dev4-website-check) · [Dated evidence](PROJECT-STATUS.json)
+
+**The website remains private. A suspended USB connection blocked the public setup checks.**
+
+The supervised login worked. The laptop checked 51 installer files and confirmed that the local website required sign-in. The Pi reported no existing Tailscale Serve or Funnel routes. The USB check ran 18 times over about 85 seconds. It could not confirm that the controller was detached, so setup stopped before requesting administrator privileges.
+
+The owner confirmed the data cable was unplugged. The laptop recorded a safe unmount and could no longer see the drive. These observations do not establish the controller state. The Pi’s recovery tool can check for a suspended connection. It requires a separate confirmation before restarting the USB service. The existing drive and website checks still apply.
+
+A separate authorized login confirmed that the Pi still reported the drive as loaded on a suspended USB connection. CloudStick’s built-in recovery tool stopped and did not identify which condition blocked it. The controller state was unchanged at the next reading. Website activation did not start during that session.
+
+Local tests used the original card and installer packages. They covered a busy queue, failed recovery, altered files, a sample sign-in and download, and removal of a temporary startup delay. These simulations cannot establish live USB recovery or public access. The laptop records connection error categories without saving raw terminal output. No application release or merge took place. The startup tests exercised both a skipped restart and blocked restarts. No live restart was requested by the checks.
 
 ## Preview 42.16 dev4 website check
 
@@ -1034,7 +1048,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the last connection error before any further setup. Keep the working card intact. See [next steps](NEXT-STEPS.md).
+Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

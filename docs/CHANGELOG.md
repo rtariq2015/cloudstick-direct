@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The website remains private. A suspended USB connection blocked the public setup checks. The USB recovery tool ran. A USB service restart was not confirmed. The Pi did not reboot and the website was unchanged.
+
 ## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
 
 [Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified. No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result.

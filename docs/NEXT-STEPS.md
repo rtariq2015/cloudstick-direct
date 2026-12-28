@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check.
+
+Suggested request — Review the pending decision for one controlled restart and a supervised website check.
+
 ## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
 
 [Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Review the last connection error before any further setup. Keep the working card intact.
