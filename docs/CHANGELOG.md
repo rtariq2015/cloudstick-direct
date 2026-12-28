@@ -1,5 +1,9 @@
 # Project changelog
 
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[Corrected all five pairing findings](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test) and reduced delays when opening panels. Both apps passed isolated laptop checks. The virtual Pi kept the sample data during an in-place update and passed the repeated checks.
+
 ## Pairing interface review · 2026-12-28T01:07:43Z
 
 [Completed the independent review](PROJECT-STATUS.md#pairing-interface-review) of the development pairing screens and verified the two findings. Additional checks found a cancellation warning missing from Setup, incomplete cleanup after a failed save and a line wrapping issue. No product files were changed.

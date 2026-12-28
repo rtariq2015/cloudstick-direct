@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T01:07:43Z",
+  "updated_at": "2026-12-28T01:33:52Z",
   "development": {
-    "milestone": "Pairing interface review",
-    "overall_status": "Hold the new Pi and laptop screens for corrections. The independent reviewer found two issues. The follow-up checks confirmed both and found that Setup can hide a failed cancellation.",
+    "milestone": "Pairing fixes and in-place update test",
+    "overall_status": "All five pairing fixes passed offline. The virtual Pi upgraded from 42.15 and kept its sample data. The physical Pi and laptop installation are unchanged.",
     "source_version": {
-      "git_sha": "04f19bca3e1757ab94553e90813ddcba33a3ca17",
+      "git_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T01:06:03Z",
+        "verified_at": "2026-12-28T01:29:30Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "04f19bca3e1757ab94553e90813ddcba33a3ca17",
-        "verified_at": "2026-12-28T01:06:03Z",
-        "scope": "Documentation only. Head checked before the pairing review report."
+        "verified_head_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
+        "verified_at": "2026-12-28T01:29:30Z",
+        "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Review complete. Candidate held for corrections."
+      "Local testing complete. Awaiting independent review."
     ],
     "completed_work": [
-      "Verified both package hashes and 113 installed files",
-      "Confirmed both independent findings in isolated tests",
-      "Checked cancellation, failed saves and real dialog rendering"
+      "Corrected all five pairing findings",
+      "Reduced the time spent drawing panels",
+      "Tested both updated packages and retained sample files"
     ],
     "component_status": [
       {
@@ -125,9 +125,8 @@
       }
     ],
     "remaining_work": [
-      "Correct pairing state and record handling",
-      "Rerun the interruption and overlapping-window checks",
-      "Review corrected packages before an approved hardware trial"
+      "Review the final packages",
+      "Verify delivery and rollback before a physical trial"
     ],
     "new_audit_findings": [
       {
@@ -165,16 +164,23 @@
     },
     "automated_tests": [
       {
-        "scope": "Package contents and permissions",
-        "passed": 2,
-        "total": 2,
+        "scope": "Pi package on laptop",
+        "passed": 78,
+        "total": 78,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Declining real dialogs with test data",
-        "passed": 3,
-        "total": 3,
+        "scope": "Link on laptop",
+        "passed": 39,
+        "total": 39,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Same Pi checks repeated on ARM",
+        "passed": 78,
+        "total": 78,
         "failed": 0,
         "skipped": 0
       }
@@ -782,14 +788,14 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent Pi package review",
+        "reviewer": "Earlier independent Pi review",
         "reviewed_sha": "f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c",
-        "result": "Medium issue with the status of an active invitation after reopening the window. Full acceptance blocked."
+        "result": "Covered the earlier build only. The corrected package needs a fresh review."
       },
       {
-        "reviewer": "Independent Link package review",
+        "reviewer": "Earlier independent Link review",
         "reviewed_sha": "dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de",
-        "result": "Medium issue with overlapping pairing saves. Full acceptance blocked."
+        "result": "Covered the earlier build only. The corrected package needs a fresh review."
       },
       {
         "reviewer": "Manager draft",
@@ -798,29 +804,25 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "04f19bca3e1757ab94553e90813ddcba33a3ca17",
+        "reviewed_sha": "a94d2b522dc9bb39d5c1307cb9d7b699ebaf3a6e",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Reopened Pi says Stopped while the invitation remains valid",
-      "Overlapping laptop saves replace a new connection without a fresh decision",
-      "Setup hides a failed cancellation when approval finishes at the same time",
-      "Failed replacement can leave a private temporary copy of pairing data",
-      "Two comparison lines wrapped to three on the laptop",
+      "The corrected packages await independent review. Real device speed is unknown.",
       "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
       "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
     ],
     "required_owner_approvals": [
-      "Owner requested the review",
-      "Application changes, installation, live testing, software publication and merge remain separate decisions"
+      "Owner requested fixes and testing on the virtual Pi and laptop",
+      "Fresh independent review, installation on hardware, software publication and merge remain separate"
     ],
-    "next_action": "Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial.",
-    "suggested_owner_prompt": "Fix the three pairing blockers, clean up failed saves and make the comparison lines match. Retest on the virtual Pi and laptop before another independent review.",
+    "next_action": "Independently review the two corrected development packages before a supervised update on real devices.",
+    "suggested_owner_prompt": "Run the independent security and data integrity review of the corrected CloudStick pairing screens and the faster display code.",
     "pi_modified": false,
-    "pi_activity": "Offline review only. No physical access, installation or pairing changes.",
-    "record_semantics": "This review used extracted development packages, private test folders, fake data and virtual displays. No live pairing, real profiles, physical device, power loss or backup transfers were tested. No software was changed or installed.",
-    "attempt_budget_state": "The first launch stopped before any review began. The second completed in an isolated local repository. Existing counters were retained.",
+    "pi_activity": "Virtual Pi only. No real installation, device login or pairing change.",
+    "record_semantics": "The tests used temporary data, simulated connections and an offline ARM emulator. Physical device performance, live pairing, backups, automatic delivery, power loss and rollback remain unverified for these changes.",
+    "attempt_budget_state": "The first ARM run exceeded the display timeout in 22 checks. The second ran the same tests with the same deadlines after the rendering fix. Earlier failures remain recorded.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2251,6 +2253,58 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-28T00:48:46Z"
+      },
+      "at_pairing_interface_review": {
+        "reviews": [
+          {
+            "reviewer": "Independent Pi package review",
+            "reviewed_sha": "f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c",
+            "result": "Medium issue with the status of an active invitation after reopening the window. Full acceptance blocked."
+          },
+          {
+            "reviewer": "Independent Link package review",
+            "reviewed_sha": "dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de",
+            "result": "Medium issue with overlapping pairing saves. Full acceptance blocked."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "04f19bca3e1757ab94553e90813ddcba33a3ca17",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "The first launch stopped before any review began. The second completed in an isolated local repository. Existing counters were retained.",
+        "overall_status": "Hold the new Pi and laptop screens for corrections. The independent reviewer found two issues. The follow-up checks confirmed both and found that Setup can hide a failed cancellation.",
+        "automated_tests": [
+          {
+            "scope": "Package contents and permissions",
+            "passed": 2,
+            "total": 2,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Declining real dialogs with test data",
+            "passed": 3,
+            "total": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Reopened Pi says Stopped while the invitation remains valid",
+          "Overlapping laptop saves replace a new connection without a fresh decision",
+          "Setup hides a failed cancellation when approval finishes at the same time",
+          "Failed replacement can leave a private temporary copy of pairing data",
+          "Two comparison lines wrapped to three on the laptop",
+          "The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.",
+          "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
+        ],
+        "updated_at": "2026-12-28T01:07:43Z"
       }
     },
     "live_website_deployment": {
@@ -5632,6 +5686,61 @@
       },
       "limits": "This review used extracted development packages, private test folders, fake data and virtual displays. No live pairing, real profiles, physical device, power loss or backup transfers were tested. No software was changed or installed.",
       "reference": "PROJECT-STATUS.md#pairing-interface-review"
+    },
+    "pairing_dev2_fixes": {
+      "reported_at": "2026-12-28T01:33:52Z",
+      "evidence_verified_at": "2026-12-28T01:33:36Z",
+      "evidence_class": "Local development packages, Linux laptop virtual displays and offline ARM emulation",
+      "pi_deb_sha256": "92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a",
+      "link_deb_sha256": "b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa",
+      "worktree_base": "423b768d9b64ccd10976400994bc43fb05f2f257",
+      "reference": "PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test",
+      "review": "Pending for these exact packages",
+      "prior_findings": "Five corrected in local packages. The previous independent verdict applies to the earlier checksums only.",
+      "laptop_results": [
+        {
+          "scope": "Pi package on laptop",
+          "passed": 78,
+          "total": 78,
+          "failed": 0,
+          "skipped": 0,
+          "observed_at": "2026-12-28T01:25:56Z"
+        },
+        {
+          "scope": "Link on laptop",
+          "passed": 39,
+          "total": 39,
+          "failed": 0,
+          "skipped": 0,
+          "observed_at": "2026-12-28T01:26:01Z"
+        }
+      ],
+      "arm_run": {
+        "started_at": "2026-12-28T01:29:17Z",
+        "finished_at": "2026-12-28T01:33:26Z",
+        "logic_passes": 51,
+        "screen_passes": 27,
+        "failed": 0,
+        "skipped": 0,
+        "unit": "tests repeated from laptop suite",
+        "upgrade": "42.15 app to the development package. Verified file hashes and two synthetic user files."
+      },
+      "initial_arm_run": {
+        "observed_at": "2026-12-28T01:29:08Z",
+        "failed_ui_waits": 22,
+        "unit": "tests",
+        "result": "Timed out before the drawing change. Test deadlines were retained."
+      },
+      "timing": {
+        "observed_at": "2026-12-28T01:26:55Z",
+        "units": "milliseconds",
+        "sample": "3 dashboard opens and 18 tab switches per build on an isolated laptop display. No live network. The Pi emulator was also running.",
+        "original_tabs": 306.85,
+        "current_tabs": 12.9,
+        "original_dashboard": 536.2,
+        "current_dashboard": 114.3
+      },
+      "limits": "The tests used temporary data, simulated connections and an offline ARM emulator. Physical device performance, live pairing, backups, automatic delivery, power loss and rollback remain unverified for these changes."
     }
   },
   "operational_health": {

@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[Offline test results](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). Independently review the two corrected development packages before a supervised update on real devices.
+
+Keep the existing 42.15 card. While using the older app, open only one Link window at a time. If you cancel as the laptop connects, check the Pi and choose **Revoke** if access is still on.
+
+**Suggested request**
+
+Run the independent security and data integrity review of the corrected CloudStick pairing screens and the faster display code.
+
 ## Pairing interface review · 2026-12-28T01:07:43Z
 
 [Review results](PROJECT-STATUS.md#pairing-interface-review). Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial.

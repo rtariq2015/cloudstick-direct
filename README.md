@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **The new pairing screens are on hold.** The [review](docs/PROJECT-STATUS.md#pairing-interface-review) found three issues to correct before a physical trial. If you already use Preview 42.15, [open just one Link window and check the Pi after cancelling](docs/NEXT-STEPS.md). Pairing is optional for backups.
+> **Keep your current SD card.** The [pairing fixes passed offline tests](docs/PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test), including an in-place update on the virtual Pi. The packages still need independent review. On 42.15, [use one Link window at a time](docs/NEXT-STEPS.md).
 
 ## Start here
 

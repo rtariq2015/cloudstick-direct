@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[The five fixes passed locally](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). The existing 42.15 kit is unchanged. The new packages await independent review. Network delays, physical device performance and recovery after an interrupted update remain unverified.
+
 ## Pairing interface review · 2026-12-28T01:07:43Z
 
 [Hold the new pairing screens](PROJECT-STATUS.md#pairing-interface-review). A reopened window can report the wrong status. Overlapping saves can lose a laptop connection. Setup can miss a cancellation warning. A failed save can also leave a private temporary file, and the laptop comparison prompt may wrap to three lines. All five items are open.
