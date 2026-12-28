@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T23:38:16Z",
+  "updated_at": "2026-12-28T23:45:03Z",
   "development": {
-    "milestone": "CloudStick 42.16 dev15 in-place update",
-    "overall_status": "The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices.",
+    "milestone": "CloudStick 42.16 dev15 private connection refresh",
+    "overall_status": "Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update.",
     "source_version": {
-      "git_sha": "1fde6c8239e5947e7a20b0df02fb37ce7eee91fc",
-      "sha_semantics": "Local reporting head verified before this report. The application source was unchanged from the previous lab report.",
+      "git_sha": "4a7b04ada01482cdd8529e414154d1f046d8be8e",
+      "sha_semantics": "Local head verified before this report. Application source unchanged.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
       "deployed_equivalence": "The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred.",
@@ -28,11 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Physical update complete. The paired connection could not display recent Guardian results, although the Pi itself reported success."
+      "Connection refresh and verification complete."
     ],
     "completed_work": [
-      "Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept.",
-      "After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive."
+      "Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test."
     ],
     "component_status": [
       {
@@ -112,8 +111,8 @@
       }
     ],
     "remaining_work": [
-      "Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.",
-      "The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation."
+      "The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener.",
+      "A new end-to-end cloud backup, physical rollback and a restart test remain outside this check."
     ],
     "new_audit_findings": [
       {
@@ -180,6 +179,20 @@
         "scope": "Local terminal simulations",
         "passed": 2,
         "total": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Paired readings after refresh",
+        "passed": 2,
+        "total": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Installed Link dashboard checks",
+        "passed": 1,
+        "total": 1,
         "failed": 0,
         "skipped": 0
       }
@@ -798,18 +811,17 @@
       }
     ],
     "defects_and_blockers": [
-      "Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.",
-      "The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation."
+      "The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener."
     ],
     "required_owner_approvals": [
-      "The owner approved one private offline signature, supervised logins, tool and application updates, and a read-only status check. The installer required separate confirmation on the laptop. No publication or merge."
+      "The owner approved one non-admin login and a conditional refresh of the older idle private listener. No further access granted."
     ],
-    "next_action": "Test the normal Link sign-in and status refresh on a spare setup before wider release. Keep the working installation and recovery files intact.",
-    "suggested_owner_prompt": "Test the regular Link installation window and status refresh with a disposable target. Leave the working Pi unchanged.",
+    "next_action": "On a disposable Pi, test the standard Link sign-in and how existing private connections pick up new software after an update.",
+    "suggested_owner_prompt": "Test the built-in Link login and connection refresh on a disposable Pi. Leave the working installation unchanged.",
     "pi_modified": true,
-    "pi_activity": "The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices. The paired connection could not display recent Guardian results, although the Pi itself reported success.",
-    "record_semantics": "One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release. The previous lab counts and independent findings apply to the recorded source. No new application suite, external review or publication ran during this operation.",
-    "attempt_budget_state": "The first tool check stopped before changes. One approved replacement passed with two fresh idle readings. The first Link handoff stopped before delivery. One approved replacement completed the signed installation. No automatic replay.",
+    "pi_activity": "One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
+    "record_semantics": "Dated observations only. One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
+    "attempt_budget_state": "One approved login and one private listener refresh used. No replay. Earlier limits preserved.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12110,6 +12122,20 @@
         "python3 -B tools/render_project_status.py --check",
         "git diff --check"
       ]
+    },
+    "dev15_private_refresh": {
+      "evidence": "One supervised check on the physical Pi and laptop",
+      "before_at": "2026-12-28T23:42:50Z",
+      "operation_at": "2026-12-28T23:43:09Z",
+      "paired_checks_at": [
+        "2026-12-28T23:43:16Z",
+        "2026-12-28T23:44:31Z"
+      ],
+      "dashboard_check_at": "2026-12-28T23:43:40Z",
+      "method": "Compare each package with its manifest, then use Check now in the installed Link app. Check all eight status fields against the paired reading.",
+      "result": "Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test.",
+      "limits": "One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
+      "reference": "release/SHA256SUMS"
     }
   },
   "operational_health": {

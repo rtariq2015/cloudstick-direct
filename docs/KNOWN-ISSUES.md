@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
+
+[Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener. If an open dashboard still shows an earlier reading, choose **Check now**.
+
 ## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

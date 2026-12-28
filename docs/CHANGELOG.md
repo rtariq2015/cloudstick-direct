@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
+
+[Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update. Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test.
+
 ## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

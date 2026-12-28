@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
+
+[Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+On a disposable Pi, test the standard Link sign-in and how existing private connections pick up new software after an update. One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.
+
 ## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

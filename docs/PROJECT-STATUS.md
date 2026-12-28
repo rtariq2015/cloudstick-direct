@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T23:38:16Z (UTC). **Milestone:** CloudStick 42.16 dev15 in-place update.
-**Overall status:** The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices.
+**Updated:** 2026-12-28T23:45:03Z (UTC). **Milestone:** CloudStick 42.16 dev15 private connection refresh.
+**Overall status:** Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `1fde6c8239e5947e7a20b0df02fb37ce7eee91fc` — Local reporting head verified before this report. The application source was unchanged from the previous lab report. |
+| Latest verified project commit | `4a7b04ada01482cdd8529e414154d1f046d8be8e` — Local head verified before this report. Application source unchanged. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Physical update complete. The paired connection could not display recent Guardian results, although the Pi itself reported success. |
-| Completed tasks | Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept.; After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive. |
-| Remaining tasks | Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.; The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. |
+| Active tasks | Connection refresh and verification complete. |
+| Completed tasks | Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test. |
+| Remaining tasks | The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener.; A new end-to-end cloud backup, physical rollback and a restart test remain outside this check. |
 | Source reconciliation | The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred. |
-| Automated test results | Previous lab · Selected Python tests: 685 passed / 0 skipped; Previous lab · Property tests: 15 passed / 1 skipped; Previous lab · Offline browser widths: 2 passed / 0 skipped; Isolated drive and queue checks: 19 passed / 0 skipped; Local terminal simulations: 2 passed / 0 skipped |
+| Automated test results | Previous lab · Selected Python tests: 685 passed / 0 skipped; Previous lab · Property tests: 15 passed / 1 skipped; Previous lab · Offline browser widths: 2 passed / 0 skipped; Isolated drive and queue checks: 19 passed / 0 skipped; Local terminal simulations: 2 passed / 0 skipped; Paired readings after refresh: 2 passed / 0 skipped; Installed Link dashboard checks: 1 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.; The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. |
+| Outstanding defects and blockers | The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener. |
 | Raspberry Pi modified? | **Yes** |
-| Required owner approvals | The owner approved one private offline signature, supervised logins, tool and application updates, and a read-only status check. The installer required separate confirmation on the laptop. No publication or merge. |
-| Exact recommended next action | Test the normal Link sign-in and status refresh on a spare setup before wider release. Keep the working installation and recovery files intact. |
-| Suggested owner prompt | Test the regular Link installation window and status refresh with a disposable target. Leave the working Pi unchanged. |
-| Attempt budgets | The first tool check stopped before changes. One approved replacement passed with two fresh idle readings. The first Link handoff stopped before delivery. One approved replacement completed the signed installation. No automatic replay. |
+| Required owner approvals | The owner approved one non-admin login and a conditional refresh of the older idle private listener. No further access granted. |
+| Exact recommended next action | On a disposable Pi, test the standard Link sign-in and how existing private connections pick up new software after an update. |
+| Suggested owner prompt | Test the built-in Link login and connection refresh on a disposable Pi. Leave the working installation unchanged. |
+| Attempt budgets | One approved login and one private listener refresh used. No replay. Earlier limits preserved. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
+
+[Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update. One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now. Prior application tests and review apply only to the source snapshots recorded above. No source changes, new external reviews or GitHub publication.
 
 ## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
 
