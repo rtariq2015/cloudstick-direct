@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices. Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept. After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive.
+
 ## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T22:56:42Z",
+  "updated_at": "2026-12-28T23:38:16Z",
   "development": {
-    "milestone": "CloudStick 42.16 dev15 upgrade and recovery",
-    "overall_status": "The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed.",
+    "milestone": "CloudStick 42.16 dev15 in-place update",
+    "overall_status": "The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices.",
     "source_version": {
-      "git_sha": "f967e9abe971c4be87687734e03faff1242a8415",
-      "sha_semantics": "Local tested source before reporting. It is ahead of the last observed draft.",
+      "git_sha": "1fde6c8239e5947e7a20b0df02fb37ce7eee91fc",
+      "sha_semantics": "Local reporting head verified before this report. The application source was unchanged from the previous lab report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "No deployed identity or current health inferred.",
+      "deployed_equivalence": "The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred.",
       "latest_application_commit": "f967e9abe971c4be87687734e03faff1242a8415"
     },
     "pull_requests": [
@@ -28,10 +28,11 @@
       }
     ],
     "active_tasks": [
-      "Local verification complete. No active deployment."
+      "Physical update complete. The paired connection could not display recent Guardian results, although the Pi itself reported success."
     ],
     "completed_work": [
-      "Updated the Pi updater and Link to check the same software and recovery files. Kept the original installation record valid across upgrades. Added a build check and a backup queue check before recovery can report success."
+      "Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept.",
+      "After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive."
     ],
     "component_status": [
       {
@@ -111,8 +112,8 @@
       }
     ],
     "remaining_work": [
-      "Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.",
-      "Review static findings and redistribution rights. Test real USB ejection and backup read-back separately."
+      "Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.",
+      "The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation."
     ],
     "new_audit_findings": [
       {
@@ -148,25 +149,39 @@
     },
     "automated_tests": [
       {
-        "scope": "Selected Python tests",
+        "scope": "Previous lab · Selected Python tests",
         "passed": 685,
         "total": 685,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Property tests",
+        "scope": "Previous lab · Property tests",
         "passed": 15,
         "total": 16,
         "skipped": 1,
         "failed": 0
       },
       {
-        "scope": "Offline browser widths",
+        "scope": "Previous lab · Offline browser widths",
         "passed": 2,
         "total": 2,
         "skipped": 0,
         "failed": 0
+      },
+      {
+        "scope": "Isolated drive and queue checks",
+        "passed": 19,
+        "total": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Local terminal simulations",
+        "passed": 2,
+        "total": 2,
+        "failed": 0,
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -783,18 +798,18 @@
       }
     ],
     "defects_and_blockers": [
-      "Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.",
-      "Keep older packages and recovery copies until release acceptance. Resolve unknown results before repeating an install."
+      "Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.",
+      "The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation."
     ],
     "required_owner_approvals": [
-      "Local fixes and virtual testing were requested. Physical testing, installation, publication and merge remain separate."
+      "The owner approved one private offline signature, supervised logins, tool and application updates, and a read-only status check. The installer required separate confirmation on the laptop. No publication or merge."
     ],
-    "next_action": "Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files.",
-    "suggested_owner_prompt": "Review the saved dev15 updater changes and prepare a spare-card test plan. Leave the working Pi alone.",
-    "pi_modified": false,
-    "pi_activity": "All changes and checks were local or inside disposable guests.",
-    "record_semantics": "ARM64 emulation with real package installation and systemd. The update used synthetic authorization, a test publisher, a simulated disconnected drive and stand-in services. No live SSH, physical cable, online Filen, Tailscale, public website or abrupt power loss test.",
-    "attempt_budget_state": "One test setup correction each for the release output directory and missing Home samples. Earlier limits preserved. No live actions.",
+    "next_action": "Test the normal Link sign-in and status refresh on a spare setup before wider release. Keep the working installation and recovery files intact.",
+    "suggested_owner_prompt": "Test the regular Link installation window and status refresh with a disposable target. Leave the working Pi unchanged.",
+    "pi_modified": true,
+    "pi_activity": "The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices. The paired connection could not display recent Guardian results, although the Pi itself reported success.",
+    "record_semantics": "One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release. The previous lab counts and independent findings apply to the recorded source. No new application suite, external review or publication ran during this operation.",
+    "attempt_budget_state": "The first tool check stopped before changes. One approved replacement passed with two fresh idle readings. The first Link handoff stopped before delivery. One approved replacement completed the signed installation. No automatic replay.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12073,6 +12088,27 @@
           "evidence_class": "local focused static check",
           "sha256": "370b8cc1496ba342d28e7dc9ae496dbc47dd3f1823c4e3a072f2e7065ae748a8"
         }
+      ]
+    },
+    "dev15_physical_check": {
+      "evidence": "Dated supervised verification. No continuous device monitoring.",
+      "source": "f967e9abe971c4be87687734e03faff1242a8415",
+      "confirmed_at": "2026-12-28T23:25:36Z",
+      "direct_checked_at": "2026-12-28T23:30:07Z",
+      "paired_checked_at": "2026-12-28T23:30:38Z",
+      "upgrade": "dev10 to dev15",
+      "tools": "Link dev15, updater dev15.1",
+      "result": "The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices.",
+      "observation": "Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept.",
+      "correction": "After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive.",
+      "display": "The paired connection could not display recent Guardian results, although the Pi itself reported success.",
+      "limits": "One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release.",
+      "prior_lab": "development.dev15_upgrade_lab",
+      "checks": [
+        "Compare the signed package inventory and confirmation receipt",
+        "Check the paired service summary and compare the Guardian result with the Pi",
+        "python3 -B tools/render_project_status.py --check",
+        "git diff --check"
       ]
     }
   },

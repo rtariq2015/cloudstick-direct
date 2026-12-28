@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Test the normal Link sign-in and status refresh on a spare setup before wider release. Keep the working installation and recovery files intact. The paired connection could not display recent Guardian results, although the Pi itself reported success. One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release.
+
 ## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

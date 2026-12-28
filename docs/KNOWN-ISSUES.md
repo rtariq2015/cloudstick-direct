@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use. The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release.
+
 ## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
 
 [Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

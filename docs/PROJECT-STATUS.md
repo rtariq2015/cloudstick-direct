@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T22:56:42Z (UTC). **Milestone:** CloudStick 42.16 dev15 upgrade and recovery.
-**Overall status:** The local dev10 to dev15 upgrade, recovery to dev10 and fresh dev15 installation passed on disposable virtual Pis. Both installations survived a guest restart. No physical Pi was changed.
+**Updated:** 2026-12-28T23:38:16Z (UTC). **Milestone:** CloudStick 42.16 dev15 in-place update.
+**Overall status:** The working Pi upgraded from dev10 to dev15. The laptop runs Link dev15 and the Pi updater is dev15.1. The signed update was confirmed on both devices.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `f967e9abe971c4be87687734e03faff1242a8415` — Local tested source before reporting. It is ahead of the last observed draft. |
+| Latest verified project commit | `1fde6c8239e5947e7a20b0df02fb37ce7eee91fc` — Local reporting head verified before this report. The application source was unchanged from the previous lab report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Local verification complete. No active deployment. |
-| Completed tasks | Updated the Pi updater and Link to check the same software and recovery files. Kept the original installation record valid across upgrades. Added a build check and a backup queue check before recovery can report success. |
-| Remaining tasks | Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.; Review static findings and redistribution rights. Test real USB ejection and backup read-back separately. |
-| Source reconciliation | No deployed identity or current health inferred. |
-| Automated test results | Selected Python tests: 685 passed / 0 skipped; Property tests: 15 passed / 1 skipped; Offline browser widths: 2 passed / 0 skipped |
+| Active tasks | Physical update complete. The paired connection could not display recent Guardian results, although the Pi itself reported success. |
+| Completed tasks | Verified all 47 Link files, preserved pairing and rollback copies, and checked the Pi services after installation. Guardian and its status collector passed. The backup queue was empty at the time of the check. Four outdated laptop shortcuts were removed from the menu with recovery copies kept.; After an incorrect desktop version comparison, each expected version was read separately from the verified packages. The signed installation verified the desktop package. The auxiliary desktop comparison used a wrong prefix and was inconclusive. |
+| Remaining tasks | Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.; The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. |
+| Source reconciliation | The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred. |
+| Automated test results | Previous lab · Selected Python tests: 685 passed / 0 skipped; Previous lab · Property tests: 15 passed / 1 skipped; Previous lab · Offline browser widths: 2 passed / 0 skipped; Isolated drive and queue checks: 19 passed / 0 skipped; Local terminal simulations: 2 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance.; Keep older packages and recovery copies until release acceptance. Resolve unknown results before repeating an install. |
-| Raspberry Pi modified? | **No** — All changes and checks were local or inside disposable guests. |
-| Required owner approvals | Local fixes and virtual testing were requested. Physical testing, installation, publication and merge remain separate. |
-| Exact recommended next action | Review the exact local package set and recovery path. Before any real installation, verify the intended starting version and test on a spare physical card with disposable files. |
-| Suggested owner prompt | Review the saved dev15 updater changes and prepare a spare-card test plan. Leave the working Pi alone. |
-| Attempt budgets | One test setup correction each for the release output directory and missing Home samples. Earlier limits preserved. No live actions. |
+| Outstanding defects and blockers | Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use.; The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. |
+| Raspberry Pi modified? | **Yes** |
+| Required owner approvals | The owner approved one private offline signature, supervised logins, tool and application updates, and a read-only status check. The installer required separate confirmation on the laptop. No publication or merge. |
+| Exact recommended next action | Test the normal Link sign-in and status refresh on a spare setup before wider release. Keep the working installation and recovery files intact. |
+| Suggested owner prompt | Test the regular Link installation window and status refresh with a disposable target. Leave the working Pi unchanged. |
+| Attempt budgets | The first tool check stopped before changes. One approved replacement passed with two fresh idle readings. The first Link handoff stopped before delivery. One approved replacement completed the signed installation. No automatic replay. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Application source `f967e9abe971c4be87687734e03faff1242a8415`. The paired connection could not display recent Guardian results, although the Pi itself reported success. One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release. The previous lab counts and independent findings apply to the recorded source. No new application suite, external review or publication ran during this operation.
 
 ## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
 
