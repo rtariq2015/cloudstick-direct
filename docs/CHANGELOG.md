@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending. No physical Pi access, installation on hardware, live account access, cloud upload, reboot or software release.
+
 ## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
 
 [Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Preview 42.16 dev10 passed the virtual Pi upgrade, rollback and restart tests without formatting. Diagnostics now show backup conflicts and safe-eject waits. Setup detected incomplete installations and conflicting startup rules. All device testing used a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.

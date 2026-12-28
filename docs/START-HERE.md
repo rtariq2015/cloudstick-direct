@@ -6,7 +6,7 @@
 
 **Keep your card and recovery copies.** To see your backup progress, open **CloudStick Home → Backup details** on the Pi. To check a paired Pi from your laptop, open **Applications → CloudStick Link → Check now**.
 
-The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6 through dev9**. The [dev10 test](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) ran on a virtual Pi with a separate upgrade to the updater first. Installing just the two apps by hand can leave older files in place. Keep your current installation and original files.
+The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6 through dev9**. The [dev10 review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) covered the update process offline. The matching updater must be verified and installed first. Wait for the supervised test before upgrading. Keep your working card and original files.
 
 ## What to download
 

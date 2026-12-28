@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · Dev10 is ready for a supervised spare-card trial. Keep the working card and original recovery copies. Verify the installed starting versions and the separate updater package before changing anything. Physical USB and real Filen results remain unknown. Use one writer per backup folder. An earlier unresolved upload can need manual checking and can hold up an update.
+
 ## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Skip dev6 through dev9. Dev10 needs the matching updater first. Full independent review and physical verification are pending. Keep the working card and original files. Manual downgrades can leave older readers unable to display new history entries.

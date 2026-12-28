@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · Prepare a supervised spare-card trial of dev10. Verify the starting installation, the separate updater and recovery copies before requesting any live changes. Keep the working card intact.
+
+Suggested request — Prepare the supervised spare-card test plan for Preview 42.16 dev10, including recovery and backup checks. Leave the working Pi unchanged.
+
 ## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
 
 [Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Run the full independent security and data integrity review of dev10 before physical testing. Keep the working Pi unchanged.
