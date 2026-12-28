@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available. Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed.
+
 ## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
 
 [Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The public test website required a password on both devices and again after the setup connection closed. The Pi restarted once. The website address and the matching Guardian setting were saved after backup. The website restarted and the temporary delay was removed. No formatting or file transfer was requested. The owner enabled persistent public access to the password-protected test website.

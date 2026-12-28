@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T13:28:54Z (UTC). **Milestone:** Preview 42.16 dev4 website startup.
-**Overall status:** The public test website required a password on both devices and again after the setup connection closed.
+**Updated:** 2026-12-28T13:55:34Z (UTC). **Milestone:** Preview 42.16 website setup.
+**Overall status:** Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `fa5a70958826ac2f0299841e9afe9fb93ae995ea` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `39e2aead77dbc4e5173b40fe76f26fa1368efb6b` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Public sign-in protection was verified. A signed-in download remains untested. |
-| Completed tasks | Checked the backup queue before one normal restart; Verified the new boot and disconnected USB controller; Confirmed that Link reported monitoring again after a temporary alert; Checked the laptop confirmation button with synthetic data in an isolated display; Used the confirmation button on the laptop; Retained the previous website settings and verified the new local address; Confirmed the first public route was removed after its test failed; Reviewed the prior attempt and original backups before enabling the website through Tailscale; Confirmed public HTTPS required authentication and the maintenance service stayed private; Checked service health through Link after closing the session |
-| Remaining tasks | Verify a signed-in download of a test file; Review the installer’s short check before another public setup; Review the new combined image separately |
-| Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
-| Automated test results | Isolated startup scenarios: 13 passed / 0 skipped; Local server checks using synthetic sign-in and data: 6 passed / 0 skipped; Modified copies rejected in isolation: 6 passed / 0 skipped; Temporary wait cleanup simulations: 3 passed / 0 skipped; Simulated backup waits and timeout: 4 passed / 0 skipped; Laptop publication button, refusal, expiry and close simulations: 4 passed / 0 skipped; Invalid confirmation events or addresses rejected: 7 passed / 0 skipped; Simulated terminal and publication dialog together: 1 passed / 0 skipped; Simulated recovery and rollback outcomes: 10 passed / 0 skipped; Altered backup, marker and website files rejected locally: 6 passed / 0 skipped; Simulated ten-minute address delay: 1 passed / 0 skipped; Laptop verification signal in a simulated session: 1 passed / 0 skipped; Read-only Link requests after publication: 4 passed / 0 skipped; Public HTTPS sign-in challenges on three paths from the Pi and laptop, including a laptop recheck after disconnect: 9 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (fa5a709): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified. |
-| Raspberry Pi modified? | **Yes** |
-| Required owner approvals | The owner approved one reboot after safety checks and the follow-up session; The owner approved each further connection separately, including one supervised recovery; Each new login and any further public changes require a new owner decision |
-| Exact recommended next action | Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive. |
-| Suggested owner prompt | Help me verify a signed-in download using a test file without sharing my password. |
-| Attempt budgets | All authorized connections are closed. The owner approved the recovery separately. Earlier attempts remain recorded and no retry is authorized. |
+| Active tasks | The local packages passed offline testing. Independent review and a supervised internet test remain. |
+| Completed tasks | Added an optional Public website action beside Tailscale in Accounts; Added automatic readiness checks, a progress display and a separate Publish website confirmation; Verified the package files and ran the installer and setup tests on an isolated ARM64 guest |
+| Remaining tasks | Independently review the new packages and card files; With separate approval, verify a new Pi address, Funnel permission and a signed-in test download on spare hardware |
+| Source reconciliation | The checksums below identify local dev5 test packages. Neither checkout identifies a dev5 installation on a physical Pi. |
+| Automated test results | Laptop installer and website tests: 114 passed / 0 skipped; Laptop GTK setup tests on a compact display: 24 passed / 0 skipped; Laptop Manager account tests: 37 passed / 0 skipped; ARM64 guest website and address tests: 34 passed / 0 skipped; ARM64 guest setup and consent tests: 7 passed / 0 skipped; Offline browser viewport checks: 2 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (earlier dev4 only) (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (earlier dev4 only) (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (39e2aea): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test. |
+| Raspberry Pi modified? | **No** — Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed. |
+| Required owner approvals | The owner authorized the installer change and offline virtual testing. Physical installation and public exposure require separate approval. |
+| Exact recommended next action | Review the dev5 installer and desktop packages together before testing publication on a spare Pi. |
+| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.16 dev5 website setup. |
+| Attempt budgets | One ARM guest run passed. The first desktop test environment lacked a helper module, which the original kit supplied. Browser checks used the existing shared runtime. Prior live attempt records remain unchanged. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,22 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 website setup
+
+2026-12-28T13:55:34Z · [Previous setup check](#preview-4216-dev4-website-startup) · [Dated evidence](PROJECT-STATUS.json)
+
+**Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.**
+
+The installer checks immediately and allows up to 30 seconds for the local website to start after a restart. It allows about ten minutes for the public address and secure connection. It checks for the CloudStick password prompt on three paths. If the check fails, it only attempts to remove the new matching route. If it cannot confirm removal, it warns the owner. Reopening an existing website checks the link without republishing it.
+
+The isolated virtual Pi installed the helper and desktop packages on a 42.15 test image. Python unittest covered slow startup, a simulated ten-minute address delay, failed verification, preserving other routes, different Pi names and the choice to keep access private. The desktop test also used the copy button. The guest reported graphics and session bus warnings on the headless display, and both interface tests completed. The original browser test path had no executable. The existing shared Chromium installation passed both offline browser sizes.
+
+For a new Pi with this build, select **Tailscale remote access** during setup. In **Accounts**, choose **Public website → Set up website**. Sign in on your phone if asked. Check the address before choosing **Publish website**. Approve Funnel in Tailscale if prompted. Once the password check passes, use **Copy link** or **Open website** and sign in with the website username and password from **Storage & login**. Use only test files. Choose **Keep private** to skip public access.
+
+See [Tailscale’s guidance on public address timing](https://tailscale.com/docs/features/tailscale-funnel).
+
+Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review.
 
 ## Preview 42.16 dev4 website startup
 
@@ -1066,7 +1082,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive. See [next steps](NEXT-STEPS.md).
+Review the dev5 installer and desktop packages together before testing publication on a spare Pi. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

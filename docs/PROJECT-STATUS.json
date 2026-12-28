@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T13:28:54Z",
+  "updated_at": "2026-12-28T13:55:34Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 website startup",
-    "overall_status": "The public test website required a password on both devices and again after the setup connection closed.",
+    "milestone": "Preview 42.16 website setup",
+    "overall_status": "Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.",
     "source_version": {
-      "git_sha": "fa5a70958826ac2f0299841e9afe9fb93ae995ea",
+      "git_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy.",
+      "deployed_equivalence": "The checksums below identify local dev5 test packages. Neither checkout identifies a dev5 installation on a physical Pi.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T13:20:36Z",
+        "verified_at": "2026-12-28T13:50:52Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,25 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "fa5a70958826ac2f0299841e9afe9fb93ae995ea",
-        "verified_at": "2026-12-28T13:20:36Z",
+        "verified_head_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
+        "verified_at": "2026-12-28T13:50:52Z",
         "scope": "Documentation only. Head checked before the website report."
       }
     ],
     "active_tasks": [
-      "Public sign-in protection was verified. A signed-in download remains untested."
+      "The local packages passed offline testing. Independent review and a supervised internet test remain."
     ],
     "completed_work": [
-      "Checked the backup queue before one normal restart",
-      "Verified the new boot and disconnected USB controller",
-      "Confirmed that Link reported monitoring again after a temporary alert",
-      "Checked the laptop confirmation button with synthetic data in an isolated display",
-      "Used the confirmation button on the laptop",
-      "Retained the previous website settings and verified the new local address",
-      "Confirmed the first public route was removed after its test failed",
-      "Reviewed the prior attempt and original backups before enabling the website through Tailscale",
-      "Confirmed public HTTPS required authentication and the maintenance service stayed private",
-      "Checked service health through Link after closing the session"
+      "Added an optional Public website action beside Tailscale in Accounts",
+      "Added automatic readiness checks, a progress display and a separate Publish website confirmation",
+      "Verified the package files and ran the installer and setup tests on an isolated ARM64 guest"
     ],
     "component_status": [
       {
@@ -132,9 +125,8 @@
       }
     ],
     "remaining_work": [
-      "Verify a signed-in download of a test file",
-      "Review the installer’s short check before another public setup",
-      "Review the new combined image separately"
+      "Independently review the new packages and card files",
+      "With separate approval, verify a new Pi address, Funnel permission and a signed-in test download on spare hardware"
     ],
     "new_audit_findings": [
       {
@@ -172,100 +164,44 @@
     },
     "automated_tests": [
       {
-        "scope": "Isolated startup scenarios",
-        "passed": 13,
-        "total": 13,
+        "scope": "Laptop installer and website tests",
+        "passed": 114,
+        "total": 114,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Local server checks using synthetic sign-in and data",
-        "passed": 6,
-        "total": 6,
+        "scope": "Laptop GTK setup tests on a compact display",
+        "passed": 24,
+        "total": 24,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Modified copies rejected in isolation",
-        "passed": 6,
-        "total": 6,
+        "scope": "Laptop Manager account tests",
+        "passed": 37,
+        "total": 37,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Temporary wait cleanup simulations",
-        "passed": 3,
-        "total": 3,
+        "scope": "ARM64 guest website and address tests",
+        "passed": 34,
+        "total": 34,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Simulated backup waits and timeout",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Laptop publication button, refusal, expiry and close simulations",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Invalid confirmation events or addresses rejected",
+        "scope": "ARM64 guest setup and consent tests",
         "passed": 7,
         "total": 7,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Simulated terminal and publication dialog together",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Simulated recovery and rollback outcomes",
-        "passed": 10,
-        "total": 10,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Altered backup, marker and website files rejected locally",
-        "passed": 6,
-        "total": 6,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Simulated ten-minute address delay",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Laptop verification signal in a simulated session",
-        "passed": 1,
-        "total": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Read-only Link requests after publication",
-        "passed": 4,
-        "total": 4,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Public HTTPS sign-in challenges on three paths from the Pi and laptop, including a laptop recheck after disconnect",
-        "passed": 9,
-        "total": 9,
+        "scope": "Offline browser viewport checks",
+        "passed": 2,
+        "total": 2,
         "skipped": 0,
         "failed": 0
       }
@@ -873,12 +809,12 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent review of Pi package",
+        "reviewer": "Independent review of Pi package (earlier dev4 only)",
         "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
         "result": "No material regression. Supervised testing only. No release approval."
       },
       {
-        "reviewer": "Independent review of Link package",
+        "reviewer": "Independent review of Link package (earlier dev4 only)",
         "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
         "result": "No material regression. Supervised testing only. No release approval."
       },
@@ -889,7 +825,7 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "fa5a70958826ac2f0299841e9afe9fb93ae995ea",
+        "reviewed_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
@@ -902,19 +838,17 @@
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
       "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
-      "The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified."
+      "The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test."
     ],
     "required_owner_approvals": [
-      "The owner approved one reboot after safety checks and the follow-up session",
-      "The owner approved each further connection separately, including one supervised recovery",
-      "Each new login and any further public changes require a new owner decision"
+      "The owner authorized the installer change and offline virtual testing. Physical installation and public exposure require separate approval."
     ],
-    "next_action": "Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.",
-    "suggested_owner_prompt": "Help me verify a signed-in download using a test file without sharing my password.",
-    "pi_modified": true,
-    "pi_activity": "The Pi restarted once. The website address and the matching Guardian setting were saved after backup. The website restarted and the temporary delay was removed. No formatting or file transfer was requested. The owner enabled persistent public access to the password-protected test website.",
-    "record_semantics": "The service checks are dated observations. This session did not use a website password, test an authenticated public download, verify a new cloud upload, or qualify a release. The temporary laptop window is separate from the released app.",
-    "attempt_budget_state": "All authorized connections are closed. The owner approved the recovery separately. Earlier attempts remain recorded and no retry is authorized.",
+    "next_action": "Review the dev5 installer and desktop packages together before testing publication on a spare Pi.",
+    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.16 dev5 website setup.",
+    "pi_modified": false,
+    "pi_activity": "Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed.",
+    "record_semantics": "Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review.",
+    "attempt_budget_state": "One ARM guest run passed. The first desktop test environment lacked a helper module, which the original kit supplied. Browser checks used the existing shared runtime. Prior live attempt records remain unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -3216,6 +3150,146 @@
         "record_semantics": "Local tests used the original card and installer packages. They covered a busy queue, failed recovery, altered files, a sample sign-in and download, and removal of a temporary startup delay. These simulations cannot establish live USB recovery or public access. The laptop records connection error categories without saving raw terminal output. No application release or merge took place. The startup tests exercised both a skipped restart and blocked restarts. No live restart was requested by the checks.",
         "next_action": "Keep the USB data cable unplugged and the Pi powered. Decide whether to restart the Pi normally before another supervised setup check.",
         "updated_at": "2026-12-28T12:47:24Z"
+      },
+      "at_dev4_website_startup": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "fa5a70958826ac2f0299841e9afe9fb93ae995ea",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Independent guide review",
+            "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+            "result": "Earlier guide diff only. No new independent review of this status update."
+          }
+        ],
+        "overall_status": "The public test website required a password on both devices and again after the setup connection closed.",
+        "attempt_budget_state": "All authorized connections are closed. The owner approved the recovery separately. Earlier attempts remain recorded and no retry is authorized.",
+        "automated_tests": [
+          {
+            "scope": "Isolated startup scenarios",
+            "passed": 13,
+            "total": 13,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Local server checks using synthetic sign-in and data",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Modified copies rejected in isolation",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Temporary wait cleanup simulations",
+            "passed": 3,
+            "total": 3,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simulated backup waits and timeout",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Laptop publication button, refusal, expiry and close simulations",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Invalid confirmation events or addresses rejected",
+            "passed": 7,
+            "total": 7,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simulated terminal and publication dialog together",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simulated recovery and rollback outcomes",
+            "passed": 10,
+            "total": 10,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Altered backup, marker and website files rejected locally",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Simulated ten-minute address delay",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Laptop verification signal in a simulated session",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Read-only Link requests after publication",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Public HTTPS sign-in challenges on three paths from the Pi and laptop, including a laptop recheck after disconnect",
+            "passed": 9,
+            "total": 9,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified."
+        ],
+        "record_semantics": "The service checks are dated observations. This session did not use a website password, test an authenticated public download, verify a new cloud upload, or qualify a release. The temporary laptop window is separate from the released app.",
+        "next_action": "Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.",
+        "updated_at": "2026-12-28T13:28:54Z"
       }
     },
     "live_website_deployment": {
@@ -7620,6 +7694,43 @@
       "evidence_class": "Supervised test and separate offline checks. No live status implied.",
       "detail": "A normal restart cleared the stuck USB connection. The first website check ended after about 85 seconds while the backup was still checking files. The local website required a password. The Pi reported no existing public route. Link briefly reported a source issue and then returned to monitoring. The cause of that temporary alert is unknown. A later check verified the idle backup queue and connected services. The installer did not receive the exact typed confirmation. The temporary website startup delay was removed. The website remained private at that check. A temporary laptop window used the installer’s existing confirmation protocol in isolated testing. Its Publish button required a separate action. Cancel, expiry and close all declined the sample request.\n\nThe owner used the button. The installer saved the previous settings, changed the website and Guardian address, and restarted the website. The local password prompt passed. Three public checks failed within about 11 seconds. The installer removed the route. The exact cause is unknown. Tailscale says a new public address can take up to ten minutes to appear.\n\nWith separate approval and a new click, the recovery checked the existing attempt record, retained backups, installed files, empty routes and disconnected drive. It kept the saved address and previous attempt record intact. A supervised Tailscale Funnel exposed only the protected website. The Pi verified the public password prompt after about seven seconds and the laptop after about sixteen. Each checked three paths without credentials. All three checks passed again from the laptop after the connection closed. The maintenance service stayed private.\n\nThe longer wait was used in a one-time recovery. The distributed installer still uses its original timing. Local tests covered the saved address, a ten-minute simulated delay, cancellation, timeout, an unrelated route and removal after failed verification.",
       "limits": "The service checks are dated observations. This session did not use a website password, test an authenticated public download, verify a new cloud upload, or qualify a release. The temporary laptop window is separate from the released app."
+    },
+    "website_setup_dev5": {
+      "reported_at": "2026-12-28T13:55:34Z",
+      "packages": {
+        "cloudstick-first-setup_0.7.0~rc42.16~dev5_arm64.deb": "05b8566b91152bb7a7a0b95f8ff6030cb055d5aa343e16bc1fa0eb853ad39c16",
+        "cloudstick-installer_0.7.1~rc42.16~dev5_all.deb": "a256522d321fe02d560ca0d708db12e2af4dd99eae17c5dd8c76b9979755905b"
+      },
+      "observations": [
+        {
+          "observed_at": "2026-12-28T13:47:49Z",
+          "evidence_class": "Offline unittest run",
+          "observation": "Laptop installer and website tests passed (114)."
+        },
+        {
+          "observed_at": "2026-12-28T13:53:19Z",
+          "evidence_class": "Offline unittest run",
+          "observation": "Laptop GTK setup tests on a compact display passed (24)."
+        },
+        {
+          "observed_at": "2026-12-28T13:54:06Z",
+          "evidence_class": "Offline unittest run",
+          "observation": "Laptop Manager account tests passed (37)."
+        },
+        {
+          "observed_at": "2026-12-28T13:52:47Z",
+          "evidence_class": "Offline ARM64 QEMU guest",
+          "observation": "Both development packages installed and their files matched the expected checksums before and after 41 tests. The guest powered off."
+        },
+        {
+          "observed_at": "2026-12-28T13:50:20Z",
+          "evidence_class": "Offline browser and tooling",
+          "observation": "Both browser sizes passed. The tooling suite passed 15 tests with 17 subtests. One unrelated native control was skipped."
+        }
+      ],
+      "evidence_class": "Offline ARM64 guest and isolated laptop tests. No live status implied.",
+      "detail": "The installer checks immediately and allows up to 30 seconds for the local website to start after a restart. It allows about ten minutes for the public address and secure connection. It checks for the CloudStick password prompt on three paths. If the check fails, it only attempts to remove the new matching route. If it cannot confirm removal, it warns the owner. Reopening an existing website checks the link without republishing it.\n\nThe isolated virtual Pi installed the helper and desktop packages on a 42.15 test image. Python unittest covered slow startup, a simulated ten-minute address delay, failed verification, preserving other routes, different Pi names and the choice to keep access private. The desktop test also used the copy button. The guest reported graphics and session bus warnings on the headless display, and both interface tests completed. The original browser test path had no executable. The existing shared Chromium installation passed both offline browser sizes.",
+      "limits": "Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review."
     }
   },
   "operational_health": {

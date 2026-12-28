@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-website-setup) · The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test.
+
 ## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified.

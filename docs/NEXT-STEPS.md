@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Review the dev5 installer and desktop packages together before testing publication on a spare Pi.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev5 website setup.
+
 ## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
 
 [Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.
