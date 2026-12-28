@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T20:28:44Z (UTC). **Milestone:** Preview 42.16 dev13 readiness prerequisites.
-**Overall status:** The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met.
+**Updated:** 2026-12-28T20:48:41Z (UTC). **Milestone:** Preview 42.16 dev13 updater setup.
+**Overall status:** Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `722830cc644531eda12af082449581cdc6964f3a` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `3837ca5dca63de0fa79a7dc5139f01e923983622` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Readiness assessment complete. Hardware acceptance outstanding. |
-| Completed tasks | Dev13 identifies the new updater and CloudStick Link. The application packages remain at the reviewed dev10 versions. The installer and desktop declare the same dependencies as the supported starting versions. The private updater and Link have separate requirements.; Checked declared dependencies. The archived 42.15 startup package list omits the separate updater. |
-| Remaining tasks | Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.; Obtain separate approvals for trust setup, signing and hardware testing. |
-| Source reconciliation | The local dev13 packages are identified by checksums. Hardware details remain private. No deployed Git revision is inferred. |
-| Automated test results | Package dependency comparison: 4 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent security review (21d0a10): No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory.; Independent data integrity review (21d0a10): No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (722830c): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Private delivery requires a matching installed baseline, trusted public keys, a signed file and working recovery services. Check free space, backup activity, USB state and the last update revision before use.; A production signature, device verification and first-use provisioning remain necessary. Confirm both recovery services are installed, enabled and loaded even when scheduled updates are off. Preserve the existing update schedule.; The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.; Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
-| Raspberry Pi modified? | **No** — The one approved read-only check finished. The execution receipt records no installation, restart, configuration change, formatting or cloud test. Device findings remain private. |
-| Required owner approvals | One supervised read-only check completed. Provisioning, signing and installation each require separate approval. |
-| Exact recommended next action | Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place. |
-| Suggested owner prompt | Prepare an in-place setup plan for the updater and Link without changing either device. |
-| Attempt budgets | One local package comparison and one authorized read-only check. No deployment attempt. |
+| Active tasks | Signed release preparation requires separate approval. |
+| Completed tasks | Dev13 adds the updater and Link. The reviewed application packages remain at dev10. The Pi updater can check the latest GitHub release on a schedule. Manual delivery uses a signed file in CloudStick Link and requires a separate installation decision on the Pi. |
+| Remaining tasks | Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.; Obtain separate approvals before adding release trust, signing, publishing or updating the application. |
+| Source reconciliation | The local dev13 packages are identified by checksums. No deployed Git revision inferred. |
+| Automated test results | Offline setup checks: 12 passed / 0 skipped; Packaged screen checks: 3 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent security review (21d0a10): No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory.; Independent data integrity review (21d0a10): No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory.; Isolated first-use inspection (7b8185f): Checked the package hooks and the separate recovery registration required when scheduled updates are off. No hardware claim.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (3837ca5): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Neither delivery method has a verified release available. Both require trusted publisher keys and signed packages. The GitHub release list contained previews only at the recorded check.; The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.; Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.; Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
+| Raspberry Pi modified? | **Yes** |
+| Required owner approvals | Tools and recovery registration approved. Signing, release publication and application installation are separate. |
+| Exact recommended next action | Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved. |
+| Suggested owner prompt | Prepare a signing and verification plan for GitHub and manual delivery. Do not publish or install an update. |
+| Attempt budgets | One supervised setup authorization. No application update. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev13 updater setup
+
+2026-12-28T20:48:41Z · [Prior independent review](#preview-4216-dev13-independent-review) · [Dated evidence](PROJECT-STATUS.json)
+
+**Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available.**
+
+Dev13 adds the updater and Link. The reviewed application packages remain at dev10. The Pi updater can check the latest GitHub release on a schedule. Manual delivery uses a signed file in CloudStick Link and requires a separate installation decision on the Pi.
+
+The owner authorized tool setup only. The change record is private. No application release was installed or published.
+
+Neither delivery method has a verified release available. Both require trusted publisher keys and signed packages. The GitHub release list contained previews only at the recorded check.
+
+The local counts cover isolated checks of the setup procedure and packaged screens. They do not establish a real update, a successful reboot recovery, an upload or a working release channel.
 
 ## Preview 42.16 dev13 readiness prerequisites
 
@@ -1451,7 +1465,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place. See [next steps](NEXT-STEPS.md).
+Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

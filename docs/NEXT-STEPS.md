@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
+
+[Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.
+
+Suggested request — Prepare a signing and verification plan for GitHub and manual delivery. Do not publish or install an update.
+
 ## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
 
 [Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.

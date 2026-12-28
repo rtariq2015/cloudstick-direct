@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T20:28:44Z",
+  "updated_at": "2026-12-28T20:48:41Z",
   "development": {
-    "milestone": "Preview 42.16 dev13 readiness prerequisites",
-    "overall_status": "The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met.",
+    "milestone": "Preview 42.16 dev13 updater setup",
+    "overall_status": "Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available.",
     "source_version": {
-      "git_sha": "722830cc644531eda12af082449581cdc6964f3a",
+      "git_sha": "3837ca5dca63de0fa79a7dc5139f01e923983622",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "The local dev13 packages are identified by checksums. Hardware details remain private. No deployed Git revision is inferred.",
+      "deployed_equivalence": "The local dev13 packages are identified by checksums. No deployed Git revision inferred.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T20:25:19Z",
+        "verified_at": "2026-12-28T20:45:46Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,17 +34,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "722830cc644531eda12af082449581cdc6964f3a",
-        "verified_at": "2026-12-28T20:25:19Z",
+        "verified_head_sha": "3837ca5dca63de0fa79a7dc5139f01e923983622",
+        "verified_at": "2026-12-28T20:45:46Z",
         "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Readiness assessment complete. Hardware acceptance outstanding."
+      "Signed release preparation requires separate approval."
     ],
     "completed_work": [
-      "Dev13 identifies the new updater and CloudStick Link. The application packages remain at the reviewed dev10 versions. The installer and desktop declare the same dependencies as the supported starting versions. The private updater and Link have separate requirements.",
-      "Checked declared dependencies. The archived 42.15 startup package list omits the separate updater."
+      "Dev13 adds the updater and Link. The reviewed application packages remain at dev10. The Pi updater can check the latest GitHub release on a schedule. Manual delivery uses a signed file in CloudStick Link and requires a separate installation decision on the Pi."
     ],
     "component_status": [
       {
@@ -124,8 +123,8 @@
       }
     ],
     "remaining_work": [
-      "Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.",
-      "Obtain separate approvals for trust setup, signing and hardware testing."
+      "Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.",
+      "Obtain separate approvals before adding release trust, signing, publishing or updating the application."
     ],
     "new_audit_findings": [
       {
@@ -163,9 +162,16 @@
     },
     "automated_tests": [
       {
-        "scope": "Package dependency comparison",
-        "passed": 4,
-        "total": 4,
+        "scope": "Offline setup checks",
+        "passed": 12,
+        "total": 12,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Packaged screen checks",
+        "passed": 3,
+        "total": 3,
         "skipped": 0,
         "failed": 0
       }
@@ -783,19 +789,23 @@
         "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory."
       },
       {
+        "reviewer": "Isolated first-use inspection",
+        "reviewed_sha": "7b8185f96327d91fd583d222fc1fdc01969a95292d6f91306aec6c0604829b29",
+        "result": "Checked the package hooks and the separate recovery registration required when scheduled updates are off. No hardware claim."
+      },
+      {
         "reviewer": "Manager draft",
         "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "722830cc644531eda12af082449581cdc6964f3a",
+        "reviewed_sha": "3837ca5dca63de0fa79a7dc5139f01e923983622",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Private delivery requires a matching installed baseline, trusted public keys, a signed file and working recovery services. Check free space, backup activity, USB state and the last update revision before use.",
-      "A production signature, device verification and first-use provisioning remain necessary. Confirm both recovery services are installed, enabled and loaded even when scheduled updates are off. Preserve the existing update schedule.",
+      "Neither delivery method has a verified release available. Both require trusted publisher keys and signed packages. The GitHub release list contained previews only at the recorded check.",
       "The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.",
       "Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.",
       "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
@@ -812,14 +822,14 @@
       "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "One supervised read-only check completed. Provisioning, signing and installation each require separate approval."
+      "Tools and recovery registration approved. Signing, release publication and application installation are separate."
     ],
-    "next_action": "Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.",
-    "suggested_owner_prompt": "Prepare an in-place setup plan for the updater and Link without changing either device.",
-    "pi_modified": false,
-    "pi_activity": "The one approved read-only check finished. The execution receipt records no installation, restart, configuration change, formatting or cloud test. Device findings remain private.",
-    "record_semantics": "The counts cover local package metadata only. They do not establish installed versions, hardware readiness, publisher trust or update success.",
-    "attempt_budget_state": "One local package comparison and one authorized read-only check. No deployment attempt.",
+    "next_action": "Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved.",
+    "suggested_owner_prompt": "Prepare a signing and verification plan for GitHub and manual delivery. Do not publish or install an update.",
+    "pi_modified": true,
+    "pi_activity": "The owner authorized tool setup only. The change record is private. No application release was installed or published.",
+    "record_semantics": "The local counts cover isolated checks of the setup procedure and packaged screens. They do not establish a real update, a successful reboot recovery, an upload or a working release channel.",
+    "attempt_budget_state": "One supervised setup authorization. No application update.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -5246,6 +5256,44 @@
         "record_semantics": "Local checks cover the prepared files and diagnostic tool. Paired status alone cannot establish installation readiness. No hardware acceptance or production signature is claimed.",
         "next_action": "Wait for a decision on the pending read-only login request. Check the installed files and recovery status only after explicit approval.",
         "updated_at": "2026-12-28T20:19:26Z"
+      },
+      "before_setup_4216_dev13": {
+        "reviews": [
+          {
+            "reviewer": "Independent security review",
+            "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+            "result": "No blocker identified in file validation, paired delivery, receipt handling or separate installation approval. SHA identifies the combined inventory."
+          },
+          {
+            "reviewer": "Independent data integrity review",
+            "reviewed_sha": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+            "result": "No blocker identified in recovery, retry limits, queue preservation or history. The older worker has a weaker readiness check after rollback. SHA identifies the combined inventory."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "722830cc644531eda12af082449581cdc6964f3a",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met.",
+        "attempt_budget_state": "One local package comparison and one authorized read-only check. No deployment attempt.",
+        "automated_tests": [
+          {
+            "scope": "Package dependency comparison",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "record_semantics": "The counts cover local package metadata only. They do not establish installed versions, hardware readiness, publisher trust or update success.",
+        "next_action": "Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.",
+        "updated_at": "2026-12-28T20:28:44Z"
       }
     },
     "live_website_deployment": {
@@ -11475,6 +11523,39 @@
         }
       ],
       "next_action": "Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place."
+    },
+    "setup_4216_dev13": {
+      "reported_at": "2026-12-28T20:48:41Z",
+      "inventory_sha256": "21d0a100fb78be9243a07028a34f78f20820aea2d92d49b5a5e4e2e9cda710ab",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T20:44:03Z",
+          "evidence_class": "Local offline checks",
+          "command": "Argument handling, syntax, package identity and simulated installation decisions",
+          "passed": 12,
+          "total": 12,
+          "units": "checks",
+          "limits": "The local counts cover isolated checks of the setup procedure and packaged screens. They do not establish a real update, a successful reboot recovery, an upload or a working release channel."
+        },
+        {
+          "observed_at": "2026-12-28T20:45:18Z",
+          "evidence_class": "Local offline checks",
+          "command": "Run Link and Pi review controls in an isolated desktop with synthetic input",
+          "passed": 3,
+          "total": 3,
+          "units": "checks",
+          "limits": "The local counts cover isolated checks of the setup procedure and packaged screens. They do not establish a real update, a successful reboot recovery, an upload or a working release channel."
+        },
+        {
+          "observed_at": "2026-12-28T20:44:51.226996+00:00",
+          "evidence_class": "GitHub release metadata",
+          "units": "published releases",
+          "count": 10,
+          "matching": 0,
+          "limits": "No matching delivery manifest at this observation. No assets downloaded."
+        }
+      ],
+      "next_action": "Plan trusted release signing and a supervised test of each delivery method. Leave the schedule unchanged until separately approved."
     }
   },
   "operational_health": {

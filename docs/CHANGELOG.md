@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
+
+[Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available. The owner authorized tool setup only. The change record is private. No application release was installed or published.
+
 ## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
 
 [Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met. The one approved read-only check finished. The execution receipt records no installation, restart, configuration change, formatting or cloud test. Device findings remain private.
