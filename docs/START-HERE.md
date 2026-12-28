@@ -6,7 +6,7 @@
 
 **Keep your card and recovery copies.** To see your backup progress, open **CloudStick Home → Backup details** on the Pi. To check a paired Pi from your laptop, open **Applications → CloudStick Link → Check now**.
 
-The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6**, **dev7** and **dev8**. The [dev9 test](PROJECT-STATUS.md#preview-4216-dev9-update-verification) ran on a virtual Pi. It needed a separate upgrade to the updater first. Keep your current installation and original files.
+The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6**, **dev7** and **dev8**. The [dev9 review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) found that Link can miss backup warnings. Check CloudStick Home on the Pi and confirm your file. Keep your working card and original files. Installing the two apps by hand can leave part of the old installation in place.
 
 ## What to download
 

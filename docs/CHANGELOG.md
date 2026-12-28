@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Both dev8 fixes passed the dev9 review. The new backup messages can be missing from diagnostic history. Two installation checks also need attention outside the standard update path. Keep dev9 in testing. No physical Pi access, installation, account access, upload, reboot or software release.
+
 ## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
 
 [Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Preview 42.16 dev9 passed the virtual Pi update, rollback and restart checks without formatting. The older updater declined the new package. A backup restart during the final check correctly prevented a false success message. All device testing ran on a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.

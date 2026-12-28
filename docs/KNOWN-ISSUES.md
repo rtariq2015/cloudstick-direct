@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · The Pi can show a Filen conflict or a wait for safe eject while diagnostic history still shows an older verified transfer. Check Home and confirm the file before relying on the backup. An installation outside the supported order can leave the old card files in place while the two application versions look current. Verify the installation record and the full kit before relying on a version match. Existing custom start rules can block the updater or recovery service even after registration succeeds. Check the effective startup configuration before migration. Preserve administrator settings.
+
 ## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Skip dev6 through dev8. Dev9 needs the matching updater installed first. Its full independent review and physical verification are pending. Keep your working card and original files.

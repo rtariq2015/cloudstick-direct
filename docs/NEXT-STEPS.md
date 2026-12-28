@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Fix the missing backup messages first. Add checks for incomplete manual installs and customized startup settings. Repeat the offline update, rollback and diagnostic checks before physical testing.
+
+Suggested request — Fix the three dev9 review findings and test the next preview on the virtual Pi, including the diagnostic history, installation checks and rollback. Leave the physical Pi unchanged.
+
 ## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
 
 [Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Run a full independent security and data integrity review of dev9 before physical testing. Keep the working Pi unchanged.
