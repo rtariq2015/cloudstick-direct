@@ -2,10 +2,10 @@
 
 CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your computer, browse a chosen folder on a password-protected website, and optionally back up the drive to Filen.
 
-[Start here](docs/START-HERE.md) · [Latest review](docs/PROJECT-STATUS.md#preview-4216-dev9-independent-review) · [Known issues](docs/KNOWN-ISSUES.md)
+[Start here](docs/START-HERE.md) · [Latest test](docs/PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · [Known issues](docs/KNOWN-ISSUES.md)
 
 > [!IMPORTANT]
-> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Keep Preview 42.16 dev9 in testing. Its diagnostic summary can miss a backup conflict. Check CloudStick Home on the Pi before relying on a backup.
+> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Preview 42.16 dev10 passed its virtual Pi checks. It still needs a full review and a supervised device test.
 
 ## Which version should I use?
 
@@ -13,7 +13,7 @@ CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your 
 | --- | --- |
 | Already using CloudStick | Keep the version that works. Open **CloudStick Home** on the Pi or **Applications → CloudStick Link** on your Linux laptop. |
 | Checking the previous trial | The last supervised app test used **42.15 setup with 42.16 dev4 desktop apps**. [See what changed](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update). |
-| Comparing test versions | Skip **dev6**, **dev7** and **dev8**. The [dev9 review](docs/PROJECT-STATUS.md#preview-4216-dev9-independent-review) explains why the updater must go first. Avoid installing the two app packages by hand. |
+| Comparing test versions | Skip **dev6 through dev9**. The [dev10 test](docs/PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) upgraded the updater first. Keep your working installation. |
 | Starting fresh | Wait for a matching release and [follow the spare-card guide](docs/START-HERE.md#what-to-download). Writing a card erases it. |
 
 ## What do you want to do?

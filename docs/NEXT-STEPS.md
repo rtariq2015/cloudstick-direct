@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
+
+[Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Run the full independent security and data integrity review of dev10 before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev10, including the separate updater, without changing the live Pi.
+
 ## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Fix the missing backup messages first. Add checks for incomplete manual installs and customized startup settings. Repeat the offline update, rollback and diagnostic checks before physical testing.

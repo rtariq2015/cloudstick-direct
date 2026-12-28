@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
+
+[Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Preview 42.16 dev10 passed the virtual Pi upgrade, rollback and restart tests without formatting. Diagnostics now show backup conflicts and safe-eject waits. Setup detected incomplete installations and conflicting startup rules. All device testing used a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.
+
 ## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Both dev8 fixes passed the dev9 review. The new backup messages can be missing from diagnostic history. Two installation checks also need attention outside the standard update path. Keep dev9 in testing. No physical Pi access, installation, account access, upload, reboot or software release.
