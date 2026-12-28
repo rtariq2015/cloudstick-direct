@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Skip dev6 through dev8. Dev9 needs the matching updater installed first. Its full independent review and physical verification are pending. Keep your working card and original files.
+
 ## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · High priority. A backup worker can exit or start retrying after the first running check. The updater can still report success before that worker has verified its queue. Medium priority. The 42.15 updater can accept a dev8 offer before the separate updater upgrade. After rollback it remembers the attempted revision and skips the same offer.

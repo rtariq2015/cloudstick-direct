@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Preview 42.16 dev9 passed the virtual Pi update, rollback and restart checks without formatting. The older updater declined the new package. A backup restart during the final check correctly prevented a false success message. All device testing ran on a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.
+
 ## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Hold Preview 42.16 dev8. The backup repair passed review. Two update problems remain, one with confirming backup startup and one with installing the updater in the right order. No physical Pi access, installation, account access, upload, reboot or software release.

@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Run a full independent security and data integrity review of dev9 before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev9, including the separate updater, without changing the live Pi.
+
 ## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Fix the two updater findings and repeat the offline virtual Pi upgrade, rollback and backup checks. Leave the working Pi unchanged.
