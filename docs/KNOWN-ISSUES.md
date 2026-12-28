@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued. The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade. Keep the original files and queue intact.
+
 ## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages. Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only.

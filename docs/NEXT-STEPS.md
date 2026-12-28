@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged.
+
+Suggested request — Fix the backup retry issue in dev7 and test it on the virtual Pi, including an edit before the previous upload is confirmed.
+
 ## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
 
 [Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Review the exact dev7 packages and the separate updater installation step before planning a supervised spare-device check. Keep the working card intact.

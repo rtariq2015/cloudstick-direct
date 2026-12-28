@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation. No changes to any device or account. No installation, reboot, live upload or public release.
+
 ## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
 
 [Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Preview 42.16 dev7 passed the in-place upgrade and automatic rollback tests on one virtual Pi card. Neither step required formatting. Offline testing only. No physical Pi, real USB drive, web service or cloud account was accessed or modified.
