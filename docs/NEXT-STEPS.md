@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Supervised update complete](PROJECT-STATUS.md#preview-4216-dev4-supervised-update) · Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. Use one Link window when changing versions. Keep both recovery packages.
+
+Suggested request — Check the updated pairing screens and explain any warnings before planning a wider rollout.
+
 ## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
 
 [Read the independent review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device.

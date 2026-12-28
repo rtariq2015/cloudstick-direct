@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Supervised update findings](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). A working pairing can coexist with an SSH identity mismatch. Confirm the public fingerprint on the Pi before proceeding. If Link shows no recent report, check the local reporting timer separately from Guardian. Verify the timer on the next approved startup test.
+
 ## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
 
 [Read the dev4 review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). After returning to 42.15, use one Link window to prevent overlapping saves. If Link abruptly stops while pairing, a private temporary copy can remain even after local removal. Use **Revoke** on the Pi to end access. Review cleanup of abandoned pairing files before wider use. The three dev3 findings passed their dev4 checks.

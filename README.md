@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** The [independent dev4 review](docs/PROJECT-STATUS.md#preview-4216-dev4-independent-review) supports a supervised update test from 42.15. Finish pending work before switching versions and use one Link window at a time. [See the recovery limits](docs/KNOWN-ISSUES.md).
+> **Keep your current SD card.** The [supervised dev4 update](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update) passed the installation and connection checks on both devices. Open CloudStick Link from Applications. Use one Link window at a time when changing versions. [Read the recovery limits](docs/KNOWN-ISSUES.md).
 
 ## Start here
 

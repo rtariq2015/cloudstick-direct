@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T03:04:56Z (UTC). **Milestone:** Preview 42.16 dev4 independent review.
-**Overall status:** The reviewer found no material regression in dev4. All three dev3 fixes passed the offline checks. A supervised update from 42.15 is reasonable with one Link window and a verified way back.
+**Updated:** 2026-12-28T03:53:16Z (UTC). **Milestone:** Preview 42.16 dev4 supervised update.
+**Overall status:** The Pi desktop app and CloudStick Link passed the supervised dev4 update. The existing SD card and laptop pairing stayed in place.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `53cbe6bc881e1b23bbe7ef5fd4fd3bdf71696a7a` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `8d8b984788a52a192bc7f88a7e825ff3ae070057` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Independent review and offline checks complete. No installation is in progress. |
-| Completed tasks | Verified two package checksums and 113 packaged files; Matched the earlier test and rollback records; Rechecked the three fixes offline and confirmed the two limits on recovery |
-| Remaining tasks | Prepare and separately authorize a supervised test with rollback; Address cleanup after an abrupt exit before a wider rollout |
-| Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Earlier run verified · Pi application on laptop: 85 passed / 0 skipped; Earlier run verified · Link on laptop: 43 passed / 0 skipped; Earlier run verified · Updater tests on laptop: 50 passed / 0 skipped; Earlier run verified · Same Pi tests repeated on ARM: 85 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (53cbe6b): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; Live delivery, real USB and account activity, and recovery across power loss remain unverified. |
-| Raspberry Pi modified? | **No** — Review and local fixtures only. No changes to the physical Pi, SD card or installed laptop app. |
-| Required owner approvals | Owner requested the independent review; Fixes, physical testing, software publication and merge remain separate decisions |
-| Exact recommended next action | Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device. |
-| Suggested owner prompt | Prepare the supervised dev4 update and rollback plan. Keep my current SD card and leave both devices unchanged. |
-| Attempt budgets | The first launch ended before code review because the temporary directory lacked a repository. The second completed in an isolated read-only repository. Both launch records are retained. |
+| Active tasks | Supervised installation and connection checks complete. No wider rollout in progress. |
+| Completed tasks | Verified the original Pi package and both recovery copies; Checked 113 installed files and launched Link from Applications; Confirmed two scheduled readings and read-only communication with the saved pairing |
+| Remaining tasks | Check the appearance of the reopened Pi window; Address abandoned temporary pairing files before wider distribution |
+| Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
+| Automated test results | Package checksums: 4 passed / 0 skipped; Original Pi files: 35 passed / 0 skipped; Installed Pi files: 71 passed / 0 skipped; Installed Link files: 42 passed / 0 skipped; Applications menu launch: 1 passed / 0 skipped; Scheduled readings: 2 passed / 0 skipped; Final read-only connector calls: 4 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (8d8b984): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; Automatic delivery, a fresh backup and recovery after power loss were outside this trial. |
+| Raspberry Pi modified? | **Yes** |
+| Required owner approvals | Owner approved both apps, verified terminal access and the separate local reporting timer; No release, new cloud transfer or merge authorized |
+| Exact recommended next action | Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. |
+| Suggested owner prompt | Check the updated pairing screens and explain any warnings before planning a wider rollout. |
+| Attempt budgets | The first identity check stopped before sign-in. The separately approved update succeeded after verifying the public fingerprint. A separate timer verification completed. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 supervised update
+
+2026-12-28T03:53:16Z · [Package review](#preview-4216-dev4-independent-review) · [Dated evidence](PROJECT-STATUS.json)
+
+**The Pi desktop app and CloudStick Link passed the supervised dev4 update. The existing SD card and laptop pairing stayed in place.**
+
+Open **CloudStick Link** from Applications. The saved pairing worked without a new code. The laptop menu opened the app and all 42 installed files matched the reviewed package.
+
+The first installation connection stopped safely before sign-in. A second, separately authorized connection verified the device against the public fingerprint displayed on the Pi. The update proceeded only after the 35 original files matched and the backup queue was idle. The 71 updated files matched the reviewed package, and the desktop modules loaded.
+
+The reporting timer needed separate activation. Two scheduled runs completed and Link received a fresh report. A running backup service alone cannot establish that a file reached the cloud.
+
+The trial verified the installed software, menu launch, repeated local status checks and read-only communication. It did not test a new backup, recovery on the physical devices, a reboot, automatic delivery or a fresh pairing.
 
 ## Preview 42.16 dev4 independent review
 
@@ -982,7 +996,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device. See [next steps](NEXT-STEPS.md).
+Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

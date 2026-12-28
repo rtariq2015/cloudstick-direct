@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Completed a supervised dev4 update](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). Checked 113 installed files, reopened Link without a new pairing code and confirmed two scheduled status readings. The trial preserved the existing card and verified both recovery packages.
+
 ## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
 
 [Reviewed dev4 independently](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Verified the two packages, the previous test evidence and the three fixes. Confirmed a limitation when running two copies of 42.15 and a private temporary file that can remain after a sudden exit. The reviewer supports supervised testing. No application or hardware changes.
