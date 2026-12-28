@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Pairing interface review · 2026-12-28T01:07:43Z
+
+[Hold the new pairing screens](PROJECT-STATUS.md#pairing-interface-review). A reopened window can report the wrong status. Overlapping saves can lose a laptop connection. Setup can miss a cancellation warning. A failed save can also leave a private temporary file, and the laptop comparison prompt may wrap to three lines. All five items are open.
+
 ## Pairing interface preview · 2026-12-28T00:48:46Z
 
 [The updated screens](PROJECT-STATUS.md#pairing-interface-preview) still need independent review and physical testing. Preview 42.15 still hides the code form when a pairing is saved. See [the current steps](NEXT-STEPS.md). A simulated pairing cannot confirm a real network connection or backup.

@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## Pairing interface review · 2026-12-28T01:07:43Z
+
+[Review results](PROJECT-STATUS.md#pairing-interface-review). Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial.
+
+For an existing installation, use one Link window at a time. If you cancel during approval, return to **Settings → Remote help** and check the state on the Pi. Choose **Revoke** there if you want to end access. Pairing is optional for backups.
+
+**Suggested request**
+
+Fix the three pairing blockers, clean up failed saves and make the comparison lines match. Retest on the virtual Pi and laptop before another independent review.
+
 ## Pairing interface preview · 2026-12-28T00:48:46Z
 
 [Local test results](PROJECT-STATUS.md#pairing-interface-preview). Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations.

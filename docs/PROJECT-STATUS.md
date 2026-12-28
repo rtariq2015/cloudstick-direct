@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T00:48:46Z (UTC). **Milestone:** Pairing interface preview.
-**Overall status:** The local Pi and laptop apps now use matching steps for pairing. All 106 focused tests passed. The existing Preview 42.15 kit is unchanged.
+**Updated:** 2026-12-28T01:07:43Z (UTC). **Milestone:** Pairing interface review.
+**Overall status:** Hold the new Pi and laptop screens for corrections. The independent reviewer found two issues. The follow-up checks confirmed both and found that Setup can hide a failed cancellation.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `9b05de57e2e58a86a913b192dd90bba4e0d95532` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `04f19bca3e1757ab94553e90813ddcba33a3ca17` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Local interface ready for review |
-| Completed tasks | Added numbered fields and clearer time limits; Added Enter a code to Overview with a separate decision before removing a saved pairing; Verified the offline guide and mixed-version pairing messages |
-| Remaining tasks | Independently review both local packages; Check real pairing, service status and backup recovery in an approved physical trial; Validate existing-card updates and rollback separately |
+| Active tasks | Review complete. Candidate held for corrections. |
+| Completed tasks | Verified both package hashes and 113 installed files; Confirmed both independent findings in isolated tests; Checked cancellation, failed saves and real dialog rendering |
+| Remaining tasks | Correct pairing state and record handling; Rerun the interruption and overlapping-window checks; Review corrected packages before an approved hardware trial |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Pi pairing and maintenance: 69 passed / 0 skipped; Linux laptop Link: 37 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Earlier 42.15 kit review (9f0b0fa): Passed for the reviewed kit only. Independent review of the new interface is pending.; Earlier 42.15 image verification (88bdd0a): Saved compressed and expanded image hashes matched.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Documentation draft before this report (9b05de5): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
-| Raspberry Pi modified? | **No** — All changes stayed on the development laptop. Device health remains unverified. |
-| Required owner approvals | Local pairing improvements requested; Separate approval for hardware changes, account operations, software publication and merge |
-| Exact recommended next action | Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations. |
-| Suggested owner prompt | Review the new CloudStick Link and Pi pairing screens for security and data integrity, including the saved pairing and expiry paths. |
-| Attempt budgets | The first layout check exposed a narrow button. The second passed. The first Pi test run had one outdated layout assertion. The corrected suite passed. Existing counters are retained. |
+| Automated test results | Package contents and permissions: 2 passed / 0 skipped; Declining real dialogs with test data: 3 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent Pi package review (f089437): Medium issue with the status of an active invitation after reopening the window. Full acceptance blocked.; Independent Link package review (dde0da8): Medium issue with overlapping pairing saves. Full acceptance blocked.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (04f19bc): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Reopened Pi says Stopped while the invitation remains valid; Overlapping laptop saves replace a new connection without a fresh decision; Setup hides a failed cancellation when approval finishes at the same time; Failed replacement can leave a private temporary copy of pairing data; Two comparison lines wrapped to three on the laptop; The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.; Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing |
+| Raspberry Pi modified? | **No** — Offline review only. No physical access, installation or pairing changes. |
+| Required owner approvals | Owner requested the review; Application changes, installation, live testing, software publication and merge remain separate decisions |
+| Exact recommended next action | Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial. |
+| Suggested owner prompt | Fix the three pairing blockers, clean up failed saves and make the comparison lines match. Retest on the virtual Pi and laptop before another independent review. |
+| Attempt budgets | The first launch stopped before any review began. The second completed in an isolated local repository. Existing counters were retained. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,37 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Pairing interface review
+
+2026-12-28T01:07:43Z · [Previous test results](#pairing-interface-preview) · [Next steps](NEXT-STEPS.md)
+
+**Hold the new Pi and laptop screens for corrections. The independent reviewer found two issues. The follow-up checks confirmed both and found that Setup can hide a failed cancellation.**
+
+The independent read-only review finished at 2026-12-28T01:04:33Z. It allowed consideration of a supervised trial with a single window only if the functional checks supported it. The third finding below occurred with just one window, so the recommendation is to wait.
+
+| Priority and source | What happened | What a correction must do |
+|---|---|---|
+| Medium · independent · new | After the pairing window was lost and reopened, the Pi said **Stopped** while its invitation was still valid. 42.15 showed **Pairing**. | Tell the user that pairing may still be active. Keep the code hidden and offer a clear way to cancel it. |
+| Medium · independent · also in 42.15 | Two laptop sessions each reported success. The slower one replaced the first saved connection, and both simulated Pis retained approval. | Coordinate saving and forgetting across all Link windows so that one pairing completes and a second cannot overwrite it. |
+| Medium · additional check · also in 42.15 | When a save finished just before cancellation, Setup closed as approved with no cancellation warning. Settings displayed the warning correctly. | Check the outcome against the same invitation. If cancellation fails, explain that access may still be on and offer Revoke before leaving. |
+| Low · additional check · also in 42.15 | A failed save left an extra private file containing the test pairing. The file was restricted to the same user. | Clean up temporary records after failed saves while preserving the prior connection. |
+| Low · additional check · new screen | On an 800 × 600 display, the laptop showed three lines where the Pi asked the user to compare two. All groups were present. | Keep groups aligned and readable across both screens. |
+
+### What was verified
+
+The coordinator verified both archives against the recorded hashes and matched 71 Pi and 42 laptop files to their extracted copies. The reviewer inspected the extracted files and compared the changes with the prior version. The coordinator confirmed the results at 2026-12-28T01:06:31Z.
+
+- Two concurrent clients with separate simulated Pis reproduced the overwrite. The interrupted-window and cancellation checks used the packaged UI with temporary state. Earlier 42.15 files were used for comparison.
+- All three Tk confirmation dialogs defaulted to **No** under Xvfb. Declining kept the old pairing, sent no code and created no new connection. Short codes, expiry and consent also have coverage in the [earlier 106 tests](#pairing-interface-preview). Those results were checked against the same package hashes and remain historical.
+- Two package checks and three dialog default checks passed. Three blocking cases and two smaller issues were reproduced separately. The passing checks do not clear the findings.
+
+| Reviewed development package | SHA-256 |
+|---|---|
+| Pi desktop 0.7.0~rc42.16~dev1 | f089437efe2c3a9a06ea7832c8a92dbb4bbbbd35271f6a3a58a8164bf13ce39c |
+| Laptop Link 0.7.1~rc42.16~dev1 | dde0da80ae00ecb33b3cdced58744d024d0ee6898b2bec757e0fe34dd12323de |
+
+This review used extracted development packages, private test folders, fake data and virtual displays. No live pairing, real profiles, physical device, power loss or backup transfers were tested. No software was changed or installed.
 
 ## Pairing interface preview
 
@@ -770,7 +801,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the local pairing changes before packaging them for a physical trial. Use the 42.15 instructions on existing installations. See [next steps](NEXT-STEPS.md).
+Fix the three pairing blockers and the two smaller issues locally. Repeat the focused checks and independent review before a physical trial. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

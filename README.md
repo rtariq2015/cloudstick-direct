@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Pairing a laptop?** Your Pi displays the code. Type it in CloudStick Link on your laptop. [Preview 42.15 instructions](docs/NEXT-STEPS.md) explain what to do if a Pi is already saved. The [new pairing screens](docs/PROJECT-STATUS.md#pairing-interface-preview) passed local tests and await review.
+> **The new pairing screens are on hold.** The [review](docs/PROJECT-STATUS.md#pairing-interface-review) found three issues to correct before a physical trial. If you already use Preview 42.15, [open just one Link window and check the Pi after cancelling](docs/NEXT-STEPS.md). Pairing is optional for backups.
 
 ## Start here
 
