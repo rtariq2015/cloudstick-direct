@@ -16,11 +16,24 @@ ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, RecursionError, 
 # This bridge is qualified only for the reviewed installer and desktop set.
 # Pin both recovery files too. Requalify together with companions.KITS.
 PACKAGES = {
-    'old-helper.deb': ('0.7.1~rc42.15', '59a9523afe0c6871e41ddddea1098ffdfb82e542946285fef9f75973ea10a9d4'),
-    'old-desktop.deb': ('0.7.0~rc42.16~dev4', 'e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45'),
-    'new-helper.deb': ('0.7.1~rc42.16~dev10', '5b722cbb7e843127888d267516616b16de482c2ab4392ca8ae60d4803184d545'),
-    'new-desktop.deb': ('0.7.0~rc42.16~dev10', '8bb216476fafdbef89289ddc3b44f34e8830f398210c1820a8b7ed4d9c52ef45'),
+    'old-helper.deb': ('0.7.1~rc42.16~dev10', '5b722cbb7e843127888d267516616b16de482c2ab4392ca8ae60d4803184d545'),
+    'old-desktop.deb': ('0.7.0~rc42.16~dev10', '8bb216476fafdbef89289ddc3b44f34e8830f398210c1820a8b7ed4d9c52ef45'),
+    'new-helper.deb': ('0.7.1~rc42.16~dev15', '4addeedc3a03c7285fd6dea2cdabe43333c1157af94bcbd3df2745b40bba660b'),
+    'new-desktop.deb': ('0.7.0~rc42.16~dev15', '0f7f15950e6ab87ceb8b52e6059bb372f20db06d294554505fa7cb0c1e0f0e66'),
 }
+
+
+def label(side):
+    """The two screens describe only the exact package set accepted below."""
+    version = PACKAGES[side + '-desktop.deb'][0]
+    return version.split('~rc', 1)[-1].replace('~', ' ')
+
+
+def check_packages(files):
+    need(set(files) == set(PACKAGES))
+    for name, identity in PACKAGES.items():
+        item = files[name]
+        need((item['version'], item['sha256']) == identity)
 
 
 def read_file(path, limit=MAXIMUM, *, trusted=False):
@@ -56,10 +69,10 @@ def verify(blob, key):
     need(0 < size <= 16384)
     offset = HEADER + size
     offer = release.verify(blob[HEADER:offset], key, private=True)
+    check_packages(offer['files'])
     assets = {}
     for name in release.NAMES:
         item = offer['files'][name]
-        need((item['version'], item['sha256']) == PACKAGES[name])
         end = offset + item['size']
         assets[name] = blob[offset:end]
         release.validate_asset(item, assets[name])

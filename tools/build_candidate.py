@@ -2,11 +2,11 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OS = ROOT / 'device/cloudstick-os'
@@ -14,8 +14,8 @@ SUMS = ROOT / 'release/SHA256SUMS'
 KIT = {
     'cloudstick-installer': ('0.7.1~rc42.16~dev15', 'all'),
     'cloudstick-first-setup': ('0.7.0~rc42.16~dev15', 'arm64'),
-    'cloudstick-link': ('0.7.1~rc42.16~dev14', 'all'),
-    'cloudstick-updater': ('0.7.1~rc42.16~dev15', 'arm64'),
+    'cloudstick-link': ('0.7.1~rc42.16~dev15', 'all'),
+    'cloudstick-updater': ('0.7.1~rc42.16~dev15.1', 'arm64'),
 }
 CORE = 'cloudstick-installer_0.6.0+candidate3.fresh13_all.deb'
 
@@ -73,6 +73,9 @@ def build(destination):
             path = assets / name
             if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 raise ValueError(f'Unexpected package contents in {name}')
+        run(ROOT / 'tools/verify_update_kit.py', assets, work,
+            KIT['cloudstick-updater'][0], KIT['cloudstick-link'][0],
+            version, KIT['cloudstick-first-setup'][0])
         # Never leave partial packages in the output on a failed check.
         assets.rename(destination / 'packages')
     print('Five local packages matched. No installation, signature or card image.')

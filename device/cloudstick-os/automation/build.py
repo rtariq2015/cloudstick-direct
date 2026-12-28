@@ -19,7 +19,7 @@ def build(output):
         for folder in (root / 'DEBIAN', app, units):
             folder.mkdir(parents=True)
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-updater
-Version: 0.7.1~rc42.16~dev15
+Version: 0.7.1~rc42.16~dev15.1
 Architecture: arm64
 Section: utils
 Priority: optional

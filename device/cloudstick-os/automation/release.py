@@ -13,9 +13,9 @@ from urllib.parse import urljoin, urlsplit
 
 # Older readers cannot activate a kit upgrade, even if the offer is renamed.
 CHANNEL = 'cloudstick-device-arm64-v2'
-UPDATER = '0.7.1~rc42.16~dev10'
+UPDATER = '0.7.1~rc42.16~dev15.1'
 PRIVATE_CHANNEL = 'cloudstick-private-arm64-v2'
-PRIVATE_UPDATER = '0.7.1~rc42.16~dev13'
+PRIVATE_UPDATER = UPDATER
 BASE = 'https://github.com/rtariq2015/cloudstick-direct/releases/latest/download/'
 HOSTS = ('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')
 NAMES = ('old-helper.deb', 'old-desktop.deb', 'new-helper.deb', 'new-desktop.deb')

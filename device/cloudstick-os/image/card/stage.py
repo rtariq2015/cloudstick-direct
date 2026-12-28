@@ -66,7 +66,7 @@ def prepare(data):
         stack.callback(boot.close)
         core = sd.FRESH_RELEASE
         helper = json.loads((KIT / "manager.manifest.json").read_bytes())
-        require(helper["sha256"] == "75d176a9cf821353f69f77b681e492ceccc910e69a67bc0c1022e1659ecc0da7")
+        require(helper["sha256"] == "4addeedc3a03c7285fd6dea2cdabe43333c1157af94bcbd3df2745b40bba660b")
         request = {"target": target, "release": core, "artifact": str(KIT / core["filename"]),
                        "first_boot_completion": True, "settings": settings(data, core),
                        "credential_hashes": sd.validate_hashes(data["credentials"]),

@@ -139,7 +139,7 @@ def review():
         ready = value
         _, revision, digest = ready
         status.set(f'Signature verified  ·  Revision {revision}\n'
-                   '42.15 installer and dev4 desktop → 42.16 dev10\n'
+                   f"{bundle.label('old')} → {bundle.label('new')}\n"
                    f'File ID  {digest[:16]}\nThe earlier files are included for recovery.')
         apply.configure(state='normal')
 
@@ -163,7 +163,7 @@ def review():
         if working or not ready:
             return
         blob, revision, digest = ready
-        if not messagebox.askyesno('Install on this Pi?', f'Install 42.16 dev10, revision {revision}?\n\n'
+        if not messagebox.askyesno('Install on this Pi?', f'Install {bundle.label("new")}, revision {revision}?\n\n'
                                   f'File ID  {digest[:16]}\nCloudStick will pause services and verify the update. '
                                   'Keep the Pi powered. The SD card will not be formatted.',
                                   default='no', parent=root):

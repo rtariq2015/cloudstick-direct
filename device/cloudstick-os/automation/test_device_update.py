@@ -283,14 +283,16 @@ class Release(unittest.TestCase):
             return 'enabled' if running else 'disabled'
 
         old = {'phase': 'ready', 'revision': 1}
-        with (patch.object(d, 'raw', return_value=b'{"account_runtime_version":"before"}'),
+        with (patch.object(d, 'raw', return_value=b'{"account_runtime_version":"before","core_sha256":"fixture"}'),
+              patch.object(d.companions, 'prepare') as prepare,
               patch.object(d, 'atomic'), patch.object(d, 'system', side_effect=system),
               patch.object(d, 'disconnected', return_value=True), patch.object(d, 'validate_completion'),
               patch.object(d, 'HOLD', self.folder / 'hold-absent'), patch.object(d, 'reserve'),
               patch.object(d, 'arm'), patch.object(d, 'release_hold'), patch.object(d, 'install') as install,
               patch.object(d, 'read_state', return_value=old), patch.object(d, 'quiesce', side_effect=pause),
               patch.object(d, 'journal') as journal, patch.object(d, 'report') as report):
-            d.activate(self.folder, {'revision': 2, 'files': {}}, ['before'], ['after'], False)
+            d.activate(self.folder, {'revision': 2, 'files': {}}, ['before'], [d.companions.NEW], False)
+            prepare.assert_called_once()
             self.assertFalse(running)
             install.assert_not_called()
             journal.assert_called_with(old, 'ready')
@@ -394,7 +396,7 @@ class MatchingVersions(unittest.TestCase):
 
         kit = d.companions.KITS
         old, new = d.companions.OLD, d.companions.NEW
-        files = {name: {'version': new if name == 'new-helper.deb' else 'fixture'} for name in r.NAMES}
+        files = {name: {'version': ver, 'sha256': sha} for name, (ver, sha) in d.private_bundle.PACKAGES.items()}
         self.offer = {'revision': 100, 'files': files}
         self.state = dict(phase='confirmed', kit={'before': kit[old], 'after': kit[new]}, **self.offer)
         self.enterContext(patch.object(r, 'KEY', Path(__file__)))
@@ -414,6 +416,19 @@ class MatchingVersions(unittest.TestCase):
         self.report = mock(d, 'report')
         for name in ('journal', 'install', 'command', 'activate'):
             mock(d, name).side_effect = AssertionError(name)
+
+    def test_mixed_recovery_is_rejected_before_download(self):
+        self.offer['files']['old-helper.deb']['sha256'] = '0' * 64
+        with patch.object(d, 'installed', side_effect=AssertionError('unsupported offer')):
+            d.cycle()
+        self.report.assert_called_once_with('rejected')
+        self.files.assert_not_called()
+
+    def test_unqualified_desktop_is_rejected_before_download(self):
+        self.offer['files']['new-desktop.deb']['version'] = '0.7.0~rc42.16~dev99'
+        d.cycle()
+        self.report.assert_called_once_with('rejected')
+        self.files.assert_not_called()
 
     def test_repeat_and_new_offer_both_revalidate(self):
         for revision in (100, 101):
@@ -538,6 +553,21 @@ class ReadyWorker(unittest.TestCase):
             install.assert_not_called()
             report.assert_called_once_with('confirmed' if after == 'same' else 'recovery-required')
             self.assertEqual(journal.call_args.args[1], 'confirmed' if after == 'same' else 'resuming')
+    def test_restored_dev10_must_reopen_queue_before_success(self):
+        state = {'outcome': 'recovered', 'kit': {}, 'filen': True, 'running': []}
+        with (patch.object(d.companions, 'verify') as verify, patch.object(d, 'validate_completion'),
+              patch.object(d, 'release_hold'), patch.object(d, 'start_required', return_value=True),
+              patch.object(d, 'worker_ready', side_effect=ValueError) as ready,
+              patch.object(d, 'journal') as journal, patch.object(d, 'report') as report):
+            for count, next_phase in ((0, 'resuming'), (1, 'attention')):
+                d.resume(dict(state, failures=count), False)
+                self.assertEqual(verify.call_args.args[1], d.companions.OLD)
+                ready.assert_called_once_with()
+                ready.reset_mock()
+                journal.assert_called_with(dict(state, failures=count + 1), next_phase)
+                report.assert_called_once_with('recovery-required')
+                report.reset_mock()
+
     def test_recovery_does_not_require_new_protocol(self):
         with (patch.object(d, 'release_hold'), patch.object(d, 'system', return_value='enabled'),
               patch.object(d, 'phase', return_value='active'), patch.object(d, 'active', return_value=True),

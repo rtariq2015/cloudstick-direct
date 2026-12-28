@@ -21,6 +21,7 @@ if __name__ == '__main__':
     sys.path.insert(0, str(HERE))
 
 import companions
+import private_bundle
 import release
 from release import need
 
@@ -374,13 +375,16 @@ def resume(state, boot):
             need(active(unit))
         # Keep final verification inside the installation lock, including on
         # resume after interruption. Never announce success before it passes.
-        if result == 'confirmed' and state.get('private_delivery'):
+        if result == 'confirmed' and ('kit' in state or state.get('private_delivery')):
             need(not os.path.lexists(HOLD))
             verify_migration(state, state['files'])
             verify_packages(ROOT / str(state['revision']), state['files'], True)
         if running:
             if result == 'confirmed':
                 worker_ready(instance)
+            elif 'kit' in state:
+                # Both sides of this transition can prove that the queue reopened.
+                worker_ready()
             else:
                 # A restored 42.15 worker predates the readiness protocol.
                 need(active(FILEN))
@@ -562,8 +566,8 @@ def activate(folder, offer, previous, target, scanner):
     if not idle(state['filen']):
         report('waiting')
         return
-    if target[0] == companions.NEW:
-        companions.prepare(sys.modules[__name__], state, data['core_sha256'])
+    need(target[0] == companions.NEW)
+    companions.prepare(sys.modules[__name__], state, data['core_sha256'])
     validate_completion(previous[0])
     need(raw(RECEIPT, 2048) == receipt)
     report('staged')
@@ -672,6 +676,12 @@ def apply_offer(state, offer, read_asset):
         report('recovered')
         return 'recovered'
     files = offer['files']
+    # Both sources must carry the same tested forward and recovery pairs.
+    try:
+        private_bundle.check_packages(files)
+    except (ValueError, KeyError, TypeError):
+        report('rejected')
+        return 'rejected'
     versions = installed()
     if versions == [files[n]['version'] for n in release.NAMES[2:]]:
         try:

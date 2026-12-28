@@ -291,6 +291,19 @@ class CompletionTests(unittest.TestCase):
         self.card_file.unlink()
         self.assertEqual(card.installation_receipt(self.version), 'unavailable')
 
+    def test_dev15_accepts_original_core_only_with_current_card(self):
+        self.finish()
+        receipt = dict(json.loads(self.receipt.read_bytes()), core_sha256=card.BRIDGE_CORE)
+        self.receipt.write_text(json.dumps(receipt))
+        self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'recorded')
+        self.assertEqual(json.loads(self.receipt.read_bytes()), receipt)
+        self.receipt.write_text(json.dumps(dict(receipt, core_sha256='0' * 64)))
+        self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
+        self.receipt.write_text(json.dumps(receipt))
+        self.card_file.write_text(json.dumps(dict(json.loads(self.card_file.read_bytes()),
+                                                  version=card.BRIDGE_RUNTIME)))
+        self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
+
     def legacy_receipt(self):
         self.finish()
         self.card_file.unlink()

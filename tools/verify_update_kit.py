@@ -1,0 +1,51 @@
+"""Check the already hash-verified local build before exposing any packages."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+def verify(packages, work, updater_version, link_version, helper_version, desktop_version):
+    def unpack(package, version, arch):
+        source = packages / f'{package}_{version}_{arch}.deb'
+        dest = work / package
+        subprocess.run(['/usr/bin/dpkg-deb', '--extract', source, dest], check=True, timeout=45)
+        return dest
+
+    reader = unpack('cloudstick-updater', updater_version, 'arm64') / 'usr/lib/cloudstick-updater'
+    link = unpack('cloudstick-link', link_version, 'all') / 'usr/share/cloudstick-link'
+    desktop = unpack('cloudstick-first-setup', desktop_version, 'arm64')
+    for name in ('private_bundle.py', 'release.py'):
+        if (link / name).read_bytes() != (reader / name).read_bytes():
+            raise ValueError('Link and the Pi disagree about the update format')
+
+    # Use the two installed readers' common code in this isolated subprocess.
+    sys.path.insert(0, str(reader))
+    import companions
+    import private_bundle
+
+    import release
+
+    if release.UPDATER != updater_version or release.PRIVATE_UPDATER != updater_version:
+        raise ValueError('The update requires a different updater')
+    pins = private_bundle.PACKAGES
+    for role, package, version, arch in (
+        ('helper', 'cloudstick-installer', helper_version, 'all'),
+        ('desktop', 'cloudstick-first-setup', desktop_version, 'arm64'),
+    ):
+        package_file = packages / f'{package}_{version}_{arch}.deb'
+        if pins[f'new-{role}.deb'] != (version, release.digest(package_file.read_bytes())):
+            raise ValueError(f'Updater rejects the new {role} package')
+    if (companions.OLD != pins['old-helper.deb'][0] or companions.NEW != helper_version
+            or companions.OLD == companions.NEW):
+        raise ValueError('Card upgrade and rollback versions disagree')
+    card = desktop / companions.PAYLOAD.relative_to('/')
+    if (companions.inventory(card, owner=os.getuid()) != companions.KITS[helper_version]
+            or release.digest((card / companions.WATCH).read_bytes()) != companions.WATCHES[helper_version]):
+        raise ValueError('Card or USB monitor does not match the updater')
+
+
+if __name__ == '__main__':
+    if not sys.flags.isolated or os.geteuid() == 0:
+        raise SystemExit('Run through build_candidate.py as a regular user.')
+    verify(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

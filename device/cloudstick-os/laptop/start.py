@@ -398,7 +398,7 @@ class Dashboard:
             self.selected_update, text = value
             if self.selected_update:
                 _, revision, digest = self.selected_update
-                text = (f'Signature verified  ·  42.16 dev10  ·  Revision {revision}\n'
+                text = (f'Signature verified  ·  {delivery.bundle.label("new")}  ·  Revision {revision}\n'
                         f'File ID  {digest[:16]}  ·  Recovery files included.\n'
                         'Choose Check now if the buttons are unavailable.')
             self.update_status.configure(text=text, fg=GOOD if self.selected_update else WARNING)
@@ -413,7 +413,7 @@ class Dashboard:
         _, revision, digest = selected
         if install:
             title = 'Install on your paired Pi?'
-            detail = (f"Install 42.16 dev10, revision {revision} on {self.profile['ip']}?\n"
+            detail = (f"Install {delivery.bundle.label('new')}, revision {revision} on {self.profile['ip']}?\n"
                       f"File ID  {digest[:16]}\n\n"
                       "Finish backups and safely disconnect USB data. Keep power connected. "
                       "Backup and USB services may pause briefly.\n\n"

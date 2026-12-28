@@ -9,7 +9,7 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parent
 FILES = {
     "cloudstick-installer_0.6.0+candidate3.fresh13_all.deb": "4dd7743292eb4494a697db2b6753a67d853eb08d4c45f25050b7d683c79ba4f8",
-    "cloudstick-installer_0.7.1~rc42.16~dev15_all.deb": "75d176a9cf821353f69f77b681e492ceccc910e69a67bc0c1022e1659ecc0da7"
+    "cloudstick-installer_0.7.1~rc42.16~dev15_all.deb": "4addeedc3a03c7285fd6dea2cdabe43333c1157af94bcbd3df2745b40bba660b"
 }
 
 
