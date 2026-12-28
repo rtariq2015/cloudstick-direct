@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · Plan first-use setup separately. Verify the updater, recovery services and revision history before signing. Keep the SD card in place.
+
+Suggested request — Prepare an in-place setup plan for the updater and Link without changing either device.
+
 ## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
 
 [Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Wait for a decision on the pending read-only login request. Check the installed files and recovery status only after explicit approval.

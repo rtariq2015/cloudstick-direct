@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met. The one approved read-only check finished. The execution receipt records no installation, restart, configuration change, formatting or cloud test. Device findings remain private.
+
 ## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
 
 [Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Local update and recovery files passed integrity checks. Installation remains on hold. Readiness checks only. No installation, restart, formatting, configuration changes or cloud tests.

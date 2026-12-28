@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · Private delivery requires a matching installed baseline, trusted public keys, a signed file and working recovery services. Check free space, backup activity, USB state and the last update revision before use.
+
 ## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
 
 [Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Readiness still depends on verified installed files, idle backups, USB disconnection, the last update revision and recovery settings. The private route also requires the matching Link and updater, trusted public keys and an approved signature.
