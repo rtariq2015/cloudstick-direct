@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · High priority. A backup worker can exit or start retrying after the first running check. The updater can still report success before that worker has verified its queue. Medium priority. The 42.15 updater can accept a dev8 offer before the separate updater upgrade. After rollback it remembers the attempted revision and skips the same offer.
+
 ## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files. Skip dev6 and dev7. Dev8 has only been tested offline using the 42.15 setup and dev4 Pi desktop as the starting point.

@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Hold Preview 42.16 dev8. The backup repair passed review. Two update problems remain, one with confirming backup startup and one with installing the updater in the right order. No physical Pi access, installation, account access, upload, reboot or software release.
+
 ## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
 
 [Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History. All device testing ran offline on a virtual Pi. No physical device, real USB drive, website or cloud account was accessed.

@@ -2,10 +2,10 @@
 
 CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your computer, browse a chosen folder on a password-protected website, and optionally back up the drive to Filen.
 
-[Start here](docs/START-HERE.md) · [Latest test](docs/PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · [Known issues](docs/KNOWN-ISSUES.md)
+[Start here](docs/START-HERE.md) · [Latest review](docs/PROJECT-STATUS.md#preview-4216-dev8-independent-review) · [Known issues](docs/KNOWN-ISSUES.md)
 
 > [!IMPORTANT]
-> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Preview 42.16 dev8 passed the offline recovery test. It still needs a full review and a supervised hardware test.
+> **Keep your working SD card.** There is no stable download for this preview. The [release list](https://github.com/rtariq2015/cloudstick-direct/releases) contains older test versions. Hold Preview 42.16 dev8. It can report an update as complete even if backup stops during startup.
 
 ## Which version should I use?
 
@@ -13,7 +13,7 @@ CloudStick turns a Raspberry Pi Zero 2 W into a USB drive. Save files from your 
 | --- | --- |
 | Already using CloudStick | Keep the version that works. Open **CloudStick Home** on the Pi or **Applications → CloudStick Link** on your Linux laptop. |
 | Checking the previous trial | The last supervised app test used **42.15 setup with 42.16 dev4 desktop apps**. [See what changed](docs/PROJECT-STATUS.md#preview-4216-dev4-supervised-update). |
-| Comparing test versions | Skip **dev6** and **dev7**. The [dev8 test](docs/PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) recovered a missed upload confirmation and kept all three versions. Keep using your current installation. |
+| Comparing test versions | Skip **dev6**, **dev7** and **dev8**. The [dev8 review](docs/PROJECT-STATUS.md#preview-4216-dev8-independent-review) found two issues with updates. Keep your working installation. |
 | Starting fresh | Wait for a matching release and [follow the spare-card guide](docs/START-HERE.md#what-to-download). Writing a card erases it. |
 
 ## What do you want to do?

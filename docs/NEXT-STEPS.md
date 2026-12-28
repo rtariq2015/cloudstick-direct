@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Fix the two updater findings and repeat the offline virtual Pi upgrade, rollback and backup checks. Leave the working Pi unchanged.
+
+Suggested request — Fix both dev8 update issues and test the next preview on the virtual Pi, including the old updater and a backup worker that stops during startup.
+
 ## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
 
 [Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged.
