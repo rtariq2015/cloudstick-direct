@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
+
+[Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · A production signature, device verification and first-use provisioning remain necessary. Confirm both recovery services are installed, enabled and loaded even when scheduled updates are off. Preserve the existing update schedule.
+
 ## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.

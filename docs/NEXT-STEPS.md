@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
+
+[Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · Obtain approval for a verified read-only check of the Pi. Confirm the installed files, update revision, queue, free space and recovery readiness before any signing or change.
+
+Suggested request — Prepare the read-only Pi check for approval. Do not install, restart or format anything.
+
 ## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · Prepare a supervised first-use checklist for the private update. Verify starting versions, recovery copies, publisher trust and the paired login before requesting approval for physical testing.
