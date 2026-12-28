@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** [Updates and rollback passed offline testing](docs/PROJECT-STATUS.md#pairing-update-and-rollback). The new packages await independent review. Finish or cancel pairing and close older Link windows before switching versions. [See the next steps](docs/NEXT-STEPS.md).
+> **Keep your current SD card.** The [independent dev3 review](docs/PROJECT-STATUS.md#preview-4216-dev3-independent-review) supports supervised testing with only one Link version open. Wait for pending requests to finish before changing connections. [Read the remaining issues](docs/KNOWN-ISSUES.md).
 
 ## Start here
 

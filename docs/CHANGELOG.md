@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[Reviewed the exact dev3 packages](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Verified the archive checksums and earlier test records. Confirmed the removal screen fix and reproduced a narrow overlap with older versions, a pending connector retry and unclear interrupted-save guidance. No software or hardware change.
+
 ## Pairing update and rollback · 2026-12-28T02:05:29Z
 
 [Fixed both pairing issues and tested recovery](PROJECT-STATUS.md#pairing-update-and-rollback). Link now checks for other windows and refreshes the saved connection after an uncertain removal. All 172 laptop tests passed and 80 Pi tests passed again on ARM. Verified both upgrade directions and automatic Pi recovery after a simulated failure. No physical changes.

@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[Read the independent review](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Before wider use, stop retries when the saved Pi changes, keep old and new Link windows separate during updates and explain recovery after an interrupted save.
+
+For supervised testing, finish all pairing and pending requests first. Close both versions of Link, then open just the intended version. Leave Orca idle when switching connections. Confirm the saved Pi before sending requests. Hardware testing requires separate approval.
+
+Suggested request — Address the three review findings and repeat the affected offline tests. Keep the physical Pi, SD card and installed laptop app unchanged.
+
 ## Pairing update and rollback · 2026-12-28T02:05:29Z
 
 [Read the update and rollback results](PROJECT-STATUS.md#pairing-update-and-rollback). Review the exact Pi and Link development packages before a supervised update on real devices.

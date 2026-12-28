@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[See the three findings and recovery steps](PROJECT-STATUS.md#preview-4216-dev3-independent-review). An older Link window opened during the final save can replace the new selection. An expired session can retry a pending request to the old Pi during a local pairing change. A complete but unconfirmed save can block a fresh code until Link is reopened and the saved connection removed. Use one version at a time. Revoke on the Pi to end access.
+
 ## Pairing update and rollback · 2026-12-28T02:05:29Z
 
 [Both previous findings passed their regression tests](PROJECT-STATUS.md#pairing-update-and-rollback). Close older Link windows before updating. Renamed launchers may escape detection. Old versions still use their original behavior. A disk error can leave removal uncertain, so Link refreshes the screen. Choose **Revoke** on the Pi to end access. The development packages await independent review and a separate hardware trial.

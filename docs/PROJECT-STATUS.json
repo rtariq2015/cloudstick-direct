@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T02:05:29Z",
+  "updated_at": "2026-12-28T02:34:30Z",
   "development": {
-    "milestone": "Pairing update and rollback",
-    "overall_status": "Both pairing fixes passed. The virtual Pi and isolated laptop upgraded from 42.15, rolled back and upgraded again without losing the sample data.",
+    "milestone": "Preview 42.16 dev3 independent review",
+    "overall_status": "The reviewer supports a supervised trial with one Link version open. The removal screen is fixed. A late save from an older app, an Orca retry during a pairing change and unclear recovery instructions still need attention.",
     "source_version": {
-      "git_sha": "172ca29fb024d82e1a307ed7dc12b395882f347e",
+      "git_sha": "a2f19b9f8601cf624bb9ca4d7234db937de6a279",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T01:59:50Z",
+        "verified_at": "2026-12-28T02:31:15Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,19 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "172ca29fb024d82e1a307ed7dc12b395882f347e",
-        "verified_at": "2026-12-28T01:59:50Z",
-        "scope": "Documentation only. Head checked before the rollback test report."
+        "verified_head_sha": "a2f19b9f8601cf624bb9ca4d7234db937de6a279",
+        "verified_at": "2026-12-28T02:31:15Z",
+        "scope": "Documentation only. Head checked before the dev3 independent review report."
       }
     ],
     "active_tasks": [
-      "Offline testing complete. The development packages await independent review."
+      "Independent review and offline checks complete. No installation is in progress."
     ],
     "completed_work": [
-      "Protected pairing and removal when Link detects another window",
-      "Refreshed the saved connection after a removal error",
-      "Verified package changes in both directions on an isolated laptop and an offline ARM guest",
-      "Verified automatic Pi recovery after a simulated final check failure"
+      "Matched both archives and 113 installed files",
+      "Verified the earlier update and rollback records",
+      "Rechecked pairing and reproduced three remaining concerns offline"
     ],
     "component_status": [
       {
@@ -126,8 +125,8 @@
       }
     ],
     "remaining_work": [
-      "Review the exact development packages",
-      "Check delivery and recovery on physical devices with separate approval"
+      "Resolve or contain the three findings before wider use",
+      "Obtain separate approval before physical testing"
     ],
     "new_audit_findings": [
       {
@@ -165,28 +164,28 @@
     },
     "automated_tests": [
       {
-        "scope": "Pi application on laptop",
+        "scope": "Earlier run verified · Pi application on laptop",
         "passed": 80,
         "total": 80,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Link on laptop",
+        "scope": "Earlier run verified · Link on laptop",
         "passed": 42,
         "total": 42,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Updater tests on laptop",
+        "scope": "Earlier run verified · Updater tests on laptop",
         "passed": 50,
         "total": 50,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Same Pi tests repeated on ARM",
+        "scope": "Earlier run verified · Same Pi tests repeated on ARM",
         "passed": 80,
         "total": 80,
         "failed": 0,
@@ -796,14 +795,14 @@
     },
     "reviews": [
       {
-        "reviewer": "Previous independent Pi review",
-        "reviewed_sha": "92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a",
-        "result": "Covered dev2 only. The new dev3 bytes await review."
+        "reviewer": "Independent review of Pi package",
+        "reviewed_sha": "c7c8192b3321865add464cbe8930092438f3413f82abc6dd3c7803e161e5cd05",
+        "result": "Conditional supervised trial with one version open. No release approval."
       },
       {
-        "reviewer": "Previous independent Link review",
-        "reviewed_sha": "b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa",
-        "result": "Covered dev2 only. The new dev3 bytes await review."
+        "reviewer": "Independent review of Link package",
+        "reviewed_sha": "70886c15d2404456860d9fb2d71e1701ff78aed1626d4dd848bd80909a46283e",
+        "result": "Conditional supervised trial with one version open. No release approval."
       },
       {
         "reviewer": "Manager draft",
@@ -812,25 +811,26 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "172ca29fb024d82e1a307ed7dc12b395882f347e",
+        "reviewed_sha": "a2f19b9f8601cf624bb9ca4d7234db937de6a279",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "These new packages await independent review",
-      "Close older Link windows before switching versions. Detection covers the supported Linux launchers and the standard profile.",
-      "Physical installation, power interruption and backup transfers remain unverified."
+      "Medium. A legacy Link pairing begun after the final window check can finish last and replace the dev3 selection. Do not run both versions simultaneously.",
+      "Medium, coordinator check. An expired session can reconnect to the old Pi for one pending request during a local profile change. The old versions behave the same. Revoke blocked the test ping.",
+      "Low. After an interrupted save a complete profile can block retry without an explanation of the need to reopen Link. Tested the recovery sequence.",
+      "Live delivery, real USB and account activity, and recovery across power loss are unverified."
     ],
     "required_owner_approvals": [
-      "Owner requested both fixes and offline update and rollback tests",
-      "Physical installation, live access, software publication and merge remain separate decisions"
+      "Owner requested the independent review",
+      "Fixes, physical testing, software publication and merge remain separate decisions"
     ],
-    "next_action": "Review the exact Pi and Link development packages before a supervised update on real devices.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of the 42.16 dev3 update and rollback fixes.",
+    "next_action": "Before wider use, stop retries when the saved Pi changes, keep old and new Link windows separate during updates and explain recovery after an interrupted save.",
+    "suggested_owner_prompt": "Address the three review findings and repeat the affected offline tests. Keep the physical Pi, SD card and installed laptop app unchanged.",
     "pi_modified": false,
-    "pi_activity": "The physical Pi, SD card, installed laptop app and real pairings were untouched.",
-    "record_semantics": "The laptop used an isolated package database and virtual displays. The ARM guest had no network. Hardware, live accounts, remote delivery, power loss and backup transfers were outside this test.",
-    "attempt_budget_state": "Both offline ARM runs and both isolated laptop sequences passed on their first recorded run. Prior attempt records remain intact.",
+    "pi_activity": "Review and local fixtures only. No changes to the physical Pi, SD card or installed laptop app.",
+    "record_semantics": "Read-only review of extracted packages with separate coordinator checks. Synthetic pairing and in-memory connector exchanges. Prior 172 tests and 80 ARM repetitions verified by evidence and archive checksums. No new guest boot, physical access, release signing or delivery, live pairing, cloud, USB or loss-of-power verification.",
+    "attempt_budget_state": "Independent review finished on the first launch. The first file comparison assumed a single folder. The second allowed the verified artwork license at its separate package location and passed. Earlier records retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2424,6 +2424,68 @@
           "Real service control, power interruption, USB acquisition, pairing and Filen transfer still need testing"
         ],
         "updated_at": "2026-12-28T01:45:54Z"
+      },
+      "at_pairing_update_and_rollback": {
+        "reviews": [
+          {
+            "reviewer": "Previous independent Pi review",
+            "reviewed_sha": "92e9796895ed0e9ec370538758e244192c22f1d6c36eac0aac5678eae637f11a",
+            "result": "Covered dev2 only. The new dev3 bytes await review."
+          },
+          {
+            "reviewer": "Previous independent Link review",
+            "reviewed_sha": "b1b7d3dd81e019cead187710f2ab797560829cbf65cfedcacf67d77179e345fa",
+            "result": "Covered dev2 only. The new dev3 bytes await review."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "172ca29fb024d82e1a307ed7dc12b395882f347e",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "Both offline ARM runs and both isolated laptop sequences passed on their first recorded run. Prior attempt records remain intact.",
+        "overall_status": "Both pairing fixes passed. The virtual Pi and isolated laptop upgraded from 42.15, rolled back and upgraded again without losing the sample data.",
+        "automated_tests": [
+          {
+            "scope": "Pi application on laptop",
+            "passed": 80,
+            "total": 80,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Link on laptop",
+            "passed": 42,
+            "total": 42,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Updater tests on laptop",
+            "passed": 50,
+            "total": 50,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Same Pi tests repeated on ARM",
+            "passed": 80,
+            "total": 80,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "These new packages await independent review",
+          "Close older Link windows before switching versions. Detection covers the supported Linux launchers and the standard profile.",
+          "Physical installation, power interruption and backup transfers remain unverified."
+        ],
+        "updated_at": "2026-12-28T02:05:29Z"
       }
     },
     "live_website_deployment": {
@@ -6053,6 +6115,138 @@
         }
       ],
       "limits": "The laptop used an isolated package database and virtual displays. The ARM guest had no network. Hardware, live accounts, remote delivery, power loss and backup transfers were outside this test."
+    },
+    "pairing_dev3_review": {
+      "reported_at": "2026-12-28T02:34:30Z",
+      "evidence_verified_at": "2026-12-28T02:33:23Z",
+      "evidence_class": "Independent read-only inspection of the extracted packages, separate archive verification and synthetic checks",
+      "pi_deb_sha256": "c7c8192b3321865add464cbe8930092438f3413f82abc6dd3c7803e161e5cd05",
+      "link_deb_sha256": "70886c15d2404456860d9fb2d71e1701ff78aed1626d4dd848bd80909a46283e",
+      "worktree_base": "423b768d9b64ccd10976400994bc43fb05f2f257",
+      "reference": "PROJECT-STATUS.md#preview-4216-dev3-independent-review",
+      "review": {
+        "start": "2026-12-28T02:26:54Z",
+        "end": "2026-12-28T02:29:19Z",
+        "verdict": "Conditional supervised test with single-version use and verified artifacts. Interrupted removal fixed. Legacy overlap and interrupted save guidance remain. Reviewer inspected extracted files. Coordinator verified both archives and prior test results."
+      },
+      "previous_run": "See pairing_dev3_update for dated runs, methods and units. Rechecked checksums and results without repeating the full test suite or rebooting the guest.",
+      "rechecked": [
+        {
+          "scope": "Application packages",
+          "observed_at": "2026-12-28T02:26:36Z",
+          "count": 113,
+          "unit": "files",
+          "result": "matched"
+        },
+        {
+          "scope": "Pi and laptop update records",
+          "observed_at": "2026-12-28T02:32:50Z",
+          "count": 2,
+          "unit": "ARM runs",
+          "result": "matched"
+        },
+        {
+          "scope": "Original mixed version checks",
+          "observed_at": "2026-12-28T02:29:09Z",
+          "count": 8,
+          "unit": "sequences",
+          "result": "passed"
+        },
+        {
+          "scope": "Simultaneous updated clients",
+          "observed_at": "2026-12-28T02:29:01Z",
+          "count": 1,
+          "unit": "exchange",
+          "result": "first selection preserved"
+        },
+        {
+          "scope": "Local display after removal",
+          "observed_at": "2026-12-28T02:29:05Z",
+          "count": 1,
+          "unit": "late error",
+          "result": "refreshed to code entry"
+        },
+        {
+          "scope": "Confirmation dialogs",
+          "observed_at": "2026-12-28T02:29:04Z",
+          "count": 3,
+          "unit": "prompts",
+          "result": "declined by default"
+        },
+        {
+          "scope": "Reopening an invitation",
+          "observed_at": "2026-12-28T02:29:01Z",
+          "count": 1,
+          "unit": "reopened dialog",
+          "result": "earlier code stayed hidden"
+        },
+        {
+          "scope": "Setup and settings",
+          "observed_at": "2026-12-28T02:29:02Z",
+          "count": 5,
+          "unit": "transitions",
+          "result": "no false completion after cancellation"
+        },
+        {
+          "scope": "Old saved profile",
+          "observed_at": "2026-12-28T02:29:01Z",
+          "count": 6,
+          "unit": "desktop operations",
+          "result": "stopped before sending"
+        },
+        {
+          "scope": "Controlled save order",
+          "observed_at": "2026-12-28T02:30:02Z",
+          "count": 5,
+          "unit": "sequences",
+          "result": "old app can replace newer selection if it starts during the last write and finishes last"
+        },
+        {
+          "scope": "Session lifetime",
+          "observed_at": "2026-12-28T02:28:38Z",
+          "count": 18,
+          "unit": "scenarios across three versions",
+          "result": "all three retry a pending ping if the connection changes during an expired session reply"
+        },
+        {
+          "scope": "Pi access decision",
+          "observed_at": "2026-12-28T02:31:29Z",
+          "count": 4,
+          "unit": "in-memory permission checks",
+          "result": "local removal or replacement allowed the pending ping to retry against the first Pi. Revocation stopped it."
+        },
+        {
+          "scope": "Unconfirmed save",
+          "observed_at": "2026-12-28T02:30:43Z",
+          "count": 1,
+          "unit": "recovery sequence",
+          "result": "same screen blocked retry. Reopen, decline and explicit removal verified."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "source": "independent review and local confirmation",
+          "location": "cloudstick_link.py 80–98 and 242–254, legacy 42.15 save at 70–76",
+          "observed_at": "2026-12-28T02:30:02Z",
+          "description": "Medium. A legacy Link pairing begun after the final window check can finish last and replace the dev3 selection. Do not run both versions simultaneously."
+        },
+        {
+          "severity": "medium",
+          "source": "coordinator check on dev3, dev2 and 42.15",
+          "location": "cloudstick_link.py 257–279, direct_server.py 65–75 and 143–147",
+          "observed_at": "2026-12-28T02:31:29Z",
+          "description": "Medium, coordinator check. An expired session can reconnect to the old Pi for one pending request during a local profile change. The old versions behave the same. Revoke blocked the test ping."
+        },
+        {
+          "severity": "low",
+          "source": "independent review and local confirmation",
+          "location": "cloudstick_link.py 398–400 and start.py 123–124",
+          "observed_at": "2026-12-28T02:30:43Z",
+          "description": "Low. After an interrupted save a complete profile can block retry without an explanation of the need to reopen Link. Tested the recovery sequence."
+        }
+      ],
+      "limits": "Read-only review of extracted packages with separate coordinator checks. Synthetic pairing and in-memory connector exchanges. Prior 172 tests and 80 ARM repetitions verified by evidence and archive checksums. No new guest boot, physical access, release signing or delivery, live pairing, cloud, USB or loss-of-power verification."
     }
   },
   "operational_health": {
