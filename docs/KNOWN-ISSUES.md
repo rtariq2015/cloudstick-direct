@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Automatic backup can verify a partial file after a long pause. Transfer verification alone cannot prove the host has finished writing. An untracked same-name cloud file may be replaced without a verified history copy. Actual provider collision behavior is unverified. The package updater omits the separate card scripts and deployed recovery copies. The old card rejects the new website action. Service resume failures can require intervention after a package update. An interrupted restore also stops for help. Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead. A shared website login cooldown can briefly delay other visitors. This behavior predates dev5. An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.
+
 ## Preview 42.16 website setup · 2026-12-28T13:55:34Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-website-setup) · The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test.

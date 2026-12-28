@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T13:55:34Z",
+  "updated_at": "2026-12-28T14:20:07Z",
   "development": {
-    "milestone": "Preview 42.16 website setup",
-    "overall_status": "Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.",
+    "milestone": "Preview 42.16 dev5 review and project audit",
+    "overall_status": "Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable.",
     "source_version": {
-      "git_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
+      "git_sha": "1eaf0c2409d60f65b3a083875e5e9567d5343680",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T13:50:52Z",
+        "verified_at": "2026-12-28T14:18:01Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,19 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
-        "verified_at": "2026-12-28T13:50:52Z",
-        "scope": "Documentation only. Head checked before the website report."
+        "verified_head_sha": "1eaf0c2409d60f65b3a083875e5e9567d5343680",
+        "verified_at": "2026-12-28T14:18:01Z",
+        "scope": "Documentation only. Head checked before the audit report."
       }
     ],
     "active_tasks": [
-      "The local packages passed offline testing. Independent review and a supervised internet test remain."
+      "Review complete. Awaiting a decision on the order of repairs."
     ],
     "completed_work": [
-      "Added an optional Public website action beside Tailscale in Accounts",
-      "Added automatic readiness checks, a progress display and a separate Publish website confirmation",
-      "Verified the package files and ran the installer and setup tests on an isolated ARM64 guest"
+      "Matched both dev5 packages to the previous guest run and verified the staged card inventory",
+      "Completed four independent offline reviews covering website security, setup integrity, backup and the update lifecycle",
+      "Reproduced the older card mismatch and three failure behaviors with disposable fixtures",
+      "Ran 514 successful broader checks with one intentional skip, 24 desktop checks and eight website scenarios. The separate installer rerun passed 113 of 114 with one test environment error."
     ],
     "component_status": [
       {
@@ -125,8 +126,10 @@
       }
     ],
     "remaining_work": [
-      "Independently review the new packages and card files",
-      "With separate approval, verify a new Pi address, Funnel permission and a signed-in test download on spare hardware"
+      "Prove safe completion of USB copies and preserve unrelated Filen files",
+      "Make the old card upgrade and interrupted rollback recoverable, with functional checks",
+      "Align website deadlines, improve sign-in availability and complete the missing test fixture",
+      "Obtain separate approval for physical backup and restore, public sign-in and deployment checks"
     ],
     "new_audit_findings": [
       {
@@ -164,46 +167,74 @@
     },
     "automated_tests": [
       {
-        "scope": "Laptop installer and website tests",
-        "passed": 114,
-        "total": 114,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Laptop GTK setup tests on a compact display",
+        "scope": "Dev5 Pi setup interface on a simulated laptop display",
         "passed": 24,
         "total": 24,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Laptop Manager account tests",
-        "passed": 37,
-        "total": 37,
+        "scope": "Dev5 offline website behavior checks including interruption",
+        "passed": 8,
+        "total": 8,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "ARM64 guest website and address tests",
-        "passed": 34,
-        "total": 34,
+        "scope": "Backup queue and transfer fixtures",
+        "passed": 82,
+        "total": 82,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "ARM64 guest setup and consent tests",
-        "passed": 7,
-        "total": 7,
+        "scope": "Recovery and connectivity fixtures",
+        "passed": 45,
+        "total": 45,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Offline browser viewport checks",
-        "passed": 2,
-        "total": 2,
+        "scope": "Update and migration checks",
+        "passed": 50,
+        "total": 50,
         "skipped": 0,
         "failed": 0
+      },
+      {
+        "scope": "Pi pairing and maintenance fixtures",
+        "passed": 85,
+        "total": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Extracted laptop Link and Pi application fixtures",
+        "passed": 43,
+        "total": 43,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "MCP, event history, dashboard, connection, recovery and Home update checks",
+        "passed": 77,
+        "total": 77,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "SD installer and recovery fixtures",
+        "passed": 132,
+        "total": 133,
+        "skipped": 1,
+        "failed": 0
+      },
+      {
+        "scope": "Isolated installer rerun including one missing test path",
+        "passed": 113,
+        "total": 114,
+        "skipped": 0,
+        "failed": 1
       }
     ],
     "test_refresh": {
@@ -809,14 +840,14 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent review of Pi package (earlier dev4 only)",
-        "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
-        "result": "No material regression. Supervised testing only. No release approval."
+        "reviewer": "Dev5 website security and setup integrity, helper",
+        "reviewed_sha": "a256522d321fe02d560ca0d708db12e2af4dd99eae17c5dd8c76b9979755905b",
+        "result": "Independent package review completed. Slow setup can exceed Manager timing. See the audit findings."
       },
       {
-        "reviewer": "Independent review of Link package (earlier dev4 only)",
-        "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
-        "result": "No material regression. Supervised testing only. No release approval."
+        "reviewer": "Dev5 website security and setup integrity, desktop",
+        "reviewed_sha": "05b8566b91152bb7a7a0b95f8ff6030cb055d5aa343e16bc1fa0eb853ad39c16",
+        "result": "Independent package review completed. Separate publication consent retained. Physical behavior unverified."
       },
       {
         "reviewer": "Manager draft",
@@ -825,30 +856,51 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
+        "reviewed_sha": "1eaf0c2409d60f65b3a083875e5e9567d5343680",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       },
       {
         "reviewer": "Independent guide review",
         "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
         "result": "Earlier guide diff only. No new independent review of this status update."
+      },
+      {
+        "reviewer": "Related package · cloudstick-link-dev4.deb",
+        "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+        "result": "Offline audit reference only."
+      },
+      {
+        "reviewer": "Related package · cloudstick-installer_0.6.0+candidate3.fresh12_all.deb",
+        "reviewed_sha": "f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca",
+        "result": "Independent lifecycle and data reviews included this package. No approval implied."
+      },
+      {
+        "reviewer": "Related package · cloudstick-updater_0.7.1~rc42.15_arm64.deb",
+        "reviewed_sha": "4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590",
+        "result": "Independent lifecycle and data reviews included this package. No approval implied."
       }
     ],
     "defects_and_blockers": [
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
       "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
-      "The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test."
+      "Automatic backup can verify a partial file after a long pause. Transfer verification alone cannot prove the host has finished writing.",
+      "An untracked same-name cloud file may be replaced without a verified history copy. Actual provider collision behavior is unverified.",
+      "The package updater omits the separate card scripts and deployed recovery copies. The old card rejects the new website action.",
+      "Service resume failures can require intervention after a package update. An interrupted restore also stops for help.",
+      "Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.",
+      "A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.",
+      "An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment."
     ],
     "required_owner_approvals": [
-      "The owner authorized the installer change and offline virtual testing. Physical installation and public exposure require separate approval."
+      "The owner requested a review and project audit. No software repair, deployment or live testing was included."
     ],
-    "next_action": "Review the dev5 installer and desktop packages together before testing publication on a spare Pi.",
-    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.16 dev5 website setup.",
+    "next_action": "First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability.",
+    "suggested_owner_prompt": "Fix the two backup integrity gaps first and demonstrate them with offline interrupted-copy and conflicting-file tests. Keep my Pi unchanged.",
     "pi_modified": false,
-    "pi_activity": "Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed.",
-    "record_semantics": "Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review.",
-    "attempt_budget_state": "One ARM guest run passed. The first desktop test environment lacked a helper module, which the original kit supplied. Browser checks used the existing shared runtime. Prior live attempt records remain unchanged.",
+    "pi_activity": "No physical Pi, USB drive, live website, credential or cloud account was accessed or changed.",
+    "record_semantics": "These results cover local artifacts and synthetic tests. The signed-in public site, provider behavior, device performance and real recovery are unverified for dev5. The earlier ARM64 run used simulated network responses. No release or merge was performed.",
+    "attempt_budget_state": "The isolated installer rerun reached two attempts. One missing test path remains. Backup and dashboard fixture imports were corrected within two attempts. The paused-copy simulation used the production sampling cadence on its second run. Prior live counters were preserved.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -3290,6 +3342,90 @@
         "record_semantics": "The service checks are dated observations. This session did not use a website password, test an authenticated public download, verify a new cloud upload, or qualify a release. The temporary laptop window is separate from the released app.",
         "next_action": "Use the website credentials chosen in Storage & login to check one test file privately. Keep real data off the test drive.",
         "updated_at": "2026-12-28T13:28:54Z"
+      },
+      "at_website_setup_dev5": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package (earlier dev4 only)",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package (earlier dev4 only)",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "39e2aead77dbc4e5173b40fe76f26fa1368efb6b",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Independent guide review",
+            "reviewed_sha": "6ade5191547c2392261c679db56ff3e1fd3b00d92b28d12f6fd5fdd8a6e0b77e",
+            "result": "Earlier guide diff only. No new independent review of this status update."
+          }
+        ],
+        "overall_status": "Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.",
+        "attempt_budget_state": "One ARM guest run passed. The first desktop test environment lacked a helper module, which the original kit supplied. Browser checks used the existing shared runtime. Prior live attempt records remain unchanged.",
+        "automated_tests": [
+          {
+            "scope": "Laptop installer and website tests",
+            "passed": 114,
+            "total": 114,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Laptop GTK setup tests on a compact display",
+            "passed": 24,
+            "total": 24,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Laptop Manager account tests",
+            "passed": 37,
+            "total": 37,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "ARM64 guest website and address tests",
+            "passed": 34,
+            "total": 34,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "ARM64 guest setup and consent tests",
+            "passed": 7,
+            "total": 7,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Offline browser viewport checks",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test."
+        ],
+        "record_semantics": "Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review.",
+        "next_action": "Review the dev5 installer and desktop packages together before testing publication on a spare Pi.",
+        "updated_at": "2026-12-28T13:55:34Z"
       }
     },
     "live_website_deployment": {
@@ -7731,6 +7867,107 @@
       "evidence_class": "Offline ARM64 guest and isolated laptop tests. No live status implied.",
       "detail": "The installer checks immediately and allows up to 30 seconds for the local website to start after a restart. It allows about ten minutes for the public address and secure connection. It checks for the CloudStick password prompt on three paths. If the check fails, it only attempts to remove the new matching route. If it cannot confirm removal, it warns the owner. Reopening an existing website checks the link without republishing it.\n\nThe isolated virtual Pi installed the helper and desktop packages on a 42.15 test image. Python unittest covered slow startup, a simulated ten-minute address delay, failed verification, preserving other routes, different Pi names and the choice to keep access private. The desktop test also used the copy button. The guest reported graphics and session bus warnings on the headless display, and both interface tests completed. The original browser test path had no executable. The existing shared Chromium installation passed both offline browser sizes.",
       "limits": "Dev5 is a local candidate. Network and account responses were simulated. The virtual test covered package installation. Full physical setup and live Tailscale publication remain unverified for dev5. Previous independent reviews apply to dev4 only. Two style suggestions and a warning about the fixed Tailscale command remain for review."
+    },
+    "dev5_independent_review_and_audit": {
+      "reported_at": "2026-12-28T14:20:07Z",
+      "card_manifest_sha256": "36c8962cfa3c45d0e551cac278f0bd56dfc9879eed23c21a5b2e835ff66849f3",
+      "packages": {
+        "cloudstick-first-setup_0.7.0~rc42.16~dev5_arm64.deb": "05b8566b91152bb7a7a0b95f8ff6030cb055d5aa343e16bc1fa0eb853ad39c16",
+        "cloudstick-installer_0.7.1~rc42.16~dev5_all.deb": "a256522d321fe02d560ca0d708db12e2af4dd99eae17c5dd8c76b9979755905b",
+        "cloudstick-link-dev4.deb": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+        "cloudstick-installer_0.6.0+candidate3.fresh12_all.deb": "f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca",
+        "cloudstick-updater_0.7.1~rc42.15_arm64.deb": "4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590"
+      },
+      "observations": [
+        {
+          "observed_at": "2026-12-28T14:10:44Z",
+          "evidence_class": "Independent read-only package review",
+          "observation": "Shared sign-in cooldown can delay another visitor. No new authorization bypass identified in scope."
+        },
+        {
+          "observed_at": "2026-12-28T14:11:12Z",
+          "evidence_class": "Independent read-only package review",
+          "observation": "The laptop Manager can stop waiting before the website helper finishes."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:45Z",
+          "evidence_class": "Independent read-only package review",
+          "observation": "Automatic capture lacks a definitive host handoff. An unrelated same-name remote file can reach upload without preservation."
+        },
+        {
+          "observed_at": "2026-12-28T14:14:35Z",
+          "evidence_class": "Independent read-only package review",
+          "observation": "Updates have limited coverage and do not demonstrate functional recovery after every failure."
+        },
+        {
+          "observed_at": "2026-12-28T14:09:24Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Dev5 Pi setup interface on a simulated laptop display. 24 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:10:42Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Dev5 offline website behavior checks including interruption. 8 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:56Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Backup queue and transfer fixtures. 82 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:13Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Recovery and connectivity fixtures. 45 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:12Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Update and migration checks. 50 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:23Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Pi pairing and maintenance fixtures. 85 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:17Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "Extracted laptop Link and Pi application fixtures. 43 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:59Z",
+          "evidence_class": "Isolated software tests",
+          "observation": "MCP, event history, dashboard, connection, recovery and Home update checks. 77 passed."
+        },
+        {
+          "observed_at": "2026-12-28T14:16:16Z",
+          "evidence_class": "Synthetic storage tests",
+          "observation": "132 passed. One real root and device test was intentionally skipped."
+        },
+        {
+          "observed_at": "2026-12-28T14:09:22Z",
+          "evidence_class": "Isolated installer test error",
+          "observation": "113 passed. One fixture could not load the destination module from the test directory. The module is in the package. This run is incomplete."
+        },
+        {
+          "observed_at": "2026-12-28T14:15:59Z",
+          "evidence_class": "Isolated account dispatch",
+          "observation": "The 42.15 card rejects the new website action. The matching dev5 card accepts it. Both accept Filen and private access."
+        },
+        {
+          "observed_at": "2026-12-28T14:17:26Z",
+          "evidence_class": "Three controlled reproductions",
+          "observation": "A paused copy verified early and later caught up. A simulated untracked cloud file reached replacement without a history copy. Two service start failures required attention. No provider or hardware tested."
+        },
+        {
+          "observed_at": "2026-12-28T13:52:47Z",
+          "evidence_class": "Previous offline ARM64 guest run",
+          "observation": "The reviewed packages match the previous 41 passing checks. No new guest boot during this review."
+        }
+      ],
+      "evidence_class": "Read-only package reviews and isolated tests. Prior guest evidence only.",
+      "detail": "The Pi setup now waits longer for the website. Laptop Manager can still stop early. A test with a long pause showed that a partial file could be verified before the complete version followed. No real data loss was observed. The 42.15 card rejects the new website action even if the desktop offers it. A fresh card and an app update do not install the same components.",
+      "limits": "These results cover local artifacts and synthetic tests. The signed-in public site, provider behavior, device performance and real recovery are unverified for dev5. The earlier ARM64 run used simulated network responses. No release or merge was performed."
     }
   },
   "operational_health": {

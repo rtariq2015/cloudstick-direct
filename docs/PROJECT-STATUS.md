@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T13:55:34Z (UTC). **Milestone:** Preview 42.16 website setup.
-**Overall status:** Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available.
+**Updated:** 2026-12-28T14:20:07Z (UTC). **Milestone:** Preview 42.16 dev5 review and project audit.
+**Overall status:** Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `39e2aead77dbc4e5173b40fe76f26fa1368efb6b` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `1eaf0c2409d60f65b3a083875e5e9567d5343680` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | The local packages passed offline testing. Independent review and a supervised internet test remain. |
-| Completed tasks | Added an optional Public website action beside Tailscale in Accounts; Added automatic readiness checks, a progress display and a separate Publish website confirmation; Verified the package files and ran the installer and setup tests on an isolated ARM64 guest |
-| Remaining tasks | Independently review the new packages and card files; With separate approval, verify a new Pi address, Funnel permission and a signed-in test download on spare hardware |
+| Active tasks | Review complete. Awaiting a decision on the order of repairs. |
+| Completed tasks | Matched both dev5 packages to the previous guest run and verified the staged card inventory; Completed four independent offline reviews covering website security, setup integrity, backup and the update lifecycle; Reproduced the older card mismatch and three failure behaviors with disposable fixtures; Ran 514 successful broader checks with one intentional skip, 24 desktop checks and eight website scenarios. The separate installer rerun passed 113 of 114 with one test environment error. |
+| Remaining tasks | Prove safe completion of USB copies and preserve unrelated Filen files; Make the old card upgrade and interrupted rollback recoverable, with functional checks; Align website deadlines, improve sign-in availability and complete the missing test fixture; Obtain separate approval for physical backup and restore, public sign-in and deployment checks |
 | Source reconciliation | The checksums below identify local dev5 test packages. Neither checkout identifies a dev5 installation on a physical Pi. |
-| Automated test results | Laptop installer and website tests: 114 passed / 0 skipped; Laptop GTK setup tests on a compact display: 24 passed / 0 skipped; Laptop Manager account tests: 37 passed / 0 skipped; ARM64 guest website and address tests: 34 passed / 0 skipped; ARM64 guest setup and consent tests: 7 passed / 0 skipped; Offline browser viewport checks: 2 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (earlier dev4 only) (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (earlier dev4 only) (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (39e2aea): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test. |
-| Raspberry Pi modified? | **No** — Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed. |
-| Required owner approvals | The owner authorized the installer change and offline virtual testing. Physical installation and public exposure require separate approval. |
-| Exact recommended next action | Review the dev5 installer and desktop packages together before testing publication on a spare Pi. |
-| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.16 dev5 website setup. |
-| Attempt budgets | One ARM guest run passed. The first desktop test environment lacked a helper module, which the original kit supplied. Browser checks used the existing shared runtime. Prior live attempt records remain unchanged. |
+| Automated test results | Dev5 Pi setup interface on a simulated laptop display: 24 passed / 0 skipped; Dev5 offline website behavior checks including interruption: 8 passed / 0 skipped; Backup queue and transfer fixtures: 82 passed / 0 skipped; Recovery and connectivity fixtures: 45 passed / 0 skipped; Update and migration checks: 50 passed / 0 skipped; Pi pairing and maintenance fixtures: 85 passed / 0 skipped; Extracted laptop Link and Pi application fixtures: 43 passed / 0 skipped; MCP, event history, dashboard, connection, recovery and Home update checks: 77 passed / 0 skipped; SD installer and recovery fixtures: 132 passed / 1 skipped; Isolated installer rerun including one missing test path: 113 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Dev5 website security and setup integrity, helper (a256522): Independent package review completed. Slow setup can exceed Manager timing. See the audit findings.; Dev5 website security and setup integrity, desktop (05b8566): Independent package review completed. Separate publication consent retained. Physical behavior unverified.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (1eaf0c2): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Independent guide review (6ade519): Earlier guide diff only. No new independent review of this status update.; Related package · cloudstick-link-dev4.deb (da6a08d): Offline audit reference only.; Related package · cloudstick-installer_0.6.0+candidate3.fresh12_all.deb (f638281): Independent lifecycle and data reviews included this package. No approval implied.; Related package · cloudstick-updater_0.7.1~rc42.15_arm64.deb (4f26955): Independent lifecycle and data reviews included this package. No approval implied. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Automatic backup can verify a partial file after a long pause. Transfer verification alone cannot prove the host has finished writing.; An untracked same-name cloud file may be replaced without a verified history copy. Actual provider collision behavior is unverified.; The package updater omits the separate card scripts and deployed recovery copies. The old card rejects the new website action.; Service resume failures can require intervention after a package update. An interrupted restore also stops for help.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment. |
+| Raspberry Pi modified? | **No** — No physical Pi, USB drive, live website, credential or cloud account was accessed or changed. |
+| Required owner approvals | The owner requested a review and project audit. No software repair, deployment or live testing was included. |
+| Exact recommended next action | First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability. |
+| Suggested owner prompt | Fix the two backup integrity gaps first and demonstrate them with offline interrupted-copy and conflicting-file tests. Keep my Pi unchanged. |
+| Attempt budgets | The isolated installer rerun reached two attempts. One missing test path remains. Backup and dashboard fixture imports were corrected within two attempts. The paused-copy simulation used the production sampling cadence on its second run. Prior live counters were preserved. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,25 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev5 review and project audit
+
+2026-12-28T14:20:07Z · [Previous setup check](#preview-4216-website-setup) · [Dated evidence](PROJECT-STATUS.json)
+
+**Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable.**
+
+The Pi setup now waits longer for the website. Laptop Manager can still stop early. A test with a long pause showed that a partial file could be verified before the complete version followed. No real data loss was observed. The 42.15 card rejects the new website action even if the desktop offers it. A fresh card and an app update do not install the same components.
+
+**What to fix first**
+
+1. Verify that the computer has finished writing before calling a backup complete. Keep the cable connected if the computer can safely release the drive. The [Linux USB storage documentation](https://docs.kernel.org/usb/mass-storage.html) explains why a writable host can buffer changes.
+2. Protect an existing cloud file when the local backup history has no record of it. Verify that a restore works in a separate folder.
+3. Update the card scripts together with the desktop and check that the services start again. Offer a clear recovery option if an update stops.
+4. Give laptop setup enough time for all website checks and cleanup. Keep every visitor’s login available during other failed sign-ins. [Tailscale documents the delay for a new address](https://tailscale.com/docs/features/tailscale-funnel).
+
+Ran 514 successful broader checks with one intentional skip, 24 desktop checks and eight website scenarios. The separate installer rerun passed 113 of 114 with one test environment error. The three separate failure simulations reproduced known weaknesses. They do not count as product passes.
+
+These results cover local artifacts and synthetic tests. The signed-in public site, provider behavior, device performance and real recovery are unverified for dev5. The earlier ARM64 run used simulated network responses. No release or merge was performed.
 
 ## Preview 42.16 website setup
 
@@ -1082,7 +1101,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Review the dev5 installer and desktop packages together before testing publication on a spare Pi. See [next steps](NEXT-STEPS.md).
+First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

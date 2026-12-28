@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable. No physical Pi, USB drive, live website, credential or cloud account was accessed or changed.
+
 ## Preview 42.16 website setup · 2026-12-28T13:55:34Z
 
 [Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available. Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed.

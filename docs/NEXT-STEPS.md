@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · First establish when the computer has finished writing and protect untracked Filen files. Then test an upgrade from the previous card, service recovery, website timing and sign-in availability.
+
+Suggested request — Fix the two backup integrity gaps first and demonstrate them with offline interrupted-copy and conflicting-file tests. Keep my Pi unchanged.
+
 ## Preview 42.16 website setup · 2026-12-28T13:55:34Z
 
 [Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Review the dev5 installer and desktop packages together before testing publication on a spare Pi.
