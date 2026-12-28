@@ -1,5 +1,260 @@
 # Project changelog
 
+## CloudStick Direct release preparation · 2026-12-28T22:29:10Z
+
+[Draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) · [Build and audit](../release/README.md)
+
+Aligned desktop and first-boot inputs, kept backup warnings visible, distinguished name conflicts, reduced repeated directory checks and checked local metadata before updates. Added clearer account consent and an illustrated setup and update guide. Five local outputs matched their hashes. 650 selected tests passed. No deployment.
+
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · CloudStick Link now includes Install on Pi. The local Linux package passed laptop checks and the update command passed virtual Pi tests. Testing used synthetic files, an offline SSH peer and a separate isolated ARM guest with simulated administrator approval, USB state and services. No live remote installation, off-site connection or cloud upload was tested in this milestone.
+
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · One supervised hardware test of the signed update passed. Link’s standard Send action could not confirm delivery. The supervised test covered a signed application update in place. Off-site installation, physical rollback and new cloud uploads remain untested.
+
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The four package checks and the isolated signing preflight passed. A signed update and a real installation test are still pending. No device changes during signing preparation. No release key created or update sent.
+
+## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
+
+[Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Local tests passed for the setup procedure and update screens. Neither update method has a verified signed release available. The owner authorized tool setup only. The change record is private. No application release was installed or published.
+
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · The read-only readiness check is complete. The update remains on hold until the private updater and recovery requirements are met. The one approved read-only check finished. The execution receipt records no installation, restart, configuration change, formatting or cloud test. Device findings remain private.
+
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Local update and recovery files passed integrity checks. Installation remains on hold. Readiness checks only. No installation, restart, formatting, configuration changes or cloud tests.
+
+## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
+
+[Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · The in-place update materials and recovery copies are ready for a supervised check. No production update has been signed, installed or released. Local preparation only. No physical Pi connection, software installation, reboot, format, public sharing change or live cloud test.
+
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · Two independent reviewers found no blocking security or data integrity issue in the supported dev13 private update. All 153 regression tests passed again. The three issues from dev12 stayed fixed in the scenarios tested. No physical Pi access, installed application changes, live backups, software release or SD card formatting.
+
+## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · The local dev13 build fixes all three issues from the dev12 review. All 153 regression tests passed. The virtual Pi restored the previous version, repaired the interrupted history message and kept a later update after restarting on the same virtual card. Local test builds and isolated virtual Pi only. No live device access, change to the installed laptop app, SD card formatting or software release.
+
+## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Two independent reviewers identified two medium issues and one low issue. All three were reproduced offline. No test data loss or installation without approval was observed. Resolve the two medium issues before a physical trial. Offline review only. No hardware login, application change, real signing setup, live backup or release.
+
+## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · All three dev11 findings were corrected in the local build. The virtual Pi recovered from a failed update and a failed first restore, then kept a fresh signed update after restarting on the same card. Local and virtual testing only. No physical Pi access, replacement of the installed laptop app, formatting or software release.
+
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Two independent reviewers found one medium and two low issues. The offline checks with synthetic data showed no unauthorized installation or loss of test data. Resolve the recovery warning before a physical trial. Offline review only. No hardware login, application change, real signing setup, live backup or release.
+
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · The virtual Pi restored the earlier version after a forced failure, then accepted the next signed update and kept it after a restart. The same virtual card retained its data. Virtual Pi only. No login to a physical device, installation on hardware, SD card formatting or software release.
+
+## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
+
+[Update readiness](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · The in-place update is on hold. The six local packages match the independent review. The configured GitHub channel has no signed dev10 update. Read-only diagnostics only. No SSH session, software change, restart, card formatting or cloud backup test.
+
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · The independent offline review found no blocking issue in Preview 42.16 dev10 for the tested upgrade path. All five checks that failed on dev9 now pass. Hardware testing is still pending. No physical Pi access, installation on hardware, live account access, cloud upload, reboot or software release.
+
+## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
+
+[Installation and diagnostics](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Preview 42.16 dev10 passed the virtual Pi upgrade, rollback and restart tests without formatting. Diagnostics now show backup conflicts and safe-eject waits. Setup detected incomplete installations and conflicting startup rules. All device testing used a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.
+
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · Both dev8 fixes passed the dev9 review. The new backup messages can be missing from diagnostic history. Two installation checks also need attention outside the standard update path. Keep dev9 in testing. No physical Pi access, installation, account access, upload, reboot or software release.
+
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Update verification](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Preview 42.16 dev9 passed the virtual Pi update, rollback and restart checks without formatting. The older updater declined the new package. A backup restart during the final check correctly prevented a false success message. All device testing ran on a virtual Pi. No physical Pi, real USB drive, public website or cloud account was accessed.
+
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · Hold Preview 42.16 dev8. The backup repair passed review. Two update problems remain, one with confirming backup startup and one with installing the updater in the right order. No physical Pi access, installation, account access, upload, reboot or software release.
+
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History. All device testing ran offline on a virtual Pi. No physical device, real USB drive, website or cloud account was accessed.
+
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation. No changes to any device or account. No installation, reboot, live upload or public release.
+
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · Preview 42.16 dev7 passed the in-place upgrade and automatic rollback tests on one virtual Pi card. Neither step required formatting. Offline testing only. No physical Pi, real USB drive, web service or cloud account was accessed or modified.
+
+## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
+
+[Update and rollback](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · The upgrade to 42.16 dev6 failed its final check on the virtual Pi. Automatic rollback passed, including a restart on the same card. Keep the existing installation. The physical Pi, SD card, USB equipment, Filen and public website were untouched.
+
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Backup checks](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Both backup fixes passed the offline virtual Pi tests. The physical Pi is unchanged. No physical Pi, USB drive, live website or cloud account was accessed or changed.
+
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Review and audit](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Four independent reviews completed. Hold the dev5 rollout until backup completion and the upgrade path are reliable. No physical Pi, USB drive, live website, credential or cloud account was accessed or changed.
+
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Website setup tests](PROJECT-STATUS.md#preview-4216-website-setup) · Preview 42.16 dev5 adds optional public website setup on the Pi and waits for a slow address to become available. Only the offline virtual machine received the test packages. No physical Pi, USB drive, cloud account or public website was changed.
+
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The public test website required a password on both devices and again after the setup connection closed. The Pi restarted once. The website address and the matching Guardian setting were saved after backup. The website restarted and the temporary delay was removed. No formatting or file transfer was requested. The owner enabled persistent public access to the password-protected test website.
+
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Public access check](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The website remains private. A suspended USB connection blocked the public setup checks. The USB recovery tool ran. A USB service restart was not confirmed. The Pi did not reboot and the website was unchanged.
+
+## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
+
+[Website check](PROJECT-STATUS.md#preview-4216-dev4-website-check) · Public website setup remains incomplete. The last connection closed before the first remote check returned. No public address was verified. No website change was observed. Both earlier checks stopped before administrator access. The final connection returned no activation result.
+
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Five-file backup test](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · All five sample files reached Filen automatically. Separate downloads matched the originals byte for byte, including two files with the same name in different folders. The backup queue cleared. One supervised connection checked the existing setup. Five new samples were retained on USB and in Filen. No settings change, reboot of the physical device or software deployment.
+
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Supervised restart check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte. Both test copies were retained. No formatting, configuration change or new pairing.
+
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Completed a supervised dev4 update](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). Checked 113 installed files, reopened Link without a new pairing code and confirmed two scheduled status readings. The trial preserved the existing card and verified both recovery packages.
+
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Reviewed dev4 independently](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Verified the two packages, the previous test evidence and the three fixes. Confirmed a limitation when running two copies of 42.15 and a private temporary file that can remain after a sudden exit. The reviewer supports supervised testing. No application or hardware changes.
+
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[Fixed three pairing issues](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). An older window can no longer take over the tested save. Orca stops retrying after a change of Pi. Link offers **Review saved pairing** after a save error. All 178 laptop tests passed and the 85 Pi tests passed again on ARM. Tested updates in both directions and automatic recovery from a failed final check on the virtual Pi. No physical changes.
+
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[Reviewed the exact dev3 packages](PROJECT-STATUS.md#preview-4216-dev3-independent-review). Verified the archive checksums and earlier test records. Confirmed the removal screen fix and reproduced a narrow overlap with older versions, a pending connector retry and unclear interrupted-save guidance. No software or hardware change.
+
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Fixed both pairing issues and tested recovery](PROJECT-STATUS.md#pairing-update-and-rollback). Link now checks for other windows and refreshes the saved connection after an uncertain removal. All 172 laptop tests passed and 80 Pi tests passed again on ARM. Verified both upgrade directions and automatic Pi recovery after a simulated failure. No physical changes.
+
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Reviewed the final pairing fixes](PROJECT-STATUS.md#final-pairing-review). The five original checks passed. Separate tests confirmed an upgrade risk if an older client is still pairing and a misleading message after a disk error. The installed apps were unchanged.
+
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[Corrected all five pairing findings](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test) and reduced delays when opening panels. Both apps passed isolated laptop checks. The virtual Pi kept the sample data during an in-place update and passed the repeated checks.
+
+## Pairing interface review · 2026-12-28T01:07:43Z
+
+[Completed the independent review](PROJECT-STATUS.md#pairing-interface-review) of the development pairing screens and verified the two findings. Additional checks found a cancellation warning missing from Setup, incomplete cleanup after a failed save and a line wrapping issue. No product files were changed.
+
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[Updated the pairing screens locally](PROJECT-STATUS.md#pairing-interface-preview). The Pi shows a countdown and instructions for expired codes. Link offers an explicit way to enter a new code from Overview. All 106 focused tests passed.
+
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+Completed one approved write and [direct verification](PROJECT-STATUS.md#preview-4215-card-verification) of the reviewed Preview 42.15 image. All 5,821,693,952 image bytes matched by SHA-256. No Pi boot or software release occurred.
+
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+Prepared the [local spare card kit](PROJECT-STATUS.md#preview-4215-spare-card-preparation) with an offline checklist, a copy checker and four sample files. All 258 original kit entries and the five included packages matched the independent review record. The compressed image, all 5,821,693,952 expanded bytes and both partition boundaries matched. All 11 files listed for the spare kit passed their checks. No software release, card write or hardware trial occurred.
+
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+The [independent review](PROJECT-STATUS.md#preview-4215-independent-review) confirmed the two 42.14 website fixes. All 362 focused tests passed on the first run, with no skips. They cover setup (92), backup (82), updater (50), laptop Link (34), maintenance and Home (73), and virtual Pi helpers (31). They overlap the original build tests. The kit, image and retained drive checks matched. No physical device or software was changed.
+
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+[Preview 42.15](PROJECT-STATUS.md#preview-4215-test-record) adds **Check result** for uncertain repairs and explains when Guardian can change Wi-Fi networks. 543 application tests passed in eight suites. One administrator-only SD test was skipped. All 34 Linux laptop tests and the three selected virtual Pi stages passed. The test drive matched after reboot. No changes to the physical Pi, real USB storage, laptop installation or accounts. No software release, card write or merge.
+
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [independent review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed the recovery changes on the fresh candidate. Dropped replies exposed misleading repair buttons. A simulated network switch contradicted the website’s Wi-Fi notice. Both findings are low severity.
+
+All 358 focused tests passed, including 34 laptop tests. All 258 kit files matched. The coordinator separately verified the five packages, the compressed and expanded SD image, 247 product files and 302 image entries and permissions. All 114 saved evidence checksums matched. The 12 recorded virtual Pi stages included three simultaneous starts. All seven pairs of full 16 GiB test-drive checksums matched. No virtual Pi was booted again during this review.
+
+Keep the working card intact. The reviewer recommends only a separately approved, supervised trial on a spare card with sample files. No software or physical device changed.
+
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+[Preview 42.14](PROJECT-STATUS.md#preview-4214-test-record) checks which copy of Home is running and remembers interrupted work on the Pi. Link and the website require review before another task can start.
+
+543 application tests passed across eight suites. One administrator-only SD test was skipped. All 34 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) found three medium issues. Additional tests reproduced a wrong Home version after a failed save, a missing task after Link access changed and a missing repair result after the local website service restarted. All 342 focused tests passed. The coordinator rechecked saved evidence from 12 virtual stages. No product or physical device changed.
+
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+[Preview 42.13](PROJECT-STATUS.md#preview-4213-test-record) shows the last verified Home version and the outcome of an update. An interrupted Link request remains visible after a restart until someone reviews it on the Pi.
+
+538 application tests passed across eight suites. One administrator-only SD test was skipped. All 32 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
+## Preview 42.12 independent review · 2026-12-27T18:44:53Z
+
+The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) confirmed the setup and backup list fixes in the tested paths. SSH recovery held. Additional tests reproduced incorrect Home update status and loss of an unfinished task after a simulated restart. All 295 focused tests passed and the saved results from 12 virtual stages were rechecked. No application or physical device changed.
+
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+[Preview 42.12](PROJECT-STATUS.md#preview-4212-test-record) addresses the five issues reported in the 42.11 review. Setup waits for a confirmed write, the backup list checks when the data was collected, and Link handles all update replies and interrupted requests.
+
+529 application tests passed across eight suites. One administrator-only SD test was skipped. All 28 packaged laptop tests and 12 virtual Pi stages passed. All seven drive comparisons matched. No connection to a physical Pi, account sign-in, change to real USB storage, application installation, software publication or merge.
+
+## Preview 42.11 independent review · 2026-12-27T17:13:35Z
+
+The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) found four medium issues and one low issue. The SSH and early Guardian fixes held. Additional checks exposed gaps in saving setup, the freshness of the backup list and two laptop controls. The coordinator ran 264 focused tests and checked the saved evidence from all 12 virtual stages. No application files or devices changed.
+
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+[Preview 42.11](PROJECT-STATUS.md#preview-4211-test-record) delayed Guardian and the first automatic drive refresh until their respective checks passed. It preserved the SSH startup preference after interruption and added a warning for an overdue or failed local backup list refresh.
+
+CloudStick Link is a separate Linux laptop app with Windows-style navigation. It uses the same private pairing as its local MCP connector. The overview separates a scheduled Guardian check from its last reported result. If a check fails or expires, the app clears the old readings and disables the maintenance controls. The laptop can ask to restart the local website, look for saved Wi-Fi networks or check for an update. Each request needs Review on the Pi within two minutes. Link checks the reply against the request it sent. It does not install updates, accept arbitrary commands or start a new SSH server.
+
+All 12 virtual Pi stages passed. Guardian stayed off through both interrupted installations. The local backup list now warns about late or failed checks. CloudStick Link passed 25 separate laptop tests with a simulated connection. 525 application tests passed across eight suites. One administrator-only case was skipped. Separate results include 25 laptop app tests, 16 virtual lab tests, 23 shell tests and 15 tooling tests with one skip. The inventory panel displayed nine sample states at each of two screen sizes. No software was installed on the physical Pi or laptop.
+
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) found two medium concerns involving Guardian after an interrupted setup and the freshness of the local backup list. All 214 focused tests passed. The coordinator verified the saved results for both SSH starting states and seven full drive comparisons. No application files or devices changed. Upgrades and unattended use remain on hold.
+
+## Preview 42.10 · 2026-12-27T14:57:30Z
+
+[Preview 42.10](PROJECT-STATUS.md#preview-4210-test-record) corrected SSH recovery when remote login was already running. The lab now checks the kernel, startup archive, launch settings and guest hardware profile. It checks both SSH starting states and compares the full drive across restarts. 516 application tests passed. One administrator-only case was skipped. Separate checks passed for all 10 virtual Pi helper tests, 23 shell tests and 15 tooling tests. One optional tooling test was skipped. All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen. No physical Pi or live account changed.
+
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+[Preview 42.9](PROJECT-STATUS.md#preview-429-test-record) keeps an accepted pause, protects Guardian after completion, clears stale laptop checks and corrects SSH warnings. The application suites passed 505 tests. One administrator-only case was skipped. The count includes the new regression tests and excludes separate tooling and virtual checks. The seven core virtual stages covered a fresh installation, two injected failures and three restarts. The extra interruption test found another SSH recovery problem. No physical Pi or live account changed.
+
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+[Independent review](PROJECT-STATUS.md#preview-428-independent-review) completed. All four findings were reproduced with simulated services. The review covered 227 standard cases. 226 passed, including the corrected test fixture, and one administrator-only case was skipped. Additional failure simulations reproduced the findings. The earlier 496 application passes and seven virtual stages are separate build evidence. Do not add these counts together.
+
+Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet. No application, physical device or cloud account changed during this review.
+
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+The fresh image preserves both SSH settings at first boot. The local installer now records unfinished SSH changes for recovery. Manager and the Pi check the current installation records before allowing Accounts. The desktop loads that check while the setup files are still available.
+
+[Verification](PROJECT-STATUS.md#preview-428-test-record) covered a clean setup, interruption and restarts. The application suites passed 496 tests and skipped one privileged case. The 42.8 build is local and unsigned. No physical Pi or cloud account changed.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## 2026-12-07 — final combined integration accepted
 
 Fixed independent Codex Sol high accepted tree `f24a9db463598ec386cce9d3435a9b2c6847b354` with no scoped blockers. Independent53memory scenarios and two actual inventory checks with subprocess mocked passed; worker27distinct Python methods/Bats9/persistence retained. All11original hardening hashes unchanged. No merge or Pi operation; exact-head owner merge decision next.
@@ -824,3 +1079,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>
