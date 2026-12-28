@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · All three dev11 findings were corrected in the local build. The virtual Pi recovered from a failed update and a failed first restore, then kept a fresh signed update after restarting on the same card. Local and virtual testing only. No physical Pi access, replacement of the installed laptop app, formatting or software release.
+
 ## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Two independent reviewers found one medium and two low issues. The offline checks with synthetic data showed no unauthorized installation or loss of test data. Resolve the recovery warning before a physical trial. Offline review only. No hardware login, application change, real signing setup, live backup or release.

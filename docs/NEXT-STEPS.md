@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · Plan the first supervised private update. Verify the starting versions, recovery copies, publisher and login method before requesting separate approval for setup and hardware testing.
+
+Suggested request — Prepare the one-time setup checklist for the private update and explain what I will see. Leave both devices unchanged.
+
 ## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Correct the failed-restore message, review window handling and SSH prerequisites. Test these cases, update, rollback and restart in the lab before a physical trial.
