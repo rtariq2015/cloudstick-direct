@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Both previous findings passed their regression tests](PROJECT-STATUS.md#pairing-update-and-rollback). Close older Link windows before updating. Renamed launchers may escape detection. Old versions still use their original behavior. A disk error can leave removal uncertain, so Link refreshes the screen. Choose **Revoke** on the Pi to end access. The development packages await independent review and a separate hardware trial.
+
 ## Final pairing review · 2026-12-28T01:45:54Z
 
 [Review and recovery steps](PROJECT-STATUS.md#final-pairing-review). An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating. After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check. To end Pi access, choose **Revoke** on the Pi. Physical speed, delivery and rollback still need testing.

@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** The [final pairing review](docs/PROJECT-STATUS.md#final-pairing-review) supports a supervised trial. Finish or cancel any pairing and close all older Link windows before updating. [See the next steps](docs/NEXT-STEPS.md).
+> **Keep your current SD card.** [Updates and rollback passed offline testing](docs/PROJECT-STATUS.md#pairing-update-and-rollback). The new packages await independent review. Finish or cancel pairing and close older Link windows before switching versions. [See the next steps](docs/NEXT-STEPS.md).
 
 ## Start here
 

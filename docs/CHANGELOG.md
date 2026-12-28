@@ -1,5 +1,9 @@
 # Project changelog
 
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Fixed both pairing issues and tested recovery](PROJECT-STATUS.md#pairing-update-and-rollback). Link now checks for other windows and refreshes the saved connection after an uncertain removal. All 172 laptop tests passed and 80 Pi tests passed again on ARM. Verified both upgrade directions and automatic Pi recovery after a simulated failure. No physical changes.
+
 ## Final pairing review · 2026-12-28T01:45:54Z
 
 [Reviewed the final pairing fixes](PROJECT-STATUS.md#final-pairing-review). The five original checks passed. Separate tests confirmed an upgrade risk if an older client is still pairing and a misleading message after a disk error. The installed apps were unchanged.

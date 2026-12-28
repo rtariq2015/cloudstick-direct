@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Read the update and rollback results](PROJECT-STATUS.md#pairing-update-and-rollback). Review the exact Pi and Link development packages before a supervised update on real devices.
+
+Before switching versions, finish or cancel pairing and close all Link windows. Keep the SD card. After reopening Link, check the saved Pi before starting a new pairing. The original 42.15 packages remain available for recovery.
+
+Suggested request — Run the independent security and data integrity review of the 42.16 dev3 update and rollback fixes.
+
 ## Final pairing review · 2026-12-28T01:45:54Z
 
 [Read the review](PROJECT-STATUS.md#final-pairing-review). Prepare and test the update and rollback procedure offline, including how to close older Link windows before switching versions.
