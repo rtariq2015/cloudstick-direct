@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T02:57:47Z",
+  "updated_at": "2026-12-28T03:04:56Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 pairing fixes",
-    "overall_status": "All three pairing fixes passed offline tests. The virtual Pi and the isolated laptop updated from 42.15 and went back to it without losing the saved connection or sample files.",
+    "milestone": "Preview 42.16 dev4 independent review",
+    "overall_status": "The reviewer found no material regression in dev4. All three dev3 fixes passed the offline checks. A supervised update from 42.15 is reasonable with one Link window and a verified way back.",
     "source_version": {
-      "git_sha": "d6a13e9c5253dc1861b2eefa3ef637782397c3df",
+      "git_sha": "53cbe6bc881e1b23bbe7ef5fd4fd3bdf71696a7a",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T02:54:40Z",
+        "verified_at": "2026-12-28T03:02:36Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,19 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "d6a13e9c5253dc1861b2eefa3ef637782397c3df",
-        "verified_at": "2026-12-28T02:54:40Z",
-        "scope": "Documentation only. Head checked before this report."
+        "verified_head_sha": "53cbe6bc881e1b23bbe7ef5fd4fd3bdf71696a7a",
+        "verified_at": "2026-12-28T03:02:36Z",
+        "scope": "Documentation only. Head checked before the dev4 independent review report."
       }
     ],
     "active_tasks": [
-      "Offline testing complete. The development packages await independent review."
+      "Independent review and offline checks complete. No installation is in progress."
     ],
     "completed_work": [
-      "Kept an older Link window from replacing a new pairing during a slow save",
-      "Stopped the connector before retrying after a change of Pi",
-      "Added a way to review a pairing after a save error",
-      "Tested updates in both directions and automatic Pi recovery after a failed check"
+      "Verified two package checksums and 113 packaged files",
+      "Matched the earlier test and rollback records",
+      "Rechecked the three fixes offline and confirmed the two limits on recovery"
     ],
     "component_status": [
       {
@@ -126,8 +125,8 @@
       }
     ],
     "remaining_work": [
-      "Review both development packages independently",
-      "Verify delivery and recovery on physical devices with separate approval"
+      "Prepare and separately authorize a supervised test with rollback",
+      "Address cleanup after an abrupt exit before a wider rollout"
     ],
     "new_audit_findings": [
       {
@@ -165,28 +164,28 @@
     },
     "automated_tests": [
       {
-        "scope": "Pi application on laptop",
+        "scope": "Earlier run verified · Pi application on laptop",
         "passed": 85,
         "total": 85,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Link on laptop",
+        "scope": "Earlier run verified · Link on laptop",
         "passed": 43,
         "total": 43,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Updater tests on laptop",
+        "scope": "Earlier run verified · Updater tests on laptop",
         "passed": 50,
         "total": 50,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Same Pi tests repeated on ARM",
+        "scope": "Earlier run verified · Same Pi tests repeated on ARM",
         "passed": 85,
         "total": 85,
         "failed": 0,
@@ -796,14 +795,14 @@
     },
     "reviews": [
       {
-        "reviewer": "Previous independent Pi review",
-        "reviewed_sha": "c7c8192b3321865add464cbe8930092438f3413f82abc6dd3c7803e161e5cd05",
-        "result": "Covered dev3 only. The new dev4 packages await review."
+        "reviewer": "Independent review of Pi package",
+        "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+        "result": "No material regression. Supervised testing only. No release approval."
       },
       {
-        "reviewer": "Previous independent Link review",
-        "reviewed_sha": "70886c15d2404456860d9fb2d71e1701ff78aed1626d4dd848bd80909a46283e",
-        "result": "Covered dev3 only. The new dev4 packages await review."
+        "reviewer": "Independent review of Link package",
+        "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+        "result": "No material regression. Supervised testing only. No release approval."
       },
       {
         "reviewer": "Manager draft",
@@ -812,26 +811,25 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "d6a13e9c5253dc1861b2eefa3ef637782397c3df",
+        "reviewed_sha": "53cbe6bc881e1b23bbe7ef5fd4fd3bdf71696a7a",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "Independent review of dev4 is pending.",
-      "Close all Link windows before switching versions. Earlier versions retain their own behavior. The window check covers standard Linux launches.",
-      "A sudden stop during a save may leave an empty local entry. Check access on the Pi before removing an entry.",
-      "Physical delivery and recovery across power loss remain unverified."
+      "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+      "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+      "Live delivery, real USB and account activity, and recovery across power loss remain unverified."
     ],
     "required_owner_approvals": [
-      "Owner requested the three fixes and tests on the virtual Pi and laptop",
-      "Live testing, installation, software publication and merge require separate approval"
+      "Owner requested the independent review",
+      "Fixes, physical testing, software publication and merge remain separate decisions"
     ],
-    "next_action": "Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing.",
-    "suggested_owner_prompt": "Review the Preview 42.16 dev4 Pi and CloudStick Link packages independently for security and data integrity.",
+    "next_action": "Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device.",
+    "suggested_owner_prompt": "Prepare the supervised dev4 update and rollback plan. Keep my current SD card and leave both devices unchanged.",
     "pi_modified": false,
-    "pi_activity": "No changes to the physical Pi, SD card, installed CloudStick Link or real pairings.",
-    "record_semantics": "The laptop used a temporary installation and virtual displays. Both ARM guests ran offline. Physical hardware, live accounts, automatic downloads, power loss and backup transfers remain untested.",
-    "attempt_budget_state": "Both ARM runs and both isolated laptop sequences passed on the first run. The initial wording check needed a correction. Two local test setup paths were corrected. Earlier records remain intact.",
+    "pi_activity": "Review and local fixtures only. No changes to the physical Pi, SD card or installed laptop app.",
+    "record_semantics": "An independent reviewer inspected extracted files. The coordinator verified both archives, the 113 package files, six source changes and 57 earlier evidence files. Verified records of 178 earlier laptop tests and 85 ARM repetitions. New tests used offline fixtures and simulated process stops. No guest reboot, hardware access, real pairing, cloud, power loss, live USB tests or signed delivery in this review.",
+    "attempt_budget_state": "The first launch ended before code review because the temporary directory lacked a repository. The second completed in an isolated read-only repository. Both launch records are retained.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2550,6 +2548,69 @@
           "Live delivery, real USB and account activity, and recovery across power loss are unverified."
         ],
         "updated_at": "2026-12-28T02:34:30Z"
+      },
+      "at_dev4_fixes": {
+        "reviews": [
+          {
+            "reviewer": "Previous independent Pi review",
+            "reviewed_sha": "c7c8192b3321865add464cbe8930092438f3413f82abc6dd3c7803e161e5cd05",
+            "result": "Covered dev3 only. The new dev4 packages await review."
+          },
+          {
+            "reviewer": "Previous independent Link review",
+            "reviewed_sha": "70886c15d2404456860d9fb2d71e1701ff78aed1626d4dd848bd80909a46283e",
+            "result": "Covered dev3 only. The new dev4 packages await review."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "d6a13e9c5253dc1861b2eefa3ef637782397c3df",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "attempt_budget_state": "Both ARM runs and both isolated laptop sequences passed on the first run. The initial wording check needed a correction. Two local test setup paths were corrected. Earlier records remain intact.",
+        "overall_status": "All three pairing fixes passed offline tests. The virtual Pi and the isolated laptop updated from 42.15 and went back to it without losing the saved connection or sample files.",
+        "automated_tests": [
+          {
+            "scope": "Pi application on laptop",
+            "passed": 85,
+            "total": 85,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Link on laptop",
+            "passed": 43,
+            "total": 43,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Updater tests on laptop",
+            "passed": 50,
+            "total": 50,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "scope": "Same Pi tests repeated on ARM",
+            "passed": 85,
+            "total": 85,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Independent review of dev4 is pending.",
+          "Close all Link windows before switching versions. Earlier versions retain their own behavior. The window check covers standard Linux launches.",
+          "A sudden stop during a save may leave an empty local entry. Check access on the Pi before removing an entry.",
+          "Physical delivery and recovery across power loss remain unverified."
+        ],
+        "updated_at": "2026-12-28T02:57:47Z"
       }
     },
     "live_website_deployment": {
@@ -6471,6 +6532,152 @@
         }
       ],
       "limits": "The laptop used a temporary installation and virtual displays. Both ARM guests ran offline. Physical hardware, live accounts, automatic downloads, power loss and backup transfers remain untested."
+    },
+    "pairing_dev4_review": {
+      "reported_at": "2026-12-28T03:04:56Z",
+      "evidence_verified_at": "2026-12-28T03:03:59Z",
+      "evidence_class": "Independent read-only inspection of the extracted packages, separate archive verification and synthetic checks",
+      "pi_deb_sha256": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+      "link_deb_sha256": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+      "worktree_base": "423b768d9b64ccd10976400994bc43fb05f2f257",
+      "reference": "PROJECT-STATUS.md#preview-4216-dev4-independent-review",
+      "review": {
+        "start": "2026-12-28T03:00:38Z",
+        "end": "2026-12-28T03:03:02Z",
+        "verdict": "No material dev4 regression found. Suitable for a separately approved supervised trial from 42.15 and back. Use one Link window, finish pending work and reopen the connector after updates. Release readiness has not been established."
+      },
+      "previous_run": "See pairing_dev4_fixes for dated runs, methods and units. Rechecked checksums and results without repeating the full test suite or rebooting the guest.",
+      "rechecked": [
+        {
+          "scope": "Application packages",
+          "observed_at": "2026-12-28T03:00:08Z",
+          "count": 113,
+          "unit": "files",
+          "result": "matched"
+        },
+        {
+          "scope": "Pi and laptop update records",
+          "observed_at": "2026-12-28T03:00:32Z",
+          "count": 2,
+          "unit": "ARM runs",
+          "result": "matched"
+        },
+        {
+          "scope": "Original mixed version checks",
+          "observed_at": "2026-12-28T03:01:12Z",
+          "count": 8,
+          "unit": "sequences",
+          "result": "passed"
+        },
+        {
+          "scope": "Simultaneous updated clients",
+          "observed_at": "2026-12-28T03:01:02Z",
+          "count": 1,
+          "unit": "exchange",
+          "result": "first selection preserved"
+        },
+        {
+          "scope": "Local display after removal",
+          "observed_at": "2026-12-28T03:01:07Z",
+          "count": 1,
+          "unit": "late error",
+          "result": "refreshed to code entry"
+        },
+        {
+          "scope": "Confirmation dialogs",
+          "observed_at": "2026-12-28T03:01:06Z",
+          "count": 3,
+          "unit": "prompts",
+          "result": "declined by default"
+        },
+        {
+          "scope": "Reopening an invitation",
+          "observed_at": "2026-12-28T03:01:04Z",
+          "count": 1,
+          "unit": "reopened dialog",
+          "result": "earlier code stayed hidden"
+        },
+        {
+          "scope": "Setup and settings",
+          "observed_at": "2026-12-28T03:01:04Z",
+          "count": 5,
+          "unit": "transitions",
+          "result": "no false completion after cancellation"
+        },
+        {
+          "scope": "Old saved profile",
+          "observed_at": "2026-12-28T03:01:03Z",
+          "count": 6,
+          "unit": "desktop operations",
+          "result": "stopped before sending"
+        },
+        {
+          "scope": "Slow saves",
+          "observed_at": "2026-12-28T03:01:03Z",
+          "count": 5,
+          "unit": "sequences",
+          "result": "dev4 preserved the selected pairing in both completion orders"
+        },
+        {
+          "scope": "Connector lifetime",
+          "observed_at": "2026-12-28T03:01:03Z",
+          "count": 12,
+          "unit": "scenarios across dev3 and dev4",
+          "result": "reproduced the old retry on dev3. Dev4 stopped after a change."
+        },
+        {
+          "scope": "Pi permission and session checks",
+          "observed_at": "2026-12-28T03:01:03Z",
+          "count": 4,
+          "unit": "simulated exchanges",
+          "result": "only the unchanged pairing completed the retry"
+        },
+        {
+          "scope": "Review after an interrupted save",
+          "observed_at": "2026-12-28T03:01:08Z",
+          "count": 1,
+          "unit": "recovery sequence",
+          "result": "no resend. Declining removal preserved the saved entry."
+        },
+        {
+          "scope": "Older version after rollback",
+          "observed_at": "2026-12-28T03:03:26Z",
+          "count": 2,
+          "unit": "42.15 scenarios",
+          "result": "overlap can replace the selection. One window at a time preserved it."
+        },
+        {
+          "scope": "Simulated abrupt process exit",
+          "observed_at": "2026-12-28T03:02:03Z",
+          "count": 5,
+          "unit": "scenarios across 42.15, dev3 and dev4",
+          "result": "all three can retain a private temporary copy. Dev4 reopened without sending."
+        },
+        {
+          "scope": "Removing permission on the Pi",
+          "observed_at": "2026-12-28T03:03:00Z",
+          "count": 4,
+          "unit": "simulated request states and removal orders",
+          "result": "access ended on revoke. Pending requests cleared and running records survived."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "source": "independent review and coordinator confirmation",
+          "location": "42.15 cloudstick_link.py lines 70–76 and 144–150",
+          "observed_at": "2026-12-28T03:03:26Z",
+          "description": "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward."
+        },
+        {
+          "severity": "low",
+          "source": "independent review and coordinator process exit checks",
+          "location": "cloudstick_link.py lines 80–101 and 254–269, start.py lines 56–97",
+          "observed_at": "2026-12-28T03:02:03Z",
+          "description": "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link."
+        }
+      ],
+      "limits": "An independent reviewer inspected extracted files. The coordinator verified both archives, the 113 package files, six source changes and 57 earlier evidence files. Verified records of 178 earlier laptop tests and 85 ARM repetitions. New tests used offline fixtures and simulated process stops. No guest reboot, hardware access, real pairing, cloud, power loss, live USB tests or signed delivery in this review."
     }
   },
   "operational_health": {

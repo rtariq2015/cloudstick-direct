@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Reviewed dev4 independently](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Verified the two packages, the previous test evidence and the three fixes. Confirmed a limitation when running two copies of 42.15 and a private temporary file that can remain after a sudden exit. The reviewer supports supervised testing. No application or hardware changes.
+
 ## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
 
 [Fixed three pairing issues](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). An older window can no longer take over the tested save. Orca stops retrying after a change of Pi. Link offers **Review saved pairing** after a save error. All 178 laptop tests passed and the 85 Pi tests passed again on ARM. Tested updates in both directions and automatic recovery from a failed final check on the virtual Pi. No physical changes.

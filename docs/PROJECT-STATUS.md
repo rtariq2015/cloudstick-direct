@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T02:57:47Z (UTC). **Milestone:** Preview 42.16 dev4 pairing fixes.
-**Overall status:** All three pairing fixes passed offline tests. The virtual Pi and the isolated laptop updated from 42.15 and went back to it without losing the saved connection or sample files.
+**Updated:** 2026-12-28T03:04:56Z (UTC). **Milestone:** Preview 42.16 dev4 independent review.
+**Overall status:** The reviewer found no material regression in dev4. All three dev3 fixes passed the offline checks. A supervised update from 42.15 is reasonable with one Link window and a verified way back.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `d6a13e9c5253dc1861b2eefa3ef637782397c3df` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `53cbe6bc881e1b23bbe7ef5fd4fd3bdf71696a7a` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Offline testing complete. The development packages await independent review. |
-| Completed tasks | Kept an older Link window from replacing a new pairing during a slow save; Stopped the connector before retrying after a change of Pi; Added a way to review a pairing after a save error; Tested updates in both directions and automatic Pi recovery after a failed check |
-| Remaining tasks | Review both development packages independently; Verify delivery and recovery on physical devices with separate approval |
+| Active tasks | Independent review and offline checks complete. No installation is in progress. |
+| Completed tasks | Verified two package checksums and 113 packaged files; Matched the earlier test and rollback records; Rechecked the three fixes offline and confirmed the two limits on recovery |
+| Remaining tasks | Prepare and separately authorize a supervised test with rollback; Address cleanup after an abrupt exit before a wider rollout |
 | Source reconciliation | The preview was tested offline. The installed version and current health of any physical device are unknown. |
-| Automated test results | Pi application on laptop: 85 passed / 0 skipped; Link on laptop: 43 passed / 0 skipped; Updater tests on laptop: 50 passed / 0 skipped; Same Pi tests repeated on ARM: 85 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Previous independent Pi review (c7c8192): Covered dev3 only. The new dev4 packages await review.; Previous independent Link review (70886c1): Covered dev3 only. The new dev4 packages await review.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (d6a13e9): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Independent review of dev4 is pending.; Close all Link windows before switching versions. Earlier versions retain their own behavior. The window check covers standard Linux launches.; A sudden stop during a save may leave an empty local entry. Check access on the Pi before removing an entry.; Physical delivery and recovery across power loss remain unverified. |
-| Raspberry Pi modified? | **No** — No changes to the physical Pi, SD card, installed CloudStick Link or real pairings. |
-| Required owner approvals | Owner requested the three fixes and tests on the virtual Pi and laptop; Live testing, installation, software publication and merge require separate approval |
-| Exact recommended next action | Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing. |
-| Suggested owner prompt | Review the Preview 42.16 dev4 Pi and CloudStick Link packages independently for security and data integrity. |
-| Attempt budgets | Both ARM runs and both isolated laptop sequences passed on the first run. The initial wording check needed a correction. Two local test setup paths were corrected. Earlier records remain intact. |
+| Automated test results | Earlier run verified · Pi application on laptop: 85 passed / 0 skipped; Earlier run verified · Link on laptop: 43 passed / 0 skipped; Earlier run verified · Updater tests on laptop: 50 passed / 0 skipped; Earlier run verified · Same Pi tests repeated on ARM: 85 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (53cbe6b): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; Live delivery, real USB and account activity, and recovery across power loss remain unverified. |
+| Raspberry Pi modified? | **No** — Review and local fixtures only. No changes to the physical Pi, SD card or installed laptop app. |
+| Required owner approvals | Owner requested the independent review; Fixes, physical testing, software publication and merge remain separate decisions |
+| Exact recommended next action | Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device. |
+| Suggested owner prompt | Prepare the supervised dev4 update and rollback plan. Keep my current SD card and leave both devices unchanged. |
+| Attempt budgets | The first launch ended before code review because the temporary directory lacked a repository. The second completed in an isolated read-only repository. Both launch records are retained. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,37 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 independent review
+
+2026-12-28T03:04:56Z · [Update and rollback results](#preview-4216-dev4-pairing-fixes) · [Dated checks](PROJECT-STATUS.json) · [Next steps](NEXT-STEPS.md)
+
+**The reviewer found no material regression in dev4. All three dev3 fixes passed the offline checks. A supervised update from 42.15 is reasonable with one Link window and a verified way back.** This decision covers supervised testing only. The installed apps and physical SD card were untouched.
+
+### What passed
+
+- **Saving a pairing** · An older Link window that opened during a slow dev4 save could no longer replace the selected Pi in either tested order.
+- **Changing the Pi** · Dev3 retried an expired request after the saved Pi changed. Dev4 stopped. A request for the same Pi still succeeded. A request already accepted by the Pi can finish. Each maintenance request still needs approval on the Pi.
+- **Recovering from a save error** · **Review saved pairing** showed the saved entry without sending the code again. Declining removal kept the pairing. Confirming removal restored both entry fields.
+
+### Two limits to keep in mind
+
+| When | What we confirmed | What to do |
+|---|---|---|
+| Returning to 42.15 · medium | If two old Link windows pair at once, the later reply can replace the first choice. Using one window preserved it. | Finish pending work and close Link before switching versions. Reopen Link and the Orca connector. Check the saved Pi before sending requests. |
+| Link closes abruptly while saving · low | A forced exit at one point in the save left a private temporary copy of the pairing on 42.15, dev3 and dev4. Removing the main entry did not clear that copy. An empty entry in dev4 could be removed from the app. | If pairing was interrupted, choose **Revoke** on the Pi to end access. Then choose **Forget pairing** on the laptop if an entry remains and pair again with a fresh code. |
+
+Revoke ended access in all four simulated permission checks. It cleared pending requests and retained the record of work already running. Before wider distribution, add targeted cleanup for abandoned pairing files and test that it preserves other files and active saves.
+
+### Evidence and limits
+
+The independent reviewer inspected the extracted code from 2026-12-28T03:00:38Z to 2026-12-28T03:03:02Z. The coordinator verified the archive checksums and all 113 package files, then ran isolated checks with sample pairings and simulated requests. The earlier 178 laptop tests and 85 repeated ARM tests were verified from their records. This review did not reboot the virtual Pi.
+
+- Pi package SHA-256 `e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45`
+- CloudStick Link SHA-256 `da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3`
+- Development checkout base `423b768d9b64ccd10976400994bc43fb05f2f257`
+
+The earlier virtual Pi recovered automatically from a failed final check. The laptop returned to 42.15 through a deliberate downgrade. Automatic delivery, a real connection, USB activity, live accounts and recovery from power loss still need separate verification.
 
 ## Preview 42.16 dev4 pairing fixes
 
@@ -951,7 +982,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing. See [next steps](NEXT-STEPS.md).
+Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

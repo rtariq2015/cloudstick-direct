@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Read the dev4 review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). After returning to 42.15, use one Link window to prevent overlapping saves. If Link abruptly stops while pairing, a private temporary copy can remain even after local removal. Use **Revoke** on the Pi to end access. Review cleanup of abandoned pairing files before wider use. The three dev3 findings passed their dev4 checks.
+
 ## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
 
 [All three dev3 findings passed the new checks](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Close older Link windows before changing versions. The window check covers standard Linux launchers. A sudden stop during a save can leave an empty pairing entry. Check access on the Pi, choose **Revoke** there to end permission and remove the local entry in Link before pairing again. Independent review of dev4, live delivery and a physical trial remain open.

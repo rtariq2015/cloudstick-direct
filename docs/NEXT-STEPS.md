@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Read the independent review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device.
+
+Before any approved trial, finish pending requests, close Link and stop the old connector. Use one Link window when reopening and check the saved Pi. Keep the verified 42.15 packages available. The trial has not been authorized.
+
+Suggested request — Prepare the supervised dev4 update and rollback plan. Keep my current SD card and leave both devices unchanged.
+
 ## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
 
 [Read the fixes and test results](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Run an independent security and data integrity review of the two 42.16 dev4 packages before supervised physical testing.

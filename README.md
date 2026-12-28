@@ -5,7 +5,7 @@
 [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Change history](docs/CHANGELOG.md)
 
 > [!IMPORTANT]
-> **Keep your current SD card.** [Preview 42.16 dev4 passed offline update and recovery tests](docs/PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). The new packages await independent review. Finish or cancel pairing and close older Link windows before switching versions. [See the next steps](docs/NEXT-STEPS.md).
+> **Keep your current SD card.** The [independent dev4 review](docs/PROJECT-STATUS.md#preview-4216-dev4-independent-review) supports a supervised update test from 42.15. Finish pending work before switching versions and use one Link window at a time. [See the recovery limits](docs/KNOWN-ISSUES.md).
 
 ## Start here
 
