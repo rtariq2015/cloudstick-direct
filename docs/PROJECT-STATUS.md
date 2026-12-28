@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T03:53:16Z (UTC). **Milestone:** Preview 42.16 dev4 supervised update.
-**Overall status:** The Pi desktop app and CloudStick Link passed the supervised dev4 update. The existing SD card and laptop pairing stayed in place.
+**Updated:** 2026-12-28T04:25:43Z (UTC). **Milestone:** Preview 42.16 dev4 restart and backup check.
+**Overall status:** The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `8d8b984788a52a192bc7f88a7e825ff3ae070057` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `40eae9473d22b196a4730106ed5a2061b130b38e` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Supervised installation and connection checks complete. No wider rollout in progress. |
-| Completed tasks | Verified the original Pi package and both recovery copies; Checked 113 installed files and launched Link from Applications; Confirmed two scheduled readings and read-only communication with the saved pairing |
-| Remaining tasks | Check the appearance of the reopened Pi window; Address abandoned temporary pairing files before wider distribution |
+| Active tasks | Supervised restart and backup check complete. |
+| Completed tasks | Verified a new boot and automatic startup of 11 components; Confirmed scheduled checks and read-only Link access; Compared a newly backed-up USB file with its Filen download |
+| Remaining tasks | Check the appearance of the reopened Home screen; Review the known pairing and rollback limits before wider distribution |
 | Source reconciliation | The 71 Pi app files and 42 laptop files matched the reviewed packages. Package checksums identify this local build. The repository commit alone cannot identify an installed copy. |
-| Automated test results | Package checksums: 4 passed / 0 skipped; Original Pi files: 35 passed / 0 skipped; Installed Pi files: 71 passed / 0 skipped; Installed Link files: 42 passed / 0 skipped; Applications menu launch: 1 passed / 0 skipped; Scheduled readings: 2 passed / 0 skipped; Final read-only connector calls: 4 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (8d8b984): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; Automatic delivery, a fresh backup and recovery after power loss were outside this trial. |
+| Automated test results | Synthetic comparison cases: 6 passed / 0 skipped; Changed boot ID: 1 passed / 0 skipped; Automatic startup checks: 11 passed / 0 skipped; Completed scheduled jobs: 4 passed / 0 skipped; Installed desktop files: 71 passed / 0 skipped; Backup software files: 11 passed / 0 skipped; Installed laptop files: 42 passed / 0 skipped; Final read-only connector calls: 4 passed / 0 skipped; Automatic backup and byte comparison: 1 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent review of Pi package (e7e8799): No material regression. Supervised testing only. No release approval.; Independent review of Link package (da6a08d): No material regression. Supervised testing only. No release approval.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (40eae94): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network. |
 | Raspberry Pi modified? | **Yes** |
-| Required owner approvals | Owner approved both apps, verified terminal access and the separate local reporting timer; No release, new cloud transfer or merge authorized |
-| Exact recommended next action | Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. |
-| Suggested owner prompt | Check the updated pairing screens and explain any warnings before planning a wider rollout. |
-| Attempt budgets | The first identity check stopped before sign-in. The separately approved update succeeded after verifying the public fingerprint. A separate timer verification completed. |
+| Required owner approvals | Owner approved the restart, supervised logins, one replacement sign-in and one new test file; No further live changes, release or merge authorized |
+| Exact recommended next action | Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout. |
+| Suggested owner prompt | Check the updated Home and Link screens and explain any remaining warnings. |
+| Attempt budgets | The first prompt expired before sign-in. One approved replacement requested the only restart. The reserved verification session checked the result. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,18 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev4 restart and backup check
+
+2026-12-28T04:25:43Z · [Installation record](#preview-4216-dev4-supervised-update) · [Dated evidence](PROJECT-STATUS.json)
+
+**The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.**
+
+The backup queue was empty before restart. A different boot ID confirmed the restart. The same USB drive returned, all 11 selected services, timers and sockets started, and Guardian and the status collector completed new checks. The installed connector read the results using the existing pairing.
+
+The laptop created one short test file and safely ejected the drive. CloudStick waited for the file to stop changing, copied it through the normal backup service and recorded verification. The separate check compared the read-only USB copy and the Filen download with the original. The queue emptied without a manual upload or service restart.
+
+This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore.
 
 ## Preview 42.16 dev4 supervised update
 
@@ -996,7 +1008,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. See [next steps](NEXT-STEPS.md).
+Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

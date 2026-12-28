@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T03:53:16Z",
+  "updated_at": "2026-12-28T04:25:43Z",
   "development": {
-    "milestone": "Preview 42.16 dev4 supervised update",
-    "overall_status": "The Pi desktop app and CloudStick Link passed the supervised dev4 update. The existing SD card and laptop pairing stayed in place.",
+    "milestone": "Preview 42.16 dev4 restart and backup check",
+    "overall_status": "The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte.",
     "source_version": {
-      "git_sha": "8d8b984788a52a192bc7f88a7e825ff3ae070057",
+      "git_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T03:52:51Z",
+        "verified_at": "2026-12-28T04:25:37Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,18 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "8d8b984788a52a192bc7f88a7e825ff3ae070057",
-        "verified_at": "2026-12-28T03:52:51Z",
-        "scope": "Documentation only. Head checked before reporting the supervised update."
+        "verified_head_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
+        "verified_at": "2026-12-28T04:25:37Z",
+        "scope": "Documentation only. Head checked before the restart test report."
       }
     ],
     "active_tasks": [
-      "Supervised installation and connection checks complete. No wider rollout in progress."
+      "Supervised restart and backup check complete."
     ],
     "completed_work": [
-      "Verified the original Pi package and both recovery copies",
-      "Checked 113 installed files and launched Link from Applications",
-      "Confirmed two scheduled readings and read-only communication with the saved pairing"
+      "Verified a new boot and automatic startup of 11 components",
+      "Confirmed scheduled checks and read-only Link access",
+      "Compared a newly backed-up USB file with its Filen download"
     ],
     "component_status": [
       {
@@ -125,8 +125,8 @@
       }
     ],
     "remaining_work": [
-      "Check the appearance of the reopened Pi window",
-      "Address abandoned temporary pairing files before wider distribution"
+      "Check the appearance of the reopened Home screen",
+      "Review the known pairing and rollback limits before wider distribution"
     ],
     "new_audit_findings": [
       {
@@ -164,44 +164,51 @@
     },
     "automated_tests": [
       {
-        "scope": "Package checksums",
-        "passed": 4,
-        "total": 4,
+        "scope": "Synthetic comparison cases",
+        "passed": 6,
+        "total": 6,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Original Pi files",
-        "passed": 35,
-        "total": 35,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Installed Pi files",
-        "passed": 71,
-        "total": 71,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Installed Link files",
-        "passed": 42,
-        "total": 42,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Applications menu launch",
+        "scope": "Changed boot ID",
         "passed": 1,
         "total": 1,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Scheduled readings",
-        "passed": 2,
-        "total": 2,
+        "scope": "Automatic startup checks",
+        "passed": 11,
+        "total": 11,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Completed scheduled jobs",
+        "passed": 4,
+        "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Installed desktop files",
+        "passed": 71,
+        "total": 71,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Backup software files",
+        "passed": 11,
+        "total": 11,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Installed laptop files",
+        "passed": 42,
+        "total": 42,
         "skipped": 0,
         "failed": 0
       },
@@ -209,6 +216,13 @@
         "scope": "Final read-only connector calls",
         "passed": 4,
         "total": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Automatic backup and byte comparison",
+        "passed": 1,
+        "total": 1,
         "skipped": 0,
         "failed": 0
       }
@@ -832,25 +846,25 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "8d8b984788a52a192bc7f88a7e825ff3ae070057",
+        "reviewed_sha": "40eae9473d22b196a4730106ed5a2061b130b38e",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
-      "Automatic delivery, a fresh backup and recovery after power loss were outside this trial."
+      "The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network."
     ],
     "required_owner_approvals": [
-      "Owner approved both apps, verified terminal access and the separate local reporting timer",
-      "No release, new cloud transfer or merge authorized"
+      "Owner approved the restart, supervised logins, one replacement sign-in and one new test file",
+      "No further live changes, release or merge authorized"
     ],
-    "next_action": "Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution.",
-    "suggested_owner_prompt": "Check the updated pairing screens and explain any warnings before planning a wider rollout.",
+    "next_action": "Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.",
+    "suggested_owner_prompt": "Check the updated Home and Link screens and explain any remaining warnings.",
     "pi_modified": true,
-    "pi_activity": "Installed just the Pi desktop package and enabled its existing local status timer. No restart or formatting.",
-    "record_semantics": "The trial verified the installed software, menu launch, repeated local status checks and read-only communication. It did not test a new backup, recovery on the physical devices, a reboot, automatic delivery or a fresh pairing.",
-    "attempt_budget_state": "The first identity check stopped before sign-in. The separately approved update succeeded after verifying the public fingerprint. A separate timer verification completed.",
+    "pi_activity": "One supervised restart and one new backup. Both test copies were retained. No formatting, configuration change or new pairing.",
+    "record_semantics": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore.",
+    "attempt_budget_state": "The first prompt expired before sign-in. One approved replacement requested the only restart. The reserved verification session checked the result.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -2696,6 +2710,91 @@
         "record_semantics": "An independent reviewer inspected extracted files. The coordinator verified both archives, the 113 package files, six source changes and 57 earlier evidence files. Verified records of 178 earlier laptop tests and 85 ARM repetitions. New tests used offline fixtures and simulated process stops. No guest reboot, hardware access, real pairing, cloud, power loss, live USB tests or signed delivery in this review.",
         "next_action": "Prepare a supervised in-place update and rollback plan for 42.15. Verify both versions and obtain separate approval before changing either device.",
         "updated_at": "2026-12-28T03:04:56Z"
+      },
+      "at_dev4_install": {
+        "reviews": [
+          {
+            "reviewer": "Independent review of Pi package",
+            "reviewed_sha": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Independent review of Link package",
+            "reviewed_sha": "da6a08d29b06f075feb71ec616731949bcf9857bd1f9bda6500b4eca7009a3b3",
+            "result": "No material regression. Supervised testing only. No release approval."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "8d8b984788a52a192bc7f88a7e825ff3ae070057",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "The Pi desktop app and CloudStick Link passed the supervised dev4 update. The existing SD card and laptop pairing stayed in place.",
+        "attempt_budget_state": "The first identity check stopped before sign-in. The separately approved update succeeded after verifying the public fingerprint. A separate timer verification completed.",
+        "automated_tests": [
+          {
+            "scope": "Package checksums",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Original Pi files",
+            "passed": 35,
+            "total": 35,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Installed Pi files",
+            "passed": 71,
+            "total": 71,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Installed Link files",
+            "passed": 42,
+            "total": 42,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Applications menu launch",
+            "passed": 1,
+            "total": 1,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Scheduled readings",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Final read-only connector calls",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          }
+        ],
+        "defects_and_blockers": [
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "Automatic delivery, a fresh backup and recovery after power loss were outside this trial."
+        ],
+        "record_semantics": "The trial verified the installed software, menu launch, repeated local status checks and read-only communication. It did not test a new backup, recovery on the physical devices, a reboot, automatic delivery or a fresh pairing.",
+        "next_action": "Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution.",
+        "updated_at": "2026-12-28T03:53:16Z"
       }
     },
     "live_website_deployment": {
@@ -6819,6 +6918,79 @@
         }
       ],
       "limits": "The trial verified the installed software, menu launch, repeated local status checks and read-only communication. It did not test a new backup, recovery on the physical devices, a reboot, automatic delivery or a fresh pairing."
+    },
+    "dev4_restart_check": {
+      "reported_at": "2026-12-28T04:25:43Z",
+      "evidence_class": "Dated supervised test. No current device health inferred.",
+      "observations": [
+        {
+          "time": "2026-12-28T04:01:08Z",
+          "check": "Before restart",
+          "passed": 4,
+          "unit": "read-only connector calls"
+        },
+        {
+          "time": "2026-12-28T04:15:18Z",
+          "check": "After automatic startup",
+          "passed": 4,
+          "unit": "read-only connector calls"
+        },
+        {
+          "time": "2026-12-28T04:19:05Z",
+          "check": "Changed boot identity",
+          "passed": 1,
+          "unit": "restart"
+        },
+        {
+          "time": "2026-12-28T04:19:05Z",
+          "check": "Desktop checksum and mode comparison",
+          "passed": 71,
+          "unit": "files"
+        },
+        {
+          "time": "2026-12-28T04:19:05Z",
+          "check": "Backup checksum comparison",
+          "passed": 11,
+          "unit": "files"
+        },
+        {
+          "time": "2026-12-28T04:25:11Z",
+          "check": "systemctl is-active",
+          "passed": 11,
+          "unit": "services, timers and sockets"
+        },
+        {
+          "time": "2026-12-28T04:24:50Z",
+          "check": "systemctl show for current boot",
+          "passed": 4,
+          "unit": "scheduled jobs"
+        },
+        {
+          "time": "2026-12-28T04:19:06Z",
+          "check": "Exclusive write and readback",
+          "passed": 1,
+          "unit": "synthetic USB file"
+        },
+        {
+          "time": "2026-12-28T04:25:09Z",
+          "check": "Automatic backup and separate Filen download comparison",
+          "passed": 1,
+          "unit": "file"
+        },
+        {
+          "time": "2026-12-28T04:25:09Z",
+          "check": "Read-only queue check",
+          "passed": 1,
+          "unit": "idle result"
+        },
+        {
+          "time": "2026-12-28T04:25:21Z",
+          "check": "Installed connector after the test",
+          "passed": 4,
+          "unit": "read-only calls"
+        }
+      ],
+      "limits": "This is a dated result for one new file on the existing setup. The service check used systemctl and the installed Link connector. It did not exercise website features, remote access from another network, power loss or a full restore."
     }
   },
   "operational_health": {

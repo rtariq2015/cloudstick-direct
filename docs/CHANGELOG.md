@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Supervised restart check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The Pi restarted once, the saved laptop pairing worked again, and a new USB file reached Filen automatically. A separate download matched the original byte for byte. Both test copies were retained. No formatting, configuration change or new pairing.
+
 ## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
 
 [Completed a supervised dev4 update](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). Checked 113 installed files, reopened Link without a new pairing code and confirmed two scheduled status readings. The trial preserved the existing card and verified both recovery packages.

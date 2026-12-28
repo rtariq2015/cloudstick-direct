@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Restart and backup check](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · Keep the current card. Check the reopened Home screen and review the remaining recovery limits before any wider rollout.
+
+Suggested request — Check the updated Home and Link screens and explain any remaining warnings.
+
 ## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
 
 [Supervised update complete](PROJECT-STATUS.md#preview-4216-dev4-supervised-update) · Reopen CloudStick Home and CloudStick Link to see the new screens. Review the remaining recovery limits before wider distribution. Use one Link window when changing versions. Keep both recovery packages.

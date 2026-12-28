@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network.
+
 ## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
 
 [Supervised update findings](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). A working pairing can coexist with an SSH identity mismatch. Confirm the public fingerprint on the Pi before proceeding. If Link shows no recent report, check the local reporting timer separately from Guardian. Verify the timer on the next approved startup test.
