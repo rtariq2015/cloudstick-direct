@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged.
+
+Suggested request — Run the independent security and data integrity review of Preview 42.16 dev8, including the updater, without changing the live Pi.
+
 ## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged.

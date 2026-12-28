@@ -1,5 +1,9 @@
 # Project changelog
 
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Backup recovery](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History. All device testing ran offline on a virtual Pi. No physical device, real USB drive, website or cloud account was accessed.
+
 ## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
 
 [Independent review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation. No changes to any device or account. No installation, reboot, live upload or public release.

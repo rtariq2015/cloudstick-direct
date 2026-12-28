@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files. Skip dev6 and dev7. Dev8 has only been tested offline using the 42.15 setup and dev4 Pi desktop as the starting point.
+
 ## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
 
 [Verification limits](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued. The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade. Keep the original files and queue intact.

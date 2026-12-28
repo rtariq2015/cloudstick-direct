@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T15:49:32Z",
+  "updated_at": "2026-12-28T16:06:46Z",
   "development": {
-    "milestone": "Preview 42.16 dev7 independent review",
-    "overall_status": "Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation.",
+    "milestone": "Preview 42.16 dev8 backup recovery",
+    "overall_status": "Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History.",
     "source_version": {
-      "git_sha": "1c55c8f6c493ba3482b6a34148ae3805fa7bddbf",
+      "git_sha": "157c10c15c3827ae7f725e5bb749c524894c7bd1",
       "sha_semantics": "Verified guide head before this update. The local, uncommitted build is identified by checksums.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-project-guide",
-      "deployed_equivalence": "The checksums below identify local dev7 test packages. Neither checkout identifies a dev7 installation on a physical Pi.",
+      "deployed_equivalence": "The checksums below identify local dev8 test packages. The physical installation was not checked.",
       "latest_application_commit": "b5296601053fa7821b2b6d3b12e80a12e493f4bd"
     },
     "pull_requests": [
@@ -23,7 +23,7 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-direct-manager",
         "verified_head_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
-        "verified_at": "2026-12-28T15:45:42Z",
+        "verified_at": "2026-12-28T16:02:18Z",
         "scope": "Manager draft. The 42.15 code remains local."
       },
       {
@@ -34,17 +34,18 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-project-guide",
-        "verified_head_sha": "1c55c8f6c493ba3482b6a34148ae3805fa7bddbf",
-        "verified_at": "2026-12-28T15:45:42Z",
-        "scope": "Documentation only. Head checked before the review report."
+        "verified_head_sha": "157c10c15c3827ae7f725e5bb749c524894c7bd1",
+        "verified_at": "2026-12-28T16:02:18Z",
+        "scope": "Documentation only. Head checked before this test report."
       }
     ],
     "active_tasks": [
-      "Keep the current installation. Hold physical testing until the backup defect is resolved."
+      "Keep dev8 in testing until the complete package set and updater installation have been reviewed."
     ],
     "completed_work": [
-      "Three independent package reviews completed.",
-      "31 new checks passed and one backup scenario failed. The latest file remained pending locally."
+      "Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History.",
+      "All 226 local tests passed, including ten new recovery checks. All three packages reproduced byte for byte.",
+      "The virtual application update, automatic rollback and same-card restart passed."
     ],
     "component_status": [
       {
@@ -124,8 +125,7 @@
       }
     ],
     "remaining_work": [
-      "Reconcile interrupted uploads without allowing unrelated cloud files to be overwritten.",
-      "Retest the packaged backup worker and repeat the upgrade and recovery checks before considering hardware."
+      "Review the full dev8 packages and the separate updater step. Then qualify real USB and Filen behavior under supervision before recommending installation."
     ],
     "new_audit_findings": [
       {
@@ -163,60 +163,39 @@
     },
     "automated_tests": [
       {
-        "scope": "Trial package identities",
-        "passed": 6,
-        "total": 6,
+        "scope": "Updater, package checks, service hooks and companion recovery",
+        "passed": 61,
+        "total": 61,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Runtime, embedded components, USB monitor and updater hooks",
-        "passed": 6,
-        "total": 6,
+        "scope": "Installation record and setup checks",
+        "passed": 18,
+        "total": 18,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Disposable test publisher, expiry and changed files",
-        "passed": 7,
-        "total": 7,
+        "scope": "Backup and queue checks including ten new recovery tests",
+        "passed": 110,
+        "total": 110,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "Reference card inventories, USB monitors and units",
-        "passed": 4,
-        "total": 4,
+        "scope": "USB monitor with matching original base files",
+        "passed": 26,
+        "total": 26,
         "skipped": 0,
         "failed": 0
       },
       {
-        "scope": "When the earlier and new backup workers agree to pause",
-        "passed": 4,
-        "total": 4,
+        "scope": "Dashboard checks",
+        "passed": 11,
+        "total": 11,
         "skipped": 0,
         "failed": 0
-      },
-      {
-        "scope": "Warning after a simulated monitor restart failure, then stopping after the second failure",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Ordinary replacement and interrupted upload without another edit",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Interrupted upload followed by a newer edit. One failure, stale Current reproduced",
-        "passed": 0,
-        "failed": 1,
-        "skipped": 0,
-        "total": 1
       }
     ],
     "test_refresh": {
@@ -822,19 +801,9 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent release security review",
-        "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
-        "result": "No blocker found in the reviewed application checks. The separate updater needs its own trusted delivery."
-      },
-      {
-        "reviewer": "Independent recovery review",
-        "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
-        "result": "No confirmed loss in the reviewed package transition. The real worker waits for an empty queue. Repeated restart failures may need intervention."
-      },
-      {
-        "reviewer": "Independent backup review",
-        "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
-        "result": "One high-priority backup completion defect. An interrupted upload followed by another edit can leave Current stale."
+        "reviewer": "Independent backup repair review",
+        "reviewed_sha": "2da1c3e1fbe4f13f80f263005dbd18ee0099c34612eff1035f4c7298474c7356",
+        "result": "No blocker found for one writer per destination. The reviewed SHA identifies the source inventory. Full release and hardware review remain separate."
       },
       {
         "reviewer": "Manager draft",
@@ -843,12 +812,13 @@
       },
       {
         "reviewer": "Guide draft before this report",
-        "reviewed_sha": "1c55c8f6c493ba3482b6a34148ae3805fa7bddbf",
+        "reviewed_sha": "157c10c15c3827ae7f725e5bb749c524894c7bd1",
         "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
       }
     ],
     "defects_and_blockers": [
-      "High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued.",
+      "Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.",
+      "Skip dev6 and dev7. Dev8 has only been tested offline using the 42.15 setup and dev4 Pi desktop as the starting point.",
       "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
       "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
       "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
@@ -859,18 +829,17 @@
       "Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.",
       "The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.",
       "The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.",
-      "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two.",
-      "Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only."
+      "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two."
     ],
     "required_owner_approvals": [
-      "Independent review and scoped status reporting only. A physical upgrade, administrator login, public release and merge each require separate approval."
+      "The owner approved the local backup fix and virtual Pi test. The draft guide carries the status report only. Live upgrades, cloud tests, releases and merges require separate approval."
     ],
-    "next_action": "Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged.",
-    "suggested_owner_prompt": "Fix the backup retry issue in dev7 and test it on the virtual Pi, including an edit before the previous upload is confirmed.",
+    "next_action": "Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged.",
+    "suggested_owner_prompt": "Run the independent security and data integrity review of Preview 42.16 dev8, including the updater, without changing the live Pi.",
     "pi_modified": false,
-    "pi_activity": "No changes to any device or account. No installation, reboot, live upload or public release.",
-    "record_semantics": "The review used the recorded packages and offline simulations. The previous 216 local tests and virtual Pi results are separate evidence. The virtual USB controller and stand-in backup service cannot establish real eject behavior, recovery after losing power, a verified cloud upload or compatibility with a particular installed card. No deployment approval.",
-    "attempt_budget_state": "One independent pass per scope and one run each of the package and service checks. No installation attempts or changes to earlier retry limits. The first backup harness checked one scan too late and stopped before uploading. The second observed the actual enqueue event, completed both controls and reproduced the product failure. No product files changed.",
+    "pi_activity": "All device testing ran offline on a virtual Pi. No physical device, real USB drive, website or cloud account was accessed.",
+    "record_semantics": "One offline ARM64 guest with simulated Filen storage, USB status and service fixtures. The backup review covered one writer per destination. No physical USB test, live upload, sudden power loss or downgrade with outstanding dev8 writes was tested. This is a private test build. Keep the working card and original files.",
+    "attempt_budget_state": "One backup repair and one two-boot guest trial. The deliberately rejected update tested rollback. The next signed offer succeeded. Existing limits and earlier attempts are unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -3869,6 +3838,113 @@
         "record_semantics": "One offline ARM64 guest with synthetic data, a test signing key and simulated cable states. Service fixtures exercised the backup pause and resume protocol. The trials did not test physical USB hardware, live uploads, public update distribution, a manual downgrade after acceptance or a power cut. This is a local candidate, pending hardware qualification.",
         "next_action": "Review the exact dev7 packages and the separate updater installation step before planning a supervised spare-device check. Keep the working card intact.",
         "updated_at": "2026-12-28T15:38:51Z"
+      },
+      "at_review_4216_dev7": {
+        "reviews": [
+          {
+            "reviewer": "Independent release security review",
+            "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
+            "result": "No blocker found in the reviewed application checks. The separate updater needs its own trusted delivery."
+          },
+          {
+            "reviewer": "Independent recovery review",
+            "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
+            "result": "No confirmed loss in the reviewed package transition. The real worker waits for an empty queue. Repeated restart failures may need intervention."
+          },
+          {
+            "reviewer": "Independent backup review",
+            "reviewed_sha": "5451a1744c12ddd01383d62b84906a1ec6fa1b08947379e11e5b8b8986b151d0",
+            "result": "One high-priority backup completion defect. An interrupted upload followed by another edit can leave Current stale."
+          },
+          {
+            "reviewer": "Manager draft",
+            "reviewed_sha": "4dc22354f2449d893fe0cc88494b840e468fdee4",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          },
+          {
+            "reviewer": "Guide draft before this report",
+            "reviewed_sha": "1c55c8f6c493ba3482b6a34148ae3805fa7bddbf",
+            "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported."
+          }
+        ],
+        "overall_status": "Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation.",
+        "attempt_budget_state": "One independent pass per scope and one run each of the package and service checks. No installation attempts or changes to earlier retry limits. The first backup harness checked one scan too late and stopped before uploading. The second observed the actual enqueue event, completed both controls and reproduced the product failure. No product files changed.",
+        "automated_tests": [
+          {
+            "scope": "Trial package identities",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Runtime, embedded components, USB monitor and updater hooks",
+            "passed": 6,
+            "total": 6,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Disposable test publisher, expiry and changed files",
+            "passed": 7,
+            "total": 7,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Reference card inventories, USB monitors and units",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "When the earlier and new backup workers agree to pause",
+            "passed": 4,
+            "total": 4,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Warning after a simulated monitor restart failure, then stopping after the second failure",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Ordinary replacement and interrupted upload without another edit",
+            "passed": 2,
+            "total": 2,
+            "skipped": 0,
+            "failed": 0
+          },
+          {
+            "scope": "Interrupted upload followed by a newer edit. One failure, stale Current reproduced",
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "total": 1
+          }
+        ],
+        "defects_and_blockers": [
+          "High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued.",
+          "The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.",
+          "Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.",
+          "Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.",
+          "The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.",
+          "Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.",
+          "A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.",
+          "An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.",
+          "Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.",
+          "The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.",
+          "The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.",
+          "Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two.",
+          "Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only."
+        ],
+        "record_semantics": "The review used the recorded packages and offline simulations. The previous 216 local tests and virtual Pi results are separate evidence. The virtual USB controller and stand-in backup service cannot establish real eject behavior, recovery after losing power, a verified cloud upload or compatibility with a particular installed card. No deployment approval.",
+        "next_action": "Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged.",
+        "updated_at": "2026-12-28T15:49:32Z"
       }
     },
     "live_website_deployment": {
@@ -8676,6 +8752,87 @@
       "detail": "The simulated cloud accepted the second version of a file, but the Pi missed the confirmation. When the file changed again, CloudStick saved the second version in History. It still expected the first version in Current, so it refused to replace the second version. The newest file stayed queued on the test system. Reopening the queue did not clear the conflict. Both earlier versions remained available.",
       "evidence": "The reviewers checked the extracted files from six packages, including the earlier versions used for recovery. All 29 new local checks passed. The test publisher was accepted. A different publisher, an expired offer and each of four altered archives were rejected. Both 254-file reference kits and their USB monitors matched. The new updater must be verified and installed separately before the regular update. Two more backup controls passed. The third backup scenario reproduced the defect with the packaged worker and its real local database. A test double replaced the Filen client. The earlier virtual Pi test used a stand-in for the worker pause signal. The shipped worker waits for the backup queue to empty.",
       "limits": "The review used the recorded packages and offline simulations. The previous 216 local tests and virtual Pi results are separate evidence. The virtual USB controller and stand-in backup service cannot establish real eject behavior, recovery after losing power, a verified cloud upload or compatibility with a particular installed card. No deployment approval."
+    },
+    "backup_dev8": {
+      "reported_at": "2026-12-28T16:06:46Z",
+      "inventory_sha256": "2da1c3e1fbe4f13f80f263005dbd18ee0099c34612eff1035f4c7298474c7356",
+      "packages": {
+        "new-desktop.deb": "7aa53a613511fa1f0ddc23d8e9b6e285a7a1b85b57095250326c84bf80a19de8",
+        "new-helper.deb": "f002f0c26bfd1751e744aaf3d39386d7d034fce73709e26f1970af4737e57af2",
+        "old-desktop.deb": "e7e879952409318742d1881f8e5fa3e776c7d8793b6204e6d49d282bdf321e45",
+        "old-helper.deb": "59a9523afe0c6871e41ddddea1098ffdfb82e542946285fef9f75973ea10a9d4",
+        "updater.deb": "4f26955bb3e8dcc6925034dbb347f17328de4b961ed60ac2a924db18b0649590",
+        "upgrade-updater.deb": "f44985a688756e3559fde0f2b59d5ed25718265eb9484e1b6874c7aa59b17935"
+      },
+      "commands": [
+        "Backup directory — python3 -B -m unittest discover",
+        "Focused subset — python3 -B -m unittest test_current_recovery",
+        "Matching fixture directories — python3 -B -m unittest test_sd_completion, test_dashboard and test_usb_watch in separate runs",
+        "Isolated updater suite — python3 -IB qa.py",
+        "Offline ARM64 trial — bash arm-test trial, then python3 -B report-check.py"
+      ],
+      "guest_manifest_sha256": "f47feb3e348640c8b99adf256e75692d2a972ce861cc3e87005f4577df0dfb06",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T15:57:34Z",
+          "evidence_class": "Local offline unittest",
+          "observation": "Updater, package checks, service hooks and companion recovery · 61 passed."
+        },
+        {
+          "observed_at": "2026-12-28T15:57:35Z",
+          "evidence_class": "Local offline unittest",
+          "observation": "Installation record and setup checks · 18 passed."
+        },
+        {
+          "observed_at": "2026-12-28T15:57:36Z",
+          "evidence_class": "Local offline unittest",
+          "observation": "Dashboard checks · 11 passed."
+        },
+        {
+          "observed_at": "2026-12-28T15:57:48Z",
+          "evidence_class": "Local offline unittest",
+          "observation": "Backup and queue checks including ten new recovery tests · 110 passed."
+        },
+        {
+          "observed_at": "2026-12-28T15:57:55Z",
+          "evidence_class": "Local offline unittest",
+          "observation": "USB monitor with matching original base files · 26 passed."
+        },
+        {
+          "observed_at": "2026-12-28T15:58:07Z",
+          "evidence_class": "Local static checks",
+          "observation": "The Ruff and Bandit comparisons found no new issues."
+        },
+        {
+          "observed_at": "2026-12-28T15:58:22Z",
+          "evidence_class": "Local rebuild",
+          "observation": "Reproduced the installer, updater and desktop packages byte for byte. Checked 247 product files and both 254-file card kits."
+        },
+        {
+          "observed_at": "2026-12-28T15:58:48Z",
+          "evidence_class": "Independent read-only inspection",
+          "observation": "The reviewed source and simulated single-writer runs showed no blocker in the repair. Earlier ambiguous uploads remain outside coverage."
+        },
+        {
+          "observed_at": "2026-12-28T15:58:56Z",
+          "evidence_class": "Offline package replay",
+          "observation": "Replayed the dev7 missed confirmation followed by a later edit. Current and History held all three versions in the correct places, with no job stuck after reopening. Both controls passed."
+        },
+        {
+          "observed_at": "2026-12-28T16:04:41Z",
+          "evidence_class": "Isolated ARM64 first boot",
+          "observation": "Migrated the updater first, checked simulated USB deferral, restored the starting version after a deliberate failure, accepted dev8 and staged a missed confirmation followed by a further edit."
+        },
+        {
+          "observed_at": "2026-12-28T16:06:38Z",
+          "evidence_class": "Isolated ARM64 second boot",
+          "observation": "The same virtual card retained its partition identities, profile, saved queue and installed files. The separate recovery queue cleared after verifying the newest copy, both prior versions and an unrelated file. A subsequent conflict stayed pending without overwriting the unexpected copy."
+        }
+      ],
+      "evidence_class": "Offline ARM64 guest trial, simulated storage and scoped independent source review.",
+      "detail": "Before an upload, the Pi records which file it is about to send. If the reply gets lost, the Pi checks what actually arrived and verifies the older copy before continuing. Unexpected files stay untouched. A separate test confirmed that a conflicting edit stays queued.",
+      "evidence": "The virtual Pi started with the 42.15 installer and dev4 desktop. The test installed the new updater separately. A simulated USB connection delayed the update. After disconnection, a deliberate failure restored the original apps, installation record, card files and USB monitor. The revised updater remained installed. A second signed offer with the same application bytes installed dev8. The same virtual card restarted without formatting. The saved pairing, drive contents and two existing queued files were intact. A separate recovery queue using the installed backup code finished with zero pending versions and passed its database check.",
+      "limits": "One offline ARM64 guest with simulated Filen storage, USB status and service fixtures. The backup review covered one writer per destination. No physical USB test, live upload, sudden power loss or downgrade with outstanding dev8 writes was tested. This is a private test build. Keep the working card and original files."
     }
   },
   "operational_health": {

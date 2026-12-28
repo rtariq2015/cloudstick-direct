@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T15:49:32Z (UTC). **Milestone:** Preview 42.16 dev7 independent review.
-**Overall status:** Hold Preview 42.16 dev7. A new edit can stay stuck in the backup queue after an earlier upload loses confirmation.
+**Updated:** 2026-12-28T16:06:46Z (UTC). **Milestone:** Preview 42.16 dev8 backup recovery.
+**Overall status:** Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `1c55c8f6c493ba3482b6a34148ae3805fa7bddbf` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
+| Latest verified project commit | `157c10c15c3827ae7f725e5bb749c524894c7bd1` — Verified guide head before this update. The local, uncommitted build is identified by checksums. |
 | Current branch / PR record | `rtariq2015/cloudstick-project-guide`; [PR #12](https://github.com/rtariq2015/cloudstick-direct/pull/12) OPEN / DRAFT → main; [PR #13](https://github.com/rtariq2015/cloudstick-direct/pull/13) OPEN / DRAFT → main |
-| Active tasks | Keep the current installation. Hold physical testing until the backup defect is resolved. |
-| Completed tasks | Three independent package reviews completed.; 31 new checks passed and one backup scenario failed. The latest file remained pending locally. |
-| Remaining tasks | Reconcile interrupted uploads without allowing unrelated cloud files to be overwritten.; Retest the packaged backup worker and repeat the upgrade and recovery checks before considering hardware. |
-| Source reconciliation | The checksums below identify local dev7 test packages. Neither checkout identifies a dev7 installation on a physical Pi. |
-| Automated test results | Trial package identities: 6 passed / 0 skipped; Runtime, embedded components, USB monitor and updater hooks: 6 passed / 0 skipped; Disposable test publisher, expiry and changed files: 7 passed / 0 skipped; Reference card inventories, USB monitors and units: 4 passed / 0 skipped; When the earlier and new backup workers agree to pause: 4 passed / 0 skipped; Warning after a simulated monitor restart failure, then stopping after the second failure: 2 passed / 0 skipped; Ordinary replacement and interrupted upload without another edit: 2 passed / 0 skipped; Interrupted upload followed by a newer edit. One failure, stale Current reproduced: 0 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent release security review (5451a17): No blocker found in the reviewed application checks. The separate updater needs its own trusted delivery.; Independent recovery review (5451a17): No confirmed loss in the reviewed package transition. The real worker waits for an empty queue. Repeated restart failures may need intervention.; Independent backup review (5451a17): One high-priority backup completion defect. An interrupted upload followed by another edit can leave Current stale.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (1c55c8f): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
-| Outstanding defects and blockers | High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two.; Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only. |
-| Raspberry Pi modified? | **No** — No changes to any device or account. No installation, reboot, live upload or public release. |
-| Required owner approvals | Independent review and scoped status reporting only. A physical upgrade, administrator login, public release and merge each require separate approval. |
-| Exact recommended next action | Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged. |
-| Suggested owner prompt | Fix the backup retry issue in dev7 and test it on the virtual Pi, including an edit before the previous upload is confirmed. |
-| Attempt budgets | One independent pass per scope and one run each of the package and service checks. No installation attempts or changes to earlier retry limits. The first backup harness checked one scan too late and stopped before uploading. The second observed the actual enqueue event, completed both controls and reproduced the product failure. No product files changed. |
+| Active tasks | Keep dev8 in testing until the complete package set and updater installation have been reviewed. |
+| Completed tasks | Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History.; All 226 local tests passed, including ten new recovery checks. All three packages reproduced byte for byte.; The virtual application update, automatic rollback and same-card restart passed. |
+| Remaining tasks | Review the full dev8 packages and the separate updater step. Then qualify real USB and Filen behavior under supervision before recommending installation. |
+| Source reconciliation | The checksums below identify local dev8 test packages. The physical installation was not checked. |
+| Automated test results | Updater, package checks, service hooks and companion recovery: 61 passed / 0 skipped; Installation record and setup checks: 18 passed / 0 skipped; Backup and queue checks including ten new recovery tests: 110 passed / 0 skipped; USB monitor with matching original base files: 26 passed / 0 skipped; Dashboard checks: 11 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent backup repair review (2da1c3e): No blocker found for one writer per destination. The reviewed SHA identifies the source inventory. Full release and hardware review remain separate.; Manager draft (4dc2235): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported.; Guide draft before this report (157c10c): CodeRabbit skipped the draft. No Pullfrog or Actions runs, formal reviews or approval reported. |
+| Outstanding defects and blockers | Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files.; Skip dev6 and dev7. Dev8 has only been tested offline using the 42.15 setup and dev4 Pi desktop as the starting point.; The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade.; Medium, inherited on rollback. Two instances of 42.15 pairing at once can replace the saved choice. The test with one window at a time preserved it. Close all Link windows before changing versions and reopen the connector afterward.; Low, private file cleanup. A forced exit between writing and publishing a pairing can leave a private temporary copy after the main entry is removed. This also occurred on 42.15 and dev3. Revoke on the Pi to end access. An empty dev4 entry can be removed from Link.; The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Two printing warnings in the virtual test are expected because that profile disables printing.; Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead.; A shared website login cooldown can briefly delay other visitors. This behavior predates dev5.; An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.; Use one writer per backup folder. Another client can modify data between separate cloud checks and writes.; The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.; The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages.; Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. |
+| Raspberry Pi modified? | **No** — All device testing ran offline on a virtual Pi. No physical device, real USB drive, website or cloud account was accessed. |
+| Required owner approvals | The owner approved the local backup fix and virtual Pi test. The draft guide carries the status report only. Live upgrades, cloud tests, releases and merges require separate approval. |
+| Exact recommended next action | Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged. |
+| Suggested owner prompt | Run the independent security and data integrity review of Preview 42.16 dev8, including the updater, without changing the live Pi. |
+| Attempt budgets | One backup repair and one two-boot guest trial. The deliberately rejected update tested rollback. The next signed offer succeeded. Existing limits and earlier attempts are unchanged. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,20 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev8 backup recovery
+
+2026-12-28T16:06:46Z · [Previous finding](#preview-4216-dev7-independent-review) · [Dated evidence](PROJECT-STATUS.json)
+
+**Preview 42.16 dev8 recovered a missed upload confirmation and saved the newest edit after a virtual Pi restart. Both earlier versions survived in History.**
+
+Before an upload, the Pi records which file it is about to send. If the reply gets lost, the Pi checks what actually arrived and verifies the older copy before continuing. Unexpected files stay untouched. A separate test confirmed that a conflicting edit stays queued.
+
+**What the virtual Pi checked**
+
+The virtual Pi started with the 42.15 installer and dev4 desktop. The test installed the new updater separately. A simulated USB connection delayed the update. After disconnection, a deliberate failure restored the original apps, installation record, card files and USB monitor. The revised updater remained installed. A second signed offer with the same application bytes installed dev8. The same virtual card restarted without formatting. The saved pairing, drive contents and two existing queued files were intact. A separate recovery queue using the installed backup code finished with zero pending versions and passed its database check.
+
+One offline ARM64 guest with simulated Filen storage, USB status and service fixtures. The backup review covered one writer per destination. No physical USB test, live upload, sudden power loss or downgrade with outstanding dev8 writes was tested. This is a private test build. Keep the working card and original files.
 
 ## Preview 42.16 dev7 independent review
 
@@ -1161,7 +1175,7 @@ The [structured report](PROJECT-STATUS.json) includes the remaining package hash
 
 ## Focus now
 
-Fix the interrupted-upload case and repeat the offline backup, update and rollback tests. Leave working devices unchanged. See [next steps](NEXT-STEPS.md).
+Review the complete dev8 package set and the separate updater step before physical testing. Keep the working Pi unchanged. See [next steps](NEXT-STEPS.md).
 
 ## Completed work and component status
 

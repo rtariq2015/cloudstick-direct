@@ -6,7 +6,7 @@
 
 **Keep your card and recovery copies.** To see your backup progress, open **CloudStick Home → Backup details** on the Pi. To check a paired Pi from your laptop, open **Applications → CloudStick Link → Check now**.
 
-The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6** and **dev7**. Dev7 passed its [virtual upgrade test](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback), but a [later review](PROJECT-STATUS.md#preview-4216-dev7-independent-review) found that an interrupted upload followed by another edit could leave the latest copy waiting on the Pi. Keep your current installation and original files.
+The earlier supervised test used the **42.15** setup and **42.16 dev4** desktop apps. Skip **dev6** and **dev7**. In the [dev8 virtual Pi test](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery), the latest edit reached Current after a missed confirmation and restart. Both older versions were still in History. The test used simulated cloud storage. Keep your current installation and original files.
 
 ## What to download
 
