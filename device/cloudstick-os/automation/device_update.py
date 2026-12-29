@@ -22,6 +22,7 @@ if __name__ == '__main__':
 
 import companions
 import private_bundle
+import site_update as site
 import release
 from release import need
 
@@ -35,7 +36,7 @@ UNITS = Path('/etc/systemd/system')
 INSTALLER_LOCK = Path('/run/cloudstick-installer.lock')
 FILEN = 'cloudstick-filen-usb.service'
 OBSERVE = 'cloudstick-observe.timer'
-BASELINE = ('cloudstick-guardian.timer', 'cloudstick-direct-ui.service', 'cloudstick-usb-watch.service')
+BASELINE = (site.TIMER, site.WEB, 'cloudstick-usb-watch.service')
 SCAN = UNITS / (FILEN + '.d/85-usb-scan-415.conf')
 PACKAGES = ('cloudstick-installer', 'cloudstick-first-setup')
 ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, RecursionError, subprocess.SubprocessError)
@@ -146,7 +147,16 @@ GATE = b'[Unit]\nConditionPathExists=!/var/lib/cloudstick-updater/hold\n'
 
 
 WATCHER = companions.UNIT.name
-GUARDED = (FILEN, GADGET, REFRESH, COLLECT, WATCHER)
+GUARDED = (FILEN, GADGET, REFRESH, COLLECT, WATCHER, site.TIMER, site.GUARDIAN, site.WEB)
+WEB_TRIAL = Path('/run/cloudstick-website-trial')
+
+
+def gate_content(unit):
+    if unit != site.WEB:
+        return GATE
+    # Only the fully switched website gets a temporary, boot-local trial.
+    return (b'[Unit]\nConditionPathExists=|!/var/lib/cloudstick-updater/hold\n'
+            b'ConditionPathExists=|/run/cloudstick-website-trial\n')
 
 
 def gate(unit):
@@ -164,6 +174,7 @@ def sync_directory(path):
 def reserve():
     # Never take ownership of an administrator's pre-existing overrides.
     trusted(UNITS)
+    need(not os.path.lexists(WEB_TRIAL))
     for unit in GUARDED:
         guard = gate(unit)
         need(not os.path.lexists(guard))
@@ -172,14 +183,14 @@ def reserve():
 
 
 def arm():
-    # All four start conditions must be durable and loaded before stopping anything.
+    # All start conditions must be durable and loaded before stopping anything.
     for unit in GUARDED:
         guard = gate(unit)
         guard.parent.mkdir(mode=0o755, exist_ok=True)
         trusted(guard.parent)
         sync_directory(UNITS)
         with tempfile.NamedTemporaryFile(dir=guard.parent) as out:
-            out.write(GATE)
+            out.write(gate_content(unit))
             out.flush()
             os.fchmod(out.fileno(), 0o644)
             os.fsync(out.fileno())
@@ -207,7 +218,7 @@ def idle(running):
 
 def gates():
     for unit in GUARDED:
-        need(raw(gate(unit)) == GATE)
+        need(raw(gate(unit)) == gate_content(unit))
         if system('show', unit, '-p', 'LoadState', '--value') != 'not-found':
             need(str(gate(unit)) in system('show', unit, '-p', 'DropInPaths', '--value').split())
 
@@ -255,6 +266,15 @@ def quiesce(state):
     if active(OBSERVE):
         system('stop', OBSERVE)
     need(phase(COLLECT) == phase(REFRESH) == 'inactive')
+    if 'site' in state:
+        for unit in (site.TIMER, site.WEB):
+            need(active(unit) == (unit in state['running']))
+        if site.TIMER in state['running']:
+            system('stop', site.TIMER)
+        # Never interrupt a running Guardian check or radio recovery.
+        need(phase(site.GUARDIAN) == 'inactive')
+        if site.WEB in state['running']:
+            system('stop', site.WEB)
     if WATCHER in state['running']:
         need(active(WATCHER))
         system('stop', WATCHER)
@@ -270,7 +290,7 @@ def release_hold(state, boot):
     for unit in GUARDED:
         guard = gate(unit)
         if os.path.lexists(guard):
-            need(raw(guard) == GATE)
+            need(raw(guard) == gate_content(unit))
             guard.unlink()
             sync_directory(guard.parent)
     system('daemon-reload')
@@ -346,6 +366,19 @@ def start_required(unit):
     return True
 
 
+def trial_website(state):
+    if site.WEB not in state['running']:
+        return
+    # Keep the storage and Guardian holds. A failed authentication check
+    # goes through normal trial rollback, before any worker is released.
+    with WEB_TRIAL.open('xb'):
+        try:
+            start_required(site.WEB)
+            site.challenge(sys.modules[__name__])
+        finally:
+            WEB_TRIAL.unlink()
+
+
 def resume(state, boot):
     result = state['outcome']
     need(result in ('waiting', 'confirmed', 'recovered'))
@@ -354,11 +387,23 @@ def resume(state, boot):
             version = companions.NEW if result == 'confirmed' else companions.OLD
             companions.verify(sys.modules[__name__], version)
             validate_completion(version)
+        if 'site' in state:
+            # A stop halfway through arming or releasing the holds can leave
+            # systemd's cached drop-ins out of sync. Reconcile them before
+            # verifying the services, keeping the hold until verification passes.
+            system('daemon-reload')
+            site.verify(sys.modules[__name__], state, result == 'confirmed')
         release_hold(state, boot)
         # Early boot runs before the services. Leave a durable task for the
         # post-boot reconciler instead of waiting on our own ordering barrier.
         if boot:
             return
+        if 'site' in state:
+            if site.WEB in state['running']:
+                start_required(site.WEB)
+                site.challenge(sys.modules[__name__])
+            if site.TIMER in state['running']:
+                start_required(site.TIMER)
         if state.get('gadget'):
             start_required(GADGET)
         if WATCHER in state.get('running', ()):
@@ -435,6 +480,13 @@ def recover(state, boot=False):
         need(state.get('restore_attempts', 0) < 2)
         state = dict(state, restore_attempts=state.get('restore_attempts', 0) + 1)
     gates()
+    if 'site' in state:
+        need(raw(HOLD) == b'held')
+        WEB_TRIAL.unlink(missing_ok=True)
+        if phase(site.WEB) != 'inactive':
+            system('stop', site.WEB)
+            if phase(site.WEB) == 'failed':
+                system('reset-failed', site.WEB)
     excluded()
     files = state['files']
     verify_packages(folder, files, True)
@@ -446,6 +498,8 @@ def recover(state, boot=False):
     verify_packages(folder, files, True, compare=True)
     if 'kit' in state:
         companions.switch(sys.modules[__name__], state, restore=True)
+    if 'site' in state:
+        site.switch(sys.modules[__name__], state, restore=True)
     if state['scanner']:
         atomic(SCAN, raw(folder / 'scanner'), 0o644)
     atomic(RECEIPT, receipt, 0o644)
@@ -499,7 +553,7 @@ def verify_packages(folder, files, previous, compare=False):
 
 
 def validate_overrides(folder):
-    """Retire only an identical scanner overlay. Preserve verified private-mode units."""
+    """An old executable override would hide the new site. Leave such installs unchanged."""
     for unit in (FILEN, 'cloudstick-guardian.service', 'cloudstick-direct-ui.service'):
         for filename in system('show', unit, '-p', 'DropInPaths', '--value').split():
             drop = Path(filename)
@@ -508,19 +562,13 @@ def validate_overrides(folder):
                 continue
             need(drop.parent == UNITS / (unit + '.d'))
             allowed = {'90-radio.conf', 'recovery.conf', 'wifi-timeout.conf'}
-            allowed.add(SCAN.name if unit == FILEN else '85-private-website.conf')
+            if unit == FILEN:
+                allowed.add(SCAN.name)
             need(drop.name in allowed)
             raw(drop, 65536)
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         command('/usr/bin/dpkg-deb', '-x', folder / 'new-helper.deb', tmp)
         product = Path(tmp) / HELPER.relative_to('/')
-        for unit, rel in [('cloudstick-guardian.service', 'opt/cloudstick-guardian/guardian.py'),
-                          ('cloudstick-direct-ui.service', 'home/pi/cloudstick-direct-v2/server.py')]:
-            drop = UNITS / (unit + '.d/85-private-website.conf')
-            if os.path.lexists(drop):
-                override = Path('/etc/cloudstick-private-check-415') / Path(rel).name
-                need(raw(drop) == f'[Service]\nExecStart=\nExecStart=/usr/bin/python3 -IB {override}\n'.encode())
-                need(raw(override) == (product / 'payload' / rel).read_bytes())
         if not os.path.lexists(SCAN):
             return False
         expected = '[Service]\n'
@@ -553,7 +601,7 @@ def activate(folder, offer, previous, target, scanner):
     receipt = raw(RECEIPT, 2048)
     data = json.loads(receipt)
     need(data['account_runtime_version'] == previous[0])
-    # Only the account runtime changed. Preserve the original core and first-boot evidence.
+    # Keep the original installation identity. The site has its own provision record.
     data['account_runtime_version'] = target[0]
     atomic(folder / 'receipt', receipt)
     if scanner:
@@ -571,6 +619,7 @@ def activate(folder, offer, previous, target, scanner):
     companions.prepare(sys.modules[__name__], state, data['core_sha256'])
     validate_completion(previous[0])
     need(raw(RECEIPT, 2048) == receipt)
+    site.prepare(sys.modules[__name__], state, folder)
     report('staged')
     previous_state = read_state()
     need(not os.path.lexists(HOLD))
@@ -591,6 +640,7 @@ def activate(folder, offer, previous, target, scanner):
         verify_packages(folder, offer['files'], False, compare=True)
         if 'kit' in state:
             companions.switch(sys.modules[__name__], state, restore=False)
+        site.switch(sys.modules[__name__], state)
         if scanner:
             need(raw(SCAN) == raw(folder / 'scanner'))
             SCAN.unlink()
@@ -599,6 +649,8 @@ def activate(folder, offer, previous, target, scanner):
         validate_completion(target[0])
         system('daemon-reload')
         excluded()
+        site.verify(sys.modules[__name__], state, True)
+        trial_website(state)
     except ERRORS:
         recover(read_state())
         return
@@ -620,6 +672,7 @@ def verify_migration(state, files):
     companions.verify(sys.modules[__name__], companions.NEW)
     need(companions.inventory(companions.slot(state)) == companions.KITS[companions.OLD])
     validate_completion(companions.NEW)
+    site.verify(sys.modules[__name__], state, True, exact=False)
     # Read-only checks. Never start a paused worker or repair a partial install here.
     if system('show', FILEN, '-p', 'LoadState', '--value') == 'not-found':
         need(not state.get('filen') and phase(FILEN) == 'inactive')

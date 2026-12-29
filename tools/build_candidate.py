@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OS = ROOT / 'device/cloudstick-os'
 SUMS = ROOT / 'release/SHA256SUMS'
 KIT = {
-    'cloudstick-installer': ('0.7.1~rc42.16~dev17', 'all'),
-    'cloudstick-first-setup': ('0.7.0~rc42.16~dev17', 'arm64'),
-    'cloudstick-link': ('0.7.1~rc42.16~dev17', 'all'),
-    'cloudstick-updater': ('0.7.1~rc42.16~dev17', 'arm64'),
+    'cloudstick-installer': ('0.7.1~rc42.16~dev18', 'all'),
+    'cloudstick-first-setup': ('0.7.0~rc42.16~dev18', 'arm64'),
+    'cloudstick-link': ('0.7.1~rc42.16~dev18', 'all'),
+    'cloudstick-updater': ('0.7.1~rc42.16~dev18', 'arm64'),
 }
 CORE = 'cloudstick-installer_0.6.0+candidate3.fresh14_all.deb'
 

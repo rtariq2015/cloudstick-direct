@@ -7,11 +7,12 @@ from pathlib import Path
 
 
 def verify(packages, work, updater_version, link_version, helper_version, desktop_version):
-    def unpack(package, version, arch):
-        source = packages / f'{package}_{version}_{arch}.deb'
-        dest = work / package
+    def extract(source, dest):
         subprocess.run(['/usr/bin/dpkg-deb', '--extract', source, dest], check=True, timeout=45)
         return dest
+
+    def unpack(package, version, arch):
+        return extract(packages / f'{package}_{version}_{arch}.deb', work / package)
 
     reader = unpack('cloudstick-updater', updater_version, 'arm64') / 'usr/lib/cloudstick-updater'
     link = unpack('cloudstick-link', link_version, 'all') / 'usr/share/cloudstick-link'
@@ -24,6 +25,7 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
     sys.path.insert(0, str(reader))
     import companions
     import private_bundle
+    import site_update
 
     import release
 
@@ -41,6 +43,15 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
             or companions.OLD == companions.NEW):
         raise ValueError('Card upgrade and rollback versions disagree')
     card = desktop / companions.PAYLOAD.relative_to('/')
+    # The two live programs must match the signed, embedded fresh core.
+    core = card / site_update.CORE
+    if (core.read_bytes() != (packages / core.name).read_bytes()
+            or release.digest(core.read_bytes()) != site_update.CORE_HASH):
+        raise ValueError('Unexpected site migration source')
+    target = extract(core, work / 'site-core')
+    payload = target / 'usr/lib/cloudstick-installer/payload'
+    if tuple(release.digest((payload / path).read_bytes()) for path in site_update.FILES) != site_update.NEW:
+        raise ValueError('Website or Guardian differs from the fresh installation')
     name = f'cloudstick-installer_{helper_version}_all.deb'
     manifest = json.loads((card / 'manager.manifest.json').read_bytes())
     if (manifest.get('filename') != name or manifest.get('sha256') != pins['new-helper.deb'][1]

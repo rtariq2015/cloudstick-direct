@@ -215,7 +215,7 @@ def sd_admission(version, source_commit=None):
     # Card scripts pin the resulting archive. Later documentation or recipe
     # commits must not silently change its bytes. The recipe verifies the
     # complete package digest before it can enter a card kit.
-    if not source_commit and version == '0.7.1~rc42.16~dev17':
+    if not source_commit and version == '0.7.1~rc42.16~dev18':
         source_commit = '0640ed9a89de12c94a5d125dcabdee1961b044f8'
     source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
     require(re.fullmatch(r'[a-f0-9]{40}', source_commit), 'Invalid source identity')

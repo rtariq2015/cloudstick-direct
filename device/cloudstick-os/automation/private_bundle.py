@@ -18,8 +18,8 @@ ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, RecursionError, 
 PACKAGES = {
     'old-helper.deb': ('0.7.1~rc42.16~dev16', '99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88'),
     'old-desktop.deb': ('0.7.0~rc42.16~dev16', 'a714f180d59d018181711694cb395a22da9dccdbeb4992f9da1c969d96a83c24'),
-    'new-helper.deb': ('0.7.1~rc42.16~dev17', '3e17b080a15782d5f8f1f6c36c2e8531a994cf8f445371ab02a954ff1109fd97'),
-    'new-desktop.deb': ('0.7.0~rc42.16~dev17', '6e490773cf786bc9261fb3449fcb9ed639f343b05146d5aecfd12e6ba37d9ff1'),
+    'new-helper.deb': ('0.7.1~rc42.16~dev18', '12472df2e28537293a967676aa9ee64064a3c6516b0a20b20f7e0585d3bf433b'),
+    'new-desktop.deb': ('0.7.0~rc42.16~dev18', '32ff8dcc77148b27b4cb47168007f84cb7e5ae182aadcce7650b79ae755771c4'),
 }
 
 

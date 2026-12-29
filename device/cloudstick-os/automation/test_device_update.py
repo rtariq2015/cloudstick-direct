@@ -12,6 +12,45 @@ import release as r
 import sign_release
 
 
+class InterruptedCleanup(unittest.TestCase):
+    def test_reconcile_site_gates_before_verification(self):
+        for stage in ('armed', 'removing-guardian', 'removing-website'):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as tmp:
+                self.check_gates(Path(tmp), stage)
+
+    def check_gates(self, root, stage):
+        hold = root / 'hold'
+        hold.write_bytes(b'held')
+        result = 'waiting' if stage == 'armed' else 'recovered'
+        state = {'outcome': result, 'site': [], 'running': []}
+        units = (d.site.GUARDIAN, d.site.WEB)
+        with (patch.object(d, 'UNITS', root), patch.object(d, 'ROOT', root),
+              patch.object(d, 'HOLD', hold), patch.object(d, 'GUARDED', units),
+              patch.object(d, 'raw', side_effect=Path.read_bytes),
+              patch.object(d, 'system', return_value='') as manager,
+              patch.object(d, 'journal') as journal, patch.object(d, 'report'),
+              patch.object(d.site, 'verify') as check):
+            for unit in units:
+                guard = d.gate(unit)
+                guard.parent.mkdir()
+                guard.write_bytes(d.gate_content(unit))
+            if stage != 'armed':
+                d.gate(d.site.GUARDIAN).unlink()
+            if stage == 'removing-website':
+                d.gate(d.site.WEB).unlink()
+
+            def verify(*args):
+                manager.assert_called_once_with('daemon-reload')
+                self.assertTrue(hold.exists())
+
+            check.side_effect = verify
+            d.resume(state, True)
+            check.assert_called_once_with(d, state, False)
+            journal.assert_not_called()
+            self.assertFalse(hold.exists())
+            self.assertTrue(all(not d.gate(unit).exists() for unit in units))
+
+
 class Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -284,7 +323,7 @@ class Release(unittest.TestCase):
 
         old = {'phase': 'ready', 'revision': 1}
         with (patch.object(d, 'raw', return_value=b'{"account_runtime_version":"before","core_sha256":"fixture"}'),
-              patch.object(d.companions, 'prepare') as prepare,
+              patch.object(d.companions, 'prepare') as prepare, patch.object(d.site, 'prepare'),
               patch.object(d, 'atomic'), patch.object(d, 'system', side_effect=system),
               patch.object(d, 'disconnected', return_value=True), patch.object(d, 'validate_completion'),
               patch.object(d, 'HOLD', self.folder / 'hold-absent'), patch.object(d, 'reserve'),
@@ -367,7 +406,7 @@ class Release(unittest.TestCase):
             d.arm()
             self.assertTrue(d.HOLD.exists())
             for unit in d.GUARDED:
-                self.assertEqual(d.gate(unit).read_bytes(), d.GATE)
+                self.assertEqual(d.gate(unit).read_bytes(), d.gate_content(unit))
             d.release_hold({}, True)
             d.release_hold({}, False)
             self.assertEqual(original.read_text(), 'fixture')
@@ -408,6 +447,7 @@ class MatchingVersions(unittest.TestCase):
         mock(d, 'installed', [files[name]['version'] for name in r.NAMES[2:]])
         self.enterContext(patch.object(d, 'installer_lock'))
         self.files = mock(d, 'verify_packages')
+        self.site = mock(d.site, 'verify')
         self.monitor = mock(d.companions, 'verify')
         self.saved = mock(d.companions, 'inventory', kit[old])
         self.receipt = mock(d, 'validate_completion')

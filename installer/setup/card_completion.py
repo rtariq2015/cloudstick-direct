@@ -6,7 +6,7 @@ import stat
 from pathlib import Path
 
 
-FRESH_RUNTIME = '0.7.1~rc42.16~dev17'
+FRESH_RUNTIME = '0.7.1~rc42.16~dev18'
 PREVIOUS_RUNTIME = '0.7.1~rc42.16~dev16'
 LEGACY_RUNTIME = '0.7.1~rc42.16~dev15'
 FRESH_CORE = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
