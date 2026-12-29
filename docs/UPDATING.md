@@ -16,7 +16,7 @@ In the dev17 preview, leave the Pi powered and open **CloudStick Link → Check 
 
 If the Pi confirms installation, check the version. If it confirms a rollback, keep the recovery copies. If there is no matching final record, leave the warning in place and get help. Older installations may lack that record. **Review transfer** only checks delivery.
 
-The dev17 app package keeps the existing website and Guardian software in place. The changes to those two components are currently in the fresh-install package. Keep your existing card.
+The [dev17 virtual Pi test](../release/README.md#dev17-virtual-installation-tests) used the dev16 apps on the original 42.15 base. An update restored dev16 after a deliberate failure. A second update succeeded and stayed installed after restart. The dev17 app package keeps the existing website and Guardian software in place. The changes to those two components are currently in the fresh-install package. Keep your existing card.
 
 ## What gets updated?
 

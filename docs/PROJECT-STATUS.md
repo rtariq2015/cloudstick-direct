@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T11:40:49Z (UTC). **Milestone:** Preview 42.16 dev17 offline checks.
-**Overall status:** All eight dev16 audit findings have fixes in dev17. Laptop and isolated ARM64 checks passed. This preview is still under review.
+**Updated:** 2026-12-29T13:07:15Z (UTC). **Milestone:** Preview 42.16 dev17 virtual installation tests.
+**Overall status:** The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `791a739c6d113be8d65593debf48b795c7058682` — Last verified local commit before this report. |
+| Latest verified project commit | `5a142467e5c2b5f975e7f76de659877f82985fa3` — Last verified local commit before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
 | Active tasks | Source-only draft verification. |
-| Completed tasks | Link checks uncertain installs without resending and hides old readings. Home keeps a valid rollback choice. Setup restores restart and account status. USB recovery rechecks the lock. The new website handles simultaneous requests and Guardian distinguishes a slow response from a password warning. |
-| Remaining tasks | Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use. |
-| Source reconciliation | Tested local source and five local packages. No dev17 installation on either working device. |
-| Automated test results | Laptop offline executions including separate package runs: 1538 passed / 1 skipped; Virtual Pi targeted regressions: 16 passed / 0 skipped; Shell fixtures: 23 passed / 0 skipped; Tooling and property checks: 16 passed / 0 skipped; Offline browser viewports: 2 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent dev17 source review (67d571e): No confirmed actionable finding in the scoped diff and selected code. Read-only review excluded runtime behavior and missing helper context. Later edits touched tests and documentation.; Independent dev16 source audit (3e2d222): Three scoped reports. Eight findings retained after checking the source. One claim rejected. No release sign-off.; Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed.; Older interrupted installations without a matching final record still require review. |
-| Raspberry Pi modified? | **No** — Offline ARM64 emulation only. Historical physical checks below concern earlier builds. |
-| Required owner approvals | Local fixes, offline testing and the source draft only. Signing for real devices, installation, merge and release remain separate decisions. |
-| Exact recommended next action | Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use. |
-| Suggested owner prompt | Test the signed dev17 upgrade, rollback and a fresh install on the virtual Pi only. Keep my working Pi and SD card unchanged. |
-| Attempt budgets | One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending. |
+| Completed tasks | Fresh Setup had kept the dev16 installer checksum and rejected dev17. Setup and the image builder now share the expected filename and checksum. The build also compares the bundled installer with the updater. The upgrade kept the original virtual card, test files and two pending backup versions. |
+| Remaining tasks | Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release. |
+| Source reconciliation | Corrected dev17 source and five local build outputs. No dev17 installation on a working device. |
+| Automated test results | Corrected virtual Pi scenarios including reboot checks: 3 passed / 0 skipped; Offline laptop regressions: 407 passed / 1 skipped; Build mismatch checks: 3 passed / 0 skipped; Tool and property tests: 16 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent installer correction review (5a14246): No blocking finding in the supplied patch and selected source. Static review only. No package inspection or hardware test by the reviewer.; Independent dev17 source review (67d571e): No confirmed actionable finding in the scoped diff and selected code. Read-only review excluded runtime behavior and missing helper context. Later edits touched tests and documentation.; Independent dev16 source audit (3e2d222): Three scoped reports. Eight findings retained after checking the source. One claim rejected. No release sign-off.; Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
+| Outstanding defects and blockers | The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17.; An older interrupted installation without a matching final receipt still requires review. |
+| Raspberry Pi modified? | **No** — Virtual cards only. Earlier hardware results are historical. |
+| Required owner approvals | Separate approval is needed for live access, signing a real release, installing on a working device, merging or publishing downloads. |
+| Exact recommended next action | Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release. |
+| Suggested owner prompt | Check how to update the website and Guardian on my existing card without formatting it. Keep testing on the virtual Pi. |
+| Attempt budgets | One initial fresh preparation rejected and one installer correction. One preliminary signed trial and one corrected trial. No working-device attempt or change to earlier counters. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
+
+The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot. The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17.
+
+[Test details](../release/README.md#dev17-virtual-installation-tests) · [Update guide](UPDATING.md)
 
 ## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
 

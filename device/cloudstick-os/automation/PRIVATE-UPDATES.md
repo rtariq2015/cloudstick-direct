@@ -2,7 +2,7 @@
 
 CloudStick Link can install a signed file on a paired Pi from the laptop. You can also send a file for approval later on the Pi. Neither option turns on automatic updates. These instructions cover the Linux laptop package.
 
-**Private preview.** The dev17 source currently targets dev16 desktop and helper packages on the original 42.15 base with matching card files. The two new packages replace the apps. The two dev16 packages provide recovery. The original base, including its web server and Guardian, stays in place. A full signed upgrade and recovery test is still required.
+**Private preview.** The dev17 source currently targets dev16 desktop and helper packages on the original 42.15 base with matching card files. The two new packages replace the apps. The two dev16 packages provide recovery. The original base, including its web server and Guardian, stays in place. The corrected build passed a [signed update and automatic recovery test](../../../release/README.md#dev17-virtual-installation-tests) with a temporary test key on an offline virtual Pi. This is not a release for working devices.
 
 The signed file cannot upgrade Link or the updater itself. Prepare those tools separately before sending it. Keep the previous tools and recovery files. Never switch update tools while recovery is pending. The earlier, separately prepared dev16 kit has a detached inventory signature covering the app update, both tools and both tool recovery packages. Verify it with the independently approved publisher identity before installing anything. There is no public download for this build.
 

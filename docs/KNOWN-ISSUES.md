@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
+
+The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. Use the [corrected package checksums](../release/SHA256SUMS) to distinguish this build from the earlier dev17 test set. The old set failed fresh setup and should stay out of distribution.
+
+[Test details](../release/README.md#dev17-virtual-installation-tests) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
 
 The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed. An older interrupted install may lack the evidence needed by **Check install**. Keep the hold in that case. The eight findings in the dev16 table below are historical. No lost credentials were demonstrated.

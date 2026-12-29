@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
+
+Fresh Setup had kept the dev16 installer checksum and rejected dev17. Setup and the image builder now share the expected filename and checksum. The build also compares the bundled installer with the updater. The upgrade kept the original virtual card, test files and two pending backup versions. The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot.
+
+[Test details](../release/README.md#dev17-virtual-installation-tests) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
 
 Link checks uncertain installs without resending and hides old readings. Home keeps a valid rollback choice. Setup restores restart and account status. USB recovery rechecks the lock. The new website handles simultaneous requests and Guardian distinguishes a slow response from a password warning. The current tests also use the intended setup packages, simulated boot records and private website status. Earlier results are preserved below.

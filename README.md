@@ -41,7 +41,7 @@ The website runs on the Pi. You open it in a browser. You can use backups and Li
 
 ## What has been tested?
 
-The [dev17 offline tests](release/README.md#dev17-offline-results) cover eight fixes, including what to do when an install loses its connection. This build has yet to be installed on a working Pi.
+The [dev17 virtual Pi tests](release/README.md#dev17-virtual-installation-tests) passed for a signed update, automatic recovery and a fresh installation. **Keep your current card.** The update keeps your existing website and Guardian. The new versions of those two components still need a separate update path for existing cards. Dev17 has yet to be tested on a working Pi.
 
 On one Pi running the earlier dev16 build, five test files in five folders backed up automatically after safe eject. Every downloaded copy matched. The public website asked for a password before showing content. We checked the sign-in prompt only. [See the earlier test results](release/README.md#dev16-checks-on-29-december-2026).
 

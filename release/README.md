@@ -2,7 +2,25 @@
 
 **Local test set · 42.16 dev17** — [SHA256SUMS](SHA256SUMS) identifies five matching build outputs. There is no public dev17 installer, signed update or card image. Keep your current SD card. Read the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) before choosing a package.
 
+## dev17 virtual installation tests
+
+**Tested on 29 December 2026.** The corrected build comes from `5a142467e5c2b5f975e7f76de659877f82985fa3`. Use the [five checksums](SHA256SUMS) together. The earlier test set also said dev17, but its fresh installer still expected a dev16 file. Setup stopped before preparing the card. The build and Setup now use the same filename and checksum. Three build checks rejected a wrong filename, the old checksum and damaged contents.
+
+| Scenario | What happened |
+| --- | --- |
+| Automatic rollback | The test deliberately rejected the first signed update after validation. CloudStick restored the dev16 apps, installer files, USB monitor and installation record. The previous recovery copy remained available. |
+| Signed upgrade | The next signed update installed dev17 on the same virtual card without formatting. The test checked 576 package files and 254 card files, the saved profile, test data, partitions and two queued backup versions. The result was still confirmed after reboot. |
+| Fresh installation | A separate clean virtual card completed setup with a 16 GiB virtual drive. After a normal boot, setup stayed finished, the same drive was present and the backup status refreshed. The protected site returned a password challenge and the local page loaded over loopback. The final check found no failed CloudStick units. Two printing checks failed because the lab disabled the CUPS printing service. |
+
+The upgrade tests started with dev16 on the original 42.15 base. Link read both installation results without resending the file. The updater refused a damaged transfer, a changed file and repeat installations. It waited when USB disconnection could not be confirmed. The fresh install used the fresh14 base. [Which update fits?](#which-update-fits) explains the difference.
+
+Two builds matched. Of 408 follow-up laptop checks, 407 passed and one requiring administrator and physical Pi access was skipped. All 16 tooling and property tests passed. A separate read-only review found no blocking issue in the installer correction. See the [structured results](../docs/PROJECT-STATUS.json) for counts, times and limits.
+
+**Limits.** The offline ARM64 tests used a temporary signing key, simulated laptop consent, USB and service fixtures, and local stand-ins for missing dependencies. A deliberate validation error tested recovery. A sudden power loss, real USB behavior, a live remote login, public access and real cloud delivery remain outside these checks.
+
 ## dev17 offline results
+
+The following checks predate the installer correction above. They describe the earlier test set.
 
 All eight findings from the dev16 audit have fixes in this source. The application commit is `67d571ea91be774f8f515c3fc839b808898d7a83`. The last test-only commit is `791a739c6d113be8d65593debf48b795c7058682`. The five packages matched on a second build using `python3 -IB tools/build_candidate.py` with a new output directory.
 

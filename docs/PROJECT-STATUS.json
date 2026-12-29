@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T11:40:49Z",
+  "updated_at": "2026-12-29T13:07:15Z",
   "development": {
-    "milestone": "Preview 42.16 dev17 offline checks",
-    "overall_status": "All eight dev16 audit findings have fixes in dev17. Laptop and isolated ARM64 checks passed. This preview is still under review.",
+    "milestone": "Preview 42.16 dev17 virtual installation tests",
+    "overall_status": "The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot.",
     "source_version": {
-      "git_sha": "791a739c6d113be8d65593debf48b795c7058682",
+      "git_sha": "5a142467e5c2b5f975e7f76de659877f82985fa3",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Tested local source and five local packages. No dev17 installation on either working device.",
-      "latest_application_commit": "67d571ea91be774f8f515c3fc839b808898d7a83"
+      "deployed_equivalence": "Corrected dev17 source and five local build outputs. No dev17 installation on a working device.",
+      "latest_application_commit": "5a142467e5c2b5f975e7f76de659877f82985fa3"
     },
     "pull_requests": [
       {
@@ -22,16 +22,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
-        "verified_head_sha": "82766fb9b9640bfdea8f71990f73016c883a52af",
-        "verified_at": "2026-12-29T11:40:49Z",
-        "scope": "Draft #14 before this report. No GitHub checks or approval reported for that head. No current-head CodeRabbit or Pullfrog approval claimed."
+        "verified_head_sha": "1f4550f592fb633d22b58208537eef5f00b904a7",
+        "verified_at": "2026-12-29T12:55:40Z",
+        "scope": "Open source-only draft before this report. No CodeRabbit or Pullfrog approval established for the correction."
       }
     ],
     "active_tasks": [
       "Source-only draft verification."
     ],
     "completed_work": [
-      "Link checks uncertain installs without resending and hides old readings. Home keeps a valid rollback choice. Setup restores restart and account status. USB recovery rechecks the lock. The new website handles simultaneous requests and Guardian distinguishes a slow response from a password warning."
+      "Fresh Setup had kept the dev16 installer checksum and rejected dev17. Setup and the image builder now share the expected filename and checksum. The build also compares the bundled installer with the updater. The upgrade kept the original virtual card, test files and two pending backup versions."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use."
+      "Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release."
     ],
     "new_audit_findings": [
       {
@@ -147,37 +147,30 @@
     },
     "automated_tests": [
       {
-        "scope": "Laptop offline executions including separate package runs",
-        "passed": 1538,
-        "total": 1539,
+        "scope": "Corrected virtual Pi scenarios including reboot checks",
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Offline laptop regressions",
+        "total": 408,
+        "passed": 407,
         "failed": 0,
         "skipped": 1
       },
       {
-        "scope": "Virtual Pi targeted regressions",
-        "passed": 16,
+        "scope": "Build mismatch checks",
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Tool and property tests",
         "total": 16,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Shell fixtures",
-        "passed": 23,
-        "total": 23,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Tooling and property checks",
         "passed": 16,
-        "total": 16,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Offline browser viewports",
-        "passed": 2,
-        "total": 2,
         "failed": 0,
         "skipped": 0
       }
@@ -785,6 +778,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent installer correction review",
+        "reviewed_sha": "5a142467e5c2b5f975e7f76de659877f82985fa3",
+        "result": "No blocking finding in the supplied patch and selected source. Static review only. No package inspection or hardware test by the reviewer."
+      },
+      {
         "reviewer": "Independent dev17 source review",
         "reviewed_sha": "67d571ea91be774f8f515c3fc839b808898d7a83",
         "result": "No confirmed actionable finding in the scoped diff and selected code. Read-only review excluded runtime behavior and missing helper context. Later edits touched tests and documentation."
@@ -821,18 +819,18 @@
       }
     ],
     "defects_and_blockers": [
-      "The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed.",
-      "Older interrupted installations without a matching final record still require review."
+      "The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17.",
+      "An older interrupted installation without a matching final receipt still requires review."
     ],
     "required_owner_approvals": [
-      "Local fixes, offline testing and the source draft only. Signing for real devices, installation, merge and release remain separate decisions."
+      "Separate approval is needed for live access, signing a real release, installing on a working device, merging or publishing downloads."
     ],
-    "next_action": "Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use.",
-    "suggested_owner_prompt": "Test the signed dev17 upgrade, rollback and a fresh install on the virtual Pi only. Keep my working Pi and SD card unchanged.",
+    "next_action": "Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release.",
+    "suggested_owner_prompt": "Check how to update the website and Guardian on my existing card without formatting it. Keep testing on the virtual Pi.",
     "pi_modified": false,
-    "pi_activity": "Offline ARM64 emulation only. Historical physical checks below concern earlier builds.",
+    "pi_activity": "Virtual cards only. Earlier hardware results are historical.",
     "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
-    "attempt_budget_state": "One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending.",
+    "attempt_budget_state": "One initial fresh preparation rejected and one installer correction. One preliminary signed trial and one corrected trial. No working-device attempt or change to earlier counters.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12941,7 +12939,8 @@
           "skipped": 0,
           "failed": 0
         }
-      ]
+      ],
+      "attempt_budget_state": "One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending."
     },
     "dev17_offline": {
       "application_sha": "67d571ea91be774f8f515c3fc839b808898d7a83",
@@ -13058,7 +13057,143 @@
       },
       "rebuild": "Five package checksums matched in a separate clean build.",
       "scans": "No new focused Ruff or Bandit categories by file and count. Existing notices remain. ShellCheck reported no finding on image preparation.",
-      "review_scope": "Selected source plus the application diff. No hosted approval or hardware equivalence."
+      "review_scope": "Selected source plus the application diff. No hosted approval or hardware equivalence.",
+      "automated_tests": [
+        {
+          "scope": "Laptop offline executions including separate package runs",
+          "passed": 1538,
+          "total": 1539,
+          "failed": 0,
+          "skipped": 1
+        },
+        {
+          "scope": "Virtual Pi targeted regressions",
+          "passed": 16,
+          "total": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Shell fixtures",
+          "passed": 23,
+          "total": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Tooling and property checks",
+          "passed": 16,
+          "total": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Offline browser viewports",
+          "passed": 2,
+          "total": 2,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "dev17_virtual_qualification": {
+      "application_sha": "5a142467e5c2b5f975e7f76de659877f82985fa3",
+      "evidence": "Isolated ARM64 emulation with local synthetic fixtures. Times are UTC host observation bounds. No real keys or device activity.",
+      "guest": "Pi OS, four cores, 512 MiB, 64 GiB virtual SD, no network adapter. Simulated USB controller and offline dependencies.",
+      "commands": [
+        "python3 -IB tools/build_candidate.py <empty-output-directory>",
+        "python3 -B -m unittest (selected groups in an isolated test environment)",
+        "sh tools/dev/check.sh properties",
+        "Offline ARM64 lab with staged packages and guest-only signing"
+      ],
+      "phase_times": {
+        "fresh_failure": {
+          "started_utc": "2026-12-29T12:44:43Z",
+          "verified_by_utc": "2026-12-29T12:48:24Z"
+        },
+        "baseline": {
+          "started_utc": "2026-12-29T12:42:54Z",
+          "verified_by_utc": "2026-12-29T12:47:25Z"
+        },
+        "arm_trial": {
+          "started_utc": "2026-12-29T12:47:29Z",
+          "verified_by_utc": "2026-12-29T12:57:32Z"
+        },
+        "arm_reboot": {
+          "started_utc": "2026-12-29T12:57:33Z",
+          "verified_by_utc": "2026-12-29T13:00:29Z"
+        },
+        "fixed_trial": {
+          "started_utc": "2026-12-29T12:52:01Z",
+          "verified_by_utc": "2026-12-29T13:03:08Z"
+        },
+        "fixed_reboot": {
+          "started_utc": "2026-12-29T13:03:09Z",
+          "verified_by_utc": "2026-12-29T13:05:47Z"
+        },
+        "fresh_install": {
+          "started_utc": "2026-12-29T12:50:34Z",
+          "verified_by_utc": "2026-12-29T12:55:17Z"
+        },
+        "fresh_commission": {
+          "started_utc": "2026-12-29T12:55:22Z",
+          "verified_by_utc": "2026-12-29T13:03:20Z"
+        },
+        "fresh_verify": {
+          "started_utc": "2026-12-29T13:03:25Z",
+          "verified_by_utc": "2026-12-29T13:07:10Z"
+        }
+      },
+      "initial": "The earlier draft failed fresh preparation on a stale dev16 pin. The earlier signed test is preliminary only. Only the corrected rebuild counts for acceptance.",
+      "final": "Two builds matched. The corrected signed test used the dev16 apps on the original 42.15 base. Revision 6 triggered a deliberate trial rejection and recovered dev16. Revision 7 was confirmed on the same virtual SD. Link checked both results without resending. An independent clean virtual card completed dev17 setup with fresh14.",
+      "package_sha256": {
+        "cloudstick-first-setup_0.7.0~rc42.16~dev17_arm64.deb": "6e490773cf786bc9261fb3449fcb9ed639f343b05146d5aecfd12e6ba37d9ff1",
+        "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17",
+        "cloudstick-installer_0.7.1~rc42.16~dev17_all.deb": "3e17b080a15782d5f8f1f6c36c2e8531a994cf8f445371ab02a954ff1109fd97",
+        "cloudstick-link_0.7.1~rc42.16~dev17_all.deb": "63a4fc4fa7d1395fcf9f51b9f9dbbf156f51aa7bcd678bea0ccca9f5d3297723",
+        "cloudstick-updater_0.7.1~rc42.16~dev17_arm64.deb": "de71ce42291954b70c223dc64a13ab3c7701df24f08103e3fb391931545cfceb"
+      },
+      "laptop": {
+        "card": {
+          "total": 25,
+          "skipped": 0,
+          "passed": 25,
+          "failed": 0
+        },
+        "fresh": {
+          "total": 13,
+          "skipped": 0,
+          "passed": 13,
+          "failed": 0
+        },
+        "lab": {
+          "total": 31,
+          "skipped": 0,
+          "passed": 31,
+          "failed": 0
+        },
+        "link": {
+          "total": 74,
+          "skipped": 0,
+          "passed": 74,
+          "failed": 0
+        },
+        "setup": {
+          "total": 160,
+          "skipped": 1,
+          "passed": 159,
+          "failed": 0
+        },
+        "updater": {
+          "total": 105,
+          "skipped": 0,
+          "passed": 105,
+          "failed": 0
+        }
+      },
+      "reviewed_utc": "2026-12-29T12:56:05Z",
+      "scan_comparison": "Scoped Ruff 1 to 1, Bandit 5 to 5. No added categories.",
+      "limits": "The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. The rollback used an injected validation failure. No power loss or public service test."
     }
   },
   "operational_health": {

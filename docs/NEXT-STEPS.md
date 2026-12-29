@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
+
+Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release.
+
+Suggested request — Check how to update the website and Guardian on my existing card without formatting it. Keep testing on the virtual Pi.
+
+[Test details](../release/README.md#dev17-virtual-installation-tests) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
 
 Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use.
