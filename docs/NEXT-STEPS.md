@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+Use the existing installation decision. If approved, verify the Pi before changes, back up the tools and update trust files, then verify both installations and the service readings.
+
+Suggested request — Approve the pending private dev16 installation and verification on both devices, including both supervised logins, the verification key changes and the idle connection refresh.
+
 ## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
 
 [Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

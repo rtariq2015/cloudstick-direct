@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting.
+
 ## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
 
 [Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

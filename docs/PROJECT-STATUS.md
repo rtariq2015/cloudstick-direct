@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T00:34:53Z (UTC). **Milestone:** CloudStick 42.16 dev16 private update prepared.
-**Overall status:** Prepared and verified the signed Pi app update and a signed inventory of the matching laptop, updater and recovery packages. Installation has not started.
+**Updated:** 2026-12-29T01:31:11Z (UTC). **Milestone:** CloudStick dev16 installation readiness.
+**Overall status:** Both signatures and the complete private kit were verified again. Installation is pending separate approval.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `ad9f6c295f6cfc67b8ddebbc478d6ad2ac82deea` — Last local commit before this preparation report. Application source remains 3e2d2221d53fc10f842d2dbd1636ccec1e839815. |
+| Latest verified project commit | `935a7cc972158a5a425e91ad9af041b1e40641b4` — Last verified local commit before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Private signing and file checks complete. |
-| Completed tasks | Verified both signatures after extracting the final archive. Both packaged readers checked the exact app payloads, including recovery copies. They rejected changes and different verification keys. |
-| Remaining tasks | The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16. |
-| Source reconciliation | Local preparation only. No live version claim. |
-| Automated test results | Packaged update readers: 2 passed / 0 skipped; Signed tool and app inventory: 1 passed / 0 skipped |
+| Active tasks | Waiting for the owner decision on installation. |
+| Completed tasks | The installed laptop app matched all 47 expected dev15 files. Recovery copies and the recorded publisher identity matched. USB and queue safeguards passed 19 synthetic cases. |
+| Remaining tasks | The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. |
+| Source reconciliation | The local source is distinct from deployed files. No new Pi version claim. |
+| Automated test results | Synthetic USB and backup safeguards: 19 passed / 0 skipped; Supervised login simulations: 2 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16.; Previous virtual results and unrelated legacy failures retain their original dates. No full suite rerun for file preparation. |
-| Raspberry Pi modified? | **No** — No physical Pi access or change to installed software, verification keys or storage. USB and cloud operation were outside this check. |
-| Required owner approvals | Single private signing exception used. Deployment, trust changes and publication need separate approval. |
-| Exact recommended next action | Before any installation, verify the current software, saved recovery state, idle drive and approved publisher identity. Keep the old tools and verification files for recovery. |
-| Suggested owner prompt | Check readiness for the private dev16 update without formatting my SD card. Keep installation separate. |
-| Attempt budgets | One offline signing run. The first reviewer launch exited before inspection. The isolated reviewer then completed. No remote login attempts. |
+| Outstanding defects and blockers | The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. |
+| Raspberry Pi modified? | **No** — A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting. |
+| Required owner approvals | Two supervised logins, both tool upgrades and private verification key changes, laptop confirmation and one conditional idle connection refresh. |
+| Exact recommended next action | Use the existing installation decision. If approved, verify the Pi before changes, back up the tools and update trust files, then verify both installations and the service readings. |
+| Suggested owner prompt | Approve the pending private dev16 installation and verification on both devices, including both supervised logins, the verification key changes and the idle connection refresh. |
+| Attempt budgets | No live login consumed. One synthetic harness expectation corrected. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+Both signatures and the complete private kit were verified again. Installation is pending separate approval. A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting.
 
 ## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
 

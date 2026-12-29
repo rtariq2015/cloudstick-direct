@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+Both signatures and the complete private kit were verified again. Installation is pending separate approval. The installed laptop app matched all 47 expected dev15 files. Recovery copies and the recorded publisher identity matched. USB and queue safeguards passed 19 synthetic cases.
+
 ## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
 
 [Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
