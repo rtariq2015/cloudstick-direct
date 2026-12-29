@@ -329,3 +329,60 @@ class Handoff(unittest.TestCase):
             w.fcntl.flock(handle, w.fcntl.LOCK_SH)
             with self.assertRaises(BlockingIOError), w.capture_lock():
                 self.fail("reload allowed while worker held release")
+
+
+class RecoveryRetry(unittest.TestCase):
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(w, "RUN", root))
+        self.enterContext(patch.object(w, "CAPTURE", root / "no-backup"))
+        self.enterContext(patch.object(w, "BACKUP_UNIT", root / "absent"))
+        self.enterContext(patch.object(w, "admission", w.capture_lock))
+        self.port = self.enterContext(patch.object(w, "read_port", side_effect=[EJECT, READY]))
+        self.restart = self.enterContext(patch.object(w, "restart_gadget"))
+        self.watcher = w.RecoveryWatch()
+        self.watcher.observe(ACTIVE, 0)
+        self.watcher.observe(EJECT, 0.5)
+        self.handoff = self.enterContext((root / "handoff").open())
+        w.fcntl.flock(self.handoff, w.fcntl.LOCK_SH)
+        self.now = 0.5
+
+    def sample(self, count, reading=EJECT):
+        for _ in range(count):
+            self.now += 0.5
+            status = self.watcher.observe(reading, self.now)
+        return status
+
+    def test_busy_then_available(self):
+        self.assertEqual(self.sample(6), "recovery-waiting")
+        self.restart.assert_not_called()
+        self.handoff.close()
+        self.assertEqual(self.sample(6), "recovered")
+        self.sample(20)
+        self.restart.assert_called_once()
+
+    def test_busy_again_no_repeated_attempts(self):
+        self.assertEqual(self.sample(12), "recovery-unconfirmed")
+        self.handoff.close()
+        self.assertEqual(self.sample(24), "recovery-unconfirmed")
+        self.restart.assert_not_called()
+
+    def test_new_frame_expires_retry(self):
+        self.sample(6)
+        self.handoff.close()
+        self.assertEqual(self.sample(12, replace(EJECT, frame=43)), "recovery-unconfirmed")
+        self.restart.assert_not_called()
+
+    def test_replaced_ticket(self):
+        self.sample(6)
+        self.handoff.close()
+        (w.RUN / "handoff").write_text("different")
+        self.assertEqual(self.sample(12), "recovery-unconfirmed")
+        self.restart.assert_not_called()
+
+    def test_unknown_after_dispatch_never_repeated(self):
+        self.handoff.close()
+        self.restart.side_effect = BlockingIOError
+        self.assertEqual(self.sample(20), "recovery-unconfirmed")
+        self.restart.assert_called_once()
+        self.assertEqual(self.sample(1, ACTIVE), "configured")

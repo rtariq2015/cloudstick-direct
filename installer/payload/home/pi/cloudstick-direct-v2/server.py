@@ -11,6 +11,9 @@ import subprocess
 import json
 import urllib.request
 import traceback
+import threading
+from socketserver import ThreadingMixIn
+from contextvars import ContextVar, copy_context
 from urllib.parse import parse_qs
 from datetime import datetime
 from contextlib import ExitStack
@@ -40,10 +43,42 @@ class RequestBudget:
         return remaining
 
 
-class PublicHTTPServer(HTTPServer):
+class BoundedHTTPServer(ThreadingMixIn, HTTPServer):
+    """Bound workers per port. Never queue an extra accepted connection."""
+
+    def __init__(self, *args, **kwargs):
+        self._slots = threading.BoundedSemaphore(3)
+        super().__init__(*args, **kwargs)
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            # Carry the budget created at accept into this worker only.
+            threading.Thread(target=copy_context().run, daemon=True,
+                             args=(self._serve, request, client_address)).start()
+        except Exception:
+            self._slots.release()
+            raise
+
+    def _serve(self, request, client_address):
+        try:
+            self.process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
+
+
+class PublicHTTPServer(BoundedHTTPServer):
+    _budget = ContextVar("public_request_budget")
+
+    @property
+    def request_budget(self):
+        return self._budget.get()
+
     def get_request(self):
         request, address = super().get_request()
-        self.request_budget = RequestBudget()
+        self._budget.set(RequestBudget())
         return request, address
 
     def finish_request(self, request, client_address):
@@ -271,7 +306,20 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(size)
 
     # V4.5: bounded, staged ZIP export. No writes to the USB image.
+    _export = threading.Lock()
+
     def bulk_download(self):
+        # Keep one staging allocation across both ports. Capacity checks must
+        # not race and reserve the same free space for simultaneous archives.
+        if not self._export.acquire(blocking=False):
+            self.send_error(503, "Another export is in progress. Try again shortly.")
+            return
+        try:
+            self._bulk_download()
+        finally:
+            self._export.release()
+
+    def _bulk_download(self):
         from contextlib import contextmanager
         MAX_BYTES = 128 * 1024 * 1024
         MAX_ITEMS = 500
@@ -1209,6 +1257,9 @@ def cs_support_report(period):
         ("Recovery requested:", "Automatic recovery requested"),
         ("TAILSCALE_READY:", "Tailscale agent online"),
         ("FUNNEL_CONFIGURED:", "Funnel configuration verified"),
+        ("PUBLIC_AUTH_BUSY:", "Website password check timed out or was busy"),
+        ("PUBLIC_AUTH_UNAVAILABLE:", "Website password check unavailable"),
+        ("PUBLIC_AUTH_WARNING:", "Unexpected website password response"),
         ("PUBLIC_AUTH_OK:", "Website authentication enabled"),
         ("Local website: healthy", "Local website health check passed"),
         ("Public endpoint reachable:", "Public endpoint reachable"),
@@ -1307,8 +1358,6 @@ def cs_support_report(period):
     return result
 
 if __name__ == "__main__":
-    import threading
-
     class LocalControlHandler(Handler):
         def do_POST(self):
             import json
@@ -1452,16 +1501,25 @@ if __name__ == "__main__":
             finally:
                 self._input.disarm()
 
+        # The verifier updates shared failure counters and a credential cache.
+        # Serialize just verification, never file I/O or an entire download.
+        _auth_lock = threading.Lock()
+
+        def _authorized(self):
+            with self._auth_lock:
+                self._check()
+                return auth(self)
+
         def do_GET(self):
             self._check()
-            if not auth(self):
+            if not self._authorized():
                 return
             self._check()
             super().do_GET()
 
         def do_POST(self):
             self._check()
-            if not auth(self):
+            if not self._authorized():
                 return
             self._check()
 
@@ -1475,7 +1533,7 @@ if __name__ == "__main__":
 
         def do_HEAD(self):
             self._check()
-            if not auth(self):
+            if not self._authorized():
                 return
             self._check()
             self.send_error(405)
@@ -1484,7 +1542,7 @@ if __name__ == "__main__":
         ("127.0.0.1", 8091), ProtectedPublicHandler
     )
 
-    local_server = HTTPServer(
+    local_server = BoundedHTTPServer(
         ("127.0.0.1", 8092), LocalControlHandler
     )
 

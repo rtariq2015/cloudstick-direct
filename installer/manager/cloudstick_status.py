@@ -26,7 +26,7 @@ def last_event():
 
 PORT_STATES = frozenset({
     "configured", "detached", "detached-ejected", "ejected", "suspended-media-loaded",
-    "suspended-ejected", "transition", "recovered", "recovery-unconfirmed",
+    "suspended-ejected", "transition", "recovered", "recovery-waiting", "recovery-unconfirmed",
 })
 
 

@@ -26,6 +26,22 @@ def report(message):
 
 
 
+def check_auth(run, report):
+    rc, protected = run(
+        "curl", "-sS", "-o", "/dev/null",
+        "-w", "%{http_code}", "--max-time", "5",
+        "http://127.0.0.1:8091/"
+    )
+
+    if rc == 28 or (rc == 0 and protected == "503"):
+        report("PUBLIC_AUTH_BUSY: Password check inconclusive")
+    elif rc or not protected or protected == "000":
+        report("PUBLIC_AUTH_UNAVAILABLE: Password check inconclusive")
+    elif protected != "401":
+        report("PUBLIC_AUTH_WARNING: Expected HTTP 401")
+    else:
+        report("PUBLIC_AUTH_OK: Authentication required")
+
 def check_units(run, report):
     for label, unit in (("Website", "cloudstick-direct-ui.service"),
                         ("Filen", "cloudstick-filen-usb.service"),
@@ -116,16 +132,7 @@ def main():
         except (OSError, ValueError, KeyError, TypeError):
             report("Clock: verification unavailable")
 
-    rc, protected = run(
-        "curl", "-sS", "-o", "/dev/null",
-        "-w", "%{http_code}", "--max-time", "5",
-        "http://127.0.0.1:8091/"
-    )
-
-    if rc or protected != "401":
-        report("PUBLIC_AUTH_WARNING: Expected HTTP 401")
-    else:
-        report("PUBLIC_AUTH_OK: Authentication required")
+    check_auth(run, report)
 
     rc, service = run(
         "systemctl", "is-active", "tailscaled.service"

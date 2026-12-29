@@ -203,6 +203,10 @@ def check_mount():
     return s.st_dev, s.st_ino, s.st_size
 
 
+class CaptureBusy(BlockingIOError):
+    """A scan owns the handoff. No gadget operation was submitted."""
+
+
 @contextmanager
 def capture_lock():
     try:
@@ -212,7 +216,10 @@ def capture_lock():
         yield
     else:
         with handle:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise CaptureBusy from exc
             yield
 
 
@@ -288,9 +295,11 @@ def restart_gadget():
         signal.pthread_sigmask(signal.SIG_SETMASK, old)
 
 
-def recover(reading, *, confirmed=False):
+def recover(reading, *, confirmed=False, capture=None):
     need(reading.stalled and (not reading.loaded or confirmed))
     with admission():
+        if capture is not None:
+            need(capture.ready() and (RUN / "handoff").read_text() == capture.ticket)
         need(read_port() == reading)
         # Never stop the host, force-remove a module or touch the filesystem.
         restart_gadget()
@@ -370,24 +379,61 @@ class CaptureWindow:
             return False
 
 
+class RecoveryWatch:
+    """Only an explicit pre-restart capture conflict permits another attempt."""
+
+    def __init__(self):
+        self.monitor = Monitor()
+        self.capture = CaptureWindow()
+        self.retry = None
+        self.unconfirmed = False
+
+    def observe(self, reading, now):
+        self.capture.observe(reading)
+        due = self.monitor.observe(reading, now)
+        if reading.loaded:
+            self.retry = None
+            self.unconfirmed = False
+        if self.unconfirmed:
+            return "recovery-unconfirmed"
+        if self.retry is not None:
+            # Any evidence gap, changed identity or new bus activity expires
+            # this opportunity. Never carry it over to another ejection.
+            if not due or self.retry[0] != (reading, self.capture.ticket):
+                self.unconfirmed = True
+                return "recovery-unconfirmed"
+            if now < self.retry[1]:
+                return "recovery-waiting"
+        if not due or not self.capture.ready():
+            return reading.status if self.retry is None else "recovery-waiting"
+        try:
+            recover(reading, capture=self.capture)
+        except CaptureBusy:
+            if self.retry is None:
+                self.retry = ((reading, self.capture.ticket), now + QUIET)
+                return "recovery-waiting"
+        except ERRORS:
+            # Even a timeout can mean PID 1 accepted the job. Do not replay.
+            pass
+        else:
+            self.monitor = Monitor()
+            self.retry = None
+            return "recovered"
+        self.unconfirmed = True
+        return "recovery-unconfirmed"
+
+
 def watch():
-    monitor, previous = Monitor(), None
-    capture = CaptureWindow()
+    watcher, previous = RecoveryWatch(), None
     while True:
         try:
-            reading = read_port()
-            status = reading.status
-            capture.observe(reading)
-            if monitor.observe(reading, time.monotonic()) and capture.ready():
-                monitor = Monitor()
-                try:
-                    recover(reading)
-                    status = "recovered"
-                except ERRORS:
-                    status = "recovery-unconfirmed"
+            status = watcher.observe(read_port(), time.monotonic())
         except ERRORS:
-            monitor, status = Monitor(), "unknown"
-            capture = CaptureWindow()
+            # A missing sample cancels automatic recovery for this ejection.
+            held = watcher.unconfirmed or watcher.retry is not None
+            watcher = RecoveryWatch()
+            watcher.unconfirmed = held
+            status = "recovery-unconfirmed" if held else "unknown"
         if status != previous:
             report(status)
             previous = status
