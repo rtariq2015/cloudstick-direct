@@ -9,6 +9,14 @@ from pathlib import Path
 
 KIT = Path("/usr/share/cloudstick-card")
 PRODUCT = KIT / "product"
+# The image builder uses these same pins before packaging this script.
+HELPER_FILE = "cloudstick-installer_0.7.1~rc42.16~dev17_all.deb"
+HELPER_SHA256 = "3e17b080a15782d5f8f1f6c36c2e8531a994cf8f445371ab02a954ff1109fd97"
+
+
+def matches_helper(manifest):
+    return (isinstance(manifest, dict) and manifest.get("filename") == HELPER_FILE
+            and manifest.get("sha256") == HELPER_SHA256)
 
 
 def target_for(metadata, binding_check, digest):
@@ -66,11 +74,11 @@ def prepare(data):
         stack.callback(boot.close)
         core = sd.FRESH_RELEASE
         helper = json.loads((KIT / "manager.manifest.json").read_bytes())
-        require(helper["sha256"] == "99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88")
+        require(matches_helper(helper))
         request = {"target": target, "release": core, "artifact": str(KIT / core["filename"]),
                        "first_boot_completion": True, "settings": settings(data, core),
                        "credential_hashes": sd.validate_hashes(data["credentials"]),
-                       "helper": {"release": helper, "artifact": str(KIT / "cloudstick-installer_0.7.1~rc42.16~dev17_all.deb")}}
+                       "helper": {"release": helper, "artifact": str(KIT / HELPER_FILE)}}
         plan = sd.make_plan(request, product, root, boot)["plan"]
         recheck()
         result = sd.apply_transaction(plan, product, root, boot)

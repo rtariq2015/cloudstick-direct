@@ -1,4 +1,5 @@
 """Check the already hash-verified local build before exposing any packages."""
+import json
 import os
 import subprocess
 import sys
@@ -40,6 +41,11 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
             or companions.OLD == companions.NEW):
         raise ValueError('Card upgrade and rollback versions disagree')
     card = desktop / companions.PAYLOAD.relative_to('/')
+    name = f'cloudstick-installer_{helper_version}_all.deb'
+    manifest = json.loads((card / 'manager.manifest.json').read_bytes())
+    if (manifest.get('filename') != name or manifest.get('sha256') != pins['new-helper.deb'][1]
+            or release.digest((card / name).read_bytes()) != pins['new-helper.deb'][1]):
+        raise ValueError('Card installer and signed updater expect different helper packages')
     if (companions.inventory(card, owner=os.getuid()) != companions.KITS[helper_version]
             or release.digest((card / companions.WATCH).read_bytes()) != companions.WATCHES[helper_version]):
         raise ValueError('Card or USB monitor does not match the updater')

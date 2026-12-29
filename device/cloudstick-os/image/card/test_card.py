@@ -18,6 +18,15 @@ URL = 'https://login.tailscale.com/a/abcdefgh'
 
 
 class DesktopTests(unittest.TestCase):
+    def test_setup_accepts_only_the_release_helper(self):
+        sums = (BASE / 'release/SHA256SUMS').read_text().splitlines()
+        (digest, filename), = [line.split() for line in sums if 'cloudstick-installer_0.7.' in line]
+        helper = {'filename': filename, 'sha256': digest}
+        self.assertTrue(stage.matches_helper(helper))
+        for invalid in (None, {}, dict(helper, filename='other.deb'), dict(helper, sha256='0' * 64),
+                        dict(helper, sha256='99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88')):
+            self.assertFalse(stage.matches_helper(invalid))
+
     def test_drive_selection(self):
         request = {'confirm': 'prepare-current-card', 'credentials': {}, 'folder': 'CloudStick',
                    'filen': False, 'tailscale': True, 'destination': ''}
