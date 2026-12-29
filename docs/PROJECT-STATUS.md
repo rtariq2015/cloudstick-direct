@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T01:31:11Z (UTC). **Milestone:** CloudStick dev16 installation readiness.
-**Overall status:** Both signatures and the complete private kit were verified again. Installation is pending separate approval.
+**Updated:** 2026-12-29T02:23:34Z (UTC). **Milestone:** CloudStick dev16 supervised installation.
+**Overall status:** The owner approved installation on both devices. The first terminal is waiting for sign-in. Both devices are unchanged.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `935a7cc972158a5a425e91ad9af041b1e40641b4` — Last verified local commit before this report. |
+| Latest verified project commit | `fdcbc8bb118e416a56decce08115127c606b9f87` — Last verified local commit before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Waiting for the owner decision on installation. |
-| Completed tasks | The installed laptop app matched all 47 expected dev15 files. Recovery copies and the recorded publisher identity matched. USB and queue safeguards passed 19 synthetic cases. |
-| Remaining tasks | The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. |
-| Source reconciliation | The local source is distinct from deployed files. No new Pi version claim. |
+| Active tasks | Waiting for supervised sign-in on the laptop. |
+| Completed tasks | Both signatures and the signed revision 5 files passed local checks again. The existing pairing worked before installation. |
+| Remaining tasks | The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version. |
+| Source reconciliation | Signed update files checked locally. No new Pi version claim. |
 | Automated test results | Synthetic USB and backup safeguards: 19 passed / 0 skipped; Supervised login simulations: 2 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. |
-| Raspberry Pi modified? | **No** — A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting. |
-| Required owner approvals | Two supervised logins, both tool upgrades and private verification key changes, laptop confirmation and one conditional idle connection refresh. |
-| Exact recommended next action | Use the existing installation decision. If approved, verify the Pi before changes, back up the tools and update trust files, then verify both installations and the service readings. |
-| Suggested owner prompt | Approve the pending private dev16 installation and verification on both devices, including both supervised logins, the verification key changes and the idle connection refresh. |
-| Attempt budgets | No live login consumed. One synthetic harness expectation corrected. |
+| Outstanding defects and blockers | The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version. |
+| Raspberry Pi modified? | **No** — No SSH session started and no administrator action ran. No SD card change, reboot or cloud test. |
+| Required owner approvals | Scope approved. The owner confirms Install on Pi on the laptop after both tools pass verification. |
+| Exact recommended next action | Complete the first terminal sign-in on the laptop. Check the existing receipt before continuing. Use the same approved sequence and keep USB data unplugged. |
+| Suggested owner prompt | I signed in to the open terminal. Check the result and continue the approved installation. |
+| Attempt budgets | No login consumed at this checkpoint. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The owner approved installation on both devices. The first terminal is waiting for sign-in. Both devices are unchanged. No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.
 
 ## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
 

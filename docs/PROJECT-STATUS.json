@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T01:31:11Z",
+  "updated_at": "2026-12-29T02:23:34Z",
   "development": {
-    "milestone": "CloudStick dev16 installation readiness",
-    "overall_status": "Both signatures and the complete private kit were verified again. Installation is pending separate approval.",
+    "milestone": "CloudStick dev16 supervised installation",
+    "overall_status": "The owner approved installation on both devices. The first terminal is waiting for sign-in. Both devices are unchanged.",
     "source_version": {
-      "git_sha": "935a7cc972158a5a425e91ad9af041b1e40641b4",
+      "git_sha": "fdcbc8bb118e416a56decce08115127c606b9f87",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "The local source is distinct from deployed files. No new Pi version claim.",
+      "deployed_equivalence": "Signed update files checked locally. No new Pi version claim.",
       "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
     },
     "pull_requests": [
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Waiting for the owner decision on installation."
+      "Waiting for supervised sign-in on the laptop."
     ],
     "completed_work": [
-      "The installed laptop app matched all 47 expected dev15 files. Recovery copies and the recorded publisher identity matched. USB and queue safeguards passed 19 synthetic cases."
+      "Both signatures and the signed revision 5 files passed local checks again. The existing pairing worked before installation."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login."
+      "The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version."
     ],
     "new_audit_findings": [
       {
@@ -790,17 +790,17 @@
       }
     ],
     "defects_and_blockers": [
-      "The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login."
+      "The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version."
     ],
     "required_owner_approvals": [
-      "Two supervised logins, both tool upgrades and private verification key changes, laptop confirmation and one conditional idle connection refresh."
+      "Scope approved. The owner confirms Install on Pi on the laptop after both tools pass verification."
     ],
-    "next_action": "Use the existing installation decision. If approved, verify the Pi before changes, back up the tools and update trust files, then verify both installations and the service readings.",
-    "suggested_owner_prompt": "Approve the pending private dev16 installation and verification on both devices, including both supervised logins, the verification key changes and the idle connection refresh.",
+    "next_action": "Complete the first terminal sign-in on the laptop. Check the existing receipt before continuing. Use the same approved sequence and keep USB data unplugged.",
+    "suggested_owner_prompt": "I signed in to the open terminal. Check the result and continue the approved installation.",
     "pi_modified": false,
-    "pi_activity": "A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting.",
-    "record_semantics": "Readiness evidence only. No current service guarantee.",
-    "attempt_budget_state": "No live login consumed. One synthetic harness expectation corrected.",
+    "pi_activity": "No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.",
+    "record_semantics": "Time-specific pre-update checks only. Prior synthetic testing is unchanged. No new hosted review or publication.",
+    "attempt_budget_state": "No login consumed at this checkpoint.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12483,6 +12483,31 @@
       "review_at": "2026-12-29T01:25:27Z",
       "review": "The isolated helper review raised a possible USB controller label mismatch. The same controller test previously passed on the intended hardware. Keep the exact guard and stop on a mismatch. The coordinator separately checked the manifests and package bytes. No new hosted review.",
       "limits": "A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting."
+    },
+    "dev16_installation_handoff": {
+      "reference": "docs/UPDATING.md",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T02:19:31Z",
+          "evidence_class": "owner decision",
+          "scope": "Private dev16 revision 5",
+          "result": "The owner authorized two supervised logins, both tool changes, the release key changes and verification. Laptop install confirmation is still required."
+        },
+        {
+          "observed_at": "2026-12-29T02:19:34Z",
+          "evidence_class": "paired pre-update reading",
+          "scope": "Service status only",
+          "result": "Guardian reported a pass. Filen, USB monitoring, the local website and Tailscale reported running. No file contents checked."
+        },
+        {
+          "observed_at": "2026-12-29T02:19:38Z",
+          "evidence_class": "local terminal check",
+          "scope": "First supervised login",
+          "result": "The terminal opened and paused before connecting."
+        }
+      ],
+      "limits": "No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.",
+      "review": "Prior independent source reviews retain their original scope. No additional CodeRabbit or Pullfrog run. The draft PR record is historical."
     }
   },
   "operational_health": {

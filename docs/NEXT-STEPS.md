@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+Complete the first terminal sign-in on the laptop. Check the existing receipt before continuing. Use the same approved sequence and keep USB data unplugged.
+
+Suggested request — I signed in to the open terminal. Check the result and continue the approved installation.
+
 ## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

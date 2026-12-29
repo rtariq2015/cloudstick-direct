@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The owner approved installation on both devices. The first terminal is waiting for sign-in. Both devices are unchanged. Both signatures and the signed revision 5 files passed local checks again. The existing pairing worked before installation.
+
 ## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

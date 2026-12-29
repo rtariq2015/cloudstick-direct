@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version. No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.
+
 ## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
