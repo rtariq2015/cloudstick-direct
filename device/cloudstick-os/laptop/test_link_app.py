@@ -1013,7 +1013,7 @@ class Companion(unittest.TestCase):
               patch.object(start.link, 'background') as worker):
             view.install_update.invoke()
             self.assertEqual(confirm.call_args.kwargs['default'], 'no')
-            for item in ('42.16 dev15', self.profile['ip'], selected[2][:16], 'revision 17', 'SSH'):
+            for item in ('42.16 dev16', self.profile['ip'], selected[2][:16], 'revision 17', 'SSH'):
                 self.assertIn(item, confirm.call_args.args[1])
             worker.assert_not_called()
             confirm.return_value = True

@@ -553,7 +553,7 @@ class ReadyWorker(unittest.TestCase):
             install.assert_not_called()
             report.assert_called_once_with('confirmed' if after == 'same' else 'recovery-required')
             self.assertEqual(journal.call_args.args[1], 'confirmed' if after == 'same' else 'resuming')
-    def test_restored_dev10_must_reopen_queue_before_success(self):
+    def test_restored_dev15_must_reopen_queue_before_success(self):
         state = {'outcome': 'recovered', 'kit': {}, 'filen': True, 'running': []}
         with (patch.object(d.companions, 'verify') as verify, patch.object(d, 'validate_completion'),
               patch.object(d, 'release_hold'), patch.object(d, 'start_required', return_value=True),

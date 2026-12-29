@@ -11,7 +11,7 @@ setup() {
       -e 's/= 0:755/= "$(id -u):755"/' \
       "$BATS_TEST_DIRNAME/../../device/cloudstick-os/image/prepare" >prepare
   chmod 755 opt/cloudstick-image
-  touch opt/cloudstick-image/{fonts-dejavu_2.37-8_all,netsurf-common_3.11-2_all,netsurf-gtk_3.11-2+b1_arm64,cloudstick-first-setup_0.7.0~rc42.16~dev15_arm64}.deb
+  touch opt/cloudstick-image/{fonts-dejavu_2.37-8_all,netsurf-common_3.11-2_all,netsurf-gtk_3.11-2+b1_arm64,cloudstick-first-setup_0.7.0~rc42.16~dev16_arm64}.deb
   (cd opt/cloudstick-image && sha256sum -- *.deb) >usr/share/cloudstick-image.sha256
   touch etc/xdg/autostart/cloudstick-first-setup.desktop usr/share/cloudstick-first-setup/image-edition usr/bin/netsurf-gtk
   chmod +x usr/bin/netsurf-gtk
@@ -25,7 +25,7 @@ MOCK
 #!/bin/sh
 test -f "$ROOT/done" || exit 1
 case "$3" in
-  cloudstick-first-setup) echo installed 0.7.0~rc42.16~dev15;;
+  cloudstick-first-setup) echo installed 0.7.0~rc42.16~dev16;;
   fonts-dejavu) echo installed 2.37-8;;
   netsurf-common) echo installed 3.11-2;;
   netsurf-gtk) echo installed 3.11-2+b1;;

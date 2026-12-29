@@ -66,11 +66,11 @@ def prepare(data):
         stack.callback(boot.close)
         core = sd.FRESH_RELEASE
         helper = json.loads((KIT / "manager.manifest.json").read_bytes())
-        require(helper["sha256"] == "4addeedc3a03c7285fd6dea2cdabe43333c1157af94bcbd3df2745b40bba660b")
+        require(helper["sha256"] == "99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88")
         request = {"target": target, "release": core, "artifact": str(KIT / core["filename"]),
                        "first_boot_completion": True, "settings": settings(data, core),
                        "credential_hashes": sd.validate_hashes(data["credentials"]),
-                       "helper": {"release": helper, "artifact": str(KIT / "cloudstick-installer_0.7.1~rc42.16~dev15_all.deb")}}
+                       "helper": {"release": helper, "artifact": str(KIT / "cloudstick-installer_0.7.1~rc42.16~dev16_all.deb")}}
         plan = sd.make_plan(request, product, root, boot)["plan"]
         recheck()
         result = sd.apply_transaction(plan, product, root, boot)

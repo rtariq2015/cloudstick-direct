@@ -8,13 +8,13 @@ cd "$stage"
 
 # Fixed list only. Never configure unrelated pending packages or remove locks.
 set -- fonts-dejavu_2.37-8_all.deb netsurf-common_3.11-2_all.deb \
-    netsurf-gtk_3.11-2+b1_arm64.deb cloudstick-first-setup_0.7.0~rc42.16~dev15_arm64.deb
+    netsurf-gtk_3.11-2+b1_arm64.deb cloudstick-first-setup_0.7.0~rc42.16~dev16_arm64.deb
 
 installed() {
     test "$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$1")" = "installed $2"
 }
 ready() {
-    installed cloudstick-first-setup '0.7.0~rc42.16~dev15' &&
+    installed cloudstick-first-setup '0.7.0~rc42.16~dev16' &&
     installed fonts-dejavu 2.37-8 &&
     installed netsurf-common 3.11-2 &&
     installed netsurf-gtk 3.11-2+b1 &&
