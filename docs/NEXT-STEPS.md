@@ -1,5 +1,17 @@
 # Next steps and priorities
 
+## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
+
+Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit. The earlier physical setup instructions apply only to the original tools. Do not reuse a previous approval for this test.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 in-place update check · 2026-12-29T14:36:15Z
+
+Keep power and Wi-Fi on. When someone is at the laptop, safely eject the drive if mounted, unplug only the USB data cable and confirm the replacement sign-in. Check the package is still valid, then verify the idle backup queue, recovery files, website and Guardian before installation.
+
+[Update from a laptop](UPDATING.md)
+
 ## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
 
 Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads.

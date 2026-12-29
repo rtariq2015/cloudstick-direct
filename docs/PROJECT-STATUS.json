@@ -1,37 +1,39 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T14:10:25Z",
+  "updated_at": "2026-12-29T15:02:13Z",
   "development": {
-    "milestone": "Preview 42.16 dev18 website and Guardian update",
-    "overall_status": "The dev18 signed update now replaces the installed website and Guardian on the supported virtual Pi. The test restored both old programs after a deliberate failure and verified the new versions after a successful update and reboot.",
+    "milestone": "Preview 42.16 dev18.1 · update after USB eject",
+    "overall_status": "Link can now request a signed private update with the USB cable connected after a verified eject. The virtual Pi passed the upgrade, automatic rollback and restart checks. The physical installation remains unchanged.",
     "source_version": {
-      "git_sha": "235c64ee9d813f449e6c29afbd68aca023f47ba7",
-      "sha_semantics": "Last verified local commit before this report.",
+      "git_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "sha_semantics": "Local feature commit before this report. PR #14 is the earlier merged baseline.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Five matching local packages rebuilt from the dev18 source. No working device was updated.",
-      "latest_application_commit": "235c64ee9d813f449e6c29afbd68aca023f47ba7"
+      "branch": "rtariq2015/cloudstick-remote-update",
+      "deployed_equivalence": "Link and the Pi updater changed. Both clean builds matched the five recorded hashes. The signed app format and dev18 application package hashes stayed the same.",
+      "latest_application_commit": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa"
     },
     "pull_requests": [
       {
         "number": 14,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/14",
-        "state": "OPEN",
-        "draft": true,
-        "merged": false,
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
-        "verified_head_sha": "68a5cacff2318a6465ec343fd36f5073eb2bcbaf",
-        "verified_at": "2026-12-29T13:55:41Z",
-        "scope": "Existing source-only draft before the dev18 update. No current-head approval from CodeRabbit or Pullfrog."
+        "verified_head_sha": "ce3d6f1e6d2c20448c820d8a7255c8eb32d42ce7",
+        "verified_at": "2026-12-29T14:14:17.545003+00:00",
+        "scope": "Source and guides only. No release downloads changed.",
+        "merge_sha": "8425f6ed245cbcfdfa99b401633a9038aa36ac89"
       }
     ],
     "active_tasks": [
-      "Verify the reviewed source and guides on GitHub. The pull request state below is a snapshot taken before publication."
+      "Local validation complete. Physical testing is pending."
     ],
     "completed_work": [
-      "The updater checks both programs against the signed package and saves their original files and setup record. The test kept the website address, sign-in settings, shared folder, test files and two pending backups. Recovery worked after interruptions while pausing and resuming services."
+      "The updater checks that the connected computer has ejected CLOUDSTICK, the scan belongs to this eject and the backup worker can pause. It keeps the USB drive offline during replacement and brings it back after either outcome.",
+      "Link reported both outcomes without resending the update. The virtual drive contents, partition layout, saved pairing and test queue were preserved."
     ],
     "component_status": [
       {
@@ -111,7 +113,7 @@
       }
     ],
     "remaining_work": [
-      "Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads."
+      "Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit."
     ],
     "new_audit_findings": [
       {
@@ -147,46 +149,32 @@
     },
     "automated_tests": [
       {
-        "scope": "Virtual Pi preparation recovery, rollback with interrupted cleanup, upgrade and reboot",
-        "total": 4,
-        "passed": 4,
-        "failed": 0,
-        "skipped": 0
+        "scope": "Local regression tests including 74 Link and 136 updater cases",
+        "total": 1018,
+        "passed": 1017,
+        "skipped": 1,
+        "failed": 0
       },
       {
-        "scope": "Offline laptop regressions",
-        "total": 995,
-        "passed": 994,
-        "failed": 0,
-        "skipped": 1
-      },
-      {
-        "scope": "Packaged website and Guardian checks",
-        "total": 11,
-        "passed": 11,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Shell tests",
-        "total": 23,
-        "passed": 23,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Property and tooling tests",
+        "scope": "Tooling tests including one separate native control",
         "total": 16,
         "passed": 16,
-        "failed": 0,
-        "skipped": 0
+        "skipped": 0,
+        "failed": 0
       },
       {
-        "scope": "Browser viewports",
+        "scope": "Offline browser viewports",
         "total": 2,
         "passed": 2,
-        "failed": 0,
-        "skipped": 0
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Offline ARM64 boots on one virtual card",
+        "total": 3,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -792,6 +780,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent USB handoff and compatibility review",
+        "reviewed_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+        "result": "No blocking regression in the selected transaction code or the supplied old worker and monitor. Reviewed source subset matched the commit. Static review only. No CodeRabbit or Pullfrog review of this branch."
+      },
+      {
         "reviewer": "Independent website and Guardian migration review",
         "reviewed_sha": "235c64ee9d813f449e6c29afbd68aca023f47ba7",
         "result": "Two rounds identified interrupted service configuration changes. The final static review found no blocker in the selected changes for standard installations. It excluded execution and hardware. No CodeRabbit or Pullfrog approval is claimed."
@@ -838,18 +831,18 @@
       }
     ],
     "defects_and_blockers": [
-      "Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18.",
-      "An older interrupted installation without a matching final receipt still requires review."
+      "The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website.",
+      "The older tool inventory cannot authenticate the new tool packages. No public release or new physical installation kit was created."
     ],
     "required_owner_approvals": [
-      "The owner approved merging pull request 14 after the virtual tests and draft review pass. Device access, release signing, installation and publishing downloads need separate approval."
+      "Approved for local development and virtual testing only. Signing a physical kit, replacing tools, device access and publication are separate decisions."
     ],
-    "next_action": "Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads.",
-    "suggested_owner_prompt": "Check whether my existing Pi matches the tested starting version. Report any differences before installing anything.",
+    "next_action": "Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit.",
+    "suggested_owner_prompt": "Prepare the dev18.1 tools for a supervised physical test. Keep the USB cable connected and the existing SD card intact.",
     "pi_modified": false,
-    "pi_activity": "Disposable virtual cards only. Earlier hardware results are historical.",
+    "pi_activity": "No physical device access or installed laptop changes in this task.",
     "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
-    "attempt_budget_state": "Two corrections to interrupted service recovery. The first virtual test passed normal upgrade and rollback. An intermediate guest was retired during startup. A test-script variable collision stopped the next trial. The test harness was corrected once and restarted from the unchanged dev16 baseline. Only the completed final run counts for the interruption checks. No physical device attempts.",
+    "attempt_budget_state": "One offline ARM trial with deliberate failure and success cases. No additional hardware attempts. The prior preflight and counters remain recorded.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -13361,6 +13354,185 @@
       },
       "checks": "One physical administrator check skipped. Three shell tests initially failed because the fixture still selected dev17. All 23 passed after it used the current build inventory. Changed files had no new Ruff or Bandit findings compared with the starting version. Seven Ruff and 30 Bandit notices remain in the compared files.",
       "limits": "Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18. No fresh dev18 installation or new full audit of the entire project. The earlier dev17 fresh installation is separate."
+    },
+    "dev18_inplace_check": {
+      "observed_at": "2026-12-29T14:31:58.005094+00:00",
+      "evidence_class": "Supervised physical preflight, stopped before changes",
+      "result": "The first physical check stopped before changes. Ejecting a drive can leave the USB data connection active. The updater requires a disconnected drive.",
+      "limitations": "USB ejection alone does not meet the update requirement. The active USB connection blocked the first check. The physical upgrade, rollback and post-update service checks remain unverified.",
+      "source_sha": "8425f6ed245cbcfdfa99b401633a9038aa36ac89",
+      "checks": [
+        "sha256sum --check --strict release/SHA256SUMS",
+        "dpkg -V cloudstick-link",
+        "19 simulated USB and backup cases, three synthetic site checks and two simulated terminal paths. The earlier virtual and laptop results below are retained as historical evidence."
+      ],
+      "review": "Separate static review covered private preparation scripts and the packaged updater. No new review of the full merge by CodeRabbit or Pullfrog is claimed.",
+      "previous_test_summary": [
+        {
+          "scope": "Private preparation, simulated USB and backup guards, site compatibility and supervised session paths",
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Virtual Pi preparation recovery, rollback with interrupted cleanup, upgrade and reboot",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Offline laptop regressions",
+          "total": 995,
+          "passed": 994,
+          "failed": 0,
+          "skipped": 1
+        },
+        {
+          "scope": "Packaged website and Guardian checks",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Shell tests",
+          "total": 23,
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Property and tooling tests",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Browser viewports",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "dev18_1_eject": {
+      "application_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "base": "8425f6ed245cbcfdfa99b401633a9038aa36ac89",
+      "public_release": false,
+      "lab": "device/cloudstick-os/image/virtual-pi/README.md",
+      "guide": "docs/UPDATING.md",
+      "manifest": "release/SHA256SUMS",
+      "manifest_sha256": "8fe0f2b0521ee26a5197ba19c04adf0d07ae617ed671ed7820bf6dcdfd7774ea",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T14:44:41Z",
+          "evidence_class": "Offline ARM64 baseline",
+          "result": "Original 42.15 setup with dev16 applications and a synthetic drive."
+        },
+        {
+          "observed_at": "2026-12-29T14:59:37Z",
+          "evidence_class": "Isolated signed installations with simulated USB and operator approval",
+          "result": "Loaded drive and absent scan receipt both deferred. Interruption in preparation resumed. Revision 6 deliberately rolled back after the website challenge. Recovery resumed after interrupted cleanup. Revision 7 confirmed on the same virtual card after a second eject. Drive returned and the next install was blocked while loaded."
+        },
+        {
+          "observed_at": "2026-12-29T15:02:10Z",
+          "evidence_class": "Restart of the same ARM64 guest under lab control",
+          "result": "Receipt and application files, card inventory, website login challenge, Guardian website check, queue, worker readiness, sample drive and saved pairing checked."
+        },
+        {
+          "observed_at": "2026-12-29T14:55:41Z",
+          "evidence_class": "Clean-tree rebuild",
+          "result": "All five packages matched the recorded checksums twice."
+        },
+        {
+          "observed_at": "2026-12-29T14:50:44Z",
+          "evidence_class": "Independent static source review",
+          "review_tree": "f0036d39b676bdc0c79be82d59c5db196edc6222",
+          "result": "No blocker found for the supervised private path. Suspended USB is excluded."
+        }
+      ],
+      "local_groups": {
+        "accounts": {
+          "count": 87,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:31Z"
+        },
+        "backup": {
+          "count": 112,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:32Z"
+        },
+        "card": {
+          "count": 25,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:35Z"
+        },
+        "dashboard": {
+          "count": 210,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:29Z"
+        },
+        "fresh": {
+          "count": 13,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:52Z"
+        },
+        "guardian": {
+          "count": 45,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:33Z"
+        },
+        "lab": {
+          "count": 31,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:49Z"
+        },
+        "link": {
+          "count": 74,
+          "skipped": 0,
+          "at": "2026-12-29T14:53:59Z"
+        },
+        "setup": {
+          "count": 160,
+          "skipped": 1,
+          "at": "2026-12-29T14:50:39Z"
+        },
+        "updater": {
+          "count": 136,
+          "skipped": 0,
+          "at": "2026-12-29T14:54:01Z"
+        },
+        "usb": {
+          "count": 31,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:33Z"
+        },
+        "webhandlers": {
+          "count": 89,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:45Z"
+        },
+        "website": {
+          "count": 5,
+          "skipped": 0,
+          "at": "2026-12-29T14:50:33Z"
+        }
+      },
+      "commands": [
+        "python3 -IB tools/build_candidate.py <empty-output>",
+        "python3 -B -m unittest test_usb_release (in device/cloudstick-os/automation)",
+        "Offline Xvfb regression suites and packaged Link tests",
+        "sh tools/dev/check.sh properties",
+        "sh tools/dev/check.sh browser",
+        "Read-only Ruff and Bandit comparison against the parent",
+        "Private virtual Pi fixture with network disabled"
+      ],
+      "checks": "The one skipped setup case requires real administrator and Pi effects. Initial tooling checks lacked the shared environment. With existing tools, 15 passed plus 17 subtests, and the optional native control passed separately. A stale Tk test timer was cleaned up, then both updated suites passed. No new lint or static scan findings in changed Python files.",
+      "limits": "The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website."
     }
   },
   "operational_health": {

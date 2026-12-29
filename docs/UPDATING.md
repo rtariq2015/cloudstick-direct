@@ -10,6 +10,17 @@ The earlier dev16 upgrade test starts with the dev15 apps on the original 42.15 
 
 If installation fails, CloudStick can restore the previous Pi apps. Keep the recovery files. If you see **Recovery required**, stop and check the Pi before trying another update.
 
+## Update without unplugging USB
+
+**Private preview for Link and Pi updater dev18.1.** The app update still says **dev18**. Both update tools need to be installed separately first. If you have older tools or you are unsure which version the Pi has, wait until you can disconnect the USB data cable safely. Leave power on.
+
+1. On the computer using the drive, finish copying files, close them and choose **Eject** beside **CLOUDSTICK**. If you already ejected it, leave it alone. The data cable can stay plugged in.
+2. Let Filen finish. Keep the Pi and the connected computer awake. If you are away, you can do this through an existing remote desktop connection to that computer. Link cannot close other people's files or force their drive offline.
+3. In **CloudStick Link**, choose **Check now → Private update → Choose file… → Install on Pi**. Confirm the intended Pi and the signed file. Stay for the laptop sign-in prompts.
+4. The drive may disappear and come back. Wait for **Update verified** or **Previous version restored** before opening files again.
+
+**If Link says to wait**, the drive may still be in use, the connection may be asleep, or backup may still be working. The Pi needs proof of this particular eject and a clean pause from the backup service. If it cannot get both, postpone the update. Scheduled updates still require a disconnected USB data cable.
+
 ## If the connection drops during installation
 
 In the dev18 preview, leave the Pi powered and open **CloudStick Link → Check now**. Once the paired Pi responds, open **Private update → Check install**. Check the file and revision, then sign in through the laptop terminal if prompted. This reads the last result without sending the update again.
@@ -34,7 +45,7 @@ For the dev18 test, the laptop needed **CloudStick Link dev18** and the Pi neede
 - Pair Link using a private address you can reach from where you will be. For remote use, test with both devices on your private Tailscale network. A public website is unnecessary.
 - Check that the Pi has a compatible updater, both recovery services and a verified recovery copy. Both machines need the publisher's trusted **public** verification key. Your laptop needs a separately verified SSH identity for this Pi. This lets it check which Pi will receive the file. A working dashboard alone cannot confirm setup for updates.
 - Get help if trust or recovery setup is missing. The publisher handles signing. Keep passwords, signing secrets and pairing codes out of messages. Stop if a fingerprint changes unexpectedly.
-- Plan for an idle drive. Safely eject it on the attached computer, disconnect only USB data and leave the Pi powered and online. Let backups finish. If you are away and the Pi reports a busy or connected drive, postpone the update.
+- Plan for an idle drive. [Eject it on the attached computer](#update-without-unplugging-usb) and let backups finish. Leave the Pi powered and online. Older tools also require disconnecting the USB data cable.
 
 ## Install from Link
 

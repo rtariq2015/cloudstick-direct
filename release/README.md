@@ -1,6 +1,20 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev18** — [SHA256SUMS](SHA256SUMS) identifies the five matching build outputs. There is no public dev18 installer, signed update or card image. Keep your current SD card. See the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md).
+**Local test set · 42.16 dev18 with dev18.1 update tools** — [SHA256SUMS](SHA256SUMS) identifies the five matching build outputs. There is no public dev18 installer, signed update or card image. Keep your current SD card. See the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md).
+
+## Update with the cable connected
+
+The [dev18.1 tools](../docs/UPDATING.md#update-without-unplugging-usb) keep the dev18 app file and recovery pair. Eject **CLOUDSTICK** on the computer using the drive, then wait for backups to finish. A loaded drive, sleeping USB connection or missing backup confirmation blocks the installation. Scheduled updates still require disconnection.
+
+**Offline ARM64 test on 29 December 2026.** Source `66121b082fd7d44dc43b41598e3c9ea7d8a586fa`. On the same virtual card, Link first got a waiting result while the drive was loaded. Ejecting without a completed scan also failed the check. The test then supplied the backup confirmation and verified that the monitor could not reload the drive during the transition.
+
+| Test | Result |
+| --- | --- |
+| First signed trial | After a deliberate failure, the updater restored dev16. The drive returned and blocked another installation until the next eject. |
+| Second signed trial | The updater installed the dev18 apps, website and Guardian. Link confirmed the result without resending the file. |
+| Restart | The saved result, 576 package files and 254 card files matched. Checks found the same test drive contents, saved pairing, queue and partition layout. |
+
+The [virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#private-updates-with-usb-connected-in-dev181) uses a simulated USB controller, an offline backup workload and simulated laptop approval. Real cable behavior and a live cloud backup remain untested in this build. [Detailed report](../docs/PROJECT-STATUS.md).
 
 ## dev18 virtual update
 
@@ -22,7 +36,7 @@ Link checked both results without resending anything. The updater refused damage
 
 ## dev17 virtual installation tests
 
-**Historical test results.** The current checksum file belongs to dev18.
+**Historical test results.** The current checksum file covers the dev18 apps and dev18.1 tools.
 
 **Tested on 29 December 2026.** The corrected build comes from `5a142467e5c2b5f975e7f76de659877f82985fa3`. The dev17 checksums are in that commit’s build inventory. The earlier test set also said dev17, but its fresh installer still expected a dev16 file. Setup stopped before preparing the card. The build and Setup now use the same filename and checksum. Three build checks rejected a wrong filename, the old checksum and damaged contents.
 
@@ -85,14 +99,14 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 | Pi desktop and first setup | dev18, arm64 | Setup, Home, accounts and card workflow |
 | Installer helper | dev18, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh14, all | Internal input for a new device |
-| Pi updater | dev18, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev18, all | Linux laptop app with Install on Pi and the matching version check |
+| Pi updater | dev18.1, arm64 | Signed update checks and recovery |
+| CloudStick Link | dev18.1, all | Linux laptop app with Install on Pi and the matching version check |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
 ## Which update fits?
 
-**Dev18 was tested on a card originally set up with 42.15 and updated to the dev16 apps.** The laptop and Pi need the matching dev18 update tools first. The signed file includes the two new Pi packages and their exact dev16 recovery copies. The updater takes just the website and Guardian programs from the bundled fresh14 installer. It preserves the existing setup and saves the old programs for recovery.
+**Dev18 was tested on a card originally set up with 42.15 and updated to the dev16 apps.** For a [private update with the USB cable connected](../docs/UPDATING.md#update-without-unplugging-usb), prepare both dev18.1 tools first. The original dev18 tools require physical disconnection. The signed file includes the two new Pi packages and their exact dev16 recovery copies. The updater takes just the website and Guardian programs from the bundled fresh14 installer. It preserves the existing setup and saves the old programs for recovery.
 
 A clean installation of a later preview may have different starting files. A custom website service can also point to a different program. Get those checked first. Do not erase the card or remove your settings to make the update fit.
 

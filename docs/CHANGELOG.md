@@ -1,5 +1,17 @@
 # Project changelog
 
+## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
+
+The updater checks that the connected computer has ejected CLOUDSTICK, the scan belongs to this eject and the backup worker can pause. It keeps the USB drive offline during replacement and brings it back after either outcome. The signed dev18 apps and recovery pair remain unchanged. The virtual Pi passed rollback, upgrade and restart checks.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 in-place update check · 2026-12-29T14:36:15Z
+
+Verified the previous recovery kit and all five package checksums. Both readers accepted the signed private update and refused altered copies. An independent static check of the installation steps found no blocker on the supported path. The first physical check stopped before changes. Ejecting a drive can leave the USB data connection active. The updater requires a disconnected drive.
+
+[Update from a laptop](UPDATING.md)
+
 ## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
 
 The updater checks both programs against the signed package and saves their original files and setup record. The test kept the website address, sign-in settings, shared folder, test files and two pending backups. Recovery worked after interruptions while pausing and resuming services. The dev18 signed update now replaces the installed website and Guardian on the supported virtual Pi. The test restored both old programs after a deliberate failure and verified the new versions after a successful update and reboot.

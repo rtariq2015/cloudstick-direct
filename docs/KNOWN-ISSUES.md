@@ -1,5 +1,17 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
+
+The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website. The original dev18 tools still require USB disconnection.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 in-place update check · 2026-12-29T14:36:15Z
+
+USB ejection alone does not meet the update requirement. The active USB connection blocked the first check. The physical upgrade, rollback and post-update service checks remain unverified.
+
+[Update from a laptop](UPDATING.md)
+
 ## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
 
 Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18. Keep earlier recovery copies separate from the [current build inventory](../release/SHA256SUMS). No signed download is available for this preview.
