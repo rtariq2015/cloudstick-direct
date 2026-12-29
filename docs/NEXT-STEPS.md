@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
+
+[Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)
+
+Connect the USB data cable and close open drive files. Use the existing decision for one supervised sign-in and a five-file test. Safely eject after writing, keep the cable connected and compare the five automatic Filen copies.
+
+Suggested request — The drive is connected and files are closed. Approve one verified non-admin login and the five-file backup test. Leave the test copies in place.
+
 ## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

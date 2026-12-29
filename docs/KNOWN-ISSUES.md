@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
+
+[Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)
+
+The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen. No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.
+
 ## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

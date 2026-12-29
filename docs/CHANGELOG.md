@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
+
+[Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)
+
+The public website required the CloudStick password on all three tested paths in two rounds. Filen reported running. The laptop did not detect the USB drive for a new automatic backup. The public certificate and six unauthenticated responses passed. Both paired readings showed a successful Guardian result. The offline five-file comparison rejected incorrect data.
+
 ## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T02:34:57Z",
+  "updated_at": "2026-12-29T05:22:17Z",
   "development": {
-    "milestone": "CloudStick dev16 installed in place",
-    "overall_status": "Private Preview 42.16 dev16 revision 5 was confirmed on the Pi. The laptop app and Pi updater also passed verification. The original SD card stayed in place.",
+    "milestone": "CloudStick dev16 website and backup checks",
+    "overall_status": "The public website required the CloudStick password on all three tested paths in two rounds. Filen reported running. The laptop did not detect the USB drive for a new automatic backup.",
     "source_version": {
-      "git_sha": "62ab814a84ce8761667cbb06cc5934e738540d73",
+      "git_sha": "9d3bfc565df3163af60fbe7884020904b1b5bf22",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "The four private dev16 component packages matched the release inventory at the application source revision. Earlier base software remains. No whole-system Git equivalence or public release.",
+      "deployed_equivalence": "The earlier signed dev16 installation is documented separately. No new installed Pi version inferred from a service reading.",
       "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
     },
     "pull_requests": [
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "None for this installation."
+      "Waiting for the USB drive and the scoped test decision."
     ],
     "completed_work": [
-      "Link kept its pairing and displayed eight matching readings, including a successful Guardian check. The Pi reported seven active services or timers, an empty backup queue and both recovery services enabled. The older idle private connection was refreshed once."
+      "The public certificate and six unauthenticated responses passed. Both paired readings showed a successful Guardian result. The offline five-file comparison rejected incorrect data."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test."
+      "The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen."
     ],
     "new_audit_findings": [
       {
@@ -147,30 +147,23 @@
     },
     "automated_tests": [
       {
-        "scope": "Installed laptop files",
-        "passed": 47,
-        "total": 47,
+        "scope": "Public HTTPS password checks",
+        "passed": 6,
+        "total": 6,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Installed Pi package versions",
-        "passed": 3,
-        "total": 3,
+        "scope": "Paired service readings",
+        "passed": 2,
+        "total": 2,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Service and timer checks on each of two reads",
-        "passed": 7,
-        "total": 7,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Live Link dashboard rows",
-        "passed": 8,
-        "total": 8,
+        "scope": "Synthetic backup readiness cases",
+        "passed": 10,
+        "total": 10,
         "failed": 0,
         "skipped": 0
       }
@@ -804,17 +797,17 @@
       }
     ],
     "defects_and_blockers": [
-      "No blocking installation issue was observed. The backup monitor was checked while idle. This does not establish that a new file reached cloud storage."
+      "The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen."
     ],
     "required_owner_approvals": [
-      "None outstanding for this installation. The two supervised logins and installation confirmation are complete."
+      "One supervised non-admin Pi login, five small files on the verified drive, safe eject and comparison of those five Filen copies."
     ],
-    "next_action": "The installation is complete. Reconnect USB data for normal use. Use CloudStick Link → Check now for a fresh reading. Keep the recovery copies and do not reinstall revision 5.",
-    "suggested_owner_prompt": "Show me how to check the latest status in CloudStick Link.",
-    "pi_modified": true,
-    "pi_activity": "Updated the Pi apps, updater and release verification key. Refreshed the older idle connection once.",
-    "record_semantics": "Dated checks only. No current health guarantee. The draft PR record and earlier reviews are historical.",
-    "attempt_budget_state": "Two authorized logins used. No retries or additional authority remain.",
+    "next_action": "Connect the USB data cable and close open drive files. Use the existing decision for one supervised sign-in and a five-file test. Safely eject after writing, keep the cable connected and compare the five automatic Filen copies.",
+    "suggested_owner_prompt": "The drive is connected and files are closed. Approve one verified non-admin login and the five-file backup test. Leave the test copies in place.",
+    "pi_modified": false,
+    "pi_activity": "No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.",
+    "record_semantics": "Separate dated observations. No signed-in website or end-to-end cloud result is implied.",
+    "attempt_budget_state": "No login or cloud test attempted. Existing installation approval is exhausted.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12618,7 +12611,74 @@
       ],
       "limits": "No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test.",
       "approval": "Owner approved two supervised logins, both tools and verification key changes, installation and one conditional idle Link refresh. The laptop confirmation was recorded.",
-      "review": "The independent source checks retain their original scope. The exact USB guard passed on this hardware. There was no new independent hardware review, CodeRabbit or Pullfrog run. Local reporting only."
+      "review": "The independent source checks retain their original scope. The exact USB guard passed on this hardware. There was no new independent hardware review, CodeRabbit or Pullfrog run. Local reporting only.",
+      "automated_tests": [
+        {
+          "scope": "Installed laptop files",
+          "passed": 47,
+          "total": 47,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Installed Pi package versions",
+          "passed": 3,
+          "total": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Service and timer checks on each of two reads",
+          "passed": 7,
+          "total": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Live Link dashboard rows",
+          "passed": 8,
+          "total": 8,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "dev16_service_verification": {
+      "reference": "docs/START-HERE.md",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T05:13:22Z",
+          "evidence_class": "paired status",
+          "scope": "Service check",
+          "result": "Filen reported running. Guardian reported a pass. No transfer proof."
+        },
+        {
+          "observed_at": "2026-12-29T05:13:49Z",
+          "evidence_class": "public HTTPS",
+          "scope": "Three unauthenticated requests",
+          "result": "Valid certificate. Each response required the expected password, returned no body, prevented caching and did not redirect."
+        },
+        {
+          "observed_at": "2026-12-29T05:21:46Z",
+          "evidence_class": "paired status",
+          "scope": "Service check",
+          "result": "Filen reported running. Guardian reported a pass. No transfer proof."
+        },
+        {
+          "observed_at": "2026-12-29T05:21:44Z",
+          "evidence_class": "public HTTPS",
+          "scope": "Three unauthenticated requests",
+          "result": "Valid certificate. Each response required the expected password, returned no body, prevented caching and did not redirect."
+        },
+        {
+          "observed_at": "2026-12-29T05:22:17Z",
+          "evidence_class": "laptop observation",
+          "scope": "USB connection",
+          "result": "No matching drive detected. No test write or new Pi login."
+        }
+      ],
+      "limits": "No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.",
+      "review": "The independent static comparison covered the prior test procedure and supplied backup sources. The new test accounts for the safe eject stage, release signal and pending recovery rows. The corrected synthetic fixture passed. No new hosted review or publication. Earlier source reviews and the PR record are historical."
     }
   },
   "operational_health": {
