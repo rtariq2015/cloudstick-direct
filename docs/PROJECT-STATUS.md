@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T00:25:51Z (UTC). **Milestone:** CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback.
-**Overall status:** On the same virtual card, a forced failure restored dev15 automatically. A newer signed revision installed dev16 and passed a cold boot. The temporary signature is for the lab only.
+**Updated:** 2026-12-29T00:34:53Z (UTC). **Milestone:** CloudStick 42.16 dev16 private update prepared.
+**Overall status:** Prepared and verified the signed Pi app update and a signed inventory of the matching laptop, updater and recovery packages. Installation has not started.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `3e2d2221d53fc10f842d2dbd1636ccec1e839815` — Local source tested before this report. |
+| Latest verified project commit | `ad9f6c295f6cfc67b8ddebbc478d6ad2ac82deea` — Last local commit before this preparation report. Application source remains 3e2d2221d53fc10f842d2dbd1636ccec1e839815. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Virtual Pi qualification complete. |
-| Completed tasks | Matched all five build checksums twice. Verified the dev15 recovery packages, both pending versions, original setup record, partition identity, previous recovery copy and paused pairing. Tested both signed file readers. |
-| Remaining tasks | Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16. |
-| Source reconciliation | Virtual Pi results only. No change to the working installation. |
-| Automated test results | Pi app and private connection: 147 passed / 0 skipped; Packaged laptop Link: 70 passed / 0 skipped; Updater and recovery: 104 passed / 0 skipped; Setup, diagnostics and accounts: 147 passed / 0 skipped; Card and website: 21 passed / 0 skipped; bats: 23 passed / 0 skipped; properties and native controls: 16 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16.; Three older out-of-scope test failures documented in the earlier refresh check were not rerun. |
-| Raspberry Pi modified? | **No** — No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs. |
-| Required owner approvals | Approved for test signing and simulation. Separate approval is needed for hardware changes, production signing or publication. |
-| Exact recommended next action | Before deployment, verify the intended installation and agree on the production signing and recovery plan for the matching Link, updater and app package. Keep the lab key separate. |
-| Suggested owner prompt | Check which dev16 update files and approvals a physical Pi would need. Keep the devices unchanged. |
-| Attempt budgets | One deliberate fault and one successful revision on the same card. Corrected a missing test fixture constant once and reran all five suites. |
+| Active tasks | Private signing and file checks complete. |
+| Completed tasks | Verified both signatures after extracting the final archive. Both packaged readers checked the exact app payloads, including recovery copies. They rejected changes and different verification keys. |
+| Remaining tasks | The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16. |
+| Source reconciliation | Local preparation only. No live version claim. |
+| Automated test results | Packaged update readers: 2 passed / 0 skipped; Signed tool and app inventory: 1 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
+| Outstanding defects and blockers | The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16.; Previous virtual results and unrelated legacy failures retain their original dates. No full suite rerun for file preparation. |
+| Raspberry Pi modified? | **No** — No physical Pi access or change to installed software, verification keys or storage. USB and cloud operation were outside this check. |
+| Required owner approvals | Single private signing exception used. Deployment, trust changes and publication need separate approval. |
+| Exact recommended next action | Before any installation, verify the current software, saved recovery state, idle drive and approved publisher identity. Keep the old tools and verification files for recovery. |
+| Suggested owner prompt | Check readiness for the private dev16 update without formatting my SD card. Keep installation separate. |
+| Attempt budgets | One offline signing run. The first reviewer launch exited before inspection. The isolated reviewer then completed. No remote login attempts. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
+
+[Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Prepared and verified the signed Pi app update and a signed inventory of the matching laptop, updater and recovery packages. Installation has not started. No physical Pi access or change to installed software, verification keys or storage. USB and cloud operation were outside this check.
 
 ## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
 

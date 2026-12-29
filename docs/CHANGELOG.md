@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
+
+[Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Prepared and verified the signed Pi app update and a signed inventory of the matching laptop, updater and recovery packages. Installation has not started. Verified both signatures after extracting the final archive. Both packaged readers checked the exact app payloads, including recovery copies. They rejected changes and different verification keys.
+
 ## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
 
 [Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

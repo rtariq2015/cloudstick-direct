@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
+
+[Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Before any installation, verify the current software, saved recovery state, idle drive and approved publisher identity. Keep the old tools and verification files for recovery.
+
+Suggested request — Check readiness for the private dev16 update without formatting my SD card. Keep installation separate.
+
 ## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
 
 [Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

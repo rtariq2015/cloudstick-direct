@@ -1,6 +1,6 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev16** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. The lab signature is for the virtual Pi only. There is no production signature, bootable card or approved download here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
+**Local test set · 42.16 dev16** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. The virtual Pi signature is for testing only. A separately signed private kit was verified offline. No signed update or bootable card is available for public download here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
 
 ## One set of inputs
 

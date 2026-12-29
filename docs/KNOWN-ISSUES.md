@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
+
+[Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16. No physical Pi access or change to installed software, verification keys or storage. USB and cloud operation were outside this check.
+
 ## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
 
 [Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

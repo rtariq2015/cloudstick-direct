@@ -4,7 +4,7 @@
 
 **Keep your SD card in place.** An in-place update replaces supported software on the existing card. Writing a fresh card is a separate process. Never use Raspberry Pi Imager for a routine app update.
 
-**The dev16 file is for the virtual Pi only.** Wait for a release signed for your own Pi. Keep your current settings and verification key. The sample screen below illustrates the steps.
+**Keep the virtual Pi test file off your working device.** Use only a release signed for your own Pi. Check the publisher separately before changing any verification key. The private dev16 kit includes a signed inventory that covers the Pi update, both tools and their recovery copies. The sample screen below illustrates the steps.
 
 The tested upgrade starts with the dev15 apps on the original 42.15 installation. It needs **CloudStick Link dev16** on the laptop and **Pi updater dev16** on the Pi. Those two tools are installed separately. A card set up from scratch with dev15 may have a different base.
 
