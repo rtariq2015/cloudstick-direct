@@ -291,7 +291,19 @@ class CompletionTests(unittest.TestCase):
         self.card_file.unlink()
         self.assertEqual(card.installation_receipt(self.version), 'unavailable')
 
-    def test_dev15_accepts_original_core_only_with_current_card(self):
+    def test_previous_runtime_still_requires_its_own_card(self):
+        self.finish()
+        receipt = dict(json.loads(self.receipt.read_bytes()), account_runtime_version=card.PREVIOUS_RUNTIME)
+        self.receipt.write_text(json.dumps(receipt))
+        self.assertEqual(card.installation_receipt(card.PREVIOUS_RUNTIME), 'unavailable')
+        self.card_file.write_text(json.dumps({'product': 'cloudstick-installer', 'version': card.PREVIOUS_RUNTIME,
+                                             'filename': f'cloudstick-installer_{card.PREVIOUS_RUNTIME}_all.deb'}))
+        for core in (card.BRIDGE_CORE, card.FRESH_CORE):
+            self.receipt.write_text(json.dumps(dict(receipt, core_sha256=core)))
+            self.assertEqual(card.installation_receipt(card.PREVIOUS_RUNTIME), 'recorded')
+            self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
+
+    def test_new_runtime_accepts_original_core_only_with_current_card(self):
         self.finish()
         receipt = dict(json.loads(self.receipt.read_bytes()), core_sha256=card.BRIDGE_CORE)
         self.receipt.write_text(json.dumps(receipt))
