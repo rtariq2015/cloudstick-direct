@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +23,7 @@ if __name__ == '__main__':
 import companions
 import private_bundle
 import site_update as site
+import usb_release
 import release
 from release import need
 
@@ -205,10 +206,22 @@ def phase(unit):
     return system('show', unit, '-p', 'ActiveState', '--value')
 
 
-def idle(running):
+def connected_release(running, private):
+    """Connected updates require explicit private delivery and a worker capture."""
+    need(private and running and active(FILEN) and active(GADGET) and active(WATCHER))
+    unit = usb_release.ejected()
+    with usb_release.capture(unit, preliminary=True) as ticket:
+        return unit, ticket
+
+
+def idle(running, private=False):
     """Preflight only. The worker itself must grant the actual pause."""
     if not disconnected():
-        return False
+        try:
+            connected_release(running, private)
+        except ERRORS:
+            return False
+        return True
     if running:
         return active(FILEN)
     return phase(FILEN) == 'inactive' and (
@@ -233,7 +246,7 @@ def excluded():
         need(all(not (p / 'UDC').read_text().strip() for p in gadgets.iterdir()))
 
 
-def pause_worker():
+def pause_worker(released=None, locks=None):
     pid = int(system('show', FILEN, '-p', 'MainPID', '--value'))
     need(pid > 1)
     SOCK.unlink(missing_ok=True)
@@ -250,7 +263,15 @@ def pause_worker():
                 identity = struct.unpack('3i', peer.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
                 need(identity[:2] == (pid, 1000) and peer.recv(1) == b'P')
                 need(int(system('show', FILEN, '-p', 'MainPID', '--value')) == pid)
-                need(active(FILEN) and disconnected())
+                need(active(FILEN))
+                if released is None:
+                    need(disconnected())
+                else:
+                    unit, ticket = released
+                    # Only take the exclusive lock after the worker finishes
+                    # its scan. Keep it through watcher and gadget shutdown.
+                    need(locks.enter_context(usb_release.capture(unit)) == ticket)
+                    need(active(WATCHER) and active(GADGET))
                 system('stop', FILEN)
                 need(phase(FILEN) == 'inactive')
                 need(system('show', FILEN, '-p', 'Result', '--value') == 'success')
@@ -258,10 +279,18 @@ def pause_worker():
             SOCK.unlink(missing_ok=True)
 
 
-def quiesce(state):
+def quiesce(state, released=None):
     gates()
-    if state['filen']:
-        pause_worker()
+    with ExitStack() as locks:
+        if released is not None:
+            need(state.get('private_delivery') and state['filen'] and state['gadget']
+                 and WATCHER in state['running'])
+        if state['filen']:
+            pause_worker(released, locks)
+        stop_services(state, released)
+
+
+def stop_services(state, released):
     need(phase(FILEN) == 'inactive')
     if active(OBSERVE):
         system('stop', OBSERVE)
@@ -280,7 +309,13 @@ def quiesce(state):
         system('stop', WATCHER)
     need(phase(WATCHER) == 'inactive')
     if state['gadget']:
-        need(active(GADGET) and disconnected())
+        need(active(GADGET))
+        if released is None:
+            need(disconnected())
+        else:
+            # The watcher removed its runtime directory on stop. Re-read
+            # the kernel device itself before unloading the gadget.
+            need(usb_release.ejected() == released[0])
         system('stop', GADGET)
     excluded()
 
@@ -612,7 +647,13 @@ def activate(folder, offer, previous, target, scanner):
     if offer.get('channel') == release.PRIVATE_CHANNEL:
         state['private_delivery'] = True
         state['private_digest'] = offer['private_digest']
-    if not idle(state['filen']):
+    released = None
+    try:
+        if disconnected():
+            need(idle(state['filen']))
+        else:
+            released = connected_release(state['filen'], state.get('private_delivery'))
+    except ERRORS:
         report('waiting')
         return
     need(target[0] == companions.NEW)
@@ -627,7 +668,7 @@ def activate(folder, offer, previous, target, scanner):
     journal(dict(state, previous_state=previous_state), 'preparing')
     try:
         arm()
-        quiesce(state)
+        quiesce(state, released)
         need(raw(RECEIPT, 2048) == receipt)
     except ERRORS:
         finish(dict(state, previous_state=previous_state), 'waiting')
@@ -751,7 +792,7 @@ def apply_offer(state, offer, read_asset):
         return 'blocked'
     need(versions == [files[n]['version'] for n in release.NAMES[:2]])
     need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
-    if not idle(active(FILEN)):
+    if not idle(active(FILEN), offer.get('channel') == release.PRIVATE_CHANNEL):
         report('waiting')
         return 'waiting'
     for mount in (ROOT, HELPER):

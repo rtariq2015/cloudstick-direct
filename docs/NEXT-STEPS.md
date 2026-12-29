@@ -1,5 +1,79 @@
 # Next steps and priorities
 
+## First public release preparation · 2026-12-29T17:26:43Z
+
+Review the proposed GitHub page and unpublished laptop package, guide and checksums. Get approval before merging. Follow the [release checklist](../release/CHECKLIST.md) for the clean image, signed public update, recovery and new-card tests. Earlier entries below are history, not pending requests to repeat device work.
+
+## Preview 42.16 dev18 · live website downloads verified · 2026-12-29T17:11:08Z
+
+No further restart or drive test is needed for this check. Put files intended for the website inside the shared folder chosen in Storage & login. Keep the recovery copies.
+
+Review the local changes and prepare matching downloads separately before a public release.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · remote website download preparation · 2026-12-29T17:02:56Z
+
+Use the existing laptop prompt. Check safe eject and backup status before any restart. After verifying the returned drive and paired connection, test downloads inside the configured website folder.
+
+[Website setup](START-HERE.md#optional-public-website)
+
+## Preview 42.16 dev18 · signed-in website check · 2026-12-29T16:55:36Z
+
+When supervised access is available, use a known sample in the selected website folder. Verify it on the public site and compare the download with the original. A restart by itself does not move files into that folder.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · website sign-in and release status · 2026-12-29T16:49:05Z
+
+Sign in to the public website using the website account from Storage & login. Check the selected shared folder and verify a known sample download before declaring website access tested.
+
+GitHub main matches merged PR #14. It includes the dev18 source and guides. The tested dev18.1 update tools and their guide are two local commits ahead. GitHub lists older previews only.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · verified automatic Filen backup and public login · 2026-12-29T16:34:12Z
+
+Keep the verified installation and recovery copies. No more transfers are needed for this check. Signed-in website use and a full restore are separate tests.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · backup and public website checks · 2026-12-29T16:20:32Z
+
+Use the existing five-file decision. After approval, verify the drive and Pi again, check the route and queue, safely eject after writing, then compare the five automatic cloud copies. Keep the cable connected.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · physical update with USB connected · 2026-12-29T15:56:36Z
+
+Keep both recovery kits. No repeat install is needed. For a future check, allow the next scheduled status sample if Guardian still says Checking while the service reports success. One supervised installation on a single device with an ejected drive. No reboot, formatting, real cloud transfer, public website test, USB file content comparison or automatic update change. This is a private preview.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · supervised physical update · 2026-12-29T15:45:27Z
+
+Sign in at the existing laptop administrator prompt. Check its saved result before continuing. Confirm Install on the laptop only after Link passes. Keep the drive ejected and both cables attached.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · physical update preparation · 2026-12-29T15:25:26Z
+
+Use the pending connected update decision when a supervised sign-in is possible. Leave the drive ejected, USB data and power connected, and Link closed. If approved, verify the Pi first. Then update the tools and confirm Install on the laptop.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
+
+Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit. The earlier physical setup instructions apply only to the original tools. Do not reuse a previous approval for this test.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 in-place update check · 2026-12-29T14:36:15Z
+
+Keep power and Wi-Fi on. When someone is at the laptop, safely eject the drive if mounted, unplug only the USB data cable and confirm the replacement sign-in. Check the package is still valid, then verify the idle backup queue, recovery files, website and Guardian before installation.
+
+[Update from a laptop](UPDATING.md)
+
 ## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
 
 Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads.

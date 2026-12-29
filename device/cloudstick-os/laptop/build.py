@@ -18,7 +18,7 @@ def build(out):
             (root / sub if sub == 'DEBIAN' else root / 'usr/share' / sub).mkdir(parents=True)
         share = root / 'usr/share'
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
-Version: 0.7.1~rc42.16~dev18
+Version: 0.7.1~rc42.16~dev18.1
 Architecture: all
 Section: utils
 Priority: optional

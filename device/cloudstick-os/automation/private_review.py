@@ -21,7 +21,7 @@ RESULTS = {
     'confirmed': 'Update verified. CloudStick is ready.',
     'current': 'This update is already installed and verified.',
     'recovered': 'The update failed. CloudStick restored the earlier version.',
-    'waiting': 'Update paused. Safely eject and disconnect USB data, leave power on and let backups finish.',
+    'waiting': 'Update paused. Eject CloudStick on the connected computer and let backups finish. Keep power on.',
     'busy': 'Another update is running. Wait for it to finish.',
     'replay': 'This revision has already been processed. Check the installed version before continuing.',
     'recovery-disabled': 'Recovery at startup is unavailable. Check recovery services before installing.',
@@ -84,8 +84,8 @@ def review():
     body = ttk.Frame(root, padding=26)
     body.pack(fill='both', expand=True)
     ttk.Label(body, text='Private update', font=('Sans', 20, 'bold')).pack(anchor='w')
-    ttk.Label(body, text='Keep power connected. Safely eject the drive and unplug only the USB data cable. '
-              'Wait for backups to finish.', wraplength=475).pack(anchor='w', pady=(12, 16))
+    ttk.Label(body, text='Eject CloudStick on the computer. Leave power and the USB cable connected. '
+              'Wait for backups to finish. The drive may reappear afterward.', wraplength=475).pack(anchor='w', pady=(12, 16))
     status = tk.StringVar(value='Choose the signed file you received from CloudStick Link.')
     ttk.Label(body, textvariable=status, wraplength=470, justify='left').pack(anchor='w')
     progress = ttk.Progressbar(body, mode='indeterminate')

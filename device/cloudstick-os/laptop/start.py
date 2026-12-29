@@ -443,9 +443,13 @@ class Dashboard:
             title = 'Install on your paired Pi?'
             detail = (f"Install {delivery.bundle.label('new')}, revision {revision} on {self.profile['ip']}?\n"
                       f"File ID  {digest[:16]}\n\n"
-                      "Finish backups and safely disconnect USB data. Keep power connected. "
-                      "Backup and USB services may pause briefly.\n\n"
-                      "Link will use one SSH connection to send, install and verify the update. "
+                      "On the computer using CloudStick, safely eject the drive. "
+                      "Wait for backups to finish. Keep power connected.\n\n"
+                      "You can leave the USB data cable plugged in with Pi updater dev18.1. "
+                      "If the cable is connected and the updater is older or unknown, choose No.\n\n"
+                      "Backup and USB services may pause. The drive may reappear after the update or rollback. "
+                      "Wait for Link’s result before using it.\n\n"
+                      "Link uses one SSH connection to send, install and verify. "
                       "Enter your Pi password only in the laptop terminal. No restart or formatting.")
         else:
             title = 'Send private update?'

@@ -1,5 +1,85 @@
 # Project changelog
 
+## First public release preparation · 2026-12-29T17:26:43Z
+
+Reorganized the [front page](../README.md) around new and existing devices. Added the [website download example](FILES.md), clarified which passwords and update tools to use and prepared the matching Link installer with a 12-page illustrated guide. All five rebuilt packages matched the earlier build. Independent text and patch review found no blocker for the draft. The existing Pi was unchanged during this work.
+
+## Preview 42.16 dev18 · live website downloads verified · 2026-12-29T17:11:08Z
+
+After one supervised restart with the USB cable connected, the same 32 GiB drive returned in about 46 seconds. The public website listed the test folder after sign-in. All five downloads matched the original file names, sizes and SHA-256 checksums.
+
+Five samples totaling 65,755 bytes were saved in five folders inside the configured website folder. Two separate files had the same name. The drive was safely ejected, and the samples were retained. All eight final Link readings were as expected, including a passing Guardian check.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · remote website download preparation · 2026-12-29T17:02:56Z
+
+Verified five downloads again using the planned browser window with a local simulated website. Sample creation, read-back and refusal to overwrite an existing test folder passed in temporary storage.
+
+[Website setup](START-HERE.md#optional-public-website)
+
+## Preview 42.16 dev18 · signed-in website check · 2026-12-29T16:55:36Z
+
+Public sign-in succeeded. The file page loaded with zero files, folders or download links. The five earlier Filen samples were outside the website folder.
+
+In an offline browser test, all five downloads across five folders matched the original names, sizes and SHA-256 checksums (65,755 bytes total). Moving the sample folder outside the shared area reproduced the empty listing. Ten local download regression tests passed.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · website sign-in and release status · 2026-12-29T16:49:05Z
+
+GitHub main matches merged PR #14. It includes the dev18 source and guides. The tested dev18.1 update tools and their guide are two local commits ahead. GitHub lists older previews only.
+
+The website displayed its sign-in prompt over public HTTPS. Signed-in browsing and downloads are still unverified.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · verified automatic Filen backup and public login · 2026-12-29T16:34:12Z
+
+Five files totaling 65,755 bytes in five folders backed up automatically after safe eject. All five Filen downloads matched the original file sizes and SHA-256 checksums, including different files with the same name in separate folders. The queue was empty afterward and the backup worker stayed running.
+
+The Pi confirmed the public Funnel route. HTTPS checks before, during and after the backup required a password for the home, diagnostics and maintenance paths.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · backup and public website checks · 2026-12-29T16:20:32Z
+
+The public HTTPS address presented the CloudStick password challenge on all three checked paths. The automatic Filen transfer test is awaiting permission. The installed Link files matched. The paired check showed the backup service running and Guardian passed. The matching 32 GiB drive was mounted and idle. Offline checks covered five distinct files, folder separation, content mismatches and queue safety.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · physical update with USB connected · 2026-12-29T15:56:36Z
+
+The Pi confirmed signed revision 7. The main Pi apps are dev18. Link and the Pi updater are dev18.1. The ejected 32 GiB drive returned with the original label and capacity. The cable remained connected.
+
+Verified the signed installation, all 47 Link files, three Pi packages, seven active services, recovery settings and an empty backup queue. The private connection showed all eight expected readings in the installed Link window. Saved the previous and current recovery kits.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · supervised physical update · 2026-12-29T15:45:27Z
+
+The supervised installer verified the eject with the cable connected, checked the idle backup queue and installed the Pi updater. It preserved the previous tools and verified the new update key. Both package readers verified signed revision 7 and rejected altered inputs. The Pi updater is verified. The laptop administrator prompt is waiting. Link and the Pi applications were still on dev16 at this checkpoint.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · physical update preparation · 2026-12-29T15:25:26Z
+
+Verified the 47 installed Link files and the previous recovery kit. The prepared installer now handles interrupted tool installations for the two expected versions. All 17 readiness checks and 54 simulated recovery decisions passed. Signing and installation are pending.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
+
+The updater checks that the connected computer has ejected CLOUDSTICK, the scan belongs to this eject and the backup worker can pause. It keeps the USB drive offline during replacement and brings it back after either outcome. The signed dev18 apps and recovery pair remain unchanged. The virtual Pi passed rollback, upgrade and restart checks.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 in-place update check · 2026-12-29T14:36:15Z
+
+Verified the previous recovery kit and all five package checksums. Both readers accepted the signed private update and refused altered copies. An independent static check of the installation steps found no blocker on the supported path. The first physical check stopped before changes. Ejecting a drive can leave the USB data connection active. The updater requires a disconnected drive.
+
+[Update from a laptop](UPDATING.md)
+
 ## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
 
 The updater checks both programs against the signed package and saves their original files and setup record. The test kept the website address, sign-in settings, shared folder, test files and two pending backups. Recovery worked after interruptions while pausing and resuming services. The dev18 signed update now replaces the installed website and Guardian on the supported virtual Pi. The test restored both old programs after a deliberate failure and verified the new versions after a successful update and reboot.

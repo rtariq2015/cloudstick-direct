@@ -1,4 +1,4 @@
-# Remote installation with CloudStick Link 42.16 dev18
+# Remote installation with CloudStick Link 42.16 dev18.1
 
 CloudStick Link can install a signed file on a paired Pi from the laptop. You can also send a file for approval later on the Pi. Neither option turns on automatic updates. These instructions cover the Linux laptop package.
 
@@ -10,10 +10,10 @@ The signed file cannot upgrade Link or the updater itself. Prepare those tools s
 
 ## Once both devices are prepared
 
-1. Leave the Pi powered. Safely eject the drive, unplug just the USB data cable and wait for backups to finish.
+1. Leave the Pi powered. Choose **Eject** on the computer using CLOUDSTICK and let backups finish. With [both dev18.1 tools](../../../docs/UPDATING.md#update-without-unplugging-usb), the cable can stay connected for a private update. With older tools, also disconnect USB data.
 2. Open **CloudStick Link** on the laptop and choose **Check now**. Confirm it shows the intended Pi and no pending work.
 3. In **Private update**, click **Choose file…** and select the signed `CloudStick.csupdate`. Check the version, revision and file ID. If a previous task is still open, finish it first and choose **Check now**. Review an unknown task only after checking what happened on the Pi.
-4. Choose **Install on Pi**. Check the Pi address and version, then confirm on the laptop. Enter your Pi password only at the sign-in and administrator prompts in the laptop terminal. Typing stays hidden. Leave both windows open. Link checks delivery before asking the Pi to install. The Pi checks the signature, waits for safe storage conditions and verifies the installed files. If it says to wait, finish backups and check that the USB data cable is disconnected before trying again.
+4. Choose **Install on Pi**. Check the Pi address and version, then confirm on the laptop. Enter your Pi password only at the sign-in and administrator prompts in the laptop terminal. Typing stays hidden. Leave both windows open. Link checks delivery before asking the Pi to install. The Pi checks the signature, waits for safe storage conditions and verifies the installed files. If it says to wait, check that the drive was ejected, the connection is awake and backups are finished. Never force the drive offline. Leave it alone if it reappears before Link shows the result.
 5. When you see **Update verified**, reopen CloudStick Home. Link requests fresh service readings. The first switch to automatic refresh may need a normal desktop sign-in on the Pi to load the new connection software. If Link was still waiting, choose **Check now** once the Pi is available. **Previous version restored** means recovery ran. If the result is unknown or recovery needs attention, keep power connected. Check the Pi’s update history and get help reconciling the saved result. Link blocks more transfers for that pairing while the install result remains unresolved. Never resend just because a window closed.
 
 **Send only** uses a saved SSH key. It leaves the update in the inbox. To install it later, open **CloudStick – Review update** on the Pi, match the file ID, version and revision, and choose **Install on this Pi**. For an unconfirmed delivery, check the saved file ID against the Pi’s inbox or history. Choose **Check now → Review transfer** and confirm only after checking. This records a review without sending anything. It cannot clear a failed or uncertain installation. A delivery receipt alone does not confirm installation. Link stores only a pairing reference, file identifiers and result in a private local receipt.
@@ -24,7 +24,7 @@ The updater saves a final result before it writes the visible history. If it sto
 
 ## One-time preparation for an operator
 
-- An older updater cannot load this file. Separately verify and install the matching dev18 updater and dev18 Link packages through the approved process. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
+- Separately verify and install the dev18.1 updater and dev18.1 Link packages through the approved process. They read the same signed dev18 app file. The original dev18 tools still require USB data to be disconnected. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
 - Use a dedicated offline Ed25519 signing key. Provision its verified **public** part on both machines at `/etc/cloudstick-private-release.pub` as a single `ssh-ed25519 BASE64` line without a comment. All trust files and their parent directories must be root-owned and protected from group and other writes. Keep the secret signing key off both systems.
 - Verify the paired TLS certificate and Pi SSH host key independently. On the laptop, provision `/etc/cloudstick-link/private-hosts` with one exact entry per pairing in this format, with spaces between fields and no trailing comment.
 

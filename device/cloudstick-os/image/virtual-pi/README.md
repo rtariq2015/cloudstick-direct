@@ -92,3 +92,15 @@ Use the dev9 procedure above with the [dev10 kit changes](../dev10-kit.patch) ap
 3. On the second boot repeat the interrupted backup and unrelated-file conflict cases. Feed the resulting types of activity into the packaged dashboard and history reader with synthetic status files. Verify that a conflict appears as a problem and a safe-eject wait appears as the current activity. Check the paired summary separately with a temporary profile.
 
 The lab uses simulated backup services and storage. This procedure does not connect to Filen or demonstrate live USB operation, delivery of the separate updater or a downgrade after new cloud writes.
+
+## Private updates with USB connected in dev18.1
+
+Run the [USB handoff tests](../../automation/test_usb_release.py) from the automation directory with `python3 -B -m unittest test_usb_release`. Use the private offline **arm** fixture for the complete installation. Keep the test updater, test signing keys and all sample disks out of releases.
+
+1. Start with the dev16 apps and their original 42.15 card. Save the partition layout, sample drive contents, pairing, queue, setup receipt and recovery copy. Install the dev18.1 updater with its package hooks and keep the existing journal. Check the dev18.1 Link reader against the same signed dev18 file.
+2. Model one DWC2 controller, its register status, the mass storage module and its removable drive in a temporary guest directory. Redirect only the simulated hardware paths in the test process. Run the installed monitor against that directory in a temporary service. Use the backup worker's actual pause socket and queue checks with a synthetic idle queue. Keep the release checks enabled.
+3. Require a waiting result with media loaded. Simulate a host eject by clearing the test medium. Verify the updater still waits until the monitor issues a ticket and the simulated scan acknowledges that same ticket. Scheduled updates must still wait. Interrupt service preparation and recover without a reboot.
+4. Check the exclusive ticket lock when the monitor stops. Model controller detach and module removal only when the simulated gadget stops. Require the normal storage exclusion checks during replacement. Deliberately fail the first signed trial after checking the local website challenge. Interrupt recovery cleanup, then finish it. Compare the previous apps, website, Guardian, drive, settings, pairing, recovery copy and queue.
+5. Simulate the drive returning after recovery. Confirm that a loaded drive blocks another update. Eject it again before applying the next signed revision. Check the new files, restored services and returned drive. Reject a repeat installation and read the result through Link. Restart the same guest disk and verify the saved result and data again.
+
+The simulated controller cannot prove how a real USB host, cable or power-saving mode behaves. This lab does not exercise an actual SSH login or Filen account.

@@ -308,7 +308,8 @@ class Release(unittest.TestCase):
         # Simulate a pause accepted after the snapshot but before a worker
         # handoff fails. The durable service setting must override the snapshot.
         running = True
-        def pause(_state):
+        def pause(_state, released):
+            self.assertIsNone(released)
             nonlocal running
             self.assertTrue(_state['filen'])
             running = False
