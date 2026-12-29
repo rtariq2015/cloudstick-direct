@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
+
+[Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification. No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved. Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check.
+
 ## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
 
 [Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

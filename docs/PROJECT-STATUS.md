@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-28T23:45:03Z (UTC). **Milestone:** CloudStick 42.16 dev15 private connection refresh.
-**Overall status:** Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update.
+**Updated:** 2026-12-29T00:01:31Z (UTC). **Milestone:** CloudStick 42.16 dev16 automatic Link refresh.
+**Overall status:** The virtual Pi reproduced the missing Guardian report. After the update finished and the active session closed, Link showed Passed with the original pairing. The fix is in local test builds only.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `4a7b04ada01482cdd8529e414154d1f046d8be8e` — Local head verified before this report. Application source unchanged. |
+| Latest verified project commit | `dfb41b08d8214c3b5a935782e82bd55808fc89fc` — Local source tested before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Connection refresh and verification complete. |
-| Completed tasks | Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test. |
-| Remaining tasks | The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener.; A new end-to-end cloud backup, physical rollback and a restart test remain outside this check. |
-| Source reconciliation | The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred. |
-| Automated test results | Previous lab · Selected Python tests: 685 passed / 0 skipped; Previous lab · Property tests: 15 passed / 1 skipped; Previous lab · Offline browser widths: 2 passed / 0 skipped; Isolated drive and queue checks: 19 passed / 0 skipped; Local terminal simulations: 2 passed / 0 skipped; Paired readings after refresh: 2 passed / 0 skipped; Installed Link dashboard checks: 1 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener. |
-| Raspberry Pi modified? | **Yes** |
-| Required owner approvals | The owner approved one non-admin login and a conditional refresh of the older idle private listener. No further access granted. |
-| Exact recommended next action | On a disposable Pi, test the standard Link sign-in and how existing private connections pick up new software after an update. |
-| Suggested owner prompt | Test the built-in Link login and connection refresh on a disposable Pi. Leave the working installation unchanged. |
-| Attempt budgets | One approved login and one private listener refresh used. No replay. Earlier limits preserved. |
+| Active tasks | Local refresh checks complete. |
+| Completed tasks | The Pi reloads its private connection after a completed update or rollback when idle. Link clears old readings and asks for a new report after a verified install. If the port briefly refuses the connection, only the status read can repeat once. |
+| Remaining tasks | The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.; No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved. |
+| Source reconciliation | Development only. The separate dev15 build inventory and the installed software remain unchanged. |
+| Automated test results | Pi app and private connection: 147 passed / 0 skipped; Packaged Link under Xvfb: 70 passed / 0 skipped; Existing updater suite: 104 passed / 0 skipped; Separate legacy checks, 3 previously failing methods: 13 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
+| Outstanding defects and blockers | The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.; Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check. |
+| Raspberry Pi modified? | **No** — No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved. |
+| Required owner approvals | Local development and isolated tests approved. No new device access, signing, installation or publication. |
+| Exact recommended next action | Prepare a separate dev15 to dev16 test upgrade and recovery pair. Verify the first activation and the standard Link sign-in on a disposable Pi before considering installation. |
+| Suggested owner prompt | Prepare and test the dev15 to dev16 update and rollback on the virtual Pi, including first activation. Keep my devices unchanged. |
+| Attempt budgets | One ARM exercise. Two static reviews of the changes, including the final laptop adjustment. No device login or installation used. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
+
+[Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The virtual Pi reproduced the missing Guardian report. After the update finished and the active session closed, Link showed Passed with the original pairing. The fix is in local test builds only. No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved. The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.
 
 ## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
 

@@ -14,6 +14,10 @@
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
+## Keep the dev16 test apps separate
+
+The [automatic refresh changes](../docs/UPDATING.md#automatic-refresh-in-the-dev16-test-build) are for testing only. The five-file recipe below checks the exact dev15 software. Use a clean checkout of `f967e9abe971c4be87687734e03faff1242a8415` for that recipe. The development branch now builds different Pi and laptop apps, so the dev15 checksums will reject them. Keep the original recovery files and verification checks intact.
+
 ## Rebuild for verification
 
 Use a regular account in a clean Linux checkout with the existing Debian packaging tools and Python environment. The destination must be new. From the repository root run

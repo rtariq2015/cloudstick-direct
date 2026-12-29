@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
+
+[Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The virtual Pi reproduced the missing Guardian report. After the update finished and the active session closed, Link showed Passed with the original pairing. The fix is in local test builds only. The Pi reloads its private connection after a completed update or rollback when idle. Link clears old readings and asks for a new report after a verified install. If the port briefly refuses the connection, only the status read can repeat once. The 321 focused tests passed. Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check.
+
 ## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
 
 [Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

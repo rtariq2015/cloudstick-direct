@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-28T23:45:03Z",
+  "updated_at": "2026-12-29T00:01:31Z",
   "development": {
-    "milestone": "CloudStick 42.16 dev15 private connection refresh",
-    "overall_status": "Guardian’s last result is visible again in Link. The private connection was still running software from before the in-place update.",
+    "milestone": "CloudStick 42.16 dev16 automatic Link refresh",
+    "overall_status": "The virtual Pi reproduced the missing Guardian report. After the update finished and the active session closed, Link showed Passed with the original pairing. The fix is in local test builds only.",
     "source_version": {
-      "git_sha": "4a7b04ada01482cdd8529e414154d1f046d8be8e",
-      "sha_semantics": "Local head verified before this report. Application source unchanged.",
+      "git_sha": "dfb41b08d8214c3b5a935782e82bd55808fc89fc",
+      "sha_semantics": "Local source tested before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "The signed application pair and separately verified tools identify this installation. No full-device equivalence is inferred.",
-      "latest_application_commit": "f967e9abe971c4be87687734e03faff1242a8415"
+      "deployed_equivalence": "Development only. The separate dev15 build inventory and the installed software remain unchanged.",
+      "latest_application_commit": "dfb41b08d8214c3b5a935782e82bd55808fc89fc"
     },
     "pull_requests": [
       {
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Connection refresh and verification complete."
+      "Local refresh checks complete."
     ],
     "completed_work": [
-      "Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test."
+      "The Pi reloads its private connection after a completed update or rollback when idle. Link clears old readings and asks for a new report after a verified install. If the port briefly refuses the connection, only the status read can repeat once."
     ],
     "component_status": [
       {
@@ -111,8 +111,8 @@
       }
     ],
     "remaining_work": [
-      "The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener.",
-      "A new end-to-end cloud backup, physical rollback and a restart test remain outside this check."
+      "The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.",
+      "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved."
     ],
     "new_audit_findings": [
       {
@@ -148,52 +148,31 @@
     },
     "automated_tests": [
       {
-        "scope": "Previous lab · Selected Python tests",
-        "passed": 685,
-        "total": 685,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Pi app and private connection",
+        "passed": 147,
+        "total": 147,
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Previous lab · Property tests",
-        "passed": 15,
+        "scope": "Packaged Link under Xvfb",
+        "passed": 70,
+        "total": 70,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Existing updater suite",
+        "passed": 104,
+        "total": 104,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Separate legacy checks, 3 previously failing methods",
+        "passed": 13,
         "total": 16,
-        "skipped": 1,
-        "failed": 0
-      },
-      {
-        "scope": "Previous lab · Offline browser widths",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Isolated drive and queue checks",
-        "passed": 19,
-        "total": 19,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Local terminal simulations",
-        "passed": 2,
-        "total": 2,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Paired readings after refresh",
-        "passed": 2,
-        "total": 2,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Installed Link dashboard checks",
-        "passed": 1,
-        "total": 1,
-        "failed": 0,
+        "failed": 3,
         "skipped": 0
       }
     ],
@@ -800,6 +779,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent Link refresh review",
+        "reviewed_sha": "dfb41b08d8214c3b5a935782e82bd55808fc89fc",
+        "result": "The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit."
+      },
+      {
         "reviewer": "Independent transition review",
         "reviewed_sha": "f967e9abe971c4be87687734e03faff1242a8415",
         "result": "No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval."
@@ -811,17 +795,18 @@
       }
     ],
     "defects_and_blockers": [
-      "The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener."
+      "The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.",
+      "Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check."
     ],
     "required_owner_approvals": [
-      "The owner approved one non-admin login and a conditional refresh of the older idle private listener. No further access granted."
+      "Local development and isolated tests approved. No new device access, signing, installation or publication."
     ],
-    "next_action": "On a disposable Pi, test the standard Link sign-in and how existing private connections pick up new software after an update.",
-    "suggested_owner_prompt": "Test the built-in Link login and connection refresh on a disposable Pi. Leave the working installation unchanged.",
-    "pi_modified": true,
-    "pi_activity": "One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
-    "record_semantics": "Dated observations only. One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
-    "attempt_budget_state": "One approved login and one private listener refresh used. No replay. Earlier limits preserved.",
+    "next_action": "Prepare a separate dev15 to dev16 test upgrade and recovery pair. Verify the first activation and the standard Link sign-in on a disposable Pi before considering installation.",
+    "suggested_owner_prompt": "Prepare and test the dev15 to dev16 update and rollback on the virtual Pi, including first activation. Keep my devices unchanged.",
+    "pi_modified": false,
+    "pi_activity": "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved.",
+    "record_semantics": "Local lab results only. Earlier physical observations retain their original dates.",
+    "attempt_budget_state": "One ARM exercise. Two static reviews of the changes, including the final laptop adjustment. No device login or installation used.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12136,6 +12121,119 @@
       "result": "Matched all three Pi package versions to the release files and verified 26 installed Python files. Refreshed only the idle private listener. Both readings showed Guardian passed. All eight readings matched the installed Link dashboard in a separate display test.",
       "limits": "One supervised refresh with the existing pairing. No reboot, administrator changes, new pairing, backup changes or cloud transfer. The dashboard check used a fresh instance. Previously open windows may need Check now.",
       "reference": "release/SHA256SUMS"
+    },
+    "dev16_refresh_lab": {
+      "source": "dfb41b08d8214c3b5a935782e82bd55808fc89fc",
+      "reference": "docs/UPDATING.md",
+      "observations": [
+        {
+          "observed_at": "2026-12-28T23:59:16Z",
+          "evidence_class": "local isolated test",
+          "scope": "Pi app and private connection",
+          "command": "python3 -B -m unittest test_direct_link test_cloudstick_mcp test_direct_ui test_maintenance test_event_history test_home_updates test_updates_ui",
+          "passed": 147,
+          "total": 147,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-28T23:59:22Z",
+          "evidence_class": "local isolated test",
+          "scope": "Packaged Link under Xvfb",
+          "command": "test_link_app using both extracted packages and an isolated home with network access blocked",
+          "passed": 70,
+          "total": 70,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-28T23:59:24Z",
+          "evidence_class": "local isolated test",
+          "scope": "Existing updater suite",
+          "command": "python3 -B -m unittest discover in automation",
+          "passed": 104,
+          "total": 104,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-28T23:57:51Z",
+          "evidence_class": "local comparison with d583830",
+          "command": "python3 -B -m unittest test_provenance test_baseline test_desktop_guard",
+          "result": "16 methods, 12 failing assertions or subtests and one error in three distinct methods. The complete output matched after removing test duration and source root."
+        },
+        {
+          "observed_at": "2026-12-28T23:58:11Z",
+          "evidence_class": "isolated ARM64 virtual Pi",
+          "method": "Use the candidate listener, a legacy history reader, synthetic diagnostic records, loopback TLS and an actual Debian package replacement. Exercise the updater receipt and outcome writers while holding a session open, then close it and check Guardian. Simulate a recovery outcome and pause.",
+          "result": "The missing result became Passed after the session drained. One refresh after recovery, original pairing files unchanged, pause respected. Virtual card partition table unchanged.",
+          "limits": "This exercises the refresh signal and listener lifecycle. It does not perform a signed upgrade, a real downgrade or a hardware test."
+        },
+        {
+          "observed_at": "2026-12-28T23:59:08Z",
+          "evidence_class": "local static comparison of six changed Python files",
+          "result": "Ruff retained one existing notice. Bandit added one low severity B606 notice for the fixed, shell-free interpreter replacement. Reviewed the absolute path and constant arguments. No new medium or high findings."
+        },
+        {
+          "observed_at": "2026-12-29T00:00:40Z",
+          "evidence_class": "clean local build comparison",
+          "result": "Both development packages reproduced byte for byte. Rebuilding the frozen dev15 source separately matched all five published-in-tree checksums."
+        }
+      ],
+      "review_completed_at": "2026-12-28T23:59:53Z",
+      "limits": "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved."
+    },
+    "dev15_before_refresh_tests": {
+      "reported_at": "2026-12-28T23:45:03Z",
+      "evidence_class": "historical summary before dev16",
+      "tests": [
+        {
+          "scope": "Previous lab · Selected Python tests",
+          "passed": 685,
+          "total": 685,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Previous lab · Property tests",
+          "passed": 15,
+          "total": 16,
+          "skipped": 1,
+          "failed": 0
+        },
+        {
+          "scope": "Previous lab · Offline browser widths",
+          "passed": 2,
+          "total": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Isolated drive and queue checks",
+          "passed": 19,
+          "total": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Local terminal simulations",
+          "passed": 2,
+          "total": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Paired readings after refresh",
+          "passed": 2,
+          "total": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Installed Link dashboard checks",
+          "passed": 1,
+          "total": 1,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
     }
   },
   "operational_health": {

@@ -35,6 +35,14 @@ If installation fails, CloudStick can restore the previous Pi apps. Keep the rec
 
 Prefer to finish at the Pi? **Send only** needs a saved login key. It puts the file in the Pi's inbox. Open **Raspberry menu → System Tools → CloudStick – Review update** there. Verify the file ID, version and revision, then choose **Install on this Pi** once.
 
+### Automatic refresh in the dev16 test build
+
+The first time you move from an older version, the Pi needs to start the new connection software once. It can do that at the next normal desktop sign-in. Keep your existing pairing.
+
+On later updates the Pi waits for open sessions and maintenance to finish, then reloads its private connection. It also does this if the updater restores the earlier software. Paused access stays paused.
+
+After Link verifies an installation, it asks for a fresh service report. If the Pi is still reconnecting, wait until it is available and choose **Check now**. A missing reading is a reason to check the connection. Leave **Install on Pi** alone.
+
 ## Understand the result
 
 - **Previous version restored** means the Pi returned to the earlier software. Keep the recovery files and check what failed.
