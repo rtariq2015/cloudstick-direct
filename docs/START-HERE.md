@@ -1,6 +1,6 @@
 # Set up CloudStick, step by step
 
-[Home](../README.md) · [Accounts](#4-connect-your-accounts) · [Test a backup](#5-check-your-first-backup) · [Laptop](#6-pair-your-laptop) · [Updates](UPDATING.md)
+[Home](../README.md) · [Accounts](#4-connect-your-accounts) · [Test a backup](#5-check-your-first-backup) · [Find files](FILES.md) · [Laptop](#6-pair-your-laptop) · [Updates](UPDATING.md)
 
 **Already using CloudStick?** Leave the card in the Pi. Go straight to [Accounts](#4-connect-your-accounts), [laptop pairing](#6-pair-your-laptop) or [updates](UPDATING.md).
 
@@ -13,10 +13,14 @@ You will need a Raspberry Pi Zero 2 W, a monitor and keyboard, a power supply, a
 | File in a matching release | Purpose |
 | --- | --- |
 | Zero 2 W image ending in **.img.xz** | Prepare a blank spare card. Writing the image erases the selected card. |
-| **cloudstick-link** ending in **_all.deb** | Install Link on a compatible Debian-based Linux laptop with Python 3.11 or later. |
+| **CloudStick Link** ending in **_all.deb** | Install Link on a compatible Debian-based Linux laptop with Python 3.11 or later. |
 | **CloudStick.csupdate** | Update a supported existing Pi after checking compatibility. |
 
-1. Check that your release lists the right Pi model and file. Follow its instructions to check the download against its published checksum. A checksum is a way to catch a damaged or different file. Stop if it differs.
+Only use files listed together in the same approved [GitHub release](https://github.com/rtariq2015/cloudstick-direct/releases). The green **Code** button downloads source files for programmers. A laptop package alone cannot prepare a Pi.
+
+**Check a download on Linux.** Open the file manager in the folder where you saved the file. Open a terminal in that folder. Type `sha256sum`, add a space, drag the downloaded file into the terminal and press Enter. Compare the entire long number with the line for that exact filename in the release's **SHA256SUMS**. If it differs or is missing, stop. This checks the download. The updater separately checks who signed a Pi update.
+
+1. Confirm the Pi model and verify the download. Save a copy of anything you still need from the spare card. Writing the image erases it.
 2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html). Choose **Zero 2 W** and **Use custom**. Select the matching image. Double-check the card reader and capacity. Never select the computer disk or the CLOUDSTICK drive.
 3. Skip OS customization for this setup. Write the spare and let verification finish. Eject it safely, then put it in the powered-off Pi.
 4. Connect the screen, keyboard and separate power. **Leave the USB data cable out** until setup and account connection finish. During welcome, create the user **pi**, set a private login password and join Wi-Fi.
@@ -44,6 +48,13 @@ Choose a website username and two different passwords, each 12–256 characters.
 
 ## 4. Connect your accounts
 
+| When the screen asks for… | What to use |
+| --- | --- |
+| Pi or administrator password on the Pi | The password you chose during Raspberry Pi welcome |
+| Website login | The website username and password from **Storage & login** |
+| Filen or Tailscale | The account you created with that service |
+| Pairing code | The one-time eight digits currently displayed on the Pi. Enter them in Link on your laptop. |
+
 Choose **Finish later** to postpone sign-in. Return through **CloudStick Home → Accounts**. Only sign in to services you want to use.
 
 ![Accounts screen with Manage Filen, Connect for Tailscale and Set up website](images/accounts.png)
@@ -59,7 +70,7 @@ Choose **Finish later** to postpone sign-in. Return through **CloudStick Home �
 
 ### Tailscale for private access
 
-Select **Tailscale → Connect**. Open the link or scan the code on your phone. Sign in and approve the intended Pi. On your laptop, sign in to the same private Tailscale network. Check that both devices appear in your account. For access only at home, you can pair on your trusted local Wi-Fi instead.
+Select **Tailscale → Connect**. If you are new to [Tailscale](https://tailscale.com/download), install it on your laptop and create an account using a sign-in option it offers. Open the link or scan the code on your phone. Sign in and approve the intended Pi. On your laptop, sign in to the same private Tailscale network. Check that both devices appear in your account. For access only at home, you can pair on your trusted local Wi-Fi instead.
 
 ### Optional public website
 
@@ -67,7 +78,7 @@ Leave this private for normal backups or remote use of Link. If you want people 
 
 ![Public website confirmation showing a sample address and the Keep private choice](images/publish.png)
 
-1. With USB data unplugged and only test files on the drive, select **Set up website**. Check the address. Choose **Keep private** to cancel.
+1. Keep the Pi on separate power. During initial setup leave USB data unplugged. If already connected, first close all files, eject the drive and wait for backups to finish before unplugging only the data cable. With only test files on the drive, select **Set up website**. Check the address. Choose **Keep private** to cancel.
 2. Select **Publish website** only if anyone on the internet may reach the sign-in page. The link can stay on after a restart. Keep maintenance private.
 3. Approve any Tailscale permission request for your Pi. Leave the window open while the address is checked. Wait for **Your website is ready**. If setup cannot confirm the result, check the website status before trying again.
 4. Select **Copy link** or **Open website**. Use the website username and website password from step 2. In a private browser window, make sure you see a sign-in prompt before any files. Check a sample in your chosen website folder. Return to **Accounts → Check website** for a fresh check. If files are visible before sign-in, stop using the site and have sharing turned off immediately.
@@ -80,9 +91,13 @@ Leave this private for normal backups or remote use of Link. If you want people 
 4. Open **Home → Backup details**. Give the Pi time to scan, upload and check the files. In one test, five small files took about 11 minutes. Your time will vary with the network, files and account. A running service or an empty queue alone cannot tell you whether a particular file arrived.
 5. Sign in to Filen and open your chosen destination. Under **Current**, find both folders. Download the copies to another folder and compare their contents with the originals. Keep the originals until you are satisfied. If anything is skipped, missing or retained for review, keep both copies and check the warning before deleting anything.
 
+[See where your files go and how to download one from the website](FILES.md).
+
 ## 6. Pair your laptop
 
-1. On a compatible Linux laptop, open the matching **cloudstick-link** package in the software installer and choose **Install**. Once installed, use **Applications → CloudStick Link**. If you already have Link, open it first. No terminal or Python script is needed to open the app.
+Link is optional. It runs on compatible Debian-based Linux laptops with Python 3.11 or later. This preview has no native Windows or Mac installer. If the laptop's software installer reports missing requirements, stop and check compatibility. The package needs Python with Tk, the OpenSSH client and a terminal app.
+
+1. On a compatible Linux laptop, open the verified **CloudStick Link** laptop package in the software installer and choose **Install**. Once installed, use **Applications → CloudStick Link**. If you already have Link, open it first. No terminal or Python script is needed to open the app.
 2. On the Pi, open **Remote help** during setup or from Settings. Open **AI access**, choose **Local** for your home network or **Tailscale** for private access away, and choose **Pair laptop**. Review the access request.
 3. **Type the code on your laptop.** Choose **Enter a code** if needed. Enter the address from the Pi and the eight digits from its current countdown. Select **Pair this laptop**. Keep the code private. If the timer expires or both attempts are used, cancel pairing on the Pi and get a fresh code.
 

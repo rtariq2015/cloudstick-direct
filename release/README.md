@@ -2,6 +2,12 @@
 
 **Local test set · 42.16 dev18 with dev18.1 update tools** — [SHA256SUMS](SHA256SUMS) identifies the five matching build outputs. There is no public dev18 installer, signed update or card image. Keep your current SD card. See the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md).
 
+[Release checklist](CHECKLIST.md) · [User instructions](../docs/START-HERE.md) · [Finding files](../docs/FILES.md)
+
+## Results on one existing Pi
+
+On 29 December 2026, the supervised dev18 update with both dev18.1 tools passed after safe eject with the data cable still attached. A separate Filen test matched five downloaded samples. After a supervised restart, the USB drive returned and five signed-in website downloads matched their originals. These were separate sample sets. The existing card was preserved. Fresh installation from a new public image remains unverified. [Dated evidence](../docs/PROJECT-STATUS.json).
+
 ## Update with the cable connected
 
 The [dev18.1 tools](../docs/UPDATING.md#update-without-unplugging-usb) keep the dev18 app file and recovery pair. Eject **CLOUDSTICK** on the computer using the drive, then wait for backups to finish. A loaded drive, sleeping USB connection or missing backup confirmation blocks the installation. Scheduled updates still require disconnection.
@@ -14,7 +20,7 @@ The [dev18.1 tools](../docs/UPDATING.md#update-without-unplugging-usb) keep the 
 | Second signed trial | The updater installed the dev18 apps, website and Guardian. Link confirmed the result without resending the file. |
 | Restart | The saved result, 576 package files and 254 card files matched. Checks found the same test drive contents, saved pairing, queue and partition layout. |
 
-The [virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#private-updates-with-usb-connected-in-dev181) uses a simulated USB controller, an offline backup workload and simulated laptop approval. Real cable behavior and a live cloud backup remain untested in this build. [Detailed report](../docs/PROJECT-STATUS.md).
+The [virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#private-updates-with-usb-connected-in-dev181) uses a simulated USB controller, an offline backup workload and simulated laptop approval. That virtual test excluded real USB and cloud access. The separate hardware results above cover one existing installation. [Detailed report](../docs/PROJECT-STATUS.md).
 
 ## dev18 virtual update
 

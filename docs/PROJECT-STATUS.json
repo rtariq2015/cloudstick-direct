@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T15:02:13Z",
+  "updated_at": "2026-12-29T17:26:43Z",
   "development": {
-    "milestone": "Preview 42.16 dev18.1 · update after USB eject",
-    "overall_status": "Link can now request a signed private update with the USB cable connected after a verified eject. The virtual Pi passed the upgrade, automatic rollback and restart checks. The physical installation remains unchanged.",
+    "milestone": "CloudStick Direct · first release preparation · dev18 apps and dev18.1 tools",
+    "overall_status": "Release materials prepared for review. The existing-card hardware trial passed on one setup. A fresh public card image and a signed public update still need separate qualification. No stable release has been published.",
     "source_version": {
-      "git_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
-      "sha_semantics": "Local feature commit before this report. PR #14 is the earlier merged baseline.",
+      "git_sha": "fefed2ceec304ee80b4f0a21e4395d76d84c801f",
+      "sha_semantics": "Verified local head before the guide and status commit. PR #14 merged the earlier baseline. See the new pull request for the proposed publication commit.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-remote-update",
-      "deployed_equivalence": "Link and the Pi updater changed. Both clean builds matched the five recorded hashes. The signed app format and dev18 application package hashes stayed the same.",
+      "deployed_equivalence": "The verified private package inventory matches the recorded application build for the four updated components. The source SHA describes that build, not a full system image.",
       "latest_application_commit": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa"
     },
     "pull_requests": [
@@ -29,9 +29,20 @@
       }
     ],
     "active_tasks": [
-      "Local validation complete. Physical testing is pending."
+      "Review the GitHub landing page and the proposed draft downloads. Keep release publication separate from source review."
     ],
     "completed_work": [
+      "Rebuilt all five packages, matched the recorded checksums and compared each with the tested build. Prepared a Linux Link installer, illustrated 12-page PDF and separate download checksums. Checked 80 internal guide references and inspected all 12 rendered pages. Independent review found no blocker for draft preparation.",
+      "After one supervised restart with the USB cable connected, the same 32 GiB drive returned in about 46 seconds. The public website listed the test folder after sign-in. All five downloads matched the original file names, sizes and SHA-256 checksums.",
+      "Five samples totaling 65,755 bytes were saved in five folders inside the configured website folder. Two separate files had the same name. The drive was safely ejected, and the samples were retained. All eight final Link readings were as expected, including a passing Guardian check.",
+      "Verified five downloads again using the planned browser window with a local simulated website. Sample creation, read-back and refusal to overwrite an existing test folder passed in temporary storage.",
+      "In an offline browser test, all five downloads across five folders matched the original names, sizes and SHA-256 checksums (65,755 bytes total). Moving the sample folder outside the shared area reproduced the empty listing. Ten local download regression tests passed.",
+      "GitHub main matches merged PR #14. It includes the dev18 source and guides. The tested dev18.1 update tools and their guide are two local commits ahead. GitHub lists older previews only.",
+      "Five files totaling 65,755 bytes in five folders backed up automatically after safe eject. All five Filen downloads matched the original file sizes and SHA-256 checksums, including different files with the same name in separate folders. The queue was empty afterward and the backup worker stayed running. The Pi confirmed the public Funnel route. HTTPS checks before, during and after the backup required a password for the home, diagnostics and maintenance paths.",
+      "The installed Link files matched. The paired check showed the backup service running and Guardian passed. The matching 32 GiB drive was mounted and idle. Offline checks covered five distinct files, folder separation, content mismatches and queue safety.",
+      "Verified the signed installation, all 47 Link files, three Pi packages, seven active services, recovery settings and an empty backup queue. The private connection showed all eight expected readings in the installed Link window. Saved the previous and current recovery kits.",
+      "The supervised installer verified the eject with the cable connected, checked the idle backup queue and installed the Pi updater. It preserved the previous tools and verified the new update key. Both package readers verified signed revision 7 and rejected altered inputs.",
+      "Verified the 47 installed Link files and the previous recovery kit. The prepared installer now handles interrupted tool installations for the two expected versions. All 17 readiness checks and 54 simulated recovery decisions passed.",
       "The updater checks that the connected computer has ejected CLOUDSTICK, the scan belongs to this eject and the backup worker can pause. It keeps the USB drive offline during replacement and brings it back after either outcome.",
       "Link reported both outcomes without resending the update. The virtual drive contents, partition layout, saved pairing and test queue were preserved."
     ],
@@ -113,7 +124,7 @@
       }
     ],
     "remaining_work": [
-      "Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit."
+      "Review the proposed source and guides before merge. Test a clean Zero 2 W spare card, the final Linux package and the signed public update with recovery before releasing."
     ],
     "new_audit_findings": [
       {
@@ -148,6 +159,34 @@
       "scope": "Historical whole-tree scan before the updater revision. See the focused checks in the build report."
     },
     "automated_tests": [
+      {
+        "scope": "Rebuilt packages compared with the prior dev18 and dev18.1 build",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Local file download regressions",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Local USB and backup preflight simulations",
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Simulated tool recovery decisions",
+        "total": 54,
+        "passed": 54,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Local regression tests including 74 Link and 136 updater cases",
         "total": 1018,
@@ -780,6 +819,16 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent release preparation review",
+        "reviewed_sha": "fefed2ceec304ee80b4f0a21e4395d76d84c801f",
+        "result": "Read-only review of the proposed guide and publication patch on this base found no blocking or important findings for a draft. Excluded binaries, execution, physical tests and publication approval. No CodeRabbit or Pullfrog result on the new head at report preparation."
+      },
+      {
+        "reviewer": "Independent local installer recovery review",
+        "reviewed_sha": "cd1a81f560b44f556d18160dc97abed138f51931",
+        "result": "The initial review found missing recovery for partial tool installation. The narrowed follow-up found no remaining blocker in the revised installer template. Static source subset only. No new CodeRabbit or Pullfrog review."
+      },
+      {
         "reviewer": "Independent USB handoff and compatibility review",
         "reviewed_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
         "result": "No blocking regression in the selected transaction code or the supplied old worker and monitor. Reviewed source subset matched the commit. Static review only. No CodeRabbit or Pullfrog review of this branch."
@@ -831,18 +880,19 @@
       }
     ],
     "defects_and_blockers": [
-      "The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website.",
-      "The older tool inventory cannot authenticate the new tool packages. No public release or new physical installation kit was created."
+      "No approved dev18 Zero 2 W public image or public signed Pi package. Existing private test files are excluded. A successful update of an existing card cannot establish fresh installation.",
+      "Scheduled installs require USB data disconnection. Safe eject with cable attached was verified for the supervised dev18.1 tools only.",
+      "Automatic Filen backup stores credentials unencrypted on the Pi. Protect the Pi and SD card."
     ],
     "required_owner_approvals": [
-      "Approved for local development and virtual testing only. Signing a physical kit, replacing tools, device access and publication are separate decisions."
+      "Release preparation requested. Merge, release publication, signing and any further hardware work remain separate decisions."
     ],
-    "next_action": "Validate both dev18.1 tools on a separately approved, supervised test Pi with a connected USB cable and test files. Check eject, backup completion, drive return and the saved update result. Keep the previous recovery kit.",
-    "suggested_owner_prompt": "Prepare the dev18.1 tools for a supervised physical test. Keep the USB cable connected and the existing SD card intact.",
+    "next_action": "Review the proposed GitHub page and draft files. Follow the [release checklist](../release/CHECKLIST.md) before declaring an official release.",
+    "suggested_owner_prompt": "Review the draft page, guide and remaining requirements for the first public installation.",
     "pi_modified": false,
-    "pi_activity": "No physical device access or installed laptop changes in this task.",
-    "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
-    "attempt_budget_state": "One offline ARM trial with deliberate failure and success cases. No additional hardware attempts. The prior preflight and counters remain recorded.",
+    "pi_activity": "Local rebuild, documentation and release preparation only. Hardware results below are dated observations from prior tasks.",
+    "record_semantics": "The observations are dated checks. No continuous device status is implied.",
+    "attempt_budget_state": "One independent publication review passed for draft scope. All earlier device approvals and attempt limits remain unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -13533,6 +13583,272 @@
       ],
       "checks": "The one skipped setup case requires real administrator and Pi effects. Initial tooling checks lacked the shared environment. With existing tools, 15 passed plus 17 subtests, and the optional native control passed separately. A stale Tk test timer was cleaned up, then both updated suites passed. No new lint or static scan findings in changed Python files.",
       "limits": "The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website."
+    },
+    "dev18_1_physical_preparation": {
+      "report_time_utc": "2026-12-29T15:25:26Z",
+      "source": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "evidence_class": "Local readiness checks and static review only",
+      "commands": [
+        "python3 -ISB interrupted.py",
+        "sha256sum --check --quiet --strict inputs.sha256",
+        "python3 -B tools/render_project_status.py --check"
+      ],
+      "review_tree": "cd1a81f560b44f556d18160dc97abed138f51931",
+      "limits": "A laptop can report an ejected drive while the Pi still sees suspended USB or an unfinished backup. The Pi must confirm both the eject and idle backups before any change. These local checks do not establish physical acceptance."
+    },
+    "dev18_1_physical_installation": {
+      "report_at": "2026-12-29T15:56:36Z",
+      "application_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T15:39:02.375587+00:00",
+          "evidence_class": "Physical USB and backup preflight",
+          "result": "Eject confirmed with cable attached and backup idle."
+        },
+        {
+          "observed_at": "2026-12-29T15:39:44.695626+00:00",
+          "evidence_class": "Physical installer receipt",
+          "result": "Pi updater dev18.1 and update verification key confirmed."
+        },
+        {
+          "observed_at": "2026-12-29T15:49:57.416830+00:00",
+          "evidence_class": "Local package verification",
+          "result": "Installed Link dev18.1. The saved pairing was retained."
+        },
+        {
+          "observed_at": "2026-12-29T15:52:54.872438+00:00",
+          "evidence_class": "Post-install service and package check",
+          "result": "Three packages and seven active services. Backup queue clear. Guardian passed. The first history comparison still reported Checking."
+        },
+        {
+          "observed_at": "2026-12-29T15:52:54.883067+00:00",
+          "evidence_class": "Signed installation response",
+          "result": "The result matched the file sent and confirmed revision 7."
+        },
+        {
+          "observed_at": "2026-12-29T15:52:58.839252+00:00",
+          "evidence_class": "Local block device metadata",
+          "result": "The ejected drive paused and returned as the same label at 34359738368 bytes."
+        },
+        {
+          "observed_at": "2026-12-29T15:55:08.291580+00:00",
+          "evidence_class": "Paired diagnostic history",
+          "result": "A newer local sample captured Guardian passing. Update history confirmed."
+        },
+        {
+          "observed_at": "2026-12-29T15:55:20.979186+00:00",
+          "evidence_class": "Paired read-only check",
+          "result": "All eight readings matched and no maintenance was pending."
+        },
+        {
+          "observed_at": "2026-12-29T15:55:22.087653+00:00",
+          "evidence_class": "Installed Link client in an isolated display",
+          "result": "Verified the laptop dashboard against all eight readings."
+        },
+        {
+          "observed_at": "2026-12-29T15:55:53.312828+00:00",
+          "evidence_class": "Paired read-only check",
+          "result": "A second read confirmed all eight readings and clear backup prerequisites."
+        },
+        {
+          "observed_at": "2026-12-29T15:56:00.150454+00:00",
+          "evidence_class": "Local signed inventory",
+          "result": "Verified the new and previous private recovery records."
+        }
+      ],
+      "verification": [
+        "Signed inventory and recovery archive checks",
+        "Package status and exact file comparison",
+        "Connected USB preflight and refreshed backup readings",
+        "Local block device label and capacity check",
+        "xvfb-run -a /usr/bin/python3 -ISB show-settled.py",
+        "python3 -ISB verify-followup.py",
+        "Private recovery archive comparison"
+      ],
+      "limits": "The first status check stopped before its optional connection refresh because the collector sampled Guardian while it was still running. The Pi recorded success about four seconds after that sample. A newer scheduled report showed Passed without intervention. Two paired readings and the installed Link display agreed. There was no second SSH service sample or manual connection restart. One supervised installation on a single device with an ejected drive. No reboot, formatting, real cloud transfer, public website test, USB file content comparison or automatic update change. This is a private preview."
+    },
+    "dev18_service_verification": {
+      "application_sha": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T16:16:35.842229+00:00",
+          "evidence_class": "Unauthenticated HTTPS over the public address",
+          "result": "Home, diagnostics and maintenance required authentication. Valid certificate, no response data or redirects."
+        },
+        {
+          "observed_at": "2026-12-29T16:18:25.841229+00:00",
+          "evidence_class": "Paired read-only service report",
+          "result": "Guardian passed, backup running. No external transfer verified."
+        },
+        {
+          "observed_at": "2026-12-29T16:21:31.017981+00:00",
+          "evidence_class": "Public HTTPS without credentials",
+          "result": "Valid certificate. Three password challenges with no file data, redirects or cacheable response."
+        },
+        {
+          "observed_at": "2026-12-29T16:23:04.193455+00:00",
+          "evidence_class": "Read-only route check on the paired Pi",
+          "result": "The public Funnel route matched the tested address and local password prompt."
+        },
+        {
+          "observed_at": "2026-12-29T16:23:06.038742+00:00",
+          "evidence_class": "New synthetic USB files on the matched drive",
+          "result": "Five files in five folders verified locally."
+        },
+        {
+          "observed_at": "2026-12-29T16:23:06.394975+00:00",
+          "evidence_class": "Host drive operation",
+          "result": "Safe eject accepted, USB cable remained connected."
+        },
+        {
+          "observed_at": "2026-12-29T16:26:56.316272+00:00",
+          "evidence_class": "Public HTTPS without credentials",
+          "result": "Valid certificate. Three password challenges with no file data, redirects or cacheable response."
+        },
+        {
+          "observed_at": "2026-12-29T16:32:54.042359+00:00",
+          "evidence_class": "Automatic backup worker and queue",
+          "result": "All five versions verified in 588 seconds from local file verification."
+        },
+        {
+          "observed_at": "2026-12-29T16:33:45.611225+00:00",
+          "evidence_class": "Five real Filen downloads and queue check",
+          "result": "All five sizes and hashes matched, queue empty, 640 seconds including independent downloads."
+        },
+        {
+          "observed_at": "2026-12-29T16:33:46.132549+00:00",
+          "evidence_class": "Service check before closing the single supervised session",
+          "result": "All eleven monitored units active. No failed units reported. Guardian, observer, refresh and backup status checks passed."
+        },
+        {
+          "observed_at": "2026-12-29T16:33:58.605003+00:00",
+          "evidence_class": "Public HTTPS without credentials",
+          "result": "Valid certificate. Three password challenges with no file data, redirects or cacheable response."
+        },
+        {
+          "observed_at": "2026-12-29T16:34:00.187237+00:00",
+          "evidence_class": "Paired Link status after testing",
+          "result": "Eight expected readings confirmed. No pending maintenance."
+        }
+      ],
+      "checks": [
+        "python3 -ISB website.py",
+        "python3 -ISB health_app.py recheck",
+        "python3 -ISB usb.py",
+        "python3 -ISB offline.py",
+        "Supervised test with pinned Pi identity and signed runtime comparison",
+        "python3 -ISB check-results.py",
+        "python3 -ISB review-outcome.py posttest"
+      ],
+      "limits": "One supervised check of a single drive and five new synthetic files. No existing personal file was selected for comparison. The website test stopped at the password prompt. It did not exercise signed-in browsing or a website download.",
+      "review": "Reused the previously exercised test with the updated version check and a fresh folder. No new independent review, CodeRabbit, Pullfrog or publication."
+    },
+    "dev18_website_access": {
+      "observations": [
+        {
+          "observed_at": "2026-12-29T16:47:17.598821+00:00",
+          "evidence_class": "Unauthenticated public HTTPS",
+          "result": "Valid certificate and HTTP 401 challenge."
+        },
+        {
+          "observed_at": "2026-12-29T16:47:18.533417+00:00",
+          "evidence_class": "Private browser session",
+          "result": "The website displayed its sign-in prompt over public HTTPS. Signed-in browsing and downloads are still unverified."
+        },
+        {
+          "observed_at": "2026-12-29T16:49:00.605563+00:00",
+          "evidence_class": "GitHub release listing",
+          "result": "Ten published previews and zero stable releases. No dev18 package."
+        },
+        {
+          "observed_at": "2026-12-29T16:49:00.230983+00:00",
+          "evidence_class": "GitHub compare",
+          "result": "GitHub main matches merged PR #14. It includes the dev18 source and guides. The tested dev18.1 update tools and their guide are two local commits ahead. GitHub lists older previews only."
+        },
+        {
+          "observed_at": "2026-12-29T16:49:58.464194+00:00",
+          "evidence_class": "Signed-in public browser session",
+          "result": "Public sign-in succeeded. The file page loaded with zero files, folders or download links. The five earlier Filen samples were outside the website folder."
+        },
+        {
+          "observed_at": "2026-12-29T16:54:32.190502+00:00",
+          "evidence_class": "Isolated local browser and synthetic USB folder",
+          "result": "In an offline browser test, all five downloads across five folders matched the original names, sizes and SHA-256 checksums (65,755 bytes total). Moving the sample folder outside the shared area reproduced the empty listing. Ten local download regression tests passed."
+        },
+        {
+          "observed_at": "2026-12-29T16:58:52.402452+00:00",
+          "result": "Paired health check returned. The drive was read-only and backup service running.",
+          "evidence_class": "Link preflight"
+        },
+        {
+          "observed_at": "2026-12-29T17:01:07.768574+00:00",
+          "result": "Five sample downloads matched by file name, length and digest. No external request.",
+          "evidence_class": "Local WebKit browser test with synthetic responses"
+        },
+        {
+          "observed_at": "2026-12-29T17:06:03.017588+00:00",
+          "evidence_class": "Supervised physical restart",
+          "result": "The Pi confirmed safe eject and idle backup, then accepted one normal restart."
+        },
+        {
+          "observed_at": "2026-12-29T17:06:48.687583+00:00",
+          "evidence_class": "Laptop USB observation",
+          "result": "A 32 GiB drive returned after 45.7 seconds with the cable connected. Subsequent drive identity checks matched."
+        },
+        {
+          "observed_at": "2026-12-29T17:07:05.401679+00:00",
+          "evidence_class": "Public HTTPS during startup",
+          "result": "The first attempt timed out."
+        },
+        {
+          "observed_at": "2026-12-29T17:07:53.914239+00:00",
+          "evidence_class": "Physical USB sample test",
+          "result": "Five synthetic files in the website folder passed read-back. Safe eject succeeded."
+        },
+        {
+          "observed_at": "2026-12-29T17:08:20.900402+00:00",
+          "evidence_class": "Public HTTPS",
+          "result": "The site required a password with a valid certificate."
+        },
+        {
+          "observed_at": "2026-12-29T17:09:47.331566+00:00",
+          "evidence_class": "Signed-in public browser",
+          "result": "The website listed the expected test folder."
+        },
+        {
+          "observed_at": "2026-12-29T17:09:53.453776+00:00",
+          "evidence_class": "Public downloads",
+          "result": "Five of five file names, sizes and SHA-256 checksums matched. Total size was 65,755 bytes."
+        },
+        {
+          "observed_at": "2026-12-29T17:10:05.738682+00:00",
+          "evidence_class": "Paired Link health",
+          "result": "Guardian passed. Filen, USB monitor, Tailscale and website running. Wi-Fi connected and USB read-only. No repeat Filen download test."
+        }
+      ],
+      "limits": "Measured on one device and one public route using five synthetic files. Results apply to the recorded checks only. No new Filen integrity result or general availability claim.",
+      "review": "Verification and local reporting only. No change to application code, prior reviews, GitHub or release artifacts.",
+      "check_methods": [
+        "From tests, python3 -B -m unittest test_download_changes",
+        "Local Playwright sample test using the dev18 handler, synthetic data and intercepted browser requests",
+        "Supervised device and drive identity checks, safe eject, public browser sign-in and file name, length and SHA-256 comparison with the local sample manifest."
+      ],
+      "template_sha256": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b"
+    },
+    "release_preparation_dev18": {
+      "report_at": "2026-12-29T17:26:43Z",
+      "scope": "Unpublished draft files and public documentation proposal. No live device access.",
+      "verified_source": "fefed2ceec304ee80b4f0a21e4395d76d84c801f",
+      "application_source": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa",
+      "checks": [
+        "python3 -IB tools/build_candidate.py <new-output>",
+        "sha256sum --strict --check against release/SHA256SUMS and five byte comparisons",
+        "PDF layout and text inspection, 12 pages and 9 sample screens",
+        "80 internal links, anchors and images resolved in six guides",
+        "python3 -B tools/render_project_status.py --check",
+        "git diff --cached --check"
+      ],
+      "limits": "No signed public payload, new card image, public download test or official release acceptance. Draft filenames and original build names use separate inventories."
     }
   },
   "operational_health": {

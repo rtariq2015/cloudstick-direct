@@ -1,5 +1,65 @@
 # Known issues and evidence gaps
 
+## First public release preparation · 2026-12-29T17:26:43Z
+
+The dev18.1 supervised update and separate Filen and website sample tests passed on one existing setup. Fresh installation from a new public card image and a signed public update still need verification. See the [release checklist](../release/CHECKLIST.md). Keep private recovery packages off GitHub. The dated entries below include older findings since resolved.
+
+## Preview 42.16 dev18 · live website downloads verified · 2026-12-29T17:11:08Z
+
+The first public check timed out during startup. The site then required sign-in over HTTPS and all five downloads passed. This test covered the website only. Filen was running, but the new samples were not independently downloaded from Filen. The earlier five-file backup test remains a separate result.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · remote website download preparation · 2026-12-29T17:02:56Z
+
+The live website download check is pending. The ejected drive has not been reconnected. A test on the laptop does not confirm a live download.
+
+[Website setup](START-HERE.md#optional-public-website)
+
+## Preview 42.16 dev18 · signed-in website check · 2026-12-29T16:55:36Z
+
+Live website downloads remain unverified. The offline test used the dev18 website template and simulated storage. It did not exercise the Pi, public transfer or Filen. No new website defect was established.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · website sign-in and release status · 2026-12-29T16:49:05Z
+
+The website shows only the selected USB folder. Filen backs up eligible files across the drive. Matching five files in Filen does not verify website downloads. Waiting for the owner to sign in on the laptop.
+
+[Website setup](START-HERE.md#optional-public-website) · [USB update steps](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18 · verified automatic Filen backup and public login · 2026-12-29T16:34:12Z
+
+One supervised check of a single drive and five new synthetic files. No existing personal file was selected for comparison. The website test stopped at the password prompt. It did not exercise signed-in browsing or a website download.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · backup and public website checks · 2026-12-29T16:20:32Z
+
+The public tests checked the password prompt without signing in. Service status and offline checks cannot prove that Filen received new files.
+
+[Setup and backup guide](START-HERE.md)
+
+## Preview 42.16 dev18 · physical update with USB connected · 2026-12-29T15:56:36Z
+
+The first status check stopped before its optional connection refresh because the collector sampled Guardian while it was still running. The Pi recorded success about four seconds after that sample. A newer scheduled report showed Passed without intervention. Two paired readings and the installed Link display agreed. There was no second SSH service sample or manual connection restart.
+
+One supervised installation on a single device with an ejected drive. No reboot, formatting, real cloud transfer, public website test, USB file content comparison or automatic update change. This is a private preview.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · supervised physical update · 2026-12-29T15:45:27Z
+
+The new app and Link, drive return and final service checks are still outstanding. Do not repeat the signing or the first login. No formatting, reboot, cloud transfer test or public route test. The preflight proves readiness at that time only.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
+## Preview 42.16 dev18.1 · physical update preparation · 2026-12-29T15:25:26Z
+
+A laptop can report an ejected drive while the Pi still sees suspended USB or an unfinished backup. The Pi must confirm both the eject and idle backups before any change. These local checks do not establish physical acceptance.
+
+[Update with the cable connected](UPDATING.md#update-without-unplugging-usb)
+
 ## Preview 42.16 dev18.1 · update after USB eject · 2026-12-29T15:02:13Z
 
 The virtual Pi simulated the USB controller, worker workload and operator sign-in. A real host may suspend its USB connection after eject. The updater will wait in that case. This run used no physical devices, real cloud account or public website. The original dev18 tools still require USB disconnection.

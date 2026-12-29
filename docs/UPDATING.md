@@ -4,9 +4,11 @@
 
 **Keep your SD card in place.** An in-place update replaces supported software on the existing card. Writing a fresh card is a separate process. Never use Raspberry Pi Imager for a routine app update.
 
-**Keep the virtual Pi test file off your working device.** Use only a release signed for your own Pi. Check the publisher separately before changing any verification key. The private dev16 kit includes a signed inventory that covers the Pi update, both tools and their recovery copies. The sample screen below illustrates the steps.
+**Is there an update I can use today?** There is no public dev18 Pi update yet. If you already have a working system, keep using it. Wait until a release lists your starting installation and provides the matching signed update. Files used for virtual tests and private trials belong to those tests only.
 
-The earlier dev16 upgrade test starts with the dev15 apps on the original 42.15 installation. It needs **CloudStick Link dev16** on the laptop and **Pi updater dev16** on the Pi. Those two tools are installed separately. A card set up from scratch with dev15 may have a different base.
+**What the two numbers mean.** The Pi apps are **dev18**. The laptop app and the Pi's update tool are both **dev18.1**. These two tools are installed separately. They let you leave the cable connected during a supervised update. The computer must still finish writing to the drive first.
+
+**Choose how to update.** If you have the approved file, follow [Install from Link](#install-from-link). An existing Pi configured for online updates can check GitHub when a trusted signed release is available. New instructions, a source ZIP or an older preview on GitHub do not start an update. Leave your current settings alone while waiting.
 
 If installation fails, CloudStick can restore the previous Pi apps. Keep the recovery files. If you see **Recovery required**, stop and check the Pi before trying another update.
 
@@ -31,7 +33,7 @@ The [dev18 virtual test](../release/README.md#dev18-virtual-update) used a Pi or
 
 ## What gets updated?
 
-For the dev18 test, the laptop needed **CloudStick Link dev18** and the Pi needed the **dev18 updater** before installation. Those two tools are installed separately. A matching version number alone cannot tell you whether the card is compatible. [Check the starting installation](../release/README.md#which-update-fits).
+The original dev18 tools required disconnecting the data cable. The supervised test with the cable attached used **dev18.1** on both sides. A matching version number alone cannot tell you whether the card is compatible. [Check the starting installation](../release/README.md#which-update-fits).
 
 | What you want | How it works |
 | --- | --- |
