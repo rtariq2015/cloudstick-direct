@@ -18,12 +18,12 @@ import sign_release
 class Transition(unittest.TestCase):
     def test_transition_identities(self):
         pairs = bundle.PACKAGES
-        self.assertEqual(bundle.label('old'), '42.16 dev15')
-        self.assertEqual(bundle.label('new'), '42.16 dev16')
+        self.assertEqual(bundle.label('old'), '42.16 dev16')
+        self.assertEqual(bundle.label('new'), '42.16 dev17')
         self.assertEqual(pairs['old-helper.deb'][0], device.companions.OLD)
         self.assertEqual(pairs['new-helper.deb'][0], device.companions.NEW)
         self.assertEqual(release.UPDATER, release.PRIVATE_UPDATER)
-        self.assertEqual(release.PRIVATE_UPDATER, '0.7.1~rc42.16~dev16')
+        self.assertEqual(release.PRIVATE_UPDATER, '0.7.1~rc42.16~dev17')
 
 
 class SignedTransfer(unittest.TestCase):
@@ -288,6 +288,38 @@ class Transaction(unittest.TestCase):
         self.assertEqual(self.attempt(), 'recovery-required')
         self.apply.assert_not_called()
         self.fetch.assert_not_called()
+
+    def test_read_only_check_requires_complete_private_receipt_and_free_lock(self):
+        import fcntl
+        digest = release.digest(self.blob)
+        self.assertEqual(self.attempt(), 'confirmed')
+        self.assertEqual(self.apply.call_args.args[1]['private_digest'], digest)
+        state = dict(revision=8, private_delivery=True, private_digest=digest)
+        for phase in ('confirmed', 'recovered'):
+            device.journal(state, phase)
+            self.assertEqual(private_install.completed_install(), f'CLOUDSTICK CHECK {digest} 8 {phase}')
+        with (device.ROOT / 'lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            with self.assertRaises(BlockingIOError):
+                private_install.completed_install()
+        device.HOLD.touch()
+        with self.assertRaises(ValueError):
+            private_install.completed_install()
+        device.HOLD.unlink()
+        for phase in ('ready', 'resuming', 'attention', 'trial', 'restoring'):
+            device.journal(state, phase)
+            with self.assertRaises(ValueError):
+                private_install.completed_install()
+        for bad in (dict(revision=8, private_delivery=True), dict(state, private_delivery=False),
+                    dict(state, private_digest=digest[:16]), dict(state, pending_report='recovered'),
+                    dict(state, revision=True)):
+            device.journal(bad, 'recovered')
+            before = device.STATE.read_bytes()
+            with self.assertRaises(device.ERRORS):
+                private_install.completed_install()
+            self.assertEqual(before, device.STATE.read_bytes())
+        self.apply.assert_called_once()
+        self.report.assert_not_called()
 
     def test_no_concurrent_install(self):
         import fcntl

@@ -18,13 +18,12 @@ def build(out):
             (root / sub if sub == 'DEBIAN' else root / 'usr/share' / sub).mkdir(parents=True)
         share = root / 'usr/share'
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
-Version: 0.7.1~rc42.16~dev16
+Version: 0.7.1~rc42.16~dev17
 Architecture: all
 Section: utils
 Priority: optional
 Maintainer: CloudStick <build@localhost>
-Depends: python3 (>= 3.11), python3-tk, openssh-client
-Suggests: x-terminal-emulator
+Depends: python3 (>= 3.11), python3-tk, openssh-client, x-terminal-emulator
 Description: Check a paired CloudStick and install signed updates
 """)
         app = share / 'cloudstick-link'

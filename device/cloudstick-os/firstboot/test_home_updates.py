@@ -369,3 +369,37 @@ class HomeUpdates(unittest.TestCase):
 
         self.assertFalse(updates.activate(False, late))
         self.assertEqual(updates.STATE.read_text(), 'unreadable')
+
+    def test_fallback_keeps_signed_predecessor_for_explicit_restore_only(self):
+        second = self.sign(2)
+
+        def late(data, autostart, commit):
+            commit()
+            raise ValueError
+
+        for failure in (broken, late):
+            updates.save(updates.initial())
+            updates.stage(self.package)
+            updates.activate(False, healthy)
+            updates.stage(second)
+            if failure is broken:
+                updates.activate(False, healthy)
+            self.assertFalse(updates.activate(False, failure))
+            state = updates.load()
+            self.assertEqual(state['active'], updates.BASE)
+            self.assertEqual(state['previous'], self.package)
+            self.assertIsNone(state['pending'])
+            self.assertFalse(state['automatic'])
+            self.assertEqual(state['highest'], 2)
+            self.assertFalse(updates.activate(False, self.fail))
+            updates.rollback()
+            self.assertTrue(updates.activate(False, healthy))
+            self.assertEqual(updates.load()['active'], self.package)
+            with self.assertRaises(ValueError):
+                updates.stage(second)
+
+    def test_fallback_does_not_offer_invalid_or_failed_release(self):
+        for previous in (updates.BASE, self.package, 'invalid'):
+            updates.save(dict(updates.initial(), active=self.package, previous=previous, highest=1))
+            self.assertFalse(updates.activate(False, broken))
+            self.assertIsNone(updates.load()['previous'])

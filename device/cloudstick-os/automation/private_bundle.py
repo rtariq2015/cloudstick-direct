@@ -16,10 +16,10 @@ ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, RecursionError, 
 # This bridge is qualified only for the reviewed installer and desktop set.
 # Pin both recovery files too. Requalify together with companions.KITS.
 PACKAGES = {
-    'old-helper.deb': ('0.7.1~rc42.16~dev15', '4addeedc3a03c7285fd6dea2cdabe43333c1157af94bcbd3df2745b40bba660b'),
-    'old-desktop.deb': ('0.7.0~rc42.16~dev15', '0f7f15950e6ab87ceb8b52e6059bb372f20db06d294554505fa7cb0c1e0f0e66'),
-    'new-helper.deb': ('0.7.1~rc42.16~dev16', '99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88'),
-    'new-desktop.deb': ('0.7.0~rc42.16~dev16', 'a714f180d59d018181711694cb395a22da9dccdbeb4992f9da1c969d96a83c24'),
+    'old-helper.deb': ('0.7.1~rc42.16~dev16', '99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88'),
+    'old-desktop.deb': ('0.7.0~rc42.16~dev16', 'a714f180d59d018181711694cb395a22da9dccdbeb4992f9da1c969d96a83c24'),
+    'new-helper.deb': ('0.7.1~rc42.16~dev17', '3e17b080a15782d5f8f1f6c36c2e8531a994cf8f445371ab02a954ff1109fd97'),
+    'new-desktop.deb': ('0.7.0~rc42.16~dev17', '56a3daec4f1b13148ad0386f5e10d7e0e9915528fd9f0953c5898a0a11161b5f'),
 }
 
 

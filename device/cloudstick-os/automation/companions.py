@@ -15,13 +15,13 @@ PAYLOAD = Path('/usr/share/cloudstick-first-setup/upgrade-card')
 MONITOR = Path('/usr/local/lib/cloudstick-usb/usb_watch.py')
 UNIT = Path('/etc/systemd/system/cloudstick-usb-watch.service')
 WATCH = Path('product/usb-recovery/usb_watch.py')
-OLD = '0.7.1~rc42.16~dev15'
-NEW = '0.7.1~rc42.16~dev16'
+OLD = '0.7.1~rc42.16~dev16'
+NEW = '0.7.1~rc42.16~dev17'
 CORE = 'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca'
 # Exact bridge inventories, including the helper, original core, card scripts
 # and installed modes. Requalify for each new card format.
-KITS = {OLD: '1cf8e655d7a50016e74d6d44eb24f9cc0a8b441890f2179e90ae91d9ee07d1f1', NEW: '92f9fbce02e58b1f3c16ed7ff8fa2ccda013da4644faeb47043a74b4eb310cbb'}
-WATCHES = {OLD: '184d794e8cbffeb5c259ea1e7689dc311829e41fe3ae92283fd7bf0b4ba3b253', NEW: '184d794e8cbffeb5c259ea1e7689dc311829e41fe3ae92283fd7bf0b4ba3b253'}
+KITS = {OLD: '92f9fbce02e58b1f3c16ed7ff8fa2ccda013da4644faeb47043a74b4eb310cbb', NEW: '736b7a285e79bbee396509deb0a8cf1db43e8b40f9e4b4d8826cc9529464515f'}
+WATCHES = {OLD: '184d794e8cbffeb5c259ea1e7689dc311829e41fe3ae92283fd7bf0b4ba3b253', NEW: '54ec03b9c7a0f6511a20ea5716865f559f92d50ed8b1c3dd0aeac86d7324cfad'}
 UNIT_DIGEST = '864ad4ca59a82a8b35488b1e0dab2b4a4ca1c38004ce2f3184f1d251d400661f'
 
 
@@ -89,8 +89,8 @@ def prepare(api, state, core):
     files = state['files']
     need(core == CORE and files['old-helper.deb']['version'] == OLD)
     need(files['new-helper.deb']['version'] == NEW)
-    need(files['old-desktop.deb']['version'] == '0.7.0~rc42.16~dev15')
-    need(files['new-desktop.deb']['version'] == '0.7.0~rc42.16~dev16')
+    need(files['old-desktop.deb']['version'] == '0.7.0~rc42.16~dev16')
+    need(files['new-desktop.deb']['version'] == '0.7.0~rc42.16~dev17')
     verify(api, OLD)
     need(api.system('show', UNIT.name, '-p', 'FragmentPath', '--value') == str(UNIT))
     need(not api.system('show', UNIT.name, '-p', 'DropInPaths', '--value'))

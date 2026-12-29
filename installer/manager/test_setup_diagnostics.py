@@ -61,7 +61,7 @@ class DiagnosticTests(unittest.TestCase):
         namespace={'Path':lambda name:ReceiptPath(),'os':proxy,'stat':stat,'json':json}
         for node in tree.body:
             if (isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
-                    and node.targets[0].id in ('BRIDGE_CORE', 'BRIDGE_RUNTIME', 'FRESH_CORE', 'FRESH_RUNTIME', 'PREVIOUS_RUNTIME')):
+                    and node.targets[0].id in ('BRIDGE_CORE', 'BRIDGE_RUNTIME', 'FRESH_CORE', 'FRESH_RUNTIME', 'LEGACY_RUNTIME', 'PREVIOUS_CORE', 'PREVIOUS_RUNTIME')):
                 namespace[node.targets[0].id] = ast.literal_eval(node.value)
             if isinstance(node, ast.FunctionDef) and node.name == 'matching_card':
                 self.probe_function(node, namespace)

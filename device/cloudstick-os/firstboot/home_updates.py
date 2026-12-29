@@ -1,5 +1,4 @@
 """Unprivileged Home-only updates. The installed supervisor never updates itself."""
-from contextlib import contextmanager, ExitStack
 import fcntl
 import hashlib
 import http.client
@@ -11,6 +10,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -296,6 +296,18 @@ def run_signed(data, autostart, commit, timeout=60):
             raise ValueError('Updated Home exited unexpectedly')
 
 
+def fallback(state, event):
+    # Keep only a distinct signed predecessor for an explicit restore. The
+    # packaged Home is already running and must not become its own rollback.
+    previous = state['previous']
+    try:
+        if not previous or previous == state['active'] or verify(previous)['revision'] >= state['highest']:
+            previous = None
+    except ERRORS:
+        previous = None
+    save(dict(state, active=BASE, previous=previous, automatic=False, event=event))
+
+
 def supervised(data, autostart, runner, commit):
     """After the startup acknowledgement only the current on-disk state counts."""
     started = False
@@ -317,7 +329,7 @@ def supervised(data, autostart, runner, commit):
         try:
             latest = load()
             if latest['pending'] is None:
-                save(dict(latest, active=BASE, previous=None, automatic=False, event='late'))
+                fallback(latest, 'late')
                 return False
         except ERRORS:
             # Do not overwrite ambiguous state or replay the crashed release.
@@ -356,7 +368,7 @@ def activate(autostart, runner=run_signed):
         try:
             return supervised(verify(state['active']), autostart, runner, lambda: None)
         except ERRORS:
-            save(dict(state, active=BASE, previous=None, automatic=False, event='fallback'))
+            fallback(state, 'fallback')
     return False
 
 

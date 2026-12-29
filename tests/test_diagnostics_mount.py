@@ -2,11 +2,11 @@
 import ast
 import io
 import json
-import os
-from pathlib import Path
 import runpy
+import tempfile
 import unittest
 from email.message import Message
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -33,7 +33,7 @@ class DiagnosticsMount(unittest.TestCase):
         for failure in (FileNotFoundError, PermissionError, 'shared-missing'):
             with self.subTest(failure=str(failure)):
                 h = self.handler('/?cs4=diagnostics')
-                def unavailable(path, *args, **kwargs):
+                def unavailable(path, *args, failure=failure, **kwargs):
                     if failure == 'shared-missing' and path == '/mnt/cloudstick_ro':
                         return 123  # synthetic mounted root; shared-folder open fails
                     raise FileNotFoundError
@@ -45,11 +45,34 @@ class DiagnosticsMount(unittest.TestCase):
                 self.assertTrue(run.called)
                 rows = json.loads(h.wfile.getvalue())
                 self.assertEqual(len(rows), 17)
-                self.assertTrue(all(set(row) == {'name', 'status', 'ok'} for row in rows))
-                self.assertIn({'name': 'Public website', 'ok': False, 'status': 'Guardian probe unavailable'}, rows)
+                for row in rows:
+                    keys = {'name', 'status', 'ok'}
+                    if row['name'] in ('Funnel endpoint', 'Public website'):
+                        keys.add('skipped')
+                    self.assertEqual(set(row), keys)
+                self.assertIn({'name': 'Public website', 'ok': None, 'skipped': True,
+                               'status': 'No public address set'}, rows)
+                self.assertIn({'name': 'Funnel endpoint', 'ok': False, 'skipped': False,
+                               'status': 'Check public sharing settings'}, rows)
                 self.assertEqual(h.response_headers['Content-Type'], 'application/json')
                 self.assertEqual(h.response_headers['Cache-Control'], 'no-store')
                 self.assertEqual(int(h.response_headers['Content-Length']), len(h.wfile.getvalue()))
+
+    def test_configured_site_needs_guardian_evidence(self):
+        # Simulate provisioning the public origin without running the installer.
+        source = WEB.read_text().replace('"https://cloudstick.invalid"', '"https://fixture.example.ts.net"')
+        with tempfile.TemporaryDirectory() as folder:
+            fixture = Path(folder) / 'server.py'
+            fixture.write_text(source)
+            ns = runpy.run_path(str(fixture))
+        h = self.handler('/?cs4=diagnostics', ns['Handler'])
+        with (patch('os.open', side_effect=AssertionError('unexpected mount access')),
+              patch('subprocess.run', return_value=SimpleNamespace(returncode=1, stdout='')),
+              patch.object(Path, 'read_text', side_effect=FileNotFoundError)):
+            h.do_GET()
+        self.assertEqual(h.code, 200)
+        self.assertIn({'name': 'Public website', 'ok': False, 'status': 'Guardian probe unavailable'},
+                      json.loads(h.wfile.getvalue()))
 
     def test_other_routes_keep_mount_retry(self):
         for path in ('/', '/fixture.pdf', '/folder?cs4=diagnostics', '/.hidden?cs4=diagnostics', '/?cs4=storage-manager', '/?cs4=other&cs4=diagnostics', '/?other=diagnostics'):

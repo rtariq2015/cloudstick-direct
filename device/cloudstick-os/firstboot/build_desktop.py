@@ -26,7 +26,7 @@ def build(output, *, image=False, with_card=False):
         if with_card:
             if not image:
                 raise ValueError("The card payload requires the image desktop")
-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev16")
+            control = control.replace("~rc42.16~dev4", "~rc42.16~dev17")
         if image:
             control = control.replace("librsvg2-2", "librsvg2-2, python3-gi, gir1.2-gtk-3.0, openssh-client, python3-tk, openssl, iproute2")
         (root / "DEBIAN/control").write_text(control)

@@ -1,6 +1,10 @@
 """Public first-boot phases only. A phase never authorizes setup or proves success."""
 import json
+import os
+import re
+import stat
 import subprocess
+import tempfile
 from pathlib import Path
 
 import card_completion
@@ -81,6 +85,49 @@ def hint(path):
         return data.get('phase') if isinstance(data.get('phase'), str) else 'check'
     except (OSError, ValueError, RecursionError):
         return 'check'
+
+
+PREPARED = Path.home() / '.cloudstick-prepared'
+
+
+def preparation_id(unit):
+    boot = BOOT.read_text().strip()
+    info = unit.lstat()
+    if (not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', boot)
+            or not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_mode & 0o022):
+        raise ValueError
+    return f'{boot} {info.st_dev} {info.st_ino} {info.st_ctime_ns}'.encode('ascii')
+
+
+def remember_preparation(unit):
+    """Only after successful preparation. Never persist automatic restart consent."""
+    try:
+        with tempfile.NamedTemporaryFile(dir=PREPARED.parent, delete=False) as temp:
+            try:
+                temp.write(preparation_id(unit))
+                temp.flush()
+                os.replace(temp.name, PREPARED)
+            finally:
+                Path(temp.name).unlink(missing_ok=True)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def restart_available(unit):
+    """A pending status alone can also mean a failed status query after reboot."""
+    try:
+        with os.fdopen(os.open(PREPARED, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or info.st_mode & 0o077 or stream.read(256) != preparation_id(unit)):
+                return False
+        state = command(['/usr/bin/systemctl', 'show', '--no-pager',
+                         '--property=ActiveState,Result', unit.name])
+        return (sorted(state.splitlines()) == ['ActiveState=inactive', 'Result=success']
+                and not STARTUP.exists() and not STATUS.exists())
+    except (OSError, ValueError):
+        return False
 
 
 def preliminary(stage):

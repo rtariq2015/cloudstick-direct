@@ -93,6 +93,8 @@ def last_transfer(target):
 
 
 REVIEW_TRANSFER = 'Check the last transfer before sending again. Choose Check now, then Review transfer.'
+INSTALL_HOLDS = ('unconfirmed', 'recovery-required')
+NO_TERMINAL = 'Install and Check install need x-terminal-emulator on this laptop.'
 INVALID_RECEIPT = 'Check the saved update receipt before continuing.'
 
 
@@ -115,11 +117,45 @@ def install_hold(target):
         tag = saved['install']
         if not saved['received'] or not isinstance(tag, str) or tag not in protocol.RESULTS:
             return INVALID_RECEIPT
-        if tag in ('unconfirmed', 'recovery-required'):
+        if tag in INSTALL_HOLDS:
+            digest = saved.get('digest')
+            revision = saved.get('revision')
+            if (not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest)
+                    or digest[:16] != saved['id'] or type(revision) is not int or not 0 < revision < 2**53):
+                return INVALID_RECEIPT
             return protocol.RESULTS[tag]
     elif not saved['received'] and saved.get('reviewed') is not True:
         return REVIEW_TRANSFER
     return ''
+
+
+def reconcile(target, profile, expected):
+    """One user-requested read. Never replay package bytes or acknowledge an unknown result."""
+    path = target.with_name('last-delivery.json')
+    try:
+        with link.profile_lock(target):
+            identity = link.revision(target)
+            pin = destination(profile)
+            saved = link.read(path)
+            release.need(identity and saved == expected and saved['install'] in INSTALL_HOLDS
+                         and install_hold(target) == protocol.RESULTS[saved['install']]
+                         and install_session.available())
+            # Older receipts have no pin hash. Their exact pairing must still
+            # match and have a provisioned host entry for its TLS fingerprint.
+            pin_hash = release.digest(pin[1].encode('ascii'))
+            release.need(saved.get('pin', pin_hash) == pin_hash)
+            paired_status(target, profile, identity, pin)
+            with install_session.terminal(link.address(profile['ip']), pin[0], saved['digest'],
+                                          revision=saved['revision']) as transport:
+                tag = transport.check()
+            release.need(tag in ('confirmed', 'recovered'))
+            paired_status(target, profile, identity, pin)
+            release.need(link.read(path) == saved and install_hold(target) == protocol.RESULTS[saved['install']])
+            link.save(path, dict(saved, install=tag))
+            return True, last_transfer(target)
+    except (*link.FAILURES, *bundle.ERRORS):
+        return False, ('No matching final result verified. Check recovery on the Pi. '
+                       'Older updaters may lack the file record. Nothing was sent or installed.')
 
 
 def acknowledge_transfer(target, profile, expected):
@@ -133,16 +169,21 @@ def acknowledge_transfer(target, profile, expected):
         link.save(path, dict(saved, reviewed=True))
 
 
-def check_ready(target, profile, reviewed, identity, pin):
+def paired_status(target, profile, identity, pin):
     release.need(remote.profile(target) == profile and link.revision(target) == identity)
     with remote.session(target, profile) as request:
         release.need(remote.STATUS in remote.capabilities(request))
         pending = remote.request_state(remote.call(request, remote.STATUS))
-        reason = hold_reason(pending, reviewed)
-        if not reason and reviewed is not None and pending != reviewed:
-            reason = 'Task status changed. Choose Check now.'
     release.need(remote.profile(target) == profile and link.revision(target) == identity
                  and destination(profile) == pin)
+    return pending
+
+
+def check_ready(target, profile, reviewed, identity, pin):
+    pending = paired_status(target, profile, identity, pin)
+    reason = hold_reason(pending, reviewed)
+    if not reason and reviewed is not None and pending != reviewed:
+        reason = 'Task status changed. Choose Check now.'
     return reason
 
 
@@ -158,6 +199,8 @@ def install(target, profile, selected, *, reviewed, progress):
 def _deliver(target, profile, selected, reviewed, progress):
     blob, revision, digest = selected
     supervised = progress is not None
+    if supervised and not install_session.available():
+        return False, NO_TERMINAL
     try:
         offer, _ = bundle.verify(blob, bundle.publisher())
         release.need(offer['revision'] == revision and release.digest(blob) == digest)
@@ -199,7 +242,8 @@ def _deliver(target, profile, selected, reviewed, progress):
                     if reason:
                         return False, 'File received. Installation stopped. ' + reason
                     progress('File verified. Approve in the terminal if asked. Installing and checking the result…')
-                    record.update(install='unconfirmed', digest=digest, revision=revision)
+                    record.update(install='unconfirmed', digest=digest, revision=revision,
+                                  pin=release.digest(pin[1].encode('ascii')))
                     link.save(receipt, record)
                     release.need(link.revision(target) == identity)
                     installing = True

@@ -1,4 +1,5 @@
 """GTK first setup. Only the existing card and account helpers perform protected actions."""
+import json
 import re
 import subprocess
 import sys
@@ -57,6 +58,40 @@ def button(parent, title, action, primary=False):
 def empty(container):
     for child in container.get_children():
         child.destroy()
+
+
+def account_readings():
+    """Use only local service and daemon state. Never return hostnames or identity."""
+    readings = dashboard.measure()
+    if readings.get('setup') != 'ready':
+        return {}
+    data = {key: readings.get(key, 'Unknown') for key in ('wifi', 'website', 'drive')}
+    filen = readings.get('filen_service')
+    if filen in dashboard.STATES.values():
+        data['backup'] = 'Backup service: ' + filen + '. Cloud sign-in not checked.'
+    if readings.get('tailscale_service') != 'Running':
+        if readings.get('tailscale_service') in dashboard.STATES.values():
+            data['private'] = 'Service: ' + readings['tailscale_service']
+        return data
+    try:
+        import tailscale_activate as ts
+        status = json.loads(setup_progress.command([ts.BINARY, 'status', '--json', '--peers=false']))
+        summary = ts.summarize_status(status)
+        if summary['connected']:
+            data['private'] = 'Tailscale is connected.'
+        elif summary['login_required']:
+            data['private'] = 'Sign-in required.'
+        elif status.get('BackendState') == 'NeedsMachineAuth':
+            data['private'] = 'Waiting for device approval.'
+        elif status.get('BackendState') in ('Stopped', 'Running'):
+            data['private'] = 'Not connected.'
+        if summary['origin_available']:
+            route = json.loads(setup_progress.command([ts.BINARY, 'funnel', 'status', '--json']))
+            ts.verify_funnel_route(ts.verified_origin(status), route)
+            data['public'] = 'Funnel configured locally. Public access not checked.'
+    except (ImportError, OSError, ValueError, TypeError, RuntimeError):
+        pass
+    return data
 
 
 class Setup:
@@ -148,6 +183,7 @@ class Setup:
 
     def begin(self, page, title, description):
         self.clear()
+        self.reading = None
         self.page = page
         for index, step in enumerate(self.steps):
             step.set_name('selected' if index == page else 'step')
@@ -168,9 +204,7 @@ class Setup:
         words = box(row, gap=3, grow=True)
         text(words, title, 'title')
         field = text(words, detail)
-        if action:
-            button(row, action, fn)
-        return field
+        return field, button(row, action, fn) if action else None
 
     def field(self, title, value='', secret=False):
         row = box(self.body, horizontal=True)
@@ -331,6 +365,9 @@ class Setup:
         stage = self.stage
         title = setup_progress.guide(stage)[0]
         msg = setup_progress.MESSAGES.get(stage, 'Keep this card intact. Installation could not be confirmed.')
+        self.prepared = stage == 'pending' and setup_progress.restart_available(self.card.UNIT)
+        if not self.prepared:
+            self.auto_restart = False
         if stage == 'pending':
             msg = ('Card prepared. Restart once from the desktop menu.' if self.prepared else
                    'Waiting for startup. If you already restarted, leave the Pi on.')
@@ -382,7 +419,10 @@ class Setup:
         self.show('Cancel restart', cancel)
 
     def restart(self):
-        if self.busy or not self.prepared or self.card.status() != 'pending':
+        if self.busy or self.closed or not self.prepared:
+            return
+        if self.card.status() != 'pending' or not setup_progress.restart_available(self.card.UNIT):
+            self.draw()
             return
         self.busy = True
         self.message('Restarting… Leave power connected.')
@@ -397,6 +437,10 @@ class Setup:
                 self.message('Use the desktop menu to restart your Pi.', True)
             else:
                 self.prepared = False
+                try:
+                    setup_progress.PREPARED.unlink(missing_ok=True)
+                except OSError:
+                    pass
             return False
         GLib.timeout_add(200, check)
 
@@ -409,20 +453,17 @@ class Setup:
 
     def accounts(self):
         self.begin(3, 'Connect your accounts', 'Installation 100% complete. Keep USB data unplugged while you connect accounts.')
-        filen = Path('/opt/cloudstick-filen/filen').is_file()
-        if filen:
-            self.tile('Filen backup', self.results.get('guide-filen', 'Sign in or manage backup.'),
-                      'Manage Filen', lambda: self.connect('guide-filen'))
+        self.account_fields = {}
+        if Path('/opt/cloudstick-filen/filen').is_file():
+            self.account_fields['backup'] = self.tile(
+                'Filen backup', 'Checking…', 'Manage Filen', lambda: self.connect('guide-filen'))
         else:
             text(self.body, 'Filen is not installed.')
-        private = self.results.get('guide-private')
-        self.tile('Tailscale', private or 'Approve the connection on your phone.',
-                  'Connect' if not private else None, lambda: self.connect('guide-private'))
-        site = self.results.get('guide-website')
-        description = ('Last checked • ' + site if site else
-                       'Optional. Use Tailscale Funnel to reach this Pi’s sign-in page from any browser.')
-        self.tile('Public website', description, 'Check website' if site else 'Set up website',
-                  lambda: self.connect('guide-website'))
+        self.account_fields['private'] = self.tile(
+            'Tailscale', 'Checking…', 'Check or connect', lambda: self.connect('guide-private'))
+        self.account_fields['public'] = self.tile(
+            'Public website', 'Checking…', 'Check website' if self.results.get('guide-website') else 'Set up website',
+            lambda: self.connect('guide-website'))
         reading = text(self.body, 'Checking local services…')
         self.show('Next  →', self.remote, self.finish, 'Finish later')
         self.reading = reading
@@ -431,7 +472,7 @@ class Setup:
     def check_services(self, field):
         if self.closed or self.busy or self.page != 3 or field != self.reading:
             return False
-        job = self.pool.submit(dashboard.measure)
+        job = self.pool.submit(account_readings)
 
         def display():
             if self.closed or self.busy or self.page != 3 or field != self.reading:
@@ -439,6 +480,10 @@ class Setup:
             if not job.done():
                 return True
             data = {} if job.exception() else job.result()
+            for key, (item, action) in self.account_fields.items():
+                if key == 'public':
+                    action.set_label('Check website' if key in data else 'Set up website')
+                item.set_text(data.get(key, 'Status unconfirmed.'))
             field.set_text('   ·   '.join(title + ' ' + data.get(key, 'Unknown') for title, key in
                            [('Wi-Fi', 'wifi'), ('Website', 'website'), ('USB', 'drive')]))
             GLib.timeout_add_seconds(15, self.check_services, field)
@@ -613,13 +658,15 @@ class Setup:
                 success(result)
             else:
                 if fn is self.card.prepare and result.startswith('Card prepared.'):
-                    self.prepared = True
-                if account:
+                    setup_progress.remember_preparation(self.card.UNIT)
+                    self.draw()
+                    if not self.prepared:
+                        self.message('Preparation finished. Restart safety could not be confirmed.', True)
+                    return False
+                if account == 'guide-website':
                     self.results[account] = result
-                    if account == 'guide-website':
-                        self.results['guide-private'] = 'Tailscale is connected.'
-                        self.website_ready(result)
-                        return False
+                    self.website_ready(result)
+                    return False
                 self.draw()
                 if not (self.prepared and self.stage == 'pending'):
                     self.message(result)

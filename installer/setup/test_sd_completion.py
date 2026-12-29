@@ -298,7 +298,9 @@ class CompletionTests(unittest.TestCase):
         self.assertEqual(card.installation_receipt(card.PREVIOUS_RUNTIME), 'unavailable')
         self.card_file.write_text(json.dumps({'product': 'cloudstick-installer', 'version': card.PREVIOUS_RUNTIME,
                                              'filename': f'cloudstick-installer_{card.PREVIOUS_RUNTIME}_all.deb'}))
-        for core in (card.BRIDGE_CORE, card.FRESH_CORE):
+        self.receipt.write_text(json.dumps(dict(receipt, core_sha256=card.FRESH_CORE)))
+        self.assertEqual(card.installation_receipt(card.PREVIOUS_RUNTIME), 'unavailable')
+        for core in (card.BRIDGE_CORE, card.PREVIOUS_CORE):
             self.receipt.write_text(json.dumps(dict(receipt, core_sha256=core)))
             self.assertEqual(card.installation_receipt(card.PREVIOUS_RUNTIME), 'recorded')
             self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
@@ -309,6 +311,8 @@ class CompletionTests(unittest.TestCase):
         self.receipt.write_text(json.dumps(receipt))
         self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'recorded')
         self.assertEqual(json.loads(self.receipt.read_bytes()), receipt)
+        self.receipt.write_text(json.dumps(dict(receipt, core_sha256=card.PREVIOUS_CORE)))
+        self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
         self.receipt.write_text(json.dumps(dict(receipt, core_sha256='0' * 64)))
         self.assertEqual(card.installation_receipt(card.FRESH_RUNTIME), 'unavailable')
         self.receipt.write_text(json.dumps(receipt))

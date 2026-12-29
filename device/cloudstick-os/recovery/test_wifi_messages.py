@@ -1,4 +1,4 @@
-"""Run the generated Guardian with synthetic scan and NetworkManager replies."""
+"""Run the fresh-card Guardian overlay with synthetic scan and NetworkManager replies."""
 import contextlib
 import io
 import json
@@ -9,8 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from build import BASE, build, build_wifi
-from test_recovery import load
+from test_recovery import BASE, FRESH, load
 
 
 class WifiMessages(unittest.TestCase):
@@ -18,10 +17,10 @@ class WifiMessages(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.guardian = load("guardian", build(), root)
-        self.controller = load("controller", build_wifi(), root)
-        self.selector = load("selector", BASE.with_name("wifi_selection.py").read_text(), root)
-        self.decision = load("decision", BASE.with_name("wifi_decision.py").read_text(), root)
+        self.guardian = load(FRESH / "guardian.py")
+        self.controller = load(FRESH / "wifi_controller.py")
+        self.selector = load(BASE / "wifi_selection.py")
+        self.decision = load(BASE / "wifi_decision.py")
         self.controller.LOCK = root / "lock"
         self.controller.STATE = root / "state"
         self.controller.switch = lambda *a, **kw: self.fail("Unexpected Wi-Fi activation")

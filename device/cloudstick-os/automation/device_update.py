@@ -563,6 +563,7 @@ def activate(folder, offer, previous, target, scanner):
              'running': [unit for unit in BASELINE if active(unit)]}
     if offer.get('channel') == release.PRIVATE_CHANNEL:
         state['private_delivery'] = True
+        state['private_digest'] = offer['private_digest']
     if not idle(state['filen']):
         report('waiting')
         return

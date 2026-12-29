@@ -2,13 +2,14 @@
 """One explicitly authorized update from a local, signed bundle on standard input."""
 import fcntl
 import os
+import re
 import sys
 from pathlib import Path
 
 if __name__ == '__main__':
     if (os.getuid() or os.geteuid() or not sys.flags.isolated or not sys.flags.no_site
             or Path(__file__).resolve() != Path('/usr/lib/cloudstick-updater/private_install.py')
-            or len(sys.argv) != 2):
+            or (len(sys.argv) != 2 and sys.argv[1:] != ['--check', 'result'])):
         raise SystemExit(2)
     os.umask(0o077)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -52,7 +53,7 @@ def apply(blob, digest):
         except (*device.ERRORS, SystemExit):
             return 'recovery-disabled'
         try:
-            return device.apply_offer(state, offer, assets.__getitem__)
+            return device.apply_offer(state, dict(offer, private_digest=digest), assets.__getitem__)
         except device.ERRORS:
             # Still under the updater lock. Only the journal and hold tell us
             # whether recovery is pending. Never retry the package operation here.
@@ -66,8 +67,26 @@ def apply(blob, digest):
             return 'recovery-required'
 
 
+def completed_install():
+    """Read the last committed private transaction without advancing recovery."""
+    device.trusted(device.ROOT)
+    need(not device.ROOT.stat().st_mode & 0o077)
+    with (device.ROOT / 'lock').open('rb') as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        state = device.read_state()
+        need(state['phase'] in ('confirmed', 'recovered') and state['private_delivery'] is True
+             and not os.path.lexists(device.HOLD) and 'pending_report' not in state
+             and 'outcome' not in state and 'failures' not in state)
+        need(type(state['revision']) is int and 0 < state['revision'] < 2**53
+             and re.fullmatch('[0-9a-f]{64}', state['private_digest']))
+        return f"CLOUDSTICK CHECK {state['private_digest']} {state['revision']} {state['phase']}"
+
+
 def execute():
     try:
+        if sys.argv[1:] == ['--check', 'result']:
+            print(completed_install(), flush=True)
+            return 0
         result = apply(sys.stdin.buffer.read(bundle.MAXIMUM + 1), sys.argv[1])
     except device.ERRORS:
         result = 'unconfirmed'

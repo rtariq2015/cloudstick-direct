@@ -1,18 +1,18 @@
-"""Offline service and Wi-Fi decisions, including the emitted candidates."""
+"""Offline checks against the current installer payload."""
 import importlib.util
 import os
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from build import build, build_wifi
+INSTALLER = Path(__file__).resolve().parents[3] / "installer"
+PAYLOAD = Path("payload/opt/cloudstick-guardian")
+BASE = INSTALLER / PAYLOAD
+FRESH = INSTALLER / "guardian-r3" / PAYLOAD
 
 
-def load(name, source, folder):
-    path = folder / (name + ".py")
-    path.write_text(source)
-    spec = importlib.util.spec_from_file_location(name, path)
+def load(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -21,9 +21,8 @@ def load(name, source, folder):
 class Recovery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with tempfile.TemporaryDirectory() as tmp:
-            cls.g = load("guardian", build(), Path(tmp))
-            cls.w = load("wifi_controller", build_wifi(), Path(tmp))
+        cls.g = load(BASE / "guardian.py")
+        cls.w = load(BASE / "wifi_controller.py")
 
     def setUp(self):
         self.state = {"failures": 2}

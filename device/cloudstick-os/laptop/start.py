@@ -326,6 +326,7 @@ class Dashboard:
         self.install_update.pack(side='right', padx=(6, 0))
         self.send_update = ttk.Button(row, text='Send only', command=self.send_file)
         self.send_update.pack(side='right')
+        self.check_install = ttk.Button(row, text='Check install…', command=self.reconcile)
         self.review_transfer = ttk.Button(row, text='Review transfer…', command=self.check_transfer)
         self.review_task = ttk.Button(row, text='Review last task…', command=self.check_last_task)
         self.update_progress = ttk.Progressbar(pane, mode='indeterminate', length=120)
@@ -337,6 +338,33 @@ class Dashboard:
                                          fg=WARNING)
             return
         self.root.destroy()
+
+    def reconcile(self):
+        if self.busy or not self.fresh or self.tracking or self.check_install.instate(['disabled']):
+            return
+        try:
+            saved = link.read(self.target.with_name('last-delivery.json'))
+            question = (f"Check revision {saved['revision']}, file {saved['id']} on your paired Pi?\n\n"
+                        "Sign in through the terminal if asked. Link will only read the administrator’s "
+                        "update record. It will not send or install a file.")
+        except link.FAILURES:
+            self.enable()
+            return
+        if (not messagebox.askyesno('Check previous install', question, default='no', parent=self.root)
+                or not self.fresh or self.busy or self.tracking):
+            return
+        self.sending = True
+        self.selected_update = None
+
+        def checked(value):
+            self.sending = False
+            ok, text = value
+            self.clear('Check services again')
+            self.note.configure(text='Choose Check now for a fresh service report.')
+            self.update_status.configure(text=text, fg=MUTED if ok else WARNING)
+
+        self.transfer_task('Checking the signed file’s result. Sign in through the terminal if asked…',
+                           lambda: delivery.reconcile(self.target, self.profile, saved), checked)
 
     def check_transfer(self):
         if self.busy or not self.fresh or self.tracking:
@@ -454,8 +482,8 @@ class Dashboard:
                 # read here, never the transfer, approval or installation.
                 self.begin('Update verified. Checking services…')
                 self.root.after(2500, self.after_install)
-            elif install:
-                self.clear('Check update result', WARNING)
+            else:
+                self.clear('Check update result' if install else 'Check services again', WARNING)
                 self.note.configure(text='Choose Check now for a fresh service report.')
             self.update_status.configure(text=text, fg=GOOD if received else WARNING)
 
@@ -527,7 +555,11 @@ class Dashboard:
         ready = (self.fresh and not self.busy and not self.tracking and self.selected_update
                  and remote.STATUS in self.tools and not reason)
         self.send_update.configure(state='normal' if ready else 'disabled')
-        self.install_update.configure(state='normal' if ready else 'disabled')
+        terminal = delivery.install_session.available()
+        self.install_update.configure(state='normal' if ready and terminal else 'disabled')
+        checkable = hold in (delivery.protocol.RESULTS[tag] for tag in delivery.INSTALL_HOLDS)
+        if not terminal and (checkable or not reason):
+            reason = delivery.NO_TERMINAL
         if reason and not self.busy and reason not in self.update_status['text']:
             self.update_hold.configure(text=reason)
             self.update_hold.pack(anchor='w', pady=(5, 0))
@@ -535,13 +567,21 @@ class Dashboard:
             self.update_hold.configure(text=reason)
             self.update_hold.pack_forget()
         self.review_transfer.pack_forget()
-        if hold == delivery.REVIEW_TRANSFER and not self.busy:
+        self.check_install.pack_forget()
+        if checkable and not self.busy:
+            self.send_update.pack_forget()
+            self.install_update.pack_forget()
+            self.review_task.pack_forget()
+            self.check_install.configure(state='normal' if terminal and self.fresh and not self.tracking else 'disabled')
+            self.check_install.pack(side='right')
+        elif hold == delivery.REVIEW_TRANSFER and not self.busy:
             self.send_update.pack_forget()
             self.install_update.pack_forget()
             self.review_task.pack_forget()
             self.review_transfer.configure(state='normal' if self.fresh and not self.tracking else 'disabled')
             self.review_transfer.pack(side='right')
-        elif not hold and reason and self.fresh and self.last_task.status == 'unconfirmed' and not self.busy:
+        elif (not hold and reason and self.fresh and self.last_task
+              and self.last_task.status == 'unconfirmed' and not self.busy):
             self.send_update.pack_forget()
             self.install_update.pack_forget()
             self.review_task.pack(side='right')

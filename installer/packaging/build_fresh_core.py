@@ -12,7 +12,7 @@ import sd_install as sd
 
 BASE = ROOT / 'tests/fixtures/cloudstick-installer_0.6.0+candidate3_all.deb'
 PREFIX = 'usr/lib/cloudstick-installer/'
-VERSION = '0.6.0+candidate3.fresh13'
+VERSION = '0.6.0+candidate3.fresh14'
 
 
 def inventory(tree):

@@ -28,6 +28,10 @@ class InstallerOverlay(unittest.TestCase):
             saved.write_bytes(b"untouched")
 
             (target.parent / "manifest.json").touch()
-            with patch.object(overlay, "inputs", return_value={}), self.assertRaises(FileExistsError):
+            # Isolate destination handling from the historical pinned build.
+            with (patch.object(overlay.subprocess, "run"),
+                  patch.object(overlay, "inputs", return_value={"manifest.json": (b"other", 0o644)}),
+                  self.assertRaises(FileExistsError) as error):
                 overlay.build(root)
+            self.assertEqual(Path(error.exception.filename), target)
             self.assertEqual(saved.read_bytes(), b"untouched")

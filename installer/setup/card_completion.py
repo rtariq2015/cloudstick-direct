@@ -6,19 +6,24 @@ import stat
 from pathlib import Path
 
 
-FRESH_RUNTIME = '0.7.1~rc42.16~dev16'
-PREVIOUS_RUNTIME = '0.7.1~rc42.16~dev15'
-FRESH_CORE = '4dd7743292eb4494a697db2b6753a67d853eb08d4c45f25050b7d683c79ba4f8'
+FRESH_RUNTIME = '0.7.1~rc42.16~dev17'
+PREVIOUS_RUNTIME = '0.7.1~rc42.16~dev16'
+LEGACY_RUNTIME = '0.7.1~rc42.16~dev15'
+FRESH_CORE = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
+PREVIOUS_CORE = '4dd7743292eb4494a697db2b6753a67d853eb08d4c45f25050b7d683c79ba4f8'
 BRIDGE_RUNTIME = '0.7.1~rc42.16~dev10'
 BRIDGE_CORE = 'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca'
 
 
 def matching_card(version, core):
     """An older updater may have replaced just the two packages."""
-    if version not in (BRIDGE_RUNTIME, PREVIOUS_RUNTIME, FRESH_RUNTIME):
-        return core != FRESH_CORE
+    if version not in (BRIDGE_RUNTIME, LEGACY_RUNTIME, PREVIOUS_RUNTIME, FRESH_RUNTIME):
+        return core not in (PREVIOUS_CORE, FRESH_CORE)
     # Upgrading the apps keeps the identity of the original commissioned core.
-    if core != BRIDGE_CORE and not (version in (PREVIOUS_RUNTIME, FRESH_RUNTIME) and core == FRESH_CORE):
+    if core != BRIDGE_CORE and not (
+        (version == FRESH_RUNTIME and core == FRESH_CORE)
+        or (version in (LEGACY_RUNTIME, PREVIOUS_RUNTIME) and core == PREVIOUS_CORE)
+    ):
         return False
     path = Path('/usr/share/cloudstick-card/manager.manifest.json')
     for parent in path.parents:
@@ -54,7 +59,7 @@ def installation_receipt(version):
         if (type(value) is not dict or set(value) != {'schema','state','core_sha256','account_runtime_version','functional_tests'}
                 or type(value['schema']) is not int or value['schema'] != 1 or value['state'] != 'LOCAL_COMMISSIONED'
                 or value['core_sha256'] not in (
-                    FRESH_CORE,
+                    FRESH_CORE, PREVIOUS_CORE,
                     'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca',
                     '1ff71dcd55396be43ec48f9fb9173f938b484a13903649878ea7dddcd9d0d511',
                     '3b2f703c798b8e4f3dd25728b0f14f75a6b462e21e3505040fa3ac93f7af5f06',
@@ -64,7 +69,7 @@ def installation_receipt(version):
                     'cc2dd652efc6b19125027bbf8ffcb8e83d1b188ddcf0d3359d419988c228e791',
                     '9f3750f76ca40b69ffe83ca35d963eda1246f34da7c9ac063d1ee29df7c3d86b')
                 or not matching_card(version, value['core_sha256'])
-                or (version not in ('0.7.1~rc42.15', BRIDGE_RUNTIME, PREVIOUS_RUNTIME, FRESH_RUNTIME) and value['core_sha256'] == BRIDGE_CORE)
+                or (version not in ('0.7.1~rc42.15', BRIDGE_RUNTIME, LEGACY_RUNTIME, PREVIOUS_RUNTIME, FRESH_RUNTIME) and value['core_sha256'] == BRIDGE_CORE)
                 or (version not in ('0.7.1~rc42.14', '0.7.1~rc42.15') and value['core_sha256'] == '1ff71dcd55396be43ec48f9fb9173f938b484a13903649878ea7dddcd9d0d511')
                 or (version in ('0.7.1~rc42.14', '0.7.1~rc42.15') and value['core_sha256'] not in (
                     'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca',

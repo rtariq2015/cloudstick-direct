@@ -992,6 +992,7 @@ class Companion(unittest.TestCase):
 
     def supervised_case(self):
         selected, hosts, send = self.delivery_case()
+        self.enterContext(patch.object(start.delivery.install_session, 'available', return_value=True))
         terminal = self.enterContext(patch.object(start.delivery.install_session, 'terminal'))
         session = terminal.return_value.__enter__.return_value
         session.transfer.return_value = send.return_value
@@ -1000,6 +1001,96 @@ class Companion(unittest.TestCase):
 
     def run_install(self, selected):
         return start.delivery.install(self.target, self.profile, selected, reviewed=None, progress=lambda _: None)
+
+    def test_missing_terminal_only_blocks_supervised_actions_and_send_clears_services(self):
+        selected, _, send = self.delivery_case()
+        view = self.view()
+        view.selected_update = selected
+        with (patch.object(start.delivery.install_session, 'TERMINAL', '/absent/terminal'),
+              patch.object(start.messagebox, 'askyesno', return_value=True) as consent,
+              patch.object(start.link, 'background', side_effect=lambda root, work, done, fail: done(work()))):
+            view.checked(self.read())
+            self.assertTrue(view.install_update.instate(['disabled']))
+            self.assertIn('x-terminal-emulator', view.update_hold['text'])
+            view.install_update.invoke()
+            consent.assert_not_called()
+            self.assertFalse(self.run_install(selected)[0])
+            self.assertFalse(view.send_update.instate(['disabled']))
+            self.assertEqual(view.rows['Guardian schedule']['text'], 'Scheduled')
+            view.send_update.invoke()
+            send.assert_called_once()
+            self.assertFalse(view.fresh)
+            self.assertTrue(all(item['text'] == '—' for item in view.rows.values()))
+            self.assertIn('File received', view.update_status['text'])
+
+    def test_install_check_is_explicit_paired_and_never_replays(self):
+        selected, _, terminal, session = self.supervised_case()
+        session.install.return_value = 'recovery-required'
+        self.assertFalse(self.run_install(selected)[0])
+        view = self.view()
+        view.checked(self.read())
+        session.check.return_value = 'recovered'
+        with (patch.object(start.messagebox, 'askyesno', return_value=False) as consent,
+              patch.object(start.link, 'background', side_effect=lambda root, work, done, fail: done(work()))):
+            view.check_install.invoke()
+            session.check.assert_not_called()
+            self.assertEqual(consent.call_args.kwargs['default'], 'no')
+            consent.return_value = True
+            view.check_install.invoke()
+        session.check.assert_called_once()
+        self.assertEqual(terminal.call_args.kwargs, {'revision': selected[1]})
+        self.assertEqual(terminal.call_args.args[-1], selected[2])
+        self.assertIn('restored', view.update_status['text'])
+        self.assertFalse(start.delivery.install_hold(self.target))
+        self.assertFalse(view.fresh)
+        self.assertIsNone(view.selected_update)
+        session.install.assert_called_once()
+        session.transfer.assert_called_once()
+
+    def test_install_check_keeps_hold_on_uncertainty_or_changed_identity(self):
+        selected, hosts, terminal, session = self.supervised_case()
+        session.install.side_effect = ConnectionError
+        self.assertFalse(self.run_install(selected)[0])
+        path = self.target.with_name('last-delivery.json')
+        saved = start.link.read(path)
+        check = start.delivery.reconcile
+        for tag in ('unconfirmed', 'current', 'waiting', 'busy', 'recovery-required', 'replay'):
+            session.check.return_value = tag
+            self.assertFalse(check(self.target, self.profile, saved)[0])
+            self.assertEqual(start.link.read(path), saved)
+        checks = terminal.call_count
+        for bad in (dict(saved, revision=True), dict(saved, digest=saved['id']), dict(saved, id='f'*16)):
+            start.link.save(path, bad)
+            self.assertFalse(check(self.target, self.profile, bad)[0])
+            self.assertEqual(start.delivery.install_hold(self.target), start.delivery.INVALID_RECEIPT)
+        start.link.save(path, saved)
+        host = hosts.return_value
+        hosts.return_value = host.replace(b'A'*68, b'B'*68)
+        self.assertFalse(check(self.target, self.profile, saved)[0])
+        self.assertEqual(terminal.call_count, checks)
+        hosts.return_value = host
+        session.check.side_effect = lambda: start.link.save(self.target, self.profile) or 'confirmed'
+        self.assertFalse(check(self.target, self.profile, saved)[0])
+        self.assertEqual(start.link.read(path), saved)
+        session.install.assert_called_once()
+        session.transfer.assert_called_once()
+
+    def test_check_protocol_requires_full_digest_revision_and_final_result(self):
+        session = start.delivery.install_session
+        digest = 'a'*64
+        with patch.object(session.subprocess, 'Popen') as popen:
+            proc = popen.return_value.__enter__.return_value
+            proc.wait.return_value = 0
+            for identity, tag in ((digest + ' 17', 'confirmed'), (digest + ' 17', 'recovered'),
+                                  (digest + ' 18', 'confirmed'), (digest[:16] + 'b'*48 + ' 17', 'recovered'),
+                                  (digest + ' 17', 'current')):
+                proc.stdout = io.BytesIO(f'CLOUDSTICK CHECK {identity} {tag}\r\n'.encode())
+                expected = tag if identity == digest + ' 17' and tag != 'current' else 'unconfirmed'
+                self.assertEqual(session.administer('ctl', self.profile['ip'], digest, 17), expected)
+                self.assertTrue(popen.call_args.args[0][-1].endswith('private_install.py --check result'))
+            proc.stdout = io.BytesIO(f'CLOUDSTICK CHECK {digest} 17 recovered\r\n'.encode())
+            proc.wait.return_value = 1
+            self.assertEqual(session.administer('ctl', self.profile['ip'], digest, 17), 'unconfirmed')
 
     def test_install_requires_separate_consent_and_fresh_status(self):
         selected, _, terminal, session = self.supervised_case()
@@ -1013,7 +1104,7 @@ class Companion(unittest.TestCase):
               patch.object(start.link, 'background') as worker):
             view.install_update.invoke()
             self.assertEqual(confirm.call_args.kwargs['default'], 'no')
-            for item in ('42.16 dev16', self.profile['ip'], selected[2][:16], 'revision 17', 'SSH'):
+            for item in ('42.16 dev17', self.profile['ip'], selected[2][:16], 'revision 17', 'SSH'):
                 self.assertIn(item, confirm.call_args.args[1])
             worker.assert_not_called()
             confirm.return_value = True

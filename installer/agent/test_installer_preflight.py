@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from installation_plan import InstallationPlan, PlanStore
+from product_release import CORE
 from operation_store import OperationStore
 from installer_preflight import preflight
 from release_auth import canonical, NAMESPACE, ReleaseRejected
@@ -19,8 +21,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "manager"))
 from package_receiver import receive
 
-PACKAGE = Path(sys.argv.pop(1)).resolve()
-COMMIT = "7efe6bc1d834b7b113e8525fa308a156b9594c92"
+# Discovery exercises the original pinned core. For the release helper use
+# CLOUDSTICK_TEST_INSTALLER or supply its path when running this file directly.
+PACKAGE = Path(os.environ.get("CLOUDSTICK_TEST_INSTALLER", ROOT.parent / "tests/fixtures" / CORE["filename"]))
+
+
+def fixture(package):
+    if package.name == CORE["filename"]:
+        manifest = CORE.copy()
+    else:
+        version = json.loads((ROOT / "product.json").read_text())["debian_version"]
+        name = f"cloudstick-installer_{version}_all.deb"
+        inventory = (ROOT.parent / "release/SHA256SUMS").read_text().splitlines()
+        hashes = [entry.split()[0] for entry in inventory if entry.endswith("  " + name)]
+        if package.name != name or len(hashes) != 1:
+            raise ValueError("Expected the checksummed release helper or original core")
+        # The synthetic test signature makes no release provenance claim.
+        manifest = dict(schema=1, product="cloudstick-installer", version=version,
+                        architecture="all", filename=name, source_commit="0" * 40,
+                        sha256=hashes[0], size=package.stat().st_size)
+    content = package.read_bytes()
+    if len(content) != manifest["size"] or hashlib.sha256(content).hexdigest() != manifest["sha256"]:
+        raise ValueError("Installer fixture differs from the pinned package")
+    return manifest, content
 
 
 class Integration(unittest.TestCase):
@@ -28,14 +51,8 @@ class Integration(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        content = PACKAGE.read_bytes()
-        sha = hashlib.sha256(content).hexdigest()
-        self.data = {
-            "schema": 1, "product": "cloudstick-installer",
-            "version": "0.5.0~dev1", "architecture": "all",
-            "filename": PACKAGE.name, "source_commit": COMMIT,
-            "sha256": sha, "size": len(content),
-        }
+        self.data, content = fixture(PACKAGE)
+        sha = self.data["sha256"]
         receive(self.root / "incoming", io.BytesIO(content), sha, len(content))
         self.received = self.root / "incoming" / (sha + ".deb")
         self.store = OperationStore(self.root / "operations")
@@ -56,8 +73,8 @@ class Integration(unittest.TestCase):
     def call(self, **changes):
         args = dict(store=self.store, operation_id=self.op,
                     received=self.received, raw=self.raw, signature=self.sig,
-                    trusted_public_key=self.key, expected_version="0.5.0~dev1",
-                    expected_commit=COMMIT)
+                    trusted_public_key=self.key, expected_version=self.data["version"],
+                    expected_commit=self.data["source_commit"])
         args.update(changes)
         return preflight(**args)
 
@@ -125,7 +142,7 @@ class Integration(unittest.TestCase):
             self.op, approval, signature, owner, self.key, fingerprint)
         result = InstallHandoff(self.store).claim(
             self.op, approval, signature, owner, self.key, fingerprint,
-            self.received, self.raw, self.sig, "0.5.0~dev1", COMMIT)
+            self.received, self.raw, self.sig, self.data["version"], self.data["source_commit"])
         self.assertEqual(result["status"], "HOST_NOT_READY")
         self.assertFalse(result["handoff_claimed"])
         self.assertFalse(result["installation_authorized"])
@@ -137,7 +154,7 @@ class Integration(unittest.TestCase):
         from background_worker import BackgroundPreflight
         worker = BackgroundPreflight(self.store)
         worker.submit(self.op, self.received, self.raw, self.sig,
-                      self.key, "0.5.0~dev1", COMMIT)
+                      self.key, self.data["version"], self.data["source_commit"])
         # A separate launcher exits immediately after spawning the worker.
         code = (
             "import sys;sys.path.insert(0,sys.argv[1]);"
@@ -163,4 +180,8 @@ class Integration(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    args = sys.argv[1:]
+    if args and args[0].endswith(".deb"):
+        PACKAGE = Path(args[0])
+        args = args[1:]
+    unittest.main(argv=[sys.argv[0], *args], verbosity=2)

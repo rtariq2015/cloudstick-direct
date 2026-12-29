@@ -43,7 +43,19 @@ def install_command(digest):
     return shlex.join(['/usr/bin/python3', '-ISB', '-c', REVIEW, digest])
 
 
-def result(line, code, digest):
+# Older updaters treat their sole argument as a file digest. Give them
+# an extra argument so they exit at the argv guard before reading stdin.
+CHECK = shlex.join(['/usr/bin/sudo', '-k', '-p', 'CloudStick administrator password: ', '--',
+                    '/usr/bin/python3', '-ISB', '/usr/lib/cloudstick-updater/private_install.py',
+                    '--check', 'result'])
+
+
+def result(line, code, digest, revision=None):
+    if revision is not None:
+        for tag in ('confirmed', 'recovered'):
+            if code == 0 and line == f'CLOUDSTICK CHECK {digest} {revision} {tag}'.encode():
+                return tag
+        return 'unconfirmed'
     for tag in RESULTS:
         if line == f'CLOUDSTICK {digest} {tag}'.encode() and code == (0 if tag in SUCCESS else 1):
             return tag

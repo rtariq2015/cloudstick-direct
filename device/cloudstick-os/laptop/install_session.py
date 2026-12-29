@@ -67,10 +67,15 @@ def connected(master, control, ip, peer):
     return False
 
 
-def administer(control, ip, digest):
+def available():
+    return os.path.isfile(TERMINAL) and os.access(TERMINAL, os.X_OK)
+
+
+def administer(control, ip, digest, revision=None):
     """Relay only the fixed prompt and one exact, digest-bound result to Link."""
     args = channel(control, ip)
-    command = [*args[:-1], '-tt', args[-1], protocol.install_command(digest)]
+    operation = protocol.CHECK if revision is not None else protocol.install_command(digest)
+    command = [*args[:-1], '-tt', args[-1], operation]
     # Never time out or retransmit an installation. SSH itself detects a lost peer.
     with subprocess.Popen(command, env=environment(), stdout=subprocess.PIPE) as proc:
         line = b''
@@ -92,7 +97,7 @@ def administer(control, ip, digest):
                 line = (line + byte)[-256:]
                 if line.endswith(b'CloudStick administrator password: '):
                     print('Pi administrator password (typing is hidden): ', end='', flush=True)
-        return protocol.result(None if line else response, proc.wait(), digest)
+        return protocol.result(None if line else response, proc.wait(), digest, revision)
 
 
 def runtime():
@@ -116,22 +121,30 @@ def supervise(path):
         peer.settimeout(150)
         peer.connect(str(path))
         check_peer(peer)
-        ip, alias, digest = peer.recv(256).decode('ascii').split()
+        ip, alias, digest, action = peer.recv(256).decode('ascii').split()
         protocol.install_command(digest)
+        revision = None if action == 'install' else int(action)
+        if revision is not None and not 0 < revision < 2**53:
+            raise ValueError
         control = str(path.parent / 'ssh')
         cmd = connection(control, ip, alias)
-        print(f'CloudStick Link  |  {ip}  |  Update {digest[:16]}\n'
+        label = 'Check result' if revision else 'Update'
+        print(f'CloudStick Link  |  {ip}  |  {label} {digest[:16]}\n'
               'Sign in to your Pi here if prompted. Typing stays hidden.\n'
-              'Keep this window open until the update finishes.', flush=True)
+              'Keep this window open until Link finishes.', flush=True)
         with subprocess.Popen(cmd, env=environment(), stdout=subprocess.DEVNULL) as master:
             try:
                 if not connected(master, control, ip, peer):
                     return
                 peer.sendall(b'ready')
-                if peer.recv(100) != b'install ' + digest.encode() or master.poll() is not None:
+                expected = b'check ' if revision else b'install '
+                if peer.recv(100) != expected + digest.encode() or master.poll() is not None:
                     return
-                print('File verified. Approve the update if prompted. Leave power connected.', flush=True)
-                tag = administer(control, ip, digest)
+                if revision:
+                    print('Reading update history only. No installation.', flush=True)
+                else:
+                    print('File verified. Approve the update if prompted. Leave power connected.', flush=True)
+                tag = administer(control, ip, digest, revision)
                 peer.sendall(tag.encode('ascii'))
             finally:
                 if master.poll() is None:
@@ -150,14 +163,20 @@ class Session:
                               env=environment(), check=False, timeout=100)
 
     def install(self):
+        return self._request(b'install ')
+
+    def check(self):
+        return self._request(b'check ')
+
+    def _request(self, action):
         self.peer.settimeout(None)
-        self.peer.sendall(b'install ' + self.digest.encode())
+        self.peer.sendall(action + self.digest.encode())
         tag = self.peer.recv(64).decode('ascii')
         return tag if tag in protocol.RESULTS else 'unconfirmed'
 
 
 @contextmanager
-def terminal(ip, alias, digest):
+def terminal(ip, alias, digest, *, revision=None):
     # A short, per-operation private directory fits the Unix socket name limit.
     with tempfile.TemporaryDirectory(prefix='link-', dir=runtime()) as directory:
         path = Path(directory) / 'link'
@@ -174,7 +193,8 @@ def terminal(ip, alias, digest):
         with peer:
             check_peer(peer)
             peer.settimeout(135)
-            peer.sendall(f'{ip} {alias} {digest}'.encode('ascii'))
+            action = 'install' if revision is None else str(revision)
+            peer.sendall(f'{ip} {alias} {digest} {action}'.encode('ascii'))
             if peer.recv(32) != b'ready':
                 raise ConnectionError
             yield Session(peer, str(path.parent / 'ssh'), ip, digest)

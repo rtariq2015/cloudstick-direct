@@ -399,11 +399,11 @@ FRESH_RELEASE = {
     "schema": 1,
     "product": "cloudstick-installer",
     "architecture": "all",
-    "version": "0.6.0+candidate3.fresh13",
-    "filename": "cloudstick-installer_0.6.0+candidate3.fresh13_all.deb",
-    "source_commit": "000a42cdd1992354bc17581463651e62baddfe4d",
-    "size": 351688,
-    "sha256": "4dd7743292eb4494a697db2b6753a67d853eb08d4c45f25050b7d683c79ba4f8"
+    "version": "0.6.0+candidate3.fresh14",
+    "filename": "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb",
+    "source_commit": "3b5b7d37a1fb2499975ad4b89578fd3e30a5ecdb",
+    "size": 352212,
+    "sha256": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17"
 }
 FRESH_HASHES = {
     "payload/opt/cloudstick-maintenance/server.py": "58a3ff95e68db2cce0fec9fd7f7a59e43a3c6aafbf92aa242341f7c573a33c88",
@@ -413,10 +413,10 @@ FRESH_HASHES = {
     "payload/etc/systemd/system/cloudstick-backup-status.service": "570d42fbbb8b2f5b6739aa4ef6ad2d361a11dda481245dffa20773152fa17604",
     "setup/filen_destination.py": "c7238092f83d0ce2b89ce9c8fa96cce0acb339d826c68b66290742c2440a5b64",
     "setup/filen_service.py": "cb264d0f35324b9814d34697e4e5709af822e5e83cc9889771b44c837d85ae3d",
-    "manifest.json": "4ba8bd0b9669ef01b8daa25f7cbf166268c1d2ad6d9bf1782acc9f1d3042f6c8",
+    "manifest.json": "c2e3c4829e7c2e16cd523cc9b9ed24f648f5797f38b7748ea066ee90f49d23d1",
     "payload/etc/systemd/system/cloudstick-direct-ui.service": "82c37f13d3db29fbe28d49deed4170dd9197c7c982ae4f53d0d00f6b771f0e28",
-    "payload/home/pi/cloudstick-direct-v2/server.py": "5f6e927c71b200fcb74ef4c6e10dc0c23d6e3a0f837e8121ff6f26780200af87",
-    "payload/opt/cloudstick-guardian/guardian.py": "715f73c54a99ea8986d8168d3d751e7681a9e8cf0a82855a20c12be0d2c7eef3",
+    "payload/home/pi/cloudstick-direct-v2/server.py": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b",
+    "payload/opt/cloudstick-guardian/guardian.py": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
     "payload/opt/cloudstick-guardian/wifi_controller.py": "ac5244b2f1aaa0d298424db8edb55da532301a0193d579965284fb2d59f1d2a2",
     "payload/opt/cloudstick-guardian/wifi_selection.py": "53568d4143c6d3f24875b2a7a899adcd2f38d3e05ddf035f9e9cc7c0378192e4",
     "payload/opt/cloudstick-storage/restore-release-v1/restore_candidate.py": "23c09fe43fc4f0b6cdaeedb8facc683fda12b8167d03b3a8fc712a0d6e6099fe",
@@ -436,7 +436,7 @@ RADIO_HASHES = {
     "payload/etc/systemd/system/cloudstick-radio.service": "7b3963e607b111aff8327b4f373d6306e69fed178e4ab34b5b8af05ecf8839e8",
     "payload/etc/systemd/system/cloudstick-radio.timer": "30ff34a522a9d3890cbf1d5c5769993a5921c915323d57c1e1a7537795dbd601",
     "payload/etc/systemd/system/cloudstick-sd-finalize.service.d/90-radio.conf": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59",
-    "payload/opt/cloudstick-guardian/guardian.py": "715f73c54a99ea8986d8168d3d751e7681a9e8cf0a82855a20c12be0d2c7eef3",
+    "payload/opt/cloudstick-guardian/guardian.py": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
     "payload/opt/cloudstick-storage/CloudStick_Storage_Stage04.py": "a50e51f0b9384c49c51e7b32c044a75dcafab00f1cc5357bfbe8a376af6d54b6",
     "payload/opt/cloudstick-storage/CloudStick_Storage_Stage07.py": "21bf1c77b078e2ba50958b3f5481b6e70ae9887ebbd8d7141b093f9b6889a8b7",
     "payload/opt/cloudstick-storage/CloudStick_Storage_Stage09.py": "e96ec08ca36af82c99caa0bb4c156fb8df851d6b6229366b6b08514a5d8e63ff",
@@ -447,7 +447,7 @@ RADIO_HASHES = {
     "payload/etc/systemd/system/packagekit.service.d/90-radio.conf": "b671b0ad72c67f2a19bfdbe99a872255c3b53bf18b05e7d2ee58a02e1584ba59",
     "payload/opt/cloudstick-guardian/radio_recovery.py": "d867cf61186f9c953ff38c9be835ca11ed045325a879fb422e6efa2c3f6abef0",
     "payload/opt/cloudstick-guardian/wifi_controller.py": "af2ebe9fc04878dd22443a3bfe58fb740da9865b158364a698e99cf571971f6d",
-    "manifest.json": "d2026246ab8400f39db8a992bf03274276ae84a2b7b028418c565b361a096d9b"
+    "manifest.json": "b78881e593de37ea08af3fd04c9efdf5b23e4c2f55fd89a51e55ecef6c510239"
 }
 FRESH_HASHES.update(RADIO_HASHES)
 

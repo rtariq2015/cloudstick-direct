@@ -70,7 +70,7 @@ def prepare(data):
         request = {"target": target, "release": core, "artifact": str(KIT / core["filename"]),
                        "first_boot_completion": True, "settings": settings(data, core),
                        "credential_hashes": sd.validate_hashes(data["credentials"]),
-                       "helper": {"release": helper, "artifact": str(KIT / "cloudstick-installer_0.7.1~rc42.16~dev16_all.deb")}}
+                       "helper": {"release": helper, "artifact": str(KIT / "cloudstick-installer_0.7.1~rc42.16~dev17_all.deb")}}
         plan = sd.make_plan(request, product, root, boot)["plan"]
         recheck()
         result = sd.apply_transaction(plan, product, root, boot)

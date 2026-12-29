@@ -8,8 +8,8 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
 FILES = {
-    "cloudstick-installer_0.6.0+candidate3.fresh13_all.deb": "4dd7743292eb4494a697db2b6753a67d853eb08d4c45f25050b7d683c79ba4f8",
-    "cloudstick-installer_0.7.1~rc42.16~dev16_all.deb": "99c26640ed61217e35b7ffdf85e373d203ac0d67949c66b08725de2551440d88"
+    "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17",
+    "cloudstick-installer_0.7.1~rc42.16~dev17_all.deb": "3e17b080a15782d5f8f1f6c36c2e8531a994cf8f445371ab02a954ff1109fd97"
 }
 
 
@@ -27,7 +27,7 @@ def build():
         if hashlib.sha256(src.read_bytes()).hexdigest() != expected:
             raise ValueError("Wrong release file")
         shutil.copyfile(src, tree / name)
-        if "~rc42.16~dev16_" in name:
+        if "~rc42.16~dev17_" in name:
             subprocess.run(["/usr/bin/dpkg-deb", "-x", src, "inventory"], check=True)
             shutil.move("inventory/usr/lib/cloudstick-installer", tree / "product")
             identity = json.loads((tree / "product/setup/sd-admission.json").read_bytes())["identity"]
