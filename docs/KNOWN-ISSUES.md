@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
+
+[Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16. No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs. Three older out-of-scope test failures documented in the earlier refresh check were not rerun.
+
 ## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
 
 [Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

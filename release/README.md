@@ -1,22 +1,24 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev15** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. There is no release signature, bootable card or approved installation here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
+**Local test set · 42.16 dev16** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. The lab signature is for the virtual Pi only. There is no production signature, bootable card or approved download here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
 
 ## One set of inputs
 
 | Component | Build | Role |
 | --- | --- | --- |
-| Pi desktop and first setup | dev15, arm64 | Setup, Home, accounts and card workflow |
-| Installer helper | dev15, all | Setup, maintenance and service logic |
+| Pi desktop and first setup | dev16, arm64 | Setup, Home, accounts and card workflow |
+| Installer helper | dev16, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh13, all | Internal input for a new device |
-| Pi updater | dev15.1, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev15, all | Linux laptop app with Install on Pi and the matching version check |
+| Pi updater | dev16, arm64 | Signed update checks and recovery |
+| CloudStick Link | dev16, all | Linux laptop app with Install on Pi and the matching version check |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
-## Keep the dev16 test apps separate
+## Which update fits?
 
-The [automatic refresh changes](../docs/UPDATING.md#automatic-refresh-in-the-dev16-test-build) are for testing only. The five-file recipe below checks the exact dev15 software. Use a clean checkout of `f967e9abe971c4be87687734e03faff1242a8415` for that recipe. The development branch now builds different Pi and laptop apps, so the dev15 checksums will reject them. Keep the original recovery files and verification checks intact.
+This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
+
+Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The [automatic refresh guide](../docs/UPDATING.md#automatic-refresh-in-the-dev16-test-build) explains the one-time switch to the new connection software.
 
 ## Rebuild for verification
 
@@ -29,9 +31,23 @@ python3 -IB tools/build_candidate.py ../cloudstick-verify
 
 The [builder](../tools/build_candidate.py) requires matching package identities, first-boot pins, a fixed set of filenames and exact hashes. The [compatibility check](../tools/verify_update_kit.py) then compares both update readers, the two new package identities, the card files and the USB monitor. The builder only makes the output directory of packages available after those checks pass. Changing source requires deliberately reviewing and regenerating the affected pins. Never overwrite the expected hashes to hide a mismatch. The old Manager publisher rejects this local product identity.
 
-## Local upgrade and fresh installation checks
+## dev16 signed upgrade and rollback
 
-The tested source is `f967e9abe971c4be87687734e03faff1242a8415`. A clean rebuild matched all five checksums. Older dev15 lab outputs can have different contents under similar filenames. Use the full [manifest](SHA256SUMS) to identify this set. These are offline tests with disposable files and a test publisher. There is no production signature.
+The tested source is `3e2d2221d53fc10f842d2dbd1636ccec1e839815`. Two builds matched all five checksums. An isolated ARM64 virtual Pi started with the dev15 apps and a simulated completed upgrade record. Its updater changed from dev15.1 to dev16 without changing that record.
+
+| Test | Result |
+| --- | --- |
+| Before installation | The receiver refused a truncated transfer. The installer refused altered data and waited when it could not confirm a safe USB disconnect. |
+| Forced failure | After both apps and the card files changed, a deliberate error triggered automatic recovery. The 576 package files, 254 card files, setup record and USB monitor matched dev15 again. The updater stayed at dev16. |
+| Successful upgrade | A higher signed revision installed dev16 on the same virtual card. The previous recovery copy remained intact. The Pi refused to repeat both processed revisions. |
+| New boot | Both queued test versions, nested files, simulated drive, partition identities and paused pairing survived. The backup worker reported ready. |
+| Laptop | Packaged Link and the updater verified the same signed file and all four payloads. They rejected an edited revision, changed payload, truncated file, extra data and expiry. The older Link refused the new file. |
+
+The test used a temporary signing key in a guest with no network adapter. It simulated terminal approval, USB state and external services. It did not test a live login, real uploads, an active desktop session or a fresh dev16 installation.
+
+## Historical dev15 upgrade and fresh installation checks
+
+The tested source is `f967e9abe971c4be87687734e03faff1242a8415`. A clean rebuild matched all five checksums. Older dev15 lab outputs can have different contents under similar filenames. Use the manifest from that commit to identify this older set. These are offline tests with disposable files and a test publisher. There is no production signature.
 
 | Test | What the virtual Pi demonstrated |
 | --- | --- |

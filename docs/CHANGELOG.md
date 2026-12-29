@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
+
+[Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+On the same virtual card, a forced failure restored dev15 automatically. A newer signed revision installed dev16 and passed a cold boot. The temporary signature is for the lab only. Matched all five build checksums twice. Verified the dev15 recovery packages, both pending versions, original setup record, partition identity, previous recovery copy and paused pairing. Tested both signed file readers. All 489 focused tests, 23 shell checks and 16 property and tooling tests passed. One optional ShellCheck control was skipped initially and passed in the full rerun. The first diagnostics run exposed a missing version constant in a test fixture. The corrected fixture left both builds identical.
+
 ## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
 
 [Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

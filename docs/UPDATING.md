@@ -4,7 +4,9 @@
 
 **Keep your SD card in place.** An in-place update replaces supported software on the existing card. Writing a fresh card is a separate process. Never use Raspberry Pi Imager for a routine app update.
 
-**Wait for a signed release before using this on a real Pi.** The screen below uses sample data. This test covers upgrading 42.16 dev10 to dev15 on a Pi originally set up with 42.15. It needs **CloudStick Link dev15** on the laptop and **Pi updater dev15.1** on the Pi first. Older tools will refuse the new file.
+**The dev16 file is for the virtual Pi only.** Wait for a release signed for your own Pi. Keep your current settings and verification key. The sample screen below illustrates the steps.
+
+The tested upgrade starts with the dev15 apps on the original 42.15 installation. It needs **CloudStick Link dev16** on the laptop and **Pi updater dev16** on the Pi. Those two tools are installed separately. A card set up from scratch with dev15 may have a different base.
 
 If installation fails, CloudStick can restore the previous Pi apps. Keep the recovery files. If you see **Recovery required**, stop and check the Pi before trying another update.
 
@@ -31,7 +33,7 @@ If installation fails, CloudStick can restore the previous Pi apps. Keep the rec
 1. On the laptop open **CloudStick Link → Check now**. Confirm the intended Pi. If a previous update still needs attention, resolve that first.
 2. Open **Private update → Choose file…** and select the approved **CloudStick.csupdate**. Check the version, revision and file ID against its release instructions. If the signature check fails, stop.
 3. Choose **Install on Pi**. Review the address and version. Confirm on the laptop. Type the Pi password only at the sign-in or administrator prompts in the laptop terminal. Hidden typing is normal. Leave both windows open. Backup and USB services may pause during installation.
-4. Wait for **Update verified**. Reopen Home and choose **Check now** on the laptop. Check the expected version, Guardian's latest result and backup status. Test a sample file before putting the drive back into normal use.
+4. Wait for **Update verified**. Reopen Home. Link asks for an updated report automatically. If the Pi was still reconnecting, use **Check now** after it comes back. Check the expected version, Guardian's latest result and backup status. Test a sample file before putting the drive back into normal use.
 
 Prefer to finish at the Pi? **Send only** needs a saved login key. It puts the file in the Pi's inbox. Open **Raspberry menu → System Tools → CloudStick – Review update** there. Verify the file ID, version and revision, then choose **Install on this Pi** once.
 

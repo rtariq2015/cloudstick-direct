@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
+
+[Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Before deployment, verify the intended installation and agree on the production signing and recovery plan for the matching Link, updater and app package. Keep the lab key separate. No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs.
+
+Suggested request — Check which dev16 update files and approvals a physical Pi would need. Keep the devices unchanged.
+
 ## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
 
 [Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T00:01:31Z",
+  "updated_at": "2026-12-29T00:25:51Z",
   "development": {
-    "milestone": "CloudStick 42.16 dev16 automatic Link refresh",
-    "overall_status": "The virtual Pi reproduced the missing Guardian report. After the update finished and the active session closed, Link showed Passed with the original pairing. The fix is in local test builds only.",
+    "milestone": "CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback",
+    "overall_status": "On the same virtual card, a forced failure restored dev15 automatically. A newer signed revision installed dev16 and passed a cold boot. The temporary signature is for the lab only.",
     "source_version": {
-      "git_sha": "dfb41b08d8214c3b5a935782e82bd55808fc89fc",
+      "git_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
       "sha_semantics": "Local source tested before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Development only. The separate dev15 build inventory and the installed software remain unchanged.",
-      "latest_application_commit": "dfb41b08d8214c3b5a935782e82bd55808fc89fc"
+      "deployed_equivalence": "Virtual Pi results only. No change to the working installation.",
+      "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
     },
     "pull_requests": [
       {
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Local refresh checks complete."
+      "Virtual Pi qualification complete."
     ],
     "completed_work": [
-      "The Pi reloads its private connection after a completed update or rollback when idle. Link clears old readings and asks for a new report after a verified install. If the port briefly refuses the connection, only the status read can repeat once."
+      "Matched all five build checksums twice. Verified the dev15 recovery packages, both pending versions, original setup record, partition identity, previous recovery copy and paused pairing. Tested both signed file readers."
     ],
     "component_status": [
       {
@@ -111,8 +111,7 @@
       }
     ],
     "remaining_work": [
-      "The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.",
-      "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved."
+      "Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16."
     ],
     "new_audit_findings": [
       {
@@ -155,24 +154,45 @@
         "skipped": 0
       },
       {
-        "scope": "Packaged Link under Xvfb",
+        "scope": "Packaged laptop Link",
         "passed": 70,
         "total": 70,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Existing updater suite",
+        "scope": "Updater and recovery",
         "passed": 104,
         "total": 104,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Separate legacy checks, 3 previously failing methods",
-        "passed": 13,
+        "scope": "Setup, diagnostics and accounts",
+        "passed": 147,
+        "total": 147,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Card and website",
+        "passed": 21,
+        "total": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "bats",
+        "passed": 23,
+        "total": 23,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "properties and native controls",
+        "passed": 16,
         "total": 16,
-        "failed": 3,
+        "failed": 0,
         "skipped": 0
       }
     ],
@@ -779,6 +799,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent dev16 upgrade review",
+        "reviewed_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
+        "result": "No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision."
+      },
+      {
         "reviewer": "Independent Link refresh review",
         "reviewed_sha": "dfb41b08d8214c3b5a935782e82bd55808fc89fc",
         "result": "The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit."
@@ -795,18 +820,18 @@
       }
     ],
     "defects_and_blockers": [
-      "The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.",
-      "Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check."
+      "Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16.",
+      "Three older out-of-scope test failures documented in the earlier refresh check were not rerun."
     ],
     "required_owner_approvals": [
-      "Local development and isolated tests approved. No new device access, signing, installation or publication."
+      "Approved for test signing and simulation. Separate approval is needed for hardware changes, production signing or publication."
     ],
-    "next_action": "Prepare a separate dev15 to dev16 test upgrade and recovery pair. Verify the first activation and the standard Link sign-in on a disposable Pi before considering installation.",
-    "suggested_owner_prompt": "Prepare and test the dev15 to dev16 update and rollback on the virtual Pi, including first activation. Keep my devices unchanged.",
+    "next_action": "Before deployment, verify the intended installation and agree on the production signing and recovery plan for the matching Link, updater and app package. Keep the lab key separate.",
+    "suggested_owner_prompt": "Check which dev16 update files and approvals a physical Pi would need. Keep the devices unchanged.",
     "pi_modified": false,
-    "pi_activity": "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved.",
-    "record_semantics": "Local lab results only. Earlier physical observations retain their original dates.",
-    "attempt_budget_state": "One ARM exercise. Two static reviews of the changes, including the final laptop adjustment. No device login or installation used.",
+    "pi_activity": "No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs.",
+    "record_semantics": "Local lab results only. No live health observation.",
+    "attempt_budget_state": "One deliberate fault and one successful revision on the same card. Corrected a missing test fixture constant once and reran all five suites.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12178,7 +12203,41 @@
         }
       ],
       "review_completed_at": "2026-12-28T23:59:53Z",
-      "limits": "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved."
+      "limits": "No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved.",
+      "automated_tests": [
+        {
+          "scope": "Pi app and private connection",
+          "passed": 147,
+          "total": 147,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Packaged Link under Xvfb",
+          "passed": 70,
+          "total": 70,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Existing updater suite",
+          "passed": 104,
+          "total": 104,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Separate legacy checks, 3 previously failing methods",
+          "passed": 13,
+          "total": 16,
+          "failed": 3,
+          "skipped": 0
+        }
+      ],
+      "earlier_limitations": [
+        "The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification.",
+        "Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check."
+      ]
     },
     "dev15_before_refresh_tests": {
       "reported_at": "2026-12-28T23:45:03Z",
@@ -12234,6 +12293,116 @@
           "skipped": 0
         }
       ]
+    },
+    "dev16_upgrade_lab": {
+      "source": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
+      "reference": "release/README.md",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T00:16:51Z",
+          "evidence_class": "local isolated test",
+          "scope": "Pi app and private connection",
+          "command": "python3 -B -m unittest test_direct_link test_cloudstick_mcp test_direct_ui test_maintenance test_event_history test_home_updates test_updates_ui",
+          "passed": 147,
+          "total": 147,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-29T00:16:57Z",
+          "evidence_class": "local isolated test",
+          "scope": "Packaged laptop Link",
+          "command": "Isolated Xvfb packaged Link suite",
+          "passed": 70,
+          "total": 70,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-29T00:17:00Z",
+          "evidence_class": "local isolated test",
+          "scope": "Updater and recovery",
+          "command": "python3 -B -m unittest discover in automation",
+          "passed": 104,
+          "total": 104,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-29T00:17:10Z",
+          "evidence_class": "local isolated test",
+          "scope": "Setup, diagnostics and accounts",
+          "command": "python3 -B -m unittest test_sd_completion test_sd_guardian test_sd_firstboot test_setup_diagnostics test_filen_activate test_filen_enable test_filen_resume test_funnel_activate test_tailscale_activate test_website_origin",
+          "passed": 147,
+          "total": 147,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-29T00:17:12Z",
+          "evidence_class": "local isolated test",
+          "scope": "Card and website",
+          "command": "python3 -B -m unittest test_card test_public_website",
+          "passed": 21,
+          "total": 21,
+          "units": "test methods"
+        },
+        {
+          "observed_at": "2026-12-29T00:13:12Z",
+          "evidence_class": "synthetic tests",
+          "command": "sh tools/dev/check.sh bats",
+          "passed": 23,
+          "skipped": 0,
+          "units": "test cases"
+        },
+        {
+          "observed_at": "2026-12-29T00:23:38Z",
+          "evidence_class": "synthetic tests",
+          "command": "CLOUDSTICK_NATIVE_CONTROLS=1 sh tools/dev/check.sh properties",
+          "passed": 16,
+          "skipped": 0,
+          "units": "test cases"
+        },
+        {
+          "observed_at": "2026-12-29T00:14:50Z",
+          "evidence_class": "offline ARM64 virtual Pi with simulated service inputs",
+          "scope": "baseline",
+          "result": "Started with the exact dev15 apps on an original 42.15 base and a simulated successful update record."
+        },
+        {
+          "observed_at": "2026-12-29T00:23:36Z",
+          "evidence_class": "offline ARM64 virtual Pi with simulated service inputs",
+          "scope": "upgrade",
+          "result": "Replaced the updater without changing its saved record. Rejected incomplete and changed deliveries, waited for safe detachment, injected a late failure and verified automatic recovery. A higher signed revision succeeded. Replay of each revision was refused."
+        },
+        {
+          "observed_at": "2026-12-29T00:25:34Z",
+          "evidence_class": "offline ARM64 virtual Pi with simulated service inputs",
+          "scope": "restart",
+          "result": "Cold boot on the same unformatted card verified the 576 app files and 254 card files, setup record, USB monitor, two queued versions, prior pairing state and worker readiness."
+        },
+        {
+          "observed_at": "2026-12-29T00:19:45Z",
+          "evidence_class": "repeatable package check",
+          "command": "python3 -IB tools/build_candidate.py OUTPUT",
+          "result": "Both dev16 builds and the dev15 recovery reference matched their respective manifests."
+        },
+        {
+          "observed_at": "2026-12-29T00:25:46Z",
+          "evidence_class": "isolated laptop test of guest artifacts",
+          "result": "Both readers matched the received and signed files and all four expected packages. Expired, altered, truncated and extended copies were refused. The dev15 reader also refused dev16."
+        },
+        {
+          "observed_at": "2026-12-29T00:16:43Z",
+          "evidence_class": "local static comparison of 14 Python files",
+          "result": "Ruff and Bandit found no new issues. Their existing 13 and 23 notices respectively remain."
+        },
+        {
+          "observed_at": "2026-12-29T00:13:10Z",
+          "evidence_class": "local static check",
+          "command": "sh tools/dev/check.sh shellcheck device/cloudstick-os/image/prepare",
+          "result": "No findings."
+        }
+      ],
+      "review_completed_at": "2026-12-29T00:13:37Z",
+      "limits": "No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs.",
+      "test_method": "The earlier dev15 update record was synthetic. The pending-version fixture was checked separately from the idle worker. A forced failure after both package installs exercised automatic recovery, followed by a higher signed revision on the restored virtual card. Test signing used a temporary guest-only key. Signature verification was repeated outside the guest with only the public test key."
     }
   },
   "operational_health": {
