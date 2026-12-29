@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
+
+Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18. Keep earlier recovery copies separate from the [current build inventory](../release/SHA256SUMS). No signed download is available for this preview.
+
+[Test details](../release/README.md#dev18-virtual-update) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
 
 The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. Use the [corrected package checksums](../release/SHA256SUMS) to distinguish this build from the earlier dev17 test set. The old set failed fresh setup and should stay out of distribution.

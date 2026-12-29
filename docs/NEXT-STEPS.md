@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
+
+Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads.
+
+Suggested request — Check whether my existing Pi matches the tested starting version. Report any differences before installing anything.
+
+[Test details](../release/README.md#dev18-virtual-update) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
 
 Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release.

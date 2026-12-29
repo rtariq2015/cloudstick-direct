@@ -1,8 +1,10 @@
-# Remote installation with CloudStick Link 42.16 dev17
+# Remote installation with CloudStick Link 42.16 dev18
 
 CloudStick Link can install a signed file on a paired Pi from the laptop. You can also send a file for approval later on the Pi. Neither option turns on automatic updates. These instructions cover the Linux laptop package.
 
-**Private preview.** The dev17 source currently targets dev16 desktop and helper packages on the original 42.15 base with matching card files. The two new packages replace the apps. The two dev16 packages provide recovery. The original base, including its web server and Guardian, stays in place. The corrected build passed a [signed update and automatic recovery test](../../../release/README.md#dev17-virtual-installation-tests) with a temporary test key on an offline virtual Pi. This is not a release for working devices.
+**Private preview.** The [offline dev18 test](../../../release/README.md#dev18-virtual-update) started with the dev16 apps and matching card files on the original 42.15 base. The signed desktop includes the new website and Guardian programs. The updater verifies the two installed files, saves them with their setup record, and uses the existing website address. The dev16 packages supply the earlier apps for recovery.
+
+The updater accepts the known fresh12 programs with their recorded address and shared folder. A different website override can hide the new code. Stop if the starting installation differs. Keep its settings and get a compatibility check before proceeding.
 
 The signed file cannot upgrade Link or the updater itself. Prepare those tools separately before sending it. Keep the previous tools and recovery files. Never switch update tools while recovery is pending. The earlier, separately prepared dev16 kit has a detached inventory signature covering the app update, both tools and both tool recovery packages. Verify it with the independently approved publisher identity before installing anything. There is no public download for this build.
 
@@ -22,7 +24,7 @@ The updater saves a final result before it writes the visible history. If it sto
 
 ## One-time preparation for an operator
 
-- An older updater cannot load this file. Separately verify and install the matching dev17 updater and dev17 Link packages through the approved process. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
+- An older updater cannot load this file. Separately verify and install the matching dev18 updater and dev18 Link packages through the approved process. Verify both boot recovery services are installed, enabled and loaded. Keep the existing public channel settings and recovery protections. Private delivery never switches on scheduled updates.
 - Use a dedicated offline Ed25519 signing key. Provision its verified **public** part on both machines at `/etc/cloudstick-private-release.pub` as a single `ssh-ed25519 BASE64` line without a comment. All trust files and their parent directories must be root-owned and protected from group and other writes. Keep the secret signing key off both systems.
 - Verify the paired TLS certificate and Pi SSH host key independently. On the laptop, provision `/etc/cloudstick-link/private-hosts` with one exact entry per pairing in this format, with spaces between fields and no trailing comment.
 

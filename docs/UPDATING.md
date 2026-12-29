@@ -12,20 +12,22 @@ If installation fails, CloudStick can restore the previous Pi apps. Keep the rec
 
 ## If the connection drops during installation
 
-In the dev17 preview, leave the Pi powered and open **CloudStick Link → Check now**. Once the paired Pi responds, open **Private update → Check install**. Check the file and revision, then sign in through the laptop terminal if prompted. This reads the last result without sending the update again.
+In the dev18 preview, leave the Pi powered and open **CloudStick Link → Check now**. Once the paired Pi responds, open **Private update → Check install**. Check the file and revision, then sign in through the laptop terminal if prompted. This reads the last result without sending the update again.
 
 If the Pi confirms installation, check the version. If it confirms a rollback, keep the recovery copies. If there is no matching final record, leave the warning in place and get help. Older installations may lack that record. **Review transfer** only checks delivery.
 
-The [dev17 virtual Pi test](../release/README.md#dev17-virtual-installation-tests) used the dev16 apps on the original 42.15 base. An update restored dev16 after a deliberate failure. A second update succeeded and stayed installed after restart. The dev17 app package keeps the existing website and Guardian software in place. The changes to those two components are currently in the fresh-install package. Keep your existing card.
+The [dev18 virtual test](../release/README.md#dev18-virtual-update) used a Pi originally set up with 42.15 and later updated to dev16. It kept the original card and installed the Pi apps, website and Guardian together. The recovery test restored all of them together, too. Keep the signed recovery files until you know the update worked.
 
 ## What gets updated?
+
+For the dev18 test, the laptop needed **CloudStick Link dev18** and the Pi needed the **dev18 updater** before installation. Those two tools are installed separately. A matching version number alone cannot tell you whether the card is compatible. [Check the starting installation](../release/README.md#which-update-fits).
 
 | What you want | How it works |
 | --- | --- |
 | Update the Pi from the laptop | Link checks a signed file and can ask the Pi to install it. One update can contain several Pi components. Only the parts listed in that release change. |
 | Update through GitHub | A configured Pi updater can check a trusted release channel for signed packages. Uploading source to a branch does not update anyone's Pi. Scheduled installation is a separate setting. |
 | Update the laptop app | Install the matching Link package through the laptop software installer. Installing a Pi update leaves Link alone. |
-| Update the website | Check whether the release includes the website. Changing the website software and making the website public are separate decisions. |
+| Update the website and Guardian | Both are included in the dev18 Pi update for compatible cards. Your address and sign-in stay the same. Public sharing remains a separate choice. |
 
 ## Before leaving home
 

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T13:07:15Z",
+  "updated_at": "2026-12-29T14:10:25Z",
   "development": {
-    "milestone": "Preview 42.16 dev17 virtual installation tests",
-    "overall_status": "The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot.",
+    "milestone": "Preview 42.16 dev18 website and Guardian update",
+    "overall_status": "The dev18 signed update now replaces the installed website and Guardian on the supported virtual Pi. The test restored both old programs after a deliberate failure and verified the new versions after a successful update and reboot.",
     "source_version": {
-      "git_sha": "5a142467e5c2b5f975e7f76de659877f82985fa3",
+      "git_sha": "235c64ee9d813f449e6c29afbd68aca023f47ba7",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Corrected dev17 source and five local build outputs. No dev17 installation on a working device.",
-      "latest_application_commit": "5a142467e5c2b5f975e7f76de659877f82985fa3"
+      "deployed_equivalence": "Five matching local packages rebuilt from the dev18 source. No working device was updated.",
+      "latest_application_commit": "235c64ee9d813f449e6c29afbd68aca023f47ba7"
     },
     "pull_requests": [
       {
@@ -22,16 +22,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
-        "verified_head_sha": "1f4550f592fb633d22b58208537eef5f00b904a7",
-        "verified_at": "2026-12-29T12:55:40Z",
-        "scope": "Open source-only draft before this report. No CodeRabbit or Pullfrog approval established for the correction."
+        "verified_head_sha": "68a5cacff2318a6465ec343fd36f5073eb2bcbaf",
+        "verified_at": "2026-12-29T13:55:41Z",
+        "scope": "Existing source-only draft before the dev18 update. No current-head approval from CodeRabbit or Pullfrog."
       }
     ],
     "active_tasks": [
-      "Source-only draft verification."
+      "Verify the reviewed source and guides on GitHub. The pull request state below is a snapshot taken before publication."
     ],
     "completed_work": [
-      "Fresh Setup had kept the dev16 installer checksum and rejected dev17. Setup and the image builder now share the expected filename and checksum. The build also compares the bundled installer with the updater. The upgrade kept the original virtual card, test files and two pending backup versions."
+      "The updater checks both programs against the signed package and saves their original files and setup record. The test kept the website address, sign-in settings, shared folder, test files and two pending backups. Recovery worked after interruptions while pausing and resuming services."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release."
+      "Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads."
     ],
     "new_audit_findings": [
       {
@@ -147,30 +147,44 @@
     },
     "automated_tests": [
       {
-        "scope": "Corrected virtual Pi scenarios including reboot checks",
-        "total": 3,
-        "passed": 3,
+        "scope": "Virtual Pi preparation recovery, rollback with interrupted cleanup, upgrade and reboot",
+        "total": 4,
+        "passed": 4,
         "failed": 0,
         "skipped": 0
       },
       {
         "scope": "Offline laptop regressions",
-        "total": 408,
-        "passed": 407,
+        "total": 995,
+        "passed": 994,
         "failed": 0,
         "skipped": 1
       },
       {
-        "scope": "Build mismatch checks",
-        "total": 3,
-        "passed": 3,
+        "scope": "Packaged website and Guardian checks",
+        "total": 11,
+        "passed": 11,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Tool and property tests",
+        "scope": "Shell tests",
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Property and tooling tests",
         "total": 16,
         "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Browser viewports",
+        "total": 2,
+        "passed": 2,
         "failed": 0,
         "skipped": 0
       }
@@ -778,6 +792,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent website and Guardian migration review",
+        "reviewed_sha": "235c64ee9d813f449e6c29afbd68aca023f47ba7",
+        "result": "Two rounds identified interrupted service configuration changes. The final static review found no blocker in the selected changes for standard installations. It excluded execution and hardware. No CodeRabbit or Pullfrog approval is claimed."
+      },
+      {
         "reviewer": "Independent installer correction review",
         "reviewed_sha": "5a142467e5c2b5f975e7f76de659877f82985fa3",
         "result": "No blocking finding in the supplied patch and selected source. Static review only. No package inspection or hardware test by the reviewer."
@@ -819,18 +838,18 @@
       }
     ],
     "defects_and_blockers": [
-      "The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17.",
+      "Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18.",
       "An older interrupted installation without a matching final receipt still requires review."
     ],
     "required_owner_approvals": [
-      "Separate approval is needed for live access, signing a real release, installing on a working device, merging or publishing downloads."
+      "The owner approved merging pull request 14 after the virtual tests and draft review pass. Device access, release signing, installation and publishing downloads need separate approval."
     ],
-    "next_action": "Plan a reversible update for the website and Guardian on existing cards. Test that migration separately before preparing a device release.",
-    "suggested_owner_prompt": "Check how to update the website and Guardian on my existing card without formatting it. Keep testing on the virtual Pi.",
+    "next_action": "Compare a representative installation with the supported starting files before a physical trial. Keep the current recovery kit. Finish the device checks and release review before offering downloads.",
+    "suggested_owner_prompt": "Check whether my existing Pi matches the tested starting version. Report any differences before installing anything.",
     "pi_modified": false,
-    "pi_activity": "Virtual cards only. Earlier hardware results are historical.",
+    "pi_activity": "Disposable virtual cards only. Earlier hardware results are historical.",
     "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
-    "attempt_budget_state": "One initial fresh preparation rejected and one installer correction. One preliminary signed trial and one corrected trial. No working-device attempt or change to earlier counters.",
+    "attempt_budget_state": "Two corrections to interrupted service recovery. The first virtual test passed normal upgrade and rollback. An intermediate guest was retired during startup. A test-script variable collision stopped the next trial. The test harness was corrected once and restarted from the unchanged dev16 baseline. Only the completed final run counts for the interruption checks. No physical device attempts.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -13193,7 +13212,155 @@
       },
       "reviewed_utc": "2026-12-29T12:56:05Z",
       "scan_comparison": "Scoped Ruff 1 to 1, Bandit 5 to 5. No added categories.",
-      "limits": "The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. The rollback used an injected validation failure. No power loss or public service test."
+      "limits": "The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. The rollback used an injected validation failure. No power loss or public service test.",
+      "automated_tests": [
+        {
+          "scope": "Corrected virtual Pi scenarios including reboot checks",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Offline laptop regressions",
+          "total": 408,
+          "passed": 407,
+          "failed": 0,
+          "skipped": 1
+        },
+        {
+          "scope": "Build mismatch checks",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Tool and property tests",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "attempt_budget_state": "One initial fresh preparation rejected and one installer correction. One preliminary signed trial and one corrected trial. No working-device attempt or change to earlier counters."
+    },
+    "dev18_site_update": {
+      "application_sha": "235c64ee9d813f449e6c29afbd68aca023f47ba7",
+      "evidence": "Offline ARM64 Pi OS with four cores, 512 MiB and a 64 GiB virtual SD card. No network adapter. Synthetic data, simulated USB, test services, a temporary signing key and simulated laptop consent. Times are host UTC observation bounds.",
+      "commands": [
+        "python3 -IB tools/build_candidate.py <empty-output-directory>",
+        "python3 -B -m unittest (selected isolated test groups)",
+        "sh tools/dev/check.sh (bats, shellcheck, properties and browser separately)",
+        "Isolated ARM64 upgrade and reboot harness with signed test files"
+      ],
+      "phase_times": {
+        "baseline": {
+          "start_utc": "2026-12-29T13:36:23Z",
+          "end_utc": "2026-12-29T13:40:23Z"
+        },
+        "preliminary_upgrade": {
+          "start_utc": "2026-12-29T13:41:27Z",
+          "end_utc": "2026-12-29T13:51:09Z"
+        },
+        "preliminary_postboot": {
+          "start_utc": "2026-12-29T13:51:10Z",
+          "end_utc": "2026-12-29T13:53:58Z"
+        },
+        "final_upgrade": {
+          "start_utc": "2026-12-29T13:57:36Z",
+          "end_utc": "2026-12-29T14:08:09Z"
+        },
+        "final_postboot": {
+          "start_utc": "2026-12-29T14:08:10Z",
+          "end_utc": "2026-12-29T14:10:20Z"
+        }
+      },
+      "revision_tests": "The final guest recovered from interrupted preparation without replacing the backup process. Revision 6 failed deliberately after both programs changed and the site responded. Recovery resumed after interruption, restored the original programs and restored the original setup record byte for byte. Revision 7 succeeded. Link read both results without resending. Changed files and repeat installations were refused.",
+      "postboot": "The test started the site and timer under lab control. The site challenged anonymous requests and accepted the same test credentials. Guardian checked the local challenge. Simulated results covered timeout, busy, unavailable and missing authentication. The backup queue reopened. The original partition layout and test contents matched.",
+      "build": "Each of five local packages matched the inventory and a clean Git source rebuild. The build checks the two program hashes inside the signed update input against the current fresh installer.",
+      "offline": {
+        "accounts": {
+          "total": 87,
+          "skipped": 0,
+          "passed": 87,
+          "failed": 0
+        },
+        "backup": {
+          "total": 112,
+          "skipped": 0,
+          "passed": 112,
+          "failed": 0
+        },
+        "card": {
+          "total": 25,
+          "skipped": 0,
+          "passed": 25,
+          "failed": 0
+        },
+        "dashboard": {
+          "total": 210,
+          "skipped": 0,
+          "passed": 210,
+          "failed": 0
+        },
+        "fresh": {
+          "total": 13,
+          "skipped": 0,
+          "passed": 13,
+          "failed": 0
+        },
+        "guardian": {
+          "total": 45,
+          "skipped": 0,
+          "passed": 45,
+          "failed": 0
+        },
+        "lab": {
+          "total": 31,
+          "skipped": 0,
+          "passed": 31,
+          "failed": 0
+        },
+        "link": {
+          "total": 74,
+          "skipped": 0,
+          "passed": 74,
+          "failed": 0
+        },
+        "setup": {
+          "total": 160,
+          "skipped": 1,
+          "passed": 159,
+          "failed": 0
+        },
+        "updater": {
+          "total": 113,
+          "skipped": 0,
+          "passed": 113,
+          "failed": 0
+        },
+        "usb": {
+          "total": 31,
+          "skipped": 0,
+          "passed": 31,
+          "failed": 0
+        },
+        "webhandlers": {
+          "total": 89,
+          "skipped": 0,
+          "passed": 89,
+          "failed": 0
+        },
+        "website": {
+          "total": 5,
+          "skipped": 0,
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "checks": "One physical administrator check skipped. Three shell tests initially failed because the fixture still selected dev17. All 23 passed after it used the current build inventory. Changed files had no new Ruff or Bandit findings compared with the starting version. Seven Ruff and 30 Bandit notices remain in the compared files.",
+      "limits": "Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18. No fresh dev18 installation or new full audit of the entire project. The earlier dev17 fresh installation is separate."
     }
   },
   "operational_health": {

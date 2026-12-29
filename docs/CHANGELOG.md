@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
+
+The updater checks both programs against the signed package and saves their original files and setup record. The test kept the website address, sign-in settings, shared folder, test files and two pending backups. Recovery worked after interruptions while pausing and resuming services. The dev18 signed update now replaces the installed website and Guardian on the supported virtual Pi. The test restored both old programs after a deliberate failure and verified the new versions after a successful update and reboot.
+
+[Test details](../release/README.md#dev18-virtual-update) · [Update guide](UPDATING.md)
+
 ## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
 
 Fresh Setup had kept the dev16 installer checksum and rejected dev17. Setup and the image builder now share the expected filename and checksum. The build also compares the bundled installer with the updater. The upgrade kept the original virtual card, test files and two pending backup versions. The corrected dev17 build passed the signed upgrade, automatic rollback and fresh installation on an offline virtual Pi. Each installation path was checked after reboot.

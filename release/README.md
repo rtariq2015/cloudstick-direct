@@ -1,10 +1,30 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev17** — [SHA256SUMS](SHA256SUMS) identifies five matching build outputs. There is no public dev17 installer, signed update or card image. Keep your current SD card. Read the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) before choosing a package.
+**Local test set · 42.16 dev18** — [SHA256SUMS](SHA256SUMS) identifies the five matching build outputs. There is no public dev18 installer, signed update or card image. Keep your current SD card. See the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md).
+
+## dev18 virtual update
+
+**Tested on 29 December 2026.** Source `235c64ee9d813f449e6c29afbd68aca023f47ba7`. These tests used temporary signatures inside an offline ARM64 virtual Pi. The five local packages matched a clean rebuild from that source. The website and Guardian matched the programs in the fresh14 installer.
+
+| Check | Result |
+| --- | --- |
+| Interruption before installation | The test stopped the updater just before the Pi could load the temporary service settings. Recovery cleared them on the same boot. The existing backup process stayed running. |
+| Failed signed update | The test deliberately rejected revision 6 after both programs had changed and the website requested a password. Recovery restored the dev16 apps, website, Guardian and original setup record. |
+| Interruption during recovery | The test stopped cleanup just before the Pi could reload its service settings. Recovery finished on the same boot. The website, Guardian timer and backup worker came back. |
+| Successful signed update | Revision 7 installed on the same virtual card. Checks compared 576 package files and 254 card files. The website address, login settings, shared folder, test files, two queued backup versions and earlier recovery copy were preserved. |
+| Reboot | The new files and receipt still matched. The test started services under lab control, checked the saved login and reopened the queue. Guardian recognized the local password prompt. Simulated responses covered a timeout, a busy website, an unavailable site and a missing password challenge. |
+
+Link checked both results without resending anything. The updater refused damaged files and repeat installations. It waited when it could not confirm that USB was disconnected.
+
+**Other checks.** Of 995 local regression tests, 994 passed. One test requires administrator access and a physical Pi and was skipped. All 23 shell tests passed after correcting an older test fixture. Eleven packaged checks, 16 property and tooling tests and two browser sizes passed. Independent review found two places where interrupted service setup could prevent recovery. The final scoped source review found no remaining blocker. [Detailed results](../docs/PROJECT-STATUS.json) include the test limits.
+
+**Limits.** The first run used a preliminary build. A later test stopped because the test script reused a name for two records. The corrected script ran from an untouched copy of the same starting card. The guest had no network adapter. It used simulated USB and laptop approval, a local website login and a delayed Guardian timer. Only Guardian’s website check ran. The test did not cut power, contact a real account, use public sharing, run a fresh dev18 installation or update a physical Pi.
 
 ## dev17 virtual installation tests
 
-**Tested on 29 December 2026.** The corrected build comes from `5a142467e5c2b5f975e7f76de659877f82985fa3`. Use the [five checksums](SHA256SUMS) together. The earlier test set also said dev17, but its fresh installer still expected a dev16 file. Setup stopped before preparing the card. The build and Setup now use the same filename and checksum. Three build checks rejected a wrong filename, the old checksum and damaged contents.
+**Historical test results.** The current checksum file belongs to dev18.
+
+**Tested on 29 December 2026.** The corrected build comes from `5a142467e5c2b5f975e7f76de659877f82985fa3`. The dev17 checksums are in that commit’s build inventory. The earlier test set also said dev17, but its fresh installer still expected a dev16 file. Setup stopped before preparing the card. The build and Setup now use the same filename and checksum. Three build checks rejected a wrong filename, the old checksum and damaged contents.
 
 | Scenario | What happened |
 | --- | --- |
@@ -62,17 +82,19 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 
 | Component | Build | Role |
 | --- | --- | --- |
-| Pi desktop and first setup | dev17, arm64 | Setup, Home, accounts and card workflow |
-| Installer helper | dev17, all | Setup, maintenance and service logic |
+| Pi desktop and first setup | dev18, arm64 | Setup, Home, accounts and card workflow |
+| Installer helper | dev18, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh14, all | Internal input for a new device |
-| Pi updater | dev17, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev17, all | Linux laptop app with Install on Pi and the matching version check |
+| Pi updater | dev18, arm64 | Signed update checks and recovery |
+| CloudStick Link | dev18, all | Linux laptop app with Install on Pi and the matching version check |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
 ## Which update fits?
 
-The dev17 candidate targets the dev16 apps on the original 42.15 base. The two older packages are recovery copies. The app update leaves that base intact, including the existing web server and Guardian. The new website and Guardian are in the fresh14 package. Applying those changes to existing cards still needs a tested migration. Do not reimage a working card to get them.
+**Dev18 was tested on a card originally set up with 42.15 and updated to the dev16 apps.** The laptop and Pi need the matching dev18 update tools first. The signed file includes the two new Pi packages and their exact dev16 recovery copies. The updater takes just the website and Guardian programs from the bundled fresh14 installer. It preserves the existing setup and saves the old programs for recovery.
+
+A clean installation of a later preview may have different starting files. A custom website service can also point to a different program. Get those checked first. Do not erase the card or remove your settings to make the update fit.
 
 **Earlier dev16 test.** This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
 

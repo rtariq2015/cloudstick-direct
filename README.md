@@ -2,7 +2,7 @@
 
 Turn a Raspberry Pi Zero 2 W into a USB drive with optional online backup. Copy files from your computer, safely eject the drive and check the backup from the Pi. Use **CloudStick Link** on a Linux laptop to see how the Pi is doing.
 
-**Preview 42.16 dev17 is in testing.** There is no public dev17 installer yet. Keep your working SD card. The older [GitHub downloads](https://github.com/rtariq2015/cloudstick-direct/releases) and the automatic source ZIP cannot install this preview.
+**Preview 42.16 dev18 is being tested.** Keep your working SD card. There is no official dev18 download yet. The older [GitHub downloads](https://github.com/rtariq2015/cloudstick-direct/releases) and the source ZIP cannot install this preview.
 
 ## Which file will I need?
 
@@ -41,9 +41,20 @@ The website runs on the Pi. You open it in a browser. You can use backups and Li
 
 ## What has been tested?
 
-The [dev17 virtual Pi tests](release/README.md#dev17-virtual-installation-tests) passed for a signed update, automatic recovery and a fresh installation. **Keep your current card.** The update keeps your existing website and Guardian. The new versions of those two components still need a separate update path for existing cards. Dev17 has yet to be tested on a working Pi.
+On a [virtual Pi running dev16](release/README.md#dev18-virtual-update), one signed update replaced the Pi apps, website and Guardian together. Guardian is the program that checks the Pi’s health. The test kept the password, website address and files. A deliberate failure restored the earlier versions. The successful update stayed installed after restart.
+
+**Already using CloudStick?** Wait for a signed update that matches your installation. The laptop app and the Pi update tool need matching versions. [Check which update fits](release/README.md#which-update-fits). A physical trial is still pending.
 
 On one Pi running the earlier dev16 build, five test files in five folders backed up automatically after safe eject. Every downloaded copy matched. The public website asked for a password before showing content. We checked the sign-in prompt only. [See the earlier test results](release/README.md#dev16-checks-on-29-december-2026).
+
+## Road to the first official download
+
+| Step | Where it stands |
+| --- | --- |
+| Check the working setup | The dev16 device passed the five-file backup check. The audit also found eight issues. The dev17 source included fixes. |
+| Test the update | The dev18 virtual Pi passed the upgrade, recovery and restart checks. |
+| Check the hardware | Next, match the starting files and test on a spare card with sample files. Verify the actual USB drive, backups and website. |
+| Prepare the downloads | Check the installation instructions against the signed files, then publish the laptop app, card image and update together after release approval. |
 
 ## For contributors
 
