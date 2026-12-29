@@ -9,7 +9,7 @@ G=P['prepare_tree'].__globals__
 
 class TestProvision(unittest.TestCase):
     def test_payload_pins(self):
-        m=P['verify_payload'](); self.assertEqual(len(m),49)
+        m=P['verify_payload'](); self.assertEqual(len(m),47)
     def test_fresh_collision(self):
         with tempfile.TemporaryDirectory() as td:
             r=Path(td); self.assertEqual(P['collisions'](r,{}),[])

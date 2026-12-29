@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudStick OS · Device lab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 system-ui,sans-serif;color:#193444;background:#f3f6f7;--sea:#006f66;--muted:#536976;--border:#d9e3e6}
+body,h1,h2,h3,p{margin:0}
+button,input{font:inherit}button{border:1px solid var(--border);font-size:14px;background:white;color:inherit;cursor:pointer;padding:10px 16px;border-radius:10px;font-weight:600}
+button:hover{background:#edf5f5}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible{outline:3px solid #19ada3;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:#102e3b;color:white}
+.wrap{max-width:1210px;margin:auto;padding-inline:4vw}
+.row,header .wrap,.heading,.between,.brand,.label,.actions{display:flex;align-items:center;gap:12px}
+.between,.heading,header .wrap{justify-content:space-between}
+header .wrap{min-height:74px}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.8px;gap:10px}
+.brand b{font-weight:400;color:#89e0ce}
+.brand svg{width:38px}
+.lab{color:#b9d6dc;letter-spacing:1.7px;font-size:11px;font-weight:650;text-transform:uppercase}
+main{padding-block:38px}
+h1{font-size:clamp(27px,4vw,35px);line-height:1.16;letter-spacing:-1.35px}
+p,small{color:var(--muted)}small{font-size:13px}
+.heading p{margin-top:6px;font-size:14px}
+.primary{color:white;background:var(--sea);border-color:transparent}
+.primary:hover{background:#005953}
+#devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.node{display:flex;align-items:center;text-align:left;gap:14px;padding:18px 20px;min-width:0;border-radius:16px}
+.node[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--sea);border-color:var(--sea);background:#f6fffc}
+.node strong{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node small{display:block;font-weight:400}
+.node .nodeName{min-width:0;flex:1}
+.icon{flex:none;width:43px;height:43px;background:#e4f1ee;display:grid;place-items:center;color:var(--sea);border-radius:13px}
+.icon svg{width:24px;height:24px}
+.node:nth-child(2) .icon{background:#edeafb;color:#6053a7}
+.state{background:#edf1f4;color:#4d606c;padding:5px 10px;display:inline-flex;gap:7px;align-items:center;border-radius:24px;font-weight:600;font-size:12px}
+.state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.online{background:#d9f5e9;color:#076448}
+.starting,.stopping,.stale{background:#fff0d5;color:#885512}
+.invite{color:var(--sea);border-style:dashed;justify-content:center;background:transparent}
+article,.panel{border-radius:20px;border:1px solid var(--border);background:white;overflow:hidden}
+.hero{position:relative;background:linear-gradient(106deg,#113a48,#145964);color:white;padding:27px 32px;min-height:199px;display:flex;align-items:center}
+.hero>div{max-width:65%;z-index:1}
+.hero small,.hero p{color:#cae5e4}
+.hero small{letter-spacing:1.4px;font-size:11px;font-weight:650}
+h2{font-size:27px;letter-spacing:-.9px;overflow-wrap:anywhere}
+.hero h2{font-size:32px;margin:3px 0}
+.hero p{margin-top:8px;font-size:14px}
+#board{height:195px;width:36%;position:absolute;right:2%;top:2%}
+.stats,.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stats{padding:24px 32px;gap:36px}
+.label{font-weight:600;font-size:14px}
+.stats strong{font-weight:650;font-size:20px;letter-spacing:-.6px}
+.track{height:8px;background:#e7eef1;border-radius:6px;overflow:hidden;margin:12px 0 7px}
+.track div{height:100%;width:0;background:#109588;border-radius:6px;transition:width .3s}
+#memory{background:#655fb5}
+.panels{margin-top:18px}
+.panel{padding:24px}
+h3{font-size:18px;letter-spacing:-.4px;margin-bottom:8px}
+.line{display:flex;gap:8px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eaf0f2;font-size:14px}
+.line:last-child{border:0;padding-bottom:0}
+.line span{color:var(--muted)}
+.line b{text-align:right;font-weight:600}
+.panel p{font-size:14px}
+.actions{flex-wrap:wrap;gap:8px;margin-top:18px}
+.danger{color:#a23e2c}
+#foot{margin:20px 0 5px;font-size:13px}
+dialog{border:none;border-radius:19px;width:min(440px,94vw);color:inherit;padding:28px;box-shadow:0 20px 100px #071e3440}
+dialog::backdrop{background:#0a223975}
+dialog p{margin:10px 0 18px}
+input{display:block;padding:11px;border:1px solid #a7bec4;border-radius:8px;width:100%;margin-top:6px}
+label{font-weight:600;font-size:14px}
+#problem,#error{color:#9b3a1d;margin:10px 0;font-size:14px}
+#problem:empty,#error:empty{display:none}
+@media(max-width:730px){
+ main{padding-block:24px}.panels,.stats,#devices{grid-template-columns:1fr;gap:12px}
+ .stats{gap:18px;padding:20px}.panel{padding:18px}
+ .node{padding:12px 14px}.heading{align-items:start}.heading p{font-size:13px}
+ .heading button{flex:none;padding:9px 12px}
+ .hero{padding:20px;min-height:155px}.hero h2{font-size:23px}.hero p{font-size:13px}
+ #board{width:33%;height:100%;top:0}
+ .lab{font-size:10px;letter-spacing:1px}.brand{font-size:18px}
+ #devices{margin:18px 0}.invite{display:none}
+ .stats strong{font-size:17px}.actions button{flex:auto}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#82e0c5"/><path d="M12 27a6 6 0 0 1 0-12 8 8 0 0 1 15 1 5.5 5.5 0 0 1 0 11zM17 22h6" stroke="#103d46" stroke-width="2.5" stroke-linecap="round"/></svg><span>CloudStick <b>OS</b></span></div><span class="lab">Virtual Pi lab</span></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>My devices</h1><p id="summary">Connecting to the local lab…</p></div><button class="primary" id="add">＋ Add Pi</button></div>
+<div id="problem" role="alert"></div>
+<nav id="devices" aria-label="Select a Raspberry Pi"></nav>
+<template id="tile"><button class="node"><span class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6 8h12M6 16h3M12 16h2M17 16h1"/></svg></span><span class="nodeName"><strong></strong><small>Pi Zero 2 W · Virtual</small></span><span class="state"></span></button></template>
+<section id="detail" hidden>
+<article>
+<div class="hero">
+<div><small id="eyebrow">SYSTEM OVERVIEW</small><h2 id="title"></h2><p id="model"></p><p id="uptime"></p></div>
+<svg id="board" viewBox="0 0 340 200" aria-hidden="true">
+<defs>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#aafdec" opacity=".28"/></pattern>
+<pattern id="pins" width="9" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#efcb80"/><circle cx="4" cy="4" r="1.5" fill="#174855"/></pattern>
+<linearGradient id="pcb"><stop stop-color="#49a899"/><stop offset="1" stop-color="#1e867e"/></linearGradient>
+</defs>
+<rect width="340" height="200" fill="url(#dots)"/>
+<g transform="translate(53 45) rotate(-10 115 55)">
+<rect y="10" width="230" height="110" rx="15" fill="#082d39" opacity=".7"/>
+<rect y="4" width="230" height="110" rx="15" fill="#0b5556"/>
+<rect width="230" height="110" rx="15" stroke="#83dcca" stroke-width="2" fill="url(#pcb)"/>
+<path d="M20 37h24l30 30h46M12 72h43l15 15h79l25-25h46M53 21v14l13 13h30M120 20v16l26 26h45M170 20v15l15 15h37M34 80l13-13V31" stroke="#ace6ce" fill="none" opacity=".55" stroke-width="2"/>
+<rect x="26" y="6" width="178" height="17" fill="url(#pins)"/>
+<g fill="#154553" stroke="#f0cc7e" stroke-width="3"><circle cx="13" cy="13" r="6"/><circle cx="217" cy="13" r="6"/><circle cx="13" cy="97" r="6"/><circle cx="217" cy="97" r="6"/></g>
+<g fill="#dbe5de" stroke="#8ba9a7" stroke-width="2"><rect x="-6" y="37" width="32" height="37" rx="2"/><rect x="36" y="86" width="40" height="29" rx="3"/><rect x="139" y="91" width="25" height="24" rx="3"/><rect x="179" y="91" width="25" height="24" rx="3"/></g>
+<g fill="#1d3944" stroke="#132f38"><rect x="77" y="32" width="54" height="49" rx="4"/><rect x="153" y="39" width="28" height="26" rx="3"/><rect x="204" y="32" width="16" height="46" rx="2"/></g>
+<path d="M91 59h22a5 5 0 0 0 0-10 8 8 0 0 0-15-1 6 6 0 0 0-7 11" fill="none" stroke="#8be2d4" stroke-width="2"/>
+<g fill="#daefce"><rect x="39" y="43" width="6" height="14"/><rect x="50" y="43" width="6" height="14"/><rect x="139" y="37" width="6" height="13"/><rect x="139" y="56" width="6" height="13"/></g>
+<circle id="light" cx="195" cy="77" r="4" fill="#aabbbc"/>
+</g></svg></div>
+<div class="stats" id="stats">
+<div><div class="between"><span class="label">System disk</span><strong id="diskValue"></strong></div><div class="track"><div id="disk"></div></div><small id="diskCaption"></small></div>
+<div><div class="between"><span class="label">Memory</span><strong id="memoryValue"></strong></div><div class="track"><div id="memory"></div></div><small id="memoryCaption"></small></div>
+</div></article>
+<div class="panels">
+<div class="panel"><h3>Services and connections</h3>
+<div class="line"><span>File website</span><b id="website"></b></div>
+<div class="line"><span>Guardian timer</span><b id="guardian"></b></div>
+<div class="line"><span>USB monitor</span><b id="monitor"></b></div>
+<div class="line"><span>Wi-Fi</span><b id="net"></b></div><div class="line"><span>Last USB event</span><b id="usb"></b></div><div class="line"><span>Read-only FAT drive</span><b id="mount"></b></div>
+<div class="line"><span>Filen service</span><b id="sync"></b></div>
+<div class="line"><span>Filen backup</span><b id="filen"></b></div><div class="line"><span>Tailscale service</span><b id="tailscale"></b></div>
+<div class="line"><span>Pi clock</span><b id="sampleTime"></b></div></div>
+<div class="panel"><h3>Device settings</h3><p id="hint"></p>
+<div class="actions"><button id="power">Start Pi</button><button id="rename">Rename</button><button id="remove" class="danger">Remove</button></div>
+</div></div>
+<p id="foot">Local lab only. Online means this virtual Pi is reporting to the dashboard. It doesn’t indicate internet access or a verified backup.</p>
+</section>
+</main>
+<dialog id="modal"><form id="editor"><h2 id="dialogTitle"></h2><p id="note"></p><label id="label">Device name<input id="name" maxlength="30" autocomplete="off"></label><div id="error" role="alert"></div><div class="actions"><button id="confirm" class="primary">Save</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script>
+const key=location.hash.slice(1)||sessionStorage.getItem('lab-key');
+if(location.hash){sessionStorage.setItem('lab-key',key);history.replaceState(null,'','/')}
+const $=id=>document.getElementById(id);
+const labels={starting:'Starting',online:'Online',off:'Offline',stale:'No signal',stopping:'Stopping',interrupted:'Interrupted'};
+let registry={}, current='north', waiting=false, edit, disconnected=false, pending='';
+const set=(id,v)=>$(id).textContent=v;
+let expiryTimer;
+function show() {
+  clearTimeout(expiryTimer);
+  const now=Date.now();
+  let next=Infinity;
+  for(const entry of Object.values(registry)){
+    if(entry.state!=='online')continue;
+    const age=now-entry.at*1000;
+    if(!Number.isFinite(entry.at)||age<0||age>=20000){
+      entry.state='stale';
+      entry.metrics=null;
+    }else next=Math.min(next,20000-age);
+  }
+  if(Number.isFinite(next))expiryTimer=setTimeout(show,Math.ceil(next));
+  const list=Object.keys(registry);
+  if(!registry[current]) current='north';
+  $('detail').hidden=!registry[current];
+  $('add').textContent=registry.south?'About this lab':'＋ Add Pi';
+  set('summary',disconnected?'Dashboard disconnected':list.filter(k=>registry[k].state==='online').length+' online · '+list.length+' registered');
+  const nav=$('devices');
+  for(const tile of nav.querySelectorAll('[data-slot]'))if(!list.includes(tile.dataset.slot))tile.remove();
+  if(registry.south)nav.querySelector('.invite')?.remove();
+  for(const key of list){
+    const entry=registry[key];
+    let tile=nav.querySelector('[data-slot="'+key+'"]');
+    if(!tile){
+      tile=$('tile').content.firstElementChild.cloneNode(true);
+      tile.dataset.slot=key;
+      tile.onclick=()=>{current=key;show()};
+      nav.append(tile);
+    }
+    tile.setAttribute('aria-pressed',String(key===current));
+    tile.querySelector('strong').textContent=entry.name;
+    const pill=tile.querySelector('.state');
+    pill.textContent=labels[entry.state];
+    pill.className='state '+entry.state;
+  }
+  if(!registry.south&&!nav.querySelector('.invite')){
+    const invite=document.createElement('button');
+    invite.className='node invite';
+    invite.textContent='＋ Add a second virtual Pi';
+    invite.onclick=()=>openEditor('add');
+    nav.append(invite);
+  }
+  const entry=registry[current];
+  if(!entry)return;
+  const {state,metrics:m}=entry, live=state==='online'&&m;
+  const idle=['off','interrupted'].includes(state);
+  set('title',entry.name);
+  $('light').setAttribute('fill',live?'#c1ff68':'#98aaa7');
+  set('eyebrow',live?'SYSTEM OVERVIEW  /  '+m.id.slice(0,8).toUpperCase():labels[state].toUpperCase());
+  set('model',live?'Raspberry Pi OS Lite  ·  '+m.cores+' cores  ·  '+m.arch:'Virtual Raspberry Pi Zero 2 W');
+  set('uptime',live?'Up for '+Math.floor(m.uptime/60)+' min '+m.uptime%60+' sec  ·  Received '+new Date(entry.at*1000).toLocaleTimeString():
+    state==='starting'?'Starting CloudStick OS. Allow a few minutes.':state==='stopping'?'Saving changes and shutting down…':'Live readings unavailable');
+  $('stats').hidden=!live;
+  if(live){
+    const gb=n=>(n/1073741824).toFixed(2)+' GiB';
+    set('diskValue',gb(m.used)+' used');set('diskCaption',gb(m.free)+' available · '+gb(m.total)+' total');
+    $('disk').style.width=100*m.used/m.total+'%';
+    set('memoryValue',m.ram-m.available+' MiB used');set('memoryCaption',m.available+' MiB available · '+m.ram+' MiB usable');
+    $('memory').style.width=100*(m.ram-m.available)/m.ram+'%';
+  }
+  set('net',live?(m.network==='isolated'?'Isolated lab':'Not checked'):'—');
+  const shared=live && m.shared_status;
+  const fields=shared?.schema===1 ? shared.fields : null;
+  const read=name=>fields?.[name]?.value;
+  const legacy=live && !('shared_status' in m);
+  const serviceLabels={active:'Active',inactive:'Inactive',activating:'Starting',failed:'Failed','not-installed':'Not installed',masked:'Masked',deactivating:'Stopping',reloading:'Reloading',maintenance:'Maintenance'};
+  const services=[
+    ['website','website','cloudstick-direct-ui.service'],
+    ['guardian','guardian','cloudstick-guardian.timer'],
+    ['monitor','usb_monitor','cloudstick-usb-watch.service'],
+    ['sync','filen_service','cloudstick-filen-usb.service'],
+    ['tailscale','tailscale_service','tailscaled.service']
+  ];
+  for(const [id,name,unit] of services){
+    let status=legacy?m.services?.[unit]:read(name);
+    if(typeof status==='boolean')status=status?'active':'inactive';
+    set(id,live?(serviceLabels[status]||'Unknown'):'—');
+    $(id).style.color=status==='failed'?'#ae392b':status==='active'?'var(--sea)':'';
+  }
+  const event=read('usb_monitor')===true && read('usb_last_event');
+  set('usb',live?(event?event.replaceAll('-',' '):'Unknown'):'—');
+  const mount=read('read_only_mount');
+  set('mount',live?(mount===true?'Confirmed':mount===false?'Check drive':'Unknown'):'—');
+  set('sampleTime',live?(fields?shared.observed_at.replace('T',' ').replace(/(\.\d+)?\+00:00$/,' UTC'):'Unknown'):'—');
+  set('filen',live?'Unverified':'—');
+  set('hint',live?'This virtual Pi has its own disk. Shutting it down keeps its files and name.':
+    idle?'Start this device to see current readings.':'Wait for the next report from this device.');
+  set('power',idle?'Start Pi':'Shut down');
+  $('power').disabled=disconnected||(!idle&&!live)||pending===current;
+  $('remove').hidden=current==='north'||state!=='off';
+  $('rename').disabled=$('add').disabled=$('remove').disabled=disconnected;
+}
+async function update(body){
+  if(waiting&&!body)return;
+  const write=!!body;
+  if(!write)waiting=true;
+  const serial=++update.seq;
+  try {
+    const response=await fetch('/devices',{method:write?'POST':'GET',headers:{'X-Lab-Key':key||''},body:write?JSON.stringify(body):undefined,signal:AbortSignal.timeout(12000)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'Reopen the lab from your applications menu.');
+    if(!write&&serial!==update.seq)return;
+    registry=data;disconnected=false;
+    if(body?.action==='add')current='south';
+    if(pending && (!registry[pending]||registry[pending].state!=='online'))pending='';
+    set('problem','');show();
+  }catch(e){
+    if(write)throw e;
+    disconnected=true;
+    for(const d of Object.values(registry))d.state='stale';
+    set('problem','The local lab is unavailable. Reopen CloudStick OS Lab.');show();
+  }finally{if(!write)waiting=false}
+}
+update.seq=0;
+function openEditor(mode){
+  const slot=mode==='add'?'south':current;
+  const name=registry[slot]?.name||'Office Pi';
+  edit={action:mode,slot};
+  const texts={
+    add:['Add a virtual Pi','This lab has a second isolated Raspberry Pi available. Give it a name to see both devices on one page.','Add Pi'],
+    rename:['Rename device','Choose a name that helps you identify this Pi in your dashboard.','Save name'],
+    remove:['Remove '+name+'?','This removes the device from your dashboard. Its virtual disk stays on this laptop.','Remove'],
+    stop:['Shut down '+name+'?','This powers off only the selected virtual Pi. Your laptop and other devices stay on.','Shut down']
+  }[mode];
+  set('dialogTitle',texts[0]);set('note',texts[1]);set('confirm',texts[2]);
+  $('label').hidden=!['add','rename'].includes(mode);
+  $('name').value=name;set('error','');$('modal').showModal();
+  if(!$('label').hidden)$('name').select();
+}
+$('add').onclick=()=>{
+  if(!registry.south)return openEditor('add');
+  edit=null;
+  set('dialogTitle','Two virtual Pis');
+  set('note','Both slots are in use. Each runs a separate Raspberry Pi OS Lite disk on this laptop. Shut down the second device and remove it to try adding it again. Physical devices cannot be paired in this prototype.');
+  $('label').hidden=true;
+  $('confirm').hidden=true;
+  set('cancel','Close');
+  set('error','');
+  $('modal').showModal();
+};
+$('modal').addEventListener('close',()=>{$('confirm').hidden=false;set('cancel','Cancel')});
+$('rename').onclick=()=>openEditor('rename');
+$('remove').onclick=()=>openEditor('remove');
+$('power').onclick=async()=>{
+  if(registry[current].state==='online')return openEditor('stop');
+  $('power').disabled=true;
+  try{await update({action:'start',slot:current})}catch(e){set('problem',e.message)}
+};
+$('cancel').onclick=()=>$('modal').close();
+$('editor').onsubmit=async event=>{
+  event.preventDefault();
+  if(!edit)return;
+  $('confirm').disabled=true;
+  try{
+    await update({...edit,name:$('name').value});
+    if(edit.action==='stop')pending=edit.slot;
+    $('modal').close();show();
+  }catch(e){set('error',e.message)}
+  finally{$('confirm').disabled=false}
+};
+update();setInterval(()=>{if(!document.hidden&&!$('confirm').disabled)update()},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();update()}});
+</script>
+</body>
+</html>

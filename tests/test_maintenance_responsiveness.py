@@ -2,7 +2,8 @@
 import json
 import threading
 import unittest
-from test_maintenance_accepted_job import exercise, TOKEN, STATE
+
+from test_maintenance_accepted_job import JOB, TOKEN, exercise
 
 
 def raw(action, **fields):
@@ -34,7 +35,7 @@ class Responsiveness(unittest.TestCase):
                 return True
             if n == 10:
                 self.assertFalse(release.is_set())
-                self.assertEqual(json.loads(files[STATE+'job.json'])['state'], 'pending')
+                self.assertEqual(json.loads(files[JOB])['state'], 'pending')
                 return False  # idle timeout while worker held must not exit
             release.set()
             for worker in workers:
@@ -48,14 +49,14 @@ class Responsiveness(unittest.TestCase):
         self.assertEqual(replies[1]['result']['id'], 'b'*48)
         self.assertEqual(replies[1]['result']['state'], 'pending')
         self.assertEqual(len(calls), 2)
-        self.assertEqual(json.loads(files[STATE+'job.json'])['state'], 'success')
+        self.assertEqual(json.loads(files[JOB])['state'], 'success')
 
-    def test_later_job_after_completion_or_failure(self):
+    def test_later_job_requires_confirmed_outcome(self):
         for failure in (False, True):
             with self.subTest(failure=failure):
                 now = [100]
                 pending = [raw('restart', service='website'), raw('restart', service='website')]
-                def poll(n, files, workers):
+                def poll(n, files, workers, now=now):
                     if n == 2:
                         for worker in workers:
                             worker.join(2)
@@ -68,10 +69,15 @@ class Responsiveness(unittest.TestCase):
                     return n <= 2
                 # run fixture accepts two executions with identical allowlisted commands
                 files, calls, replies, events = exercise(requests=pending, on_poll=poll,
-                    clock=lambda: now[0], worker_exception=failure)
-                self.assertEqual([r['code'] for r in replies], [202, 202])
-                self.assertEqual(json.loads(files[STATE+'job.json'])['state'],
-                                 'failed' if failure else 'success')
+                    clock=lambda now=now: now[0], worker_exception=failure)
+                self.assertEqual([r['code'] for r in replies], [202, 409 if failure else 202])
+                if failure:
+                    self.assertEqual(replies[1]['result']['recovery']['job'], replies[0]['result']['id'])
+                    self.assertEqual(len([e for e in events if isinstance(e, dict) and 'state' in e]), 1)
+                else:
+                    self.assertEqual(len(calls), 4)
+                self.assertEqual(json.loads(files[JOB])['state'],
+                                 'pending' if failure else 'success')
 
     def test_busy_before_final_save(self):
         saving, release = threading.Event(), threading.Event()
@@ -97,17 +103,18 @@ class Responsiveness(unittest.TestCase):
             on_poll=poll, on_print=before_save, on_reply=reply, clock=lambda: now[0])
         self.assertEqual([r['code'] for r in replies], [202, 429])
         self.assertEqual(len(calls), 2)
-        self.assertEqual(json.loads(files[STATE+'job.json'])['id'], 'b'*48)
+        self.assertEqual(json.loads(files[JOB])['id'], 'b'*48)
 
     def test_start_failure_truthful(self):
         files, calls, replies, _ = exercise(start_failure=True)
         self.assertEqual(replies[0]['code'], 202)
         self.assertEqual(calls, [])
-        self.assertEqual(json.loads(files[STATE+'job.json'])['state'], 'failed')
+        self.assertEqual(json.loads(files[JOB])['state'], 'failed')
 
     def test_unexpected_worker_exception_truthful(self):
-        files, calls, replies, _ = exercise(worker_exception=True)
-        self.assertEqual(json.loads(files[STATE+'job.json'])['state'], 'failed')
+        files, _, replies, _ = exercise(worker_exception=True)
+        self.assertEqual(replies[0]['code'], 202)
+        self.assertEqual(json.loads(files[JOB])['state'], 'pending')
 
 
 if __name__ == '__main__':

@@ -3,12 +3,12 @@ import base64
 import io
 import json
 import os
-from pathlib import Path
 import runpy
 import tempfile
 import unittest
-from unittest.mock import patch
 from email.message import Message
+from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = ROOT / 'installer/payload'
@@ -27,20 +27,24 @@ class Baseline(unittest.TestCase):
         self.assertEqual(ns['request']({'action': 'restart', 'service': 'refresh'})[0], 401)
         ns['valid_session'] = lambda *args, **kw: True
         self.assertEqual(ns['request']({'action': 'restart', 'service': 'arbitrary.service'})[0], 400)
-        ns['read_state'] = lambda *args: {}
+        ns['BOOT'] = 'synthetic-boot'
+        ns['load_job'] = dict
         saved = []
-        ns['save_state'] = lambda *args: saved.append(args)
+        ns['save_job'] = saved.append
         code, result, job = ns['request']({'action': 'restart', 'service': 'refresh'})
         self.assertEqual(code, 202)
         self.assertEqual(job['unit'], 'cloudstick-direct-refresh.timer')
-        self.assertTrue(saved)
+        self.assertEqual(result, job)
+        self.assertEqual(saved, [job])
+        self.assertEqual(job['boot'], 'synthetic-boot')
+        self.assertEqual(job['state'], 'pending')
 
     def test_shared_folder_configuration(self):
         with patch.dict(os.environ, {'CLOUDSTICK_SHARED_FOLDER': 'synthetic'}):
             self.assertEqual(runpy.run_path(str(WEB))['SHARED_FOLDER'], 'synthetic')
         for value in ('../escape', '', '.', 'nested/path', 'back\\slash'):
-            with patch.dict(os.environ, {'CLOUDSTICK_SHARED_FOLDER': value}):
-                with self.assertRaises(ValueError): runpy.run_path(str(WEB))
+            with patch.dict(os.environ, {'CLOUDSTICK_SHARED_FOLDER': value}), self.assertRaises(ValueError):
+                runpy.run_path(str(WEB))
 
     def handler(self, namespace, path):
         h = namespace['Handler'].__new__(namespace['Handler'])
@@ -85,9 +89,9 @@ class Baseline(unittest.TestCase):
         self.assertNotIn('mount_time', inspect.getsource(web['Handler'].bulk_download))
 
     def test_individual_download_failure_integrity(self):
+        from contextlib import ExitStack
         from http.client import HTTPResponse, IncompleteRead
         from http.server import BaseHTTPRequestHandler
-        from contextlib import ExitStack
         web = runpy.run_path(str(WEB))
         data = b'synthetic file content\n' * 7000
         class Socket:
@@ -126,7 +130,7 @@ class Baseline(unittest.TestCase):
                             return FailingSource(data)
                         stack.enter_context(patch('os.fdopen', side_effect=failing_source))
                     if mode == 'headers':
-                        def partial_headers():
+                        def partial_headers(h=h):
                             h.wfile.write(b'HTTP/1.0 200 OK\r\n')
                             raise OSError('synthetic header-write failure')
                         h.end_headers = partial_headers
@@ -177,8 +181,16 @@ class Baseline(unittest.TestCase):
             boot = root / 'boot'; boot.write_text('synthetic-boot')
             def location(name):
                 return {'/var/lib/cloudstick-public-probe': private, '/proc/sys/kernel/random/boot_id': boot}[name]
-            with patch.dict(g.__globals__, Path=location, run=lambda *args, **kw: (0, '401'), report=lambda msg: None):
-                g()
+            with patch.dict(g.__globals__, Path=location, report=lambda msg: None):
+                with patch.dict(g.__globals__, run=lambda *a, **kw: self.fail('Private mode ran a probe')):
+                    g()
+                skipped = json.loads((private / 'status.json').read_text())
+                self.assertTrue(skipped['skipped'])
+                self.assertFalse(skipped['ok'])
+                self.assertIsNone(skipped['http_code'])
+                with patch.dict(g.__globals__, PUBLIC='https://fixture.example.ts.net',
+                                run=lambda *args, **kw: (0, '401')):
+                    g()
             result = json.loads((private / 'status.json').read_text())
             self.assertTrue(result['ok']); self.assertEqual(result['boot_id'], 'synthetic-boot')
             self.assertEqual((private.stat().st_mode & 0o777), 0o700)

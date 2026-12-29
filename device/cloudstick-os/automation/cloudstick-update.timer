@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for signed CloudStick releases every six hours
+Wants=cloudstick-observe.timer
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=6h
+RandomizedDelaySec=10min
+[Install]
+WantedBy=timers.target
+Also=cloudstick-update-recovery.service cloudstick-update-resume.service

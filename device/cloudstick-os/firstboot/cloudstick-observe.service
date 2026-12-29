@@ -1,0 +1,14 @@
+[Unit]
+Description=Record CloudStick diagnostic changes
+After=local-fs.target
+[Service]
+Type=oneshot
+User=pi
+Environment=HOME=/home/pi
+ExecStart=/usr/bin/python3 -ISB /usr/share/cloudstick-first-setup/diagnostic_agent.py
+TimeoutStartSec=45
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+UMask=0077

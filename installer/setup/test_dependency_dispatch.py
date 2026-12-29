@@ -1,0 +1,87 @@
+import unittest
+from unittest.mock import patch
+
+import privileged_helper as helper
+
+
+class TestDependencyDispatch(unittest.TestCase):
+
+    def test_fixed_dependency_dispatch(self):
+        with (
+            patch.object(helper.os, "geteuid", return_value=0),
+            patch.object(helper.sys, "flags") as flags,
+            patch.object(helper, "verify_trusted_tree"),
+            patch.object(helper.sys.stdin, "isatty",
+                         return_value=True),
+            patch.object(helper, "check_metadata"),
+            patch.object(helper.os, "open", return_value=99),
+            patch.object(helper.os, "fstat") as info,
+            patch.object(helper.os, "close"),
+            patch.object(helper.fcntl, "flock"),
+            patch.object(helper.subprocess, "run") as run,
+        ):
+            flags.isolated = 1
+            info.return_value.st_mode = 0o100600
+            info.return_value.st_nlink = 1
+
+            helper.execute("install-dependencies")
+
+            run.assert_called_once()
+
+            command = run.call_args.args[0]
+
+            self.assertEqual(
+                command[:4],
+                ["/usr/bin/python3", "-I", "-B", "-c"],
+            )
+
+            self.assertIn(
+                "install_packages()", command[4]
+            )
+
+            self.assertIn(
+                "/usr/lib/cloudstick-installer/setup",
+                command[4],
+            )
+
+            self.assertEqual(
+                run.call_args.kwargs["env"],
+                helper.ENVIRONMENT,
+            )
+
+    def test_unprivileged_dispatch_blocked(self):
+        with (
+            patch.object(helper.os, "geteuid",
+                         return_value=1000),
+            patch.object(helper.subprocess, "run") as run,
+        ):
+            with self.assertRaises(
+                helper.InstallationBlocked
+            ):
+                helper.execute("install-dependencies")
+
+            run.assert_not_called()
+
+    def test_unexpected_argument_blocked(self):
+        with (
+            patch.object(helper.os, "geteuid", return_value=0),
+            patch.object(helper.sys, "flags") as flags,
+            patch.object(helper, "verify_trusted_tree"),
+            patch.object(helper.sys.stdin, "isatty",
+                         return_value=True),
+            patch.object(helper.subprocess, "run") as run,
+        ):
+            flags.isolated = 1
+
+            with self.assertRaises(
+                helper.InstallationBlocked
+            ):
+                helper.execute(
+                    "install-dependencies", "unexpected"
+                )
+
+            run.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

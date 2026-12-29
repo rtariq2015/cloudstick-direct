@@ -1,5 +1,447 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev18 website and Guardian update · 2026-12-29T14:10:25Z
+
+Tested with dev16 on the original 42.15 base. Other starting versions and custom website overrides are outside this test. The virtual Pi used controlled service startup and a delayed Guardian timer. Physical USB, live backup delivery, public access and sudden power loss remain unverified for dev18. Keep earlier recovery copies separate from the [current build inventory](../release/SHA256SUMS). No signed download is available for this preview.
+
+[Test details](../release/README.md#dev18-virtual-update) · [Update guide](UPDATING.md)
+
+## Preview 42.16 dev17 virtual installation tests · 2026-12-29T13:07:15Z
+
+The app update keeps the existing website and Guardian. Their new versions were tested only on the fresh virtual card. Printing was disabled in the virtual Pi, so two CUPS startup checks failed. Physical USB, cloud delivery and a real laptop login remain untested for dev17. Use the [corrected package checksums](../release/SHA256SUMS) to distinguish this build from the earlier dev17 test set. The old set failed fresh setup and should stay out of distribution.
+
+[Test details](../release/README.md#dev17-virtual-installation-tests) · [Update guide](UPDATING.md)
+
+## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
+
+The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed. An older interrupted install may lack the evidence needed by **Check install**. Keep the hold in that case. The eight findings in the dev16 table below are historical. No lost credentials were demonstrated.
+
+[Dev17 test details](../release/README.md#dev17-offline-results) · [Update guide](UPDATING.md)
+
+## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
+
+[Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)
+
+| Where | What can go wrong | What needs checking |
+| --- | --- | --- |
+| Link after an interrupted install | An unresolved install receipt blocks the next update even after recovery. | Match the exact install to fresh recovery evidence. Never retry an uncertain install automatically. |
+| Home-only updates | A failed launch can clear the previous rollback choice when Home falls back to the packaged version. | Keep a known-good recovery choice. This concerns Home's own update path, separate from device-package recovery. |
+| USB recovery | If a scan holds the drive lock just when recovery starts, the monitor can miss its chance to restore the drive. | Retry only when no restart has occurred, after rechecking ownership. |
+| Website and Guardian | A long download can delay other requests on the same port and cause a misleading password warning. | Distinguish a busy site from a wrong response and test simultaneous downloads. |
+| Laptop sign-in | Install on Pi requires a terminal app that the package lists as optional. | Check for a terminal before offering Install. |
+| Sending without installing | Service readings can remain on screen after a transfer even when Link has marked them stale. | Clear the readings or refresh immediately. |
+| Setup after choosing Later | Closing and reopening before the first restart can hide the restart button. | Recognize when the prepared card still needs its first restart. |
+| Reopening Accounts | Previously connected services can look unconfigured when Setup opens again. | Read current status first. No evidence that saved credentials were lost. |
+
+The review used the dev16 application source. The proposed stale-result finding for a failed recheck was excluded because the connection handler clears the selected result before starting. These are source findings. The live backup exercise did not reproduce these failures.
+
+## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
+
+[Setup and backup guide](START-HERE.md)
+
+The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.
+
+## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
+
+[Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)
+
+The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen. No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.
+
+## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+No blocking installation issue was observed. The backup monitor was checked while idle. This does not establish that a new file reached cloud storage. No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test.
+
+## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version. No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.
+
+## CloudStick dev16 installation readiness · 2026-12-29T01:31:11Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The current Pi recovery record, idle drive and backup queue still need to pass protected checks. Host identity is checked again on login. A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting.
+
+## CloudStick 42.16 dev16 private update prepared · 2026-12-29T00:34:53Z
+
+[Build inventory](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The verified set requires dev16 Link and the dev16 Pi updater, plus a separately verified public key on both devices. Live compatibility and the supervised sign-in remain untested for dev16. No physical Pi access or change to installed software, verification keys or storage. USB and cloud operation were outside this check.
+
+## CloudStick 42.16 dev16 signed virtual Pi upgrade and rollback · 2026-12-29T00:25:51Z
+
+[Build and results](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Only dev15 apps on the original 42.15 base were tested. Fresh dev15 cards and real Link sign-in are unverified. A running older connection may need one normal desktop sign-in to load dev16. No physical Pi access, live laptop installation, production signing, real USB or cloud transfer. The guest used synthetic data and simulated approval and service inputs. Three older out-of-scope test failures documented in the earlier refresh check were not rerun.
+
+## CloudStick 42.16 dev16 automatic Link refresh · 2026-12-29T00:01:31Z
+
+[Pi connection](../device/cloudstick-os/firstboot/direct_server.py) · [Link](../device/cloudstick-os/laptop/start.py) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The signed update recipe still covers dev10 to dev15. A signed upgrade and recovery path from dev15 and the standard laptop sign-in still need separate verification. No access to the working Pi or change to the installed laptop app. The tests used synthetic data. A listener already running dev15 needs one initial activation of the new code. Future refreshes can wait for sessions to end or maintenance to be resolved. Three older test methods failed identically on the unchanged starting commit and this candidate. They cover historical file hashes, a maintenance test missing its lock and a permissions check.
+
+## CloudStick 42.16 dev15 private connection refresh · 2026-12-28T23:45:03Z
+
+[Release inventory](../release/SHA256SUMS) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+The original update window stopped before transfer. The approved terminal handoff completed the installation. The update still needs a reliable way to refresh an older private listener. If an open dashboard still shows an earlier reading, choose **Check now**.
+
+## CloudStick 42.16 dev15 in-place update · 2026-12-28T23:38:16Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Link’s standard sign-in window stopped before transfer. A supervised laptop terminal completed the installation. Test the built-in sign-in window separately before wider use. The paired connection could not display recent Guardian results, although the Pi itself reported success. No new file was uploaded or downloaded to check Filen end to end. Physical rollback and startup after a reboot remain untested for this installation. One physical in-place upgrade. No SD card formatting, reboot, new pairing, real cloud transfer, public endpoint check or physical rollback test. No public release.
+
+## CloudStick 42.16 dev15 upgrade and recovery · 2026-12-28T22:56:42Z
+
+[Build and tests](../release/README.md) · [Update guide](UPDATING.md) · [Earlier draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14)
+
+Local source `f967e9abe971c4be87687734e03faff1242a8415`. Limited to the tested dev10 starting pair on the original 42.15 base. Link dev15 and updater dev15.1 are separate prerequisites. No production signature, public download, distributable card image or physical acceptance. Earlier results below are historical. The lab does not prove device readiness.
+
+## CloudStick Direct release preparation · 2026-12-28T22:29:10Z
+
+[Draft #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) · [Build and audit](../release/README.md)
+
+The current signed update path covers an earlier version pair. A dev15 migration, recovery packages, matching boot image and interrupted setup tests are still needed. Selected tests passed. Static scan warnings remain. Filen backup stores credentials unencrypted on the Pi. Keep test cards secure. Reports below describe earlier revisions.
+
+## Link 42.16 dev14 remote installation · 2026-12-28T21:55:13Z
+
+[Remote installation](PROJECT-STATUS.md#link-4216-dev14-remote-installation) · After an uncertain installation or pending recovery, Link has no automatic way to reconcile the result. Check the update history before any further action. Reviewing a delivery cannot clear an installation hold.
+
+## Preview 42.16 dev13 supervised installation · 2026-12-28T21:34:05Z
+
+[Supervised installation](PROJECT-STATUS.md#preview-4216-dev13-supervised-installation) · Link’s standard transfer could not confirm delivery. The laptop Install button was temporary. A synthetic compatibility test showed that older readers can hide newer history entries. Future builds need a separately approved signing arrangement. Never reuse a test key or accept a file just because it came with a public key.
+
+## Preview 42.16 dev13 signing readiness · 2026-12-28T21:04:15Z
+
+[Signing readiness](PROJECT-STATUS.md#preview-4216-dev13-signing-readiness) · The standard procedure needs an independent offline signer. A temporary process on the receiving laptop shares its operating system and requires a separate decision.
+
+## Preview 42.16 dev13 updater setup · 2026-12-28T20:48:41Z
+
+[Updater setup](PROJECT-STATUS.md#preview-4216-dev13-updater-setup) · Neither delivery method has a verified release available. Both require trusted publisher keys and signed packages. The GitHub release list contained previews only at the recorded check.
+
+## Preview 42.16 dev13 readiness prerequisites · 2026-12-28T20:28:44Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-readiness-prerequisites) · Private delivery requires a matching installed baseline, trusted public keys, a signed file and working recovery services. Check free space, backup activity, USB state and the last update revision before use.
+
+## Preview 42.16 dev13 update readiness · 2026-12-28T20:19:26Z
+
+[Readiness](PROJECT-STATUS.md#preview-4216-dev13-update-readiness) · Readiness still depends on verified installed files, idle backups, USB disconnection, the last update revision and recovery settings. The private route also requires the matching Link and updater, trusted public keys and an approved signature.
+
+## Preview 42.16 dev13 in-place update preparation · 2026-12-28T20:03:40Z
+
+[Preparation](PROJECT-STATUS.md#preview-4216-dev13-in-place-update-preparation) · A production signature, device verification and first-use provisioning remain necessary. Confirm both recovery services are installed, enabled and loaded even when scheduled updates are off. Preserve the existing update schedule.
+
+## Preview 42.16 dev13 independent review · 2026-12-28T19:52:46Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev13-independent-review) · The older backup service can report that it is running without proving it reopened the backup queue. Verify backup operation after any physical rollback. No data loss was observed in the offline tests.
+
+## Preview 42.16 dev13 private update fixes · 2026-12-28T19:41:09Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev13-private-update-fixes) · Before a real transfer, verify both dev13 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev13. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.
+
+## Preview 42.16 dev12 independent review · 2026-12-28T19:18:17Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev12-independent-review) · Medium — A successful restore can still show a recovery warning. The Pi can finish recovery and save the result internally, then stop before it updates the history shown on screen. In simulation the warning survived both startup checks and a repeat submission. No additional installation ran. Medium — Link offers to send an update it will block. After the user reviews an interrupted maintenance request on the Pi, Send to Pi can become available while the transfer still refuses to start. Link suggests checking the inbox and login even though it sent nothing. Low — Closing Link can hide the transfer result. An approved transfer can finish after the Link window closes. The user loses sight of the receipt. Installing the file still requires approval on the Pi.
+
+## Preview 42.16 dev12 private update fixes · 2026-12-28T19:11:39Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev12-private-update-fixes) · Before a real transfer, verify both dev12 packages, startup recovery, publisher trust and the paired SSH identity. Generate a new file signed for dev12. This delivery path requires the 42.15 installer and dev4 desktop as its starting point. It delivers the reviewed dev10 installer and desktop with recovery copies. Other starting versions remain unverified.
+
+## Preview 42.16 dev11 independent review · 2026-12-28T18:55:42Z
+
+[Independent review](PROJECT-STATUS.md#preview-4216-dev11-independent-review) · Medium — Rollback failure can leave the history on “Installing”. If both installation and restoration fail, the journal retains the restore step and services stay paused. The private window says the result is unconfirmed and points to a stale history. Low — The review window can stop responding. An unexpected file validation error can leave the Pi window waiting with its controls disabled. Installation has not started. Low — The SSH login instructions omit a requirement. A working terminal login may rely on a custom key selected only by SSH configuration. Link ignores that configuration and cannot prompt for a password.
+
+## Preview 42.16 dev11 private update · 2026-12-28T18:47:16Z
+
+[Private update](PROJECT-STATUS.md#preview-4216-dev11-private-update) · A real update still requires a trusted private publisher, a signed file, a verified SSH identity for the pairing, both dev11 packages and enabled startup recovery. The Pi must start with the reviewed 42.15 installer and 42.16 dev4 desktop. Other starting versions and future updates need separate verification.
+
+## Preview 42.16 dev10 update readiness · 2026-12-28T18:08:01Z
+
+[Delivery requirements](PROJECT-STATUS.md#preview-4216-dev10-update-readiness) · No signed dev10 offer on the configured release channel. The local package set alone cannot complete the supported update. Hardware compatibility, rollback on hardware and a real backup after the update remain unverified.
+
+## Preview 42.16 dev10 independent review · 2026-12-28T17:31:31Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev10-independent-review) · Dev10 is ready for a supervised spare-card trial. Keep the working card and original recovery copies. Verify the installed starting versions and the separate updater package before changing anything. Physical USB and real Filen results remain unknown. Use one writer per backup folder. An earlier unresolved upload can need manual checking and can hold up an update.
+
+## Preview 42.16 dev10 installation and diagnostics · 2026-12-28T17:01:08Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev10-installation-and-diagnostics) · Skip dev6 through dev9. Dev10 needs the matching updater first. Full independent review and physical verification are pending. Keep the working card and original files. Manual downgrades can leave older readers unable to display new history entries.
+
+## Preview 42.16 dev9 independent review · 2026-12-28T16:44:24Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev9-independent-review) · The Pi can show a Filen conflict or a wait for safe eject while diagnostic history still shows an older verified transfer. Check Home and confirm the file before relying on the backup. An installation outside the supported order can leave the old card files in place while the two application versions look current. Verify the installation record and the full kit before relying on a version match. Existing custom start rules can block the updater or recovery service even after registration succeeds. Check the effective startup configuration before migration. Preserve administrator settings.
+
+## Preview 42.16 dev9 update verification · 2026-12-28T16:33:46Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev9-update-verification) · Skip dev6 through dev8. Dev9 needs the matching updater installed first. Its full independent review and physical verification are pending. Keep your working card and original files.
+
+## Preview 42.16 dev8 independent review · 2026-12-28T16:15:56Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev8-independent-review) · High priority. A backup worker can exit or start retrying after the first running check. The updater can still report success before that worker has verified its queue. Medium priority. The 42.15 updater can accept a dev8 offer before the separate updater upgrade. After rollback it remembers the attempted revision and skips the same offer.
+
+## Preview 42.16 dev8 backup recovery · 2026-12-28T16:06:46Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev8-backup-recovery) · Older uploads that lost confirmation before dev8 have no new write record and can still need manual recovery. Preserve the source files. Skip dev6 and dev7. Dev8 has only been tested offline using the 42.15 setup and dev4 Pi desktop as the starting point.
+
+## Preview 42.16 dev7 independent review · 2026-12-28T15:49:32Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev7-independent-review) · High priority. If an edit follows an upload that reached Filen without confirmation, Current can stay stale across retries. The new copy remains queued. The worker waits for pending uploads before letting an upgrade proceed. A persistent conflict can also delay the next upgrade. Keep the original files and queue intact.
+
+## Preview 42.16 dev7 compatibility and rollback · 2026-12-28T15:38:51Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev7-compatibility-and-rollback) · The original updater cannot switch the complete kit. The tested path requires a separate updater upgrade before the two application packages. Repeated service recovery failures still require attention. The new recovery path limits restoration attempts to two. Dev6 remains blocked. The dev7 results cover the tested 42.15 and dev4 combination only.
+
+## Preview 42.16 dev6 update and rollback · 2026-12-28T15:15:51Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev6-update-and-rollback) · Preview 42.16 dev6 rejects the original 42.15 installation record after the updater changes the software version. The updater reverted the change. The two packages leave the older USB monitor, setup scripts and card recovery copies in place. The old setup scripts cannot use the new website action. A matching monitor is required for the new backup worker.
+
+## Preview 42.16 dev6 backup protection · 2026-12-28T14:54:44Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev6-backup-protection) · Use one writer per backup folder. Another client can modify data between separate cloud checks and writes. The worker requires the matching USB monitor and a kernel that supplies unique mount IDs. Older kernels can leave capture paused. A host that only unmounts can leave it waiting. Existing queued data retains its original checks.
+
+## Preview 42.16 dev5 review and project audit · 2026-12-28T14:20:07Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev5-review-and-project-audit) · Automatic backup can verify a partial file after a long pause. Transfer verification alone cannot prove the host has finished writing. An untracked same-name cloud file may be replaced without a verified history copy. Actual provider collision behavior is unverified. The package updater omits the separate card scripts and deployed recovery copies. The old card rejects the new website action. Service resume failures can require intervention after a package update. An interrupted restore also stops for help. Laptop Manager has a 900-second limit. Publishing and checking the website can take 920 seconds before overhead. A shared website login cooldown can briefly delay other visitors. This behavior predates dev5. An isolated installer fixture was incomplete. The previous guest checks do not qualify physical deployment.
+
+## Preview 42.16 website setup · 2026-12-28T13:55:34Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-website-setup) · The timing fix is in the dev5 candidate. Earlier installations retain the old timing. New Tailscale permissions, internet reachability and signed-in downloads still need a supervised hardware test.
+
+## Preview 42.16 dev4 website startup · 2026-12-28T13:28:54Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-website-startup) · The installer can give up before a public address is ready. The first public check failed without a detailed reason. The supervised recovery succeeded. A real signed-in download is still unverified.
+
+## Preview 42.16 dev4 public access · 2026-12-28T12:47:24Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-public-access) · The USB controller remained configured. The reason the built-in recovery tool stopped is unknown. The public login and download have not been verified.
+
+## Preview 42.16 dev4 website check · 2026-12-28T11:52:11Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-website-check) · The public login and public download remain unverified. The connection exit code does not identify the cause.
+
+## Preview 42.16 dev4 folder backup test · 2026-12-28T05:01:31Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-folder-backup-test) · The fresh combined image has only been tested offline. It needs independent review and a supervised spare-card trial. Public website access was not activated or tested from the internet. Two printing warnings in the virtual test are expected because that profile disables printing.
+
+## Preview 42.16 dev4 restart and backup check · 2026-12-28T04:25:43Z
+
+[Verification limits](PROJECT-STATUS.md#preview-4216-dev4-restart-and-backup-check) · The small-file check does not cover large transfers, interrupted uploads, full recovery or access from another network.
+
+## Preview 42.16 dev4 supervised update · 2026-12-28T03:53:16Z
+
+[Supervised update findings](PROJECT-STATUS.md#preview-4216-dev4-supervised-update). A working pairing can coexist with an SSH identity mismatch. Confirm the public fingerprint on the Pi before proceeding. If Link shows no recent report, check the local reporting timer separately from Guardian. Verify the timer on the next approved startup test.
+
+## Preview 42.16 dev4 independent review · 2026-12-28T03:04:56Z
+
+[Read the dev4 review](PROJECT-STATUS.md#preview-4216-dev4-independent-review). After returning to 42.15, use one Link window to prevent overlapping saves. If Link abruptly stops while pairing, a private temporary copy can remain even after local removal. Use **Revoke** on the Pi to end access. Review cleanup of abandoned pairing files before wider use. The three dev3 findings passed their dev4 checks.
+
+## Preview 42.16 dev4 pairing fixes · 2026-12-28T02:57:47Z
+
+[All three dev3 findings passed the new checks](PROJECT-STATUS.md#preview-4216-dev4-pairing-fixes). Close older Link windows before changing versions. The window check covers standard Linux launchers. A sudden stop during a save can leave an empty pairing entry. Check access on the Pi, choose **Revoke** there to end permission and remove the local entry in Link before pairing again. Independent review of dev4, live delivery and a physical trial remain open.
+
+## Preview 42.16 dev3 independent review · 2026-12-28T02:34:30Z
+
+[See the three findings and recovery steps](PROJECT-STATUS.md#preview-4216-dev3-independent-review). An older Link window opened during the final save can replace the new selection. An expired session can retry a pending request to the old Pi during a local pairing change. A complete but unconfirmed save can block a fresh code until Link is reopened and the saved connection removed. Use one version at a time. Revoke on the Pi to end access.
+
+## Pairing update and rollback · 2026-12-28T02:05:29Z
+
+[Both previous findings passed their regression tests](PROJECT-STATUS.md#pairing-update-and-rollback). Close older Link windows before updating. Renamed launchers may escape detection. Old versions still use their original behavior. A disk error can leave removal uncertain, so Link refreshes the screen. Choose **Revoke** on the Pi to end access. The development packages await independent review and a separate hardware trial.
+
+## Final pairing review · 2026-12-28T01:45:54Z
+
+[Review and recovery steps](PROJECT-STATUS.md#final-pairing-review). An older Link window can replace the new saved connection if its pending pairing finishes last. Close older windows before updating. After a disk error during Forget pairing, the dashboard can still show Pairing saved. Close and reopen Link to check. To end Pi access, choose **Revoke** on the Pi. Physical speed, delivery and rollback still need testing.
+
+## Pairing fixes and in-place update test · 2026-12-28T01:33:52Z
+
+[The five fixes passed locally](PROJECT-STATUS.md#pairing-fixes-and-in-place-update-test). The existing 42.15 kit is unchanged. The new packages await independent review. Network delays, physical device performance and recovery after an interrupted update remain unverified.
+
+## Pairing interface review · 2026-12-28T01:07:43Z
+
+[Hold the new pairing screens](PROJECT-STATUS.md#pairing-interface-review). A reopened window can report the wrong status. Overlapping saves can lose a laptop connection. Setup can miss a cancellation warning. A failed save can also leave a private temporary file, and the laptop comparison prompt may wrap to three lines. All five items are open.
+
+## Pairing interface preview · 2026-12-28T00:48:46Z
+
+[The updated screens](PROJECT-STATUS.md#pairing-interface-preview) still need independent review and physical testing. Preview 42.15 still hides the code form when a pairing is saved. See [the current steps](NEXT-STEPS.md). A simulated pairing cannot confirm a real network connection or backup.
+
+## Preview 42.15 card verification · 2026-12-28T00:04:39Z
+
+[Card verification passed](PROJECT-STATUS.md#preview-4215-card-verification). The first boot, storage creation, restart, USB, website, laptop connection and Filen round trip still need physical testing for this build. The ordinary updater keeps the old website. In-place delivery and rollback remain unverified.
+
+## Preview 42.15 spare card preparation · 2026-12-27T23:51:51Z
+
+The [offline checks](PROJECT-STATUS.md#preview-4215-spare-card-preparation) passed. A physical boot, USB file comparison, pairing and Filen restore still need verification. Use the fresh spare image to test the website fixes. The ordinary updater preserves the existing website. Upgrade and rollback on an existing card remain unverified.
+
+## Preview 42.15 independent review · 2026-12-27T23:39:50Z
+
+The two website issues from 42.14 are fixed in the fresh installation. The review found no new confirmed security or data integrity defect in the tested scope. See the [review record](PROJECT-STATUS.md#preview-4215-independent-review).
+
+The standard updater preserves the existing website and maintenance files. Delivery to an existing card and rollback still need separate validation.
+
+No physical Pi, card write, live USB, real power cut, account sign-in, live pairing, Wi-Fi switch or Filen transfer was tested. The review does not approve a production deployment.
+
+## Preview 42.15 · 2026-12-27T23:03:52Z
+
+The two 42.14 website findings passed [offline checks](PROJECT-STATUS.md#preview-4215-test-record). Independent review of Preview 42.15 is pending.
+
+The standard updater preserves the older website and service files. Existing installations need a separately tested upgrade and rollback path to receive these fixes.
+
+These checks used sample data. They do not verify physical USB behavior, power loss, a real Wi-Fi switch, live pairing, an Orca connection or a Filen upload and download. We did not repeat the nine other stress and interruption stages from 42.14.
+
+## Preview 42.14 independent review · 2026-12-27T22:10:23Z
+
+The [review](PROJECT-STATUS.md#preview-4214-independent-review) confirmed two low-severity website issues. The earlier Home and Link cases passed and the new repair record survived simulated interruption.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Low | Repair buttons return too soon | After a lost reply or 30 unsuccessful status checks, all four buttons became available with no review panel. The service still blocked an unresolved repair. No automatic repeat occurred. |
+| Low | Guardian Wi-Fi notice is misleading | The website says these controls leave Wi-Fi alone. When recovery is enabled, Guardian can try another saved network. A simulated third failed check triggered a switch request. |
+
+If the website loses a reply, avoid clicking the repair again. Check diagnostics and lock and unlock Maintenance to retrieve any saved review. A network change can interrupt access.
+
+The ordinary updater preserves the older website and service files. Installing the desktop update alone cannot deliver the full repair fix to an existing card. Upgrade and rollback still need a separate preservation test.
+
+This was an offline review of an unsigned local build. No physical Pi, USB drive, live account or network setting changed. Real power loss, USB writes, privileged repair execution, live pairing, Orca access, Filen transfer and rollback on an existing card remain unverified. Keep real files and unattended use out of this test.
+
+## Preview 42.14 · 2026-12-27T21:49:07Z
+
+The three issues from 42.13 passed [offline regression tests](PROJECT-STATUS.md#preview-4214-test-record). Independent review of the new build is pending.
+
+The ordinary updater keeps the older storage and service files. It cannot deliver all three changes to an existing card. The fresh installation uses the new website and service in fresh11. The legacy Manager still carries the original inactive templates. A full upgrade and rollback that preserve user files and settings remain untested.
+
+The virtual Pi used synthetic files. We tested the packaged Linux laptop app with simulated communication. Physical USB behavior, power loss, live pairing, the Orca connection, real Filen transfers and upgrades on older cards still need separate tests. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
+## Preview 42.13 independent review · 2026-12-27T20:11:59Z
+
+The [independent review](PROJECT-STATUS.md#preview-4213-independent-review) identified three medium issues in Preview 42.13. The coordinator reproduced all three offline.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Wrong Home version after a failed save | If an updated Home stops and the Pi cannot save that it switched back, a fresh check can say the update is running. Link and history repeat the mistake. |
+| Medium | Link forgets an unfinished task when access changes | Pausing and resuming access, or removing and pairing a laptop again, can hide an unfinished task. A new request can replace it before anyone checks what happened. |
+| Medium | The local website forgets an unfinished repair | If the repair service stops before saving its result, the website can accept another repair after 30 seconds. A reboot also removes the temporary record. |
+
+No test showed automatic repetition, sign-in bypass or loss of backup files. A new Link request still required approval on the Pi. The risk is that someone could repeat a repair because the first result is missing.
+
+The updater keeps the installed storage software. Older cards still need a tested upgrade and rollback path that preserves files, accounts, the backup destination and the backup setting.
+
+The reviewer inspected the packaged code and test evidence read-only. The coordinator ran separate offline tests with disposable files and simulated services. This review started no new virtual boots and made no changes to the physical Pi. Live pairing, Orca, USB hardware and Filen transfers remain unverified for this build.
+
+## Preview 42.13 · 2026-12-27T19:54:12Z
+
+The two Link issues from 42.12 passed [offline regression tests](PROJECT-STATUS.md#preview-4213-test-record). The new build still needs independent review. Older replies without version information cannot confirm which Home version is running.
+
+The updater keeps the installed storage software. An older card still needs a tested way to receive the new storage changes and roll back safely while preserving files, accounts, the destination and the backup setting.
+
+The virtual Pi used synthetic files. We tested the packaged Linux laptop app with simulated communication. Physical USB behavior, power loss, live pairing, the Orca connection, real Filen transfers and upgrades on older cards still need separate tests. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
+## Preview 42.12 independent review · 2026-12-27T18:44:53Z
+
+The [independent review](PROJECT-STATUS.md#preview-4212-independent-review) reproduced two medium issues in Preview 42.12. No automatic repeat or unauthorized action was observed.
+
+| Severity | Issue | What the test showed |
+|---|---|---|
+| Medium | Update status after failure or rollback | Link says “The Pi is up to date” even when CloudStick Home is still on the older version. |
+| Medium | Unfinished work after a restart | After a restart, Link can show the Pi as idle and let someone request another task while the previous outcome is unknown. |
+
+The updater keeps the installed storage software. Older cards still need a tested way to receive the storage fixes and roll back while preserving files, accounts, backup destination and pause settings.
+
+This review used isolated test data, simulated connections and saved virtual Pi results. No new Pi boots, physical card writes, real pairing, USB or power-loss trials, Filen transfers or upgrade and rollback trials on an existing card took place. Current physical device health remains unknown.
+
+## Preview 42.12 · 2026-12-27T18:15:47Z
+
+The five findings from 42.11 have [offline fixes and tests](PROJECT-STATUS.md#preview-4212-test-record). Their independent recheck is pending. Earlier findings below apply to earlier builds.
+
+The updater keeps the installed storage software. An older card still needs a tested way to receive the new storage changes and roll back safely while preserving files, accounts, the destination and the backup setting.
+
+The virtual Pi used synthetic data and simulated external services. Link used the packaged apps with simulated communication. Physical USB behavior, power loss, real laptop pairing, Orca, Filen transfers and existing-card upgrades remain unverified for this version. The backup list covers local recovery copies. Only a separate check in Filen can confirm that an uploaded file is there.
+
+## Preview 42.11 independent review · 2026-12-27T17:13:35Z
+
+The [independent review](PROJECT-STATUS.md#preview-4211-independent-review) found five issues in Preview 42.11. The extra tests used synthetic data. They did not demonstrate lost files or unauthorized actions.
+
+| Severity | Area | What can go wrong |
+| --- | --- | --- |
+| Medium | Saving setup progress | A card write error can let Guardian start before the Pi confirms that it saved the final setup record. |
+| Medium | Backup list after a restart | A recent list from the previous boot can look current before the first successful check on this boot. |
+| Low | Backup list on an open page | An open page can keep showing old counts without a warning. A slow storage request can leave Overview waiting. |
+| Medium | Update results in Link | With an update source configured, Link rejects four valid replies from the Pi. Its next health check can fail too. |
+| Medium | Interrupted maintenance | If the Pi stops recording an approved action partway through, Link can say it is still running and block other requests. |
+
+The existing updater preserves the installed storage software. Installing the general helper alone would leave an older card without the new backup list behavior. Moving this change to an existing card needs a separate migration and rollback test with the drive, accounts, destination and pause setting preserved.
+
+No new virtual boots, physical Pi access, card writes, real account sign-ins, Orca registration, live pairing, signed upgrades, scanner connections or Filen transfers took place. The current health of physical devices is unknown.
+
+## Preview 42.11 · 2026-12-27T16:56:03Z
+
+**Independent review pending.** The [42.11 tests](PROJECT-STATUS.md#preview-4211-test-record) cover the two concerns in 42.10. Both SSH starting states and drive preservation passed in the virtual lab.
+
+The laptop checks used the packaged Pi handlers with simulated communication. No live pairing, Orca registration or remote maintenance took place. The virtual Pi uses a modified board description, offline dependency checks and substitutes for the USB controller and cloud backup. The lab disables printing, which produced CUPS warnings on restart. These checks cannot confirm a real power cut, physical USB behavior, Wi-Fi, external SSH access, large catalogs or Filen uploads. Signed upgrades and rollback on hardware remain unverified.
+
+Link requires a paired, reachable Pi. A scheduled check alone cannot confirm a successful Guardian run. Website restart, Wi-Fi scan and update check require local approval. The earlier findings below remain as historical records.
+
+## Preview 42.10 independent review · 2026-12-27T15:15:10Z
+
+The [independent review](PROJECT-STATUS.md#preview-4210-independent-review) identified two medium concerns. The original SSH interruption cases passed.
+
+| Severity | What can happen | How to verify the fix |
+| --- | --- | --- |
+| Medium | After setup turns Guardian on, a sudden stop before the final success record can leave it scheduled. Guardian can try to repair Wi-Fi while Accounts are still locked. | On a fresh card, keep Guardian off after incomplete setup and on after recorded success. Recheck both SSH starting states, ordinary errors, abrupt stops and the next boot. Preserve user settings and storage. |
+| Medium | When updating the list of local backups times out, the last complete list can still appear available without a warning that the refresh failed. | Find where the initial check spends its time. Show the date of the last successful check and a clear message when a refresh is late or fails. Preserve the previous list until a complete refresh succeeds. Repeat individual and simultaneous starts. |
+
+Both incomplete installations kept Accounts locked. No real Wi-Fi interruption, data loss or cloud upload was demonstrated. All three simultaneous inventory checks recovered after an initial timeout. The cause of the delay is still unknown.
+
+## Preview 42.10 · 2026-12-27T14:57:30Z
+
+**Hold physical testing and upgrades.** The [42.10 results](PROJECT-STATUS.md#preview-4210-test-record) show that the 42.9 remote login failure was fixed in the virtual lab. Independent review is pending.
+
+All three simultaneous starts hit the 45-second limit while gathering the list of local backups. Each recovered on a scheduled retry. Both individual checks finished on the first try in about 23–26 seconds. The delay under load still needs investigation. This job does not transfer files to Filen.
+
+This was an offline software test. The lab used a simulated USB controller, substitutes for network dependencies and a local backup service. Printing was disabled, which produced CUPS warnings. A physical power loss, SD card timing, USB transfers, Wi-Fi, a remote login from a real laptop, live accounts, Filen uploads and downloads, signed upgrades and rollback remain unverified on this build. Keep the working card intact. A fresh installation erases the destination card. The earlier results below are historical.
+
+## Preview 42.9 · 2026-12-27T13:37:56Z
+
+**Hold physical testing and upgrades.** The [42.9 tests](PROJECT-STATUS.md#preview-429-test-record) passed for the four findings and the temporary SSH warning. The 42.8 findings below are historical.
+
+On an isolated copy with SSH already running and automatic startup off, we exercised the installed SSH startup code and recovery command in a test service. We interrupted the process after the change and before the final setup marker. The system reported that it needed to reload the settings. The recovery check refused to rely on them. SSH kept its process and the automatic startup setting stayed on at that point. On the next boot SSH remained inactive at inspection, Accounts stayed locked and the drive and setup records matched. After shutdown, the startup links and temporary SSH files were gone. The test does not establish when cleanup finished.
+
+The first local archive inventory failed during all three simultaneous restarts. The virtual Pi used for the cleanup test reported a timeout at about 46 seconds. The next scheduled run took about nine seconds and succeeded. The normal guest also recovered automatically. The interrupted guest shut down before the next refresh. A separate boot with one guest passed on the first scheduled run in about 17 seconds with no failed CloudStick units. These timings suggest resource contention. They do not establish the cause on a physical Pi. This local list does not confirm an upload to Filen. The tests used emulated ARM hardware, a virtual USB controller and substitutes for online services. The test environment disabled printing and showed related CUPS warnings. The backup test used a local service that marked when it started. No physical Pi, live Filen transfer, signed upgrade, rollback or real power cut was tested.
+
+Keep the working card intact. A spare image is a fresh installation and erases its destination. Signed upgrades and rollback require separate qualification.
+
+## Preview 42.8 independent review · 2026-12-27T12:53:38Z
+
+**Hold upgrades and unattended use. The review found one high and three medium issues. A supervised spare-card trial is conditional and has no approval yet.**
+
+| Priority | Area | What can happen | Required check |
+| --- | --- | --- | --- |
+| High | Filen pause | Update recovery can request a restart after the user has paused backup. | Keep the latest user choice through an update, its cancellation and a restart. A paused backup must stay stopped. |
+| Medium | Guardian | A final cleanup error can disable the Guardian timer even though setup has recorded success. | Keep the timer consistent with the saved result. Repeat cleanup and check Guardian after restart. |
+| Medium | Laptop Manager | A failed connection or monitoring check can leave Continue available from an earlier success. | Require a fresh successful installation check after a connection failure. |
+| Medium | Pi Home | Home can hide the SSH recovery warning if preferences are unfinished or unreadable. | Show the warning even when preferences cannot load. Check the setup panel and Home together. |
+
+A separate usability check caught a brief false alarm. During successful setup both displays can report that SSH recovery is uncertain while cleanup is still running. Accounts stayed locked. The Pi cleared the warning on the next refresh. Keep a genuine recovery warning visible if cleanup fails.
+
+See the [review evidence](PROJECT-STATUS.md#preview-428-independent-review). The earlier drive readiness delay still has no confirmed cause. The review did not establish physical backup integrity or qualify updates.
+
+## Preview 42.8 · 2026-12-27T12:36:56Z
+
+The three Preview 42.7 findings have local corrections and passed the [virtual checks](PROJECT-STATUS.md#preview-428-test-record). Independent security and data integrity review of 42.8 remains open.
+
+- A first readiness check stopped once. The same check then passed on the same boot. Watch for timing issues when the drive refreshes.
+- A previous test image allowed a second SSH listener after an interruption. The corrected image passed new virtual checks. Keep older images out of hardware trials.
+- The virtual Pi used substitutes for USB hardware and online dependencies. Real power interruption and external account behavior remain unverified.
+- A successful service start does not prove the contents of a Filen backup. Verify important transfers separately.
+- Concurrent writes can change files while they are being read. A physical card, signed update and rollback each require their own qualification.
+
+Previous findings below retain their original dates and scope.
+
+<details>
+<summary>Earlier records and decisions</summary>
+
 ## Current — combined integration accepted; owner merge gate remains
 
 All11CodeRabbit findings are source-checked and addressed in the accepted dependent candidate. Parent PR6 alone remains uncorrected; do not use it as the completed tooling integration. Primary final acceptance is for the combined stack. Prior-SHA bot comments and run checks are not current-head approval; production/device/security-completeness limits persist. Correction passes2/2 exhausted; exact ordered merge approval outstanding.
@@ -591,3 +1033,5 @@ stay ineligible. Stopped checksum preparation stays stopped; no Pi/auth/network/
 export or app/tool/test edits. Coordinator verify provenance/reporting, then requested
 read-only Ruff/Bandit assessment; no fixes/installer implementation inferred.
 See [coverage](COVERAGE-MATRIX.md) and [planning-only3component proposal](SOURCE-ACQUISITION-PROPOSAL.md).
+
+</details>

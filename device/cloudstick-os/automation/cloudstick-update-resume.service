@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify service restarts after CloudStick package recovery
+After=cloudstick-update-recovery.service cloudstick-gadget.service cloudstick-filen-usb.service cloudstick-observe.timer cloudstick-guardian.timer cloudstick-direct-ui.service cloudstick-usb-watch.service
+ConditionPathExists=/var/lib/cloudstick-updater/transaction.json
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -ISB /usr/lib/cloudstick-updater/device_update.py --resume
+TimeoutStartSec=10min
+[Install]
+WantedBy=multi-user.target

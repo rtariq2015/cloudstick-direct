@@ -75,7 +75,12 @@ class WifiBudget(unittest.TestCase):
         self.assertEqual(r[1],[])
         self.assertEqual(r[0],80)
         self.assertEqual(r[2][-1][2],5)
-        self.assertIn('STOP:',r[3])
+        # Check the pinned installer and the generated recovery controller.
+        self.assertIn(r[3].strip(), (
+            'STOP: Alternative profile uncertain',
+            'WIFI_PROFILE_UNRESOLVED: Could not confirm a unique saved Wi-Fi profile. '
+            'No switch attempted. Guardian will check again.',
+        ))
     def test_profile_loop_expiry(self):
         r=self.exercise(profiles=1000,query=10)
         self.assertLessEqual(r[0],80)

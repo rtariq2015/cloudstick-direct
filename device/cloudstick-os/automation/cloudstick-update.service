@@ -1,0 +1,9 @@
+[Unit]
+Description=Install verified CloudStick packages when idle
+After=network-online.target cloudstick-update-recovery.service
+After=cloudstick-update-resume.service
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -ISB /usr/lib/cloudstick-updater/device_update.py
+TimeoutStartSec=40min

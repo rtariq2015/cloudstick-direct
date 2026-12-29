@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CloudStick OS · First setup</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#eff4f5;color:#153744}
+header,footer,.row,nav,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer,main{width:min(960px,94vw);margin:auto}header{padding:26px 0}header strong{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.6px}header svg{width:38px}
+main{display:grid;grid-template-columns:32% 1fr;min-height:534px;background:white;border-radius:25px;overflow:hidden;box-shadow:0 15px 60px #13384610}
+aside{padding:38px 28px;background:linear-gradient(145deg,#10323f,#115864);color:white;position:relative}
+article{padding:clamp(25px,5vw,58px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+small,.tag,aside p{font-size:12px;letter-spacing:1.45px;font-weight:700;text-transform:uppercase}
+.tag{display:inline-block;background:#daeee9;color:#066356;padding:6px 11px;border-radius:9px;font-size:11px}
+small{color:#087266}aside p{color:#a3dbd2;margin:0 0 28px}
+ol{padding:0;list-style:none}li{display:flex;align-items:center;gap:12px;padding:12px 0;color:#b1cbd0}
+li span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #84aaaf;border-radius:50%;font-size:14px}
+li.on{color:white;font-weight:700}li.on span,li.done span{background:#99ead4;border-color:transparent;color:#164c4c}
+#art{height:100px;position:absolute;bottom:32px;left:10%;width:80%}
+h1{margin:12px 0;font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px;line-height:1.12;overflow-wrap:anywhere}
+p{margin:0 0 22px;color:#496474}button,input,select{font:inherit;color:inherit;border:1px solid #bbcdcf;border-radius:11px;padding:12px 17px;background:white}
+input[type=text],select{display:block;width:100%;margin:8px 0 14px}label{font-weight:600}button{cursor:pointer;font-weight:650;font-size:15px}button:hover{background:#effafa}.go{background:#006e63;color:white;border-color:#006e63}.go:hover{background:#00574f}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #30a39b;outline-offset:2px}button:disabled{opacity:.5;cursor:wait}
+nav{margin-top:24px;flex-wrap:wrap}nav .go{margin-left:auto}
+.box,.portal{background:#f1f7f7;border:1px solid #dce9ea;padding:17px 19px;border-radius:14px;font-size:14px}
+.box p,.portal p{margin:4px 0 0}.pair{padding:9px 0;gap:16px;font-size:15px}.pair+.pair{border-top:1px solid #dce6e7}.pair b{text-align:right;overflow-wrap:anywhere}
+.portal{background:#f4f4fd;border-color:#dadbf3}.portal h2{margin:6px 0;font-size:19px}.portal label{display:flex;align-items:center;gap:9px;margin:15px 0 0}.portal input{width:20px;height:20px}
+footer{padding:19px 0;color:#46616b;font-size:13px}footer button{font-size:13px;padding:8px 12px;flex:none}
+#error{color:#9f341e}#error:empty{display:none}
+@media(max-width:720px){main{grid-template-columns:1fr;min-height:0}aside{padding:17px 18px}ol{margin:0;display:flex;justify-content:space-between}li{padding:0;font-size:0;gap:0}aside p,#art{display:none}article{padding:26px 21px}header strong{font-size:17px}header{padding:18px 0}.tag{font-size:10px;letter-spacing:.5px}.pair{font-size:14px}nav button{padding:11px 12px}body{font-size:15px}}
+</style></head>
+<body><header><strong><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#86e2c8"/><path d="M12 27a6 6 0 0 1 0-12 8 8 0 0 1 15 1 5.5 5.5 0 0 1 0 11zM17 22h6" stroke="#103d46" stroke-width="2.5" stroke-linecap="round"/></svg>CloudStick OS</strong><span class="tag">Virtual Pi · Lab</span></header>
+<main><aside><p>First setup</p><ol id="steps"></ol>
+<svg id="art" viewBox="0 0 224 94" aria-hidden="true" fill="none" stroke="#90d9c9" stroke-width="2">
+<path opacity=".4" d="M0 68h57l17-17h61l24 24h65M6 79h55l17-17h53l24 24h63M26 57h26l36-36h58l24 24h45"/>
+<rect x="55" y="10" width="111" height="74" rx="12" fill="#10515c"/>
+<path d="M68 23h86M68 70h43" stroke-dasharray="3 4" stroke-width="5"/><rect x="85" y="33" width="42" height="26" rx="5"/><rect x="137" y="34" width="15" height="16" rx="2"/><circle cx="150" cy="68" r="4" fill="#a7efd7"/></svg>
+</aside><article><div id="screen"></div><p id="error" role="alert"></p></article></main>
+<footer><span id="foot">Waiting for the virtual Pi…</span><button id="off" hidden>Shut down Pi</button></footer>
+<script>
+const $=x=>document.getElementById(x);
+const key=location.hash.slice(1)||sessionStorage.getItem('setup-key');
+if(location.hash){sessionStorage.setItem('setup-key',key);history.replaceState(null,'','/')}
+let state, busy=false, timer;
+const labels=['Welcome','Device name','Wi-Fi','Services','Review'];
+const networks={studio:'Studio Wi-Fi',guest:'GuestNet',offline:'Offline'};
+const controls=(text,cmd,back=true)=>'<nav>'+(back?'<button data-go="back">Back</button>':'')+'<button class="go" data-go="'+cmd+'">'+text+'</button></nav>';
+const pair=(a,b)=>'<div class="pair"><span>'+a+'</span><b>'+b+'</b></div>';
+function draw(data){
+ const s=state=data.setup,g=data.guest;
+ const step=s?.step||data.status;
+ const n={welcome:0,name:1,wifi:2,portal:2,services:3,review:4,ready:5}[step]??0;
+ $('steps').innerHTML=labels.map((l,i)=>'<li class="'+(n===i?'on':n>i?'done':'')+'" '+(n===i?'aria-current="step"':'')+'><span>'+(n>i?'✓':i+1)+'</span>'+l+'</li>').join('');
+ $('off').hidden=!s;
+ $('foot').textContent=s?'Progress saved on this virtual Pi · '+g.arch+' · '+g.ram+' MiB usable':'Isolated setup lab';
+ const backup=['backup','both'].includes(s?.plan), remote=['private','both'].includes(s?.plan);
+ const choices=pair('Filen',backup?'Set up in Manager':'Skipped')+pair('Tailscale',remote?'Set up in Manager':'Skipped');
+ const guide=(backup||remote)?'<div class="box"><b>Next on your laptop</b><p>In CloudStick Manager, select your Pi and open Account setup.</p>'+
+ (backup?'<p><b>Set up cloud backup</b> · Sign in to Filen, use the suggested empty folder and review uploads. Check a USB backup to verify it.</p>':'')+
+ (remote?'<p><b>Check or connect Tailscale</b> · Approve this Pi in your laptop browser. Leave public access off for private use.</p>':'')+'</div>':'';
+ let h='';
+ const page=(title,desc,body)=>{h='<small>'+(s&&n<5?'Step '+(n+1)+' of 5 · '+labels[n]:'CloudStick OS')+'</small><h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p>'+body};
+ if(!s){
+  if(['off','interrupted','unavailable'].includes(step))page('Setup Pi is offline','Start the virtual Pi to open your saved setup.',controls('Start virtual Pi','start',false));
+  else{page(step==='stopping'?'Shutting down…':'Starting your Pi…','Booting the virtual Pi can take a few minutes. This page updates automatically.','');timer=setTimeout(()=>run(),2500)}
+ }else if(step==='welcome'){
+  page('Welcome to CloudStick','Give this Pi a name and walk through connecting to Wi-Fi. You can also finish offline.',
+  '<div class="box"><b>Raspberry Pi Zero 2 W · Virtual</b><p>Network and sign-in screens are examples. No real passwords or accounts are needed.</p></div>'+controls('Get started →','begin',false));
+ }else if(step==='name'){
+  page('Name your Pi','Choose a label for this setup. It won’t change the network hostname.',
+  '<label for="device">Device name</label><input id="device" type="text" maxlength="30" autocomplete="off"><div class="box">Start with a letter or number. Use up to 30 letters, numbers, spaces, hyphens or underscores.</div>'+controls('Continue →','name'));
+ }else if(step==='wifi'){
+  page('Choose Wi-Fi','This virtual Pi has no Wi-Fi radio. Select a test network to try the sign-in flow.',
+  '<label for="network">Wi-Fi network</label><select id="network"><option value="guest">GuestNet · Browser sign-in</option><option value="studio">Studio Wi-Fi · Saved network</option><option value="offline">Set up offline</option></select><div class="box" id="networkHelp"></div>'+controls('Open sign-in preview →','network'));
+ }else if(step==='portal'){
+  page('Sign in to GuestNet','This is a sample captive portal. No real network terms will be accepted.',
+  '<div class="portal"><small>GuestNet · Demo</small><h2>Guest Wi-Fi access</h2><p>For this example, agree to use the guest network responsibly.</p><label><input type="checkbox" id="agree">I agree to these sample terms</label></div>'+controls('Accept and continue','accept'));
+ }else if(step==='services'){
+  if(s.network==='offline'){
+   page('Online services','You chose offline setup. You can add either service in Manager later.',
+   '<div class="box">No sign-in or backup will start.</div>'+controls('Set up later →','defer'));
+  }else{
+   page('Online services','Choose what you want to do. This demo saves a checklist only. Sign in later on your laptop.',
+    '<div class="portal"><label><input type="checkbox" id="backup" '+(backup?'checked':'')+'>Back up USB files with Filen</label><p>Use a dedicated folder in your cloud account.</p>'+
+    '<label><input type="checkbox" id="remote" '+(remote?'checked':'')+'>Reach this Pi with Tailscale</label><p>Private access from your own devices. No public link needed.</p></div>'+controls('Set up later →','plan'));
+  }
+ }else if(step==='review'){
+  page('Review your setup','These choices are saved only on this virtual Pi.',
+  '<div class="box">'+pair('Device','<span id="chosen"></span>')+pair('Network',networks[s.network]+(s.network==='offline'?'':' · Demo'))+pair('Internet','Offline')+choices+'</div>'+controls('Finish setup','finish'));
+ }else if(step==='ready'){
+  page('Setup complete','The virtual Pi saved your choices. Future boots will open this overview.',
+  '<div class="box">'+pair('Device','<span id="chosen"></span>')+pair('Network choice',networks[s.network]+(s.network==='offline'?'':' · Demo'))+pair('Internet','Offline')+choices+pair('Available memory',g.available+' MiB')+pair('Backup','Unverified')+'</div>'+guide+'<nav><button data-go="edit">Change services</button></nav>'+controls('Run demo again','repeat',false));
+ }
+ $('screen').innerHTML=h;
+ if($('backup')){
+  const update=()=>document.querySelector('.go').textContent=($('backup').checked||$('remote').checked)?'Review choices →':'Set up later →';
+  $('backup').onchange=$('remote').onchange=update;update();
+ }
+ if($('chosen'))$('chosen').textContent=s.name;
+ if($('device')){$('device').value=s.name;$('device').select();$('device').onkeydown=e=>{if(e.key==='Enter')run('name')}}
+ else document.querySelector('h1').focus({preventScroll:true});
+ if($('network')){
+  const update=()=>{const v=$('network').value;$('networkHelp').textContent={guest:'Try a browser agreement page like the one at a guest Wi-Fi hotspot.',studio:'Simulate a previously saved network with no sign-in page.',offline:'Skip Wi-Fi and keep this device offline.'}[v];document.querySelector('.go').textContent=v==='guest'?'Open sign-in preview →':'Continue →'};
+  $('network').onchange=update;update();
+ }
+}
+async function run(action){
+ if(busy)return;
+ clearTimeout(timer);
+ let value='';
+ if(action==='plan')value=['later','backup','private','both'][Number($('backup').checked)+2*Number($('remote').checked)];
+ if(action==='name'){value=$('device').value.trim();if(!/^[a-zA-Z0-9][a-zA-Z0-9 _-]{0,29}$/.test(value))return $('error').textContent='Choose a valid device name.'}
+ if(action==='network')value=$('network').value;
+ if(action==='accept'){if(!$('agree').checked)return $('error').textContent='Check the box to continue, or go back and choose another network.';value='demo-terms'}
+ if(action==='repeat'){if(!confirm('Start the demo again? This clears only your virtual setup choices.'))return;value='repeat-demo'}
+ if(action==='stop'&&!confirm('Shut down only the setup Pi? Your progress is saved.'))return;
+ busy=true;$('error').textContent='';
+ document.querySelectorAll('button').forEach(el=>el.disabled=true);
+ try{
+ const res=await fetch('/state',{method:action?'POST':'GET',headers:{'X-Setup-Key':key||''},body:action?JSON.stringify({action,value,revision:state?.revision??0}):undefined,signal:AbortSignal.timeout(13000)});
+ const data=await res.json();if(!res.ok||data.error)throw Error(data.error||'Reopen CloudStick Setup from Applications.');
+ draw(data)
+ }catch(e){$('error').textContent=e.message}
+ finally{busy=false;document.querySelectorAll('button').forEach(el=>el.disabled=false)}
+}
+$('screen').onclick=e=>{if(e.target.dataset.go)run(e.target.dataset.go)};
+$('off').onclick=()=>run('stop');
+run();
+</script></body></html>
