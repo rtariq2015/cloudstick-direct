@@ -2,7 +2,7 @@
 
 Turn a Raspberry Pi Zero 2 W into a USB drive with optional online backup. Copy files from your computer, safely eject the drive and check the backup from the Pi. Use **CloudStick Link** on a Linux laptop to see how the Pi is doing.
 
-**Preview 42.16 dev16 is in testing.** There is no public dev16 installer yet. Keep your working SD card. The older [GitHub downloads](https://github.com/rtariq2015/cloudstick-direct/releases) and the automatic source ZIP cannot install this preview.
+**Preview 42.16 dev17 is in testing.** There is no public dev17 installer yet. Keep your working SD card. The older [GitHub downloads](https://github.com/rtariq2015/cloudstick-direct/releases) and the automatic source ZIP cannot install this preview.
 
 ## Which file will I need?
 
@@ -41,7 +41,9 @@ The website runs on the Pi. You open it in a browser. You can use backups and Li
 
 ## What has been tested?
 
-On one upgraded Pi, five test files in five folders backed up automatically after safe eject. Every downloaded copy matched. The public website asked for a password before showing content. We checked the sign-in prompt only. [See the test details and open issues](release/README.md#dev16-checks-on-29-december-2026).
+The [dev17 offline tests](release/README.md#dev17-offline-results) cover eight fixes, including what to do when an install loses its connection. This build has yet to be installed on a working Pi.
+
+On one Pi running the earlier dev16 build, five test files in five folders backed up automatically after safe eject. Every downloaded copy matched. The public website asked for a password before showing content. We checked the sign-in prompt only. [See the earlier test results](release/README.md#dev16-checks-on-29-december-2026).
 
 ## For contributors
 

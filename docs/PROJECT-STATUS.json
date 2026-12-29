@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T11:18:52Z",
+  "updated_at": "2026-12-29T11:40:49Z",
   "development": {
-    "milestone": "CloudStick dev16 audit and five-file test",
-    "overall_status": "All five Filen downloads matched. The public site required sign-in. The wider audit found eight issues to address before a first release.",
+    "milestone": "Preview 42.16 dev17 offline checks",
+    "overall_status": "All eight dev16 audit findings have fixes in dev17. Laptop and isolated ARM64 checks passed. This preview is still under review.",
     "source_version": {
-      "git_sha": "03a942344772715434fefed4c8eebb26e34fe441",
+      "git_sha": "791a739c6d113be8d65593debf48b795c7058682",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Source comparison used the dev16 application commit. The supervised session checked selected installed files. No assertion of full device or fresh-card equivalence.",
-      "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
+      "deployed_equivalence": "Tested local source and five local packages. No dev17 installation on either working device.",
+      "latest_application_commit": "67d571ea91be774f8f515c3fc839b808898d7a83"
     },
     "pull_requests": [
       {
@@ -22,16 +22,16 @@
         "merged": false,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
-        "verified_head_sha": "c702bb9f121786570f8e9d5509f383af4576559a",
-        "verified_at": "2026-12-29T11:17:06Z",
-        "scope": "Last hosted snapshot checked before this report. CodeRabbit skipped the draft. No Actions, Pullfrog result or review approval for the new report."
+        "verified_head_sha": "82766fb9b9640bfdea8f71990f73016c883a52af",
+        "verified_at": "2026-12-29T11:40:49Z",
+        "scope": "Draft #14 before this report. No GitHub checks or approval reported for that head. No current-head CodeRabbit or Pullfrog approval claimed."
       }
     ],
     "active_tasks": [
-      "Draft release review and triage."
+      "Source-only draft verification."
     ],
     "completed_work": [
-      "One upgraded device passed the five-file check, the queue emptied and Guardian passed. All 70 packaged Link tests passed. Three independent source reviews covered Link, Pi setup and updates, and backup, USB and website services."
+      "Link checks uncertain installs without resending and hides old readings. Home keeps a valid rollback choice. Setup restores restart and account status. USB recovery rechecks the lock. The new website handles simultaneous requests and Guardian distinguishes a slow response from a password warning."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release."
+      "Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use."
     ],
     "new_audit_findings": [
       {
@@ -147,32 +147,39 @@
     },
     "automated_tests": [
       {
-        "scope": "Selected offline methods, including 28 failed or errored",
-        "total": 1450,
-        "passed": 1421,
-        "skipped": 1,
-        "failed": 28
+        "scope": "Laptop offline executions including separate package runs",
+        "passed": 1538,
+        "total": 1539,
+        "failed": 0,
+        "skipped": 1
       },
       {
-        "scope": "Separate simulated repair checks",
-        "total": 5,
-        "passed": 5,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Virtual Pi targeted regressions",
+        "passed": 16,
+        "total": 16,
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Physical download comparisons",
-        "total": 5,
-        "passed": 5,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Shell fixtures",
+        "passed": 23,
+        "total": 23,
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Public sign-in challenges before and after",
-        "total": 6,
-        "passed": 6,
-        "skipped": 0,
-        "failed": 0
+        "scope": "Tooling and property checks",
+        "passed": 16,
+        "total": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Offline browser viewports",
+        "passed": 2,
+        "total": 2,
+        "failed": 0,
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -778,6 +785,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent dev17 source review",
+        "reviewed_sha": "67d571ea91be774f8f515c3fc839b808898d7a83",
+        "result": "No confirmed actionable finding in the scoped diff and selected code. Read-only review excluded runtime behavior and missing helper context. Later edits touched tests and documentation."
+      },
+      {
         "reviewer": "Independent dev16 source audit",
         "reviewed_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
         "result": "Three scoped reports. Eight findings retained after checking the source. One claim rejected. No release sign-off."
@@ -809,16 +821,16 @@
       }
     ],
     "defects_and_blockers": [
-      "Link can keep an update locked after recovery. Home can lose its previous rollback choice. USB recovery can miss a busy drive. See the full list and the test gaps in the audit record.",
-      "28 tests failed or errored, one test skipped and one additional class could not start. No approved public dev16 assets."
+      "The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed.",
+      "Older interrupted installations without a matching final record still require review."
     ],
     "required_owner_approvals": [
-      "The supervised login and five-file authority are spent. Merge, official release and further device work remain separate."
+      "Local fixes, offline testing and the source draft only. Signing for real devices, installation, merge and release remain separate decisions."
     ],
-    "next_action": "Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release.",
-    "suggested_owner_prompt": "Fix and test interrupted Link updates and Home rollback on the laptop and virtual Pi. Keep the working card untouched.",
-    "pi_modified": true,
-    "pi_activity": "Five new synthetic files were written, safely ejected, automatically backed up and retained in both places. No software change, reboot, reformat or website login. No new card or power-loss test.",
+    "next_action": "Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use.",
+    "suggested_owner_prompt": "Test the signed dev17 upgrade, rollback and a fresh install on the virtual Pi only. Keep my working Pi and SD card unchanged.",
+    "pi_modified": false,
+    "pi_activity": "Offline ARM64 emulation only. Historical physical checks below concern earlier builds.",
     "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
     "attempt_budget_state": "One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending.",
     "reporting_copy_correction": {
@@ -12899,7 +12911,154 @@
         }
       },
       "method": "One result per method. Two ZIP tests passed with a writable temporary directory. 34 package checks passed after supplying the two matching packages. One recovery class failed before its eight methods could run. Five separate synthetic maintenance checks passed after correcting a mock expectation.",
-      "review_limits": "One Link review stopped before reporting. Its bounded replacement and both Pi reviews completed. One cached-account claim was contradicted by the entry handler. Remaining findings are source-based, not hardware reproductions."
+      "review_limits": "One Link review stopped before reporting. Its bounded replacement and both Pi reviews completed. One cached-account claim was contradicted by the entry handler. Remaining findings are source-based, not hardware reproductions.",
+      "automated_tests": [
+        {
+          "scope": "Selected offline methods, including 28 failed or errored",
+          "total": 1450,
+          "passed": 1421,
+          "skipped": 1,
+          "failed": 28
+        },
+        {
+          "scope": "Separate simulated repair checks",
+          "total": 5,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Physical download comparisons",
+          "total": 5,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Public sign-in challenges before and after",
+          "total": 6,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        }
+      ]
+    },
+    "dev17_offline": {
+      "application_sha": "67d571ea91be774f8f515c3fc839b808898d7a83",
+      "final_test_sha": "791a739c6d113be8d65593debf48b795c7058682",
+      "laptop": {
+        "accounts": {
+          "total": 87,
+          "skipped": 0,
+          "passed": 87,
+          "failed": 0
+        },
+        "agent": {
+          "total": 299,
+          "skipped": 0,
+          "passed": 299,
+          "failed": 0
+        },
+        "backup": {
+          "total": 112,
+          "skipped": 0,
+          "passed": 112,
+          "failed": 0
+        },
+        "card": {
+          "total": 24,
+          "skipped": 0,
+          "passed": 24,
+          "failed": 0
+        },
+        "dashboard": {
+          "total": 210,
+          "skipped": 0,
+          "passed": 210,
+          "failed": 0
+        },
+        "desktop_recovery": {
+          "total": 42,
+          "skipped": 0,
+          "passed": 42,
+          "failed": 0
+        },
+        "devices": {
+          "total": 57,
+          "skipped": 0,
+          "passed": 57,
+          "failed": 0
+        },
+        "extra_setup": {
+          "total": 160,
+          "skipped": 0,
+          "passed": 160,
+          "failed": 0
+        },
+        "guardian": {
+          "total": 45,
+          "skipped": 0,
+          "passed": 45,
+          "failed": 0
+        },
+        "lab": {
+          "total": 31,
+          "skipped": 0,
+          "passed": 31,
+          "failed": 0
+        },
+        "link": {
+          "total": 74,
+          "skipped": 0,
+          "passed": 74,
+          "failed": 0
+        },
+        "packaged_preflight": {
+          "total": 8,
+          "skipped": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        "setup": {
+          "total": 160,
+          "skipped": 1,
+          "passed": 159,
+          "failed": 0
+        },
+        "updater": {
+          "total": 105,
+          "skipped": 0,
+          "passed": 105,
+          "failed": 0
+        },
+        "usb": {
+          "total": 31,
+          "skipped": 0,
+          "passed": 31,
+          "failed": 0
+        },
+        "webhandlers": {
+          "total": 89,
+          "skipped": 0,
+          "passed": 89,
+          "failed": 0
+        },
+        "website": {
+          "total": 5,
+          "skipped": 0,
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "arm_guest": {
+        "finished_utc": "2026-12-29T11:36:58Z",
+        "profile": "Emulated ARM64 with four cores, offline, existing test OS",
+        "suite": "Sixteen regressions plus headless Link checks and extracted file comparisons.",
+        "limits": "The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed."
+      },
+      "rebuild": "Five package checksums matched in a separate clean build.",
+      "scans": "No new focused Ruff or Bandit categories by file and count. Existing notices remain. ShellCheck reported no finding on image preparation.",
+      "review_scope": "Selected source plus the application diff. No hosted approval or hardware equivalence."
     }
   },
   "operational_health": {

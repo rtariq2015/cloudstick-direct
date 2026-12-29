@@ -1,5 +1,11 @@
 # Project changelog
 
+## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
+
+Link checks uncertain installs without resending and hides old readings. Home keeps a valid rollback choice. Setup restores restart and account status. USB recovery rechecks the lock. The new website handles simultaneous requests and Guardian distinguishes a slow response from a password warning. The current tests also use the intended setup packages, simulated boot records and private website status. Earlier results are preserved below.
+
+[Dev17 test details](../release/README.md#dev17-offline-results) · [Update guide](UPDATING.md)
+
 ## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
 
 [Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)

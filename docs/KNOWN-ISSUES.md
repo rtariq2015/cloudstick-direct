@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
+
+The new website and Guardian ship in the fresh base. The app-only update preserves the original base. No signed dev17 upgrade, fresh card installation or physical-device test was performed. An older interrupted install may lack the evidence needed by **Check install**. Keep the hold in that case. The eight findings in the dev16 table below are historical. No lost credentials were demonstrated.
+
+[Dev17 test details](../release/README.md#dev17-offline-results) · [Update guide](UPDATING.md)
+
 ## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
 
 [Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)

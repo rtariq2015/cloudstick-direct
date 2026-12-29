@@ -6,9 +6,17 @@
 
 **Keep the virtual Pi test file off your working device.** Use only a release signed for your own Pi. Check the publisher separately before changing any verification key. The private dev16 kit includes a signed inventory that covers the Pi update, both tools and their recovery copies. The sample screen below illustrates the steps.
 
-The tested upgrade starts with the dev15 apps on the original 42.15 installation. It needs **CloudStick Link dev16** on the laptop and **Pi updater dev16** on the Pi. Those two tools are installed separately. A card set up from scratch with dev15 may have a different base.
+The earlier dev16 upgrade test starts with the dev15 apps on the original 42.15 installation. It needs **CloudStick Link dev16** on the laptop and **Pi updater dev16** on the Pi. Those two tools are installed separately. A card set up from scratch with dev15 may have a different base.
 
 If installation fails, CloudStick can restore the previous Pi apps. Keep the recovery files. If you see **Recovery required**, stop and check the Pi before trying another update.
+
+## If the connection drops during installation
+
+In the dev17 preview, leave the Pi powered and open **CloudStick Link → Check now**. Once the paired Pi responds, open **Private update → Check install**. Check the file and revision, then sign in through the laptop terminal if prompted. This reads the last result without sending the update again.
+
+If the Pi confirms installation, check the version. If it confirms a rollback, keep the recovery copies. If there is no matching final record, leave the warning in place and get help. Older installations may lack that record. **Review transfer** only checks delivery.
+
+The dev17 app package keeps the existing website and Guardian software in place. The changes to those two components are currently in the fresh-install package. Keep your existing card.
 
 ## What gets updated?
 
@@ -53,4 +61,4 @@ After Link verifies an installation, it asks for a fresh service report. If the 
 
 - **Previous version restored** means the Pi returned to the earlier software. Keep the recovery files and check what failed.
 - **Delivery uncertain** means the laptop did not receive a complete answer. Check the inbox and history on the Pi before using **Check now → Review transfer**. Reviewing a transfer records what you checked. It cannot approve or retry an installation.
-- **Install result unknown** or **recovery needs attention** means stop. Leave the Pi powered and check its saved update history. Do not resend, erase the card or keep pressing Install. Link can keep the buttons locked even after the Pi recovers. Keep your pairing and ask for help with the saved result.
+- **Install result unknown** or **recovery needs attention** means stop. Leave the Pi powered and check its saved update history. Do not resend, erase the card or keep pressing Install. If available, use **Check install** after the Pi recovers. Keep your pairing and ask for help with the saved result.

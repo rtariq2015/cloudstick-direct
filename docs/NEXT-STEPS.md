@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Preview 42.16 dev17 offline checks · 2026-12-29T11:40:49Z
+
+Test the signed dev16 to dev17 upgrade and rollback on a disposable virtual Pi. Verify a fresh installation separately. Check how to deliver the website and Guardian changes to existing cards before live use.
+
+Suggested request — Test the signed dev17 upgrade, rollback and a fresh install on the virtual Pi only. Keep my working Pi and SD card unchanged.
+
+[Dev17 test details](../release/README.md#dev17-offline-results) · [Update guide](UPDATING.md)
+
 ## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
 
 [Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)

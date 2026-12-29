@@ -1,10 +1,31 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev16** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. The virtual Pi signature is for testing only. A separately signed private kit was verified offline. No signed update or bootable card is available for public download here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
+**Local test set · 42.16 dev17** — [SHA256SUMS](SHA256SUMS) identifies five matching build outputs. There is no public dev17 installer, signed update or card image. Keep your current SD card. Read the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) before choosing a package.
+
+## dev17 offline results
+
+All eight findings from the dev16 audit have fixes in this source. The application commit is `67d571ea91be774f8f515c3fc839b808898d7a83`. The last test-only commit is `791a739c6d113be8d65593debf48b795c7058682`. The five packages matched on a second build using `python3 -IB tools/build_candidate.py` with a new output directory.
+
+| Area | What changed |
+| --- | --- |
+| Interrupted installation | **Check install** only clears the hold for a matching final record on the paired Pi. It never resends a file. |
+| Home recovery | If Home fails to start, keep a separate verified older version available for recovery. |
+| USB | Retry once after a busy scan lock, only before any restart and after fresh checks. |
+| Website and Guardian | Serve other requests during a download, limit simultaneous work and distinguish a busy site from a wrong sign-in response. |
+| Laptop sign-in | Check for a supported terminal before enabling installation. |
+| Send only | Remove old service readings until a new check succeeds. |
+| Restart later | Offer restart again when Setup reopens during the same boot and preparation still checks out. |
+| Accounts | Read current local status when Setup reopens. Missing evidence stays unknown. |
+
+**Laptop.** In isolated Python test runs, 1,538 of 1,539 executions passed. One real administrator and Pi acceptance test was intentionally skipped. This count includes 74 packaged Link checks, 112 backup tests and 105 updater tests. Eight installer checks ran against each of two package inputs. The original website script test depended on a line number. It now finds the script by name. All 42 additional desktop checks passed with the existing Qt runtime. The [structured report](../docs/PROJECT-STATUS.json) lists each group.
+
+**Virtual Pi.** An offline ARM64 guest booted an existing Pi OS test image, checked the five packages against the affected source files and both bundled installers, ran 16 targeted tests, and exercised Link with simulated sign-in and transport. It shut down normally with the original partition table unchanged. These tests used local fixtures for accounts and services. They do not establish physical USB behavior, cloud delivery, a fresh install or a full signed upgrade.
+
+**Other checks.** The offline browser passed at two screen sizes. All 23 shell tests and 16 tooling and property tests passed. ShellCheck reported no issue in image preparation. For changed Python files, Ruff reported 66 notices compared with 86 before. Bandit reported 92 compared with 94 before. No additional categories appeared in the file-by-file comparison. The separate installer payload scans still reported 127 Ruff and 78 Bandit findings. A scoped independent source review reported no confirmed actionable issue. That review did not exercise the system or cover all imported helpers.
 
 ## dev16 checks on 29 December 2026
 
-**Status — source for review.** The current [open issues](../docs/KNOWN-ISSUES.md) include eight findings across the laptop, Pi setup, rollback, USB recovery and website. This is a separate check from the earlier dev15 work below.
+**Historical results.** The [dev16 audit](../docs/KNOWN-ISSUES.md) identified eight findings across the laptop, Pi setup, rollback, USB recovery and website. This is a separate check from the earlier dev15 work below.
 
 **One working Pi and one laptop.** After safe eject, automatic backup processed five small files in five folders. These included two different files named alike, accented text, a spreadsheet-style CSV and a binary file. All five downloads matched the original sizes and SHA-256 checksums. The Pi reported all five verified after 10 minutes 37 seconds. The queue emptied. Guardian passed, and all eleven checked services and timers were running or scheduled. The public site required a password on all three checked paths before and after the test. No website credentials were used. These observations describe one upgraded device at the time of testing. They do not establish current availability, authenticated browsing or recovery after a power cut.
 
@@ -23,17 +44,19 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 
 | Component | Build | Role |
 | --- | --- | --- |
-| Pi desktop and first setup | dev16, arm64 | Setup, Home, accounts and card workflow |
-| Installer helper | dev16, all | Setup, maintenance and service logic |
-| Fresh base | candidate3.fresh13, all | Internal input for a new device |
-| Pi updater | dev16, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev16, all | Linux laptop app with Install on Pi and the matching version check |
+| Pi desktop and first setup | dev17, arm64 | Setup, Home, accounts and card workflow |
+| Installer helper | dev17, all | Setup, maintenance and service logic |
+| Fresh base | candidate3.fresh14, all | Internal input for a new device |
+| Pi updater | dev17, arm64 | Signed update checks and recovery |
+| CloudStick Link | dev17, all | Linux laptop app with Install on Pi and the matching version check |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
 ## Which update fits?
 
-This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
+The dev17 candidate targets the dev16 apps on the original 42.15 base. The two older packages are recovery copies. The app update leaves that base intact, including the existing web server and Guardian. The new website and Guardian are in the fresh14 package. Applying those changes to existing cards still needs a tested migration. Do not reimage a working card to get them.
+
+**Earlier dev16 test.** This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
 
 Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The [automatic refresh guide](../docs/UPDATING.md#automatic-refresh-in-the-dev16-test-build) explains the one-time switch to the new connection software.
 
