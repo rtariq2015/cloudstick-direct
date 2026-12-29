@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+No blocking installation issue was observed. The backup monitor was checked while idle. This does not establish that a new file reached cloud storage. No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test.
+
 ## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

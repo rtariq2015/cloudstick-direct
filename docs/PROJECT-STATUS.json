@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T02:23:34Z",
+  "updated_at": "2026-12-29T02:34:57Z",
   "development": {
-    "milestone": "CloudStick dev16 supervised installation",
-    "overall_status": "The owner approved installation on both devices. The first terminal is waiting for sign-in. Both devices are unchanged.",
+    "milestone": "CloudStick dev16 installed in place",
+    "overall_status": "Private Preview 42.16 dev16 revision 5 was confirmed on the Pi. The laptop app and Pi updater also passed verification. The original SD card stayed in place.",
     "source_version": {
-      "git_sha": "fdcbc8bb118e416a56decce08115127c606b9f87",
+      "git_sha": "62ab814a84ce8761667cbb06cc5934e738540d73",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "Signed update files checked locally. No new Pi version claim.",
+      "deployed_equivalence": "The four private dev16 component packages matched the release inventory at the application source revision. Earlier base software remains. No whole-system Git equivalence or public release.",
       "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
     },
     "pull_requests": [
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Waiting for supervised sign-in on the laptop."
+      "None for this installation."
     ],
     "completed_work": [
-      "Both signatures and the signed revision 5 files passed local checks again. The existing pairing worked before installation."
+      "Link kept its pairing and displayed eight matching readings, including a successful Guardian check. The Pi reported seven active services or timers, an empty backup queue and both recovery services enabled. The older idle private connection was refreshed once."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version."
+      "No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test."
     ],
     "new_audit_findings": [
       {
@@ -147,16 +147,30 @@
     },
     "automated_tests": [
       {
-        "scope": "Synthetic USB and backup safeguards",
-        "passed": 19,
-        "total": 19,
+        "scope": "Installed laptop files",
+        "passed": 47,
+        "total": 47,
         "failed": 0,
         "skipped": 0
       },
       {
-        "scope": "Supervised login simulations",
-        "passed": 2,
-        "total": 2,
+        "scope": "Installed Pi package versions",
+        "passed": 3,
+        "total": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Service and timer checks on each of two reads",
+        "passed": 7,
+        "total": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Live Link dashboard rows",
+        "passed": 8,
+        "total": 8,
         "failed": 0,
         "skipped": 0
       }
@@ -790,17 +804,17 @@
       }
     ],
     "defects_and_blockers": [
-      "The protected USB, backup queue and recovery checks require the first sign-in. A successful pre-update connection cannot verify the new version."
+      "No blocking installation issue was observed. The backup monitor was checked while idle. This does not establish that a new file reached cloud storage."
     ],
     "required_owner_approvals": [
-      "Scope approved. The owner confirms Install on Pi on the laptop after both tools pass verification."
+      "None outstanding for this installation. The two supervised logins and installation confirmation are complete."
     ],
-    "next_action": "Complete the first terminal sign-in on the laptop. Check the existing receipt before continuing. Use the same approved sequence and keep USB data unplugged.",
-    "suggested_owner_prompt": "I signed in to the open terminal. Check the result and continue the approved installation.",
-    "pi_modified": false,
-    "pi_activity": "No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.",
-    "record_semantics": "Time-specific pre-update checks only. Prior synthetic testing is unchanged. No new hosted review or publication.",
-    "attempt_budget_state": "No login consumed at this checkpoint.",
+    "next_action": "The installation is complete. Reconnect USB data for normal use. Use CloudStick Link → Check now for a fresh reading. Keep the recovery copies and do not reinstall revision 5.",
+    "suggested_owner_prompt": "Show me how to check the latest status in CloudStick Link.",
+    "pi_modified": true,
+    "pi_activity": "Updated the Pi apps, updater and release verification key. Refreshed the older idle connection once.",
+    "record_semantics": "Dated checks only. No current health guarantee. The draft PR record and earlier reviews are historical.",
+    "attempt_budget_state": "Two authorized logins used. No retries or additional authority remain.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12482,7 +12496,23 @@
       ],
       "review_at": "2026-12-29T01:25:27Z",
       "review": "The isolated helper review raised a possible USB controller label mismatch. The same controller test previously passed on the intended hardware. Keep the exact guard and stop on a mismatch. The coordinator separately checked the manifests and package bytes. No new hosted review.",
-      "limits": "A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting."
+      "limits": "A paired read-only check was made. No SSH login, administrator change, installation, USB write, reboot or formatting.",
+      "automated_tests": [
+        {
+          "scope": "Synthetic USB and backup safeguards",
+          "passed": 19,
+          "total": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Supervised login simulations",
+          "passed": 2,
+          "total": 2,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
     },
     "dev16_installation_handoff": {
       "reference": "docs/UPDATING.md",
@@ -12508,6 +12538,87 @@
       ],
       "limits": "No SSH session started and no administrator action ran. No SD card change, reboot or cloud test.",
       "review": "Prior independent source reviews retain their original scope. No additional CodeRabbit or Pullfrog run. The draft PR record is historical."
+    },
+    "dev16_installation_result": {
+      "reference": "docs/UPDATING.md",
+      "inventory": "release/SHA256SUMS",
+      "observations": [
+        {
+          "observed_at": "2026-12-29T02:26:10Z",
+          "evidence_class": "supervised physical install",
+          "scope": "Pi updater",
+          "result": "Checked the idle disconnected drive, prior release and recovery files. Installed the dev16 updater and verified the new publisher record."
+        },
+        {
+          "observed_at": "2026-12-29T02:27:25Z",
+          "evidence_class": "local administrator install",
+          "scope": "Laptop",
+          "result": "Installed Link dev16 and replaced the update verification key after backup."
+        },
+        {
+          "observed_at": "2026-12-29T02:27:33Z",
+          "evidence_class": "installed package and paired check",
+          "scope": "Link",
+          "result": "All 47 package files matched. The pairing and trusted host record were unchanged."
+        },
+        {
+          "observed_at": "2026-12-29T02:29:32Z",
+          "evidence_class": "owner confirmation",
+          "scope": "Installation",
+          "result": "Owner confirmed revision 5 on the laptop."
+        },
+        {
+          "observed_at": "2026-12-29T02:31:25Z",
+          "evidence_class": "physical status check",
+          "scope": "Pi after update",
+          "result": "All three Pi package versions matched. Seven services or timers were active and all five backup queue counts were zero."
+        },
+        {
+          "observed_at": "2026-12-29T02:31:31Z",
+          "evidence_class": "verified conditional operation",
+          "scope": "Private Link",
+          "result": "The older idle connection was refreshed once."
+        },
+        {
+          "observed_at": "2026-12-29T02:31:31Z",
+          "evidence_class": "physical status check",
+          "scope": "Pi after connection refresh",
+          "result": "All seven services or timers were active. The last Guardian and status checks passed. Queue counts remained zero. Both recovery units were enabled and scheduled updates remained disabled."
+        },
+        {
+          "observed_at": "2026-12-29T02:31:32Z",
+          "evidence_class": "signed update confirmation",
+          "scope": "Revision 5",
+          "result": "The received file and confirmed update matched the exact signed release."
+        },
+        {
+          "observed_at": "2026-12-29T02:31:50Z",
+          "evidence_class": "paired status check",
+          "scope": "First reading",
+          "result": "Eight expected readings and no maintenance hold."
+        },
+        {
+          "observed_at": "2026-12-29T02:32:03Z",
+          "evidence_class": "paired status check",
+          "scope": "Second reading",
+          "result": "Eight expected readings and no maintenance hold."
+        },
+        {
+          "observed_at": "2026-12-29T02:32:04Z",
+          "evidence_class": "installed Link on a virtual display with live paired service",
+          "scope": "Laptop dashboard",
+          "result": "All eight displayed rows matched the second reading. Guardian was visible and showed Passed."
+        },
+        {
+          "observed_at": "2026-12-29T02:34:00Z",
+          "evidence_class": "local inventory verification",
+          "scope": "Build inventory",
+          "result": "Preserved the earlier guide and inventory. The previous guide checksum described its archived text. Matched the prior documented edits, then recorded the new guide checksum and four signed component versions."
+        }
+      ],
+      "limits": "No formatting or reboot. No new USB transfer, real cloud upload or download, public website test or rollback on the physical Pi. Automatic refresh during a future upgrade remains a separate test.",
+      "approval": "Owner approved two supervised logins, both tools and verification key changes, installation and one conditional idle Link refresh. The laptop confirmation was recorded.",
+      "review": "The independent source checks retain their original scope. The exact USB guard passed on this hardware. There was no new independent hardware review, CodeRabbit or Pullfrog run. Local reporting only."
     }
   },
   "operational_health": {

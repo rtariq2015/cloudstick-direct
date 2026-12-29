@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+Private Preview 42.16 dev16 revision 5 was confirmed on the Pi. The laptop app and Pi updater also passed verification. The original SD card stayed in place. Link kept its pairing and displayed eight matching readings, including a successful Guardian check. The Pi reported seven active services or timers, an empty backup queue and both recovery services enabled. The older idle private connection was refreshed once.
+
 ## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)

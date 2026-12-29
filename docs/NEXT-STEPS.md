@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 installed in place · 2026-12-29T02:34:57Z
+
+[Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
+
+The installation is complete. Reconnect USB data for normal use. Use CloudStick Link → Check now for a fresh reading. Keep the recovery copies and do not reinstall revision 5.
+
+Suggested request — Show me how to check the latest status in CloudStick Link.
+
 ## CloudStick dev16 supervised installation · 2026-12-29T02:23:34Z
 
 [Update instructions](UPDATING.md) · [Build inventory](../release/README.md)
