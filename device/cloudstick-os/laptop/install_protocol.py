@@ -4,16 +4,20 @@ import shlex
 
 RECEIVER = '/usr/bin/python3 -ISB /usr/lib/cloudstick-updater/private_review.py --receive'
 RESULTS = {
-    'confirmed': 'Update verified. Reopen CloudStick Home to use the new version.',
+    'confirmed': 'Update verified. The drive may reappear. Reopen CloudStick Home to use the new version.',
     'current': 'The Pi verified that this version is already installed.',
-    'recovered': 'The Pi restored the earlier version. Check update history before trying again.',
-    'waiting': 'The Pi is busy. Finish backups and safely disconnect USB data before trying again.',
+    'recovered': ('The Pi restored the earlier version. The drive may reappear. '
+                  'Check update history before trying again.'),
+    'waiting': ('The Pi is not ready. Safely eject CloudStick on the computer using it and wait for backups. '
+                'Keeping the USB data cable connected requires Pi updater dev18.1.'),
     'busy': 'An update is already running. Wait for it to finish.',
     'replay': 'This revision was already processed. Check update history for the result.',
     'recovery-disabled': 'The Pi needs its startup recovery services before it can update.',
-    'recovery-required': 'Recovery needs attention. Keep power on and USB data unplugged. Get help before retrying.',
+    'recovery-required': ('Recovery needs attention. Keep power connected. Do not use or reconnect the drive. '
+                          'Get help before retrying.'),
     'blocked': 'The installed files need review. Check the Pi before updating.',
-    'unconfirmed': 'Install result unknown. Check the Pi’s update history before retrying.',
+    'unconfirmed': ('Install result unknown. Keep power connected and leave the drive alone. '
+                    'Choose Check now, then Check install.'),
 }
 SUCCESS = ('confirmed', 'current')
 

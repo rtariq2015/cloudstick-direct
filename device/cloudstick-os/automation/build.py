@@ -19,7 +19,7 @@ def build(output):
         for folder in (root / 'DEBIAN', app, units):
             folder.mkdir(parents=True)
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-updater
-Version: 0.7.1~rc42.16~dev18
+Version: 0.7.1~rc42.16~dev18.1
 Architecture: arm64
 Section: utils
 Priority: optional
@@ -27,7 +27,7 @@ Maintainer: CloudStick <build@localhost>
 Depends: python3 (>= 3.11), openssh-client, ca-certificates, systemd, python3-tk, pkexec
 Description: Independent signed application update and recovery service
 """)
-        for item in ('release.py', 'device_update.py', 'companions.py', 'site_update.py', 'private_bundle.py',
+        for item in ('release.py', 'device_update.py', 'companions.py', 'site_update.py', 'usb_release.py', 'private_bundle.py',
                      'private_install.py', 'private_review.py', 'updater_hooks.py'):
             shutil.copyfile(HERE / item, app / item)
         for name in ('cloudstick-update.service', 'cloudstick-update.timer', 'cloudstick-update-recovery.service',

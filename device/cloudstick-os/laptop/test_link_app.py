@@ -68,6 +68,14 @@ class Companion(unittest.TestCase):
     def view(self):
         root = tk.Tk()
         self.addCleanup(root.destroy)
+
+        def cancel_callbacks():
+            # Each test owns a separate Tk root in the same interpreter.
+            # Do not let an install progress timer fire in the next test.
+            for timer in root.tk.call('after', 'info'):
+                root.after_cancel(timer)
+
+        self.addCleanup(cancel_callbacks)
         view = start.show(root, self.target)
         root.update()
         return view
@@ -1104,7 +1112,9 @@ class Companion(unittest.TestCase):
               patch.object(start.link, 'background') as worker):
             view.install_update.invoke()
             self.assertEqual(confirm.call_args.kwargs['default'], 'no')
-            for item in ('42.16 dev18', self.profile['ip'], selected[2][:16], 'revision 17', 'SSH'):
+            for item in ('42.16 dev18, revision 17', self.profile['ip'], selected[2][:16], 'SSH',
+                         'safely eject', 'Wait for backups', 'Keep power connected', 'Pi updater dev18.1',
+                         'older or unknown, choose No', 'may reappear after the update or rollback'):
                 self.assertIn(item, confirm.call_args.args[1])
             worker.assert_not_called()
             confirm.return_value = True
@@ -1287,6 +1297,14 @@ class Companion(unittest.TestCase):
             self.assertEqual(text, start.delivery.protocol.RESULTS[tag])
             self.assertIn(text, start.delivery.last_transfer(self.target))
         self.assertIn('Recovery', start.delivery.install_hold(self.target))
+        messages = start.delivery.protocol.RESULTS
+        self.assertIn('Safely eject', messages['waiting'])
+        self.assertIn('Pi updater dev18.1', messages['waiting'])
+        for tag in ('confirmed', 'recovered'):
+            self.assertIn('may reappear', messages[tag])
+        for tag in ('recovery-required', 'unconfirmed'):
+            self.assertIn('Keep power connected', messages[tag])
+            self.assertNotIn('unplug', messages[tag])
 
     def test_install_session_uses_one_pinned_connection_without_reconnect(self):
         session = start.delivery.install_session

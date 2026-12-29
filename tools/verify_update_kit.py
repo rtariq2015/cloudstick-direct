@@ -29,7 +29,11 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
 
     import release
 
-    if release.UPDATER != updater_version or release.PRIVATE_UPDATER != updater_version:
+    # The dev18.1 tools add a gated USB handoff. The signed app format,
+    # target and rollback pair are byte-for-byte dev18 compatible.
+    if (updater_version != '0.7.1~rc42.16~dev18.1' or link_version != updater_version
+            or release.UPDATER != '0.7.1~rc42.16~dev18' or release.PRIVATE_UPDATER != release.UPDATER
+            or not (reader / 'usb_release.py').is_file()):
         raise ValueError('The update requires a different updater')
     pins = private_bundle.PACKAGES
     for role, package, version, arch in (
