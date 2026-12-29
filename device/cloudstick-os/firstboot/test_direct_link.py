@@ -37,6 +37,88 @@ class Link(unittest.TestCase):
     def enroll(self):
         return self.gate.pair({'code': '12345678'})['token']
 
+    def refresh_case(self):
+        self.enterContext(patch.object(server, 'APP', Path(server.__file__)))
+        self.identity = self.enterContext(patch.object(server, 'generation', return_value=(1, 2, 3)))
+        self.history = self.enterContext(patch.object(server.event_history, 'update_events',
+                                                     return_value=[[1, 'trial'], [1, 'confirmed']]))
+        self.exec_call = self.enterContext(patch.object(server.os, 'execv'))
+
+    def test_refresh_needs_replaced_receipt_and_finished_update(self):
+        self.refresh_case()
+        self.enroll()
+        server.refresh_if_idle(self.gate, (1, 2, 3))
+        self.history.assert_not_called()
+        for phase in (None, 'trial', 'recovery-required', 'blocked'):
+            self.history.return_value = [] if phase is None else [[10, 'confirmed'], [11, phase], [11, 'offline']]
+            server.refresh_if_idle(self.gate, (1, 1, 1))
+        self.exec_call.assert_not_called()
+        self.history.return_value = [[12, 'trial'], [12, 'recovered'], [12, 'current']]
+        server.refresh_if_idle(self.gate, (1, 1, 1))
+        self.exec_call.assert_called_once_with('/usr/bin/python3',
+                                         ['/usr/bin/python3', '-ISB', str(server.APP), '--resume'])
+
+    def test_refresh_preserves_pairing_and_drains_live_sessions(self):
+        self.refresh_case()
+        server.refresh_if_idle(self.gate, None)
+        self.identity.assert_not_called()
+        self.enroll()
+        grant = state.STATE.read_bytes()
+        _, _, sid = self.gate.dispatch(INIT, None, None)
+        server.refresh_if_idle(self.gate, None)
+        self.exec_call.assert_not_called()
+        expiry = self.gate.sessions[sid][0]
+        with patch.object(server.time, 'monotonic', return_value=expiry):
+            server.refresh_if_idle(self.gate, None)
+        self.exec_call.assert_called_once()
+        self.assertFalse(self.gate.sessions)
+        self.assertEqual(state.STATE.read_bytes(), grant)
+
+    def test_refresh_defers_busy_or_uncertain_maintenance_and_obeys_pause(self):
+        self.refresh_case()
+        self.enroll()
+        for lockname in ('state.lock', 'maintenance.lock'):
+            with state.lock(lockname):
+                server.refresh_if_idle(self.gate, None)
+        for status in ('pending', 'running', 'interrupted', 'unconfirmed', 'unexpected'):
+            with patch.object(server.maintenance, 'current', return_value={'status': status}):
+                server.refresh_if_idle(self.gate, None)
+        paused = state.change(self.gate.grant, enabled=False)
+        server.refresh_if_idle(self.gate, None)
+        state.revoke(paused)
+        server.refresh_if_idle(self.gate, None)
+        self.exec_call.assert_not_called()
+        self.assertIsNone(state.grant())
+
+    def test_refresh_rechecks_evidence_before_exec_and_bounds_failed_attempts(self):
+        self.refresh_case()
+        self.enroll()
+        self.identity.side_effect = [PermissionError, None, (1, 2, 3), (1, 5, 6), (1, 8, 9)]
+        for _ in range(3):
+            server.refresh_if_idle(self.gate, None)
+        self.identity.side_effect = None
+        self.history.side_effect = [[[2, 'confirmed']], [[2, 'confirmed'], [3, 'trial']]]
+        server.refresh_if_idle(self.gate, None)
+        self.exec_call.assert_not_called()
+        self.history.side_effect = None
+        self.exec_call.side_effect = OSError
+        for _ in range(4):
+            server.refresh_if_idle(self.gate, None)
+        self.assertEqual(self.exec_call.call_count, 2)
+        self.assertTrue(self.gate.valid())
+
+    def test_generation_rejects_unsafe_sources(self):
+        path = state.ROOT / 'receipt'
+        self.assertIsNone(server.generation(path))
+        path.symlink_to(state.STATE)
+        with self.assertRaises(ValueError):
+            server.generation(path)
+        path.unlink()
+        path.touch()
+        path.chmod(0o666)
+        with self.assertRaises(ValueError):
+            server.generation(path)
+
     def test_only_private_addresses(self):
         for ip in ('10.1.1.9', '172.31.0.2', IP, '100.64.0.1'):
             self.assertEqual(client.address(ip), ip)

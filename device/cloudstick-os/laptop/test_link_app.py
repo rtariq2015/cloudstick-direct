@@ -1048,6 +1048,82 @@ class Companion(unittest.TestCase):
             view.install_update.invoke()
         terminal.assert_not_called()
 
+    def test_verified_install_automatically_reads_status_once_without_repeating_install(self):
+        selected, _, terminal, session = self.supervised_case()
+        view = self.view()
+        view.selected_update = selected
+        view.checked(self.read())
+        with (patch.object(start.messagebox, 'askyesno', return_value=True),
+              patch.object(start.link, 'background') as worker,
+              patch.object(view.root, 'after') as schedule):
+            view.install_update.invoke()
+            _, work, finish, _ = worker.call_args.args
+            finish(work())
+            self.assertFalse(view.fresh)
+            self.assertTrue(view.check.instate(['disabled']))
+            self.assertEqual([c.args for c in schedule.call_args_list if c.args[1] == view.after_install],
+                             [(2500, view.after_install)])
+            self.calls.clear()
+            view.after_install()
+            _, inspect, checked, _ = worker.call_args.args
+            checked(inspect())
+            self.assertTrue(view.fresh)
+            self.assertEqual(self.calls.count(remote.SUMMARY), 1)
+            self.assertIn('verified', view.update_status['text'])
+            self.assertIsNone(view.selected_update)
+        terminal.assert_called_once()
+        session.install.assert_called_once_with()
+        session.transfer.assert_called_once_with(selected[0])
+        self.perform.assert_not_called()
+
+    def test_no_auto_check_on_unknown_outcome_and_no_stale_data_on_read_failure(self):
+        selected, _, _, _ = self.supervised_case()
+        view = self.view()
+        with (patch.object(start.messagebox, 'askyesno', return_value=True),
+              patch.object(start.link, 'background') as worker,
+              patch.object(view.root, 'after') as schedule):
+            for success in (False, True):
+                view.selected_update = selected
+                view.checked(self.read())
+                view.install_update.invoke()
+                worker.call_args.args[2]((success, 'Verified' if success else 'Unconfirmed'))
+                self.assertEqual(any(c.args[1] == view.after_install for c in schedule.call_args_list), success)
+                if success:
+                    view.after_install()
+                    worker.call_args.args[3]()
+                    self.assertIn('verified', view.note['text'])
+                    self.assertEqual(view.update_status['text'], 'Verified')
+                self.assertFalse(view.fresh)
+                self.assertFalse(view.busy)
+                self.assertEqual(view.rows['Guardian last result']['text'], '—')
+                self.assertTrue(view.install_update.instate(['disabled']))
+
+    def test_install_status_read_handles_one_port_handoff_but_never_retries_bad_identity(self):
+        view = self.view()
+        reading = self.read()
+        with (patch.object(start.link, 'background') as worker,
+              patch.object(view.root, 'after') as schedule,
+              patch.object(remote, 'inspect', side_effect=[ConnectionRefusedError, reading,
+                                                          ConnectionRefusedError, ValueError]) as inspect):
+            view.begin('Checking services')
+            view.after_install()
+            _, work, finish, _ = worker.call_args.args
+            finish(work())
+            self.assertFalse(view.fresh)
+            schedule.assert_called_once_with(3000, view.after_install, False)
+            view.after_install(False)
+            _, work, finish, _ = worker.call_args.args
+            finish(work())
+            self.assertTrue(view.fresh)
+            schedule.reset_mock()
+            with self.assertRaises(ConnectionRefusedError):
+                work()
+            view.after_install()
+            with self.assertRaises(ValueError):
+                worker.call_args.args[1]()
+            schedule.assert_not_called()
+            self.assertEqual(inspect.call_count, 4)
+
     def test_install_rejects_unverified_or_changed_transfer(self):
         selected, _, terminal, session = self.supervised_case()
         self.assertFalse(self.run_install((b'wrong', *selected[1:]))[0])

@@ -449,8 +449,13 @@ class Dashboard:
             # The snapshot and acknowledgment applied only to this send.
             self.last_task = None
             self.fresh = False
-            if install:
-                self.clear('Update verified' if received else 'Check update result', GOOD if received else WARNING)
+            if install and received:
+                # Allow the Pi's idle listener to resume. Only repeat a status
+                # read here, never the transfer, approval or installation.
+                self.begin('Update verified. Checking services…')
+                self.root.after(2500, self.after_install)
+            elif install:
+                self.clear('Check update result', WARNING)
                 self.note.configure(text='Choose Check now for a fresh service report.')
             self.update_status.configure(text=text, fg=GOOD if received else WARNING)
 
@@ -462,6 +467,32 @@ class Dashboard:
         else:
             self.transfer_task('Checking the paired Pi and sending your file…',
                                lambda: delivery.send(self.target, self.profile, selected, reviewed=reviewed), sent)
+
+    def after_install(self, retry=True):
+        if not self.heading.winfo_exists():
+            return
+
+        def inspect():
+            try:
+                return remote.inspect(self.target, self.profile)
+            except ConnectionRefusedError:
+                # The Pi may be between closing and rebinding the private port.
+                # Do not retry a rejected identity or a failed authentication.
+                if not retry:
+                    raise
+                return None
+
+        def report(data):
+            if data is None:
+                self.root.after(3000, self.after_install, False)
+            else:
+                self.checked(data)
+
+        def unavailable():
+            self.failed()
+            self.note.configure(text='The update was verified. Choose Check now when the Pi is reachable again.')
+
+        link.background(self.root, inspect, report, unavailable)
 
     def orca_tab(self):
         page = self.tab('Orca', 'orca')

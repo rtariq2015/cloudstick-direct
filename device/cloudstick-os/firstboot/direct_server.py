@@ -9,16 +9,42 @@ import signal
 import socket
 import socketserver
 import ssl
+import stat
 import sys
 import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
+APP = Path('/usr/share/cloudstick-first-setup/direct_server.py')
+RECEIPT = Path('/var/lib/cloudstick-public-status/installation.json')
+
+
+def generation(path):
+    """Identity of a root-owned, atomically replaced file, independent of wall time."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_mode & 0o022:
+        raise ValueError('Unsafe installation record')
+    return info.st_dev, info.st_ino, info.st_ctime_ns
+
+
+loaded = None
 if __name__ == '__main__':
+    # The updater replaces this receipt *after* installing the complete package
+    # set, including on rollback. Take the baseline before importing that set.
+    try:
+        loaded = generation(RECEIPT)
+    except (OSError, ValueError):
+        # An unavailable receipt must not prevent the user from diagnosing it.
+        pass
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import cloudstick_mcp as mcp
+import event_history
 import link_state as state
+import maintenance
 from cloudstick_link import PORT, address
 
 MAX_SESSIONS = 4
@@ -45,6 +71,7 @@ class Gate:
         self.until = until
         self.sessions = {}
         self.cache = {}
+        self.refresh_attempts = 0
 
     def valid(self):
         return (self.grant == state.grant() and self.grant['enabled'] and
@@ -67,8 +94,11 @@ class Gate:
             return False
         return secrets.compare_digest(self.grant['digest'], digest(auth[7:])) and self.valid()
 
-    def dispatch(self, msg, sid, version):
+    def prune(self):
         self.sessions = {k: v for k, v in self.sessions.items() if not state.expired(v[0])}
+
+    def dispatch(self, msg, sid, version):
+        self.prune()
         if version is not None and version not in mcp.VERSIONS:
             return 400, None, None
         if sid and sid not in self.sessions:
@@ -231,6 +261,47 @@ def invitation(stream):
     return match[1], until
 
 
+def settled():
+    # A subsequent check can append "current" or "offline". Never use an
+    # earlier success while a later transaction is replacing or repairing files.
+    for _, event in reversed(event_history.update_events()):
+        if event in ('confirmed', 'recovered'):
+            return True
+        if event in ('trial', 'recovery-required', 'blocked'):
+            return False
+    return False
+
+
+def refresh_if_idle(gate, baseline):
+    """Switch only this paired process, between requests. Never change consent."""
+    if gate.code or not gate.grant.get('digest') or gate.refresh_attempts >= 2:
+        return
+    try:
+        receipt = generation(RECEIPT)
+        if receipt is None or receipt == baseline:
+            return
+        gate.prune()
+        if gate.sessions or not settled():
+            return
+        with state.lock('maintenance.lock'), state.lock('state.lock'):
+            if not gate.valid():
+                return
+            job = maintenance.current(gate.grant)
+            if job is not None and (job['status'] in ('pending', 'running', 'unconfirmed', 'check_unconfirmed')
+                                    or job['status'] not in event_history.ALLOWED['maintenance']):
+                return
+            if (Path(__file__) != APP or not generation(APP)
+                    or receipt != generation(RECEIPT) or not settled()):
+                return
+            # Close-on-exec drops the listener and locks. The normal resume
+            # path rechecks the grant, interface and singleton before binding.
+            gate.refresh_attempts += 1
+            os.execv('/usr/bin/python3', ['/usr/bin/python3', '-ISB', str(APP), '--resume'])
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        # Busy desktop, unreadable evidence or exec failure. Keep serving.
+        return
+
+
 def serve(grant, code, until):
     signal.signal(signal.SIGALRM, timeout)
     gate = Gate(grant, code, until)
@@ -238,6 +309,7 @@ def serve(grant, code, until):
         return
     with Listener(gate) as server:
         while gate.valid():
+            refresh_if_idle(gate, loaded)
             server.handle_request()
 
 
