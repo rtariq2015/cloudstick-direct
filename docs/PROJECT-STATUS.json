@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T05:22:17Z",
+  "updated_at": "2026-12-29T10:59:14Z",
   "development": {
-    "milestone": "CloudStick dev16 website and backup checks",
-    "overall_status": "The public website required the CloudStick password on all three tested paths in two rounds. Filen reported running. The laptop did not detect the USB drive for a new automatic backup.",
+    "milestone": "CloudStick dev16 backup sign-in",
+    "overall_status": "The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in.",
     "source_version": {
-      "git_sha": "9d3bfc565df3163af60fbe7884020904b1b5bf22",
+      "git_sha": "0c1a9b86812a19947cb537ba88063c170b280360",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
@@ -28,10 +28,10 @@
       }
     ],
     "active_tasks": [
-      "Waiting for the USB drive and the scoped test decision."
+      "Supervised backup test awaiting laptop sign-in."
     ],
     "completed_work": [
-      "The public certificate and six unauthenticated responses passed. Both paired readings showed a successful Guardian result. The offline five-file comparison rejected incorrect data."
+      "The drive identity and safe eject capability matched. Link reported Filen running. The website required a password on all three paths again with USB attached."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen."
+      "The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified."
     ],
     "new_audit_findings": [
       {
@@ -147,23 +147,9 @@
     },
     "automated_tests": [
       {
-        "scope": "Public HTTPS password checks",
-        "passed": 6,
-        "total": 6,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Paired service readings",
-        "passed": 2,
-        "total": 2,
-        "failed": 0,
-        "skipped": 0
-      },
-      {
-        "scope": "Synthetic backup readiness cases",
-        "passed": 10,
-        "total": 10,
+        "scope": "Public HTTPS password checks with USB attached",
+        "passed": 3,
+        "total": 3,
         "failed": 0,
         "skipped": 0
       }
@@ -797,17 +783,17 @@
       }
     ],
     "defects_and_blockers": [
-      "The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen."
+      "The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified."
     ],
     "required_owner_approvals": [
-      "One supervised non-admin Pi login, five small files on the verified drive, safe eject and comparison of those five Filen copies."
+      "One supervised login and the real five-file test approved. No further approval needed for this attempt."
     ],
-    "next_action": "Connect the USB data cable and close open drive files. Use the existing decision for one supervised sign-in and a five-file test. Safely eject after writing, keep the cable connected and compare the five automatic Filen copies.",
-    "suggested_owner_prompt": "The drive is connected and files are closed. Approve one verified non-admin login and the five-file backup test. Leave the test copies in place.",
+    "next_action": "Use the existing laptop terminal. Press Enter and sign in there if prompted. Keep USB data and power connected. Check the test receipts before continuing.",
+    "suggested_owner_prompt": "I signed in to the open backup test window. Please check the result.",
     "pi_modified": false,
-    "pi_activity": "No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.",
-    "record_semantics": "Separate dated observations. No signed-in website or end-to-end cloud result is implied.",
-    "attempt_budget_state": "No login or cloud test attempted. Existing installation approval is exhausted.",
+    "pi_activity": "No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.",
+    "record_semantics": "Dated readiness check with USB attached. No new transfer result.",
+    "attempt_budget_state": "One approved login remains unused at this checkpoint.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12678,7 +12664,54 @@
         }
       ],
       "limits": "No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check.",
-      "review": "The independent static comparison covered the prior test procedure and supplied backup sources. The new test accounts for the safe eject stage, release signal and pending recovery rows. The corrected synthetic fixture passed. No new hosted review or publication. Earlier source reviews and the PR record are historical."
+      "review": "The independent static comparison covered the prior test procedure and supplied backup sources. The new test accounts for the safe eject stage, release signal and pending recovery rows. The corrected synthetic fixture passed. No new hosted review or publication. Earlier source reviews and the PR record are historical.",
+      "automated_tests": [
+        {
+          "scope": "Public HTTPS password checks",
+          "passed": 6,
+          "total": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Paired service readings",
+          "passed": 2,
+          "total": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Synthetic backup readiness cases",
+          "passed": 10,
+          "total": 10,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "dev16_service_signin": {
+      "observations": [
+        {
+          "observed_at": "2026-12-29T10:55:07Z",
+          "evidence_class": "paired read",
+          "scope": "Before test",
+          "result": "Filen running and backup prerequisites satisfied."
+        },
+        {
+          "observed_at": "2026-12-29T10:55:17Z",
+          "evidence_class": "supervised terminal",
+          "scope": "One login and five files",
+          "result": "Terminal opened after owner approval. Drive present and matching."
+        },
+        {
+          "observed_at": "2026-12-29T10:55:29Z",
+          "evidence_class": "public HTTPS",
+          "scope": "Three paths with USB attached",
+          "result": "Certificate and unauthenticated password checks passed. No credentials sent."
+        }
+      ],
+      "limits": "No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.",
+      "review": "No new CodeRabbit, Pullfrog or independent review. Existing reviews apply only to their stated sources. Local reporting only."
     }
   },
   "operational_health": {

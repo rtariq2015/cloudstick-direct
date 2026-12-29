@@ -1,5 +1,11 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
+
+[Setup and backup guide](START-HERE.md)
+
+The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.
+
 ## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
 
 [Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)

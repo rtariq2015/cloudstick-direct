@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T05:22:17Z (UTC). **Milestone:** CloudStick dev16 website and backup checks.
-**Overall status:** The public website required the CloudStick password on all three tested paths in two rounds. Filen reported running. The laptop did not detect the USB drive for a new automatic backup.
+**Updated:** 2026-12-29T10:59:14Z (UTC). **Milestone:** CloudStick dev16 backup sign-in.
+**Overall status:** The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `9d3bfc565df3163af60fbe7884020904b1b5bf22` — Last verified local commit before this report. |
+| Latest verified project commit | `0c1a9b86812a19947cb537ba88063c170b280360` — Last verified local commit before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Waiting for the USB drive and the scoped test decision. |
-| Completed tasks | The public certificate and six unauthenticated responses passed. Both paired readings showed a successful Guardian result. The offline five-file comparison rejected incorrect data. |
-| Remaining tasks | The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen. |
+| Active tasks | Supervised backup test awaiting laptop sign-in. |
+| Completed tasks | The drive identity and safe eject capability matched. Link reported Filen running. The website required a password on all three paths again with USB attached. |
+| Remaining tasks | The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. |
 | Source reconciliation | The earlier signed dev16 installation is documented separately. No new installed Pi version inferred from a service reading. |
-| Automated test results | Public HTTPS password checks: 6 passed / 0 skipped; Paired service readings: 2 passed / 0 skipped; Synthetic backup readiness cases: 10 passed / 0 skipped |
+| Automated test results | Public HTTPS password checks with USB attached: 3 passed / 0 skipped |
 | CodeRabbit / Pullfrog / independent reviews | Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The laptop needs to detect the paired USB drive before a real automatic backup can be confirmed. Running service status alone cannot verify a file in Filen. |
-| Raspberry Pi modified? | **No** — No website sign-in, USB writes, real cloud transfers, SSH login, restart or configuration changes in this check. |
-| Required owner approvals | One supervised non-admin Pi login, five small files on the verified drive, safe eject and comparison of those five Filen copies. |
-| Exact recommended next action | Connect the USB data cable and close open drive files. Use the existing decision for one supervised sign-in and a five-file test. Safely eject after writing, keep the cable connected and compare the five automatic Filen copies. |
-| Suggested owner prompt | The drive is connected and files are closed. Approve one verified non-admin login and the five-file backup test. Leave the test copies in place. |
-| Attempt budgets | No login or cloud test attempted. Existing installation approval is exhausted. |
+| Outstanding defects and blockers | The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. |
+| Raspberry Pi modified? | **No** — No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check. |
+| Required owner approvals | One supervised login and the real five-file test approved. No further approval needed for this attempt. |
+| Exact recommended next action | Use the existing laptop terminal. Press Enter and sign in there if prompted. Keep USB data and power connected. Check the test receipts before continuing. |
+| Suggested owner prompt | I signed in to the open backup test window. Please check the result. |
+| Attempt budgets | One approved login remains unused at this checkpoint. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
+
+[Setup and backup guide](START-HERE.md)
+
+The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in. No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.
 
 ## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
 

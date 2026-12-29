@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
+
+[Setup and backup guide](START-HERE.md)
+
+Use the existing laptop terminal. Press Enter and sign in there if prompted. Keep USB data and power connected. Check the test receipts before continuing.
+
+Suggested request — I signed in to the open backup test window. Please check the result.
+
 ## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
 
 [Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)

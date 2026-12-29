@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
+
+[Setup and backup guide](START-HERE.md)
+
+The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in. The drive identity and safe eject capability matched. Link reported Filen running. The website required a password on all three paths again with USB attached.
+
 ## CloudStick dev16 website and backup checks · 2026-12-29T05:22:17Z
 
 [Setup and backup guide](START-HERE.md) · [Installation record](PROJECT-STATUS.md#cloudstick-dev16-installed-in-place--2026-12-29t023457z)
