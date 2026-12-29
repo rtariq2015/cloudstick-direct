@@ -2,7 +2,17 @@
 
 Turn a Raspberry Pi Zero 2 W into a USB drive with optional online backup. Copy files from your computer, safely eject the drive and check the backup from the Pi. Use **CloudStick Link** on a Linux laptop to see how the Pi is doing.
 
-**Before you download anything** — This branch contains the source for a test build. There is no approved first release, matching card image or signed upgrade for this version yet. Keep your working card. Older GitHub downloads and the automatic source ZIP will not install this version.
+**Preview 42.16 dev16 is in testing.** There is no public dev16 installer yet. Keep your working SD card. The older [GitHub downloads](https://github.com/rtariq2015/cloudstick-direct/releases) and the automatic source ZIP cannot install this preview.
+
+## Which file will I need?
+
+| Your device | What to look for in a matching release | What it does |
+| --- | --- | --- |
+| Laptop running Debian-based Linux | **CloudStick Link** ending in `_all.deb` | Adds the laptop app to Applications. If you already have Link, [open it and check the connection](docs/START-HERE.md#6-pair-your-laptop). |
+| New Raspberry Pi Zero 2 W | **Card image** ending in `.img.xz` | Sets up an empty spare card. Writing it erases that card. |
+| Existing compatible Pi | **Signed update** ending in `.csupdate` | Updates the supported apps in place. Check the required starting version first. |
+
+The website runs on the Pi. You open it in a browser. You can use backups and Link with public sharing turned off.
 
 [Set up a Pi](docs/START-HERE.md) · [Connect accounts](docs/START-HERE.md#4-connect-your-accounts) · [Pair a laptop](docs/START-HERE.md#6-pair-your-laptop) · [Update an existing Pi](docs/UPDATING.md)
 
@@ -28,6 +38,10 @@ Turn a Raspberry Pi Zero 2 W into a USB drive with optional online backup. Copy 
 **On the laptop**, Link shows the last reported state and lets you start a supported update. The Pi can continue normal backup work with Link closed.
 
 **In the cloud**, Filen stores backups if you enable them. Tailscale connects your devices privately. Turning on Funnel makes the website sign-in page reachable from the internet. Only use sample files during testing.
+
+## What has been tested?
+
+On one upgraded Pi, five test files in five folders backed up automatically after safe eject. Every downloaded copy matched. The public website asked for a password before showing content. We checked the sign-in prompt only. [See the test details and open issues](release/README.md#dev16-checks-on-29-december-2026).
 
 ## For contributors
 

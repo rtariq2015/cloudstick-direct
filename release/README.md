@@ -2,6 +2,23 @@
 
 **Local test set · 42.16 dev16** — The checksums in [SHA256SUMS](SHA256SUMS) identify the five related build outputs. The virtual Pi signature is for testing only. A separately signed private kit was verified offline. No signed update or bootable card is available for public download here. Use the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md) to distinguish a new device from an upgrade.
 
+## dev16 checks on 29 December 2026
+
+**Status — source for review.** The current [open issues](../docs/KNOWN-ISSUES.md) include eight findings across the laptop, Pi setup, rollback, USB recovery and website. This is a separate check from the earlier dev15 work below.
+
+**One working Pi and one laptop.** After safe eject, automatic backup processed five small files in five folders. These included two different files named alike, accented text, a spreadsheet-style CSV and a binary file. All five downloads matched the original sizes and SHA-256 checksums. The Pi reported all five verified after 10 minutes 37 seconds. The queue emptied. Guardian passed, and all eleven checked services and timers were running or scheduled. The public site required a password on all three checked paths before and after the test. No website credentials were used. These observations describe one upgraded device at the time of testing. They do not establish current availability, authenticated browsing or recovery after a power cut.
+
+**Offline checks.** The application source was `3e2d2221d53fc10f842d2dbd1636ccec1e839815`. Across 1,450 selected test methods, 1,421 passed, 28 failed or errored, and one privileged test was skipped. An additional eight methods did not start because their class setup stopped. The 70 packaged Link tests, 112 backup tests, 104 updater tests and 26 USB tests all passed. Two ZIP tests passed when the isolated test environment provided its temporary folder. Supplying the verified card and helper packages allowed 34 product, inventory and repair tests to pass. Each method counts once.
+
+| Open test gap | Evidence |
+| --- | --- |
+| Older Guardian builder | Eight errors and the separate class setup failure. The historical builder expects an older checksum. The current fresh build selects the reviewed Guardian files directly. |
+| Maintenance tests | Eleven methods fail because their simulated filesystem lacks the boot record used by the current repair service. Five separate checks with synthetic repair records passed, including duplicate and interrupted requests. Those checks do not cover the entire older suite. |
+| Installer preflight | Eight integration cases expect an explicit historical package argument. Generic test discovery did not provide it. No substitution was made with an unrelated release. |
+| Website diagnostics | One method assumes every diagnostic row has the same fields. Private mode marks a public check as skipped. The older expectation still needs reconciliation. |
+
+The [structured report](../docs/PROJECT-STATUS.json) records the suite counts and observation times. Offline tests used isolated, unprivileged Python processes, synthetic data and packaged components. They did not sign in to a cloud account or boot a new physical card. The earlier virtual Pi update and recovery results are separate.
+
 ## One set of inputs
 
 | Component | Build | Role |

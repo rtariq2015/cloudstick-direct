@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T10:59:14Z",
+  "updated_at": "2026-12-29T11:18:52Z",
   "development": {
-    "milestone": "CloudStick dev16 backup sign-in",
-    "overall_status": "The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in.",
+    "milestone": "CloudStick dev16 audit and five-file test",
+    "overall_status": "All five Filen downloads matched. The public site required sign-in. The wider audit found eight issues to address before a first release.",
     "source_version": {
-      "git_sha": "0c1a9b86812a19947cb537ba88063c170b280360",
+      "git_sha": "03a942344772715434fefed4c8eebb26e34fe441",
       "sha_semantics": "Last verified local commit before this report.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-release-one",
-      "deployed_equivalence": "The earlier signed dev16 installation is documented separately. No new installed Pi version inferred from a service reading.",
+      "deployed_equivalence": "Source comparison used the dev16 application commit. The supervised session checked selected installed files. No assertion of full device or fresh-card equivalence.",
       "latest_application_commit": "3e2d2221d53fc10f842d2dbd1636ccec1e839815"
     },
     "pull_requests": [
@@ -23,15 +23,15 @@
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-release-one",
         "verified_head_sha": "c702bb9f121786570f8e9d5509f383af4576559a",
-        "verified_at": "2026-12-28T22:29:50Z",
-        "scope": "Earlier draft only. No publication of this local correction."
+        "verified_at": "2026-12-29T11:17:06Z",
+        "scope": "Last hosted snapshot checked before this report. CodeRabbit skipped the draft. No Actions, Pullfrog result or review approval for the new report."
       }
     ],
     "active_tasks": [
-      "Supervised backup test awaiting laptop sign-in."
+      "Draft release review and triage."
     ],
     "completed_work": [
-      "The drive identity and safe eject capability matched. Link reported Filen running. The website required a password on all three paths again with USB attached."
+      "One upgraded device passed the five-file check, the queue emptied and Guardian passed. All 70 packaged Link tests passed. Three independent source reviews covered Link, Pi setup and updates, and backup, USB and website services."
     ],
     "component_status": [
       {
@@ -111,7 +111,7 @@
       }
     ],
     "remaining_work": [
-      "The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified."
+      "Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release."
     ],
     "new_audit_findings": [
       {
@@ -147,11 +147,32 @@
     },
     "automated_tests": [
       {
-        "scope": "Public HTTPS password checks with USB attached",
-        "passed": 3,
-        "total": 3,
-        "failed": 0,
-        "skipped": 0
+        "scope": "Selected offline methods, including 28 failed or errored",
+        "total": 1450,
+        "passed": 1421,
+        "skipped": 1,
+        "failed": 28
+      },
+      {
+        "scope": "Separate simulated repair checks",
+        "total": 5,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Physical download comparisons",
+        "total": 5,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0
+      },
+      {
+        "scope": "Public sign-in challenges before and after",
+        "total": 6,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -757,6 +778,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent dev16 source audit",
+        "reviewed_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
+        "result": "Three scoped reports. Eight findings retained after checking the source. One claim rejected. No release sign-off."
+      },
+      {
         "reviewer": "Dev16 preparation source review",
         "reviewed_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
         "result": "The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result."
@@ -783,17 +809,18 @@
       }
     ],
     "defects_and_blockers": [
-      "The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified."
+      "Link can keep an update locked after recovery. Home can lose its previous rollback choice. USB recovery can miss a busy drive. See the full list and the test gaps in the audit record.",
+      "28 tests failed or errored, one test skipped and one additional class could not start. No approved public dev16 assets."
     ],
     "required_owner_approvals": [
-      "One supervised login and the real five-file test approved. No further approval needed for this attempt."
+      "The supervised login and five-file authority are spent. Merge, official release and further device work remain separate."
     ],
-    "next_action": "Use the existing laptop terminal. Press Enter and sign in there if prompted. Keep USB data and power connected. Check the test receipts before continuing.",
-    "suggested_owner_prompt": "I signed in to the open backup test window. Please check the result.",
-    "pi_modified": false,
-    "pi_activity": "No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.",
-    "record_semantics": "Dated readiness check with USB attached. No new transfer result.",
-    "attempt_budget_state": "One approved login remains unused at this checkpoint.",
+    "next_action": "Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release.",
+    "suggested_owner_prompt": "Fix and test interrupted Link updates and Home rollback on the laptop and virtual Pi. Keep the working card untouched.",
+    "pi_modified": true,
+    "pi_activity": "Five new synthetic files were written, safely ejected, automatically backed up and retained in both places. No software change, reboot, reformat or website login. No new card or power-loss test.",
+    "record_semantics": "The service evidence describes a dated test only. Current health is unknown after that check.",
+    "attempt_budget_state": "One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -12711,7 +12738,168 @@
         }
       ],
       "limits": "No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check.",
-      "review": "No new CodeRabbit, Pullfrog or independent review. Existing reviews apply only to their stated sources. Local reporting only."
+      "review": "No new CodeRabbit, Pullfrog or independent review. Existing reviews apply only to their stated sources. Local reporting only.",
+      "automated_tests": [
+        {
+          "scope": "Public HTTPS password checks with USB attached",
+          "passed": 3,
+          "total": 3,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "dev16_audit_and_backup": {
+      "observations": [
+        {
+          "observed_at": "2026-12-29T10:55:29Z",
+          "evidence_class": "public HTTPS",
+          "scope": "Before backup",
+          "result": "Three password challenges with valid TLS. No credentials sent."
+        },
+        {
+          "observed_at": "2026-12-29T11:12:52Z",
+          "evidence_class": "supervised physical test",
+          "scope": "Five synthetic files in five folders, 65,755 bytes",
+          "result": "Automatic processing reported five verified after 637 seconds from local read-back."
+        },
+        {
+          "observed_at": "2026-12-29T11:13:46Z",
+          "evidence_class": "supervised download comparison",
+          "scope": "Only the five new files",
+          "result": "Every size and SHA-256 matched. No outstanding copies."
+        },
+        {
+          "observed_at": "2026-12-29T11:13:53Z",
+          "evidence_class": "supervised service check",
+          "scope": "Eleven services and timers",
+          "result": "Same backup worker, no failed units."
+        },
+        {
+          "observed_at": "2026-12-29T11:14:02Z",
+          "evidence_class": "paired status",
+          "scope": "Link after eject",
+          "result": "Guardian passed. The separate download comparison supplies the copy evidence."
+        },
+        {
+          "observed_at": "2026-12-29T11:14:03Z",
+          "evidence_class": "public HTTPS",
+          "scope": "After backup",
+          "result": "Three password challenges with valid TLS. No credentials sent."
+        }
+      ],
+      "limits": "Five new synthetic files were written, safely ejected, automatically backed up and retained in both places. No software change, reboot, reformat or website login. No new card or power-loss test.",
+      "tested_sha": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
+      "runner": "Isolated unprivileged Python unittest suites with simulated I/O. Packaged Link and extracted card components. No live account in the offline tests.",
+      "suites": {
+        "accounts": {
+          "total": 87,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 87
+        },
+        "agent": {
+          "total": 299,
+          "skipped": 0,
+          "failed": 8,
+          "setUpClass": 0,
+          "passed": 291
+        },
+        "backup": {
+          "total": 112,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 112
+        },
+        "card": {
+          "total": 24,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 24
+        },
+        "dashboard": {
+          "total": 204,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 204
+        },
+        "devices": {
+          "total": 48,
+          "skipped": 0,
+          "failed": 1,
+          "setUpClass": 0,
+          "passed": 47
+        },
+        "extra_setup": {
+          "total": 160,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 160
+        },
+        "guardian": {
+          "total": 37,
+          "skipped": 0,
+          "failed": 8,
+          "setUpClass": 1,
+          "passed": 29
+        },
+        "lab": {
+          "total": 31,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 31
+        },
+        "link": {
+          "total": 70,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 70
+        },
+        "setup": {
+          "total": 160,
+          "skipped": 1,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 159
+        },
+        "updater": {
+          "total": 104,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 104
+        },
+        "usb": {
+          "total": 26,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 26
+        },
+        "webhandlers": {
+          "total": 83,
+          "skipped": 0,
+          "failed": 11,
+          "setUpClass": 0,
+          "passed": 72
+        },
+        "website": {
+          "total": 5,
+          "skipped": 0,
+          "failed": 0,
+          "setUpClass": 0,
+          "passed": 5
+        }
+      },
+      "method": "One result per method. Two ZIP tests passed with a writable temporary directory. 34 package checks passed after supplying the two matching packages. One recovery class failed before its eight methods could run. Five separate synthetic maintenance checks passed after correcting a mock expectation.",
+      "review_limits": "One Link review stopped before reporting. Its bounded replacement and both Pi reviews completed. One cached-account claim was contradicted by the entry handler. Remaining findings are source-based, not hardware reproductions."
     }
   },
   "operational_health": {

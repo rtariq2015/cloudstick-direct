@@ -38,8 +38,9 @@ Choose a website username and two different passwords, each 12–256 characters.
 1. Select **Review**. Check the name, size, folder and chosen services. Preparation also enables USB, Guardian Wi-Fi recovery and SSH, which allows network sign-in.
 2. If you want the Pi to restart itself, select **Restart automatically after preparation**. You have 30 seconds to cancel the automatic restart. Otherwise follow the restart prompt.
 3. Select **Prepare this Pi** once. Give your Pi login password only to the Pi's own prompt. Leave power connected and USB data unplugged.
-4. Let setup resume after the restart. The bar counts three completed jobs. **33%** means the first finished and storage or backup setup may still be running. The last job starts USB monitoring. Speed depends on your card and network.
-5. Continue at **Installation 100% complete**. If you see an error, keep the card intact. Record the exact message without including passwords or codes. Avoid repeating preparation or pulling power.
+4. If you chose **Later** and closed Setup after it confirmed preparation, the restart button can disappear. If you are sure the Pi has not restarted yet, save your work and restart once from the desktop menu. Never repeat preparation to get the button back.
+5. Let setup resume after the restart. The bar counts three completed jobs. **33%** means the first finished and storage or backup setup may still be running. The last job starts USB monitoring. Speed depends on your card and network.
+6. Continue at **Installation 100% complete**. If you see an error, keep the card intact. Record the exact message without including passwords or codes. Avoid repeating preparation or pulling power.
 
 ## 4. Connect your accounts
 
@@ -76,7 +77,7 @@ Leave this private for normal backups or remote use of Link. If you want people 
 1. Keep the Pi powered. Connect the USB data cable to the computer. Wait for the **CLOUDSTICK** drive.
 2. Keep the originals on the computer. Copy two small sample files into different folders on the drive. Try **Trip/day.txt** and **Notes/todo.txt**. Open each copy to make sure it contains what you expect.
 3. Close the files and use the computer's **Eject** command. Wait for the computer to confirm. Leave the Pi powered and online. Ordinary use does not require a power cycle.
-4. Open **Home → Backup details**. Give the Pi a few minutes to scan, upload and check the files. A running service or an empty queue alone cannot tell you whether a particular file arrived.
+4. Open **Home → Backup details**. Give the Pi time to scan, upload and check the files. In one test, five small files took about 11 minutes. Your time will vary with the network, files and account. A running service or an empty queue alone cannot tell you whether a particular file arrived.
 5. Sign in to Filen and open your chosen destination. Under **Current**, find both folders. Download the copies to another folder and compare their contents with the originals. Keep the originals until you are satisfied. If anything is skipped, missing or retained for review, keep both copies and check the warning before deleting anything.
 
 ## 6. Pair your laptop
@@ -97,6 +98,7 @@ Only one laptop can be paired at a time. Use **Pause** on the Pi for a break or 
 | What you see | What to try |
 | --- | --- |
 | Card check failed | Read the exact error. Check the available size. Leave the card as it is if space looks sufficient. |
+| Accounts offers to connect again | Reopening Setup can hide earlier results. Check the service in Home and the account before starting over. |
 | Pairing counts down | Switch to Link on the laptop. Enter the code there. Make sure both devices can reach each other. Guest networks may isolate them. |
 | Filen says the folder is in use | Choose a new empty destination. Leave existing backups where they are. |
 | Website is running but no public link appears | Local access and public sharing are separate. Check Tailscale and the result of **Set up website**. |

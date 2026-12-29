@@ -1,5 +1,22 @@
 # Known issues and evidence gaps
 
+## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
+
+[Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)
+
+| Where | What can go wrong | What needs checking |
+| --- | --- | --- |
+| Link after an interrupted install | An unresolved install receipt blocks the next update even after recovery. | Match the exact install to fresh recovery evidence. Never retry an uncertain install automatically. |
+| Home-only updates | A failed launch can clear the previous rollback choice when Home falls back to the packaged version. | Keep a known-good recovery choice. This concerns Home's own update path, separate from device-package recovery. |
+| USB recovery | If a scan holds the drive lock just when recovery starts, the monitor can miss its chance to restore the drive. | Retry only when no restart has occurred, after rechecking ownership. |
+| Website and Guardian | A long download can delay other requests on the same port and cause a misleading password warning. | Distinguish a busy site from a wrong response and test simultaneous downloads. |
+| Laptop sign-in | Install on Pi requires a terminal app that the package lists as optional. | Check for a terminal before offering Install. |
+| Sending without installing | Service readings can remain on screen after a transfer even when Link has marked them stale. | Clear the readings or refresh immediately. |
+| Setup after choosing Later | Closing and reopening before the first restart can hide the restart button. | Recognize when the prepared card still needs its first restart. |
+| Reopening Accounts | Previously connected services can look unconfigured when Setup opens again. | Read current status first. No evidence that saved credentials were lost. |
+
+The review used the dev16 application source. The proposed stale-result finding for a failed recheck was excluded because the connection handler clears the selected result before starting. These are source findings. The live backup exercise did not reproduce these failures.
+
 ## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
 
 [Setup and backup guide](START-HERE.md)

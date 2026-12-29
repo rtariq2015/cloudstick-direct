@@ -1,5 +1,11 @@
 # Project changelog
 
+## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
+
+[Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)
+
+All five Filen downloads matched. The public site required sign-in. The wider audit found eight issues to address before a first release. One upgraded device passed the five-file check, the queue emptied and Guardian passed. All 70 packaged Link tests passed. Three independent source reviews covered Link, Pi setup and updates, and backup, USB and website services.
+
 ## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
 
 [Setup and backup guide](START-HERE.md)

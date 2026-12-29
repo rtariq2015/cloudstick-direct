@@ -28,6 +28,10 @@ If installation fails, CloudStick can restore the previous Pi apps. Keep the rec
 
 ## Install from Link
 
+**Before you start**, make sure your Linux laptop has a terminal app. Link needs it to open the Pi sign-in window. If the window never appears, check the saved result before trying again. Keep your password out of chat.
+
+The picture shows an older example file. Use the version and revision listed for your own update.
+
 ![Private update with a sample signed file. Choose file is on the left and Install on Pi is on the right.](images/install.png)
 
 1. On the laptop open **CloudStick Link → Check now**. Confirm the intended Pi. If a previous update still needs attention, resolve that first.
@@ -35,7 +39,7 @@ If installation fails, CloudStick can restore the previous Pi apps. Keep the rec
 3. Choose **Install on Pi**. Review the address and version. Confirm on the laptop. Type the Pi password only at the sign-in or administrator prompts in the laptop terminal. Hidden typing is normal. Leave both windows open. Backup and USB services may pause during installation.
 4. Wait for **Update verified**. Reopen Home. Link asks for an updated report automatically. If the Pi was still reconnecting, use **Check now** after it comes back. Check the expected version, Guardian's latest result and backup status. Test a sample file before putting the drive back into normal use.
 
-Prefer to finish at the Pi? **Send only** needs a saved login key. It puts the file in the Pi's inbox. Open **Raspberry menu → System Tools → CloudStick – Review update** there. Verify the file ID, version and revision, then choose **Install on this Pi** once.
+Prefer to finish at the Pi? **Send only** needs a saved login key. Choose **Check now** when the transfer finishes, even if the screen still says Connected. It puts the file in the Pi's inbox. Open **Raspberry menu → System Tools → CloudStick – Review update** there. Verify the file ID, version and revision, then choose **Install on this Pi** once.
 
 ### Automatic refresh in the dev16 test build
 
@@ -49,4 +53,4 @@ After Link verifies an installation, it asks for a fresh service report. If the 
 
 - **Previous version restored** means the Pi returned to the earlier software. Keep the recovery files and check what failed.
 - **Delivery uncertain** means the laptop did not receive a complete answer. Check the inbox and history on the Pi before using **Check now → Review transfer**. Reviewing a transfer records what you checked. It cannot approve or retry an installation.
-- **Install result unknown** or **recovery needs attention** means stop. Leave the Pi powered and check its saved update history. Do not resend, erase the card or keep pressing Install. Ask for help if the result remains unclear.
+- **Install result unknown** or **recovery needs attention** means stop. Leave the Pi powered and check its saved update history. Do not resend, erase the card or keep pressing Install. Link can keep the buttons locked even after the Pi recovers. Keep your pairing and ask for help with the saved result.

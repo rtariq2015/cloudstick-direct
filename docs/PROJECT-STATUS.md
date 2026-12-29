@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-29T10:59:14Z (UTC). **Milestone:** CloudStick dev16 backup sign-in.
-**Overall status:** The authorized drive is connected and idle. The owner approved the five-file test. The terminal is waiting for the first sign-in.
+**Updated:** 2026-12-29T11:18:52Z (UTC). **Milestone:** CloudStick dev16 audit and five-file test.
+**Overall status:** All five Filen downloads matched. The public site required sign-in. The wider audit found eight issues to address before a first release.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `0c1a9b86812a19947cb537ba88063c170b280360` — Last verified local commit before this report. |
+| Latest verified project commit | `03a942344772715434fefed4c8eebb26e34fe441` — Last verified local commit before this report. |
 | Current branch / PR record | `rtariq2015/cloudstick-release-one`; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) OPEN / DRAFT → main |
-| Active tasks | Supervised backup test awaiting laptop sign-in. |
-| Completed tasks | The drive identity and safe eject capability matched. Link reported Filen running. The website required a password on all three paths again with USB attached. |
-| Remaining tasks | The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. |
-| Source reconciliation | The earlier signed dev16 installation is documented separately. No new installed Pi version inferred from a service reading. |
-| Automated test results | Public HTTPS password checks with USB attached: 3 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
-| Outstanding defects and blockers | The laptop sign-in is still needed before the Pi can check the queue and the files can be written. No new automatic upload or download has been verified. |
-| Raspberry Pi modified? | **No** — No SSH login started and no USB write, eject, website sign-in or cloud transfer was performed by this check. |
-| Required owner approvals | One supervised login and the real five-file test approved. No further approval needed for this attempt. |
-| Exact recommended next action | Use the existing laptop terminal. Press Enter and sign in there if prompted. Keep USB data and power connected. Check the test receipts before continuing. |
-| Suggested owner prompt | I signed in to the open backup test window. Please check the result. |
-| Attempt budgets | One approved login remains unused at this checkpoint. |
+| Active tasks | Draft release review and triage. |
+| Completed tasks | One upgraded device passed the five-file check, the queue emptied and Guardian passed. All 70 packaged Link tests passed. Three independent source reviews covered Link, Pi setup and updates, and backup, USB and website services. |
+| Remaining tasks | Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release. |
+| Source reconciliation | Source comparison used the dev16 application commit. The supervised session checked selected installed files. No assertion of full device or fresh-card equivalence. |
+| Automated test results | Selected offline methods, including 28 failed or errored: 1421 passed / 1 skipped; Separate simulated repair checks: 5 passed / 0 skipped; Physical download comparisons: 5 passed / 0 skipped; Public sign-in challenges before and after: 6 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent dev16 source audit (3e2d222): Three scoped reports. Eight findings retained after checking the source. One claim rejected. No release sign-off.; Dev16 preparation source review (3e2d222): The independent reviewer checked the selected pins and temporary signing source against the supplied manifests. Package bytes, the signing invocation and final archive were verified separately by the coordinator. No hardware review or new CodeRabbit or Pullfrog result.; Independent dev16 upgrade review (3e2d222): No blocking finding in the isolated source comparison. The submitted diff matches this source except for one later test-only fixture correction. No binary review, CodeRabbit or Pullfrog run on this revision.; Independent Link refresh review (dfb41b0): The isolated reviewers found no blocking regression in the supplied refresh code and its final read-only retry. Static review only. No GitHub review or publication of this commit.; Independent transition review (f967e9a): No blocking defect found in the scoped source snapshot covering the transition, recovery and card receipt. The relevant runtime files match the local commit. Build tooling and a new test changed separately. No full-release approval.; Earlier draft only (c702bb9): CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review. |
+| Outstanding defects and blockers | Link can keep an update locked after recovery. Home can lose its previous rollback choice. USB recovery can miss a busy drive. See the full list and the test gaps in the audit record.; 28 tests failed or errored, one test skipped and one additional class could not start. No approved public dev16 assets. |
+| Raspberry Pi modified? | **Yes** |
+| Required owner approvals | The supervised login and five-file authority are spent. Merge, official release and further device work remain separate. |
+| Exact recommended next action | Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release. |
+| Suggested owner prompt | Fix and test interrupted Link updates and Home rollback on the laptop and virtual Pi. Keep the working card untouched. |
+| Attempt budgets | One login and one five-file run consumed. Link source review completed on the second attempt. No live retry pending. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
@@ -32,6 +32,12 @@ Read [structured JSON](PROJECT-STATUS.json) for individual metrics, freshness/un
 Use the branch recorded above for current documentation; merged PRs remain historical records. Resolve the reporting commit from GitHub file history; its own SHA is not embedded in itself and no follow-up commit is made only for self-reference.
 
 <!-- project-status-summary:end -->
+
+## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
+
+[Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)
+
+All five Filen downloads matched. The public site required sign-in. The wider audit found eight issues to address before a first release. Five new synthetic files were written, safely ejected, automatically backed up and retained in both places. No software change, reboot, reformat or website login. No new card or power-loss test.
 
 ## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
 

@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## CloudStick dev16 audit and five-file test · 2026-12-29T11:18:52Z
+
+[Audit and test results](../release/README.md#dev16-checks-on-29-december-2026) · [Setup guide](START-HERE.md)
+
+Address the interrupted-update and Home recovery cases first. Verify the remaining six findings and reconcile older test fixtures before qualifying a new card or release.
+
+Suggested request — Fix and test interrupted Link updates and Home rollback on the laptop and virtual Pi. Keep the working card untouched.
+
 ## CloudStick dev16 backup sign-in · 2026-12-29T10:59:14Z
 
 [Setup and backup guide](START-HERE.md)
