@@ -83,5 +83,9 @@ class PublicCheck(unittest.TestCase):
         self.assertFalse(self.rows(CONFIGURED, result)[1]['ok'])
 
     def test_script(self):
-        js = ast.literal_eval(self.server.splitlines()[25].split(' = ', 1)[1])
+        scripts = [node.value for node in ast.parse(self.server).body
+                   if isinstance(node, ast.Assign) and len(node.targets) == 1
+                   and isinstance(node.targets[0], ast.Name) and node.targets[0].id == 'SCRIPT']
+        self.assertEqual(len(scripts), 1)
+        js = ast.literal_eval(scripts[0])
         self.assertIn('subset.filter(x=>!x.skipped)', js)

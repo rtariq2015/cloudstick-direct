@@ -32,30 +32,33 @@ class WebsiteWorkers(unittest.TestCase):
     def test_long_download_does_not_block_second_request(self):
         for public in (True, False):
             with self.subTest(public=public):
-                gate = threading.Event()
-                self.addCleanup(gate.set)
-                started = threading.Event()
-                budgets = []
+                self.check_two_requests(public)
 
-                def serve(request, address, server):
-                    if public:
-                        budgets.append(server.request_budget)
-                    if not started.is_set():
-                        started.set()
-                        gate.wait(6)
-                        if public:
-                            budgets.append(server.request_budget)
-                    request.sendall(b'answered')
+    def check_two_requests(self, public):
+        gate = threading.Event()
+        self.addCleanup(gate.set)
+        started = threading.Event()
+        budgets = []
 
-                server = self.server(serve, public)
-                slow = self.accept(server)
-                self.assertTrue(started.wait(3))
-                self.assertEqual(self.accept(server).recv(16), b'answered')
-                gate.set()
-                self.assertEqual(slow.recv(16), b'answered')
+        def serve(request, address, server):
+            if public:
+                budgets.append(server.request_budget)
+            if not started.is_set():
+                started.set()
+                gate.wait(6)
                 if public:
-                    self.assertIs(budgets[0], budgets[2])
-                    self.assertIsNot(budgets[0], budgets[1])
+                    budgets.append(server.request_budget)
+            request.sendall(b'answered')
+
+        server = self.server(serve, public)
+        slow = self.accept(server)
+        self.assertTrue(started.wait(3))
+        self.assertEqual(self.accept(server).recv(16), b'answered')
+        gate.set()
+        self.assertEqual(slow.recv(16), b'answered')
+        if public:
+            self.assertIs(budgets[0], budgets[2])
+            self.assertIsNot(budgets[0], budgets[1])
 
     def test_slots_and_start_failure(self):
         with patch('threading.Thread.start', side_effect=RuntimeError):
@@ -97,5 +100,5 @@ class WebsiteWorkers(unittest.TestCase):
                                         (28, '000', 'BUSY'), (0, '503', 'BUSY'),
                                         (7, '000', 'UNAVAILABLE')]:
                 messages = []
-                module.check_auth(lambda *a: (code, response), messages.append)
+                module.check_auth(Mock(return_value=(code, response)), messages.append)
                 self.assertEqual(messages[0].split(':')[0], 'PUBLIC_AUTH_' + tag)

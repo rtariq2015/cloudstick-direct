@@ -127,12 +127,12 @@ class Integration(unittest.TestCase):
         owner = " ".join(key.with_suffix(".pub").read_text().split()[:2])
         now = int(time.time())
         fingerprint = "SHA256:" + "B" * 43
-        approval = canonical(dict(
-            schema=1, action="INSTALL", operation_id=self.op,
-            device_fingerprint=fingerprint, plan_digest=self.plan.digest(),
-            release_sha256=self.plan.release_sha256, nonce=secrets.token_hex(16),
-            issued=now - 1, expires=now + 300,
-        ))
+        approval = canonical({
+            "schema": 1, "action": "INSTALL", "operation_id": self.op,
+            "device_fingerprint": fingerprint, "plan_digest": self.plan.digest(),
+            "release_sha256": self.plan.release_sha256, "nonce": secrets.token_hex(16),
+            "issued": now - 1, "expires": now + 300,
+        })
         signature = subprocess.run(
             ["/usr/bin/ssh-keygen", "-Y", "sign", "-f", str(key),
              "-n", OWNER_NAMESPACE], input=approval, capture_output=True,

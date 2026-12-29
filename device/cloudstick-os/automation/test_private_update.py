@@ -294,7 +294,7 @@ class Transaction(unittest.TestCase):
         digest = release.digest(self.blob)
         self.assertEqual(self.attempt(), 'confirmed')
         self.assertEqual(self.apply.call_args.args[1]['private_digest'], digest)
-        state = dict(revision=8, private_delivery=True, private_digest=digest)
+        state = {'revision': 8, 'private_delivery': True, 'private_digest': digest}
         for phase in ('confirmed', 'recovered'):
             device.journal(state, phase)
             self.assertEqual(private_install.completed_install(), f'CLOUDSTICK CHECK {digest} 8 {phase}')
@@ -310,7 +310,7 @@ class Transaction(unittest.TestCase):
             device.journal(state, phase)
             with self.assertRaises(ValueError):
                 private_install.completed_install()
-        for bad in (dict(revision=8, private_delivery=True), dict(state, private_delivery=False),
+        for bad in ({'revision': 8, 'private_delivery': True}, dict(state, private_delivery=False),
                     dict(state, private_digest=digest[:16]), dict(state, pending_report='recovered'),
                     dict(state, revision=True)):
             device.journal(bad, 'recovered')

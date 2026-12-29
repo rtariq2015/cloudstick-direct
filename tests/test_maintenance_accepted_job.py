@@ -51,17 +51,21 @@ def exercise(raw=None, transport=None, command='success', previous=None, request
             raise FileNotFoundError(name)
         return files[name]
 
+    def require_fixture(condition):
+        if not condition:
+            forbidden()
+
     def write(path, text, *args, **kwargs):
-        assert path == JOBS / 'job.tmp' or str(path).startswith(STATE)
+        require_fixture(path == JOBS / 'job.tmp' or str(path).startswith(STATE))
         files[str(path)] = text
         events.append(json.loads(text))
         return len(text)
 
     def replace(path, dest):
         if path == JOBS / 'job.tmp':
-            assert str(dest) == JOB
+            require_fixture(str(dest) == JOB)
         else:
-            assert str(path).startswith(STATE) and str(dest).startswith(STATE)
+            require_fixture(str(path).startswith(STATE) and str(dest).startswith(STATE))
         files[str(dest)] = files.pop(str(path))
         return dest
 
@@ -69,12 +73,12 @@ def exercise(raw=None, transport=None, command='success', previous=None, request
     opened = {}
 
     def is_dir(path):
-        assert path == JOBS
+        require_fixture(path == JOBS)
         return True
 
     def sync_open(path, flags):
-        assert path in (JOBS / 'job.tmp', JOBS, JOBS.parent) and not opened
-        assert flags == (os.O_RDONLY | os.O_NOFOLLOW | (0 if path.name == 'job.tmp' else os.O_DIRECTORY))
+        require_fixture(path in (JOBS / 'job.tmp', JOBS, JOBS.parent) and not opened)
+        require_fixture(flags == (os.O_RDONLY | os.O_NOFOLLOW | (0 if path.name == 'job.tmp' else os.O_DIRECTORY)))
         opened[101] = path
         return 101
 
