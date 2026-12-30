@@ -1,4 +1,5 @@
 """Offline maintainer-script tests. Only a temporary unit tree is writable."""
+import fcntl
 import json
 import shutil
 import subprocess
@@ -8,6 +9,121 @@ from pathlib import Path
 from unittest.mock import patch
 
 import updater_hooks as hooks
+
+
+class Removal(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.journal = self.root / 'transaction.json'
+        self.fence = self.root / hooks.REMOVAL
+        self.enterContext(patch.object(hooks, 'ROOT', self.root))
+        self.enterContext(patch.object(hooks, 'SYSTEM', self.root))
+        self.enterContext(patch.object(hooks, 'check_root'))  # Unprivileged fixture.
+        self.enterContext(patch.object(hooks.subprocess, 'run', side_effect=AssertionError('service call')))
+
+    def refused(self):
+        before = {p.name: p.read_bytes() for p in self.root.iterdir() if p.name != 'lock'}
+        with self.assertRaises(SystemExit):
+            hooks.main('prerm', 'remove')
+        # dpkg attempts to restore the installed package even on prerm failure.
+        hooks.main('postinst', 'abort-remove')
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir() if p.name != 'lock'})
+
+    def test_busy_refusal_keeps_package_configured(self):
+        with (self.root / 'lock').open('a') as peer:
+            fcntl.flock(peer, fcntl.LOCK_EX)
+            self.refused()
+
+    def test_interrupted_and_unknown_states(self):
+        for phase in ('preparing', 'trial', 'restoring', 'resuming', 'attention', 'unknown'):
+            with self.subTest(phase=phase):
+                self.journal.write_text(json.dumps({'phase': phase}))
+                self.refused()
+        for phase in hooks.IDLE:
+            with self.subTest(pending=phase):
+                self.journal.write_text(json.dumps({'phase': phase, 'pending_report': 'waiting'}))
+                self.refused()
+        self.journal.write_bytes(b'{"phase":"confirmed"}\n')
+        for name in ('hold', hooks.SNAPSHOT):
+            with self.subTest(name=name):
+                marker = self.root / name
+                marker.write_bytes(b'keep')
+                self.refused()
+                marker.unlink()
+
+    def test_migration_cannot_be_removed_or_purged(self):
+        hooks.main('preinst', 'install')
+        saved = self.journal.read_bytes()
+        self.refused()
+        for action in ('remove', 'purge'):
+            with self.assertRaises(SystemExit):
+                hooks.main('postrm', action)
+        self.assertEqual(self.journal.read_bytes(), saved)
+
+    def test_idle_remove_abort_retry_and_purge_preserve_exact_journal(self):
+        for phase in (None, *hooks.IDLE):
+            with self.subTest(phase=phase):
+                if phase:
+                    self.journal.write_text(json.dumps({'phase': phase, 'revision': 9}) + '\n')
+                before = self.journal.read_bytes() if phase else None
+                for callback in (('postinst', 'abort-remove'), ('postrm', 'remove')):
+                    hooks.main('prerm', 'remove')
+                    self.assertTrue(self.fence.is_file())
+                    # Resume a removal interrupted just after prerm.
+                    hooks.main('prerm', 'remove')
+                    hooks.main(*callback)
+                    self.assertFalse(self.fence.exists())
+                    self.assertEqual(self.journal.read_bytes() if self.journal.exists() else None, before)
+                hooks.main('postrm', 'purge')
+                self.assertEqual(self.journal.read_bytes() if self.journal.exists() else None, before)
+
+    def test_failed_configure_retains_fence_until_success(self):
+        hooks.main('prerm', 'remove')
+        hooks.main('preinst', 'install')
+        with patch.object(hooks, 'register', side_effect=SystemExit(1)), self.assertRaises(SystemExit):
+            hooks.main('postinst', 'configure')
+        self.assertTrue(self.fence.exists())
+        self.assertEqual(json.loads(self.journal.read_bytes())['phase'], hooks.MIGRATION)
+        with patch.object(hooks, 'register'):
+            hooks.main('postinst', 'configure')
+        self.assertFalse(self.fence.exists())
+        self.assertFalse(self.journal.exists())
+
+    def test_only_incoming_preinst_begins_upgrade(self):
+        self.journal.write_bytes(b'{"phase":"recovered"}\n')
+        before = self.journal.read_bytes()
+        hooks.main('prerm', 'upgrade', 'future-version')
+        self.assertEqual(self.journal.read_bytes(), before)
+        with patch.object(hooks, 'installed_tree', return_value={}):
+            hooks.main('preinst', 'upgrade', hooks.VERSIONS[-1])
+            saved = self.journal.read_bytes()
+            self.assertEqual(json.loads(saved)['phase'], hooks.MIGRATION)
+            self.refused()
+            hooks.main('postrm', 'upgrade', 'future-version')
+            self.assertEqual(self.journal.read_bytes(), saved)
+            hooks.main('postrm', 'abort-upgrade', hooks.VERSIONS[-1])
+        self.assertEqual(self.journal.read_bytes(), before)
+        self.assertFalse((self.root / hooks.SNAPSHOT).exists())
+
+    def test_fence_blocks_entry_points_after_prerm_releases_lock(self):
+        import device_update as device
+        import private_install
+
+        hooks.main('prerm', 'remove')
+        with (patch.object(device, 'ROOT', self.root), patch.object(device, 'STATE', self.journal),
+              patch.object(device, 'PUBLIC', self.root), patch.object(device, 'trusted'),
+              patch.object(device.os, 'umask'), patch.object(device, 'cycle') as cycle,
+              patch.object(device, 'resume') as resume, patch.object(device, 'publish_pending') as publish,
+              patch.object(private_install.bundle, 'verify') as verify):
+            for args in ([], ['--recover'], ['--resume']):
+                with patch.object(device.sys, 'argv', ['test', *args]), self.assertRaises(SystemExit) as error:
+                    device.main(bool(args))
+                self.assertEqual(error.exception.code, 75)
+            self.assertEqual(private_install.apply(b'lab', device.release.digest(b'lab')), 'recovery-required')
+            for operation in (cycle, resume, publish, verify):
+                operation.assert_not_called()
+        self.assertTrue(self.fence.is_file())
+        self.assertFalse(self.journal.exists())
 
 
 class Migration(unittest.TestCase):
@@ -166,6 +282,196 @@ class Migration(unittest.TestCase):
         with self.assertRaises(SystemExit):
             hooks.transition('configure')
         self.assertEqual(json.loads(path.read_bytes()), saved)
+
+    def abort_fixture(self, previous=b'{"phase":"confirmed","revision":12}\n'):
+        app = self.root / 'usr/lib/cloudstick-updater'
+        app.mkdir(parents=True)
+        (app / 'old.py').write_text('old payload')
+        (app / 'old.py').chmod(0o644)
+        journal = self.state / 'transaction.json'
+        if previous is not None:
+            journal.write_bytes(previous)
+        hooks.transition('upgrade', hooks.VERSIONS[2])
+        return app, journal
+
+    def test_abort_exact_restoration_without_service_calls(self):
+        for previous in (None, b'{"phase":"confirmed","revision":12}\n'):
+            with self.subTest(previous=previous):
+                app, journal = self.abort_fixture(previous)
+                with patch.object(hooks.subprocess, 'run', side_effect=AssertionError('service call')):
+                    hooks.transition('abort-upgrade', hooks.VERSIONS[2])
+                self.assertEqual(journal.read_bytes() if journal.exists() else None, previous)
+                self.assertFalse((self.state / hooks.SNAPSHOT).exists())
+                shutil.rmtree(app)
+
+    def test_abort_retry_after_interruption_on_either_side_of_migration(self):
+        version = hooks.VERSIONS[2]
+        snapshot = self.state / hooks.SNAPSHOT
+        journal = self.state / 'transaction.json'
+        replace = hooks.replace_journal
+
+        def stop_after_restore(text):
+            replace(text)
+            raise OSError('interrupted after restore')
+
+        for previous in (None, b'{"phase":"confirmed","revision":12}\r\n'):
+            for point in ('before-migration', 'after-restore'):
+                with self.subTest(previous=previous, point=point):
+                    journal.unlink(missing_ok=True)
+                    if point == 'before-migration':
+                        with patch.object(hooks, 'replace_journal', side_effect=OSError), self.assertRaises(OSError):
+                            self.abort_fixture(previous)
+                    else:
+                        self.abort_fixture(previous)
+                        with (patch.object(hooks, 'replace_journal', side_effect=stop_after_restore),
+                              self.assertRaises(OSError)):
+                            hooks.transition('abort-upgrade', version)
+                    self.assertTrue(snapshot.exists())
+                    with self.assertRaises(SystemExit):
+                        hooks.check_idle(removing=True)
+                    with patch.object(hooks, 'replace_journal', side_effect=AssertionError):
+                        hooks.transition('abort-upgrade', version)
+                        hooks.transition('abort-upgrade', version)
+                    self.assertEqual(journal.read_bytes() if journal.exists() else None, previous)
+                    self.assertFalse(snapshot.exists())
+                    hooks.transition('remove')
+                    hooks.transition('abort-remove')
+                    shutil.rmtree(self.root / 'usr/lib/cloudstick-updater')
+
+    def test_orphan_snapshot_requires_exact_history_version_and_payload(self):
+        app, journal = self.abort_fixture()
+        version = hooks.VERSIONS[2]
+        snapshot = self.state / hooks.SNAPSHOT
+        saved = snapshot.read_bytes()
+        original = json.loads(saved)['previous'].encode()
+        for changed in (None, original.replace(b'12', b'13'), original.replace(b'\n', b'\r\n')):
+            hooks.replace_journal(changed.decode() if changed else None)
+            with self.assertRaises(SystemExit):
+                hooks.transition('abort-upgrade', version)
+            self.assertEqual(journal.read_bytes() if journal.exists() else None, changed)
+            self.assertEqual(snapshot.read_bytes(), saved)
+        journal.write_bytes(original)
+        with self.assertRaises(SystemExit):
+            hooks.transition('abort-upgrade', hooks.VERSIONS[-1])
+        (app / 'old.py').write_text('different')
+        with self.assertRaises(SystemExit):
+            hooks.transition('abort-upgrade', version)
+        self.assertEqual(snapshot.read_bytes(), saved)
+
+    def test_retry_after_interruption_reuses_only_the_exact_snapshot(self):
+        version = hooks.VERSIONS[2]
+        snapshot = self.state / hooks.SNAPSHOT
+        journal = self.state / 'transaction.json'
+        for previous in (None, b'{"phase":"confirmed","revision":12}\r\n'):
+            for point in ('before-migration', 'after-restore'):
+                with self.subTest(previous=previous, point=point):
+                    journal.unlink(missing_ok=True)
+                    if point == 'before-migration':
+                        with patch.object(hooks, 'replace_journal', side_effect=OSError), self.assertRaises(OSError):
+                            self.abort_fixture(previous)
+                    else:
+                        self.abort_fixture(previous)
+                        hooks.replace_journal(hooks.check_idle())
+                    app = self.root / 'usr/lib/cloudstick-updater'
+                    original = snapshot.stat().st_ino, snapshot.read_bytes()
+                    payload = app / 'old.py'
+                    for fault in ('mode', 'history', 'version', 'missing-version', 'install'):
+                        with self.subTest(fault=fault):
+                            payload.chmod(0o600 if fault == 'mode' else 0o644)
+                            if fault == 'history':
+                                hooks.replace_journal('{"phase":"confirmed","revision":13}\n')
+                            else:
+                                hooks.replace_journal(previous.decode() if previous else None)
+                            current = journal.read_bytes() if journal.exists() else None
+                            supplied = {'version': hooks.VERSIONS[-1], 'missing-version': None}.get(fault, version)
+                            with patch.object(hooks, 'replace_journal', side_effect=AssertionError):
+                                if fault != 'install':
+                                    with self.assertRaises(SystemExit):
+                                        hooks.transition('abort-upgrade', supplied)
+                                with self.assertRaises(SystemExit):
+                                    hooks.transition('install' if fault == 'install' else 'upgrade', supplied)
+                            self.assertEqual((snapshot.stat().st_ino, snapshot.read_bytes()), original)
+                            self.assertEqual(journal.read_bytes() if journal.exists() else None, current)
+                    hooks.transition('upgrade', version)
+                    self.assertEqual((snapshot.stat().st_ino, snapshot.read_bytes()), original)
+                    self.assertEqual(json.loads(journal.read_bytes())['phase'], hooks.MIGRATION)
+                    hooks.transition('abort-upgrade', version)
+                    self.assertEqual(journal.read_bytes() if journal.exists() else None, previous)
+                    self.assertFalse(snapshot.exists())
+                    shutil.rmtree(app)
+
+    def test_retry_refuses_unsafe_snapshot(self):
+        _, journal = self.abort_fixture()
+        hooks.replace_journal(hooks.check_idle())
+        original = journal.read_bytes()
+        snapshot = self.state / hooks.SNAPSHOT
+        saved = snapshot.read_bytes()
+        other = self.state / 'copy'
+        other.write_bytes(saved)
+        other.chmod(0o600)
+        for fault in ('permissions', 'hardlink', 'symlink', 'dangling', 'malformed'):
+            with self.subTest(fault=fault):
+                snapshot.unlink()
+                if fault == 'permissions':
+                    snapshot.write_bytes(saved)
+                    snapshot.chmod(0o644)
+                elif fault == 'hardlink':
+                    snapshot.hardlink_to(other)
+                elif fault == 'malformed':
+                    snapshot.write_bytes(b'{')
+                    snapshot.chmod(0o600)
+                else:
+                    snapshot.symlink_to(other if fault == 'symlink' else self.state / 'missing')
+                before = snapshot.lstat()
+                with self.assertRaises((SystemExit, ValueError)):
+                    hooks.transition('upgrade', hooks.VERSIONS[2])
+                self.assertEqual(snapshot.lstat(), before)
+                self.assertEqual(journal.read_bytes(), original)
+                self.assertEqual(other.read_bytes(), saved)
+
+    def test_abort_uncertain_payload_and_hold_preserve_marker(self):
+        app, journal = self.abort_fixture()
+        saved = journal.read_bytes()
+        payload = app / 'old.py'
+        for fault in ('changed', 'extra', 'missing', 'mode', 'hold', 'version'):
+            with self.subTest(fault=fault):
+                payload.write_text('old payload')
+                payload.chmod(0o644)
+                if fault == 'changed':
+                    payload.write_text('wrong payload')
+                if fault == 'extra':
+                    (app / 'extra.py').touch()
+                if fault == 'missing':
+                    payload.unlink()
+                if fault == 'mode':
+                    payload.chmod(0o600)
+                if fault == 'hold':
+                    (self.state / 'hold').touch()
+                with self.assertRaises(SystemExit):
+                    hooks.transition('abort-upgrade', 'unknown' if fault == 'version' else hooks.VERSIONS[2])
+                self.assertEqual(journal.read_bytes(), saved)
+                (app / 'extra.py').unlink(missing_ok=True)
+                (self.state / 'hold').unlink(missing_ok=True)
+
+    def test_snapshot_not_overwritten_by_retry_and_removed_on_configure(self):
+        app, journal = self.abort_fixture()
+        snapshot = self.state / hooks.SNAPSHOT
+        saved = snapshot.read_bytes()
+        (app / 'old.py').write_text('new payload')
+        hooks.transition('upgrade', hooks.VERSIONS[2])
+        self.assertEqual(snapshot.read_bytes(), saved)
+        hooks.transition('configure')
+        self.assertFalse(snapshot.exists())
+        hooks.transition('upgrade', hooks.VERSIONS[-1])
+        hooks.transition('abort-upgrade', hooks.VERSIONS[-1])
+        self.assertEqual(json.loads(journal.read_bytes())['phase'], 'confirmed')
+
+    def test_unknown_version_fails_before_marker(self):
+        app = self.root / 'usr/lib/cloudstick-updater'
+        app.mkdir(parents=True)
+        with self.assertRaises(SystemExit):
+            hooks.transition('upgrade', 'unknown')
+        self.assertFalse((self.state / 'transaction.json').exists())
 
     def test_no_prior_journal(self):
         hooks.transition('install')

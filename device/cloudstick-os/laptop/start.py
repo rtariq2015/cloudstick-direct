@@ -370,15 +370,26 @@ class Dashboard:
         if self.busy or not self.fresh or self.tracking:
             return
         try:
-            if delivery.install_hold(self.target) != delivery.REVIEW_TRANSFER:
+            hold = delivery.install_hold(self.target)
+            if hold not in (delivery.REVIEW_TRANSFER, delivery.REVIEW_PAUSE):
                 return
             saved = link.read(self.target.with_name('last-delivery.json'))
-            question = (f"Have you checked the Pi’s inbox or update history for file {saved['id']} "
-                        "and confirmed it is safe to continue?\n\n"
-                        "Choose No if unsure. Yes only records your review. It sends and installs nothing.")
-            if (messagebox.askyesno('Review last transfer', question, default='no', parent=self.root)
+            if hold == delivery.REVIEW_PAUSE:
+                title = 'Review paused update'
+                step = delivery.protocol.partial_step(saved['install'], saved['revision'])
+                question = (f"File {saved['id']} reached revision {step} of {saved['revision']}.\n\n"
+                            "Ready to choose a file? Choose the same file to continue from the verified step, "
+                            "or a different signed update to replace this plan. Nothing installs until you approve.")
+                acknowledge = delivery.acknowledge_pause
+            else:
+                title = 'Review last transfer'
+                question = (f"Have you checked the Pi’s inbox or update history for file {saved['id']} "
+                            "and confirmed it is safe to continue?\n\n"
+                            "Choose No if unsure. Yes only records your review. It sends and installs nothing.")
+                acknowledge = delivery.acknowledge_transfer
+            if (messagebox.askyesno(title, question, default='no', parent=self.root)
                     and self.fresh and not self.busy and not self.tracking):
-                delivery.acknowledge_transfer(self.target, self.profile, saved)
+                acknowledge(self.target, self.profile, saved)
                 self.selected_update = None
                 self.update_status.configure(text=delivery.last_transfer(self.target), fg=MUTED)
         except link.FAILURES:
@@ -426,7 +437,7 @@ class Dashboard:
             self.selected_update, text = value
             if self.selected_update:
                 _, revision, digest = self.selected_update
-                text = (f'Signature verified  ·  {delivery.bundle.label("new")}  ·  Revision {revision}\n'
+                text = (f'Signature verified  ·  {delivery.bundle.label("new", self.selected_update[0])}  ·  Revision {revision}\n'
                         f'File ID  {digest[:16]}  ·  Recovery files included.\n'
                         'Choose Check now if the buttons are unavailable.')
             self.update_status.configure(text=text, fg=GOOD if self.selected_update else WARNING)
@@ -441,11 +452,11 @@ class Dashboard:
         _, revision, digest = selected
         if install:
             title = 'Install on your paired Pi?'
-            detail = (f"Install {delivery.bundle.label('new')}, revision {revision} on {self.profile['ip']}?\n"
+            detail = (f"Install {delivery.bundle.label('new', selected[0])}, revision {revision} on {self.profile['ip']}?\n"
                       f"File ID  {digest[:16]}\n\n"
                       "On the computer using CloudStick, safely eject the drive. "
                       "Wait for backups to finish. Keep power connected.\n\n"
-                      "You can leave the USB data cable plugged in with Pi updater dev18.1. "
+                      "You can leave the USB data cable plugged in with Pi updater dev19 or later. "
                       "If the cable is connected and the updater is older or unknown, choose No.\n\n"
                       "Backup and USB services may pause. The drive may reappear after the update or rollback. "
                       "Wait for Link’s result before using it.\n\n"
@@ -578,11 +589,12 @@ class Dashboard:
             self.review_task.pack_forget()
             self.check_install.configure(state='normal' if terminal and self.fresh and not self.tracking else 'disabled')
             self.check_install.pack(side='right')
-        elif hold == delivery.REVIEW_TRANSFER and not self.busy:
+        elif hold in (delivery.REVIEW_TRANSFER, delivery.REVIEW_PAUSE) and not self.busy:
             self.send_update.pack_forget()
             self.install_update.pack_forget()
             self.review_task.pack_forget()
-            self.review_transfer.configure(state='normal' if self.fresh and not self.tracking else 'disabled')
+            self.review_transfer.configure(text='Review pause…' if hold == delivery.REVIEW_PAUSE else 'Review transfer…',
+                                           state='normal' if self.fresh and not self.tracking else 'disabled')
             self.review_transfer.pack(side='right')
         elif (not hold and reason and self.fresh and self.last_task
               and self.last_task.status == 'unconfirmed' and not self.busy):

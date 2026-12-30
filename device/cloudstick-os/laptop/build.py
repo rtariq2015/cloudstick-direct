@@ -18,7 +18,7 @@ def build(out):
             (root / sub if sub == 'DEBIAN' else root / 'usr/share' / sub).mkdir(parents=True)
         share = root / 'usr/share'
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
-Version: 0.7.1~rc42.16~dev18.1
+Version: 0.7.1~rc42.16~dev20.2
 Architecture: all
 Section: utils
 Priority: optional
@@ -29,7 +29,7 @@ Description: Check a paired CloudStick and install signed updates
         app = share / 'cloudstick-link'
         for file in ('start.py', 'remote.py', 'appearance.py', 'delivery.py', 'install_protocol.py', 'install_session.py'):
             shutil.copyfile(HERE / file, app / file)
-        for file in ('private_bundle.py', 'release.py'):
+        for file in ('update_plan.py', 'private_bundle.py', 'release.py'):
             shutil.copyfile(HERE.parent / 'automation' / file, app / file)
         (app / 'art').mkdir()
         for icon in (HERE / 'art').glob('*.png'):

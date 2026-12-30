@@ -15,12 +15,14 @@ if __name__ == '__main__':
 
 import private_bundle as bundle
 import release
+import update_plan
 
 INSTALL = '/usr/lib/cloudstick-updater/private_install.py'
 RESULTS = {
     'confirmed': 'Update verified. CloudStick is ready.',
     'current': 'This update is already installed and verified.',
     'recovered': 'The update failed. CloudStick restored the earlier version.',
+    'low-space': 'Update did not start. Free space on the Pi, then choose the file again.',
     'waiting': 'Update paused. Eject CloudStick on the connected computer and let backups finish. Keep power on.',
     'busy': 'Another update is running. Wait for it to finish.',
     'replay': 'This revision has already been processed. Check the installed version before continuing.',
@@ -31,6 +33,14 @@ RESULTS = {
     'cancelled': 'Administrator approval was cancelled or unavailable.',
     'unconfirmed': 'Update not confirmed. Check the Pi’s update history before retrying.',
 }
+
+
+def message(tag):
+    step = update_plan.partial_step(tag)
+    if step:
+        return (f'Update paused after revision {step}. Check free space, eject the drive and wait for backups. '
+                'Choose the same file again to continue.')
+    return RESULTS[tag]
 
 
 def inbox():
@@ -62,7 +72,8 @@ def install(blob, digest):
     if done.returncode in (126, 127):
         return 'cancelled'
     result = done.stdout.decode('ascii').strip()
-    if done.returncode != (0 if result in ('confirmed', 'current') else 1) or result not in RESULTS:
+    if (done.returncode != (0 if result in ('confirmed', 'current') else 1)
+            or not (result in RESULTS or update_plan.partial_step(result))):
         return 'unconfirmed'
     return result
 
@@ -139,7 +150,7 @@ def review():
         ready = value
         _, revision, digest = ready
         status.set(f'Signature verified  ·  Revision {revision}\n'
-                   f"{bundle.label('old')} → {bundle.label('new')}\n"
+                   f"{bundle.label('old', ready[0])} → {bundle.label('new', ready[0])}\n"
                    f'File ID  {digest[:16]}\nThe earlier files are included for recovery.')
         apply.configure(state='normal')
 
@@ -163,14 +174,14 @@ def review():
         if working or not ready:
             return
         blob, revision, digest = ready
-        if not messagebox.askyesno('Install on this Pi?', f'Install {bundle.label("new")}, revision {revision}?\n\n'
+        if not messagebox.askyesno('Install on this Pi?', f'Install {bundle.label("new", blob)}, revision {revision}?\n\n'
                                   f'File ID  {digest[:16]}\nCloudStick will pause services and verify the update. '
                                   'Keep the Pi powered. The SD card will not be formatted.',
                                   default='no', parent=root):
             return
         ready = None
         status.set('Waiting for administrator approval, then installing and checking the update…')
-        start(lambda: install(blob, digest), lambda result: status.set(RESULTS[result]), RESULTS['unconfirmed'])
+        start(lambda: install(blob, digest), lambda result: status.set(message(result)), RESULTS['unconfirmed'])
 
     choose = ttk.Button(row, text='Choose update file…', command=select)
     choose.pack(side='left')

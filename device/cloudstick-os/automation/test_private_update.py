@@ -18,12 +18,12 @@ import sign_release
 class Transition(unittest.TestCase):
     def test_transition_identities(self):
         pairs = bundle.PACKAGES
-        self.assertEqual(bundle.label('old'), '42.16 dev16')
-        self.assertEqual(bundle.label('new'), '42.16 dev18')
+        self.assertEqual(bundle.label('old'), '42.16 dev18')
+        self.assertEqual(bundle.label('new'), '42.16 dev19')
         self.assertEqual(pairs['old-helper.deb'][0], device.companions.OLD)
         self.assertEqual(pairs['new-helper.deb'][0], device.companions.NEW)
         self.assertEqual(release.UPDATER, release.PRIVATE_UPDATER)
-        self.assertEqual(release.PRIVATE_UPDATER, '0.7.1~rc42.16~dev18')
+        self.assertEqual(release.PRIVATE_UPDATER, '0.7.1~rc42.16~dev19')
 
 
 class SignedTransfer(unittest.TestCase):

@@ -452,6 +452,7 @@ class MatchingVersions(unittest.TestCase):
         self.monitor = mock(d.companions, 'verify')
         self.saved = mock(d.companions, 'inventory', kit[old])
         self.receipt = mock(d, 'validate_completion')
+        mock(d, 'verify_receipt')
         mock(d, 'system').side_effect = ['loaded', 'enabled'] * 4
         self.ready = mock(d, 'worker_ready')
         self.report = mock(d, 'report')
@@ -594,9 +595,10 @@ class ReadyWorker(unittest.TestCase):
             install.assert_not_called()
             report.assert_called_once_with('confirmed' if after == 'same' else 'recovery-required')
             self.assertEqual(journal.call_args.args[1], 'confirmed' if after == 'same' else 'resuming')
-    def test_restored_dev15_must_reopen_queue_before_success(self):
+    def test_restored_dev18_must_reopen_queue_before_success(self):
         state = {'outcome': 'recovered', 'kit': {}, 'filen': True, 'running': []}
         with (patch.object(d.companions, 'verify') as verify, patch.object(d, 'validate_completion'),
+              patch.object(d, 'verify_receipt'),
               patch.object(d, 'release_hold'), patch.object(d, 'start_required', return_value=True),
               patch.object(d, 'worker_ready', side_effect=ValueError) as ready,
               patch.object(d, 'journal') as journal, patch.object(d, 'report') as report):

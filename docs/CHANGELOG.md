@@ -1,5 +1,97 @@
 # Project changelog
 
+## Automatic backup and public website test after revision 9 · 2026-12-30T12:27:18Z
+
+Five files in five folders totaled 65,755 bytes, including two identically named files with different contents. The laptop verified the writes and safely ejected the drive with the cable connected. Automatic verification took about 670 seconds from the source check. Both download paths matched the expected size and SHA-256 digest for every file. See the [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website). All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.
+
+## Supervised in-place test of private revision 9 · 2026-12-30T11:57:43Z
+
+Rechecked the signed private application update and four matching packages for the tools and recovery. Verified Link dev20.2 against all 48 installed files. Confirmed Pi updater dev20.4 and both dev19 applications. The service snapshot caught a running status collection. Two seconds later, the history recorded a passing Guardian result that Link displayed. See the [installation checks](KNOWN-ISSUES.md#revision-9-installation). Private revision 9 installed in place. The drive returned, the backup queue was empty and Link showed Guardian passed after the first check caught a status refresh in progress. No formatting, reboot, new signing, cloud backup test, public route change or publication. A service check cannot verify a new cloud upload or public download.
+
+## Read-only readiness for the private revision 9 test · 2026-12-30T11:37:25Z
+
+Checked the signed package, existing laptop installation and paired diagnostics. See the [readiness checks](KNOWN-ISSUES.md#revision-9-device-readiness). The existing dev18 installation passed the readiness check. Link dev20.2, Pi updater dev20.4 and both verification keys still need setup. No installation, formatting, restart, upload, change to trust or access to personal files. No release or hardware acceptance.
+
+## Private in-place test preparation for Preview 42.16 dev20.4 · 2026-12-30T11:26:43Z
+
+Checked eight packages during [private test preparation](KNOWN-ISSUES.md#dev204-private-preparation) and prepared an in-place test checklist. Both packaged readers verified the private file and rejected 12 invalid signed-file cases each. The separate inventory signature and five file hashes passed. Two temporary keys were used under a one-time single-laptop exception. This trial does not qualify production key custody. The physical Pi still needs a separate check of its identity, starting files, revision history, available space, idle drive, backups and recovery services. Neither device received new software or verification keys. No formatting or publication.
+
+## Independent review of Preview 42.16 dev20.4 · 2026-12-30T11:07:56Z
+
+The independent security and data integrity reviewers found no confirmed blocker in the dev20.4 updater and Link dev20.2. The [dev20.4 review](KNOWN-ISSUES.md#dev204-independent-review) confirmed R203-1 was addressed. All 394 standard and compatibility checks passed. We verified the five packages and records of nine previous virtual boots. No application, installed device or download changed.
+
+## Preview 42.16 dev20.4 · Recovery after an interrupted installation · 2026-12-30T06:35:09Z
+
+Fixed [R203-1](KNOWN-ISSUES.md#dev204-recovery-retries). Retrying an interrupted updater installation now preserves the original recovery file. Only the Pi updater changed in the [package inventory](../release/SHA256SUMS). Both [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#recovery-retries-with-dev204) passed, including rollback and reboot. The laptop ran 499 main checks successfully and skipped one root-only test. No publication or live installation.
+
+## Independent review of Preview 42.16 dev20.3 · 2026-12-30T05:36:56Z
+
+Completed separate security and data integrity reviews of the dev20.3 Pi updater and unchanged Link dev20.2. Verified the [packages](../release/SHA256SUMS) and earlier virtual results. All 380 regression and compatibility checks passed. Additional tests reproduced [R203-1](KNOWN-ISSUES.md#dev203-independent-review) after an interrupted updater replacement. No code fix, hardware change or publication was made.
+
+## Preview 42.16 dev20.3 · Pi updater · 2026-12-30T03:17:58Z
+
+Resolved both [dev20.2 findings](KNOWN-ISSUES.md#dev202-independent-review) in the Pi updater. Selecting a file after it rolled back can no longer create a second result while the original is retained. Interrupted cleanup now verifies the previous installation and history before clearing the saved record. The [five-package list](../release/SHA256SUMS) changes only the updater. The [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#rollback-and-cleanup-with-dev203) passed on fresh and upgraded histories. The main host tests passed 497 checks with one root-only test skipped. No deployment or publication.
+
+## Independent review of Preview 42.16 dev20.2 · 2026-12-30T01:04:44Z
+
+Verified the [reviewed package list](../release/SHA256SUMS), prior virtual Pi records and all three original corrections. The 305 rerun checks and 22 additional compatibility checks passed. Separate offline simulations confirmed [two review findings](KNOWN-ISSUES.md#dev202-independent-review) involving a previously rolled-back file and interrupted cleanup. No code, installed software or published downloads changed.
+
+## Preview 42.16 dev20.2 · Link and Pi updater · 2026-12-30T00:49:10Z
+
+Fixed all three [dev20.1 findings](KNOWN-ISSUES.md#dev201-installation-results). Link distinguishes a low-space stop from a paused update and keeps a verified step available after delayed recovery. Updated the [update guide](UPDATING.md#if-the-connection-drops-during-installation). Verified two matching package builds, 494 host checks with one deliberate skip, 33 shell tests, 16 tooling tests, eight signed scenarios and the three package reproductions. Both offline ARM cards passed rollback, upgrade and reboot checks. No installed software or public release changed.
+
+## Independent review of Preview 42.16 dev20.1 · 2026-12-29T23:37:15Z
+
+Reviewed the [five packages](../release/SHA256SUMS) and both virtual Pi test histories. The previous fixes held. All 296 existing checks passed on rerun. Additional simulations confirmed three [review findings](KNOWN-ISSUES.md#dev201-installation-results) involving low space and interrupted progress between steps. No application files or installed software changed.
+
+## Updater and Link fixes · Preview 42.16 dev20.1 · 2026-12-29T23:30:23Z
+
+Protected the updater during recovery, preserved the result when an early step rolls back and restored Link’s ability to check an older installation. The [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#recovery-and-result-checks-for-dev201) passed on a fresh and an upgraded card. Both recovered from a package conflict. On the host, 542 checks passed with one intentional skip. The [three fixes and test limits](KNOWN-ISSUES.md#recovery-and-link-results) apply to the local build only.
+
+## Independent review of the universal updater and Link · 2026-12-29T22:29:33Z
+
+Matched five packages and rechecked the previous ARM evidence. All 247 repeated offline tests passed. Separate checks confirmed [three review findings](KNOWN-ISSUES.md#universal-updater-and-link-review) involving removal during recovery, early rollback reporting and older result readers. Review only. No program, installation or GitHub changes.
+
+## Reusable updater · 2026-12-29T22:22:07Z
+
+Added a shared format for independently approved update plans, exact recovery files and recent install results. Kept earlier signed-file checks. Tested two successive app updates, rollback to dev18 and dev19, recovery after a failed updater replacement and restart on both simulated cards. [ARM test procedure](../device/cloudstick-os/image/virtual-pi/README.md#reusable-tool-trials). The test successor, lab keys and virtual disks are excluded from the release.
+
+## Reusable updater research · 2026-12-29T21:32:31Z
+
+Documented [One updater for many releases](ARCHITECTURE.md#one-updater-for-many-releases) after reviewing Debian, The Update Framework, Mender and GitHub release guidance. Compared six package list decisions and modeled 14 route choices offline. No updater or installed application changed. These results do not qualify a release.
+
+## dev19 independent review
+
+2026-12-29T20:44:25Z UTC
+
+Two independent read-only reviews of the local dev19 build found [one recovery issue](KNOWN-ISSUES.md#dev19-interrupted-updater-replacement) and no confirmed security flaw in the inspected files. All 21 existing package-hook and upgrade-history tests passed. A separate simulation reproduced the missed interruption in four states. The review matched 814 files in five packages, all 14 updater inventory entries and nine earlier virtual boot records. No app code, device, signed release or GitHub content changed.
+
+The [structured report](PROJECT-STATUS.json) records the local inventory on the branch `rtariq2015/cloudstick-remote-update` and the merged base from PR #15. No new GitHub Actions, CodeRabbit or Pullfrog results apply. [Release qualification](../release/CHECKLIST.md) remains open.
+
+## dev19 upgrade and rollback · 2026-12-29T20:36:08Z
+
+The dev19 updater checks the actual setup history. A fresh dev18 card keeps its fresh14 identity. A card updated from dev16 keeps its confirmed earlier upgrade and recovery files. Each restored dev18 after a deliberately interrupted trial, rejected the failed revision, then installed a higher revision and passed the restart check on the same virtual disk. The tests used isolated signatures and synthetic data. A new preflight checks the updater, replacement and recovery packages, Link reader and test disk reader before starting the full virtual trial. The reader avoids unnecessary read-ahead across empty drive space.
+
+[Both starting cards](../device/cloudstick-os/image/virtual-pi/README.md#upgrade-and-rollback-from-both-dev18-histories) · [Release checklist](../release/CHECKLIST.md)
+
+## Fresh card and update compatibility · 2026-12-29T19:37:18Z
+
+One clean virtual card passed the final installer, commissioning and two normal boots without swapping any setup files. The existing offer was blocked before any package download or installation. The following restart preserved the updater, key, status and drive. Both packaged readers passed eight local checks each. The final scoped review identified no data-integrity blocker in the new startup handoff.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Next update](../release/README.md#preparing-the-next-update-from-dev18)
+
+## Automatic updater setup on fresh cards · 2026-12-29T18:54:17Z
+
+Fresh setup now adds the dev18.1 updater after card setup succeeds. The first attempt caught an ordering problem. Testing later caught a service reload that affected SSH. The correction kept SSH active and completed service verification automatically on the next startup. The virtual test used a clean prepared card snapshot. All 266 local checks passed. The virtual Pi checked the public signature and recovery files, rejected altered metadata and kept the 16 GiB drive. Scheduled installation stayed off.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Release checklist](../release/CHECKLIST.md)
+
+## Public update preparation and fresh virtual install · 2026-12-29T17:56:11Z
+
+PR #15 was merged. Rebuilt the dev16 and dev18 package sets, verified the local revision 8 signature and four packages, and completed a clean three-boot ARM64 test. All 136 distinct updater tests passed, including the separate display rerun. No public download was added.
+
+[Status and scope](PROJECT-STATUS.md) · [Release checklist](../release/CHECKLIST.md)
+
 ## First public release preparation · 2026-12-29T17:26:43Z
 
 Reorganized the [front page](../README.md) around new and existing devices. Added the [website download example](FILES.md), clarified which passwords and update tools to use and prepared the matching Link installer with a 12-page illustrated guide. All five rebuilt packages matched the earlier build. Independent text and patch review found no blocker for the draft. The existing Pi was unchanged during this work.

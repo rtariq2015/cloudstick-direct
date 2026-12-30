@@ -19,10 +19,11 @@ GUARDIAN = 'cloudstick-guardian.service'
 TIMER = 'cloudstick-guardian.timer'
 RECORD = Path('/var/lib/cloudstick-provision/state.json')
 FILES = ('home/pi/cloudstick-direct-v2/server.py', 'opt/cloudstick-guardian/guardian.py')
-OLD = ('aef272ddf0e2bacad1756b6c9060059cd4ffc313135da8b11a35fce1e9be16ed',
+DEV16 = ('aef272ddf0e2bacad1756b6c9060059cd4ffc313135da8b11a35fce1e9be16ed',
        '715f73c54a99ea8986d8168d3d751e7681a9e8cf0a82855a20c12be0d2c7eef3')
 NEW = ('e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b',
        '0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a')
+OLD = NEW  # dev18 and dev19 ship the same site and Guardian.
 CORE = 'cloudstick-installer_0.6.0+candidate3.fresh14_all.deb'
 CORE_HASH = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
 LOCAL = 'https://cloudstick.invalid'
@@ -47,9 +48,20 @@ def check_record(raw, files, pins):
     return record
 
 
-def plan(record_bytes, old, templates):
-    record = check_record(record_bytes, old, OLD)
-    need(tuple(map(digest, templates)) == NEW)
+def versions(state):
+    if 'transition' in state:
+        step = state['transition']
+        return tuple(step['before']['site']), tuple(step['after']['site'])
+    return OLD, NEW
+
+
+def plan(record_bytes, old, templates, *, identities=None):
+    source, target = identities or (OLD, NEW)
+    record = check_record(record_bytes, old, source)
+    need(tuple(map(digest, templates)) == target)
+    if source == target:
+        # Preserve the exact original record, including its formatting.
+        return (*old, record_bytes)
     updated = tuple(data.replace(LOCAL.encode(), record['origin'].encode()) for data in templates)
     for name, data in zip(FILES, updated, strict=True):
         try:
@@ -59,7 +71,7 @@ def plan(record_bytes, old, templates):
         record['installed_hashes'][name] = digest(data)
     encoded = (json.dumps(record, sort_keys=True, indent=2) + '\n').encode()
     need(len(encoded) <= LIMIT)
-    check_record(encoded, updated, NEW)
+    check_record(encoded, updated, target)
     return (*updated, encoded)
 
 
@@ -148,11 +160,19 @@ def templates(api, folder, state):
     with tempfile.TemporaryDirectory(dir=api.ROOT) as scratch:
         tree = Path(scratch)
         api.command('/usr/bin/dpkg-deb', '-x', desktop, tree / 'app')
-        core = tree / 'app' / companions.PAYLOAD.relative_to('/') / CORE
-        need(digest(api.raw(core)) == CORE_HASH)
+        target = state.get('transition', {}).get('after')
+        kit = tree / 'app' / companions.PAYLOAD.relative_to('/')
+        if target:
+            need(companions.inventory(kit) == target['kit'])
+            need(digest(api.raw(kit / companions.WATCH)) == target['watch'])
+        core = kit / (target['core'] if target else CORE)
+        need(digest(api.raw(core)) == (target['core_sha256'] if target else CORE_HASH))
         api.command('/usr/bin/dpkg-deb', '-x', core, tree / 'base')
         payload = tree / 'base' / api.HELPER.relative_to('/') / 'payload'
-        return tuple(api.raw(payload / name, LIMIT) for name in FILES)
+        result = tuple(api.raw(payload / name, LIMIT) for name in FILES)
+        if target:
+            need(list(map(digest, result)) == target['site'])
+        return result
 
 
 def units(api, record):
@@ -173,7 +193,7 @@ def units(api, record):
 
 def prepare(api, state, folder):
     old = read_live(api)
-    new = plan(old[2], old[:2], templates(api, folder, state))
+    new = plan(old[2], old[:2], templates(api, folder, state), identities=versions(state))
     units(api, json.loads(old[2]))
     for i, data in enumerate(old + new):
         api.atomic(folder / f'site-{i}', data)
@@ -181,12 +201,13 @@ def prepare(api, state, folder):
     need(saved(api, state) == (old, new))
 
 
-def saved(api, state):
+def saved(api, state, *, previous=False):
     folder = api.ROOT / str(int(state['revision']))
     files = tuple(api.raw(folder / f'site-{i}', LIMIT) for i in range(6))
     need(state['site'] == list(map(digest, files)))
-    check_record(files[2], files[:2], OLD)
-    check_record(files[5], files[3:5], NEW)
+    source, target = versions(state)
+    check_record(files[2], files[:2], DEV16 if previous else source)
+    check_record(files[5], files[3:5], target)
     return files[:3], files[3:]
 
 
@@ -210,7 +231,7 @@ def verify(api, state, upgraded, *, exact=True):
     if exact:
         need(live == pair[int(upgraded)])
     # A legitimate later change from local-only to a public origin is allowed.
-    record = check_record(live[2], live[:2], NEW if upgraded else OLD)
+    record = check_record(live[2], live[:2], versions(state)[int(upgraded)])
     units(api, record)
 
 

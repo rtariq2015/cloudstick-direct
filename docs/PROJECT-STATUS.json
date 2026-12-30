@@ -1,19 +1,31 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-29T17:26:43Z",
+  "updated_at": "2026-12-30T12:27:18Z",
   "development": {
-    "milestone": "CloudStick Direct · first release preparation · dev18 apps and dev18.1 tools",
-    "overall_status": "Release materials prepared for review. The existing-card hardware trial passed on one setup. A fresh public card image and a signed public update still need separate qualification. No stable release has been published.",
+    "milestone": "Automatic backup and public website test after revision 9",
+    "overall_status": "All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared.",
     "source_version": {
-      "git_sha": "fefed2ceec304ee80b4f0a21e4395d76d84c801f",
-      "sha_semantics": "Verified local head before the guide and status commit. PR #14 merged the earlier baseline. See the new pull request for the proposed publication commit.",
+      "git_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "sha_semantics": "Merged base of the local changes. The checked-out PR head has the same tree. No new commit.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-remote-update",
-      "deployed_equivalence": "The verified private package inventory matches the recorded application build for the four updated components. The source SHA describes that build, not a full system image.",
+      "deployed_equivalence": "The private installation matched the signed revision 9 file and reviewed tool packages during this test. Observations are dated. This does not establish full device equivalence to a Git commit.",
       "latest_application_commit": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa"
     },
     "pull_requests": [
+      {
+        "number": 15,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/15",
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-remote-update",
+        "verified_head_sha": "360d33228726b5813f89426b6037138e3bcc873d",
+        "verified_at": "2026-12-29T17:56:11Z",
+        "scope": "Merged tested source and user guides only. No public release."
+      },
       {
         "number": 14,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/14",
@@ -29,9 +41,29 @@
       }
     ],
     "active_tasks": [
-      "Review the GitHub landing page and the proposed draft downloads. Keep release publication separate from source review."
+      "Keep the test samples and recovery copies. Public rollout remains separate."
     ],
     "completed_work": [
+      "All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. See the [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website).",
+      "Rechecked the signed private application update and four matching packages for the tools and recovery. Verified Link dev20.2 against all 48 installed files. Confirmed Pi updater dev20.4 and both dev19 applications. The service snapshot caught a running status collection. Two seconds later, the history recorded a passing Guardian result that Link displayed. See the [installation checks](KNOWN-ISSUES.md#revision-9-installation).",
+      "The [readiness checks](KNOWN-ISSUES.md#revision-9-device-readiness) confirmed a paired response and matching laptop files.",
+      "The [private test preparation](KNOWN-ISSUES.md#dev204-private-preparation) checked eight packages. The private file and recovery copies passed offline checks. Device readiness remains unverified.",
+      "The [dev20.4 review](KNOWN-ISSUES.md#dev204-independent-review) confirmed R203-1 was addressed. Checked five packages, 818 files and nine earlier virtual boots. All 394 regression and compatibility checks passed.",
+      "An interrupted updater installation now reuses the original recovery file only after the version, files and history match. See the [recovery retry results](KNOWN-ISSUES.md#dev204-recovery-retries) and [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#recovery-retries-with-dev204).",
+      "Verified 818 files across five packages, nine earlier virtual boots and 380 regression and compatibility checks. Additional retry tests confirmed [R203-1](KNOWN-ISSUES.md#dev203-independent-review).",
+      "The Pi refuses a retained, rolled-back file and safely finishes interrupted cleanup. See the [rollback and cleanup results](KNOWN-ISSUES.md#dev203-rollback-and-cleanup) and [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#rollback-and-cleanup-with-dev203).",
+      "Checked 818 files across five packages and nine prior virtual boots. All 327 regression and compatibility checks passed. Additional tests reproduced the [two review findings](KNOWN-ISSUES.md#dev202-independent-review).",
+      "Link now distinguishes an update that never started from a verified pause. Tested the three [verified fixes](KNOWN-ISSUES.md#dev202-installation-results) on packaged code and both offline ARM cards.",
+      "Verified the three original corrections, matched 818 files across five packages and reran 296 tests. Separate fixtures reproduced the new [review findings](KNOWN-ISSUES.md#dev201-installation-results)",
+      "Verified all three corrections on two virtual cards and the laptop. See the [three fixes and test limits](KNOWN-ISSUES.md#recovery-and-link-results)",
+      "Reviewed the frozen local dev20 files, matched 817 files including package metadata across five packages and checked the earlier virtual upgrade, recovery and tool replacement records. See the [three review findings](KNOWN-ISSUES.md#universal-updater-and-link-review).",
+      "One fixed updater and Link handled dev18 → dev19 → lab dev20. Recovered dev18 after a direct interruption and dev19 after a later failure. Verified reboot and retry after simulated package conflicts. [ARM test procedure](../device/cloudstick-os/image/virtual-pi/README.md#reusable-tool-trials).",
+      "Compared the dev18.1 and dev19 package readers with three pairs of app inventories. Each accepted its own pair. Modeled direct and staged paths with a single selector.",
+      "Two independent reviewers checked the frozen dev19 files. Matched 814 files across five packages and rechecked evidence from nine previous virtual boots. Reproduced the interrupted replacement in four simulated states. A successful later configuration restored all four original records, including absence of a record.",
+      "Matched the new updater and Link to one set of four packages for two dev18 histories. Verified rollback, the saved original setup record, rejection of the failed revision, a later upgrade and a second boot on each card. Tested the public file format offline on fresh dev18 and the Link path with simulated safe eject on migrated dev18.",
+      "Built from the local first-start files, compared the entire output with the previous final build, then kept the same virtual card through preparation, commissioning and two normal boots. Verified unchanged SSH during setup. The updater left the drive and installed packages intact when it declined the older offer.",
+      "A clean-card check rejected the first attempt because update files appeared before storage preparation. Kept the check intact. Setup now waits for a completed card and enables both recovery services without scheduling updates. Two builds matched. Commissioning then exposed a separate SSH issue. Avoiding a global service reload kept the original SSH process running. A normal restart allowed automatic verification of newly registered services without repeating card setup or package installation.",
+      "Rebuilt both package sets. Verified four exact upgrade and recovery files and the public signature using the packaged reader. Simulated five GitHub downloads. Fresh ARM64 preparation, commissioning and normal startup passed. Existing GitHub draft unchanged.",
       "Rebuilt all five packages, matched the recorded checksums and compared each with the tested build. Prepared a Linux Link installer, illustrated 12-page PDF and separate download checksums. Checked 80 internal guide references and inspected all 12 rendered pages. Independent review found no blocker for draft preparation.",
       "After one supervised restart with the USB cable connected, the same 32 GiB drive returned in about 46 seconds. The public website listed the test folder after sign-in. All five downloads matched the original file names, sizes and SHA-256 checksums.",
       "Five samples totaling 65,755 bytes were saved in five folders inside the configured website folder. Two separate files had the same name. The drive was safely ejected, and the samples were retained. All eight final Link readings were as expected, including a passing Guardian check.",
@@ -124,7 +156,9 @@
       }
     ],
     "remaining_work": [
-      "Review the proposed source and guides before merge. Test a clean Zero 2 W spare card, the final Linux package and the signed public update with recovery before releasing."
+      "Keep the test samples and recovery copies. Public rollout remains separate.",
+      "Qualify production trust setup, actual releases and device recovery before rollout.",
+      "Verify the publisher identity, authenticated initial downloads, exact signed public channel, clean laptop installation and spare physical card separately."
     ],
     "new_audit_findings": [
       {
@@ -159,6 +193,223 @@
       "scope": "Historical whole-tree scan before the updater revision. See the focused checks in the build report."
     },
     "automated_tests": [
+      {
+        "scope": "Physical test. Five Filen and five authenticated website download comparisons",
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "total": 10
+      },
+      {
+        "scope": "Private installation recovery rehearsal. Unsafe cases refused",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "total": 8
+      },
+      {
+        "scope": "Private preparation. Invalid input rejection checks in the packaged readers and tampered signed inventory",
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0,
+        "total": 39
+      },
+      {
+        "scope": "Dev20.4 review. Updater 177, packaged Link 81, first boot 16, virtual profiles 38 and mixed versions 82. Separate recovery checks recorded in the review",
+        "passed": 394,
+        "failed": 0,
+        "skipped": 0,
+        "total": 394
+      },
+      {
+        "scope": "Dev20.4 updater, packaged Link, compatibility, setup, Home and virtual profiles. One root-only test skipped",
+        "passed": 499,
+        "failed": 0,
+        "skipped": 1,
+        "total": 500
+      },
+      {
+        "scope": "Dev20.4 shell, tooling, signed scenarios, rollback, retry and cleanup, including separate offline browser guard",
+        "passed": 138,
+        "failed": 0,
+        "skipped": 0,
+        "total": 138
+      },
+      {
+        "scope": "Dev20.3 review. Updater 175, packaged Link 81, first boot 16, virtual profiles 38, mixed versions 70. New mismatch scenarios reported separately",
+        "passed": 380,
+        "failed": 0,
+        "skipped": 0,
+        "total": 380
+      },
+      {
+        "scope": "Dev20.3 updater, packaged Link, compatibility, setup, Home and virtual profiles. One root-only test skipped",
+        "passed": 497,
+        "failed": 0,
+        "skipped": 1,
+        "total": 498
+      },
+      {
+        "scope": "Dev20.3 shell, tooling, signed scenarios, rollback history and cleanup. The browser guard passed separately in its normal sandbox",
+        "passed": 70,
+        "failed": 0,
+        "skipped": 0,
+        "total": 70
+      },
+      {
+        "scope": "Dev20.2 review. Reran 172 updater, 81 packaged Link, 16 first-boot and layout, and 36 compatibility checks. Added 22 dev20 and dev20.1 compatibility checks. Directed defect reproductions reported separately",
+        "passed": 327,
+        "failed": 0,
+        "skipped": 0,
+        "total": 327
+      },
+      {
+        "scope": "Dev20.2 unit and integration checks including packaged Link and compatibility. One physical root-only test skipped",
+        "passed": 494,
+        "failed": 0,
+        "skipped": 1,
+        "total": 495
+      },
+      {
+        "scope": "Dev20.2 local shell, tooling, signed update scenarios and three packaged reproductions. Counts overlap previous builds",
+        "passed": 60,
+        "failed": 0,
+        "skipped": 0,
+        "total": 60
+      },
+      {
+        "scope": "Dev20.1 review rerun of 167 updater, 77 packaged Link, 16 first boot and layout, 36 Link compatibility tests. Overlaps earlier totals and excludes additional simulations",
+        "passed": 296,
+        "failed": 0,
+        "skipped": 0,
+        "total": 296
+      },
+      {
+        "scope": "Dev20.1 host suite including 36 Link checks across three versions, with the privileged device test excluded",
+        "total": 486,
+        "passed": 485,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "scope": "Dev20.1 additional host checks (16 property and browser checks, 33 Bats tests and 8 signed lab plans)",
+        "total": 57,
+        "passed": 57,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Review rerun of existing tests (157 updater, 74 packaged Link, 16 first boot and layout, overlapping prior totals)",
+        "total": 247,
+        "passed": 247,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Reusable tools, Link, installation, UI and virtual harness",
+        "total": 412,
+        "passed": 411,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "scope": "Shell and tooling checks including standalone browser guard",
+        "total": 49,
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "dev19 packaged updater hooks and upgrade history, isolated review regressions",
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "dev19 virtual Pi upgrade, recovery and persistence scenarios",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "dev19 Python suites for updates, Link, setup, first start, card and Home",
+        "total": 384,
+        "passed": 383,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "scope": "Virtual Pi profile and preflight",
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Synthetic shell tests",
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Offline browser views",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Offline release checks on extracted Pi and laptop readers, eight per reader",
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Updater and review screen under Xvfb",
+        "total": 136,
+        "passed": 136,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Fresh updater, recovery registration and actual card layout",
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Setup completion and package checks",
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Shell checks using Bats",
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Virtual Pi fixture checks with the verified fresh core",
+        "total": 31,
+        "passed": 31,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Developer tools and property checks",
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
       {
         "scope": "Rebuilt packages compared with the prior dev18 and dev18.1 build",
         "total": 5,
@@ -819,6 +1070,101 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent offline path check",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Local dev19 package files and private test helper. No path mismatch identified for one shared directory. No new commit."
+      },
+      {
+        "reviewer": "Independent static check of the private installation procedure",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Uncommitted operational helper on the existing base. One recovery issue addressed locally and rehearsed. No new independent review of the change."
+      },
+      {
+        "reviewer": "Independent offline package comparison",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Local changes on the merged base, same reviewed package inventory. One exact plan step and eight packages matched. File review only."
+      },
+      {
+        "reviewer": "Independent security and Link review, dev20.4",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Merged base plus local snapshot b74cd3291328. No confirmed blocker in scope. No current GitHub Actions, CodeRabbit or Pullfrog result for this local snapshot."
+      },
+      {
+        "reviewer": "Independent data integrity review, dev20.4",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Same local snapshot. R203-1 corrected in the inspected flows. No confirmed remaining blocker in scope."
+      },
+      {
+        "reviewer": "Independent security and Link review, dev20.3",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Base plus local snapshot 55b1c52ab84e. R202-1 addressed. No new issue identified in scope. No current GitHub Actions, CodeRabbit or Pullfrog check."
+      },
+      {
+        "reviewer": "Independent data integrity review, dev20.3",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Same local snapshot. R202-1 and matching cleanup checks passed. One medium retry issue confirmed in [R203-1](KNOWN-ISSUES.md#dev203-independent-review)."
+      },
+      {
+        "reviewer": "Independent security and Link review, dev20.2",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Base plus frozen local snapshot 0ded238a9660. R201-1 and R201-2 addressed. No new issue in scope. No current GitHub Actions, CodeRabbit or Pullfrog evidence."
+      },
+      {
+        "reviewer": "Independent data integrity review, dev20.2",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Same snapshot. R201-3 addressed. R202-1 medium and R202-2 low confirmed offline. Release on hold."
+      },
+      {
+        "reviewer": "Independent security and Link review, dev20.1",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Base with local snapshot 7cb8e360608f. Earlier Link and rollback fixes verified. R201-1 and R201-2 open. No current GitHub Actions, CodeRabbit or Pullfrog results."
+      },
+      {
+        "reviewer": "Independent data integrity review, dev20.1",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Same local snapshot. Earlier removal and rollback fixes verified. R201-3 open. No demonstrated protected file loss."
+      },
+      {
+        "reviewer": "Independent defensive security review",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Historical dev20 review. Base plus local review inventory e2acdf19eff7. U20-2 and U20-3 open. No unauthorized installation demonstrated. No new GitHub Actions, CodeRabbit or Pullfrog checks."
+      },
+      {
+        "reviewer": "Independent recovery and integrity review",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Historical dev20 review. Same local snapshot. U20-1 and U20-2 open. No demonstrated file loss. No release approval."
+      },
+      {
+        "reviewer": "Read-only updater design consultation",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Merged base plus the previous local dev19 review inventory. Static inspection covered recovery history and Link compatibility. No implementation review, release approval, GitHub Actions, CodeRabbit or Pullfrog run for this proposal."
+      },
+      {
+        "reviewer": "Independent dev19 security and recovery reviewers",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Merged base only. The reviewed local inventory is 155854e961118ccdb6874f719cf5110be2bc1f340b3fb0609d6ff58f56863ab3. One P2 recovery issue. No new GitHub Actions, CodeRabbit or Pullfrog checks or approval for this build."
+      },
+      {
+        "reviewer": "Independent static check of 15 selected dev19 files against the merged base",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Local inventory 79d12bd03f72d69858b1801773c5a602657b7a6caad15607bbaabe88b02dab3e. No concrete recovery defect found for idle installations. A later whitespace change and test cleanup mean this is not exact final package approval. No new GitHub Actions, CodeRabbit or Pullfrog review for these local edits."
+      },
+      {
+        "reviewer": "Independent read-only review of the final fresh-card handoff and release requirements",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Merged base reference only. The selected local file inventory is identified separately in this report. No concrete data-integrity blocker in the handoff. A fresh dev18 card cannot prove a dev16 migration and reports blocked. The review covered selected source only. The service definitions for recovery and the card finalizer were outside that review. No publication approval. No new GitHub Actions, CodeRabbit or Pullfrog review on these local changes."
+      },
+      {
+        "reviewer": "Independent read-only review of local fresh-card changes",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "Base SHA only. Scoped review predates the SSH fix, the startup verification handoff and final regression tests. Local reviewed files identified by the earlier inventory hash. Verify the restart between preparation and completion. Both boot registrations were present and a separate boot ran the watcher. No release approval. CodeRabbit, Pullfrog and Actions were not run on these local changes."
+      },
+      {
+        "reviewer": "Independent static compatibility check",
+        "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+        "result": "The exported source shows the dev16 to dev18 restriction and separate public trust requirements. No fresh updater readiness or release approval. Separate signing preflight identified local guard and storage limits. PR #15 at 360d332 had a skipped CodeRabbit review and no Actions or Pullfrog run."
+      },
+      {
         "reviewer": "Independent release preparation review",
         "reviewed_sha": "fefed2ceec304ee80b4f0a21e4395d76d84c801f",
         "result": "Read-only review of the proposed guide and publication patch on this base found no blocking or important findings for a draft. Excluded binaries, execution, physical tests and publication approval. No CodeRabbit or Pullfrog result on the new head at report preparation."
@@ -880,19 +1226,18 @@
       }
     ],
     "defects_and_blockers": [
-      "No approved dev18 Zero 2 W public image or public signed Pi package. Existing private test files are excluded. A successful update of an existing card cannot establish fresh installation.",
-      "Scheduled installs require USB data disconnection. Safe eject with cable attached was verified for the supervised dev18.1 tools only.",
-      "Automatic Filen backup stores credentials unencrypted on the Pi. Protect the Pi and SD card."
+      "A wider rollout, deliberate recovery and other cloud destinations are outside these [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website).",
+      "The upgrade changed the app display and version only. An upgrade that replaces website or Guardian code, abrupt power loss and downloads of public software releases still need separate coverage. See [test limits](KNOWN-ISSUES.md)."
     ],
     "required_owner_approvals": [
-      "Release preparation requested. Merge, release publication, signing and any further hardware work remain separate decisions."
+      "Separate approval is required for further live tests or publication."
     ],
-    "next_action": "Review the proposed GitHub page and draft files. Follow the [release checklist](../release/CHECKLIST.md) before declaring an official release.",
-    "suggested_owner_prompt": "Review the draft page, guide and remaining requirements for the first public installation.",
-    "pi_modified": false,
-    "pi_activity": "Local rebuild, documentation and release preparation only. Hardware results below are dated observations from prior tasks.",
+    "next_action": "Keep the test samples and recovery copies. Public rollout remains separate.",
+    "suggested_owner_prompt": "Review the remaining release requirements for this build.",
+    "pi_modified": true,
+    "pi_activity": "Only synthetic data, automatic backup records and normal service activity. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized. One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "One independent publication review passed for draft scope. All earlier device approvals and attempt limits remain unchanged.",
+    "attempt_budget_state": "The first fresh staging check caught an earlier comparison copy before starting the guest. The lab then compared against the final inventory. The initial lab reader stalled before signing and was corrected. A later comparison on the fresh disk showed read-ahead pulling in reserved space. The revised preflight checks the staged packages and reader before boot. No failed app installation was retried. The separate overflow test stopped at two attempts. All prior counters are retained. Each dev19 reviewer ran once. One isolated reproduction, no corrective attempts or reset. One architecture consultation and one offline decision exercise. No production fix attempts or retry resets. Reusable update trial counters retained. One app trial per history. Deliberate lab failures and the interrupted tool test are expected cases. The host browser guard ran separately after nested Chromium refused startup. One isolated run per dev20 reviewer. No corrective attempts or counter resets. Dev20.1 local correction pass. Rechecked the boot fixture and corrected test expectations for mismatched results. One migrated stop before app changes on an unexpanded filesystem. Reran from the disposable baseline with first-boot expansion. No live attempt or counter reset. Dev20.1 independent review used one fixed read-only run per reviewer. No repair attempts, live actions or retry resets. Dev20.2 used two host passes for the updated message and one run per ARM history. The extra package check initially stubbed the final history write. It passed with the real history logic. No live attempts or reset. Dev20.2 review used one isolated read-only pass per reviewer. No corrective attempt, device operation or retry reset. Dev20.3 ran each virtual history once. Monitoring resumed on the same two guests after the first observer ended. Two test cleanup edits removed new style warnings. Chromium could not start inside a nested sandbox. Its guard passed using the existing browser sandbox. No live attempts or counter reset. Dev20.3 review used one independent read-only pass per reviewer. No correction, device operation or counter reset. Dev20.4 used one recovery fix and a style correction. Reran host checks on the final packages. The migrated test monitor stopped on a missing final line. Rechecked all final conditions at the next boot without repeating the upgrade. Each virtual history ran once. No live attempts or counter reset. Dev20.4 review used one independent read-only pass per reviewer. No live attempts, corrections or counter reset. One offline package comparison. Owner approved one private trial signing exception only. No deployment, publication or new trust settings. One paired diagnostic session. One supervised read-only administrator session was authorized and used. No automatic reconnect. Both administrator changes, private verification keys and two supervised connections were approved. Both connections are closed. The laptop confirmation applied only to this file. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -13849,6 +14194,1842 @@
         "git diff --cached --check"
       ],
       "limits": "No signed public payload, new card image, public download test or official release acceptance. Draft filenames and original build names use separate inventories."
+    },
+    "public_update_fresh_dev18": {
+      "report_at": "2026-12-29T17:56:11Z",
+      "source": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "baseline_build": "3e2d2221d53fc10f842d2dbd1636ccec1e839815",
+      "scope": "Offline evidence only. No remote downloads of the update, public trust changes or user data.",
+      "virtual_boots": [
+        {
+          "stage": "install",
+          "start": "2026-12-29T17:40:04Z",
+          "end": "2026-12-29T17:43:41Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "commission",
+          "start": "2026-12-29T17:43:45Z",
+          "end": "2026-12-29T17:49:51Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "verify",
+          "start": "2026-12-29T17:49:55Z",
+          "end": "2026-12-29T17:53:34Z",
+          "outcome": "passed"
+        }
+      ],
+      "procedure": "Rebuild with python3 -IB tools/build_candidate.py and verify release/SHA256SUMS at both commits. Run python3 -B -m unittest discover in device/cloudstick-os/automation and the skipped ReviewWindow test under Xvfb. Boot the disposable 64 GiB ARM64 appliance profile three times. Check guest profile, unchanged partition table, disk identity, new inventory, receipt, startup services and local website.",
+      "results": "Ten build matches. 135 passed plus the remaining graphical test under Xvfb. Signed four-asset public offer accepted by packaged verifier in simulated delivery after correcting the mock header signature and fixture path. Changed data, invalid times and wrong channel rejected. The fresh installation used separate clean input and no update payload.",
+      "limits": "Emulated board, synthetic credentials, mocked USB and offline dependencies. No real external accounts, network, physical desktop walkthrough, boot firmware or publisher recovery check."
+    },
+    "automatic_fresh_updater": {
+      "report_at": "2026-12-29T18:54:17Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "tested_helper_sha256": "c3624b309d42075f67de2c163c3c3f46f2a767c2ae677c34164edd97d4844abb",
+      "tested_prepare_sha256": "6acf2ee30b7b838efcf5dfa7a5187562d1b3459d83379323d6f06974cc57d1fb",
+      "prior_reviewed_local_inventory_sha256": "03c46a2d2564e96f6554a4d5300fe4eb99b5acf6e657d568401733caad6d2a68",
+      "scope": "Local changes on the verified base. No release or live test.",
+      "virtual_boots": [
+        {
+          "stage": "install",
+          "start": "2026-12-29T18:23:12Z",
+          "end": "2026-12-29T18:26:49Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "commission",
+          "start": "2026-12-29T18:44:15Z",
+          "end": "2026-12-29T18:50:24Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "verify",
+          "start": "2026-12-29T18:50:29Z",
+          "end": "2026-12-29T18:54:04Z",
+          "outcome": "passed"
+        }
+      ],
+      "procedure": "Build twice with python3 -IB tools/build_candidate.py in new directories and compare. Use device/cloudstick-os/image/virtual-pi/README.md. Run python3 -IB tests/test_firstboot_updater.py and tests/test_fresh_card_layout.py separately. Use sh tools/dev/check.sh bats and properties. Run unittest discovery under Xvfb in automation and with the verified unpacked core in image/virtual-pi. Run test_sd_completion, test_sd_fresh_kit and test_sd_product_bundle with the verified helper and core.",
+      "results": "266 checks passed. ShellCheck and Ruff clean on changed paths. Bandit flagged eight low-severity subprocess notices in the builder and first-boot helper. The gate checked 14 installed updater files. The packaged reader verified a previously signed manifest with the fixture reference time and all four assets. A changed revision failed. The same SSH process remained active through setup. Accounts readiness passed, the 16 GiB drive persisted, backup inventory refreshed and both local website probes passed. No failed CloudStick units.",
+      "fixture_notes": "An initial tooling run lacked two environment bindings. The correct local Python and browser bindings passed. ShellCheck required explicit paths. The card file permission check covers the first-boot overlay. The separate helper package retained its original more restrictive mode. Verified core inputs enabled all guest helper tests. A synthetic directory fixture was given the same directory modes as the image.",
+      "limits": "Offline ARM64 emulation, virtual USB, synthetic accounts and offline dependency fixtures. The lab boot target starts the registered watcher in place of the normal multi-user target. The watcher launched the updater service automatically. Only the post-storage code in the startup script and updater helper changed after first boot. Those two files were placed on a copy of the prepared card before commissioning. The staged public key was withheld until live service verification at the next startup. The final reboot used the normal target. No live cloud or GitHub access, newer upgrade, publisher backup check or power loss test. The lab disables printing. CUPS messages are separate from the CloudStick checks."
+    },
+    "continuous_card_qualification": {
+      "report_at": "2026-12-29T19:37:18Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "selected_review_inventory_sha256": "9a192d9b630075057bf6428676bb08971b249f2d1c64b0abfcd81b0dfc14364a",
+      "scope": "Local candidate and disposable ARM64 Pi. No deployment.",
+      "virtual_boots": [
+        {
+          "stage": "install",
+          "start": "2026-12-29T19:20:21Z",
+          "end": "2026-12-29T19:23:59Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "commission",
+          "start": "2026-12-29T19:24:03Z",
+          "end": "2026-12-29T19:30:17Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "verify",
+          "start": "2026-12-29T19:30:22Z",
+          "end": "2026-12-29T19:34:06Z",
+          "outcome": "passed"
+        },
+        {
+          "stage": "stable",
+          "start": "2026-12-29T19:34:07Z",
+          "end": "2026-12-29T19:37:13Z",
+          "outcome": "passed"
+        }
+      ],
+      "procedure": "Use python3 -IB tools/build_candidate.py with a new folder and compare it to the previous final output. Follow device/cloudstick-os/image/virtual-pi/README.md for the four starts. Compare release.py and private_bundle.py across both extracted tools, verify the existing signed offer and run check_packages on separate incomplete and mismatched inputs.",
+      "results": "Both packaged readers passed eight local checks. The installed reader verified the draft with the guest fixture time and rejected an altered revision. The existing offer returned blocked without requesting assets or creating a transaction. The dev18 desktop, helper, card contents, USB monitor, website and Guardian matched their reference inputs. The next normal boot kept the key, updater, offer report, drive and setup records unchanged. SSH, Accounts readiness, local backup inventory and both local website checks passed. No failed CloudStick services.",
+      "limits": "The first two boots used the offline lab target with a simulated USB controller, synthetic account and dependency fixtures. The lab started the registered watcher. The last two boots used normal startup on the same disk. Printer warnings reflect the disabled print service in the lab. No power-loss trial, live backup, internet access, real signed successor, rollback from dev18, publisher backup recovery or hardware test. The earlier 266 local checks remain separate evidence."
+    },
+    "two_dev18_histories": {
+      "reported_at": "2026-12-29T20:36:08Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "build_inventory_sha256": "fcdbbc239781b9c0c3ed13ed17f59cecfef8ac865d96f8d0cdc3be8c8ec7e172",
+      "test_environment": "Offline ARM64. Synthetic files, test keys, local public-format source, simulated Link approval and USB hardware. No live connections.",
+      "checks": {
+        "python": {
+          "updater": 142,
+          "setup": 77,
+          "link": 74,
+          "bootstrap": 16,
+          "card": 25,
+          "home": 50
+        },
+        "python_skipped": 1,
+        "virtual_lab": 12,
+        "bats": 33,
+        "browser_views": 2,
+        "shellcheck_findings": 0,
+        "properties": "15 passed and 17 subtests passed. The injected-overflow case failed to launch Chromium inside the sandbox.",
+        "scans": "12 Ruff and 37 low-severity Bandit findings before and after. No additional file and rule combinations in those application checks. The new VM checks separately reported five low warnings and no Ruff issues."
+      },
+      "cards": {
+        "fresh": {
+          "trial_started": "2026-12-29T20:23:23Z",
+          "trial_completed": "2026-12-29T20:33:12Z",
+          "reboot_checked": "2026-12-29T20:35:57Z",
+          "revision_9": "Recovered dev18 and refused replay",
+          "revision_10": "Confirmed dev19, preserved original data and recovery history following restart"
+        },
+        "migrated": {
+          "trial_started": "2026-12-29T20:12:10Z",
+          "trial_completed": "2026-12-29T20:23:06Z",
+          "reboot_checked": "2026-12-29T20:26:01Z",
+          "revision_9": "Recovered dev18 and refused replay",
+          "revision_10": "Confirmed dev19, preserved original data and recovery history following restart"
+        }
+      }
+    },
+    "dev19_independent_review": {
+      "report_at": "2026-12-29T20:44:25Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "identity": "Local uncommitted changes on the same base tree as merged PR 15. The review inventory identifies the exact selected files.",
+      "review_inventory_sha256": "155854e961118ccdb6874f719cf5110be2bc1f340b3fb0609d6ff58f56863ab3",
+      "release_inventory_sha256": "fcdbbc239781b9c0c3ed13ed17f59cecfef8ac865d96f8d0cdc3be8c8ec7e172",
+      "scope": "Two independent read-only reviews. First boot, Link, package trust, website access, USB and backup handoff, compatibility, rollback and recovery.",
+      "artifacts": {
+        "packages": 5,
+        "files": 814,
+        "updater_files": 14,
+        "previous_updater_files": 17,
+        "previous_boot_records": 9
+      },
+      "tests": "Python unittest suites test_updater_hooks and test_upgrade_origin against the extracted updater in isolation. All 21 passed. The separate abort simulation exercised an additional failure path.",
+      "findings": [
+        {
+          "id": "DEV19-R1",
+          "priority": "P2",
+          "status": "Open",
+          "description": "If package installation fails after the updater saves its temporary state, the restored updater can still believe installation is in progress. This blocks manual and automatic updates.",
+          "reproduced_states": [
+            "absent",
+            "ready",
+            "confirmed",
+            "recovered"
+          ],
+          "automatic_exit": 75,
+          "manual_result": "recovery-required",
+          "successful_configuration_restored_previous_state": 4
+        }
+      ],
+      "limits": "Simulated callbacks with temporary files, stubbed ownership checks for the worker and no service registration. No actual failed dpkg unpack, live power loss, VM reboot, USB, Filen, publisher identity or public download verification in this review.",
+      "decision": "Hold publication"
+    },
+    "reusable_updater_research": {
+      "at": "2026-12-29T21:32:31Z",
+      "scope": "Owner requested research on updating multiple application releases without rebuilding the tools.",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "local_dev19_inventory_sha256": "fcdbbc239781b9c0c3ed13ed17f59cecfef8ac865d96f8d0cdc3be8c8ec7e172",
+      "design": "docs/ARCHITECTURE.md#one-updater-for-many-releases",
+      "observed": {
+        "method": "Call each extracted private_bundle.check_packages on the helper and desktop identities from the dev16, dev18 and local dev19 inventories. Test 16 to 18, 18 to 19 and 16 to 19 with each reader.",
+        "checks": 6,
+        "matches": 2,
+        "rejections": 4
+      },
+      "model": {
+        "method": "One isolated selector with synthetic paths, assuming authenticated inputs. Direct and intermediate choices, successive releases, alternate history, already current, unknown state, discontinuity, missing recovery, capability, replay, later revision, busy and ambiguous cases.",
+        "decisions": 14,
+        "expected": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "limits": "No actual direct dev16 to dev19 support established. No signing, install, rollback or hardware testing. Existing security and recovery review applies only to the previous local inventory."
+    },
+    "universal_updater": {
+      "at": "2026-12-29T22:22:07Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "branch_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "f413eb449860d54e3ab156fb9efae3889545ebbf40f91bed980fe34f3cc2a9ff",
+      "evidence_class": "isolated ARM simulation and local package checks",
+      "commands": [
+        "tools/build_candidate.py",
+        "unittest automation, packaged Link, setup, bootstrap, card, home, test_profile and test_trial",
+        "tools/dev/check.sh shellcheck, bats, properties",
+        "standalone sandboxed browser_smoke.py and test_browser_injected_overflow_fails",
+        "verify_profile.py and verify_trial.py"
+      ],
+      "host_counts": {
+        "updater": 157,
+        "setup": 77,
+        "link": 74,
+        "bootstrap": 16,
+        "card": 25,
+        "home": 50,
+        "virtual": 7,
+        "profile": 6
+      },
+      "offline_signed_cases": 8,
+      "static_checks": "ShellCheck clean. Ruff notices and low-severity Bandit findings remain. No medium or high Bandit findings in the focused set.",
+      "cards": {
+        "fresh": {
+          "upgrade_end": "2026-12-29T22:12:51Z",
+          "reboot_end": "2026-12-29T22:16:26Z"
+        },
+        "migrated": {
+          "upgrade_end": "2026-12-29T22:15:16Z",
+          "reboot_end": "2026-12-29T22:18:31Z"
+        }
+      },
+      "limits": [
+        "No production approval keys provisioned for the new format. Existing tools need a one-time transition. Independent review and live validation are outstanding.",
+        "The app successor changed its display and version. A changing website or Guardian, abrupt power loss and actual downloads need separate coverage. See [test limits](KNOWN-ISSUES.md)."
+      ]
+    },
+    "universal_independent_review": {
+      "report_at": "2026-12-29T22:29:33Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "identity": "PR 15 base tree plus uncommitted local files identified by the inventory. No new commit or current remote checks.",
+      "review_inventory_sha256": "e2acdf19eff742506b05ae00aa17a976c8f1c8cee22e0a4cb99e4abd6c31b84c",
+      "release_inventory_sha256": "f413eb449860d54e3ab156fb9efae3889545ebbf40f91bed980fe34f3cc2a9ff",
+      "selected_files": 940,
+      "reviews": [
+        {
+          "role": "security",
+          "started_at": "2026-12-29T22:24:06.396596+00:00",
+          "completed_at": "2026-12-29T22:26:24.113379+00:00",
+          "evidence_class": "independent read-only source and package inspection",
+          "findings": [
+            "U20-2",
+            "U20-3"
+          ]
+        },
+        {
+          "role": "integrity",
+          "started_at": "2026-12-29T22:24:13.257654+00:00",
+          "completed_at": "2026-12-29T22:26:50.620458+00:00",
+          "evidence_class": "independent read-only source and package inspection",
+          "findings": [
+            "U20-1",
+            "U20-2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "observed_at": "2026-12-29T22:26:17Z",
+          "evidence_class": "network-isolated local regression rerun",
+          "command": "python3 -B -m unittest discover in device/cloudstick-os/automation",
+          "passed": 157,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "observed_at": "2026-12-29T22:26:22Z",
+          "evidence_class": "network-isolated local regression rerun",
+          "command": "python3 -B -I with packaged Link and setup paths, unittest test_link_app under Xvfb",
+          "passed": 74,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "observed_at": "2026-12-29T22:26:22Z",
+          "evidence_class": "network-isolated local regression rerun",
+          "command": "python3 -B -m unittest test_firstboot_updater test_fresh_card_layout in tests",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "observed_at": "2026-12-29T22:28:27Z",
+          "evidence_class": "offline status fixtures and package callback checks",
+          "result": "All three findings corroborated. Final results matched. Partial forward progress never counted as complete. No removal or privileged execution."
+        },
+        {
+          "observed_at": "2026-12-29T22:28:27Z",
+          "evidence_class": "inventory and historical evidence reconciliation",
+          "result": "Five packages, 817 files including package metadata and prior virtual records matched. Includes abort and retry logs from both original card histories."
+        }
+      ],
+      "limits": "No new ARM boot, production trust setup, service interaction, connected USB, real backups, live SSH, website test or publishing. No data loss or authorization failure demonstrated. The two review reports overlap on one finding.",
+      "disposition": "Hold release. Review only. No code or installed software changes.",
+      "evidence": "docs/KNOWN-ISSUES.md#universal-updater-and-link-review"
+    },
+    "universal_review_fixes": {
+      "report_at": "2026-12-29T23:30:23Z",
+      "first_inventory_sha256": "adf0e7e27f9b413400e4d5da1e3b3caf1eb932a9c9ae0277179d79c78b996c67",
+      "test_sequence": "Both trials used the same Pi packages. The fresh trial used the public-style path and did not need Link. The complete migrated trial and cross-version host checks used the final Link reader, including the additional removal and purge selections. Host totals replace earlier runs of the same tests.",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "e9088e6d121a6a142eaf61fc94677d34c961718ca1980128fa6a2452008f19cf",
+      "identity": "Local development changes on the PR 15 tree. The package list identifies this candidate. No new commit.",
+      "approval": "Fix the three issues and test on the laptop and virtual Pi.",
+      "finding_ids": [
+        "U20-1",
+        "U20-2",
+        "U20-3"
+      ],
+      "observations": [
+        {
+          "scope": "First migrated trial",
+          "observed_at": "2026-12-29T23:06:45Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Stopped before any app transition. Too little usable space on the unexpanded virtual filesystem. A concurrent copy stopped before applying the offer. The subsequent migrated trial used a clean copy and first-boot expansion."
+        },
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-29T22:47:10Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 167,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "setup",
+          "observed_at": "2026-12-29T22:42:21Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 76,
+          "skipped": 1,
+          "failed": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-29T23:05:02Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 77,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-29T22:47:10Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "card",
+          "observed_at": "2026-12-29T22:42:23Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "home",
+          "observed_at": "2026-12-29T22:42:24Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "virtual-complete",
+          "observed_at": "2026-12-29T22:43:54Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-29T23:04:19Z",
+          "evidence_class": "local synthetic tests",
+          "passed": 36,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "properties",
+          "observed_at": "2026-12-29T22:47:33Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "15 passed. Browser sentinel run separately."
+        },
+        {
+          "scope": "browser-negative",
+          "observed_at": "2026-12-29T22:47:38Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "1 passed"
+        },
+        {
+          "scope": "bats",
+          "observed_at": "2026-12-29T22:42:41Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "33 passed"
+        },
+        {
+          "scope": "flows",
+          "observed_at": "2026-12-29T22:42:37Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "8 signed lab routes passed"
+        },
+        {
+          "scope": "browser",
+          "observed_at": "2026-12-29T22:47:41Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "No unexpected requests, errors or overflow at widths of 390 and 1440 pixels."
+        },
+        {
+          "scope": "shellcheck",
+          "observed_at": "2026-12-29T22:42:37Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "0 notices"
+        },
+        {
+          "scope": "scans-final",
+          "observed_at": "2026-12-29T22:47:13Z",
+          "evidence_class": "offline test and tool outputs",
+          "result": "37 prior Ruff notices and 68 low Bandit notices. None added. No medium or high Bandit notices."
+        },
+        {
+          "scope": "Final Link change",
+          "observed_at": "2026-12-29T23:04:49Z",
+          "evidence_class": "read-only comparison with the same options before and after the final Link change",
+          "result": "No additional Ruff or Bandit notices."
+        },
+        {
+          "scope": "fresh install",
+          "started_at": "2026-12-29T22:40:43Z",
+          "observed_at": "2026-12-29T22:44:33Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "fresh commission",
+          "started_at": "2026-12-29T22:44:40Z",
+          "observed_at": "2026-12-29T22:51:55Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "fresh verify",
+          "started_at": "2026-12-29T22:52:00Z",
+          "observed_at": "2026-12-29T22:56:57Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "fresh universal",
+          "started_at": "2026-12-29T22:57:08Z",
+          "observed_at": "2026-12-29T23:14:35Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "fresh universal-post",
+          "started_at": "2026-12-29T23:14:35Z",
+          "observed_at": "2026-12-29T23:19:01Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "fresh package conflict",
+          "started_at": "2026-12-29T22:57:23Z",
+          "observed_at": "2026-12-29T23:00:39Z",
+          "evidence_class": "disposable ARM copy",
+          "result": "Previous tool files and update state preserved. Clean replacement passed."
+        },
+        {
+          "scope": "migrated baseline",
+          "started_at": "2026-12-29T22:41:43Z",
+          "observed_at": "2026-12-29T22:46:35Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "migrated upgrade",
+          "started_at": "2026-12-29T22:46:36Z",
+          "observed_at": "2026-12-29T23:01:13Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "migrated universal",
+          "started_at": "2026-12-29T23:07:57Z",
+          "observed_at": "2026-12-29T23:26:05Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "migrated universal-post",
+          "started_at": "2026-12-29T23:26:06Z",
+          "observed_at": "2026-12-29T23:30:17Z",
+          "evidence_class": "isolated ARM simulation",
+          "result": "Passed"
+        },
+        {
+          "scope": "migrated package conflict",
+          "started_at": "2026-12-29T23:01:37Z",
+          "observed_at": "2026-12-29T23:05:04Z",
+          "evidence_class": "disposable ARM copy",
+          "result": "Previous tool files and update state preserved. Clean replacement passed."
+        }
+      ],
+      "commands": [
+        "tools/build_candidate.py",
+        "tools/verify_update_kit.py",
+        "unittest discover in automation, packaged Link with Xvfb, offline cross-version Link fixtures, setup, first boot, card, Home and virtual profile tests",
+        "tools/dev/check.sh and standalone sandboxed browser checks",
+        "verify_profile.py and verify_trial.py with offline ARM64 test cards"
+      ],
+      "evidence": "device/cloudstick-os/image/virtual-pi/README.md#recovery-and-result-checks-for-dev201",
+      "limits": "No real USB, public signing or network, abrupt power cut, changed website or Guardian templates, remote login or live backup. Unchanged physical devices. Debian kept a removal request after refusing to delete the program. Link checked the result with both removal and purge still requested, leaving that selection unchanged. Only the test fixture reset the selection between cases."
+    },
+    "dev201_independent_review": {
+      "report_at": "2026-12-29T23:37:15Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "snapshot_sha256": "7cb8e360608f5af9ab61b07dab7b1bc214140a905131c5bda8f50d63d6dba0eb",
+      "inventory_sha256": "e9088e6d121a6a142eaf61fc94677d34c961718ca1980128fa6a2452008f19cf",
+      "identity": "PR 15 base tree plus local uncommitted changes. Reviewed the package snapshot, not an updated remote branch.",
+      "approval": "Owner approved independent review only.",
+      "reviews": [
+        {
+          "scope": "security",
+          "evidence_class": "independent text inspection of frozen artifacts",
+          "started_at": "2026-12-29T23:32:49.243948+00:00",
+          "completed_at": "2026-12-29T23:34:27.343229+00:00",
+          "findings": [
+            "R201-1",
+            "R201-2"
+          ]
+        },
+        {
+          "scope": "integrity",
+          "evidence_class": "independent text inspection of frozen artifacts",
+          "started_at": "2026-12-29T23:32:51.239848+00:00",
+          "completed_at": "2026-12-29T23:35:46.554753+00:00",
+          "findings": [
+            "R201-3"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "scope": "updater",
+          "evidence_class": "isolated local rerun",
+          "observed_at": "2026-12-29T23:33:13Z",
+          "passed": 167,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "link",
+          "evidence_class": "isolated local rerun",
+          "observed_at": "2026-12-29T23:33:19Z",
+          "passed": 77,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "bootstrap",
+          "evidence_class": "isolated local rerun",
+          "observed_at": "2026-12-29T23:33:19Z",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "cross",
+          "evidence_class": "isolated local rerun",
+          "observed_at": "2026-12-29T23:33:29Z",
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Link and Pi outcome checks",
+          "observed_at": "2026-12-29T23:36:19Z",
+          "evidence_class": "offline fixtures with simulated services and transport",
+          "result": "Reproduced R201-1 through R201-3. Verified exact early rollback and final result matching. Intermediate completion was never accepted as final."
+        },
+        {
+          "scope": "Packaged code and prior virtual evidence",
+          "observed_at": "2026-12-29T23:36:19Z",
+          "evidence_class": "local integrity and historical test record checks",
+          "result": "All 818 files in five packages matched. Checked both previous ARM histories, startup, removal and conflict evidence. No fresh boot."
+        }
+      ],
+      "commands": [
+        "sha256sum --strict --check and dpkg-deb file comparison",
+        "unittest discover in automation, first-boot and layout tests, packaged Link under Xvfb and cross-version fixtures",
+        "isolated Python result-state simulations and recorded ARM evidence comparison"
+      ],
+      "limits": "Review and simulations only. No new ARM boot, abrupt power cut, real USB, private device, sign-in, network or publication checks.",
+      "evidence": "docs/KNOWN-ISSUES.md#dev201-installation-results",
+      "disposition": "Hold release pending resolution of the three result-handling cases."
+    },
+    "dev202_review_fixes": {
+      "report_at": "2026-12-30T00:49:10Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "2a4d8f3fd2b8924471adee9554ca9836bdc5ce91c0a6e99f9c3eb25e79e3ca33",
+      "previous_inventory_sha256": "e9088e6d121a6a142eaf61fc94677d34c961718ca1980128fa6a2452008f19cf",
+      "scope": "Local changes above PR 15 with test-only signatures. Only the reusable updater and laptop packages changed.",
+      "reproduction": "Run unittest discovery in automation and packaged Link tests with disposable data, then follow the interrupted updates procedure in device/cloudstick-os/image/virtual-pi/README.md. Compare release/SHA256SUMS against each build.",
+      "limits": "USB, free-space limits, backup service and communications were simulated. The guest used local packages and service management. No physical acceptance, live signing, cloud, deployment or release.",
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T00:10:10Z",
+          "evidence_class": "isolated host tests",
+          "passed": 172,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T00:04:56Z",
+          "evidence_class": "isolated host tests",
+          "passed": 81,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T00:05:31Z",
+          "evidence_class": "isolated host tests",
+          "passed": 36,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T00:05:00Z",
+          "evidence_class": "isolated host tests",
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "setup",
+          "observed_at": "2026-12-30T00:05:08Z",
+          "evidence_class": "isolated host tests",
+          "passed": 76,
+          "skipped": 1,
+          "failed": 0
+        },
+        {
+          "scope": "card",
+          "observed_at": "2026-12-30T00:05:10Z",
+          "evidence_class": "isolated host tests",
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "home",
+          "observed_at": "2026-12-30T00:05:13Z",
+          "evidence_class": "isolated host tests",
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "virtual",
+          "observed_at": "2026-12-30T00:05:35Z",
+          "evidence_class": "isolated host tests",
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed lab file through packaged Link and updater with simulated transport and services",
+          "observed_at": "2026-12-30T00:11:56Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Bats",
+          "observed_at": "2026-12-30T00:05:18Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 33,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Tooling and properties",
+          "observed_at": "2026-12-30T00:05:54Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 15,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Offline browser guard",
+          "observed_at": "2026-12-30T00:06:03Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed offline public and private update plans",
+          "observed_at": "2026-12-30T00:07:18Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "browser",
+          "observed_at": "2026-12-30T00:06:00Z",
+          "evidence_class": "offline selected checks",
+          "result": "Offline browser at 1440 and 390 pixels, no horizontal overflow, unexpected requests or page errors. Used the normal browser sandbox after the nested sandbox blocked startup."
+        },
+        {
+          "scope": "shellcheck",
+          "observed_at": "2026-12-30T00:05:12Z",
+          "evidence_class": "offline selected checks",
+          "result": "No ShellCheck diagnostics."
+        },
+        {
+          "scope": "final-ruff",
+          "observed_at": "2026-12-30T00:10:10Z",
+          "evidence_class": "offline selected checks",
+          "result": "32 existing Ruff notices, no additional notices in scope."
+        },
+        {
+          "scope": "final-bandit",
+          "observed_at": "2026-12-30T00:10:13Z",
+          "evidence_class": "offline selected checks",
+          "result": "68 low severity Bandit reports, unchanged on the 35 selected files. No medium or high reports in scope."
+        },
+        {
+          "scope": "fresh",
+          "observed_at": "2026-12-30T00:42:07Z",
+          "evidence_class": "offline ARM virtual installation with controlled faults",
+          "result": "Verified low-space refusal, rollback, upgrade, preserved storage and service settings. Recovered a partial result after delayed startup and a later public upgrade."
+        },
+        {
+          "scope": "fresh reboot",
+          "observed_at": "2026-12-30T00:46:35Z",
+          "evidence_class": "offline ARM reboot on the same synthetic card",
+          "result": "Verified historical result, no replay, and idle tool reinstall retained recovery records."
+        },
+        {
+          "scope": "migrated",
+          "observed_at": "2026-12-30T00:45:26Z",
+          "evidence_class": "offline ARM virtual installation with controlled faults",
+          "result": "Verified low-space refusal, rollback, upgrade, preserved storage and service settings. Paused on drive return and continued once after explicit confirmation."
+        },
+        {
+          "scope": "migrated reboot",
+          "observed_at": "2026-12-30T00:49:04Z",
+          "evidence_class": "offline ARM reboot on the same synthetic card",
+          "result": "Verified historical result, no replay, and idle tool reinstall retained recovery records."
+        }
+      ]
+    },
+    "dev202_independent_review": {
+      "report_at": "2026-12-30T01:04:44Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "snapshot_sha256": "0ded238a9660c1dcc52b946a59247bbc6aac7bc564aae34dc182dc235d6a6354",
+      "inventory_sha256": "2a4d8f3fd2b8924471adee9554ca9836bdc5ce91c0a6e99f9c3eb25e79e3ca33",
+      "identity": "Local snapshot based on merged PR 15. No new remote head.",
+      "approval": "Owner authorized independent review only.",
+      "reviews": [
+        {
+          "scope": "security",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T00:58:59.020095+00:00",
+          "completed_at": "2026-12-30T01:01:32.435888+00:00",
+          "findings": []
+        },
+        {
+          "scope": "integrity",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T00:59:04.679062+00:00",
+          "completed_at": "2026-12-30T01:02:19.152652+00:00",
+          "findings": [
+            "R202-1",
+            "R202-2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T00:59:39Z",
+          "evidence_class": "local isolated regression checks",
+          "passed": 172,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T00:59:44Z",
+          "evidence_class": "local isolated regression checks",
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T00:59:44Z",
+          "evidence_class": "local isolated regression checks",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T00:59:52Z",
+          "evidence_class": "local isolated regression checks",
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "extra",
+          "observed_at": "2026-12-30T01:02:06Z",
+          "evidence_class": "local isolated regression checks",
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Package and earlier test records",
+          "evidence_class": "local package matching and historical virtual records",
+          "observed_at": "2026-12-30T01:02:25Z",
+          "result": "All five packages, first-boot checks, 818 files, original histories and nine existing boot records matched. No new boot."
+        },
+        {
+          "scope": "Original R201 cases",
+          "evidence_class": "isolated package tests with simulated services",
+          "observed_at": "2026-12-30T00:59:53Z",
+          "result": "All three earlier cases passed."
+        },
+        {
+          "scope": "Signed test plans",
+          "evidence_class": "local test signatures and package fixtures",
+          "observed_at": "2026-12-30T01:01:03Z",
+          "result": "Eight private and public plan checks passed."
+        },
+        {
+          "scope": "Multiple missing replies",
+          "evidence_class": "controlled four-step plan with simulated app activation",
+          "observed_at": "2026-12-30T01:00:35Z",
+          "result": "Each step ran once, last result confirmed."
+        },
+        {
+          "scope": "Multiple missing replies with rollback",
+          "evidence_class": "controlled four-step plan with simulated app activation",
+          "observed_at": "2026-12-30T01:00:36Z",
+          "result": "Each step ran once, last result restored."
+        },
+        {
+          "scope": "R202-1",
+          "evidence_class": "signed dummy files and simulated package changes",
+          "observed_at": "2026-12-30T01:03:37Z",
+          "result": "Both starting histories reproduced a stale result and a blocked next update after the operator chose a prior rolled-back file."
+        },
+        {
+          "scope": "R202-2",
+          "evidence_class": "temporary package trees with deliberate interruptions",
+          "observed_at": "2026-12-30T01:03:06Z",
+          "result": "Both cleanup boundaries and both starting states reproduced blocked removal. Both uninterrupted controls passed."
+        }
+      ],
+      "commands": [
+        "sha256sum --strict --check and dpkg-deb archive member comparison",
+        "unittest discovery in automation, first-boot and layout cases, packaged Link under Xvfb and cross-version fixtures",
+        "Local signed test file simulations and temporary updater hook fixtures"
+      ],
+      "limits": "No new virtual boot, physical installation, real backup, public route, release key or GitHub checks. Local tests simulate system changes.",
+      "evidence": "docs/KNOWN-ISSUES.md#dev202-independent-review",
+      "disposition": "Hold release pending R202-1 and R202-2."
+    },
+    "dev203_review_fixes": {
+      "report_at": "2026-12-30T03:17:58Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "5d1fa2a52df319214950e91d2796bc4eabb5f8d38633cf6d1390e9f63b7699a1",
+      "previous_inventory_sha256": "2a4d8f3fd2b8924471adee9554ca9836bdc5ce91c0a6e99f9c3eb25e79e3ca33",
+      "scope": "Local changes above merged PR 15. Only the Pi updater changed in the package list.",
+      "reproduction": "Use unittest discovery in device/cloudstick-os/automation and the packaged Link tests. Follow the virtual Pi rollback and cleanup procedure. Compare release/SHA256SUMS against both builds.",
+      "limits": "Synthetic USB, storage limits, cloud and communication fixtures. Short-lived local signatures only. Two guest boot completions verified from shutdown markers and partition checksums after the console observer exited. No physical acceptance or release.",
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T02:30:53Z",
+          "evidence_class": "isolated host tests",
+          "passed": 175,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T02:27:42Z",
+          "evidence_class": "isolated host tests",
+          "passed": 81,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T02:28:07Z",
+          "evidence_class": "isolated host tests",
+          "passed": 36,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T02:27:43Z",
+          "evidence_class": "isolated host tests",
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "setup",
+          "observed_at": "2026-12-30T02:27:49Z",
+          "evidence_class": "isolated host tests",
+          "passed": 76,
+          "skipped": 1,
+          "failed": 0
+        },
+        {
+          "scope": "card",
+          "observed_at": "2026-12-30T02:27:51Z",
+          "evidence_class": "isolated host tests",
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "home",
+          "observed_at": "2026-12-30T02:27:53Z",
+          "evidence_class": "isolated host tests",
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "virtual",
+          "observed_at": "2026-12-30T02:28:11Z",
+          "evidence_class": "isolated host tests",
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Packaged Link and Pi result checks with simulated transport",
+          "observed_at": "2026-12-30T02:28:59Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Bats",
+          "observed_at": "2026-12-30T02:29:02Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 33,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Properties and tools excluding the separately repeated browser guard",
+          "observed_at": "2026-12-30T02:29:07Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 15,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Offline browser guard",
+          "observed_at": "2026-12-30T02:30:04Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed offline public and private plans",
+          "observed_at": "2026-12-30T02:28:58Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed four-step rollback and subsequent update on two histories",
+          "observed_at": "2026-12-30T02:27:29Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Two interruptions and normal cleanup with and without prior journal",
+          "observed_at": "2026-12-30T02:27:30Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Missed replies with completion",
+          "observed_at": "2026-12-30T02:29:00Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Missed replies with rollback",
+          "observed_at": "2026-12-30T02:29:02Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "browser",
+          "observed_at": "2026-12-30T02:30:06Z",
+          "evidence_class": "offline selected checks",
+          "result": "Browser passed at 1440 and 390 pixels with intercepted requests. The overflow control passed separately in the normal Chromium sandbox."
+        },
+        {
+          "scope": "shellcheck",
+          "observed_at": "2026-12-30T02:28:58Z",
+          "evidence_class": "offline selected checks",
+          "result": "No findings in the image preparation script."
+        },
+        {
+          "scope": "final-ruff",
+          "observed_at": "2026-12-30T02:30:47Z",
+          "evidence_class": "offline selected checks",
+          "result": "32 existing findings, no increase by file, rule and message."
+        },
+        {
+          "scope": "final-bandit",
+          "observed_at": "2026-12-30T02:30:48Z",
+          "evidence_class": "offline selected checks",
+          "result": "68 existing low severity findings, no increase by file, rule and message."
+        },
+        {
+          "scope": "Fresh dev18 baseline before installing dev20.3",
+          "observed_at": "2026-12-30T02:49:02Z",
+          "evidence_class": "offline ARM automatic startup",
+          "result": "First local backup inventory timed out. The scheduled retry succeeded on its own on the same boot. No failed CloudStick units at final check.",
+          "successful_service_seconds": 2.41,
+          "catalog_ms": 378
+        },
+        {
+          "scope": "fresh",
+          "observed_at": "2026-12-30T03:11:04Z",
+          "evidence_class": "offline ARM with local packages and simulated faults",
+          "result": "Verified rollback, consecutive upgrade, exact result, low space, partial progress and four interruption checks. The extra four-step package activations used synthetic data."
+        },
+        {
+          "scope": "fresh reboot",
+          "observed_at": "2026-12-30T03:16:44Z",
+          "evidence_class": "offline ARM reboot on the same disposable card",
+          "result": "No step replay. Prior receipts and update records remained intact through idle removal and reinstall."
+        },
+        {
+          "scope": "migrated",
+          "observed_at": "2026-12-30T03:12:34Z",
+          "evidence_class": "offline ARM with local packages and simulated faults",
+          "result": "Verified rollback, consecutive upgrade, exact result, low space, partial progress and four interruption checks. The extra four-step package activations used synthetic data."
+        },
+        {
+          "scope": "migrated reboot",
+          "observed_at": "2026-12-30T03:17:51Z",
+          "evidence_class": "offline ARM reboot on the same disposable card",
+          "result": "No step replay. Prior receipts and update records remained intact through idle removal and reinstall."
+        }
+      ]
+    },
+    "dev203_independent_review": {
+      "report_at": "2026-12-30T05:36:56Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "snapshot_sha256": "55b1c52ab84ed8d1d455f140d5ef1505e99c9d76bcd6f5d1275ef5d0c8e0a7ee",
+      "inventory_sha256": "5d1fa2a52df319214950e91d2796bc4eabb5f8d38633cf6d1390e9f63b7699a1",
+      "identity": "Local snapshot based on merged PR 15. No new remote head.",
+      "approval": "Owner requested an independent review only.",
+      "reviews": [
+        {
+          "scope": "security",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T05:32:55.780617+00:00",
+          "completed_at": "2026-12-30T05:34:44.097642+00:00",
+          "findings": []
+        },
+        {
+          "scope": "integrity",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T05:33:02.322591+00:00",
+          "completed_at": "2026-12-30T05:35:23.649660+00:00",
+          "findings": [
+            "R203-1"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T05:33:31Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 175,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "virtual",
+          "observed_at": "2026-12-30T05:33:40Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 38,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T05:33:36Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T05:33:37Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T05:33:49Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "extra",
+          "observed_at": "2026-12-30T05:33:59Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Package and earlier test records",
+          "evidence_class": "local package matching and historical virtual records",
+          "observed_at": "2026-12-30T05:35:57Z",
+          "result": "All five packages, first-boot checks, 818 files and records for nine earlier boots matched. No new boots."
+        },
+        {
+          "scope": "Replay after rollback",
+          "evidence_class": "signed file with simulated package operations",
+          "observed_at": "2026-12-30T05:33:59Z",
+          "result": "Prior file refused, different file paused and resumed, next release confirmed on both histories."
+        },
+        {
+          "scope": "Interrupted cleanup",
+          "evidence_class": "isolated callbacks",
+          "observed_at": "2026-12-30T05:34:00Z",
+          "result": "Normal cleanup and both interruptions passed with and without prior history."
+        },
+        {
+          "scope": "Cleanup boundaries",
+          "evidence_class": "temporary extracted package trees",
+          "observed_at": "2026-12-30T05:34:39Z",
+          "result": "24 checks across dev18.1, dev19, dev20, dev20.1, dev20.2 and dev20.3 passed."
+        },
+        {
+          "scope": "Retry with previous journal",
+          "evidence_class": "temporary callback tests",
+          "observed_at": "2026-12-30T05:35:30Z",
+          "result": "Four mismatches replaced the earlier snapshot. Four controls kept its contents."
+        },
+        {
+          "scope": "Retry without previous journal",
+          "evidence_class": "temporary callback tests",
+          "observed_at": "2026-12-30T05:35:56Z",
+          "result": "Four mismatches replaced the earlier snapshot. Four controls kept its contents."
+        },
+        {
+          "scope": "Public and private signed plans",
+          "evidence_class": "synthetic releases",
+          "observed_at": "2026-12-30T05:34:06Z",
+          "result": "Eight plan checks passed."
+        },
+        {
+          "scope": "Missed replies followed by success",
+          "evidence_class": "simulated Link transport",
+          "observed_at": "2026-12-30T05:34:01Z",
+          "result": "Four steps ran once."
+        },
+        {
+          "scope": "Missed replies followed by rollback",
+          "evidence_class": "simulated Link transport",
+          "observed_at": "2026-12-30T05:34:02Z",
+          "result": "Four steps ran once and rollback confirmed."
+        }
+      ],
+      "commands": [
+        "sha256sum --strict --check and dpkg-deb archive member comparison",
+        "unittest discovery for updater and virtual profiles, first-boot and layout tests, packaged Link under Xvfb and cross-version fixtures",
+        "Local signed plan tests and extracted package callback simulations in temporary directories"
+      ],
+      "limits": "No new ARM boot, physical deployment, cloud test, production signing or remote checks. Simulations exercised Python callbacks outside a live package manager.",
+      "evidence": "docs/KNOWN-ISSUES.md#dev203-independent-review",
+      "disposition": "Hold release pending R203-1."
+    },
+    "dev204_review_fixes": {
+      "report_at": "2026-12-30T06:35:09Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "7baee4294b2f3b94ca3c8310ce78ba53cae1062b13130c6559ae911c5b980a88",
+      "previous_inventory_sha256": "5d1fa2a52df319214950e91d2796bc4eabb5f8d38633cf6d1390e9f63b7699a1",
+      "scope": "Local changes above merged PR 15. Only the Pi updater changed in the package list.",
+      "reproduction": "Use unittest discovery in device/cloudstick-os/automation and the packaged Link tests. Follow the virtual Pi recovery retry procedure. Compare release/SHA256SUMS against both builds.",
+      "limits": "Synthetic USB, storage limits, cloud and communication fixtures. Short-lived local signatures only. No physical acceptance or release.",
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T05:49:24Z",
+          "evidence_class": "isolated host tests",
+          "passed": 177,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T05:49:34Z",
+          "evidence_class": "isolated host tests",
+          "passed": 81,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T05:50:05Z",
+          "evidence_class": "isolated host tests",
+          "passed": 36,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T05:49:35Z",
+          "evidence_class": "isolated host tests",
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "setup",
+          "observed_at": "2026-12-30T05:49:42Z",
+          "evidence_class": "isolated host tests",
+          "passed": 76,
+          "skipped": 1,
+          "failed": 0
+        },
+        {
+          "scope": "card",
+          "observed_at": "2026-12-30T05:49:44Z",
+          "evidence_class": "isolated host tests",
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "home",
+          "observed_at": "2026-12-30T05:49:47Z",
+          "evidence_class": "isolated host tests",
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "virtual",
+          "observed_at": "2026-12-30T05:50:10Z",
+          "evidence_class": "isolated host tests",
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Packaged Link and Pi result checks with simulated transport",
+          "observed_at": "2026-12-30T05:50:19Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Bats",
+          "observed_at": "2026-12-30T05:49:31Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 33,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Properties and tools excluding the separately repeated browser guard",
+          "observed_at": "2026-12-30T05:49:35Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 15,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Offline browser guard",
+          "observed_at": "2026-12-30T05:49:42Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed offline public and private plans",
+          "observed_at": "2026-12-30T05:50:18Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Signed four-step rollback and subsequent update on two histories",
+          "observed_at": "2026-12-30T05:50:11Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Two interruptions and normal cleanup with and without prior journal",
+          "observed_at": "2026-12-30T05:50:12Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Missed replies with completion",
+          "observed_at": "2026-12-30T05:50:20Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Missed replies with rollback",
+          "observed_at": "2026-12-30T05:50:21Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Cleanup across seven package versions",
+          "observed_at": "2026-12-30T05:49:31Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 28,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Package scripts with simulated registration and locking",
+          "observed_at": "2026-12-30T05:50:50Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Recovery retry on dev20.2 with history",
+          "observed_at": "2026-12-30T05:49:31Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Recovery retry on dev20.2 without history",
+          "observed_at": "2026-12-30T05:49:31Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Recovery retry on dev20.3 with history",
+          "observed_at": "2026-12-30T05:49:32Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "Recovery retry on dev20.3 without history",
+          "observed_at": "2026-12-30T05:49:32Z",
+          "evidence_class": "offline synthetic checks",
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0
+        },
+        {
+          "scope": "browser",
+          "observed_at": "2026-12-30T05:49:46Z",
+          "evidence_class": "offline selected checks",
+          "result": "Browser passed at 1440 and 390 pixels with intercepted requests. The overflow control passed separately in the normal Chromium sandbox."
+        },
+        {
+          "scope": "shellcheck",
+          "observed_at": "2026-12-30T05:49:26Z",
+          "evidence_class": "offline selected checks",
+          "result": "No findings in the image preparation script."
+        },
+        {
+          "scope": "final-ruff",
+          "observed_at": "2026-12-30T05:49:38Z",
+          "evidence_class": "offline selected checks",
+          "result": "32 existing findings, no increase by file, rule and message."
+        },
+        {
+          "scope": "final-bandit",
+          "observed_at": "2026-12-30T05:49:40Z",
+          "evidence_class": "offline selected checks",
+          "result": "68 existing low severity findings, no increase by file, rule and message."
+        },
+        {
+          "scope": "Fresh dev18 baseline before installing dev20.4",
+          "observed_at": "2026-12-30T06:07:50Z",
+          "evidence_class": "offline ARM automatic startup",
+          "result": "The first local backup listing failed and the scheduled retry succeeded during the same boot. No failed CloudStick units remained at the final check.",
+          "successful_service_seconds": 6.21,
+          "catalog_ms": 743
+        },
+        {
+          "scope": "Migrated guest initial monitor",
+          "observed_at": "2026-12-30T06:29:16Z",
+          "evidence_class": "offline ARM console",
+          "result": "The guest reported a successful upgrade and powered down cleanly. The monitor stopped because the last console message was missing."
+        },
+        {
+          "scope": "Migrated guest final state recheck",
+          "observed_at": "2026-12-30T06:34:56Z",
+          "evidence_class": "offline ARM on same card",
+          "result": "Verified the original marker and confirmed journal, updater version, no pending report, hold or private key and a clean package audit before reboot checks."
+        },
+        {
+          "scope": "fresh",
+          "observed_at": "2026-12-30T06:28:39Z",
+          "evidence_class": "offline ARM with local packages and simulated faults",
+          "result": "Verified rollback, consecutive upgrade, exact result, low space, partial progress and four checks that retries preserve the original recovery file. The extra four-step package activations used synthetic data."
+        },
+        {
+          "scope": "fresh reboot",
+          "observed_at": "2026-12-30T06:32:53Z",
+          "evidence_class": "offline ARM reboot on the same disposable card",
+          "result": "No step replay. Prior receipts and update records remained intact through idle removal and reinstall."
+        },
+        {
+          "scope": "migrated",
+          "observed_at": "2026-12-30T06:29:16Z",
+          "evidence_class": "offline ARM with local packages and simulated faults",
+          "result": "Verified rollback, consecutive upgrade, exact result, low space, partial progress and four checks that retries preserve the original recovery file. The extra four-step package activations used synthetic data."
+        },
+        {
+          "scope": "migrated reboot",
+          "observed_at": "2026-12-30T06:34:56Z",
+          "evidence_class": "offline ARM reboot on the same disposable card",
+          "result": "No step replay. Prior receipts and update records remained intact through idle removal and reinstall."
+        }
+      ]
+    },
+    "dev204_independent_review": {
+      "report_at": "2026-12-30T11:07:56Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "snapshot_sha256": "b74cd329132875e0600327109fdd2345c766be1de354776a3123500d13225afd",
+      "inventory_sha256": "7baee4294b2f3b94ca3c8310ce78ba53cae1062b13130c6559ae911c5b980a88",
+      "identity": "Local build based on merged PR 15. No new remote head.",
+      "approval": "Independent review and offline confirmation only.",
+      "reviews": [
+        {
+          "scope": "security",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T11:04:23.990184+00:00",
+          "completed_at": "2026-12-30T11:06:42.058440+00:00",
+          "findings": []
+        },
+        {
+          "scope": "integrity",
+          "evidence_class": "independent text inspection of frozen files",
+          "started_at": "2026-12-30T11:04:29.968689+00:00",
+          "completed_at": "2026-12-30T11:06:38.123223+00:00",
+          "findings": []
+        }
+      ],
+      "observations": [
+        {
+          "scope": "updater",
+          "observed_at": "2026-12-30T11:04:53Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 177,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "virtual",
+          "observed_at": "2026-12-30T11:05:03Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 38,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "link",
+          "observed_at": "2026-12-30T11:04:59Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "bootstrap",
+          "observed_at": "2026-12-30T11:04:59Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "cross",
+          "observed_at": "2026-12-30T11:05:12Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "extra",
+          "observed_at": "2026-12-30T11:05:25Z",
+          "evidence_class": "isolated host regression tests",
+          "passed": 46,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Package and earlier test records",
+          "evidence_class": "local matching of packages and virtual records",
+          "observed_at": "2026-12-30T11:06:54Z",
+          "result": "All five packages, first boot files, 818 files and records for nine earlier boots matched. No new boots."
+        },
+        {
+          "scope": "Retry after rollback",
+          "evidence_class": "signed file with simulated package operations",
+          "observed_at": "2026-12-30T11:05:26Z",
+          "result": "Original file refused, separate file paused and resumed, later update confirmed on both histories."
+        },
+        {
+          "scope": "Interrupted cleanup",
+          "evidence_class": "isolated callbacks",
+          "observed_at": "2026-12-30T11:05:26Z",
+          "result": "Six checks of cleanup and both interruption points passed."
+        },
+        {
+          "scope": "Cleanup boundaries",
+          "evidence_class": "temporary package trees",
+          "observed_at": "2026-12-30T11:05:34Z",
+          "result": "28 checks passed across seven updater versions."
+        },
+        {
+          "scope": "Package script dispatch",
+          "evidence_class": "temporary package trees and simulated registration",
+          "observed_at": "2026-12-30T11:05:35Z",
+          "result": "Eight checks of busy, refused, aborted and registered states passed."
+        },
+        {
+          "scope": "Mismatch, exact restoration and retry",
+          "evidence_class": "32 temporary extracted package cases",
+          "observed_at": "2026-12-30T11:05:41Z",
+          "result": "All 32 refused changes and preserved the original record. The matching retries succeeded and abort restored the history."
+        },
+        {
+          "scope": "Public and private signed plans",
+          "evidence_class": "synthetic releases",
+          "observed_at": "2026-12-30T11:05:34Z",
+          "result": "Eight plan checks passed."
+        },
+        {
+          "scope": "Missed replies followed by success",
+          "evidence_class": "simulated Link transport",
+          "observed_at": "2026-12-30T11:05:27Z",
+          "result": "Four steps ran once."
+        },
+        {
+          "scope": "Missed replies followed by rollback",
+          "evidence_class": "simulated Link transport",
+          "observed_at": "2026-12-30T11:05:28Z",
+          "result": "Four steps ran once and rollback confirmed."
+        },
+        {
+          "scope": "Retry using dev20.2 with prior history",
+          "observed_at": "2026-12-30T11:05:35Z",
+          "evidence_class": "temporary callback tests",
+          "result": "Four mismatches stopped. Four controls preserved the saved record."
+        },
+        {
+          "scope": "Retry using dev20.2 without prior history",
+          "observed_at": "2026-12-30T11:05:35Z",
+          "evidence_class": "temporary callback tests",
+          "result": "Four mismatches stopped. Four controls preserved the saved record."
+        },
+        {
+          "scope": "Retry using dev20.3 with prior history",
+          "observed_at": "2026-12-30T11:05:35Z",
+          "evidence_class": "temporary callback tests",
+          "result": "Four mismatches stopped. Four controls preserved the saved record."
+        },
+        {
+          "scope": "Retry using dev20.3 without prior history",
+          "observed_at": "2026-12-30T11:05:36Z",
+          "evidence_class": "temporary callback tests",
+          "result": "Four mismatches stopped. Four controls preserved the saved record."
+        }
+      ],
+      "commands": [
+        "sha256sum --strict --check and dpkg-deb file and metadata comparison",
+        "unittest discovery for updater and virtual profiles, first boot and layout checks, packaged Link under Xvfb and mixed versions",
+        "Signed offline plans and simulations using extracted installer scripts and temporary state"
+      ],
+      "limits": "Local review and synthetic tests only. Prior ARM records rechecked. No hardware or publication acceptance.",
+      "evidence": "docs/KNOWN-ISSUES.md#dev204-independent-review",
+      "disposition": "R203-1 corrected in the reviewed flows. No confirmed blocker in either scope."
+    },
+    "dev204_private_preparation": {
+      "report_at": "2026-12-30T11:26:43Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "inventory_sha256": "7baee4294b2f3b94ca3c8310ce78ba53cae1062b13130c6559ae911c5b980a88",
+      "observations": [
+        {
+          "scope": "Independent comparison",
+          "observed_at": "2026-12-30T11:13:10Z",
+          "evidence_class": "local file verification",
+          "result": "The checked plan moves dev18 apps to dev19 in one step. The four app packages include both originals for recovery. The separate tools are Pi updater dev20.4 and Link dev20.2. The saved earlier tools are dev18.1. No card image is needed."
+        },
+        {
+          "scope": "Packaged readers",
+          "observed_at": "2026-12-30T11:17:06Z",
+          "evidence_class": "local file verification",
+          "result": "Both packaged readers checked the plan and four assets. Each refused seven invalid inputs covering dates, channel and shortened packages."
+        },
+        {
+          "scope": "Private update verification",
+          "observed_at": "2026-12-30T11:26:12Z",
+          "evidence_class": "local file verification",
+          "result": "Both packaged readers verified the private file and rejected 12 invalid signed-file cases each. The separate inventory signature and five file hashes passed. Two temporary keys were used under a one-time single-laptop exception. This trial does not qualify production key custody."
+        }
+      ],
+      "limits": "The physical Pi still needs a separate check of its identity, starting files, revision history, available space, idle drive, backups and recovery services. Neither device received new software or verification keys. No formatting or publication.",
+      "commands": [
+        "sha256sum --strict --check",
+        "dpkg-deb -f",
+        "plan_release.prepare",
+        "update_plan.schema",
+        "release.validate_asset",
+        "plan_release.seal",
+        "private_bundle.verify",
+        "ssh-keygen -Y verify"
+      ],
+      "next_action": "With separate approval, check the actual Pi read-only before installing anything. Match the dev18 files and history. Verify independent trust provisioning and recovery before physical testing."
+    },
+    "dev204_readiness": {
+      "report_at": "2026-12-30T11:37:25Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "observations": [
+        {
+          "observed_at": "2026-12-30T11:28:43.322888+00:00",
+          "evidence_class": "paired read-only status returned by one device",
+          "result": "Running services and a passing Guardian result. USB release and backup activity required separate verification."
+        },
+        {
+          "observed_at": "2026-12-30T11:28:40.264956+00:00",
+          "evidence_class": "local file verification",
+          "result": "The installed laptop app matched all 47 files in its earlier package. The signed test file and recovery tools still matched their checked copies. Installing the new tools and setting up both verification roles are separate steps."
+        },
+        {
+          "observed_at": "2026-12-30T11:36:44Z",
+          "evidence_class": "supervised read-only check",
+          "result": "The separate read-only check matched 592 package files and hooks across three packages. It verified the previous recovery copies, boot recovery services, clock and free space. The drive was ejected and backup was idle at the time of the check."
+        }
+      ],
+      "status": "The existing dev18 installation passed the readiness check. Link dev20.2, Pi updater dev20.4 and both verification keys still need setup.",
+      "review": "The first static check did not inspect the imported functions. The follow-up covered the called functions and found no write or cloud operation. This local check is separate from the earlier [dev20.4 review](KNOWN-ISSUES.md#dev204-independent-review). No new GitHub Actions, CodeRabbit or Pullfrog result applies.",
+      "limits": "No installation, formatting, restart, upload, change to trust or access to personal files. No release or hardware acceptance.",
+      "next_action": "Before any changes, get separate permission for tool installation and verification key setup. Recheck the drive and backup queue immediately before installation."
+    },
+    "dev204_inplace": {
+      "report_at": "2026-12-30T11:57:43Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "observations": [
+        {
+          "observed_at": "2026-12-30T11:47:52Z",
+          "evidence_class": "supervised SSH result",
+          "result": "Supervised updater installation verified."
+        },
+        {
+          "observed_at": "2026-12-30T11:51:13Z",
+          "evidence_class": "local package result",
+          "result": "Link installation verified."
+        },
+        {
+          "observed_at": "2026-12-30T11:51:40Z",
+          "evidence_class": "supervised SSH check",
+          "result": "All 15 updater files and both verification keys matched before sending. Backup queue clear."
+        },
+        {
+          "observed_at": "2026-12-30T11:54:24.945678+00:00",
+          "evidence_class": "laptop block device inventory",
+          "result": "The CloudStick USB drive reappeared at the expected 32 GiB capacity. No file test."
+        },
+        {
+          "observed_at": "2026-12-30T11:54:28Z",
+          "evidence_class": "device update history via paired app",
+          "result": "Confirmed update recorded on device."
+        },
+        {
+          "observed_at": "2026-12-30T11:56:24Z",
+          "evidence_class": "signed update receipt",
+          "result": "Signed application update confirmed."
+        },
+        {
+          "observed_at": "2026-12-30T11:56:24Z",
+          "evidence_class": "direct status after install",
+          "result": "Three current packages, seven active services or timers and three startup settings verified. Backup queue empty."
+        },
+        {
+          "observed_at": "2026-12-30T11:56:26Z",
+          "evidence_class": "updated diagnostic history",
+          "result": "Guardian passed after the service snapshot. The direct poll had caught a collector run in progress. Link then displayed the passing result."
+        },
+        {
+          "observed_at": "2026-12-30T11:56:42.335805+00:00",
+          "evidence_class": "paired diagnostics",
+          "result": "Paired service readings available. Guardian passed."
+        }
+      ],
+      "status": "Private revision 9 installed in place. The drive returned, the backup queue was empty and Link showed Guardian passed after the first check caught a status refresh in progress.",
+      "review": "An independent static check identified a recovery gap in the local installation procedure for an interrupted package configuration. The revised procedure checks the original journal and snapshot before restoring. An isolated rehearsal accepted the expected recovery states and refused eight unsafe cases. The [earlier independent review](KNOWN-ISSUES.md#dev204-independent-review) did not review this follow-up. No new GitHub Actions, CodeRabbit or Pullfrog result applies.",
+      "limits": "No formatting, reboot, new signing, cloud backup test, public route change or publication. A service check cannot verify a new cloud upload or public download.",
+      "next_action": "Keep the recovery copies. Public release and an end-to-end backup test require separate scope."
+    },
+    "dev204_filen_website": {
+      "report_at": "2026-12-30T12:27:18Z",
+      "source_base": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
+      "local_head": "360d33228726b5813f89426b6037138e3bcc873d",
+      "observations": [
+        {
+          "observed_at": "2026-12-30T11:59:31.047328+00:00",
+          "evidence_class": "public HTTPS requests",
+          "result": "Password required on all three tested paths."
+        },
+        {
+          "observed_at": "2026-12-30T12:04:15.993458+00:00",
+          "evidence_class": "USB read-back",
+          "result": "Five verified writes, 65,755 bytes in total."
+        },
+        {
+          "observed_at": "2026-12-30T12:14:16.321361+00:00",
+          "evidence_class": "public HTTPS requests",
+          "result": "Password required on all three tested paths."
+        },
+        {
+          "observed_at": "2026-12-30T12:15:26.201275+00:00",
+          "evidence_class": "device queue",
+          "result": "All five files automatically processed."
+        },
+        {
+          "observed_at": "2026-12-30T12:16:27.897225+00:00",
+          "evidence_class": "Filen read-back",
+          "result": "Five verified downloads in memory."
+        },
+        {
+          "observed_at": "2026-12-30T12:16:28.002399+00:00",
+          "evidence_class": "device queue",
+          "result": "No pending work or damaged records reported."
+        },
+        {
+          "observed_at": "2026-12-30T12:16:37.027408+00:00",
+          "evidence_class": "post-backup service check",
+          "result": "All 11 checked services, sockets and timers were active. No failed units were reported."
+        },
+        {
+          "observed_at": "2026-12-30T12:19:47.064050+00:00",
+          "evidence_class": "paired diagnostics",
+          "result": "Filen, USB monitor, Tailscale and website running. Guardian passed."
+        },
+        {
+          "observed_at": "2026-12-30T12:26:47.867525+00:00",
+          "evidence_class": "signed-in public website",
+          "result": "Five matching downloads in a temporary session."
+        }
+      ],
+      "status": "All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared.",
+      "review": "An independent offline check matched the shared subfolder paths used by the backup worker, queue and Filen reader. The local rehearsal refused duplicate writes, wrong or damaged file data and seven unsafe queue conditions. No new application code, PR, GitHub Actions, CodeRabbit or Pullfrog review.",
+      "limits": "One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.",
+      "next_action": "Keep the test samples and recovery copies. Public rollout remains separate."
     }
   },
   "operational_health": {

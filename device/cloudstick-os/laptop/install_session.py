@@ -74,7 +74,7 @@ def available():
 def administer(control, ip, digest, revision=None):
     """Relay only the fixed prompt and one exact, digest-bound result to Link."""
     args = channel(control, ip)
-    operation = protocol.CHECK if revision is not None else protocol.install_command(digest)
+    operation = protocol.check_command(digest, revision) if revision is not None else protocol.install_command(digest)
     command = [*args[:-1], '-tt', args[-1], operation]
     # Never time out or retransmit an installation. SSH itself detects a lost peer.
     with subprocess.Popen(command, env=environment(), stdout=subprocess.PIPE) as proc:
@@ -172,7 +172,7 @@ class Session:
         self.peer.settimeout(None)
         self.peer.sendall(action + self.digest.encode())
         tag = self.peer.recv(64).decode('ascii')
-        return tag if tag in protocol.RESULTS else 'unconfirmed'
+        return tag if tag in protocol.RESULTS or protocol.partial_step(tag) else 'unconfirmed'
 
 
 @contextmanager

@@ -217,6 +217,8 @@ def sd_admission(version, source_commit=None):
     # complete package digest before it can enter a card kit.
     if not source_commit and version == '0.7.1~rc42.16~dev18':
         source_commit = '0640ed9a89de12c94a5d125dcabdee1961b044f8'
+    if not source_commit and version == '0.7.1~rc42.16~dev19':
+        source_commit = 'c9a51cffd60985041ace9c859f2bbefc3cac440f'
     source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
     require(re.fullmatch(r'[a-f0-9]{40}', source_commit), 'Invalid source identity')
     manifest = package_manifest()

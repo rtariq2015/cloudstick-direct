@@ -1,4 +1,4 @@
-"""Bounded, signed CloudStick release metadata for a single Debian arm64 upgrade."""
+"""Bounded, signed CloudStick release metadata for Debian arm64 upgrades."""
 import hashlib
 import http.client
 import json
@@ -13,7 +13,7 @@ from urllib.parse import urljoin, urlsplit
 
 # Older readers cannot activate a kit upgrade, even if the offer is renamed.
 CHANNEL = 'cloudstick-device-arm64-v2'
-UPDATER = '0.7.1~rc42.16~dev18'
+UPDATER = '0.7.1~rc42.16~dev19'
 PRIVATE_CHANNEL = 'cloudstick-private-arm64-v2'
 PRIVATE_UPDATER = UPDATER
 BASE = 'https://github.com/rtariq2015/cloudstick-direct/releases/latest/download/'
@@ -53,21 +53,30 @@ def schema(data, now, *, private=False):
     return data
 
 
-def verify(raw, key, now=None, *, private=False):
-    need(len(raw) <= 16384)
-    envelope = json.loads(raw)
-    need(type(envelope) is dict and set(envelope) == {'body', 'signature'})
-    need(type(envelope['body']) is dict and type(envelope['signature']) is str)
-    need(canonical(envelope) == raw)
+def verify_signature(body, key, namespace, signature):
     need(re.fullmatch(r'ssh-ed25519 [A-Za-z0-9+/]{68}', key))
+    need(type(signature) is str)
     with tempfile.TemporaryDirectory() as folder:
         allowed, sig = Path(folder) / 'publisher', Path(folder) / 'signature'
-        allowed.write_text('cloudstick-release ' + key + '\n')
-        sig.write_bytes(envelope['signature'].encode('ascii'))
-        subprocess.run(['/usr/bin/ssh-keygen', '-Y', 'verify', '-f', allowed, '-I', 'cloudstick-release',
-                        '-n', PRIVATE_CHANNEL if private else CHANNEL, '-s', sig], input=canonical(envelope['body']),
-                       check=True, capture_output=True, timeout=10)
-    return schema(envelope['body'], time.time() if now is None else now, private=private)
+        allowed.write_text('cloudstick ' + key + '\n')
+        sig.write_bytes(signature.encode('ascii'))
+        subprocess.run(['/usr/bin/ssh-keygen', '-Y', 'verify', '-f', allowed, '-I', 'cloudstick',
+                        '-n', namespace, '-s', sig], input=canonical(body), capture_output=True, check=True,
+                       timeout=10)
+
+
+def verify(raw, key, now=None, *, private=False, approval=None):
+    need(0 < len(raw) <= 16384)
+    envelope = json.loads(raw)
+    need(type(envelope) is dict and canonical(envelope) == raw)
+    stamp = time.time() if now is None else now
+    if 'approval' in envelope:
+        import update_plan
+        return update_plan.verify(envelope, key, stamp, private, approval)
+    # Retain exact v2 pins for previously prepared packages only.
+    need(set(envelope) == {'body', 'signature'} and type(envelope['body']) is dict)
+    verify_signature(envelope['body'], key, PRIVATE_CHANNEL if private else CHANNEL, envelope['signature'])
+    return schema(envelope['body'], stamp, private=private)
 
 
 def validate_asset(item, raw):
@@ -75,7 +84,7 @@ def validate_asset(item, raw):
 
 
 def download(name):
-    need(name in (*NAMES, ENVELOPE))
+    need(name in (*NAMES, ENVELOPE) or re.fullmatch(r'[a-f0-9]{64}\.deb', name))
     limit = 16384 if name == ENVELOPE else LIMIT
     url = BASE + name
     for _ in range(5):
