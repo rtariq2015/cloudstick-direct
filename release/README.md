@@ -1,10 +1,29 @@
 # CloudStick Direct build inventory
 
-**Local test set · 42.16 dev18 with dev18.1 update tools** — [SHA256SUMS](SHA256SUMS) identifies the five matching build outputs. There is no public dev18 installer, signed update or card image. Keep your current SD card. See the [setup guide](../docs/START-HERE.md) and [update guide](../docs/UPDATING.md).
+**Release candidate · Preview 42.16** — [SHA256SUMS](SHA256SUMS) lists the dev19 app pair, the original fresh base, Pi updater dev20.4 and CloudStick Link dev20.2. The separate synthetic successor used in the lab is excluded. No public installer or signed update has been released.
 
 [Release checklist](CHECKLIST.md) · [User instructions](../docs/START-HERE.md) · [Finding files](../docs/FILES.md)
 
+## What can I download?
+
+Start with the [14-page illustrated guide](../docs/CloudStick-Guide.pdf). The proposed download set contains the guide, the Debian-based Linux laptop app and a checksum list. The [checklist](CHECKLIST.md#candidate-files-for-review) separates these files from the Pi image and signed update still under review. None of the older release files installs this complete set.
+
+## First startup on a new card
+
+The local builder now creates a `first-boot/` directory alongside `packages/`. This directory is for assembling an unconfigured test image. Keep it off running systems. A user installing the resulting image has no separate Pi updater package to locate.
+
+1. Start with the clean Zero 2 W base. Retain its three pinned font and browser packages, first-start service and service registration. Use the verified card kit from the matching desktop package. Remove the superseded staged desktop file from the disposable image.
+2. Include the entire `first-boot/` tree at the root of the new image. Use root ownership, directory mode 0755 and file mode 0644. Check the desktop packages in `/opt/cloudstick-image` against `/usr/share/cloudstick-image.sha256` and the staged updater in `/usr/share/cloudstick-first-update` against `/usr/share/cloudstick-first-update.sha256`. The new publisher reference is **public only**. Check the publisher identity and recovery copy independently before release.
+3. First startup installs the desktop and registers the completion watcher. After choosing storage, let the Pi restart as directed. Confirm both the card setup service and the watcher are registered for this boot. Keep the updater staged until the card is ready. After setup finishes successfully, the watcher installs the updater and registers both recovery services. It checks the installed files and the running system before adding the public verification key. If the running system cannot verify newly registered services, the key stays staged for one check on the next normal boot. This avoids a global reload that can disrupt SSH tracking. A second failed check leaves setup blocked for inspection. A different key stops this step and stays in place. Scheduled installs remain off.
+4. Confirm both recovery services are enabled and the timer is disabled after a restart. Keep a fresh card’s original setup record. Never create an upgrade record to make an older release fit.
+
+[Fresh installation tests](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Preparation for release](CHECKLIST.md)
+
 ## Results on one existing Pi
+
+On 30 December 2026, the supervised **revision 9** installation kept the card in place and updated the dev18 apps to dev19. The laptop used Link dev20.2. The Pi used updater dev20.4. The drive was safely ejected and the cable stayed plugged in. The [backup and website check](../docs/KNOWN-ISSUES.md#revision-9-backup-and-website) used five files in five folders. Both download paths matched all five originals. The backup queue emptied and Guardian passed. This was a private update and did not test public signing or a fresh card.
+
+### Earlier test
 
 On 29 December 2026, the supervised dev18 update with both dev18.1 tools passed after safe eject with the data cable still attached. A separate Filen test matched five downloaded samples. After a supervised restart, the USB drive returned and five signed-in website downloads matched their originals. These were separate sample sets. The existing card was preserved. Fresh installation from a new public image remains unverified. [Dated evidence](../docs/PROJECT-STATUS.json).
 
@@ -42,7 +61,7 @@ Link checked both results without resending anything. The updater refused damage
 
 ## dev17 virtual installation tests
 
-**Historical test results.** The current checksum file covers the dev18 apps and dev18.1 tools.
+**Historical test results.** The [previous build inventory](https://github.com/rtariq2015/cloudstick-direct/blob/c9a51cffd60985041ace9c859f2bbefc3cac440f/release/SHA256SUMS) covers the dev18 apps and dev18.1 tools.
 
 **Tested on 29 December 2026.** The corrected build comes from `5a142467e5c2b5f975e7f76de659877f82985fa3`. The dev17 checksums are in that commit’s build inventory. The earlier test set also said dev17, but its fresh installer still expected a dev16 file. Setup stopped before preparing the card. The build and Setup now use the same filename and checksum. Three build checks rejected a wrong filename, the old checksum and damaged contents.
 
@@ -66,7 +85,7 @@ All eight findings from the dev16 audit have fixes in this source. The applicati
 
 | Area | What changed |
 | --- | --- |
-| Interrupted installation | **Check install** only clears the hold for a matching final record on the paired Pi. It never resends a file. |
+| Interrupted installation | **Check install** checks the exact file and revision. A verified pause requires **Review pause…** before file selection. An unknown result still blocks transfers. Neither button resends anything. |
 | Home recovery | If Home fails to start, keep a separate verified older version available for recovery. |
 | USB | Retry once after a busy scan lock, only before any restart and after fresh checks. |
 | Website and Guardian | Serve other requests during a download, limit simultaneous work and distinguish a busy site from a wrong sign-in response. |
@@ -102,15 +121,30 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 
 | Component | Build | Role |
 | --- | --- | --- |
-| Pi desktop and first setup | dev18, arm64 | Setup, Home, accounts and card workflow |
-| Installer helper | dev18, all | Setup, maintenance and service logic |
+| Pi desktop and first setup | dev19, arm64 | Setup, Home, accounts and card workflow |
+| Installer helper | dev19, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh14, all | Internal input for a new device |
-| Pi updater | dev18.1, arm64 | Signed update checks and recovery |
-| CloudStick Link | dev18.1, all | Linux laptop app with Install on Pi and the matching version check |
+| Pi updater | dev20.4, arm64 | Reusable signed update checks and recovery |
+| CloudStick Link | dev20.2, all | Linux laptop app with Install on Pi and signed plan support |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
 ## Which update fits?
+
+### Preparing the next update from dev18
+
+Two cards can show **dev18** and have different histories. The Pi verifies its original installation record. The [reusable reader](../device/cloudstick-os/automation/update_plan.py) checks the exact ordered packages in each approved plan. For the previous format it keeps the fixed dev18 to dev19 checks. See [how plans are assembled](../device/cloudstick-os/automation/PRIVATE-UPDATES.md#preparing-an-update-plan).
+
+| Starting card | What dev19 checks and preserves |
+| --- | --- |
+| Fresh dev18 | The fresh14 base, the installed dev18 apps and the original setup record. A card with no prior upgrade has no earlier transaction to restore. |
+| Updated to dev18 from dev16 on the 42.15 base | The original base identity and the existing confirmed upgrade record, including the earlier recovery files. |
+
+Use the exact dev18 helper and desktop from the [dev18 inventory](https://github.com/rtariq2015/cloudstick-direct/blob/c9a51cffd60985041ace9c859f2bbefc3cac440f/release/SHA256SUMS) as the recovery pair for dev19. Separately check the installed card files, USB monitor, website, Guardian and local configuration. Leave the original base in place. Keep the current signed dev16 recovery set intact.
+
+Before release, test each starting card with the intended update, interrupt a separate trial after the software changes, and verify that recovery restores its own prior files and settings. Restart and compare the drive, backup queue, access settings and service status. A matching signature alone does not demonstrate recovery.
+
+### Earlier tests
 
 **Dev18 was tested on a card originally set up with 42.15 and updated to the dev16 apps.** For a [private update with the USB cable connected](../docs/UPDATING.md#update-without-unplugging-usb), prepare both dev18.1 tools first. The original dev18 tools require physical disconnection. The signed file includes the two new Pi packages and their exact dev16 recovery copies. The updater takes just the website and Guardian programs from the bundled fresh14 installer. It preserves the existing setup and saves the old programs for recovery.
 

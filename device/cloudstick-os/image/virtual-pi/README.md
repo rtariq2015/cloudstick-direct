@@ -1,5 +1,59 @@
 # Virtual Pi installation checks
 
+## Recovery retries with dev20.4
+
+Run the [dev20.3 checks](#rollback-and-cleanup-with-dev203) with the dev20.4 Pi updater and unchanged Link dev20.2. Add the following steps before clearing each leftover recovery record. Use the installed updater code with a temporary state directory. Make file changes only in a disposable copy of its installation.
+
+1. Interrupt replacement just before the updater records that installation has started. In a separate run, interrupt cleanup just after restoring the previous history. Repeat both with an existing history and with no history. Save the recovery file's contents and file number.
+2. Change the history. Try cleanup and then retry the installation. Both must stop with the history and recovery file untouched. Restore the original history, then check changed permissions and modified files in the copy. A missing or different version and a fresh install must also stop.
+3. Restore the exact original files. Retry the upgrade. Confirm that it uses the same recovery file, including its file number. Finish cleanup and check that the history matches the original byte for byte.
+4. Run `python3 -B -m unittest test_updater_hooks` from `device/cloudstick-os/automation` on the laptop. Include unsafe recovery files and a retry during an active migration. Complete the signed update, rollback and reboot checks on both virtual cards.
+
+## Rollback and cleanup with dev20.3
+
+Run the [interrupted update tests](#interrupted-updates-with-dev202) with Pi updater dev20.3 and Link dev20.2. Start with one disposable fresh card and one upgraded card. Use separate temporary directories for the extra checks below. Keep both guests offline.
+
+1. Test a signed four-step file covering revisions 8 through 11. Simulate a rollback on step 8. Apply a different signed file that reaches revision 9. Select the original file again with low space and again with enough space. It must be declined both times. Verify that its only final result is still the rollback and that the journal and any existing low-space record did not change.
+2. Use a different signed file for steps 10 and 11. Pause it after 10, check its result, then explicitly resume. Confirm revision 12 with a further file. Check that every step ran once. Use synthetic packages for this sequence. Run the separate two-step package installations and reboot checks on each guest.
+3. In a temporary updater state directory, interrupt replacement after saving the original state but before recording the migration. Separately interrupt cleanup after restoring the original journal. Test both cases with no previous journal and with an existing one. Require the wrong version to leave recovery information intact. Retry cleanup twice with the matching version. Compare the original journal byte for byte and verify removal is permitted. On the host also check altered history and changed files.
+4. On the laptop, run the packaged Link checks with missing replies after each step. Verify the final result after both success and rollback. Confirm that checking a result alone never resends a file.
+
+## Interrupted updates with dev20.2
+
+Use the [two offline card histories](#reusable-tool-trials) and repeat the [earlier recovery checks](#recovery-and-result-checks-for-dev201). Use synthetic files and short-lived lab signatures. Never use a physical drive for these tests.
+
+1. On both cards, simulate 233 MiB free before a two-step private update. Expect the updater to refuse the plan before activation. Compare the original journal and installed versions. Ask for the same file and final revision through a separate result check. Require the low-space reply. Restore the real space reading before the next deliberate attempt.
+2. On the migrated card, let the simulated drive reappear after the first successful step. Require a pause at that revision. Confirm the saved result without retransmitting. Simulate another safe eject and approve the same file again. Require exactly one activation per step and a verified final result.
+3. On the fresh card, interrupt a service start after the first step. Keep the result unavailable until the packaged recovery service finishes. Require a partial result even if the next attempt finds the Pi busy. Complete the remaining step with a separate signed public plan. After reboot, check that the private file still shows its own partial result.
+4. In the packaged laptop tests, lose the first reply and use **Check install**. Verify that a paused update blocks transfers until **Review pause…**. Checking or reviewing alone must never install or send anything. Reject the wrong file, an invalid step or a missing record.
+
+## Recovery and result checks for dev20.1
+
+Use the [reusable test setup](#reusable-tool-trials) on disposable cards only. Run the following cases alongside the usual signed plan checks.
+
+Check free space inside the guest before the first update. A 64 GiB virtual card can still have a 5 GiB filesystem if the test profile skips first-boot expansion. Use a disposable copy with the normal first-boot expansion. Check both install locations for at least 256 MiB of usable space for a two-step plan. Keep the original guard in place. Compare the saved update record before and after preparing the copy.
+
+1. Before replacing the older Pi tool, use the new Link query with the migrated card's saved private result. Require the old read-only request and a full file and revision match. Reject the wrong file or revision. Simulate terminal consent inside the isolated guest.
+2. After installing the candidate, try normal package removal during a lock, a recovery hold, a trial, an updater replacement and an unfinished history write. Expect refusal before deletion. Compare the journal, recovery units, program bytes and package status after each case.
+3. On the fresh card, also try removing the updater after interrupting a real trial. Keep the actual hold in place. Require refusal before running the recovery services.
+4. On the migrated card, make the **first** step of a two-step private plan fail during activation. Ignore its immediate reply. Request the final plan revision and file digest. Require a recovery result, the original files and the actual restored step. Never report an intermediate success as complete. Submit two later approved test upgrades, reboot and repeat the first lookup.
+5. Once each guest is idle, remove and reinstall the same updater package. Compare the recovery records and check both startup services. Repeat the historical lookup on the migrated card. Run the separate package conflict test on copies of both starting cards.
+6. When Debian refuses to remove a busy updater, it may keep a removal or purge request. Before resetting the lab for the next case, check that Link can read the exact result while the program remains fully installed. Verify the request, files and journal are unchanged. Partial installations must stay unconfirmed.
+
+## Reusable tool trials
+
+Use two disposable ARM64 Zero 2 W profiles with networking disabled. Use only synthetic files and test keys. Compare a copy of each original card before making changes. These runs build on [both dev18 histories](#upgrade-and-rollback-from-both-dev18-histories).
+
+1. Start with a newly commissioned dev18 card and a second card upgraded from dev16 to dev18. Install the same candidate updater over dev18.1 on both. Compare the original journal bytes, including absence on the fresh card. Require recovery to be enabled and automatic updates to remain off.
+2. Extract Link once. Keep it and the installed Pi updater unchanged. Use the dev18 recovery pair, current dev19 app pair and a separate synthetic successor with a different version and visible footer. Stage only the six digest-named files and canonical plan in the virtual fixture's `data` directory. Check both steps, the updater digest, Link reader, install protocol, plan builder and sparse-drive reader through `verify_profile.py` and `verify_trial.py`. The lab successor is excluded from the distribution inventory.
+3. For each channel, use separate temporary publisher and approval credentials. Keep private keys only in the disposable lab. Give both readers independently verified test public keys. Assemble offers with [the plan builder](../../automation/plan_release.py). Feed public-format files from an offline fixture. Use the packaged Link reader, Pi receiver and local simulated authorization for private offers.
+4. On the fresh card, interrupt a direct test update after the new programs have run. Start packaged recovery and resume units. Require exact dev18 restoration and no repeat of that revision. Then provide one later two-step plan for dev18 → dev19 → test dev20 and check both transitions.
+5. On the upgraded card, verify a simulated USB connection is safe only after eject and the backup worker's capture. Install dev19. Make test dev20 fail at activation, verify restoration of dev19, and submit a higher revision. Reject changed bytes and replays. Check earlier results by full digest and revision after the latest result and again after reboot.
+6. Compare package contents, permissions, setup receipts, rollback records, website password challenge, Guardian timer, account settings, sample storage extents and partition layout. On the migrated card also check the synthetic pairing, pending backup records and prior recovery files. Restart each virtual Pi and require the final version without another installation.
+7. On independent copies of both starting cards, deliberately conflict with a file owned by a disposable test package during updater unpack. Require the old package, cleared temporary marker, original journal state and clean package database. Then install the real candidate tool and check recovery registration.
+
+Only the local lab is exercised. USB controller state and connected backup services use synthetic fixtures. The website and Guardian templates are unchanged in the synthetic successor. Real power loss, live updates and public downloads need separate evidence.
+
 Use these checks with the existing private, offline ARM test fixture. They require no laptop administrator access. Keep all test disks, launch scripts, serial output and simulated account data outside Git. Use only a verified new image and synthetic files. The helpers here do not boot a board, connect to a device or install packages.
 
 ## Before each boot
@@ -8,6 +62,33 @@ Use these checks with the existing private, offline ARM test fixture. They requi
 2. From the private lab directory, run `python3 -B "$LAB/verify_profile.py" profile "$guest"`, where LAB points here and guest names the fixture directory. Check both launch profiles and the selected script. The guard compares the decompressed kernel, the reviewed board descriptions, CPU, memory, disk and isolation flags. Reject a changed device tree until the property differences have been examined. The 96 MiB limit guards the unpacked test archive.
 3. Start only a powered-down copy. The guest runs `python3 -IB /p41/check_guest.py` from the test archive before assertions. It checks ARM64, the Zero 2 W model label, four online CPUs, usable memory, a 64 GiB virtual card and loopback-only networking.
 4. Prepare 16 GiB of storage once. Shut down and byte-compare the copies before testing different outcomes. Run the main cases one at a time.
+
+## Upgrade and rollback from both dev18 histories
+
+Use the [two starting records and exact recovery packages](../../../../release/README.md#preparing-the-next-update-from-dev18). Keep the two offline cards separate. An original setup record must come from the installer. Do not edit the version number or make up an earlier upgrade.
+
+**Check the lab first.** Run `python3 -B -m unittest test_profile test_trial` here. For these transitions, stage the chosen history in `p41/path-id` and the lab driver as `p41/transitions.py`. Use the tested `sparse` function in [verify_trial.py](verify_trial.py) for that driver. The existing profile check now runs a 15-second preflight before boot. It compares the staged updater with the build inventory, checks all four app packages and the Link readers, and rejects a different drive reader. The host parses the guest function without executing guest code. A temporary sample confirms changes beyond the first range are detected. The reader avoids pulling unused, preallocated space into memory.
+
+1. **Prepare both cards.** For the first, use the dev18 first-start overlay with the dev18.1 updater and complete the fresh installation below. For the second, start with dev16 on the 42.15 base. Complete the [dev18.1 Link procedure](#private-updates-with-usb-connected-in-dev181) through revision 7. Retain the previous upgrade record and its dev16 recovery files. Shut down each guest before taking a private snapshot.
+2. **Install the candidate updater.** Use the matching dev19 package on both idle cards. Check the existing upgrade record is unchanged on the older card and still absent on the fresh one. Check recovery services, the inactive automatic update timer, both app packages and the installed card files. Save the setup record, website settings, drive contents and service state for comparison.
+3. **Test recovery.** Use a temporary lab key and the same four packages in each channel. On the fresh card, serve the signed public-format files from a local test directory. On the older card use the Link reader, receiver and simulated consent with the USB cable attached and the drive safely ejected. Verify the replacement apps and website password prompt before stopping the trial. On the fresh card run the installed recovery and resume services. On the older card let Link report the automatic recovery.
+4. **Compare, retry and restart.** Require the exact dev18 software and setup record after rollback. Check that the failed revision cannot reinstall itself. Apply a higher signed revision on the same disk. Verify dev19, the saved dev18 recovery files and the original card history. Restart into the isolated check target, check the saved result again and compare the partition table, drive contents, website, Guardian and access settings. On the older card also check pairing, pending backups and the earlier recovery files.
+
+These checks simulate an interrupted update inside the guest. They do not test a power cut, GitHub delivery, live USB hardware, a real account or a physical Pi. Never publish a lab key or a lab update.
+
+## Fresh installation with the Pi updater
+
+Use the [fresh image inputs](../../../../release/README.md#first-startup-on-a-new-card) on a clean disposable card. Keep the original card admission checks enabled. Never add a record claiming a previous upgrade. Record the boot identity and compare the partition table between stages.
+
+1. **Start clean.** Verify the desktop, the staged updater, the public key digest and the registration of `pi-updater-setup.path`. Before preparing storage, require that the updater package, its state directory and `/etc/cloudstick-release.pub` are absent. Prepare the 16 GiB drive.
+2. **Complete setup.** The isolated lab target replaces the normal boot target. Start the registered path watcher with that target before card setup finishes. Do not start the updater setup service directly. Check that the marker, protected installation record and finalizer agree. Record the process ID of the running SSH service before setup. The watcher must finish successfully. If the newly registered services are still unknown to the running system, require the staged key and first attempt record, an absent installed key and a disabled timer. Leave the watcher enabled. Check that SSH is still active with that same process ID after the updater finishes. Check the package version and all installed files against `/usr/share/cloudstick-updater.sha256`. Verify both recovery services are enabled and the update timer is disabled and inactive.
+3. **Restart normally.** Require the same drive, Accounts access, fresh backup status and the local website. Card setup must not run again. If verification was pending, require automatic completion and removal of the staging directory. Otherwise the watcher must stay idle. Check the updater file identity and modification time to exclude reinstallation. Recheck the running service definitions, both recovery services, the timer and the installed files.
+4. **Verify offline.** After activation and again after any further restart, use the installed public reader, its installed verification key and a previously signed sample. Supply the lab reference time within the sample's validity period if the virtual clock is unset. Check all four asset digests. A changed revision must fail signature verification. The earlier dev16 upgrade is only a verification sample. Do not install it on fresh dev18.
+5. **Check which update fits.** Keep the same offline virtual card for every boot. With the dev18.1 tools, validate the signed dev16 to dev18 offer, then exercise the installed `device_update.apply_offer` under its lock. Use a test callback that fails if the reader requests a package. On a fresh dev18 card, expect `blocked` because no dev16 upgrade took place. Confirm the installed versions, setup record and drive identity are unchanged. There must be no transaction, installation hold or new revision folder.
+6. **Check the recovery inputs.** Compare the dev18 helper and desktop in the verified draft to the installed packages with `verify_packages` in comparison mode. Check the card tree and USB monitor with `companions.verify`. Check the website, Guardian, local origin and service definitions with `site_update.check_record` and `site_update.units`. Do not use the old dev16 programs as recovery copies for the next release.
+7. **Start normally a second time.** Check the boot ID changed. Require zero starts of the card finalizer and updater setup service. Compare the saved key, updater, desktop marker and update report by checksum and file identity. Require the same drive, fresh backup inventory, working local website, Accounts readiness and no failed CloudStick units. This tests persistence. A newer signed upgrade and its rollback need a separate test.
+
+For fast regressions run `python3 -IB tests/test_firstboot_updater.py`, `python3 -IB tests/test_fresh_card_layout.py` and `sh tools/dev/check.sh bats` at the project root. Check package and key failures, both retry limits and interrupted cleanup before testing another image.
 
 ## Test sequence
 

@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -ISB
-"""Debian upgrade checks. Enable boot recovery only for opted-in installations."""
+"""Debian upgrade and removal checks. Enable boot recovery only for opted-in installations."""
 import fcntl
 import hashlib
 import tempfile
@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import stat
 from pathlib import Path
 
 ROOT = Path('/var/lib/cloudstick-updater')
@@ -17,6 +18,7 @@ RECOVERY = ('cloudstick-update-recovery.service', 'cloudstick-update-resume.serv
 
 SYSTEM = Path('/')
 MIGRATION = 'updater-install'
+REMOVAL = 'updater-remove'
 IDLE = ('ready', 'confirmed', 'recovered')
 
 
@@ -109,18 +111,22 @@ def register():
         raise SystemExit('CloudStick recovery startup verification failed.')
 
 
-def check_idle():
+def check_idle(*, removing=False):
     # Both legacy and new workers read this journal under the same lock.
     # Unknown phases stop older releases before they can replace packages.
     path = ROOT / 'transaction.json'
-    if os.path.lexists(ROOT / 'hold'):
-        raise SystemExit('Complete CloudStick recovery before replacing the updater.')
+    if os.path.lexists(ROOT / 'hold') or (removing and os.path.lexists(ROOT / SNAPSHOT)):
+        raise SystemExit('Complete CloudStick recovery before changing the updater.')
     if not os.path.lexists(path):
         return None
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
         raise SystemExit('Invalid update journal.')
-    original = path.read_text(encoding='utf-8')
+    original = path.read_bytes().decode('utf-8')
     state = json.loads(original)
+    # A migration may be resumed by a replacement, never by uninstalling it.
+    # Even a committed result can need the boot worker to publish its history.
+    if removing and (state['phase'] == MIGRATION or 'pending_report' in state):
+        raise SystemExit('Finish the CloudStick update before removing the updater.')
     if state['phase'] == MIGRATION:
         previous = state['previous']
         if (state['digest'] != hashlib.sha256(json.dumps(previous).encode()).hexdigest()
@@ -128,7 +134,7 @@ def check_idle():
             raise SystemExit('Invalid saved update state.')
         return previous
     if state['phase'] not in IDLE:
-        raise SystemExit('Complete CloudStick recovery before replacing the updater.')
+        raise SystemExit('Complete CloudStick recovery before changing the updater.')
     return original
 
 
@@ -152,28 +158,183 @@ def replace_journal(text):
         os.close(fd)
 
 
-def transition(action):
+SNAPSHOT = 'updater-abort.json'
+VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4'))
+
+
+def installed_tree():
+    """Describe only the updater payload; never follow an unexpected symlink."""
+    app = SYSTEM / 'usr/lib/cloudstick-updater'
+    paths = [app, SYSTEM / 'usr/share/applications/cloudstick-review-update.desktop']
+    paths.extend(SYSTEM / 'usr/lib/systemd/system' / unit
+                 for unit in (WORKER, TIMER, *RECOVERY))
+    if app.is_symlink() or not app.is_dir():
+        raise SystemExit('Cannot verify the previous updater payload.')
+    paths.extend(app.rglob('*'))
+    result = {}
+    for path in sorted(paths):
+        if not os.path.lexists(path):
+            result[str(path.relative_to(SYSTEM))] = None
+            continue
+        info = path.lstat()
+        if (info.st_uid != os.getuid() or info.st_mode & 0o022
+                or not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode))):
+            raise SystemExit('Unsafe previous updater payload.')
+        record = [stat.S_IMODE(info.st_mode), info.st_uid, info.st_gid,
+                  'directory' if path.is_dir() else 'file']
+        if path.is_file():
+            record.extend([info.st_size, hashlib.sha256(path.read_bytes()).hexdigest()])
+        result[str(path.relative_to(SYSTEM))] = record
+    return result
+
+
+def verify_snapshot(previous, version):
+    path = ROOT / SNAPSHOT
+    info = path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+            or info.st_nlink != 1 or info.st_mode & 0o077 or info.st_size > 1048576):
+        raise SystemExit('Unsafe updater recovery snapshot.')
+    saved = json.loads(path.read_text())
+    if version not in VERSIONS or saved != {
+            'version': version, 'previous': previous, 'tree': installed_tree()}:
+        raise SystemExit('Previous updater was not restored exactly; retain recovery state.')
+
+
+def save_snapshot(previous, version):
+    if version not in VERSIONS:
+        raise SystemExit('Unrecognized previous updater version; preserve recovery state.')
+    data = json.dumps(dict(version=version, previous=previous, tree=installed_tree()))
+    with tempfile.NamedTemporaryFile(dir=ROOT, delete=False) as stream:
+        temp = Path(stream.name)
+        stream.write(data.encode())
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temp, ROOT / SNAPSHOT)
+    sync_state()
+
+
+def sync_state():
+    fd = os.open(ROOT, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def removal_fence(active):
+    """Block both workers between prerm and postrm without rewriting the journal."""
+    path = ROOT / REMOVAL
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        if not active:
+            return
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'wb') as stream:
+            os.fsync(stream.fileno())
+    else:
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                or info.st_nlink != 1 or info.st_size or info.st_mode & 0o077):
+            raise SystemExit('Check the CloudStick removal marker.')
+        if not active:
+            path.unlink()
+    sync_state()
+
+
+def abort_upgrade(version):
+    # dpkg invokes the NEW postrm after restoring the OLD payload. In particular
+    # dev18.1's old postinst ignores abort-upgrade, so this script is standalone.
+    previous = check_idle()
+    journal = ROOT / 'transaction.json'
+    migrating = journal.exists() and json.loads(journal.read_bytes())['phase'] == MIGRATION
+    path = ROOT / SNAPSHOT
+    # A stop on either side of the migration can leave only the snapshot.
+    # Verify the same original history and payload before clearing it.
+    if not migrating and not os.path.lexists(path):
+        return
+    verify_snapshot(previous, version)
+    if migrating:
+        replace_journal(previous)
+    else:
+        # The interrupted restore may have renamed the journal but not synced it.
+        sync_state()
+    path.unlink()
+    sync_state()
+
+
+def transition(action, version=None):
+    if action in ('remove', 'removed', 'purge', 'abort-remove'):
+        if action != 'abort-remove':
+            check_idle(removing=True)
+        removal_fence(action == 'remove')
+        return
+    if action == 'abort-upgrade':
+        abort_upgrade(version)
+        removal_fence(False)
+        return
     previous = check_idle()
     if action == 'configure':
         register()
         replace_journal(previous)
+        (ROOT / SNAPSHOT).unlink(missing_ok=True)
+        sync_state()
+        removal_fence(False)
     else:
         check_layout((WORKER, *RECOVERY), installed=False)
+        journal = ROOT / 'transaction.json'
+        migrating = journal.exists() and json.loads(journal.read_text())['phase'] == MIGRATION
+        if not migrating:
+            # A stop before migration or after restore can leave the original
+            # record behind. Never take a new baseline over a failed recovery.
+            if os.path.lexists(ROOT / SNAPSHOT):
+                if action != 'upgrade':
+                    raise SystemExit('Complete CloudStick recovery before installing the updater.')
+                verify_snapshot(previous, version)
+                sync_state()
+            elif action == 'upgrade' and version is not None:
+                save_snapshot(previous, version)
         replace_journal(json.dumps(dict(phase=MIGRATION, previous=previous,
                                        digest=hashlib.sha256(json.dumps(previous).encode()).hexdigest())))
 
 
-def main(action):
-    if action not in ('upgrade', 'install', 'configure'):
-        return
+def check_root():
     ROOT.mkdir(mode=0o700, exist_ok=True)
     info = ROOT.lstat()
     if info.st_uid or info.st_mode & 0o077 or ROOT.is_symlink() or not ROOT.is_dir():
         raise SystemExit('Check CloudStick state directory ownership and permissions.')
+
+
+# The same action can appear in several scripts. Only the new preinst may
+# start migration. In particular, old prerm/postrm upgrade must leave it alone.
+CALLBACKS = {
+    ('preinst', 'install'): 'install',
+    ('preinst', 'upgrade'): 'upgrade',
+    ('postinst', 'configure'): 'configure',
+    ('postrm', 'abort-upgrade'): 'abort-upgrade',
+    ('prerm', 'remove'): 'remove',
+    ('postinst', 'abort-remove'): 'abort-remove',
+    ('postrm', 'remove'): 'removed',
+    ('postrm', 'purge'): 'purge',
+}
+
+
+def main(script, action, version=None):
+    task = CALLBACKS.get((script, action))
+    if task is None:
+        return
+    # dpkg calls abort-remove even on refusal. Do not turn a busy worker
+    # into a half-configured package by contending for the same lock again.
+    if task == 'abort-remove' and not os.path.lexists(ROOT / REMOVAL):
+        return
+    check_root()
     with (ROOT / 'lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        transition(action)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('CloudStick updater is busy. Wait for it to finish.') from None
+        transition(task, version)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    script = os.environ.get('DPKG_MAINTSCRIPT_NAME') or Path(sys.argv[0]).name.rsplit('.', 1)[-1]
+    main(script, sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

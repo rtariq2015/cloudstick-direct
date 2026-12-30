@@ -10,8 +10,8 @@ from pathlib import Path
 KIT = Path("/usr/share/cloudstick-card")
 PRODUCT = KIT / "product"
 # The image builder uses these same pins before packaging this script.
-HELPER_FILE = "cloudstick-installer_0.7.1~rc42.16~dev18_all.deb"
-HELPER_SHA256 = "12472df2e28537293a967676aa9ee64064a3c6516b0a20b20f7e0585d3bf433b"
+HELPER_FILE = "cloudstick-installer_0.7.1~rc42.16~dev19_all.deb"
+HELPER_SHA256 = "4481c679fdc7314e9c5d09e4b822a594a67a40009593f44a09a7c67d3a729950"
 
 
 def matches_helper(manifest):

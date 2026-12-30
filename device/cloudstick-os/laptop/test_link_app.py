@@ -2,6 +2,7 @@
 import io
 import json
 import runpy
+import shlex
 import sys
 import tempfile
 import tkinter as tk
@@ -1083,6 +1084,111 @@ class Companion(unittest.TestCase):
         session.install.assert_called_once()
         session.transfer.assert_called_once()
 
+    def selected_check(self, command, status, code=0):
+        # Run the exact isolated selector with a synthetic package database.
+        # Only Debian's version comparison runs. Intercept exec before sudo.
+        args = shlex.split(command)
+        self.assertEqual(args[:3], ['/usr/bin/python3', '-ISB', '-c'])
+        selector = self.target.with_name('selector.py')
+        selector.write_text(args[3])
+        subprocess = start.delivery.install_session.subprocess
+        compare = subprocess.run
+
+        def query(argv, **kwargs):
+            self.assertEqual(kwargs['stdin'], subprocess.DEVNULL)
+            if argv[:2] == ['/usr/bin/dpkg', '--compare-versions']:
+                self.assertEqual(argv[3:], ['ge', '0.7.1~rc42.16~dev20'])
+                return compare(argv, **kwargs)
+            self.assertEqual(argv, ['/usr/bin/dpkg-query', '-W', '-f=${Status} ${Version}', 'cloudstick-updater'])
+            return subprocess.CompletedProcess(argv, code, stdout=status)
+
+        with (patch.object(sys, 'argv', [str(selector), *args[4:]]),
+              patch.object(subprocess, 'run', side_effect=query), patch('os.execv') as execute):
+            try:
+                runpy.run_path(str(selector))
+            except SystemExit as exc:
+                self.assertEqual(exc.code, 2)
+                execute.assert_not_called()
+                return None
+            execute.assert_called_once()
+            self.assertEqual(execute.call_args.args[0], '/usr/bin/sudo')
+            return execute.call_args.args[1]
+
+    def test_check_selects_only_installed_result_readers(self):
+        protocol = start.delivery.protocol
+        digest = 'a' * 64
+        command = protocol.check_command(digest, 17)
+        legacy = shlex.split(protocol.CHECK)
+        prefix = b'install ok installed 0.7.1~rc42.16~dev'
+        for version in (b'18.1', b'19'):
+            self.assertEqual(self.selected_check(command, prefix + version), legacy)
+        for version in (b'20', b'20.1', b'100'):
+            self.assertEqual(self.selected_check(command, prefix + version), [*legacy[:-1], digest, '17'])
+        for status in (b'', b'bad', b'install ok unpacked 0.7.1~rc42.16~dev19', prefix + b'18',
+                       prefix + b'19 extra', prefix + b'20\n' + prefix + b'19', prefix + b'20;false'):
+            self.assertIsNone(self.selected_check(command, status))
+        self.assertIsNone(self.selected_check(command, prefix + b'19', code=1))
+        for identity, revision in ((digest[:16], 17), (digest + ';', 17), (digest, True),
+                                   (digest, '17'), (digest, 0), (digest, 2**53)):
+            with self.assertRaises(ValueError):
+                protocol.check_command(identity, revision)
+
+    def test_refused_removal_still_allows_an_installed_reader_to_check(self):
+        protocol = start.delivery.protocol
+        digest = 'c' * 64
+        command = protocol.check_command(digest, 9)
+        legacy = shlex.split(protocol.CHECK)
+        for selection in (b'hold', b'deinstall', b'purge'):
+            prefix = selection + b' ok installed 0.7.1~rc42.16~dev'
+            self.assertEqual(self.selected_check(command, prefix + b'18.1'), legacy)
+            self.assertEqual(self.selected_check(command, prefix + b'20.1'), [*legacy[:-1], digest, '9'])
+            for package_state in (b'ok config-files', b'ok not-installed', b'ok half-installed', b'reinstreq installed'):
+                status = selection + b' ' + package_state + b' 0.7.1~rc42.16~dev20.1'
+                self.assertIsNone(self.selected_check(command, status))
+
+    def test_legacy_check_reconciles_only_exact_receipt_without_redelivery(self):
+        (_, revision, digest), _, terminal, session = self.supervised_case()
+        path = self.target.with_name('last-delivery.json')
+        saved = {
+            'pairing': list(start.link.revision(self.target)),
+            'id': digest[:16],
+            'received': True,
+            'digest': digest,
+            'revision': revision,
+            'install': 'unconfirmed',
+        }
+        manager = start.delivery.install_session
+        session.check.side_effect = lambda: manager.administer('ctl', self.profile['ip'], digest, revision)
+        for identity, number, tag, code in (
+            (digest, 17, 'confirmed', 0),
+            (digest, 17, 'recovered', 0),
+            (digest, 18, 'confirmed', 0),
+            (digest[:16] + 'a' * 48, 17, 'recovered', 0),
+            (digest, 17, 'confirmed', 1),
+            (digest, 17, 'current', 0),
+        ):
+            start.link.save(path, saved)
+            terminal.reset_mock()
+            with patch.object(manager.subprocess, 'Popen') as popen:
+                proc = popen.return_value.__enter__.return_value
+                proc.wait.return_value = code
+                proc.stdout = io.BytesIO(f'CLOUDSTICK CHECK {identity} {number} {tag}\r\n'.encode())
+                ok, _ = start.delivery.reconcile(self.target, self.profile, saved)
+            popen.assert_called_once()
+            terminal.assert_called_once()
+            session.check.assert_called_once()
+            session.transfer.assert_not_called()
+            session.install.assert_not_called()
+            args = self.selected_check(
+                popen.call_args.args[0][-1], b'install ok installed 0.7.1~rc42.16~dev18.1'
+            )
+            self.assertEqual(args, shlex.split(start.delivery.protocol.CHECK))
+            matches = (
+                identity == digest and number == revision and tag in ('confirmed', 'recovered') and code == 0
+            )
+            self.assertEqual(ok, matches)
+            self.assertEqual(start.link.read(path), dict(saved, install=tag) if matches else saved)
+
     def test_check_protocol_requires_full_digest_revision_and_final_result(self):
         session = start.delivery.install_session
         digest = 'a'*64
@@ -1095,7 +1201,7 @@ class Companion(unittest.TestCase):
                 proc.stdout = io.BytesIO(f'CLOUDSTICK CHECK {identity} {tag}\r\n'.encode())
                 expected = tag if identity == digest + ' 17' and tag != 'current' else 'unconfirmed'
                 self.assertEqual(session.administer('ctl', self.profile['ip'], digest, 17), expected)
-                self.assertTrue(popen.call_args.args[0][-1].endswith('private_install.py --check result'))
+                self.assertEqual(popen.call_args.args[0][-1], session.protocol.check_command(digest, 17))
             proc.stdout = io.BytesIO(f'CLOUDSTICK CHECK {digest} 17 recovered\r\n'.encode())
             proc.wait.return_value = 1
             self.assertEqual(session.administer('ctl', self.profile['ip'], digest, 17), 'unconfirmed')
@@ -1112,8 +1218,8 @@ class Companion(unittest.TestCase):
               patch.object(start.link, 'background') as worker):
             view.install_update.invoke()
             self.assertEqual(confirm.call_args.kwargs['default'], 'no')
-            for item in ('42.16 dev18, revision 17', self.profile['ip'], selected[2][:16], 'SSH',
-                         'safely eject', 'Wait for backups', 'Keep power connected', 'Pi updater dev18.1',
+            for item in ('42.16 dev19, revision 17', self.profile['ip'], selected[2][:16], 'SSH',
+                         'safely eject', 'Wait for backups', 'Keep power connected', 'Pi updater dev19',
                          'older or unknown, choose No', 'may reappear after the update or rollback'):
                 self.assertIn(item, confirm.call_args.args[1])
             worker.assert_not_called()
@@ -1299,12 +1405,106 @@ class Companion(unittest.TestCase):
         self.assertIn('Recovery', start.delivery.install_hold(self.target))
         messages = start.delivery.protocol.RESULTS
         self.assertIn('Safely eject', messages['waiting'])
-        self.assertIn('Pi updater dev18.1', messages['waiting'])
+        self.assertIn('Pi updater dev19', messages['waiting'])
         for tag in ('confirmed', 'recovered'):
             self.assertIn('may reappear', messages[tag])
         for tag in ('recovery-required', 'unconfirmed'):
             self.assertIn('Keep power connected', messages[tag])
             self.assertNotIn('unplug', messages[tag])
+
+    def test_low_space_direct_or_checked_never_installs_automatically(self):
+        selected, _, _, session = self.supervised_case()
+        session.install.side_effect = ['low-space', ConnectionError(), 'confirmed']
+        ok, text = self.run_install(selected)
+        self.assertFalse(ok)
+        self.assertIn('did not start', text)
+        self.assertFalse(start.delivery.install_hold(self.target))
+        self.assertFalse(self.run_install(selected)[0])
+        path = self.target.with_name('last-delivery.json')
+        saved = start.link.read(path)
+        self.assertEqual(saved['install'], 'unconfirmed')
+        session.check.return_value = 'low-space'
+        found, text = start.delivery.reconcile(self.target, self.profile, saved)
+        self.assertTrue(found)
+        self.assertIn('Free space', text)
+        self.assertFalse(start.delivery.install_hold(self.target))
+        self.assertEqual(session.install.call_count, 2)
+        self.assertEqual(session.transfer.call_count, 2)
+        self.assertTrue(self.run_install(selected)[0])
+        self.assertEqual(session.install.call_count, 3)
+
+    def test_partial_install_requires_explicit_review_before_another_transfer(self):
+        selected, _, terminal, session = self.supervised_case()
+        session.install.return_value = 'partial-12'
+        ok, text = self.run_install(selected)
+        self.assertFalse(ok)
+        self.assertIn('revision 12', text)
+        path = self.target.with_name('last-delivery.json')
+        saved = start.link.read(path)
+        self.assertEqual(saved['digest'], selected[2])
+        self.assertEqual(start.delivery.install_hold(self.target), start.delivery.REVIEW_PAUSE)
+        self.assertFalse(start.delivery.send(self.target, self.profile, selected)[0])
+        self.assertFalse(self.run_install(selected)[0])
+        self.assertEqual(start.link.read(path), saved)
+        view = self.view()
+        view.checked(self.read())
+        self.assertTrue(view.pick_update.instate(['disabled']))
+        self.assertIn('Review pause', view.review_transfer['text'])
+        with patch.object(start.messagebox, 'askyesno', return_value=False) as consent:
+            view.review_transfer.invoke()
+            self.assertIn('revision 12', consent.call_args.args[1])
+            self.assertEqual(consent.call_args.kwargs['default'], 'no')
+            self.assertEqual(start.link.read(path), saved)
+            consent.return_value = True
+            view.review_transfer.invoke()
+        self.assertFalse(view.pick_update.instate(['disabled']))
+        self.assertEqual(start.link.read(path), dict(saved, pause_reviewed=True))
+        self.assertIsNone(view.selected_update)
+        terminal.assert_called_once()
+        session.install.assert_called_once()
+        session.transfer.assert_called_once()
+
+    def test_lost_partial_reply_only_resolves_exact_progress_and_checks_pin_on_review(self):
+        selected, hosts, _, session = self.supervised_case()
+        session.install.side_effect = ConnectionError
+        self.assertFalse(self.run_install(selected)[0])
+        path = self.target.with_name('last-delivery.json')
+        saved = start.link.read(path)
+        for tag in ('partial-0', 'partial-017', 'partial-17', 'partial-18', 'partial-1\n'):
+            session.check.return_value = tag
+            self.assertFalse(start.delivery.reconcile(self.target, self.profile, saved)[0])
+            self.assertEqual(start.link.read(path), saved)
+        session.check.return_value = 'partial-13'
+        found, text = start.delivery.reconcile(self.target, self.profile, saved)
+        self.assertTrue(found)
+        self.assertIn('revision 13', text)
+        paused = start.link.read(path)
+        self.assertEqual(paused['install'], 'partial-13')
+        self.assertEqual(start.delivery.install_hold(self.target), start.delivery.REVIEW_PAUSE)
+        with self.assertRaises(ValueError):
+            start.delivery.acknowledge_pause(self.target, self.profile, saved)
+        hosts.return_value = hosts.return_value.replace(b'A'*68, b'B'*68)
+        with self.assertRaises(ValueError):
+            start.delivery.acknowledge_pause(self.target, self.profile, paused)
+        self.assertEqual(start.link.read(path), paused)
+        session.install.assert_called_once()
+        session.transfer.assert_called_once()
+
+    def test_partial_protocol_requires_exact_revision_and_never_signals_completion(self):
+        proto = start.delivery.protocol
+        digest = 'a'*64
+        for tag in ('low-space', 'partial-8'):
+            self.assertNotIn(tag, proto.SUCCESS)
+            line = f'CLOUDSTICK {digest} {tag}'.encode()
+            self.assertEqual(proto.result(line, 1, digest), tag)
+            self.assertEqual(proto.result(line, 0, digest), 'unconfirmed')
+            line = f'CLOUDSTICK CHECK {digest} 9 {tag}'.encode()
+            self.assertEqual(proto.result(line, 0, digest, 9), tag)
+            self.assertEqual(proto.result(line, 0, digest, 10), 'unconfirmed')
+            self.assertEqual(proto.result(line, 0, 'b'*64, 9), 'unconfirmed')
+        for tag in ('partial-9', 'partial-00', 'partial-' + '9'*18, 'partial-8 extra', 'partial-8\n'):
+            line = f'CLOUDSTICK CHECK {digest} 9 {tag}'.encode()
+            self.assertEqual(proto.result(line, 0, digest, 9), 'unconfirmed')
 
     def test_install_session_uses_one_pinned_connection_without_reconnect(self):
         session = start.delivery.install_session

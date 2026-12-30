@@ -7,6 +7,8 @@ import stat
 import tempfile
 from pathlib import Path
 
+import private_bundle
+
 import release
 from release import need
 
@@ -15,13 +17,15 @@ PAYLOAD = Path('/usr/share/cloudstick-first-setup/upgrade-card')
 MONITOR = Path('/usr/local/lib/cloudstick-usb/usb_watch.py')
 UNIT = Path('/etc/systemd/system/cloudstick-usb-watch.service')
 WATCH = Path('product/usb-recovery/usb_watch.py')
-OLD = '0.7.1~rc42.16~dev16'
-NEW = '0.7.1~rc42.16~dev18'
+OLD = private_bundle.PACKAGES['old-helper.deb'][0]
+NEW = private_bundle.PACKAGES['new-helper.deb'][0]
 CORE = 'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca'
-# Exact bridge inventories, including the helper, original core, card scripts
-# and installed modes. Requalify for each new card format.
-KITS = {OLD: '92f9fbce02e58b1f3c16ed7ff8fa2ccda013da4644faeb47043a74b4eb310cbb', NEW: 'f427c2991598cf19189e17ec0d764cc96698e4a015d4ba3c4c13888d101c1eab'}
-WATCHES = {OLD: '184d794e8cbffeb5c259ea1e7689dc311829e41fe3ae92283fd7bf0b4ba3b253', NEW: '54ec03b9c7a0f6511a20ea5716865f559f92d50ed8b1c3dd0aeac86d7324cfad'}
+# Both dev18 histories have the same live kit. Only the original 42.15
+# installation has the dev16 rollback slot and confirmed migration.
+DEV16_KIT = '92f9fbce02e58b1f3c16ed7ff8fa2ccda013da4644faeb47043a74b4eb310cbb'
+KITS = {OLD: 'f427c2991598cf19189e17ec0d764cc96698e4a015d4ba3c4c13888d101c1eab',
+        NEW: '7984da1cae7dc09edb14e857abcfdbe598a81a907d511a754c30f2a6b95538ba'}
+WATCHES = dict.fromkeys(KITS, '54ec03b9c7a0f6511a20ea5716865f559f92d50ed8b1c3dd0aeac86d7324cfad')
 UNIT_DIGEST = '864ad4ca59a82a8b35488b1e0dab2b4a4ca1c38004ce2f3184f1d251d400661f'
 
 
@@ -78,24 +82,50 @@ def watch_digest(api):
     return release.digest(raw)
 
 
-def verify(api, version):
+def pins(state):
+    """Keep historical pins scoped to legacy transactions."""
+    if 'transition' in state:
+        step = state['transition']
+        return step['before'], step['after']
+    return ({'kit': KITS[OLD], 'watch': WATCHES[OLD]},
+            {'kit': KITS[NEW], 'watch': WATCHES[NEW]})
+
+
+def version(state, upgraded):
+    name = 'new-helper.deb' if upgraded else 'old-helper.deb'
+    if 'transition' in state:
+        return state['files'][name]['version']
+    return NEW if upgraded else OLD
+
+
+def expected_kit(state):
+    before, after = pins(state)
+    return {'before': before['kit'], 'after': after['kit']}
+
+
+def verify(api, version, *, pin=None):
     api.trusted(CARD.parent)
-    need(inventory(CARD) == KITS[version])
-    need(watch_digest(api) == WATCHES[version])
+    need(inventory(CARD) == (pin['kit'] if pin else KITS[version]))
+    need(watch_digest(api) == (pin['watch'] if pin else WATCHES[version]))
     need(api.raw(api.HELPER / 'usb-recovery/usb_watch.py') == api.raw(MONITOR))
 
 
+def verify_side(api, state, upgraded):
+    if 'transition' not in state:
+        return verify(api, version(state, upgraded))
+    return verify(api, version(state, upgraded), pin=pins(state)[int(upgraded)])
+
+
 def prepare(api, state, core):
-    files = state['files']
-    need(core == CORE and files['old-helper.deb']['version'] == OLD)
-    need(files['new-helper.deb']['version'] == NEW)
-    need(files['old-desktop.deb']['version'] == '0.7.0~rc42.16~dev16')
-    need(files['new-desktop.deb']['version'] == '0.7.0~rc42.16~dev18')
-    verify(api, OLD)
+    if 'transition' not in state:
+        private_bundle.check_packages(state['files'])
+    need(core in (CORE, api.site.CORE_HASH))
+    api.save_origin(state, core)
+    verify_side(api, state, False)
     need(api.system('show', UNIT.name, '-p', 'FragmentPath', '--value') == str(UNIT))
     need(not api.system('show', UNIT.name, '-p', 'DropInPaths', '--value'))
     need(api.phase(UNIT.name) in ('active', 'inactive'))
-    state['kit'] = {'before': KITS[OLD], 'after': KITS[NEW]}
+    state['kit'] = expected_kit(state)
     need(not os.path.lexists(slot(state)))
 
 
@@ -105,35 +135,35 @@ def slot(state):
 
 def switch(api, state, *, restore):
     """Recover from either side of the exchange or monitor replacement."""
-    need(state['kit'] == {'before': KITS[OLD], 'after': KITS[NEW]})
+    need(state['kit'] == expected_kit(state))
     api.excluded()
     api.trusted(CARD.parent)
     backup = slot(state)
-    goal = OLD if restore else NEW
-    other = NEW if restore else OLD
+    before, after = pins(state)
+    goal, other = (before, after) if restore else (after, before)
     live = inventory(CARD)
     current = watch_digest(api)
-    need(live in KITS.values() and current in WATCHES.values())
+    need(live in (before['kit'], after['kit']) and current in (before['watch'], after['watch']))
     if not restore:
-        need(live == KITS[OLD] and current == WATCHES[OLD])
+        need(live == before['kit'] and current == before['watch'])
         api.trusted(PAYLOAD.parent)
-        need(inventory(PAYLOAD) == KITS[NEW])
+        need(inventory(PAYLOAD) == after['kit'])
         with tempfile.TemporaryDirectory(dir=CARD.parent) as scratch:
             staged = Path(scratch) / 'kit'
             shutil.copytree(PAYLOAD, staged, symlinks=True)
-            need(inventory(staged, flush=True) == KITS[NEW])
+            need(inventory(staged, flush=True) == after['kit'])
             need(not os.path.lexists(backup))
             staged.rename(backup)
             sync(CARD.parent)
-    if live != KITS[goal]:
-        need(inventory(backup) == KITS[goal])
+    if live != goal['kit']:
+        need(inventory(backup) == goal['kit'])
         api.excluded()
         exchange(CARD, backup)
-        need(inventory(backup) == KITS[other])
-    if current != WATCHES[goal]:
+        need(inventory(backup) == other['kit'])
+    if current != goal['watch']:
         payload = api.raw(CARD / WATCH)
-        need(release.digest(payload) == WATCHES[goal])
+        need(release.digest(payload) == goal['watch'])
         api.excluded()
         need(watch_digest(api) == current)
         api.atomic(MONITOR, payload, 0o644)
-    verify(api, goal)
+    verify_side(api, state, not restore)

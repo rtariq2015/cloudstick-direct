@@ -1,5 +1,196 @@
 # Known issues and evidence gaps
 
+## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
+
+The local card image passed static checks only. First boot stages the publisher reference. Public updates still require a separate trusted approval key, verified key backups, both signatures and tests of online delivery and recovery. No public Pi installer or update is ready. The first static inspection flagged an existing home folder. The original operating system templates matched, the system account directory was empty and both boot configuration files matched the distribution. These limited checks do not qualify an image for public use.
+
+A read-only reviewer queried the checksum wording. The updated table names both downloads. A second read confirmed the Link hash and download names but counted six build entries. Direct file enumeration and checksum verification established exactly five build packages and two downloads. The review covered text and the staged diff. Package and PDF checks were separate. At the source commit, CodeRabbit skipped the draft. No GitHub Actions, GitHub reviewer approval or new Pullfrog review was recorded.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Source `7927cf60523de867d547bd8ec377336149f9fa7e` · [Build details](../release/README.md)
+
+## Revision 9 backup and website
+
+**2026-12-30T12:27:18Z · All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared.** Five files in five folders totaled 65,755 bytes, including two identically named files with different contents. The laptop verified the writes and safely ejected the drive with the cable connected. Automatic verification took about 670 seconds from the source check. Both download paths matched the expected size and SHA-256 digest for every file. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized.
+
+An independent offline check matched the shared subfolder paths used by the backup worker, queue and Filen reader. The local rehearsal refused duplicate writes, wrong or damaged file data and seven unsafe queue conditions. No new application code, PR, GitHub Actions, CodeRabbit or Pullfrog review. One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.
+
+## Revision 9 installation
+
+**2026-12-30T11:57:43Z · Private revision 9 installed in place. The drive returned, the backup queue was empty and Link showed Guardian passed after the first check caught a status refresh in progress.** Rechecked the signed private application update and four matching packages for the tools and recovery. Verified Link dev20.2 against all 48 installed files. Confirmed Pi updater dev20.4 and both dev19 applications. The service snapshot caught a running status collection. Two seconds later, the history recorded a passing Guardian result that Link displayed. Both administrator changes, private verification keys and two supervised connections were approved. Both connections are closed. The laptop confirmation applied only to this file.
+
+An independent static check identified a recovery gap in the local installation procedure for an interrupted package configuration. The revised procedure checks the original journal and snapshot before restoring. An isolated rehearsal accepted the expected recovery states and refused eight unsafe cases. The [earlier independent review](KNOWN-ISSUES.md#dev204-independent-review) did not review this follow-up. No new GitHub Actions, CodeRabbit or Pullfrog result applies. No formatting, reboot, new signing, cloud backup test, public route change or publication. A service check cannot verify a new cloud upload or public download.
+
+## Revision 9 device readiness
+
+**2026-12-30T11:37:25Z · The existing dev18 installation passed the readiness check. Link dev20.2, Pi updater dev20.4 and both verification keys still need setup.** The paired Pi reported running services and a passing Guardian result. The separate read-only check matched 592 package files and hooks across three packages. It verified the previous recovery copies, boot recovery services, clock and free space. The drive was ejected and backup was idle at the time of the check. The installed laptop app matched all 47 files in its earlier package. The signed test file and recovery tools still matched their checked copies. Installing the new tools and setting up both verification roles are separate steps.
+
+The first static check did not inspect the imported functions. The follow-up covered the called functions and found no write or cloud operation. This local check is separate from the earlier [dev20.4 review](KNOWN-ISSUES.md#dev204-independent-review). No new GitHub Actions, CodeRabbit or Pullfrog result applies. No installation, formatting, restart, upload, change to trust or access to personal files. No release or hardware acceptance.
+
+## Dev20.4 private preparation
+
+**2026-12-30T11:26:43Z · The private file and recovery copies passed offline checks. Device readiness remains unverified.** The checked plan moves dev18 apps to dev19 in one step. The four app packages include both originals for recovery. The separate tools are Pi updater dev20.4 and Link dev20.2. The saved earlier tools are dev18.1. No card image is needed.
+
+An independent read-only check matched the complete step against the earlier virtual test and all eight packages against the [current inventory](../release/SHA256SUMS) and the [earlier inventory](https://github.com/rtariq2015/cloudstick-direct/blob/c9a51cffd60985041ace9c859f2bbefc3cac440f/release/SHA256SUMS). Both packaged readers checked the plan and four assets. Each refused seven invalid inputs covering dates, channel and shortened packages. Both packaged readers verified the private file and rejected 12 invalid signed-file cases each. The separate inventory signature and five file hashes passed. Two temporary keys were used under a one-time single-laptop exception. This trial does not qualify production key custody.
+
+The physical Pi still needs a separate check of its identity, starting files, revision history, available space, idle drive, backups and recovery services. Neither device received new software or verification keys. No formatting or publication. See the [physical test gates](../release/CHECKLIST.md#private-in-place-test). The local work is based on c9a51cffd609 with the [reviewed changes](#dev204-independent-review). There is no new PR, Actions, CodeRabbit or Pullfrog result for these changes.
+
+## Dev20.4 independent review
+
+**2026-12-30T11:07:56Z · No confirmed blocker in the inspected updater or Link flows.** Two separate reviewers inspected the same local [five-package build](../release/SHA256SUMS). The reviewed files have snapshot ID `b74cd3291328` and package inventory ID `7baee4294b2f`. The identifiers are shortened SHA-256 values.
+
+- **Recovery.** The reviewer confirmed the [R203-1 fix](#dev204-recovery-retries). A retry now [checks the old record](../device/cloudstick-os/automation/updater_hooks.py#L283) before it continues. Active installation can still finish after unpacking changed files. A successful setup clears the record after registering the services and restoring the history.
+- **Security and Link.** The reviewer found no blocker in signed file verification, the separate publisher and approval checks, pairing, installation consent or the [result check](../device/cloudstick-os/laptop/install_protocol.py#L99). A lost reply does not authorize another installation.
+- **Offline confirmation.** All 394 regression and compatibility checks passed. In 32 additional cases the package scripts stopped on a changed app, service, launcher or version and continued once the original was restored. We also repeated the [earlier rollback and cleanup checks](#dev202-independent-review). A rolled-back file stayed blocked while its result was retained. A different file could pause, continue and finish. Cleanup passed with and without prior history.
+
+**Limits.** The reviewers inspected code. The coordinator ran the tests separately with temporary files, simulated transport and lab signatures. We verified 818 packaged files and rechecked records for nine [earlier virtual boots](#dev204-recovery-retries), including the automatic inventory retry and the confirmation recovered on the next boot. No new guest boot, physical test, real cloud transfer or production signing took place. The [release checklist](../release/CHECKLIST.md#what-still-needs-to-happen) remains open.
+
+## Dev20.4 recovery retries
+
+**2026-12-30T06:35:09Z · [R203-1](#dev203-independent-review) corrected in local tests.** If an installation stops while replacing the updater, a retry now checks the original version, the exact history and the installed files. A difference stops the retry and preserves both records. A match lets the retry use the existing recovery file. An upgrade already in progress keeps its original record while the files change.
+
+**How we checked it.** The [new tests](../device/cloudstick-os/automation/test_updater_hooks.py#L361) failed on the previous implementation. With the [corrected installer](../device/cloudstick-os/automation/updater_hooks.py#L283), the packaged checks refused all 16 mismatches across dev20.2 and dev20.3 starting files. All 16 matching or active cases kept the same recovery file. Cleanup also passed 28 checks across seven updater versions. On each of two offline ARM setups, we tested both interruption points with and without an existing history. See the [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#recovery-retries-with-dev204).
+
+**Fresh dev18 baseline before the new updater.** The first local backup listing failed and the scheduled retry succeeded during the same boot. No failed CloudStick units remained at the final check.
+
+**Upgraded card.** The console recorded a confirmed upgrade and clean shutdown but missed the last test message. The first monitor stopped. Before the remaining reboot checks, we verified the completion record, installed updater version, history and package status on the same virtual card. There was no pending report, recovery hold or leftover private update key. The cause of the missing line is unknown. The upgrade ran only once.
+
+**Limits.** This protects a record that still exists. It cannot reconstruct one already overwritten by an older release. The tests used disposable cards and synthetic data. Independent review of this build and physical acceptance remain pending.
+
+## Dev20.3 independent review
+
+**2026-12-30T05:36:56Z · R203-1 · Medium · Retrying an updater installation can replace the original recovery record**
+
+The security review found no new issue in the checks for signatures, pairing, approval or results shown in Link. Both reviewers found that R202-1 was addressed. For R202-2, the [cleanup step](../device/cloudstick-os/automation/updater_hooks.py#L232) now handles both interruption points and keeps the saved record if the files or history differ. The remaining issue occurs on a later attempt to install the updater itself.
+
+1. An interruption leaves the original updater record behind before migration starts or just after the prior history is restored.
+2. The updater files or history change. Cleanup detects the difference and stops.
+3. With no migration in progress, [a new attempt](../device/cloudstick-os/automation/updater_hooks.py#L280) can [replace the saved record](../device/cloudstick-os/automation/updater_hooks.py#L200) with the changed state. A later rollback check then accepts that state. The original comparison is lost.
+
+**Reproduction.** Eight isolated cases reproduced this using copies of dev20.2 with the packaged dev20.3 callbacks. We varied both interruption points, the presence of prior history and a change to either the history or an updater file permission. Eight controls retained the original contents. These tests exercised the callback logic in temporary directories. They did not demonstrate loss of personal files or backups. They did not run a physical installation.
+
+**Correction to verify.** Before saving a new record, check for an existing one under the updater lock. Reuse it only when its version, original history and files match exactly. Otherwise stop and preserve both the record and current history. Extend the [mismatch checks](../device/cloudstick-os/automation/test_updater_hooks.py#L341) through another installation attempt. Also verify a normal retry and the [existing migration guard](../device/cloudstick-os/automation/test_updater_hooks.py#L385).
+
+**Evidence.** The [five-package inventory](../release/SHA256SUMS) matched the archives. We checked 818 packaged files and the records of nine earlier virtual boots. All 380 standard and compatibility checks passed. Separate tests covered lost replies, signed update sequences and 24 cleanup cases across six package versions. The new mismatch tests above go one step beyond the previous checks. The [earlier startup timeout](#dev203-rollback-and-cleanup) remains recorded separately.
+
+## Dev20.3 rollback and cleanup
+
+**2026-12-30T03:17:58Z · Fixed in local testing.** Both [dev20.2 findings](#dev202-independent-review) affected the Pi updater. Link and the apps on the Pi are unchanged. See the [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#rollback-and-cleanup-with-dev203) and [instructions for checking an update](UPDATING.md#if-the-connection-drops-during-installation).
+
+- **R202-1.** The Pi now checks the exact signed file and target revision against its recent final results before starting another installation. A rollback ends that file. The test refused the old file after a different update, let a new file pause and resume, and finished the following update. Each step ran once.
+- **R202-2.** When cleanup resumes, the updater compares the saved version, installed files and original update history. A match lets it clear the leftover record without rewriting an already restored journal. A mismatch keeps the recovery information in place. Both interruption points passed with and without previous history.
+
+**Separate startup observation.** Before installing the new updater, the fresh dev18 virtual Pi timed out on its first local backup list. The scheduled retry produced a list from the current boot and the final service checks passed. The cause of the first timeout is unknown. No real cloud backup ran.
+
+**Limits.** The check uses up to 16 recent final results. It does not rebuild older conflicting records. Preserve the recovery files if the history is uncertain. Independent review of the changed updater and physical acceptance are still pending.
+
+## Dev20.2 independent review
+
+**2026-12-30T01:04:44Z · Keep the draft unpublished.** Two independent reviewers inspected the local Link and Pi updater packages. The [three earlier corrections](#dev202-installation-results) held for the cases they addressed. The security reviewer found no new defect in the reviewed trust, approval and result checks. The data integrity reviewer identified two further cases. Both reproduced offline.
+
+### R202-1 · Medium · An old update can block a later one
+
+A private update containing steps 8 through 11 rolls back at step 8. A different signed update then takes the Pi directly to the versions needed for step 10. Selecting the first file again passes the [target check](../device/cloudstick-os/automation/private_install.py#L73) and the [next step check](../device/cloudstick-os/automation/device_update.py#L1058). Both use revision numbers. Neither checks whether this exact file already has a final result.
+
+With that sequence, **Check install** can [show the previous rollback](../device/cloudstick-os/automation/private_install.py#L132) after a new low-space stop or pause. If the file finishes, the Pi has two different final results for it. [Saving history](../device/cloudstick-os/automation/device_update.py#L745) then stops the next valid update. The installed version stays in place. This requires a new selection and approval. No unattended installation was observed.
+
+**Correction to test.** Decline a file with a matching retained final receipt before starting it again. Keep the actual rollback point available for a different signed release. Verify that a genuinely paused file can still continue. Test the sequence above through the next valid update, including lost replies, on both card histories.
+
+### R202-2 · Low · Interrupted cleanup can block updater removal
+
+An interrupted replacement can leave a saved copy of the previous updater information. This can happen [just before recording the replacement](../device/cloudstick-os/automation/updater_hooks.py#L275) or [just after restoring the original history](../device/cloudstick-os/automation/updater_hooks.py#L248). The next cleanup [returns early](../device/cloudstick-os/automation/updater_hooks.py#L237), while the [removal check](../device/cloudstick-os/automation/updater_hooks.py#L118) still sees unfinished work. The earlier files and update history remained intact. The simulated removal stopped.
+
+**Correction to test.** Have repeated cleanup compare the saved version, installed files and original history before clearing the leftover record. Keep the record if anything differs. Test both interruption points with and without a previous history. Leave the recovery files in place until the updater can verify them.
+
+**Evidence.** The [reviewed package list](../release/SHA256SUMS) matched all 818 packaged files. We checked records for nine earlier offline virtual boots. All 327 regression and compatibility checks passed. Additional signed test plans with lost replies passed in the normal continuation and rollback cases. The focused reproductions used the packaged decision and history code with synthetic software versions, simulated installation and temporary files. They showed conflicting results or blocked removal, with no observed loss of user files. No new ARM boot, physical Pi, real backup, public release or power-cut test was part of this review.
+
+## Dev20.2 installation results
+
+**2026-12-30T00:49:10Z · Fixed in the local candidate.** The [dev20.1 findings](#dev201-installation-results) below describe the earlier tools. See the [update guide](UPDATING.md#if-the-connection-drops-during-installation) and [virtual Pi procedure](../device/cloudstick-os/image/virtual-pi/README.md#interrupted-updates-with-dev202).
+
+- **R201-1.** Link explains when the Pi stopped for low space before changing an app. A check after a missed reply can retrieve this result when the record matches the exact file, target and unchanged update state. A fresh attempt still needs approval.
+- **R201-2.** Link shows the last finished revision and blocks replacement until **Review pause…**. Reviewing lets you choose a file. It sends nothing. On the migrated virtual card, the simulated USB drive returned after the first step. A second safe eject and explicit confirmation ran only the remaining step.
+- **R201-3.** The Pi withholds a result until recovery finishes. On the fresh virtual card the service started on the next attempt. The private file's partial result remained available after a separate signed update and a restart. It never counted as final success.
+
+**Limits.** If the disk is too full to save a refusal and the reply is lost, Link keeps installation blocked until the outcome can be verified. Missing, mismatched or expired history also needs attention. The Pi keeps at most 16 paused files and 16 final receipts. The new tools still need independent review and hardware checks.
+
+## Dev20.1 installation results
+
+**2026-12-29T23:37:15Z · Hold release.** Two independent reviewers found the original [three corrections](#recovery-and-link-results) effective for the cases they addressed. The following three medium-severity findings affect private updates through Link. The review found no evidence of unauthorized installation, damaged backup files or a false final success.
+
+1. **R201-1 · No space before installation.** The [space check](../device/cloudstick-os/automation/device_update.py#L1032) can stop a valid plan before changing an app. [The Pi](../device/cloudstick-os/automation/private_install.py#L60) responds with an unknown result. [Link](../device/cloudstick-os/laptop/delivery.py#L132) then requires a final result that this attempt never created. Freeing space and choosing **Check install** leaves both send and install blocked for this pairing. Return a verified “Not started” result with a reason only when no step began. Test an explicitly approved retry after space is restored.
+2. **R201-2 · Waiting between steps.** If step one succeeds and the [next idle check](../device/cloudstick-os/automation/device_update.py#L1106) fails, the [plan](../device/cloudstick-os/automation/device_update.py#L1062) returns ordinary waiting. [Link](../device/cloudstick-os/laptop/delivery.py#L246) can replace the saved record on the next transfer without explaining that the Pi changed versions. The same plan can still identify step two. If the waiting reply is lost, **Check install** cannot show this progress. Record and display the completed step, keep its file identity and require a deliberate decision to continue or replace the plan.
+3. **R201-3 · Delayed service startup.** When a service needs a second try after step one, [restart recovery](../device/cloudstick-os/automation/device_update.py#L960) can finish that step. [Result lookup](../device/cloudstick-os/automation/device_update.py#L678) correctly avoids claiming final success, but Link cannot recover progress. [A later transaction](../device/cloudstick-os/automation/device_update.py#L709) can leave this file out of the recent results. Preserve a queryable partial result through service recovery, later updates and restart. Confirm that no step repeats without authorization.
+
+**Evidence and limits.** The 296 existing tests passed. Separate offline tests reproduced all three conditions with simulated services, storage or communication. The earlier virtual run also shows the initial low-space stop. The reviewers inspected frozen files. The coordinator matched all 818 package files and checked the existing records for both virtual cards. No new virtual boot, physical device check, public download or real backup was performed.
+
+## Recovery and Link results
+
+**2026-12-29T23:30:23Z · Preview 42.16 dev20.1 tools · Corrected locally.** The dev20 findings below describe the earlier files. The corrected [package list](../release/SHA256SUMS) still needs independent review.
+
+- **U20-1.** The updater refused the 11 initial removal attempts during a lock, unfinished update or recovery. That included a real interrupted activation on the fresh virtual card. Both guests kept their recovery files, then allowed removal and reinstallation while idle. Both startup recovery services were enabled afterward. Debian kept a removal request after refusing to delete the program. Link checked the result with both removal and purge still requested, leaving that selection unchanged. Only the test fixture reset the selection between cases.
+- **U20-2.** Link recognized that the first step of a two-step private update had rolled back. It matched the whole file and recorded which step was restored. The result remained available after two later upgrades, a restart and an idle reinstall. A successful first step alone did not count as a complete update.
+- **U20-3.** Link read the existing result with the older dev18.1 tool on the migrated card. The laptop check also covered dev19 and dev20.1. Wrong files and revisions stayed unconfirmed. Checking a result never sent the update again.
+
+**Space check.** The first migrated run stopped before changing the apps. Its 64 GiB virtual card still had a 5 GiB filesystem. The test now expands that disposable filesystem as on first boot. The two-step requirement stayed at 256 MiB. Link currently reports an unconfirmed result in this low-space case. Check free space before retrying.
+
+**Limits.** The [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#recovery-and-result-checks-for-dev201) used synthetic data, test signatures, simulated USB and a substitute for the approval prompt. The second app release was a lab fixture. A real power cut, personal data, new website or Guardian templates, production signing, remote login and public downloads were outside these checks.
+
+## Universal updater and Link review
+
+**2026-12-29T22:29:33Z · Preview 42.16 dev20 tools · Hold release.** Two independent reviews produced three distinct findings. The ordinary upgrade and rollback trials passed earlier. These cases concern an interrupted installation or a lost reply.
+
+1. **U20-1 · High · Recovery can be removed too soon.** The [package builder](../device/cloudstick-os/automation/build.py#L49) supplies no pre-removal check. [The installed hook](../device/cloudstick-os/automation/updater_hooks.py#L248) ignores removal and purge. Under [Debian's removal procedure](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html#details-of-removal-and-or-purging), an ordinary uninstall can remove both startup recovery services and their program while a repair is pending. This requires a separate removal action. Prevent removal during active or unfinished work, including migration and recovery holds. Preserve the saved records. On disposable fresh and upgraded cards test busy, interrupted and idle cases, plus ordinary tool replacement.
+2. **U20-2 · Medium · An early rollback can leave Link waiting.** Both reviewers traced this to [saved results](../device/cloudstick-os/automation/device_update.py#L678) and [the Pi's result check](../device/cloudstick-os/automation/private_install.py#L73). If step one of two restores the old version and the reply is lost, Link asks about the whole plan. The Pi omits the finished recovery because its step number differs. The [Link check](../device/cloudstick-os/laptop/delivery.py#L132) keeps further transfers on hold. Record the terminal rollback against the exact file, full plan and restored step. Test after a reboot and after another transaction. A successful first step alone must never count as a completed plan.
+3. **U20-3 · Medium · New Link cannot read an older saved result.** With a pre-existing uncertain transfer and the dev18.1 Pi tool, the [new query](../device/cloudstick-os/laptop/install_protocol.py#L58) fails the older reader's argument check. The old reader can return the exact result with its previous query. Support the earlier read-only format for existing receipts, always checking the pairing, full file digest and revision. Test a matching result and mismatches without sending a file or repeating an install. This does not make older tools compatible with new update plans.
+
+**Evidence.** The five packages matched the [file list](../release/SHA256SUMS). The offline check examined the actual control files and exercised removal callbacks with simulated state. It did not remove software. Synthetic Link checks kept the early rollback unresolved, matched both final outcomes and rejected mismatched results. No new live or virtual card run. The [earlier virtual trials](../device/cloudstick-os/image/virtual-pi/README.md#reusable-tool-trials) used unchanged website and Guardian templates. Real power loss, changing those templates, real-device protection and production key setup remain unverified.
+
+## Reusable updater · 2026-12-29T22:22:07Z
+
+**Local result.** The dev20 tools can process successive signed app releases using one reader. For [DEV19-R1](#dev19-interrupted-updater-replacement), forced package conflicts on copies of both dev18 histories restored the old tool and original journal state. A clean tool retry passed. The app upgrade and rollback runs used separate copies of the same starting histories.
+
+**Remaining limits.** Production trust setup, independent review, hardware power interruption, GitHub delivery and a release that changes the live website and Guardian templates still need verification. The new format supports the existing application layout. An unfamiliar installation stops safely. A connected USB drive that remounts between steps can require another safe eject. Some older screen wording still refers to four packages, even though a longer plan can contain more. The wired test used one private release per step. The uninterrupted two-step run used the public format with the USB device detached.
+
+## Reusable updater research · 2026-12-29T21:32:31Z
+
+**Routine app releases still depend on matching tools.** The two packaged readers each accepted one exact package pair out of three checked. Version checks also appear in recovery and setup. The [proposed design](ARCHITECTURE.md#one-updater-for-many-releases) has only been modeled offline. Existing dev19 instructions and the open recovery issue below still apply.
+
+## dev19 interrupted updater replacement
+
+2026-12-29T20:44:25Z UTC
+
+**DEV19-R1 · P2 · historical dev19 finding.** While replacing the update tool, an unpack failure can return the previous program but leave its status stuck at “installing.” Automatic updates stop and a manual update asks for recovery. The earlier tests of restoring the CloudStick apps after activation still passed.
+
+The [package builder](../device/cloudstick-os/automation/build.py) lines 49–52 installs only preinst and postinst. The [package hooks](../device/cloudstick-os/automation/updater_hooks.py) lines 155–175 save the previous record under a lock and set `updater-install`. Configuration restores the record. During [Debian upgrade recovery](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html), the incoming package has no postrm cleanup and the previous dev18.1 hooks ignore `abort-upgrade`. The [automatic worker](../device/cloudstick-os/automation/device_update.py) and [manual installer](../device/cloudstick-os/automation/private_install.py) both stop on that temporary state.
+
+**Evidence.** With the exact extracted package scripts and synthetic storage, simulated aborts left the marker in all four cases (no record, ready, confirmed and recovered). The restored worker returned 75 and manual installation returned `recovery-required`. A later successful configuration restored the prior record byte for byte or restored its absence. No loss of the saved record was observed. This simulation omitted real package unpacking, ownership enforcement and service registration. It did not test user files or physical storage.
+
+**Acceptance.** On each [dev18 starting card](../device/cloudstick-os/image/virtual-pi/README.md#upgrade-and-rollback-from-both-dev18-histories), interrupt the tool replacement after the marker is written and during unpack. Verify the restored package is complete before restoring the saved state under lock. Preserve recovery holds and refuse inconsistent files. Verify both update paths work again, then repeat upgrade and rollback without formatting.
+
+## dev19 upgrade and rollback · 2026-12-29T20:36:08Z
+
+Both tested dev18 starting records now work in the offline lab with the matching dev19 tools. The old dev16 offer remains unsuitable for a fresh dev18 card. Devices with missing or mismatched recovery records still need a compatibility check. The public GitHub download and a real power cut were not exercised. A separate injected-overflow developer test could not launch its nested Chromium sandbox. Normal local browser checks passed.
+
+[Both starting cards](../device/cloudstick-os/image/virtual-pi/README.md#upgrade-and-rollback-from-both-dev18-histories) · [Release checklist](../release/CHECKLIST.md)
+
+## Fresh card and update compatibility · 2026-12-29T19:37:18Z
+
+A new dev18 card has no record of installing from dev16. The older signed offer returns blocked even when the dev18 files match. This is a confusing status on that card. The next package set needs explicit support in the Pi and laptop tools, with a verified recovery path for both starting histories. No newer update has been installed or rolled back in this test.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Next update](../release/README.md#preparing-the-next-update-from-dev18)
+
+## Automatic updater setup on fresh cards · 2026-12-29T18:54:17Z
+
+The missing updater on new cards is resolved in the local virtual build. A fresh dev18 card has no dev16 upgrade history. The existing signed draft is for the earlier dev16 starting point. A newer compatible release, rollback from fresh dev18, independent publisher verification and spare hardware checks are still needed.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Release checklist](../release/CHECKLIST.md)
+
+## Public update preparation and fresh virtual install · 2026-12-29T17:56:11Z
+
+Fresh setup supplies dev18 apps without the separate updater or publisher trust key. The reviewed dev16 upgrade requires its exact starting files. A fresh dev18 installation lacks the previous migration record. No live online update was attempted. Two printer unit failures in the virtual machine did not affect CloudStick service checks. Verify publisher recovery before release.
+
+[Status and scope](PROJECT-STATUS.md) · [Release checklist](../release/CHECKLIST.md)
+
 ## First public release preparation · 2026-12-29T17:26:43Z
 
 The dev18.1 supervised update and separate Filen and website sample tests passed on one existing setup. Fresh installation from a new public card image and a signed public update still need verification. See the [release checklist](../release/CHECKLIST.md). Keep private recovery packages off GitHub. The dated entries below include older findings since resolved.

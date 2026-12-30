@@ -2,6 +2,48 @@
 
 The USB host writes conventional FAT-backed mass storage. The Pi exposes a read-only filesystem view to the Python website; Funnel provides remote HTTPS to the protected listener. No mirror image, new storage engine, AI integration, database or reporting service is introduced.
 
+## One updater for many releases
+
+**Design after dev19 research, December 29, 2026.** The aim is one **Update CloudStick** action in Link. Choose GitHub or a local file, review the version and any pause, then confirm. The Pi checks the actual installation and decides whether it can update safely. A routine update should leave the SD card, accounts, backups and settings in place. [Today's procedure](UPDATING.md) still requires matching tools.
+
+### Local implementation
+
+The [plan reader](../device/cloudstick-os/automation/update_plan.py) supports one to four forward steps on the existing ARM64 app layout. The [publisher tool](../device/cloudstick-os/automation/plan_release.py) derives component identities from the built packages. Two distinct trusted signatures authorize that inventory. The old exact lists remain for legacy offers and recovery, outside the new path. A release offers one ordered route, either direct or staged. A Pi already partway along a route can use its remaining steps if its verified history and revision floor match.
+
+The Pi verifies all remaining assets before activation, then checks each installation and the availability of storage and services again at the next step. It retains each approved step and its hash in protected storage, the original setup evidence, recovery files and up to 16 private results. A failed step consumes its revision. New attempts need a newer approved revision. The updater does not select an alternate route on failure.
+
+The [virtual trials](../device/cloudstick-os/image/virtual-pi/README.md#reusable-tool-trials) exercised the local tools with lab signatures. The proposed GitHub release workflow and real approval-key enrollment remain untested. Existing devices need a verified tool transition before using this format.
+
+### Why rebuilding became routine
+
+The first releases used a short list of precisely tested files. That list became part of both programs. I compared the packaged file checks with three sets of old and new app identities from the [dev16 inventory](https://github.com/rtariq2015/cloudstick-direct/blob/3e2d2221d53fc10f842d2dbd1636ccec1e839815/release/SHA256SUMS), [dev18 inventory](https://github.com/rtariq2015/cloudstick-direct/blob/c9a51cffd60985041ace9c859f2bbefc3cac440f/release/SHA256SUMS) and [local dev19 inventory](../release/SHA256SUMS).
+
+| Package identities compared | dev18.1 tool | dev19 tool |
+|---|---|---|
+| dev16 → dev18 | Match | Rejected |
+| dev18 → dev19 | Rejected | Match |
+| dev16 → dev19 | Rejected | Rejected |
+
+These six results cover the package list check alone. A match confers no installation approval. [Release validation](../device/cloudstick-os/automation/release.py) in the older format also requires an exact tool version. [Link](../device/cloudstick-os/laptop/delivery.py) and the [Pi](../device/cloudstick-os/automation/device_update.py) use the same [package list](../device/cloudstick-os/automation/private_bundle.py). The website, Guardian, card kit, USB monitor and installation records also have release-specific checks. Changing only the version comparison would leave those dependencies in place.
+
+### Recommended design
+
+1. **Keep the installed rules stable.** Reuse the existing Debian packages, Pi installer, health checks, rollback, paired connection and separate public and private trust settings. Give the update format its own version and supported capabilities. Keep allowed package names, architectures, destinations, size limits and operations in the program. The release file cannot supply shell commands, new keys or arbitrary destinations.
+2. **Publish the changing details once.** Generate a signed list from tested build outputs. Include the release sequence and expiry, supported starting installations, required capabilities, ordered steps, file sizes and hashes, website and Guardian templates, USB monitor, card kit and exact recovery copies. [Debian APT](https://manpages.debian.org/stable/apt/apt-secure.8.en.html) authenticates changing package inventories. [The Update Framework](https://theupdateframework.io/docs/metadata/) separates trust, target descriptions and freshness. Moving file approval into signed data increases the authority of a signer. Require independent approval of the exact tested inventory, with a separately authenticated digest or signature, before retiring the built-in approvals.
+3. **Use the same decision for both sources.** GitHub supplies a signed release index and versioned assets from one [immutable release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases). A manual bundle carries the same plan and all required files, signed for its own channel. Link displays verified details. The Pi independently checks everything. Reject expired or mixed files, replayed revisions and unknown formats. Keep a durable revision floor across both sources, including after rollback.
+4. **Prefer a tested direct upgrade.** Match verified installed files, original setup, data layout and capabilities, following [Mender's compatibility model](https://docs.mender.io/overview/artifact). If a conversion is necessary, select an explicitly tested, bounded sequence. Preflight the entire route and storage before starting. Stop on missing recovery files, ambiguous paths or an unfamiliar card. Never guess from a version number. A failed direct check must never silently trigger another route.
+5. **Recover each step independently.** Recheck drive and backup safety under the existing locks. Record the original setup once and each verified step separately. Save the signed plan, exact previous files and settings, service states, retry count and result before moving forward. Verify each step before proceeding. If step two fails, restore the verified result of step one and stop. Keep bounded completion records so a lost Link reply can be checked by file ID and revision without resending. Preserve existing recovery files. See [card kit](../device/cloudstick-os/automation/companions.py), [website](../device/cloudstick-os/automation/site_update.py) and [result handling](../device/cloudstick-os/automation/private_install.py).
+
+### How to prove it
+
+The research model reused one selector for 14 offline decisions. It assumed authenticated input and used synthetic routes, including a hypothetical direct jump. It exercised no installer, signature verification or actual rollback.
+
+- **First transition.** Existing tools cannot read the proposed format. Distribute the new tools once through a verified setup path. Address [aborted updater replacement](KNOWN-ISSUES.md#dev19-interrupted-updater-replacement) before that transition. Preserve earlier setup histories and rollback evidence. Include the reusable tools in a fresh installation.
+- **Release test.** Freeze the updater and Link, then independently build two newer app releases. On [both virtual card histories](../device/cloudstick-os/image/virtual-pi/README.md#upgrade-and-rollback-from-both-dev18-histories), run A → B → C and a separately qualified A → C. Use both delivery methods. Compare the updater and Link file hashes before and after. Any routine release requiring changed tools fails this test.
+- **Recovery test.** Change the website or Guardian in one release. Drop the confirmation for B, interrupt C, reboot, verify exact recovery to B and retrieve B's result. Check USB safety, backup queue, accounts and sharing settings. Require a later valid revision to retry. Reject altered files, busy storage and unsupported layouts before changing the installation.
+
+Only a new installer capability, a defect or a security change should normally require replacing the tools. Installing a new laptop app remains a separate platform operation, even if Link coordinates both actions.
+
 ## Component interactions and status
 
 | Component | Status and established work | Remaining scope / evidence limit |

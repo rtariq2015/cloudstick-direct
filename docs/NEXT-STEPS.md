@@ -1,5 +1,165 @@
 # Next steps and priorities
 
+## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
+
+Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update.
+
+Suggested request
+
+> Merge PR #16 for the guide and source only. Keep all downloads in draft.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Source `7927cf60523de867d547bd8ec377336149f9fa7e` · [Build details](../release/README.md)
+
+## Automatic backup and public website test after revision 9 · 2026-12-30T12:27:18Z
+
+The [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website) cover the current test. All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. Keep the test samples and recovery copies. Public rollout remains separate.
+
+Suggested request
+
+> Review the remaining release requirements for this build.
+
+## Supervised in-place test of private revision 9 · 2026-12-30T11:57:43Z
+
+The [installation checks](KNOWN-ISSUES.md#revision-9-installation) cover the private update only. Private revision 9 installed in place. The drive returned, the backup queue was empty and Link showed Guardian passed after the first check caught a status refresh in progress. Keep the recovery copies. Public release and an end-to-end backup test require separate scope.
+
+Suggested request
+
+> Review the private test results and the remaining release requirements.
+
+## Read-only readiness for the private revision 9 test · 2026-12-30T11:37:25Z
+
+The [readiness checks](KNOWN-ISSUES.md#revision-9-device-readiness) cover the private update only. The existing dev18 installation passed the readiness check. Link dev20.2, Pi updater dev20.4 and both verification keys still need setup. Before any changes, get separate permission for tool installation and verification key setup. Recheck the drive and backup queue immediately before installation.
+
+Suggested request
+
+> Prepare the supervised in-place test for approval without formatting the card.
+
+## Private in-place test preparation for Preview 42.16 dev20.4 · 2026-12-30T11:26:43Z
+
+The [private test preparation](KNOWN-ISSUES.md#dev204-private-preparation) covers the update and rollback packages. The private file and recovery copies passed offline checks. Device readiness remains unverified. With separate approval, check the actual Pi read-only before installing anything. Match the dev18 files and history. Verify independent trust provisioning and recovery before physical testing. Keep downloads private.
+
+Suggested request
+
+> Check my Pi and laptop for this private update without installing anything or formatting the card.
+
+## Independent review of Preview 42.16 dev20.4 · 2026-12-30T11:07:56Z
+
+The [dev20.4 review](KNOWN-ISSUES.md#dev204-independent-review) confirmed the recovery correction. Prepare the reviewed files as a private release candidate. Verify the publisher and approval keys, delivery of the updater and Link, and the recovery copies before testing on a spare Pi card and a clean laptop. Keep downloads in draft. See the [release checklist](../release/CHECKLIST.md#what-still-needs-to-happen).
+
+Suggested request
+
+> Prepare the reviewed dev20.4 release candidate and a checklist for testing on a spare card and clean laptop. Keep it private and leave my devices unchanged.
+
+## Preview 42.16 dev20.4 · Recovery after an interrupted installation · 2026-12-30T06:35:09Z
+
+The [recovery retry results](KNOWN-ISSUES.md#dev204-recovery-retries) passed on the laptop and two virtual Pis. Independently review the dev20.4 Pi updater and unchanged Link dev20.2, including R203-1. Use the exact local [package list](../release/SHA256SUMS). Keep downloads in draft. No installation on a physical device was part of this work.
+
+Suggested request
+
+> Run the independent security and data integrity review of Preview 42.16 dev20.4.
+
+## Independent review of Preview 42.16 dev20.3 · 2026-12-30T05:36:56Z
+
+One medium issue remains in the updater installation process. See [R203-1](KNOWN-ISSUES.md#dev203-independent-review). Keep the draft unpublished. Make retries preserve unresolved updater recovery records. Verify matching and mismatched retries on both virtual card histories before release review. Keep the working devices unchanged.
+
+Suggested request
+
+> Fix R203-1 and test interrupted updater retries on both virtual Pi setups and the laptop.
+
+## Preview 42.16 dev20.3 · Pi updater · 2026-12-30T03:17:58Z
+
+The [rollback and cleanup results](KNOWN-ISSUES.md#dev203-rollback-and-cleanup) passed on the laptop and both disposable ARM cards. Independently review the dev20.3 Pi updater with unchanged Link dev20.2 against R202-1 and R202-2. Use the exact local [package list](../release/SHA256SUMS). Keep downloads in draft. See the [virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md#rollback-and-cleanup-with-dev203). This work did not change an installed device.
+
+Suggested request
+
+> Run the independent security and data integrity review of Preview 42.16 dev20.3.
+
+## Independent review of Preview 42.16 dev20.2 · 2026-12-30T01:04:44Z
+
+Keep the release in draft. See the [two review findings](KNOWN-ISSUES.md#dev202-independent-review). Prevent reuse of a rolled-back file after a different update. Finish interrupted recovery cleanup only when the original updater and history match. Test both fixes on disposable cards and in Link. Keep the existing working installation as it is.
+
+Suggested request
+
+> Fix R202-1 and R202-2 and test both on the virtual Pi and laptop. Leave my devices and downloads unchanged.
+
+## Preview 42.16 dev20.2 · Link and Pi updater · 2026-12-30T00:49:10Z
+
+The three [verified fixes](KNOWN-ISSUES.md#dev202-installation-results) passed offline checks. Review the exact dev20.2 Link and Pi updater packages against R201-1 through R201-3, including lost replies and recovery after a restart. Keep hardware and downloads unchanged. Use the [five-package inventory](../release/SHA256SUMS) and the [virtual Pi procedure](../device/cloudstick-os/image/virtual-pi/README.md#interrupted-updates-with-dev202). The dev19 app pair is unchanged. The synthetic next version is for tests only.
+
+Suggested request
+
+> Run the independent security and data integrity review of Preview 42.16 dev20.2.
+
+## Independent review of Preview 42.16 dev20.1 · 2026-12-29T23:37:15Z
+
+Keep downloads in draft. Read the [review findings](KNOWN-ISSUES.md#dev201-installation-results). Distinguish a verified stop before installation from a partial update and an unknown result. Preserve the last completed step across a restart. Test each case with and without a lost reply.
+
+Suggested request
+
+> Fix the three dev20.1 update reporting issues and test low space, a pause between steps and service recovery on both virtual Pi histories and laptop Link. Leave the installed apps and GitHub unchanged.
+
+## Updater and Link fixes · Preview 42.16 dev20.1 · 2026-12-29T23:30:23Z
+
+Independently review the corrected updater, Link and both virtual recovery results before release. See the [three fixes and test limits](KNOWN-ISSUES.md#recovery-and-link-results). Keep downloads in draft.
+
+Suggested request
+
+> Review the three dev20.1 fixes and their virtual Pi and laptop test results independently. Keep the working devices and GitHub unchanged.
+
+## Independent review of the universal updater and Link · 2026-12-29T22:29:33Z
+
+Hold the release. Address the [three review findings](KNOWN-ISSUES.md#universal-updater-and-link-review). Guard removal while recovery is needed. Record early rollback results and support verified status checks on the older updater. Test each case offline before another release decision.
+
+Suggested request
+
+> Fix the three dev20 review findings. Test safe removal on both virtual cards and lost replies with current and older Link result readers. Keep the installed apps and GitHub unchanged.
+
+## Reusable updater · 2026-12-29T22:22:07Z
+
+Local upgrade and rollback tests passed. Review the reusable tools and their signed plans independently. Before any rollout verify the two approval roles, tool provisioning, actual release files and real-device recovery. See the [ARM test procedure](../device/cloudstick-os/image/virtual-pi/README.md#reusable-tool-trials).
+
+Suggested request
+
+> Run an independent security and data integrity review of the reusable updater and CloudStick Link. Keep the physical devices and GitHub unchanged.
+
+## Reusable updater research · 2026-12-29T21:32:31Z
+
+[One updater for many releases](ARCHITECTURE.md#one-updater-for-many-releases) is a research proposal. Build a reusable updater and Link reader for offline testing. Fix interrupted tool replacement before rollout. Prove two consecutive signed app upgrades and rollback on both virtual card histories with unchanged tools. Keep [DEV19-R1](KNOWN-ISSUES.md#dev19-interrupted-updater-replacement) open until the actual package failure test passes.
+
+Suggested next request — “Build the reusable updater and test two consecutive updates and rollback on both virtual Pi starting cards. Keep the live devices and GitHub unchanged.”
+
+## dev19 independent review
+
+2026-12-29T20:44:25Z UTC
+
+**Hold publication for [DEV19-R1](KNOWN-ISSUES.md#dev19-interrupted-updater-replacement).** Fix recovery after an aborted updater replacement and test the real package failure path on disposable virtual cards with both dev18 histories. Keep the [release checklist](../release/CHECKLIST.md) open. No approval to change installed software or publish was used.
+
+Suggested next request — “Fix the interrupted updater replacement and verify recovery, upgrade and rollback on both virtual Pi starting cards.”
+
+## dev19 upgrade and rollback · 2026-12-29T20:36:08Z
+
+The local dev19 updater and Link now recognize both tested dev18 histories. Before distribution, review the exact final build, prepare the intended signed release and separately verify the GitHub path and supervised hardware. Keep the older recovery sets. No release or device change is authorized by the virtual tests.
+
+[Both starting cards](../device/cloudstick-os/image/virtual-pi/README.md#upgrade-and-rollback-from-both-dev18-histories) · [Release checklist](../release/CHECKLIST.md)
+
+## Fresh card and update compatibility · 2026-12-29T19:37:18Z
+
+The fresh installer passed from the beginning on one virtual card. The next update needs a recovery pair made from the matching dev18 helper and desktop. Test the next release and rollback on both a fresh card and a card upgraded from dev16. Preserve each original installation record and the existing recovery files. Keep public downloads on hold pending those tests, publisher recovery, physical testing and delivery checks.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Next update](../release/README.md#preparing-the-next-update-from-dev18)
+
+## Automatic updater setup on fresh cards · 2026-12-29T18:54:17Z
+
+The virtual Pi now installs the updater on a fresh card. Verify the publisher identity and its independent recovery copy. Use a compatible newer release to test installation and rollback from fresh dev18 before qualifying a spare physical card and live delivery.
+
+[Virtual procedure](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Release checklist](../release/CHECKLIST.md)
+
+## Public update preparation and fresh virtual install · 2026-12-29T17:56:11Z
+
+A new card reaches Accounts but has no updater or publisher key. Verify the publisher backup and identity. Plan installation of both the updater and verified trust for new cards, then test the next upgrade from that fresh starting point. Keep the public release on hold.
+
+[Status and scope](PROJECT-STATUS.md) · [Release checklist](../release/CHECKLIST.md)
+
 ## First public release preparation · 2026-12-29T17:26:43Z
 
 Review the proposed GitHub page and unpublished laptop package, guide and checksums. Get approval before merging. Follow the [release checklist](../release/CHECKLIST.md) for the clean image, signed public update, recovery and new-card tests. Earlier entries below are history, not pending requests to repeat device work.

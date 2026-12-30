@@ -27,7 +27,7 @@ def check_file(path):
         offer, _ = bundle.verify(blob, key)
         return (blob, offer['revision'], release.digest(blob)), ''
     except bundle.ERRORS:
-        return None, 'Could not verify this file. Check the publisher, expiry date and all four packages.'
+        return None, 'Could not verify this file. Check the publisher, expiry date and recovery files.'
 
 
 def host_alias(profile):
@@ -82,7 +82,11 @@ def last_transfer(target):
         if not current or saved['pairing'] != list(current) or not re.fullmatch('[0-9a-f]{16}', saved['id']):
             return ''
         if 'install' in saved:
-            return f"Last install · {saved['id']} · " + protocol.RESULTS[saved['install']]
+            step = protocol.partial_step(saved['install'], saved.get('revision'))
+            if step and saved.get('pause_reviewed') is True:
+                return (f"File {saved['id']} paused after revision {step}. "
+                        "Choose the same file to continue, or another signed file to replace it.")
+            return f"Last install · {saved['id']} · " + protocol.message(saved['install'])
         if saved['received'] is True:
             return f"Last transfer · Pi received {saved['id']}. Check installation on the Pi."
         if saved.get('reviewed') is True:
@@ -93,6 +97,7 @@ def last_transfer(target):
 
 
 REVIEW_TRANSFER = 'Check the last transfer before sending again. Choose Check now, then Review transfer.'
+REVIEW_PAUSE = 'Choose Check now, then Review pause before choosing another update.'
 INSTALL_HOLDS = ('unconfirmed', 'recovery-required')
 NO_TERMINAL = 'Install and Check install need x-terminal-emulator on this laptop.'
 INVALID_RECEIPT = 'Check the saved update receipt before continuing.'
@@ -115,14 +120,17 @@ def install_hold(target):
         return INVALID_RECEIPT
     if 'install' in saved:
         tag = saved['install']
-        if not saved['received'] or not isinstance(tag, str) or tag not in protocol.RESULTS:
+        partial = protocol.partial_step(tag, saved.get('revision'))
+        if not saved['received'] or not isinstance(tag, str) or not (tag in protocol.RESULTS or partial):
             return INVALID_RECEIPT
-        if tag in INSTALL_HOLDS:
+        if tag in INSTALL_HOLDS or partial:
             digest = saved.get('digest')
             revision = saved.get('revision')
             if (not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest)
                     or digest[:16] != saved['id'] or type(revision) is not int or not 0 < revision < 2**53):
                 return INVALID_RECEIPT
+            if partial:
+                return '' if saved.get('pause_reviewed') is True else REVIEW_PAUSE
             return protocol.RESULTS[tag]
     elif not saved['received'] and saved.get('reviewed') is not True:
         return REVIEW_TRANSFER
@@ -148,14 +156,29 @@ def reconcile(target, profile, expected):
             with install_session.terminal(link.address(profile['ip']), pin[0], saved['digest'],
                                           revision=saved['revision']) as transport:
                 tag = transport.check()
-            release.need(tag in ('confirmed', 'recovered'))
+            release.need(tag in ('confirmed', 'recovered', 'low-space')
+                         or protocol.partial_step(tag, saved['revision']))
             paired_status(target, profile, identity, pin)
             release.need(link.read(path) == saved and install_hold(target) == protocol.RESULTS[saved['install']])
-            link.save(path, dict(saved, install=tag))
+            result = dict(saved, install=tag)
+            if protocol.partial_step(tag):
+                result.update(pin=pin_hash, pause_reviewed=False)
+            link.save(path, result)
             return True, last_transfer(target)
     except (*link.FAILURES, *bundle.ERRORS):
-        return False, ('No matching final result verified. Check recovery on the Pi. '
+        return False, ('No matching result verified. Check recovery on the Pi. '
                        'Older updaters may lack the file record. Nothing was sent or installed.')
+
+
+def acknowledge_pause(target, profile, expected):
+    """Allow another selection, without changing progress or authorizing installation."""
+    path = target.with_name('last-delivery.json')
+    with link.profile_lock(target):
+        saved = link.read(path)
+        release.need(saved == expected and remote.profile(target) == profile
+                     and install_hold(target) == REVIEW_PAUSE
+                     and saved['pin'] == release.digest(destination(profile)[1].encode('ascii')))
+        link.save(path, dict(saved, pause_reviewed=True))
 
 
 def acknowledge_transfer(target, profile, expected):
@@ -248,10 +271,11 @@ def _deliver(target, profile, selected, reviewed, progress):
                     release.need(link.revision(target) == identity)
                     installing = True
                     tag = transport.install()
-                    release.need(tag in protocol.RESULTS and link.revision(target) == identity
+                    release.need((tag in protocol.RESULTS or protocol.partial_step(tag, revision))
+                                 and link.revision(target) == identity
                                  and remote.profile(target) == profile and destination(profile) == pin)
                     link.save(receipt, dict(record, install=tag))
-                    return tag in protocol.SUCCESS, protocol.RESULTS[tag]
+                    return tag in protocol.SUCCESS, protocol.message(tag)
         return True, ('File received. On the Pi, open CloudStick – Review update and choose the file '
                       f'starting with {digest[:16]}. Installation still needs your approval there.')
     except (*link.FAILURES, *bundle.ERRORS):

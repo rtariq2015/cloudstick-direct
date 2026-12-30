@@ -22,6 +22,7 @@ if __name__ == '__main__':
 
 import companions
 import private_bundle
+import update_plan
 import site_update as site
 import usb_release
 import release
@@ -419,9 +420,11 @@ def resume(state, boot):
     need(result in ('waiting', 'confirmed', 'recovered'))
     try:
         if 'kit' in state:
-            version = companions.NEW if result == 'confirmed' else companions.OLD
-            companions.verify(sys.modules[__name__], version)
+            version = companions.version(state, result == 'confirmed')
+            companions.verify_side(sys.modules[__name__], state, result == 'confirmed')
             validate_completion(version)
+            if result != 'confirmed':
+                verify_receipt(state, upgraded=False)
         if 'site' in state:
             # A stop halfway through arming or releasing the holds can leave
             # systemd's cached drop-ins out of sync. Reconcile them before
@@ -539,7 +542,7 @@ def recover(state, boot=False):
         atomic(SCAN, raw(folder / 'scanner'), 0o644)
     atomic(RECEIPT, receipt, 0o644)
     if 'kit' in state:
-        validate_completion(companions.OLD)
+        validate_completion(companions.version(state, False))
     system('daemon-reload')
     excluded()
     finish(state, 'recovered', boot)
@@ -556,6 +559,28 @@ def compare_member(installed, expected):
         need(have.st_nlink == 1 and raw(installed) == expected.read_bytes())
     else:
         need(stat.S_ISDIR(want.st_mode))
+
+
+# The publisher can replace CloudStick software only. Platform integration
+# changes require a newer capability, even with both signatures.
+APP_PATHS = {
+    'cloudstick-installer': ('usr/lib/cloudstick-installer', {
+        'usr/bin/cloudstick-manager', 'usr/bin/cloudstick-setup',
+        'usr/share/applications/cloudstick-manager.desktop',
+        'usr/share/applications/cloudstick-setup.desktop'}),
+    'cloudstick-first-setup': ('usr/share/cloudstick-first-setup', {
+        'etc/xdg/autostart/cloudstick-direct-mcp.desktop', 'etc/xdg/autostart/cloudstick-first-setup.desktop',
+        'usr/bin/cloudstick-mcp', 'usr/lib/systemd/system/cloudstick-observe.service',
+        'usr/lib/systemd/system/cloudstick-observe.timer', 'usr/share/applications/cloudstick-first-setup.desktop',
+        'usr/share/applications/cloudstick-home.desktop', 'usr/share/doc/cloudstick-first-setup/copyright'}),
+}
+
+
+def app_path(package, path, directory):
+    prefix, fixed = APP_PATHS[package]
+    if directory:
+        return path == prefix or any(n.startswith(path + '/') for n in (*fixed, prefix)) or path.startswith(prefix + '/')
+    return path in fixed or path.startswith(prefix + '/')
 
 
 def verify_packages(folder, files, previous, compare=False):
@@ -577,9 +602,11 @@ def verify_packages(folder, files, previous, compare=False):
                 rel = p.relative_to(tree)
                 if rel.parts[0] == 'DEBIAN':
                     continue
-                shared = str(rel) in ('usr', 'etc', 'etc/xdg', 'etc/xdg/autostart')
-                need((p.is_dir() and shared) or str(rel).startswith(('usr/', 'etc/xdg/autostart/')))
+                need(app_path(package, str(rel), p.is_dir()))
                 need(p.is_file() or p.is_dir())
+                info = p.stat()
+                need(not info.st_mode & 0o6022 and info.st_uid == info.st_gid == 0)
+                need(not p.is_file() or info.st_nlink == 1)
                 if compare:
                     compare_member(Path('/') / rel, p)
     if compare:
@@ -623,13 +650,229 @@ def install(folder, previous):
 
 def read_state():
     try:
-        return json.loads(raw(STATE, 65536))
+        content = raw(STATE, 65536)
     except FileNotFoundError:
         return {'phase': 'ready', 'revision': 0}
+    state = json.loads(content)
+    if 'transition' in state:
+        check_transition(state)
+    return state
+
+
+def check_transition(state):
+    # Boot recovery uses the exact previously authorized step, even offline
+    # after expiry. Never resolve an unfinished step from today's release.
+    step = state['transition']
+    update_plan.transition(step)
+    need(step['revision'] == state['revision'] and step['files'] == state['files'])
+    saved = raw(ROOT / str(state['revision']) / 'step.json', 16384)
+    need(saved == release.canonical(step) and release.digest(saved) == state['step_sha256'])
+    if 'kit' in state:
+        need(state['kit'] == companions.expected_kit(state))
 
 
 def journal(state, phase):
     atomic(STATE, release.canonical(dict(state, phase=phase)))
+
+
+def private_result(state):
+    """One receipt per signed plan. Rolling back any step ends that attempt."""
+    phase = state.get('phase')
+    if (state.get('private_delivery') is not True or phase not in ('confirmed', 'recovered')
+            or any(key in state for key in ('pending_report', 'outcome', 'failures'))):
+        return None
+    step = state['revision']
+    plan = state.get('plan_revision', step)
+    update_plan.number(step)
+    update_plan.number(plan)
+    need(step <= plan)
+    if phase == 'confirmed' and step != plan:
+        return None
+    update_plan.checksum(state['private_digest'])
+    return [state['private_digest'], plan, phase]
+
+
+def completed_history(state):
+    """Preserve the original three-field wire and history format."""
+    rows = list(state.get('completed', []))
+    need(len(rows) <= 16)
+    for identity, revision, result in rows:
+        update_plan.checksum(identity)
+        update_plan.number(revision)
+        need(result in ('confirmed', 'recovered'))
+    current = private_result(state)
+    if current:
+        rows.append(current)
+    return rows[-16:]
+
+
+def partial_history(state):
+    """Keep unfinished plans separate from the final receipts used by older readers."""
+    rows = list(state.get('paused_plans', []))
+    need(len(rows) <= 16)
+    if (state.get('private_delivery') is True and state.get('phase') == 'confirmed'
+            and 'transition' in state and state['revision'] < state['plan_revision']
+            and not any(k in state for k in ('pending_report', 'outcome', 'failures'))):
+        # read_state verified the signed step against the retained step.json.
+        rows.append([state['private_digest'], state['plan_revision'], state['revision'], state['step_sha256']])
+    latest = {}
+    for identity, target, step, checksum in rows:
+        update_plan.checksum(identity)
+        update_plan.checksum(checksum)
+        update_plan.number(target)
+        update_plan.number(step)
+        need(step < target and step <= state['revision'])
+        latest[identity] = [identity, target, step, checksum]
+    return list(latest.values())[-16:]
+
+
+def carry_history(state, previous):
+    # Keep the actual recovery point in addition to the file-level receipt.
+    # The saved step identifies the restored package pair on its "before" side.
+    # Do not raise the installed revision floor to an unattempted step.
+    rows = completed_history(previous)
+    state['completed'] = rows
+    # The current transaction replaces an older checkpoint for its own file.
+    # A waiting activation restores previous_state, including that checkpoint.
+    paused = [row for row in partial_history(previous) if row[0] != state.get('private_digest')]
+    if paused:
+        state['paused_plans'] = paused
+    restored = dict(previous.get('restored_steps', {}))
+    current = private_result(previous)
+    if current and current[2] == 'recovered' and current[1] != previous['revision']:
+        restored[current[0]] = [previous['revision'], previous['step_sha256']]
+    kept = {}
+    for identity, plan, result in rows:
+        if identity in restored:
+            step, checksum = restored[identity]
+            update_plan.number(step)
+            update_plan.checksum(checksum)
+            need(result == 'recovered' and step < plan)
+            kept[identity] = [step, checksum]
+    if kept:
+        state['restored_steps'] = kept
+
+
+def check_predecessor(prior, receipt, revision):
+    """Verify the original dev16 upgrade and its rollback resources without changing them."""
+    need(prior['phase'] == 'confirmed' and 'pending_report' not in prior)
+    number = prior['revision']
+    need(type(number) is int and 0 < number < revision)
+    need(prior['kit'] == {'before': companions.DEV16_KIT, 'after': companions.KITS[companions.OLD]})
+    private_bundle.check_identities(prior['files'], private_bundle.PREVIOUS)
+    folder = ROOT / str(number)
+    for name in release.NAMES:
+        release.validate_asset(prior['files'][name], raw(folder / name))
+    need(companions.inventory(companions.slot(prior)) == companions.DEV16_KIT)
+    site.saved(sys.modules[__name__], prior, previous=True)
+    original = raw(folder / 'receipt', 2048)
+    need(release.digest(original) == prior['original'])
+    record = json.loads(original)
+    need(record['account_runtime_version'] == private_bundle.PREVIOUS['old-helper.deb'][0])
+    need(record['core_sha256'] == companions.CORE)
+    record['account_runtime_version'] = companions.OLD
+    need(receipt == release.canonical(record))
+
+
+def check_origin(state):
+    """Check the saved dev18 identity, including after an interrupted trial."""
+    folder = ROOT / str(int(state['revision']))
+    receipt = raw(folder / 'receipt', 2048)
+    need(release.digest(receipt) == state['original'])
+    data = json.loads(receipt)
+    need(data['account_runtime_version'] == companions.version(state, False))
+    if 'transition' in state:
+        base = raw(folder / 'base-receipt', 2048)
+        need(release.digest(base) == state['base_sha256'])
+        baseline = json.loads(base)
+        need(isinstance(baseline['account_runtime_version'], str))
+        baseline['account_runtime_version'] = data['account_runtime_version']
+        need(data == baseline)
+        receipt = base
+    if data['core_sha256'] == site.CORE_HASH:
+        need(state['source_update'] is None)
+        return None
+    need(data['core_sha256'] == companions.CORE)
+    archived = raw(folder / 'source-update.json', 65536)
+    need(release.digest(archived) == state['source_update'])
+    check_predecessor(json.loads(archived), receipt, state['revision'])
+    return archived
+
+
+def verify_receipt(state, *, upgraded):
+    check_origin(state)
+    current = raw(RECEIPT, 2048)
+    if upgraded:
+        original = json.loads(raw(ROOT / str(int(state['revision'])) / 'receipt', 2048))
+        original['account_runtime_version'] = companions.version(state, True)
+        need(current == release.canonical(original))
+    else:
+        need(release.digest(current) == state['original'])
+
+
+def retain_basis(state, core, previous, receipt):
+    """Carry a bounded original receipt across routine upgrades and retries."""
+    folder = ROOT / str(state['revision'])
+    base, archived = receipt, None
+    if previous['phase'] in ('confirmed', 'recovered') and 'source_update' in previous:
+        confirmed = previous['phase'] == 'confirmed'
+        if 'transition' in previous:
+            prior = previous['transition']
+            need(update_plan.side(prior, confirmed) == update_plan.side(state['transition'], False))
+        else:
+            # One-time import of the exact legacy dev18 → dev19 record.
+            private_bundle.check_packages(previous['files'])
+            side = 'new' if confirmed else 'old'
+            for kind in ('helper.deb', 'desktop.deb'):
+                need(previous['files'][side + '-' + kind] == state['files']['old-' + kind])
+        verify_receipt(previous, upgraded=confirmed)
+        archived = check_origin(previous)
+        source = ROOT / str(previous['revision'])
+        base = raw(source / ('base-receipt' if 'transition' in previous else 'receipt'), 2048)
+        if confirmed:
+            # Validate the prior rollback resources while their original
+            # transaction is still current. No recursive journal nesting.
+            verify_packages(source, previous['files'], True)
+            need(companions.inventory(companions.slot(previous)) == previous['kit']['before'])
+        site.saved(sys.modules[__name__], previous)
+    elif core == site.CORE_HASH:
+        need(previous == {'phase': 'ready', 'revision': 0})
+    else:
+        need(core == companions.CORE)
+        check_predecessor(previous, receipt, state['revision'])
+        archived = raw(STATE, 65536)
+        need(archived == release.canonical(previous))
+    atomic(folder / 'base-receipt', base)
+    state['base_sha256'] = release.digest(base)
+    return archived
+
+
+def save_origin(state, core):
+    """Keep one bounded copy of the migration journal across retries and rollback."""
+    previous = read_state()
+    receipt = raw(RECEIPT, 2048)
+    need(release.digest(receipt) == state['original'])
+    need(type(previous['revision']) is int and 0 <= previous['revision'] < state['revision'])
+    if 'transition' in state:
+        archived = retain_basis(state, core, previous, receipt)
+    elif previous['phase'] == 'recovered':
+        # Preserve the revision floor, but never nest failed attempts in the next journal.
+        private_bundle.check_packages(previous['files'])
+        need(previous['original'] == state['original'])
+        archived = check_origin(previous)
+    elif core == site.CORE_HASH:
+        need(previous == {'phase': 'ready', 'revision': 0})
+        archived = None
+    else:
+        need(core == companions.CORE)
+        check_predecessor(previous, receipt, state['revision'])
+        archived = raw(STATE, 65536)
+        need(archived == release.canonical(previous))
+    state['source_update'] = None
+    if archived is not None:
+        atomic(ROOT / str(state['revision']) / 'source-update.json', archived)
+        state['source_update'] = release.digest(archived)
+    need(check_origin(state) == archived)
 
 
 def activate(folder, offer, previous, target, scanner):
@@ -644,9 +887,19 @@ def activate(folder, offer, previous, target, scanner):
     state = {'revision': offer['revision'], 'files': offer['files'], 'original': release.digest(receipt),
              'gadget': active(GADGET), 'scanner': scanner, 'filen': active(FILEN), 'observer': active(OBSERVE),
              'running': [unit for unit in BASELINE if active(unit)]}
-    if offer.get('channel') == release.PRIVATE_CHANNEL:
+    if 'transition' in offer:
+        state['transition'] = offer['transition']
+        state['step_sha256'] = release.digest(release.canonical(state['transition']))
+        state['plan_revision'] = offer['plan_revision']
+        check_transition(state)
+    # A later supported legacy offer can follow a rolled-back plan, too.
+    # Keep its receipts regardless of which channel starts the next attempt.
+    previous_state = read_state()
+    if offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE):
         state['private_delivery'] = True
         state['private_digest'] = offer['private_digest']
+    if 'transition' in state or 'transition' in previous_state or 'completed' in previous_state:
+        carry_history(state, previous_state)
     released = None
     try:
         if disconnected():
@@ -656,13 +909,13 @@ def activate(folder, offer, previous, target, scanner):
     except ERRORS:
         report('waiting')
         return
-    need(target[0] == companions.NEW)
+    need(target[0] == companions.version(state, True))
     companions.prepare(sys.modules[__name__], state, data['core_sha256'])
     validate_completion(previous[0])
     need(raw(RECEIPT, 2048) == receipt)
     site.prepare(sys.modules[__name__], state, folder)
     report('staged')
-    previous_state = read_state()
+    need(previous_state == read_state())
     need(not os.path.lexists(HOLD))
     reserve()
     journal(dict(state, previous_state=previous_state), 'preparing')
@@ -705,14 +958,18 @@ def verify_current(state, files):
 
 
 def verify_migration(state, files):
-    need(state.get('kit') == {'before': companions.KITS[companions.OLD],
-                              'after': companions.KITS[companions.NEW]})
-    need(files['new-helper.deb']['version'] == companions.NEW)
+    need(state.get('kit') == companions.expected_kit(state))
+    if 'transition' in state:
+        check_transition(state)
+        need(files == state['files'])
+    else:
+        private_bundle.check_packages(files)
+    verify_receipt(state, upgraded=True)
     folder = ROOT / str(int(state['revision']))
     verify_packages(folder, files, False, compare=True)
-    companions.verify(sys.modules[__name__], companions.NEW)
-    need(companions.inventory(companions.slot(state)) == companions.KITS[companions.OLD])
-    validate_completion(companions.NEW)
+    companions.verify_side(sys.modules[__name__], state, True)
+    need(companions.inventory(companions.slot(state)) == state['kit']['before'])
+    validate_completion(companions.version(state, True))
     site.verify(sys.modules[__name__], state, True, exact=False)
     # Read-only checks. Never start a paused worker or repair a partial install here.
     if system('show', FILEN, '-p', 'LoadState', '--value') == 'not-found':
@@ -764,8 +1021,90 @@ def cycle(recovery_only=False):
     apply_offer(state, offer, fetch)
 
 
+def plan_start(steps, versions):
+    for i, step in enumerate(steps):
+        if [step['files'][n]['version'] for n in release.NAMES[:2]] == versions:
+            return i
+    return None
+
+
+class InsufficientSpace(ValueError):
+    """A specific pre-activation refusal. Other errors may have uncertain effects."""
+
+
+def require_space(mib):
+    for mount in (ROOT, HELPER):
+        if shutil.disk_usage(mount).free < mib * 1024**2:
+            raise InsufficientSpace
+
+
+def apply_plan(state, offer, read_asset):
+    """Resolve a signed path from the actual card, never from its label alone."""
+    private = offer['channel'] == update_plan.PRIVATE
+    update_plan.schema({k: v for k, v in offer.items() if k != 'private_digest'}, time.time(), private)
+    steps = offer['steps']
+    versions = installed()
+    first = plan_start(steps, versions)
+    if first is None:
+        if (state['phase'] == 'confirmed' and state.get('transition') == steps[-1]
+                and state['revision'] == offer['revision']):
+            with installer_lock():
+                verify_current(state, steps[-1]['files'])
+            report('current')
+            return 'current'
+        report('blocked')
+        return 'blocked'
+    route = steps[first:]
+    if route[0]['revision'] <= state['revision']:
+        report('blocked')
+        return 'replay'
+    if not idle(active(FILEN), private):
+        report('waiting')
+        return 'waiting'
+    need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
+    need(not command('/usr/bin/dpkg', '--audit').strip())
+    require_space(128 + 64 * len(route))
+    # Stage the complete remaining route before pausing a service. Hash names
+    # prevent a newer GitHub upload mixing files with this signed plan.
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        for name, item in update_plan.assets({'steps': route}).items():
+            try:
+                data = read_asset(name)
+            except ERRORS:
+                report('offline')
+                return 'offline'
+            release.validate_asset(item, data)
+            atomic(Path(tmp) / name, data)
+        for i, step in enumerate(route):
+            dest = Path(tmp) / str(step['revision'])
+            dest.mkdir(mode=0o700)
+            for name, item in step['files'].items():
+                os.link(Path(tmp) / update_plan.asset_name(item), dest / name)
+            if not i:
+                verify_packages(dest, step['files'], True, compare=True)
+            verify_packages(dest, step['files'], False)
+            # The desktop's companion kit and its template origins must agree
+            # with the authorized step before any intermediate is committed.
+            site.templates(sys.modules[__name__], dest, dict(files=step['files'], transition=step))
+        for step in route:
+            step_offer = dict(channel=offer['channel'], issued=offer['issued'], expires=offer['expires'],
+                              transition=step, revision=step['revision'], files=step['files'],
+                              plan_revision=offer['revision'])
+            if private:
+                step_offer['private_digest'] = offer['private_digest']
+            dest = Path(tmp) / str(step['revision'])
+            result = apply_step(state, step_offer, lambda name: raw(dest / name))
+            if result != 'confirmed':
+                return result
+            state = read_state()
+            need(state['phase'] == 'confirmed' and state['transition'] == step)
+    return 'confirmed'
+
+
 def apply_offer(state, offer, read_asset):
     """Use the same validation, pause, activation and rollback for both sources."""
+    if 'steps' in offer:
+        return apply_plan(state, offer, read_asset)
     replay = offer['revision'] <= state['revision']
     if replay and state['phase'] == 'recovered':
         report('recovered')
@@ -790,17 +1129,24 @@ def apply_offer(state, offer, read_asset):
     if replay:
         report('blocked')
         return 'blocked'
-    need(versions == [files[n]['version'] for n in release.NAMES[:2]])
+    return apply_step(state, offer, read_asset)
+
+
+def apply_step(state, offer, read_asset):
+    files = offer['files']
+    need(offer['revision'] > state['revision'])
+    need(installed() == [files[n]['version'] for n in release.NAMES[:2]])
     need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
-    if not idle(active(FILEN), offer.get('channel') == release.PRIVATE_CHANNEL):
+    if not idle(active(FILEN), offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE)):
         report('waiting')
         return 'waiting'
-    for mount in (ROOT, HELPER):
-        need(shutil.disk_usage(mount).free >= 128 * 1024**2)
+    require_space(128)
     need(not command('/usr/bin/dpkg', '--audit').strip())
     folder = ROOT / str(offer['revision'])
     folder.mkdir(mode=0o700, exist_ok=True)
     trusted(folder)
+    if 'transition' in offer:
+        atomic(folder / 'step.json', release.canonical(offer['transition']))
     for name in release.NAMES:
         try:
             asset = read_asset(name)
@@ -844,7 +1190,8 @@ def main(recovery_only):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit(75) from None
-        if read_state()['phase'] == 'updater-install':
+        if (os.path.lexists(ROOT / 'updater-remove') or not Path(__file__).is_file()
+                or read_state()['phase'] == 'updater-install'):
             raise SystemExit(75)
         if not PUBLIC.exists():
             raise SystemExit(1)

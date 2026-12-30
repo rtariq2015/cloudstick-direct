@@ -1,0 +1,11 @@
+[Unit]
+Description=Finish offline CloudStick updater setup
+After=local-fs.target cloudstick-sd-finalize.service
+ConditionPathIsDirectory=/usr/share/cloudstick-first-update
+
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/bin/sh /usr/share/cloudstick-image-prepare updater
+TimeoutStartSec=15min
+RemainAfterExit=yes

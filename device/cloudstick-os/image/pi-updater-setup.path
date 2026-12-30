@@ -1,0 +1,11 @@
+[Unit]
+Description=Wait for CloudStick card setup to finish
+ConditionPathIsDirectory=/usr/share/cloudstick-first-update
+
+[Path]
+PathExists=/var/lib/cs-direct-firstboot-status/setup-complete
+TriggerLimitIntervalSec=1h
+TriggerLimitBurst=1
+
+[Install]
+WantedBy=multi-user.target

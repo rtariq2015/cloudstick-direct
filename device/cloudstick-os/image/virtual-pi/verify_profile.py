@@ -4,6 +4,8 @@ import gzip
 import hashlib
 import shlex
 import stat
+import subprocess
+import sys
 from pathlib import Path
 
 # Reviewed pair. Recheck the complete property diff if either tree changes.
@@ -68,6 +70,14 @@ def check_launchers(guest):
         raise ValueError('Unexpected active launch script')
 
 
+def check_trial(tree):
+    """Fail before QEMU starts if an update fixture mixes builds or cannot read a drive."""
+    fixture = tree / 'p41'
+    if any((fixture / name).exists() for name in ('path-id', 'transitions.py')):
+        subprocess.run([sys.executable, '-IB', Path(__file__).with_name('verify_trial.py'), fixture],
+                       check=True, timeout=15)
+
+
 def verify(card, guest):
     with gzip.open(card / 'kernel8.img', 'rb') as kernel:
         kernel_sha = hashlib.file_digest(kernel, 'sha256').hexdigest()
@@ -77,6 +87,7 @@ def verify(card, guest):
         raise ValueError('Recheck the device tree differences')
     check_launchers(guest)
     check_ramdisk(guest / 'tmp/main')
+    check_trial(guest / 'tmp/main')
     return kernel_sha
 
 
