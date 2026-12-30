@@ -1,5 +1,11 @@
 # Project changelog
 
+## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
+
+The proposed GitHub page and reviewed source are in [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16). The guide and Linux Link package are prepared for a draft. Public downloads remain on hold. Two offline builds matched all five package hashes. Of 439 offline checks, 438 passed and one root-only test was skipped. The first Link run omitted Python isolated mode. All 81 Link checks passed with the packaged launch mode. The illustrated guide has 14 pages. All 114 internal guide references resolved. The public update plan has the tested dev18 recovery pair and dev19 replacements. The plan remains unsigned. The new card archive matched the bytes assembled from the local build when decompressed.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Source `7927cf60523de867d547bd8ec377336149f9fa7e` · [Build details](../release/README.md)
+
 ## Automatic backup and public website test after revision 9 · 2026-12-30T12:27:18Z
 
 Five files in five folders totaled 65,755 bytes, including two identically named files with different contents. The laptop verified the writes and safely ejected the drive with the cable connected. Automatic verification took about 670 seconds from the source check. Both download paths matched the expected size and SHA-256 digest for every file. See the [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website). All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.

@@ -1,19 +1,31 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-30T12:27:18Z",
+  "updated_at": "2026-12-30T12:43:22Z",
   "development": {
-    "milestone": "Automatic backup and public website test after revision 9",
-    "overall_status": "All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared.",
+    "milestone": "First release candidate and illustrated user guide",
+    "overall_status": "The proposed GitHub page and reviewed source are in [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16). The guide and Linux Link package are prepared for a draft. Public downloads remain on hold.",
     "source_version": {
-      "git_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
-      "sha_semantics": "Merged base of the local changes. The checked-out PR head has the same tree. No new commit.",
+      "git_sha": "7927cf60523de867d547bd8ec377336149f9fa7e",
+      "sha_semantics": "Verified PR #16 source before this reporting commit. The earlier hardware test covers the matched packages. See the PR for current merge status.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-remote-update",
+      "branch": "rtariq2015/cloudstick-public-guide",
       "deployed_equivalence": "The private installation matched the signed revision 9 file and reviewed tool packages during this test. Observations are dated. This does not establish full device equivalence to a Git commit.",
-      "latest_application_commit": "66121b082fd7d44dc43b41598e3c9ea7d8a586fa"
+      "latest_application_commit": "7927cf60523de867d547bd8ec377336149f9fa7e"
     },
     "pull_requests": [
+      {
+        "number": 16,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/16",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-public-guide",
+        "verified_head_sha": "7927cf60523de867d547bd8ec377336149f9fa7e",
+        "verified_at": "2026-12-30T12:42:48Z",
+        "scope": "Source, guide and release preparation only."
+      },
       {
         "number": 15,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/15",
@@ -41,9 +53,10 @@
       }
     ],
     "active_tasks": [
-      "Keep the test samples and recovery copies. Public rollout remains separate."
+      "Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update."
     ],
     "completed_work": [
+      "Two offline builds matched all five package hashes. Of 439 offline checks, 438 passed and one root-only test was skipped. The first Link run omitted Python isolated mode. All 81 Link checks passed with the packaged launch mode. The illustrated guide has 14 pages. All 114 internal guide references resolved.",
       "All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. See the [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website).",
       "Rechecked the signed private application update and four matching packages for the tools and recovery. Verified Link dev20.2 against all 48 installed files. Confirmed Pi updater dev20.4 and both dev19 applications. The service snapshot caught a running status collection. Two seconds later, the history recorded a passing Guardian result that Link displayed. See the [installation checks](KNOWN-ISSUES.md#revision-9-installation).",
       "The [readiness checks](KNOWN-ISSUES.md#revision-9-device-readiness) confirmed a paired response and matching laptop files.",
@@ -156,8 +169,8 @@
       }
     ],
     "remaining_work": [
-      "Keep the test samples and recovery copies. Public rollout remains separate.",
-      "Qualify production trust setup, actual releases and device recovery before rollout.",
+      "Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update.",
+      "Verify the public release process on supported devices and retain recovery copies.",
       "Verify the publisher identity, authenticated initial downloads, exact signed public channel, clean laptop installation and spare physical card separately."
     ],
     "new_audit_findings": [
@@ -193,6 +206,20 @@
       "scope": "Historical whole-tree scan before the updater revision. See the focused checks in the build report."
     },
     "automated_tests": [
+      {
+        "scope": "Release candidate. Setup, updater, Link, card, Home and lab checks",
+        "passed": 438,
+        "failed": 0,
+        "skipped": 1,
+        "total": 439
+      },
+      {
+        "scope": "Build inventory against both rebuilds",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "total": 5
+      },
       {
         "scope": "Physical test. Five Filen and five authenticated website download comparisons",
         "passed": 10,
@@ -1070,6 +1097,11 @@
     },
     "reviews": [
       {
+        "reviewer": "Release documentation and scope check",
+        "reviewed_sha": "7927cf60523de867d547bd8ec377336149f9fa7e",
+        "result": "A read-only reviewer queried the checksum wording. The updated table names both downloads. A second read confirmed the Link hash and download names but counted six build entries. Direct file enumeration and checksum verification established exactly five build packages and two downloads. The review covered text and the staged diff. Package and PDF checks were separate. At the source commit, CodeRabbit skipped the draft. No GitHub Actions, GitHub reviewer approval or new Pullfrog review was recorded."
+      },
+      {
         "reviewer": "Independent offline path check",
         "reviewed_sha": "c9a51cffd60985041ace9c859f2bbefc3cac440f",
         "result": "Local dev19 package files and private test helper. No path mismatch identified for one shared directory. No new commit."
@@ -1226,18 +1258,18 @@
       }
     ],
     "defects_and_blockers": [
-      "A wider rollout, deliberate recovery and other cloud destinations are outside these [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website).",
+      "The local card image passed static checks only. First boot stages the publisher reference. Public updates still require a separate trusted approval key, verified key backups, both signatures and tests of online delivery and recovery. No public Pi installer or update is ready.",
       "The upgrade changed the app display and version only. An upgrade that replaces website or Guardian code, abrupt power loss and downloads of public software releases still need separate coverage. See [test limits](KNOWN-ISSUES.md)."
     ],
     "required_owner_approvals": [
-      "Separate approval is required for further live tests or publication."
+      "Separate approval for the merge and later release, signing, verification keys and physical tests."
     ],
-    "next_action": "Keep the test samples and recovery copies. Public rollout remains separate.",
-    "suggested_owner_prompt": "Review the remaining release requirements for this build.",
-    "pi_modified": true,
-    "pi_activity": "Only synthetic data, automatic backup records and normal service activity. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized. One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.",
+    "next_action": "Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update.",
+    "suggested_owner_prompt": "Merge PR #16 for the guide and source only. Keep all downloads in draft.",
+    "pi_modified": false,
+    "pi_activity": "No device, account or cloud file changes during release preparation. Hardware results below refer to the earlier private test.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "The first fresh staging check caught an earlier comparison copy before starting the guest. The lab then compared against the final inventory. The initial lab reader stalled before signing and was corrected. A later comparison on the fresh disk showed read-ahead pulling in reserved space. The revised preflight checks the staged packages and reader before boot. No failed app installation was retried. The separate overflow test stopped at two attempts. All prior counters are retained. Each dev19 reviewer ran once. One isolated reproduction, no corrective attempts or reset. One architecture consultation and one offline decision exercise. No production fix attempts or retry resets. Reusable update trial counters retained. One app trial per history. Deliberate lab failures and the interrupted tool test are expected cases. The host browser guard ran separately after nested Chromium refused startup. One isolated run per dev20 reviewer. No corrective attempts or counter resets. Dev20.1 local correction pass. Rechecked the boot fixture and corrected test expectations for mismatched results. One migrated stop before app changes on an unexpanded filesystem. Reran from the disposable baseline with first-boot expansion. No live attempt or counter reset. Dev20.1 independent review used one fixed read-only run per reviewer. No repair attempts, live actions or retry resets. Dev20.2 used two host passes for the updated message and one run per ARM history. The extra package check initially stubbed the final history write. It passed with the real history logic. No live attempts or reset. Dev20.2 review used one isolated read-only pass per reviewer. No corrective attempt, device operation or retry reset. Dev20.3 ran each virtual history once. Monitoring resumed on the same two guests after the first observer ended. Two test cleanup edits removed new style warnings. Chromium could not start inside a nested sandbox. Its guard passed using the existing browser sandbox. No live attempts or counter reset. Dev20.3 review used one independent read-only pass per reviewer. No correction, device operation or counter reset. Dev20.4 used one recovery fix and a style correction. Reran host checks on the final packages. The migrated test monitor stopped on a missing final line. Rechecked all final conditions at the next boot without repeating the upgrade. Each virtual history ran once. No live attempts or counter reset. Dev20.4 review used one independent read-only pass per reviewer. No live attempts, corrections or counter reset. One offline package comparison. Owner approved one private trial signing exception only. No deployment, publication or new trust settings. One paired diagnostic session. One supervised read-only administrator session was authorized and used. No automatic reconnect. Both administrator changes, private verification keys and two supervised connections were approved. Both connections are closed. The laptop confirmation applied only to this file. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized.",
+    "attempt_budget_state": "The first fresh staging check caught an earlier comparison copy before starting the guest. The lab then compared against the final inventory. The initial lab reader stalled before signing and was corrected. A later comparison on the fresh disk showed read-ahead pulling in reserved space. The revised preflight checks the staged packages and reader before boot. No failed app installation was retried. The separate overflow test stopped at two attempts. All prior counters are retained. Each dev19 reviewer ran once. One isolated reproduction, no corrective attempts or reset. One architecture consultation and one offline decision exercise. No production fix attempts or retry resets. Reusable update trial counters retained. One app trial per history. Deliberate lab failures and the interrupted tool test are expected cases. The host browser guard ran separately after nested Chromium refused startup. One isolated run per dev20 reviewer. No corrective attempts or counter resets. Dev20.1 local correction pass. Rechecked the boot fixture and corrected test expectations for mismatched results. One migrated stop before app changes on an unexpanded filesystem. Reran from the disposable baseline with first-boot expansion. No live attempt or counter reset. Dev20.1 independent review used one fixed read-only run per reviewer. No repair attempts, live actions or retry resets. Dev20.2 used two host passes for the updated message and one run per ARM history. The extra package check initially stubbed the final history write. It passed with the real history logic. No live attempts or reset. Dev20.2 review used one isolated read-only pass per reviewer. No corrective attempt, device operation or retry reset. Dev20.3 ran each virtual history once. Monitoring resumed on the same two guests after the first observer ended. Two test cleanup edits removed new style warnings. Chromium could not start inside a nested sandbox. Its guard passed using the existing browser sandbox. No live attempts or counter reset. Dev20.3 review used one independent read-only pass per reviewer. No correction, device operation or counter reset. Dev20.4 used one recovery fix and a style correction. Reran host checks on the final packages. The migrated test monitor stopped on a missing final line. Rechecked all final conditions at the next boot without repeating the upgrade. Each virtual history ran once. No live attempts or counter reset. Dev20.4 review used one independent read-only pass per reviewer. No live attempts, corrections or counter reset. One offline package comparison. Owner approved one private trial signing exception only. No deployment, publication or new trust settings. One paired diagnostic session. One supervised read-only administrator session was authorized and used. No automatic reconnect. Both administrator changes, private verification keys and two supervised connections were approved. Both connections are closed. The laptop confirmation applied only to this file. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized. Release preparation used two offline Link invocations. No live authority was reused.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -16030,6 +16062,22 @@
       "review": "An independent offline check matched the shared subfolder paths used by the backup worker, queue and Filen reader. The local rehearsal refused duplicate writes, wrong or damaged file data and seven unsafe queue conditions. No new application code, PR, GitHub Actions, CodeRabbit or Pullfrog review.",
       "limits": "One paired device and one batch of synthetic files. Both source and cloud samples remain in place. No physical rollback, restart, settings change, publication, personal file download or deletion.",
       "next_action": "Keep the test samples and recovery copies. Public rollout remains separate."
+    },
+    "public_candidate_dev204": {
+      "updated_at": "2026-12-30T12:43:22Z",
+      "source_commit": "7927cf60523de867d547bd8ec377336149f9fa7e",
+      "github": "At the source commit, CodeRabbit skipped the draft. No GitHub Actions, GitHub reviewer approval or new Pullfrog review was recorded.",
+      "results": "Two offline builds matched all five package hashes. Of 439 offline checks, 438 passed and one root-only test was skipped. The first Link run omitted Python isolated mode. All 81 Link checks passed with the packaged launch mode. The illustrated guide has 14 pages. All 114 internal guide references resolved.",
+      "review": "A read-only reviewer queried the checksum wording. The updated table names both downloads. A second read confirmed the Link hash and download names but counted six build entries. Direct file enumeration and checksum verification established exactly five build packages and two downloads. The review covered text and the staged diff. Package and PDF checks were separate.",
+      "scope": "Staged source rebuild, local non-booted compressed image, unsigned public plan, guide and Link downloads. A separate approval is needed for the merge and for publication.",
+      "checks": [
+        "python3 -IB tools/build_candidate.py",
+        "sha256sum --strict --check",
+        "python3 -B tools/render_project_status.py --check",
+        "git diff --check"
+      ],
+      "evidence": "[Release checklist](../release/CHECKLIST.md) and [build files](../release/SHA256SUMS).",
+      "limits": "The local card image passed static checks only. First boot stages the publisher reference. Public updates still require a separate trusted approval key, verified key backups, both signatures and tests of online delivery and recovery. No public Pi installer or update is ready."
     }
   },
   "operational_health": {

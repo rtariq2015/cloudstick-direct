@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
+
+The local card image passed static checks only. First boot stages the publisher reference. Public updates still require a separate trusted approval key, verified key backups, both signatures and tests of online delivery and recovery. No public Pi installer or update is ready. The first static inspection flagged an existing home folder. The original operating system templates matched, the system account directory was empty and both boot configuration files matched the distribution. These limited checks do not qualify an image for public use.
+
+A read-only reviewer queried the checksum wording. The updated table names both downloads. A second read confirmed the Link hash and download names but counted six build entries. Direct file enumeration and checksum verification established exactly five build packages and two downloads. The review covered text and the staged diff. Package and PDF checks were separate. At the source commit, CodeRabbit skipped the draft. No GitHub Actions, GitHub reviewer approval or new Pullfrog review was recorded.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Source `7927cf60523de867d547bd8ec377336149f9fa7e` · [Build details](../release/README.md)
+
 ## Revision 9 backup and website
 
 **2026-12-30T12:27:18Z · All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared.** Five files in five folders totaled 65,755 bytes, including two identically named files with different contents. The laptop verified the writes and safely ejected the drive with the cable connected. Automatic verification took about 670 seconds from the source check. Both download paths matched the expected size and SHA-256 digest for every file. One supervised non-administrator Pi login and one real five-file test were approved and used. No additional login or retry is authorized.

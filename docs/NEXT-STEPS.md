@@ -1,5 +1,15 @@
 # Next steps and priorities
 
+## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
+
+Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update.
+
+Suggested request
+
+> Merge PR #16 for the guide and source only. Keep all downloads in draft.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Source `7927cf60523de867d547bd8ec377336149f9fa7e` · [Build details](../release/README.md)
+
 ## Automatic backup and public website test after revision 9 · 2026-12-30T12:27:18Z
 
 The [five-file checks](KNOWN-ISSUES.md#revision-9-backup-and-website) cover the current test. All five automatic Filen copies and all five downloads from the signed-in public website matched the originals. The queue cleared. Keep the test samples and recovery copies. Public rollout remains separate.
