@@ -6,8 +6,17 @@
 | --- | --- | --- |
 | [Existing cards, revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) | Compatible dev18 to dev19 Pi update and recovery, Linux Link dev20.2 | Published. The installed dev20.6 updater verified the release on one existing Pi. |
 | New installation | Zero 2 W image with dev19 and updater dev20.6, Linux Link dev20.10 | For review. A new card still needs physical qualification. |
+| Local Link candidate | Linux Link dev20.11 | Adds [Update Link](../docs/UPDATING.md#update-link). A real upgrade with administrator approval is still pending. |
 
 [Release checklist](CHECKLIST.md) · [Package hashes](SHA256SUMS) · [One set of inputs](#one-set-of-inputs) · [Build locally](#rebuild-for-verification)
+
+## Publishing a future Link build
+
+Keep the existing Pi update channel intact. For a laptop-only release, use an immutable stable release tagged `cloudstick-link-<version>` with a numeric start, a lightweight commit tag and one matching `CloudStick-Link-<version>_all.deb`. Keep the Pi release marked as latest. The desktop can also read Link from a `cloudstick-r<number>` or `cloudstick-setup-<version>` release. Use the package version or its final `dev` suffix on the asset. Never reuse a package version for different files.
+
+The laptop looks at the first 50 public releases, skips drafts and prereleases, and picks the most recently published matching release. It checks GitHub’s signed release record, repository and owner, commit, asset and package identity before offering an upgrade. An expired certificate or unverifiable release stops the check. The [package policy](../device/cloudstick-os/laptop/link_upgrade.py) limits the upgrade to Link files and prevents installing extra dependencies. Changes outside that policy require a separately reviewed installation.
+
+Test a newer package on a disposable Linux installation before publishing, including approval, cancellation, interruption, a saved pairing and reopening Link. Keep the previous installer for recovery. The laptop installer does not automatically roll back an interrupted installation.
 
 ## Local USB permission
 
@@ -136,7 +145,7 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 | Installer helper | dev19, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh14, all | Internal input for a new device |
 | Pi updater | dev20.6, arm64 | GitHub release verification and recovery |
-| CloudStick Link | dev20.10, all | Linux app with optional saved Pi login, Install on Pi, Safely eject and automatic mounting on Reconnect USB |
+| CloudStick Link | dev20.11, all | Adds a manual GitHub update check for the laptop alongside Pi updates and USB controls |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 

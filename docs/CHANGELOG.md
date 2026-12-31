@@ -1,5 +1,21 @@
 # Project changelog
 
+## Link dev20.11 · 2026-12-31T19:53:56Z
+
+Added [Update Link](UPDATING.md#update-link) to the pairing and dashboard screens. A user can check GitHub, see the current and public versions, and choose whether to install a verified newer version. The Pi can be offline.
+
+At local application commit `12c527c327d5d31f35ef4912ecf1ea385278159e`, 162 packaged tests passed under Xvfb. The five groups were test_link_upgrade, test_link_app, test_usb_reconnect, test_usb_eject and test_pi_login. The packaged window verified the public dev20.2 installer and declined a downgrade. A changed proof stopped before download. APT planned one upgrade and no additional packages or removals. The dpkg no-action run and separate package-state check passed. A simulated activation checked 60 files, preserved a sample pairing and detected a changed installed file. No administrator installation ran.
+
+The first test fixture lacked a folder. An early build changed a shared theme. The corrected build confines the layout change to the laptop. All five package hashes matched with only the Link pin updated. The four Pi packages and first-boot tree were unchanged. The independent follow-up found the package policy, pre-install status check, recovery guidance and availability without a Pi login addressed. Ruff passed. Bandit reported 15 low-level subprocess notices, reviewed for fixed commands and bounded inputs. The property suite had 15 passes and one skip. Both offline browser sizes passed.
+
+## Spare-card and Link checks · 2026-12-31T18:10:38Z
+
+Verified the draft image after decompression and checked the boot and Linux partitions. Link dev20.10 matched all 54 installed files. Its desktop launcher opened. Isolated checks passed for setup, fingerprint comparison, cancellation, a saved pairing from the previous public app, simulated service reports and connection loss.
+
+## Setup guide published · 2026-12-31T17:53:02Z
+
+[PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) merged into main at `1865d6be73f5088424e49641af5a1b015c175661`. Verified the rendered home page and six public files. All 129 local links checked. Existing release assets stayed unchanged. No new release or device changes.
+
 ## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
 
 Prepared a Pi Zero 2 W image with dev19 apps and updater dev20.6, plus Link dev20.10 for Debian-based Linux. The dev19 desktop builder now verifies and applies the exact packaging difference for the original Pi version so the laptop protections can ship separately. Updated the illustrated guide. Archived ten old previews after verifying 51 assets. Simplified the current release description and confirmed all eight files are unchanged. Both new draft downloads matched the staged SHA-256 values.

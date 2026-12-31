@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-31T17:21:22Z (UTC). **Milestone:** CloudStick 42.16 · Two setup downloads.
-**Overall status:** Two files are staged privately and verified by download. The public page for existing cards is simpler. Its signed update and recovery files are unchanged. The new setup files still need physical checks before publication.
+**Updated:** 2026-12-31T19:53:56Z (UTC). **Milestone:** CloudStick Link dev20.11 · Laptop update check.
+**Overall status:** Local test build ready. Link verified the older public download and offered no downgrade. Newer-version installation was simulated. No system installation or publication.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `c1371546d8be6acc707332fd0a0661b6c21d8341` — Verified source and installation guide on PR #17 before this reporting commit. Main was 76306fe at preparation. See the PR for the current head. |
-| Current branch / PR record | `rtariq2015/cloudstick-downloads`; [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) OPEN / DRAFT → main; [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) CLOSED / MERGED → main; [PR #15](https://github.com/rtariq2015/cloudstick-direct/pull/15) CLOSED / MERGED → main; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) CLOSED / MERGED → main |
-| Active tasks | Review the simpler main page and instructions in PR #17 |
-| Completed tasks | Archived ten earlier previews after checking all 51 assets. One public update remains; Staged CloudStick OS for Pi Zero 2 W and Link for Linux. Checked both downloads against their original files; Verified a fresh installation and restart in a simulated Pi and checked Link unpacking on empty and existing test trees |
-| Remaining tasks | Test this exact image on a spare card and Link on a clean supported laptop; Complete the distribution review, authorize release and check the public links before announcing availability |
-| Source reconciliation | The five packages rebuilt from the source export match the pinned inventory. This is a new image built from a clean base. No live card was read or changed. |
-| Automated test results | Offline component tests including 138 Link tests in isolated Python: 511 passed / 1 skipped; Separate property tests: 15 passed / 1 skipped; Synthetic shell tests: 34 passed / 0 skipped; Offline browser sizes: 2 passed / 0 skipped; Virtual Pi fresh installation through normal restart: 1 passed / 0 skipped; Draft downloads checked byte for byte by SHA-256: 2 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent read-only review (c137154): Cleared source and draft preparation only. Verify distribution rights, hardware and final links before publishing.; CodeRabbit (c137154): Skipped the draft. No GitHub Actions checks reported at preparation.; Pullfrog (c137154): Optional workflow not invoked. |
-| Outstanding defects and blockers | Spare-card and clean-laptop tests remain open; The optional USB permission is private to an enrolled drive and laptop; Static analysis findings are recorded in the changelog |
-| Raspberry Pi modified? | **No** — Offline simulation only. No physical Pi or card access. |
-| Required owner approvals | Merge of PR #17 and later publication require separate decisions. Keep both files in draft for now |
-| Exact recommended next action | Review PR #17 for a source and guide merge, then arrange the spare-card and clean-laptop checks. |
-| Suggested owner prompt | Merge PR #17 into main and keep both new downloads in draft. |
-| Attempt budgets | Two build attempts including the dev19 packaging correction. Two Link test invocations including the isolated launch. One virtual install sequence. Its observer resumed without replaying a boot. |
+| Latest verified project commit | `12c527c327d5d31f35ef4912ecf1ea385278159e` — Local application commit. PR #17 is the earlier merged baseline. No PR for this update. |
+| Current branch / PR record | `rtariq2015/cloudstick-link-updater`; [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) CLOSED / MERGED → main; [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) CLOSED / MERGED → main; [PR #15](https://github.com/rtariq2015/cloudstick-direct/pull/15) CLOSED / MERGED → main; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) CLOSED / MERGED → main |
+| Active tasks | Laptop activation awaits separate approval. Spare-card testing is deferred. |
+| Completed tasks | Added Update Link before and after pairing, manual confirmation and checks before and after installing; Verified the live public package, tested the laptop installer in simulation and rebuilt the pinned kit |
+| Remaining tasks | Test an administrator-approved upgrade, interruption recovery and a newer public package; Retain the clean laptop, distribution and spare-card checks before release |
+| Source reconciliation | Only the Link installer changed. Four other packages and the first-boot files match the previous draft inputs. The draft downloads remain unchanged. |
+| Automated test results | Packaged Linux Link including 22 updater tests: 162 passed / 0 skipped; Properties: 15 passed / 1 skipped; Offline browser sizes: 2 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent read-only follow-up (12c527c): All three original findings addressed in source. No administrator installation tested.; GitHub checks, CodeRabbit and Pullfrog (12c527c): No PR or external review requested for this local build. |
+| Outstanding defects and blockers | Only an older Link release is public. The real administrator prompt, installation and recovery after interruption are unverified.; Spare-card and clean-laptop checks remain open |
+| Raspberry Pi modified? | **No** — Laptop tests used isolated fixtures and public release reads. No live Pi access. |
+| Required owner approvals | Separate authorization before laptop installation or external publication. A spare card requires identification and erase approval. |
+| Exact recommended next action | If authorized, close Link, preserve the existing installer, upgrade the laptop and verify the installed Update Link button and pairing. |
+| Suggested owner prompt | Install dev20.11 on the laptop and verify the saved pairing and the public update check. |
+| Attempt budgets | One missing test fixture directory and one shared-theme build mismatch were each corrected once. Initial review and one follow-up completed. No privileged attempts or retry of earlier ownership tests. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.
