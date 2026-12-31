@@ -113,7 +113,7 @@ Leave this private for normal backups or remote use of Link. If you want people 
 
 ### Eject from a remote desktop
 
-**Check your version first.** The public Link dev20.2 does not have USB controls. On a standard installation use **Eject** in Files. The extra controls below require a newer Link and a separate permission set up on the laptop for your particular drive. Other people's permissions cannot be reused.
+**Check your version first.** Older versions such as dev20.2 do not have USB controls. [Update Link](UPDATING.md#update-link) to get the new controls. On a standard installation use **Eject** in Files. The extra controls below require a newer Link and a separate permission set up on the laptop for your particular drive. Other people's permissions cannot be reused.
 
 If your CloudStick is plugged into a Linux laptop with Link dev20.7 or later and its one-time USB permission installed, you can leave both cables connected.
 
@@ -127,7 +127,7 @@ The permission applies to one laptop account and matching drive details. Apps un
 
 ### Bring the drive back without restarting the Pi
 
-In Link dev20.10 with the matching USB permission package 1.1, **Reconnect USB** also mounts your drive. That means it’s ready to use in Files without a second click to connect it. Keep both cables plugged in. Use Link on the laptop connected to the USB cable, either in person or through remote desktop. Set up pairing and verify the Pi identity first.
+In Link dev20.10 or later with the matching USB permission package 1.1, **Reconnect USB** also mounts your drive. That means it’s ready to use in Files without a second click to connect it. Keep both cables plugged in. Use Link on the laptop connected to the USB cable, either in person or through remote desktop. Set up pairing and verify the Pi identity first.
 
 1. After **Safely eject**, wait for backups to finish. Even files you haven’t changed may need five minutes or more to check. On the laptop, open **CloudStick Link → USB drive**.
 2. Choose **Check drive** if needed. When the drive is ejected, choose **Reconnect USB** once.

@@ -17,7 +17,10 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
     reader = unpack('cloudstick-updater', updater_version, 'arm64') / 'usr/lib/cloudstick-updater'
     link = unpack('cloudstick-link', link_version, 'all') / 'usr/share/cloudstick-link'
     desktop = unpack('cloudstick-first-setup', desktop_version, 'arm64')
-    for name in ('private_bundle.py', 'release.py', 'update_plan.py'):
+    if (link / 'link-version').read_text() != link_version + '\n':
+        raise ValueError('Link does not report its package version')
+    for name in ('private_bundle.py', 'release.py', 'update_plan.py', 'github_release.py', 'github_fetch.py',
+                 'github-release-ca.pem'):
         if (link / name).read_bytes() != (reader / name).read_bytes():
             raise ValueError('Link and the Pi disagree about the update format')
 
@@ -26,6 +29,7 @@ def verify(packages, work, updater_version, link_version, helper_version, deskto
     import companions
     import site_update
     import update_plan
+
     import release
 
     # The candidate manifest pins each archive independently. The tools

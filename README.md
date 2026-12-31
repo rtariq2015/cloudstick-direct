@@ -9,7 +9,9 @@ Turn a **Raspberry Pi Zero 2 W** into a USB drive that can back up your files ov
 | What are you setting up? | What to get |
 | --- | --- |
 | **A new Raspberry Pi** | **CloudStick OS** goes on a spare microSD card. The new image is being tested. [Check what you need](docs/START-HERE.md#1-start-with-a-spare-card) and wait for the image here before writing a card. |
-| **A Linux laptop** | [**Download CloudStick Link for Linux**](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-r10/CloudStick-Link-dev20.2_all.deb) · Public version **dev20.2**. Open the downloaded file, choose **Install**, then search for **CloudStick Link** in Applications. [Pair your laptop](docs/START-HERE.md#6-pair-your-laptop). |
+| **A Linux laptop** | [**Download CloudStick Link dev20.11**](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) for Debian-based Linux. Close Link, open the file and choose **Install** or **Upgrade**. Open **CloudStick Link** from Applications. [Pair a new laptop](docs/START-HERE.md#6-pair-your-laptop) or keep your saved pairing. |
+
+**Updating the laptop app?** If you already have **Update Link** in the sidebar, choose **Update Link → Check for updates**. Earlier versions need the download above once. [See the steps](docs/UPDATING.md#update-link).
 
 **Already have a working CloudStick?** Keep the card in your Pi. [Check which update fits](docs/UPDATING.md). The long filenames on GitHub are for the updater. Leave them there. The green **Code** button is for developers.
 

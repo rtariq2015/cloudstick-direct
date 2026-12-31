@@ -18,22 +18,26 @@ def build(out):
             (root / sub if sub == 'DEBIAN' else root / 'usr/share' / sub).mkdir(parents=True)
         share = root / 'usr/share'
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
-Version: 0.7.1~rc42.16~dev20.10
+Version: 0.7.1~rc42.16~dev20.11
 Architecture: all
 Section: utils
 Priority: optional
 Maintainer: CloudStick <build@localhost>
-Depends: python3 (>= 3.11), python3-tk, python3-gi, gir1.2-glib-2.0, udisks2, openssh-client, x-terminal-emulator
+Depends: python3 (>= 3.11), python3-tk, python3-gi, gir1.2-glib-2.0, udisks2, openssh-client, x-terminal-emulator, openssl, libsnappy1v5, pkexec, apt
 Recommends: gir1.2-secret-1
 Description: Check a paired CloudStick and install signed updates
 """)
         app = share / 'cloudstick-link'
-        for file in ('pi_login.py', 'link_askpass.py', 'saved_session.py',
+        for file in ('link_upgrade.py', 'link_update_ui.py', 'pi_login.py', 'link_askpass.py', 'saved_session.py',
                      'start.py', 'usb_eject.py', 'usb_reconnect.py', 'usb_reconnect_pi.py',
                      'remote.py', 'appearance.py', 'delivery.py', 'install_protocol.py', 'install_session.py'):
             shutil.copyfile(HERE / file, app / file)
-        for file in ('update_plan.py', 'private_bundle.py', 'release.py'):
+        for file in ('update_plan.py', 'private_bundle.py', 'release.py', 'github_fetch.py', 'github_release.py',
+                     'github-release-ca.pem'):
             shutil.copyfile(HERE.parent / 'automation' / file, app / file)
+        control = (root / 'DEBIAN/control').read_text()
+        version = next(line.split()[1] for line in control.splitlines() if line.startswith('Version:'))
+        (app / 'link-version').write_text(version + '\n')
         (app / 'art').mkdir()
         for icon in (HERE / 'art').glob('*.png'):
             shutil.copyfile(icon, app / 'art' / icon.name)

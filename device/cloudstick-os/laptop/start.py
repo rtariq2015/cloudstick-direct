@@ -18,6 +18,7 @@ if __name__ == '__main__':
 
 import cloudstick_link as link
 import delivery
+import link_update_ui
 import pi_login
 import remote
 import usb_eject
@@ -97,7 +98,7 @@ def show(root, target):
     try:
         profile = remote.profile(target)
     except link.FAILURES:
-        side(root)
+        link_update_ui.button(side(root), target)
         body = box(root, bg=PAPER, padx=28, pady=40)
         body.pack(fill='both', expand=True)
         label(body, 'Check the saved pairing', size=25, bold=True).pack(anchor='w')
@@ -132,6 +133,7 @@ def pairing(root, target):
         line.pack(fill='x', padx=18, pady=(20, 0))
         label(line, str(n+1), color=BLUE, bold=True).pack(side='left', anchor='n')
         label(line, text, wraplength=155, color=MUTED).pack(side='left', padx=(10, 0))
+    link_update_ui.button(rail, target, lambda: pair.instate(['disabled']))
     parent = box(root, bg=PAPER)
     parent.pack(fill='both', expand=True)
     frame, body = card(parent, x=10, y=10)
@@ -209,6 +211,9 @@ class Dashboard:
         self.controls()
         self.update_page()
         self.orca_tab()
+        self.link_updates = link_update_ui.button(
+            self.rail, target, lambda: self.busy or self.tracking or self.sending or self.releasing
+            or delivery.hold_reason(self.last_task, self.reviewed_task))
         self.select('Overview')
         self.main.bind('<Configure>', self.resize)
         self.enable()
@@ -744,6 +749,7 @@ class Dashboard:
         state = 'disabled' if self.busy else 'normal'
         hold = delivery.install_hold(self.target)
         reason = hold or delivery.hold_reason(self.last_task, self.reviewed_task)
+        self.link_updates.configure(state='disabled' if self.tracking or reason else state)
         ready = (self.fresh and not self.busy and not self.tracking and self.selected_update
                  and remote.STATUS in self.tools and not reason)
         self.send_update.configure(state='normal' if ready else 'disabled')
@@ -953,5 +959,13 @@ class Dashboard:
 
 if __name__ == '__main__':
     window = tk.Tk()
-    show(window, link.CLIENT / 'profile.json')
+    target = link.CLIENT / 'profile.json'
+    try:
+        with link.profile_lock(target):
+            show(window, target)
+    except (link.LinkWindowOpen, link.ProfileChanged):
+        messagebox.showinfo('CloudStick Link', 'Link is already open or being updated. '
+                            'Finish there before opening another window.', parent=window)
+        window.destroy()
+        raise SystemExit(0)
     window.mainloop()

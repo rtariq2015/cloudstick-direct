@@ -1,30 +1,43 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-31T17:21:22Z",
+  "updated_at": "2026-12-31T20:13:28Z",
   "development": {
-    "milestone": "CloudStick 42.16 · Two setup downloads",
-    "overall_status": "Two files are staged privately and verified by download. The public page for existing cards is simpler. Its signed update and recovery files are unchanged. The new setup files still need physical checks before publication.",
+    "milestone": "CloudStick Link dev20.11 · Public laptop release",
+    "overall_status": "The [Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) is live. The installed updater verified the public download. The Pi channel still serves revision 10. PR #18 proposes the main-page change.",
     "source_version": {
-      "git_sha": "c1371546d8be6acc707332fd0a0661b6c21d8341",
-      "sha_semantics": "Verified source and installation guide on PR #17 before this reporting commit. Main was 76306fe at preparation. See the PR for the current head.",
+      "git_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+      "sha_semantics": "Verified release tag cloudstick-link-20.11 and PR #18 before the reporting commit. The release tag stays fixed.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-downloads",
-      "deployed_equivalence": "The five packages rebuilt from the source export match the pinned inventory. This is a new image built from a clean base. No live card was read or changed.",
-      "latest_application_commit": "c1371546d8be6acc707332fd0a0661b6c21d8341"
+      "branch": "rtariq2015/cloudstick-link-updater",
+      "deployed_equivalence": "The public installer is identical to the reviewed desktop build. All 60 installed files matched. The Pi plan and all four referenced packages verified independently.",
+      "latest_application_commit": "12c527c327d5d31f35ef4912ecf1ea385278159e"
     },
     "pull_requests": [
       {
-        "number": 17,
-        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/17",
+        "number": 18,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/18",
         "state": "OPEN",
         "draft": true,
         "merged": false,
         "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-link-updater",
+        "verified_head_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+        "verified_at": "2026-12-31T20:13:28Z",
+        "scope": "Link updater source and laptop download instructions. The release is already public."
+      },
+      {
+        "number": 17,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/17",
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
+        "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-downloads",
-        "verified_head_sha": "c1371546d8be6acc707332fd0a0661b6c21d8341",
-        "verified_at": "2026-12-31T17:21:22Z",
-        "scope": "Source, setup and update guides. Separate from publishing downloads."
+        "verified_head_sha": "27c5bff913c5debaa0cfb25ef8c0f5d361c5006c",
+        "verified_at": "2026-12-31T17:53:02Z",
+        "scope": "Source, setup and update guides. Separate from publishing downloads.",
+        "merge_sha": "1865d6be73f5088424e49641af5a1b015c175661"
       },
       {
         "number": 16,
@@ -66,12 +79,12 @@
       }
     ],
     "active_tasks": [
-      "Review the simpler main page and instructions in PR #17"
+      "Main-page instructions await owner review of draft PR #18"
     ],
     "completed_work": [
-      "Archived ten earlier previews after checking all 51 assets. One public update remains",
-      "Staged CloudStick OS for Pi Zero 2 W and Link for Linux. Checked both downloads against their original files",
-      "Verified a fresh installation and restart in a simulated Pi and checked Link unpacking on empty and existing test trees"
+      "Published one Linux installer and its source under a protected release tag",
+      "Verified the public bytes, release proof and app behavior for current and simulated older versions",
+      "Verified the Pi channel and checked that the earlier release records and setup draft were unchanged"
     ],
     "component_status": [
       {
@@ -151,8 +164,9 @@
       }
     ],
     "remaining_work": [
-      "Test this exact image on a spare card and Link on a clean supported laptop",
-      "Complete the distribution review, authorize release and check the public links before announcing availability"
+      "Review the proposed main-page link",
+      "Test a real later version from the in-app button, a clean OS installation and recovery from an interrupted installation",
+      "Retain the separate spare-card and distribution checks for the OS image"
     ],
     "new_audit_findings": [
       {
@@ -188,45 +202,31 @@
     },
     "automated_tests": [
       {
-        "scope": "Offline component tests including 138 Link tests in isolated Python",
-        "passed": 511,
-        "skipped": 1,
-        "total": 512,
-        "failed": 0
-      },
-      {
-        "scope": "Separate property tests",
-        "passed": 15,
-        "skipped": 1,
-        "total": 16,
-        "failed": 0
-      },
-      {
-        "scope": "Synthetic shell tests",
-        "passed": 34,
+        "scope": "Fresh menu, simulated pairing, existing profile and disconnection",
+        "passed": 4,
         "skipped": 0,
-        "total": 34,
+        "total": 4,
         "failed": 0
       },
       {
-        "scope": "Offline browser sizes",
+        "scope": "Live GitHub check with actual and simulated version",
         "passed": 2,
         "skipped": 0,
         "total": 2,
         "failed": 0
       },
       {
-        "scope": "Virtual Pi fresh installation through normal restart",
-        "passed": 1,
+        "scope": "Pi revision 10 public plan and four files",
+        "passed": 5,
         "skipped": 0,
-        "total": 1,
+        "total": 5,
         "failed": 0
       },
       {
-        "scope": "Draft downloads checked byte for byte by SHA-256",
-        "passed": 2,
+        "scope": "Earlier installed-app suite on the identical build",
+        "passed": 162,
         "skipped": 0,
-        "total": 2,
+        "total": 162,
         "failed": 0
       }
     ],
@@ -833,35 +833,34 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent read-only review",
-        "reviewed_sha": "c1371546d8be6acc707332fd0a0661b6c21d8341",
-        "result": "Cleared source and draft preparation only. Verify distribution rights, hardware and final links before publishing."
+        "reviewer": "Independent read-only release review",
+        "reviewed_sha": "3a3edcd0524180ea8c559b49fef57a9558a88f68",
+        "result": "No source blocker. Binary, channel and release proof verified separately."
       },
       {
-        "reviewer": "CodeRabbit",
-        "reviewed_sha": "c1371546d8be6acc707332fd0a0661b6c21d8341",
-        "result": "Skipped the draft. No GitHub Actions checks reported at preparation."
+        "reviewer": "Independent documentation delta",
+        "reviewed_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+        "result": "Verified the four documentation changes and release guidance. No application change."
       },
       {
-        "reviewer": "Pullfrog",
-        "reviewed_sha": "c1371546d8be6acc707332fd0a0661b6c21d8341",
-        "result": "Optional workflow not invoked."
+        "reviewer": "GitHub checks for draft PR #18",
+        "reviewed_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+        "result": "CodeRabbit skipped the draft. No Actions runs or review threads. Pullfrog was not triggered. No external approval claimed."
       }
     ],
     "defects_and_blockers": [
-      "Spare-card and clean-laptop tests remain open",
-      "The optional USB permission is private to an enrolled drive and laptop",
-      "Static analysis findings are recorded in the changelog"
+      "The main page still links to dev20.2 until the PR is merged",
+      "The older version was simulated for the offer. A newer live installation from the updater is unverified."
     ],
     "required_owner_approvals": [
-      "Merge of PR #17 and later publication require separate decisions. Keep both files in draft for now"
+      "Owner requested this Link release. Merging PR #18, publishing the OS image and writing a spare card are separate decisions."
     ],
-    "next_action": "Review PR #17 for a source and guide merge, then arrange the spare-card and clean-laptop checks.",
-    "suggested_owner_prompt": "Merge PR #17 into main and keep both new downloads in draft.",
+    "next_action": "Review PR #18 to replace the old download link on the main page. Keep the OS image in draft.",
+    "suggested_owner_prompt": "Merge PR #18 and verify the main page downloads Link dev20.11. Keep the SD card image in draft.",
     "pi_modified": false,
-    "pi_activity": "Offline simulation only. No physical Pi or card access.",
+    "pi_activity": "Only public update files were checked. No connection to a physical Pi or change to a working installation.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "Two build attempts including the dev19 packaging correction. Two Link test invocations including the isolated launch. One virtual install sequence. Its observer resumed without replaying a boot.",
+    "attempt_budget_state": "One tag push, one draft upload and one publication. No installation or hardware attempts.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -17075,7 +17074,67 @@
             "result": "CodeRabbit skipped the draft. No Pullfrog or Actions runs or approval recorded for that snapshot. The local changes have no GitHub review."
           }
         ]
-      }
+      },
+      "merge_commit": "1865d6be73f5088424e49641af5a1b015c175661",
+      "merge_verified": "2026-12-31T17:53:02Z",
+      "documentation_links_checked": 129,
+      "setup_draft_verified": true
+    },
+    "spare_4216_checks": {
+      "observed_at": "2026-12-31T18:10:38Z",
+      "evidence": "Laptop and isolated loopback tests. Prior virtual Pi evidence retained separately.",
+      "verified_installed_files": 54,
+      "real_hardware_installs": 0,
+      "package_install_in_isolation": "incomplete",
+      "live_pairing": "untested",
+      "release_state": "draft"
+    },
+    "link_updater_2011": {
+      "artifact": "CloudStick-Link-dev20.11_all.deb",
+      "sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+      "source": "12c527c327d5d31f35ef4912ecf1ea385278159e",
+      "reported_at": "2026-12-31T19:53:56Z",
+      "observed_at": "2026-12-31T19:50:46Z",
+      "public_result": "cloudstick-r10 Link dev20.2, older, no offer",
+      "test_groups": [
+        "test_link_upgrade",
+        "test_link_app",
+        "test_usb_reconnect",
+        "test_usb_eject",
+        "test_pi_login"
+      ],
+      "evidence": "Unpacked release with isolated profile under Xvfb. Public GitHub read, altered-proof fixture, Debian version comparison, APT simulation, dpkg no-action run, separate database guard and simulated 60-file post-install check. No device or cloud storage tests.",
+      "system_install": false,
+      "published": false
+    },
+    "link_install_2011": {
+      "reported_at": "2026-12-31T20:02:02Z",
+      "activated_at": "2026-12-31T20:00:09.082915+00:00",
+      "check_observed_at": "2026-12-31T20:00:23Z",
+      "menu_observed_at": "2026-12-31T20:01:22Z",
+      "package_sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+      "source": "12c527c327d5d31f35ef4912ecf1ea385278159e",
+      "evidence": "Local Debian package installed with desktop approval. The Update Link window queried GitHub. The isolated test suite used simulated devices.",
+      "files_verified": 60,
+      "previous_installer_retained": true,
+      "older_offer": "dev20.2",
+      "menu_open": true,
+      "pairing_preserved": true,
+      "published": false,
+      "limits": "No new public version, failure recovery, real Pi connection or cloud backup tested."
+    },
+    "link_release_2011": {
+      "release": "https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11",
+      "published_at": "2026-12-31T20:11:00Z",
+      "source": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+      "sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+      "bytes": 94648,
+      "asset": "https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb",
+      "public_download_checked_at": "2026-12-31T20:11:18Z",
+      "ui_checked_at": "2026-12-31T20:11:41Z",
+      "pi_plan_checked_at": "2026-12-31T20:11:43Z",
+      "evidence": "GitHub release verification and anonymous installed Link check. Simulated older version in a separate test process. Pi compatibility checked locally with the released dev20.6 reader.",
+      "device_activity": false
     }
   },
   "operational_health": {

@@ -644,10 +644,48 @@ class Companion(unittest.TestCase):
         self.assertIn('restarted', view.outcome['text'])
         self.assertEqual(self.calls.count(SITE), 1)
 
+    def test_laptop_updates_available_without_pi_login(self):
+        with patch.object(start.pi_login, 'enabled', return_value=True), \
+             patch.object(start.pi_login, 'ready', return_value=False):
+            view = self.view()
+            view.root.geometry('770x550')
+            view.root.update()
+            button = view.link_updates
+            self.assertTrue(button.winfo_ismapped() and button.instate(['!disabled']))
+            button.invoke()
+            self.assertTrue(view.root.link_update.win.winfo_exists())
+            view.root.link_update.close()
+            self.transport.assert_not_called()
+            for key in ('busy', 'tracking'):
+                setattr(view, key, True)
+                view.enable()
+                self.assertTrue(button.instate(['disabled']))
+                setattr(view, key, False)
+            with patch.object(start.delivery, 'install_hold', return_value='pending'):
+                view.enable()
+                self.assertTrue(button.instate(['disabled']))
+
     def test_copy_only_connector(self):
         view = self.view()
         view.copy.invoke()
         self.assertEqual(view.root.clipboard_get(), '/usr/bin/cloudstick-link-mcp')
+        self.transport.assert_not_called()
+
+    def test_old_connector_stops_on_laptop_update(self):
+        command = Path(start.__file__).resolve().parents[2]/'bin/cloudstick-link-mcp'
+        stream = io.TextIOWrapper(io.BytesIO(b'{}\n'))
+        errors = io.StringIO()
+        real = Path.read_bytes
+        versions = iter([b'old', b'new'])
+
+        def read(path):
+            return next(versions) if path.name == 'link-version' else real(path)
+
+        with patch.object(sys, 'argv', [str(command)]), patch.object(sys, 'stdin', stream), \
+             patch.object(sys, 'stderr', errors), patch.object(sys, 'path', list(sys.path)), \
+             patch.object(Path, 'read_bytes', read), self.assertRaises(SystemExit):
+            runpy.run_path(str(command), run_name='__main__')
+        self.assertIn('Restart this connector', errors.getvalue())
         self.transport.assert_not_called()
 
     def test_installed_stdio_command(self):
@@ -1706,7 +1744,7 @@ class Companion(unittest.TestCase):
         with self.assertRaises(ValueError):
             start.delivery.acknowledge_transfer(self.target, self.profile, current)
         self.assertEqual(start.link.read(path), current)
-        previous = dict(pairing=current['pairing'], id=current['id'], received=False)
+        previous = {'pairing': current['pairing'], 'id': current['id'], 'received': False}
         start.link.save(path, dict(previous, id='f'*16))
         with self.assertRaises(ValueError):
             start.delivery.acknowledge_transfer(self.target, self.profile, previous)

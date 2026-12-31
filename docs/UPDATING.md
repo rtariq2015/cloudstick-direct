@@ -28,11 +28,25 @@ The Pi has its own update tool. When scheduled installation is enabled, it check
 
 ## Update Link
 
-1. Finish any transfer or update and close Link. Keep your existing pairing.
-2. Use the [laptop download](../README.md#downloads) only if it is newer than your installed version. Open the named **CloudStick Link** file on a compatible Debian-based Linux laptop and choose **Install** or **Upgrade**. Approve the laptop's usual software prompt.
-3. Open **Applications → CloudStick Link → Check now**. Check the Pi name or address and the time of the response. If anything looks wrong, keep your existing pairing and check the connection before trying again.
+**Update Link** changes the app on your Linux laptop. **Private update** is for the Pi. You can check for a laptop update without connecting to the Pi, changing the SD card or pairing again.
 
-Installing Link changes the laptop app. It leaves the Pi software alone. Updating the Pi also leaves Link alone.
+### If you see Update Link
+
+1. Finish any transfer or installation. Open **CloudStick Link** and choose **Update Link** on the left.
+2. Choose **Check for updates**. Link shows your version and checks GitHub. **No update needed** means your copy is the same as the public download or newer.
+3. If there is a newer verified version, choose **Install update** when you are ready. Approve the laptop’s normal software prompt. The saved Pi password is separate.
+4. Leave the window open until you see **Link is updated**. Choose **Close Link**, then open **CloudStick Link** again from Applications. Restart the Link connector in Orca if you use it.
+
+![Example from testing. Link says No update needed when the laptop is ahead of the public release.](images/link-update.png)
+
+### If you do not see Update Link
+
+The button starts with **dev20.11**. Earlier versions need a one-time manual upgrade. Use the [laptop download](../README.md#downloads) only when it is newer than your copy. Close Link, open the **CloudStick Link** file and choose **Upgrade** in your laptop’s software installer. Keep your existing pairing.
+
+### If an update stops
+
+- **Check unavailable** means Link could not reach GitHub or verify the package. Check your internet connection and try again later.
+- If another software update is running, let it finish and reopen Link. If the installer reports an interrupted installation, use the laptop’s software installer to finish or repair it with the same verified package. Keep your pairing and leave the Pi alone.
 
 ## What gets updated?
 

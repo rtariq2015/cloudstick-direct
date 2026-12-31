@@ -1,5 +1,29 @@
 # Next steps and priorities
 
+## Link dev20.11 published · 2026-12-31T20:13:28Z
+
+Use the [published Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) for the first upgrade from an older build. Existing dev20.11 users can select **Update Link → Check for updates**. Review [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) for the main-page download link. Leave the separate setup image in draft.
+
+## Link dev20.11 installation · 2026-12-31T20:02:02Z
+
+The laptop installation is complete. Open **CloudStick Link → Update Link → Check for updates** when you want to check for a new version. The [illustrated guide](UPDATING.md#update-link) shows what to expect.
+
+Keep both setup downloads in draft. Test a newer public offer and interruption recovery in a disposable environment before wider distribution. The spare-card test can wait for a separate card.
+
+## Link dev20.11 · 2026-12-31T19:53:56Z
+
+The laptop test build is ready. With owner approval, preserve dev20.10 for recovery, close Link and use the normal laptop installer once. Verify **Update Link** with and without a saved pairing. The [guide](UPDATING.md#update-link) explains which button to use.
+
+Before publication, test a real newer verified offer, cancellation and recovery on a disposable Linux system. Keep the two setup downloads in draft. Return to the spare-card test when a separate card is available.
+
+## Spare-card and Link checks · 2026-12-31T18:10:38Z
+
+Identify the spare microSD before any write. Protect the working card and the paired Link profile. Complete the spare-card and clean laptop checks in the release checklist.
+
+## Setup guide published · 2026-12-31T17:53:02Z
+
+The guide is live. Keep the new downloads in draft for the [physical test plan](../release/CHECKLIST.md#physical-test-preparation). Check redistribution terms before authorizing publication.
+
 ## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
 
 Review [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) for the source and plain-language guide. Keep setup downloads unpublished. Check the [physical test list](../release/CHECKLIST.md#physical-test-preparation) with a spare card and a clean laptop. Review redistribution terms. When authorized, update the availability wording in the home page and setup guide together, verify both public download links, and confirm the signed update channel still selects the right release.

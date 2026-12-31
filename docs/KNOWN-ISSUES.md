@@ -1,5 +1,21 @@
 # Known issues and evidence gaps
 
+## Link dev20.11 published · 2026-12-31T20:13:28Z
+
+The public installer now matches the installed version. The app verified it live. Testing the offer with a simulated lower version did not install a later build. A real later update, clean Linux installation and interruption recovery are still unverified. Until PR #18 merges, use the [Link release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) directly instead of the old main-page button.
+
+## Link dev20.11 installation · 2026-12-31T20:02:02Z
+
+Real desktop approval and a local upgrade have now passed on one Linux laptop. GitHub still offers an older build, so installing a newer release directly from GitHub remains unverified. Recovery after an interrupted installation and a clean laptop installation remain separate checks. No automatic rollback is claimed.
+
+## Link dev20.11 · 2026-12-31T19:53:56Z
+
+The older public release cannot demonstrate a live upgrade to a newer build. Tests used a real package and simulated authorization and activation. Desktop authorization, actual installation, recovery after interruption and a clean Linux install remain open. The pre-install guard checks the package status file and pending journal, with other package-manager metadata outside its scope. There is no automatic laptop rollback. Keep the prior installer available. No Pi, account or download changes were made.
+
+## Spare-card and Link checks · 2026-12-31T18:10:38Z
+
+No spare card was available. Two isolated package installation attempts stopped on file ownership. Unpacked app and installed desktop tests do not establish clean OS installation or real Pi connectivity. No live Pi or cloud activity.
+
 ## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
 
 The exact image has passed an offline virtual installation and restart. Physical USB, hardware startup, account sign-in and cloud transfers still need spare-card checks. The Link installer matched a previously tested package. A separate unpack check preserved a sample pairing and confirmed that the package includes no local USB permission. A clean laptop test remains. Only the older Link dev20.2 is currently public. Retain the existing update assets and URLs.
