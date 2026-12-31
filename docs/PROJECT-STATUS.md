@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-31T19:53:56Z (UTC). **Milestone:** CloudStick Link dev20.11 · Laptop update check.
-**Overall status:** Local test build ready. Link verified the older public download and offered no downgrade. Newer-version installation was simulated. No system installation or publication.
+**Updated:** 2026-12-31T20:02:02Z (UTC). **Milestone:** CloudStick Link dev20.11 · Laptop installation verified.
+**Overall status:** The laptop upgrade from dev20.10 succeeded. Link opened from the menu, recognized the saved pairing and verified the older public release. No downgrade was offered.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `12c527c327d5d31f35ef4912ecf1ea385278159e` — Local application commit. PR #17 is the earlier merged baseline. No PR for this update. |
+| Latest verified project commit | `1011808f4ad72884dbba26e458bd7268c6f36de2` — Local guide and source at verification. Application commit 12c527c. No new PR. |
 | Current branch / PR record | `rtariq2015/cloudstick-link-updater`; [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) CLOSED / MERGED → main; [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) CLOSED / MERGED → main; [PR #15](https://github.com/rtariq2015/cloudstick-direct/pull/15) CLOSED / MERGED → main; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) CLOSED / MERGED → main |
-| Active tasks | Laptop activation awaits separate approval. Spare-card testing is deferred. |
-| Completed tasks | Added Update Link before and after pairing, manual confirmation and checks before and after installing; Verified the live public package, tested the laptop installer in simulation and rebuilt the pinned kit |
-| Remaining tasks | Test an administrator-approved upgrade, interruption recovery and a newer public package; Retain the clean laptop, distribution and spare-card checks before release |
-| Source reconciliation | Only the Link installer changed. Four other packages and the first-boot files match the previous draft inputs. The draft downloads remain unchanged. |
-| Automated test results | Packaged Linux Link including 22 updater tests: 162 passed / 0 skipped; Properties: 15 passed / 1 skipped; Offline browser sizes: 2 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent read-only follow-up (12c527c): All three original findings addressed in source. No administrator installation tested.; GitHub checks, CodeRabbit and Pullfrog (12c527c): No PR or external review requested for this local build. |
-| Outstanding defects and blockers | Only an older Link release is public. The real administrator prompt, installation and recovery after interruption are unverified.; Spare-card and clean-laptop checks remain open |
-| Raspberry Pi modified? | **No** — Laptop tests used isolated fixtures and public release reads. No live Pi access. |
-| Required owner approvals | Separate authorization before laptop installation or external publication. A spare card requires identification and erase approval. |
-| Exact recommended next action | If authorized, close Link, preserve the existing installer, upgrade the laptop and verify the installed Update Link button and pairing. |
-| Suggested owner prompt | Install dev20.11 on the laptop and verify the saved pairing and the public update check. |
-| Attempt budgets | One missing test fixture directory and one shared-theme build mismatch were each corrected once. Initial review and one follow-up completed. No privileged attempts or retry of earlier ownership tests. |
+| Active tasks | No changes in progress. Spare-card testing remains deferred. |
+| Completed tasks | Retained dev20.10 and installed dev20.11 once with desktop administrator approval; Verified the installed files, package database, pairing and menu launch; Tested the Update Link window with and without a saved pairing and checked the public GitHub release |
+| Remaining tasks | Exercise a genuinely newer public offer and interruption recovery on a disposable system before broad release; Keep the existing clean laptop, spare-card and distribution checks |
+| Source reconciliation | All 60 installed Link files matched the reviewed dev20.11 package. The four Pi inputs and existing drafts are unchanged. No claim about live Pi state. |
+| Automated test results | Installed Link, isolated laptop suite including 22 updater tests: 162 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent read-only follow-up (12c527c): All three findings addressed in source before installation. The separate laptop result is recorded below.; GitHub checks, CodeRabbit and Pullfrog (12c527c): No PR or external review requested for this local build. |
+| Outstanding defects and blockers | GitHub has an older Link package. Installation from a newer live offer and recovery after interruption are unverified; Spare-card and clean-laptop tests remain open |
+| Raspberry Pi modified? | **No** — Link used locally saved pairing information and read the public GitHub release. No Pi connection or USB action was requested. |
+| Required owner approvals | Owner approved installation and verification on one laptop. Publication and spare-card writes remain separate. |
+| Exact recommended next action | Keep the current downloads in draft. Before publication, test acceptance of a newer release and recovery on a disposable Linux system. |
+| Suggested owner prompt | Plan a test of a newer Link release and interrupted installation on a disposable Linux system without changing the working laptop. |
+| Attempt budgets | One administrator installation succeeded. First menu launch used an expired display registration. One launch with the current desktop registration succeeded. Earlier attempt records remain unchanged. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.

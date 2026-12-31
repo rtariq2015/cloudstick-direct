@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Link dev20.11 installation · 2026-12-31T20:02:02Z
+
+Real desktop approval and a local upgrade have now passed on one Linux laptop. GitHub still offers an older build, so installing a newer release directly from GitHub remains unverified. Recovery after an interrupted installation and a clean laptop installation remain separate checks. No automatic rollback is claimed.
+
 ## Link dev20.11 · 2026-12-31T19:53:56Z
 
 The older public release cannot demonstrate a live upgrade to a newer build. Tests used a real package and simulated authorization and activation. Desktop authorization, actual installation, recovery after interruption and a clean Linux install remain open. The pre-install guard checks the package status file and pending journal, with other package-manager metadata outside its scope. There is no automatic laptop rollback. Keep the prior installer available. No Pi, account or download changes were made.

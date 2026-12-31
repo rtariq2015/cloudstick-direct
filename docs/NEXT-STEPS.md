@@ -1,5 +1,11 @@
 # Next steps and priorities
 
+## Link dev20.11 installation · 2026-12-31T20:02:02Z
+
+The laptop installation is complete. Open **CloudStick Link → Update Link → Check for updates** when you want to check for a new version. The [illustrated guide](UPDATING.md#update-link) shows what to expect.
+
+Keep both setup downloads in draft. Test a newer public offer and interruption recovery in a disposable environment before wider distribution. The spare-card test can wait for a separate card.
+
 ## Link dev20.11 · 2026-12-31T19:53:56Z
 
 The laptop test build is ready. With owner approval, preserve dev20.10 for recovery, close Link and use the normal laptop installer once. Verify **Update Link** with and without a saved pairing. The [guide](UPDATING.md#update-link) explains which button to use.

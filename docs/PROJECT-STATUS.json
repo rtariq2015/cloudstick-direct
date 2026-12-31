@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-31T19:53:56Z",
+  "updated_at": "2026-12-31T20:02:02Z",
   "development": {
-    "milestone": "CloudStick Link dev20.11 · Laptop update check",
-    "overall_status": "Local test build ready. Link verified the older public download and offered no downgrade. Newer-version installation was simulated. No system installation or publication.",
+    "milestone": "CloudStick Link dev20.11 · Laptop installation verified",
+    "overall_status": "The laptop upgrade from dev20.10 succeeded. Link opened from the menu, recognized the saved pairing and verified the older public release. No downgrade was offered.",
     "source_version": {
-      "git_sha": "12c527c327d5d31f35ef4912ecf1ea385278159e",
-      "sha_semantics": "Local application commit. PR #17 is the earlier merged baseline. No PR for this update.",
+      "git_sha": "1011808f4ad72884dbba26e458bd7268c6f36de2",
+      "sha_semantics": "Local guide and source at verification. Application commit 12c527c. No new PR.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
       "branch": "rtariq2015/cloudstick-link-updater",
-      "deployed_equivalence": "Only the Link installer changed. Four other packages and the first-boot files match the previous draft inputs. The draft downloads remain unchanged.",
+      "deployed_equivalence": "All 60 installed Link files matched the reviewed dev20.11 package. The four Pi inputs and existing drafts are unchanged. No claim about live Pi state.",
       "latest_application_commit": "12c527c327d5d31f35ef4912ecf1ea385278159e"
     },
     "pull_requests": [
@@ -67,11 +67,12 @@
       }
     ],
     "active_tasks": [
-      "Laptop activation awaits separate approval. Spare-card testing is deferred."
+      "No changes in progress. Spare-card testing remains deferred."
     ],
     "completed_work": [
-      "Added Update Link before and after pairing, manual confirmation and checks before and after installing",
-      "Verified the live public package, tested the laptop installer in simulation and rebuilt the pinned kit"
+      "Retained dev20.10 and installed dev20.11 once with desktop administrator approval",
+      "Verified the installed files, package database, pairing and menu launch",
+      "Tested the Update Link window with and without a saved pairing and checked the public GitHub release"
     ],
     "component_status": [
       {
@@ -151,8 +152,8 @@
       }
     ],
     "remaining_work": [
-      "Test an administrator-approved upgrade, interruption recovery and a newer public package",
-      "Retain the clean laptop, distribution and spare-card checks before release"
+      "Exercise a genuinely newer public offer and interruption recovery on a disposable system before broad release",
+      "Keep the existing clean laptop, spare-card and distribution checks"
     ],
     "new_audit_findings": [
       {
@@ -188,24 +189,10 @@
     },
     "automated_tests": [
       {
-        "scope": "Packaged Linux Link including 22 updater tests",
+        "scope": "Installed Link, isolated laptop suite including 22 updater tests",
         "passed": 162,
+        "skipped": 0,
         "total": 162,
-        "skipped": 0,
-        "failed": 0
-      },
-      {
-        "scope": "Properties",
-        "passed": 15,
-        "total": 16,
-        "skipped": 1,
-        "failed": 0
-      },
-      {
-        "scope": "Offline browser sizes",
-        "passed": 2,
-        "total": 2,
-        "skipped": 0,
         "failed": 0
       }
     ],
@@ -814,7 +801,7 @@
       {
         "reviewer": "Independent read-only follow-up",
         "reviewed_sha": "12c527c327d5d31f35ef4912ecf1ea385278159e",
-        "result": "All three original findings addressed in source. No administrator installation tested."
+        "result": "All three findings addressed in source before installation. The separate laptop result is recorded below."
       },
       {
         "reviewer": "GitHub checks, CodeRabbit and Pullfrog",
@@ -823,18 +810,18 @@
       }
     ],
     "defects_and_blockers": [
-      "Only an older Link release is public. The real administrator prompt, installation and recovery after interruption are unverified.",
-      "Spare-card and clean-laptop checks remain open"
+      "GitHub has an older Link package. Installation from a newer live offer and recovery after interruption are unverified",
+      "Spare-card and clean-laptop tests remain open"
     ],
     "required_owner_approvals": [
-      "Separate authorization before laptop installation or external publication. A spare card requires identification and erase approval."
+      "Owner approved installation and verification on one laptop. Publication and spare-card writes remain separate."
     ],
-    "next_action": "If authorized, close Link, preserve the existing installer, upgrade the laptop and verify the installed Update Link button and pairing.",
-    "suggested_owner_prompt": "Install dev20.11 on the laptop and verify the saved pairing and the public update check.",
+    "next_action": "Keep the current downloads in draft. Before publication, test acceptance of a newer release and recovery on a disposable Linux system.",
+    "suggested_owner_prompt": "Plan a test of a newer Link release and interrupted installation on a disposable Linux system without changing the working laptop.",
     "pi_modified": false,
-    "pi_activity": "Laptop tests used isolated fixtures and public release reads. No live Pi access.",
+    "pi_activity": "Link used locally saved pairing information and read the public GitHub release. No Pi connection or USB action was requested.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "One missing test fixture directory and one shared-theme build mismatch were each corrected once. Initial review and one follow-up completed. No privileged attempts or retry of earlier ownership tests.",
+    "attempt_budget_state": "One administrator installation succeeded. First menu launch used an expired display registration. One launch with the current desktop registration succeeded. Earlier attempt records remain unchanged.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -17080,6 +17067,22 @@
       "evidence": "Unpacked release with isolated profile under Xvfb. Public GitHub read, altered-proof fixture, Debian version comparison, APT simulation, dpkg no-action run, separate database guard and simulated 60-file post-install check. No device or cloud storage tests.",
       "system_install": false,
       "published": false
+    },
+    "link_install_2011": {
+      "reported_at": "2026-12-31T20:02:02Z",
+      "activated_at": "2026-12-31T20:00:09.082915+00:00",
+      "check_observed_at": "2026-12-31T20:00:23Z",
+      "menu_observed_at": "2026-12-31T20:01:22Z",
+      "package_sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+      "source": "12c527c327d5d31f35ef4912ecf1ea385278159e",
+      "evidence": "Local Debian package installed with desktop approval. The Update Link window queried GitHub. The isolated test suite used simulated devices.",
+      "files_verified": 60,
+      "previous_installer_retained": true,
+      "older_offer": "dev20.2",
+      "menu_open": true,
+      "pairing_preserved": true,
+      "published": false,
+      "limits": "No new public version, failure recovery, real Pi connection or cloud backup tested."
     }
   },
   "operational_health": {

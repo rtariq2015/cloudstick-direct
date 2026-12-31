@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | [Existing cards, revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) | Compatible dev18 to dev19 Pi update and recovery, Linux Link dev20.2 | Published. The installed dev20.6 updater verified the release on one existing Pi. |
 | New installation | Zero 2 W image with dev19 and updater dev20.6, Linux Link dev20.10 | For review. A new card still needs physical qualification. |
-| Local Link candidate | Linux Link dev20.11 | Adds [Update Link](../docs/UPDATING.md#update-link). A real upgrade with administrator approval is still pending. |
+| Local Link candidate | Linux Link dev20.11 | Adds [Update Link](../docs/UPDATING.md#update-link). A local upgrade with administrator approval passed. A newer public offer remains untested. |
 
 [Release checklist](CHECKLIST.md) · [Package hashes](SHA256SUMS) · [One set of inputs](#one-set-of-inputs) · [Build locally](#rebuild-for-verification)
 

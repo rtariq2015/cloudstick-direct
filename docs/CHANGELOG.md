@@ -1,5 +1,11 @@
 # Project changelog
 
+## Link dev20.11 installation · 2026-12-31T20:02:02Z
+
+Installed the reviewed dev20.11 Linux package over dev20.10 once with administrator approval. Retained the previous installer. All 60 files matched, the package audit was clean, the separate USB permission package stayed at 1.1 and the saved pairing was unchanged.
+
+All 162 tests passed against the installed copy under Xvfb with isolated test inputs. The installed window worked before and after pairing and verified GitHub’s older dev20.2 release without offering a downgrade. An initial menu launch used an expired desktop registration. Launching with the current session registration opened a visible Link window. No persistent display settings, Pi software or release assets changed.
+
 ## Link dev20.11 · 2026-12-31T19:53:56Z
 
 Added [Update Link](UPDATING.md#update-link) to the pairing and dashboard screens. A user can check GitHub, see the current and public versions, and choose whether to install a verified newer version. The Pi can be offline.
