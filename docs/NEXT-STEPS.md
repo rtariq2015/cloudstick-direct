@@ -1,5 +1,13 @@
 # Next steps and priorities
 
+## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
+
+Review [PR #19](https://github.com/rtariq2015/cloudstick-direct/pull/19) for the simpler download page. The [physical checklist](../release/CHECKLIST.md#physical-test-preparation) remains separate. Keep the working card intact.
+
+## Link dev20.11 main page verified · 2026-12-31T20:23:48Z
+
+Use [Download CloudStick Link dev20.11](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) once for older versions. In dev20.11, select **Update Link → Check for updates**. Verify the full installation from inside Link when a later release is available.
+
 ## Link dev20.11 published · 2026-12-31T20:13:28Z
 
 Use the [published Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) for the first upgrade from an older build. Existing dev20.11 users can select **Update Link → Check for updates**. Review [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) for the main-page download link. Leave the separate setup image in draft.

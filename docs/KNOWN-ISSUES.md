@@ -1,5 +1,13 @@
 # Known issues and evidence gaps
 
+## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
+
+The 42.16 image passed first start, setup and restart on an offline virtual Pi. A fresh installation on a physical spare card remains untested. The public release marked Latest serves the Pi updater and includes an earlier Link installer. Use the [laptop download](../README.md#downloads) for the current version.
+
+## Link dev20.11 main page verified · 2026-12-31T20:23:48Z
+
+The main-page download is current. A later in-app installation, clean Linux installation and recovery from interruption still need separate testing.
+
 ## Link dev20.11 published · 2026-12-31T20:13:28Z
 
 The public installer now matches the installed version. The app verified it live. Testing the offer with a simulated lower version did not install a later build. A real later update, clean Linux installation and interruption recovery are still unverified. Until PR #18 merges, use the [Link release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) directly instead of the old main-page button.

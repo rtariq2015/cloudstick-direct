@@ -3,25 +3,25 @@
 <!-- project-status-summary:start -->
 ## Latest Project Update for ChatGPT
 
-**Updated:** 2026-12-31T20:13:28Z (UTC). **Milestone:** CloudStick Link dev20.11 · Public laptop release.
-**Overall status:** The [Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) is live. The installed updater verified the public download. The Pi channel still serves revision 10. PR #18 proposes the main-page change.
+**Updated:** 2026-12-31T21:43:50Z (UTC). **Milestone:** CloudStick downloads and microSD instructions.
+**Overall status:** [Link dev20.11](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) is public. [The new guide](START-HERE.md#write-the-card-with-raspberry-pi-imager) explains which files to use. The CloudStick OS image passed a virtual fresh install and remains in draft until separate physical testing and release review.
 
 | Status field | Evidence at this update |
 |---|---|
-| Latest verified project commit | `708f0d0323e0e0f69c56fdc10b726b5563c9f491` — Verified release tag cloudstick-link-20.11 and PR #18 before the reporting commit. The release tag stays fixed. |
-| Current branch / PR record | `rtariq2015/cloudstick-link-updater`; [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) OPEN / DRAFT → main; [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) CLOSED / MERGED → main; [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) CLOSED / MERGED → main; [PR #15](https://github.com/rtariq2015/cloudstick-direct/pull/15) CLOSED / MERGED → main; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) CLOSED / MERGED → main |
-| Active tasks | Main-page instructions await owner review of draft PR #18 |
-| Completed tasks | Published one Linux installer and its source under a protected release tag; Verified the public bytes, release proof and app behavior for current and simulated older versions; Verified the Pi channel and checked that the earlier release records and setup draft were unchanged |
-| Remaining tasks | Review the proposed main-page link; Test a real later version from the in-app button, a clean OS installation and recovery from an interrupted installation; Retain the separate spare-card and distribution checks for the OS image |
+| Latest verified project commit | `5824ff2d46037e7c6e66321f6965566938755cad` — Documentation head of PR #19 before this status record, based on main at f24313e485d57ee36c55afc55fc3d1d8b45b01fe. |
+| Current branch / PR record | `rtariq2015/cloudstick-imager-guide`; [PR #19](https://github.com/rtariq2015/cloudstick-direct/pull/19) OPEN / DRAFT → main; [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) CLOSED / MERGED → main; [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) CLOSED / MERGED → main; [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) CLOSED / MERGED → main; [PR #15](https://github.com/rtariq2015/cloudstick-direct/pull/15) CLOSED / MERGED → main; [PR #14](https://github.com/rtariq2015/cloudstick-direct/pull/14) CLOSED / MERGED → main |
+| Active tasks | Review the proposed download page and spare-card instructions in PR #19 |
+| Completed tasks | Separated new-card setup, existing Pi updates and the Linux app; Explained the files in Releases and documented Imager through first startup; Confirmed that the laptop link returns the tested installer and that the public releases contain no card image |
+| Remaining tasks | Get separate approval before merging the documentation; Test a real later version from the in-app button, a clean OS installation and recovery from an interrupted installation; Retain the separate spare-card and distribution checks for the OS image |
 | Source reconciliation | The public installer is identical to the reviewed desktop build. All 60 installed files matched. The Pi plan and all four referenced packages verified independently. |
-| Automated test results | Fresh menu, simulated pairing, existing profile and disconnection: 4 passed / 0 skipped; Live GitHub check with actual and simulated version: 2 passed / 0 skipped; Pi revision 10 public plan and four files: 5 passed / 0 skipped; Earlier installed-app suite on the identical build: 162 passed / 0 skipped |
-| CodeRabbit / Pullfrog / independent reviews | Independent read-only release review (3a3edcd): No source blocker. Binary, channel and release proof verified separately.; Independent documentation delta (708f0d0): Verified the four documentation changes and release guidance. No application change.; GitHub checks for draft PR #18 (708f0d0): CodeRabbit skipped the draft. No Actions runs or review threads. Pullfrog was not triggered. No external approval claimed. |
-| Outstanding defects and blockers | The main page still links to dev20.2 until the PR is merged; The older version was simulated for the offer. A newer live installation from the updater is unverified. |
-| Raspberry Pi modified? | **No** — Only public update files were checked. No connection to a physical Pi or change to a working installation. |
-| Required owner approvals | Owner requested this Link release. Merging PR #18, publishing the OS image and writing a spare card are separate decisions. |
-| Exact recommended next action | Review PR #18 to replace the old download link on the main page. Keep the OS image in draft. |
-| Suggested owner prompt | Merge PR #18 and verify the main page downloads Link dev20.11. Keep the SD card image in draft. |
-| Attempt budgets | One tag push, one draft upload and one publication. No installation or hardware attempts. |
+| Automated test results | Local document links and anchors: 138 passed / 0 skipped; Offline Markdown layouts, two pages at 390 and 1280 pixels: 4 passed / 0 skipped; Anonymous laptop package comparison: 1 passed / 0 skipped |
+| CodeRabbit / Pullfrog / independent reviews | Independent documentation review (5824ff2): No material issue in README and setup guide. Physical and release checks remain open for the image.; GitHub draft PR #19 (5824ff2): CodeRabbit skipped the draft. No GitHub Actions runs or review threads at inspection. Pullfrog not triggered.; Independent read-only release review (3a3edcd): No source blocker. Binary, channel and release proof verified separately.; Independent documentation delta (708f0d0): Verified the four documentation changes and release guidance. No application change.; GitHub checks for draft PR #18 (708f0d0): CodeRabbit skipped the draft. No Actions runs or review threads. Pullfrog was not triggered. No external approval claimed.; PR #18 ready for review (b2f807d): Codex finished code and security reviews and signaled no findings with a thumbs-up. Security finding counts were not shown. CodeRabbit skipped, no GitHub Actions runs, Pullfrog not invoked. |
+| Outstanding defects and blockers | The 42.16 image still needs a physical spare card test and distribution review. A virtual installation passed.; Installing a later version of Link through Update Link is unverified. |
+| Raspberry Pi modified? | **No** — No device access. Earlier virtual results are historical. |
+| Required owner approvals | Documentation merge only. Card writing and publishing CloudStick OS each require separate approval. |
+| Exact recommended next action | Review the revised GitHub page. Keep the image in draft until the separate checks in the release checklist are complete. |
+| Suggested owner prompt | Merge the documentation in PR #19. Keep the SD card image in draft. |
+| Attempt budgets | One independent documentation review. No card, installation or release changes. |
 
 **Development status and device health are separate.**
 Operational evidence is a **non-live snapshot from 2026-12-07T02:24:21.624665+00:00**; current device health is unknown outside those observations. No automated live collector, reporting refresh service or external device control is enabled.

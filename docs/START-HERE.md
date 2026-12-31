@@ -2,11 +2,9 @@
 
 [Home](../README.md) · [Printable guide](CloudStick-Guide.pdf) · [Accounts](#4-connect-your-accounts) · [Test a backup](#5-check-your-first-backup) · [Find files](FILES.md) · [Laptop](#6-pair-your-laptop) · [Updates](UPDATING.md)
 
-**Already using CloudStick?** Leave the card in the Pi. Go straight to [Accounts](#4-connect-your-accounts), [laptop pairing](#6-pair-your-laptop) or [updates](UPDATING.md).
+**New Pi?** [Write a spare card with Raspberry Pi Imager](#1-start-with-a-spare-card) once CloudStick OS is available.
 
-**Starting from scratch?** Check [Downloads](../README.md#downloads) first. The current public release updates an existing Pi. Wait for the new card image before starting step 1. The examples below use sample data.
-
-**Have a laptop and a working Pi?** Skip to [step 6](#6-pair-your-laptop). Your Pi runs the backups even with Link closed.
+**Working Pi?** Leave the card in place. Go straight to [Accounts](#4-connect-your-accounts), [laptop pairing](#6-pair-your-laptop) or [updates](UPDATING.md). The Pi runs backups even with Link closed.
 
 ## Pick what you need
 
@@ -20,23 +18,56 @@
 
 ## 1. Start with a spare card
 
-You will need a Raspberry Pi Zero 2 W, a monitor and keyboard, a power supply, a USB data cable, a trusted Wi-Fi network and a spare microSD card with a reader. A 64 GB spare gives you room to try a 16 GiB USB drive. Set your working card aside.
+**CloudStick OS for the Raspberry Pi Zero 2 W is in testing.** You can read the steps now. Wait until the [Downloads section](../README.md#downloads) offers the CloudStick OS image before writing a card. If you already use CloudStick, keep your current card and [check for updates](UPDATING.md).
 
-| File | What to do |
-| --- | --- |
-| **CloudStick OS** ending in `.img.xz` | Write this file to a **spare** card with Raspberry Pi Imager. Leave the file compressed. |
-| **CloudStick Link** ending in `_all.deb` | Open this file on your Debian-based Linux laptop. This optional app helps you check and manage the Pi. |
+### What you need
 
-Use the named [downloads](../README.md#downloads). Leave the long filenames, source ZIP and update plan alone. If the Pi image is marked as unavailable, wait. A laptop installer cannot prepare a Pi.
+- A Raspberry Pi Zero 2 W, screen, keyboard, separate power supply and trusted Wi-Fi.
+- A computer with a card reader and a **spare microSD card**. For example, a 64 GB card gives you room to try a 16 GiB USB drive.
+- [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on that computer. Versions are available for Windows, macOS and Linux.
+- A USB data cable for later. Leave it unplugged during setup.
 
-**Check a download on Linux.** Open the file manager in the folder where you saved the file. Open a terminal in that folder. Type `sha256sum`, add a space, drag the downloaded file into the terminal and press Enter. Compare the entire long number with the line for that exact filename in the release's list of checksums for these downloads. If it differs or is missing, stop. This checks the download. The updater separately checks who signed a Pi update.
+### Check the image
 
-1. Confirm the Pi model and verify the download. Save a copy of anything you still need from the spare card. Writing the image erases it.
-2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html). On **Device**, select **Zero 2 W**. On **OS**, choose **Use custom**. Select the matching image. Double-check the card reader and capacity. Never select the computer disk or the CLOUDSTICK drive.
-3. Skip OS customization for this setup. Write the spare and let verification finish. Eject it safely, then put it in the powered-off Pi.
-4. Connect the screen and keyboard. Connect separate power to the port marked **PWR IN**. **Leave the USB data cable out** until setup and account connection finish. During welcome, create the user **pi**, set a private login password and join Wi-Fi.
+When the image is available, download **CloudStick OS** from [Downloads](../README.md#downloads). For the Zero 2 W, the filename ends in **Zero2W.img.xz**. Keep it compressed. Imager opens it directly.
 
-**What happens on the first start?** The new setup is designed to install the update tool once storage is ready. Leave the Pi powered through setup and the restart. It may finish checking the tool on the next normal start. Scheduled installs stay off. When you need a later update, check the [online update instructions](UPDATING.md#online-updates). You do not need a signing password. Install [CloudStick Link](#6-pair-your-laptop) separately on your laptop if you want remote help.
+CloudStick Link is an optional laptop app. Its `.deb` installer, GitHub’s source code ZIP and the Pi update packages cannot set up a new card.
+
+**Check the download before writing.** Find the SHA-256 checksum beside the exact filename in the release notes. This long number identifies the file. Use the instructions for your computer below. Compare all 64 characters. Capitalization does not matter. If the number is missing or different, stop.
+
+<details>
+<summary>Show file checks for Windows, macOS and Linux</summary>
+
+Open a terminal in the folder where you saved the download. Replace the example filename if your release lists a different one.
+
+- **Windows PowerShell** — `Get-FileHash -Algorithm SHA256 ".\CloudStick-OS-42.16-Zero2W.img.xz" | Select-Object -ExpandProperty Hash`.
+- **macOS Terminal** — `shasum -a 256 "CloudStick-OS-42.16-Zero2W.img.xz"`.
+- **Linux Terminal** — `sha256sum "CloudStick-OS-42.16-Zero2W.img.xz"`.
+
+</details>
+
+### Write the card with Raspberry Pi Imager
+
+> [!WARNING]
+> Writing the image erases everything on the selected drive. Copy anything you need off the spare card first. Keep your working card out of the reader. If you cannot identify the spare with certainty, cancel.
+
+1. **Device** — Open Raspberry Pi Imager. Select **Raspberry Pi Zero 2 W**, then **Next**.
+2. **OS** — Scroll to the bottom, choose **Use custom** and open the CloudStick OS `.img.xz` file from your Downloads folder. Choosing the recommended Raspberry Pi OS would give you a Pi without CloudStick.
+3. **Storage** — Insert the spare microSD card in the reader. Leave **Exclude system drives** checked. Match the reader and card capacity before selecting it. Never choose the **CLOUDSTICK** USB drive or your computer’s disk.
+4. **Customization** — If this screen appears, choose **Skip customisation**. If it does not appear, continue. You will set your login and Wi-Fi on the Pi.
+5. **Writing** — Check the model, CloudStick filename and destination again. Select **Write** and confirm the erase only when all three match.
+6. **Verification** — Leave the card connected while Imager checks the copy. If verification fails, stop and check the reader, card and download. At **Done**, choose **Finish**. Safely eject the card if Imager has not already done so.
+
+[Raspberry Pi’s illustrated Imager instructions](https://www.raspberrypi.com/documentation/computers/imager.html) show the screens. Use the CloudStick file for the OS step.
+
+### Start the Pi for the first time
+
+1. With the Pi powered off, insert the new card. Connect the screen and keyboard.
+2. Plug separate power into **PWR IN**. Leave the **USB** data port empty until setup and account connection are complete.
+3. At the welcome screen, create the username **pi**, set a private password and join Wi-Fi.
+4. When **CloudStick Setup** opens, continue to [Choose your services and drive](#2-choose-your-services-and-drive). Keep power connected through setup and the restart.
+
+The Pi sets up its updater once storage is ready. It may finish checking it on the next normal start. Scheduled installs start off. [Update a working Pi](UPDATING.md#online-updates) or [pair the optional laptop app](#6-pair-your-laptop).
 
 ## 2. Choose your services and drive
 
