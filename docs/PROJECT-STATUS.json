@@ -1,30 +1,44 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-31T20:13:28Z",
+  "updated_at": "2026-12-31T21:43:50Z",
   "development": {
-    "milestone": "CloudStick Link dev20.11 · Public laptop release",
-    "overall_status": "The [Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) is live. The installed updater verified the public download. The Pi channel still serves revision 10. PR #18 proposes the main-page change.",
+    "milestone": "CloudStick downloads and microSD instructions",
+    "overall_status": "[Link dev20.11](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) is public. [The new guide](START-HERE.md#write-the-card-with-raspberry-pi-imager) explains which files to use. The CloudStick OS image passed a virtual fresh install and remains in draft until separate physical testing and release review.",
     "source_version": {
-      "git_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
-      "sha_semantics": "Verified release tag cloudstick-link-20.11 and PR #18 before the reporting commit. The release tag stays fixed.",
+      "git_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
+      "sha_semantics": "Documentation head of PR #19 before this status record, based on main at f24313e485d57ee36c55afc55fc3d1d8b45b01fe.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-link-updater",
+      "branch": "rtariq2015/cloudstick-imager-guide",
       "deployed_equivalence": "The public installer is identical to the reviewed desktop build. All 60 installed files matched. The Pi plan and all four referenced packages verified independently.",
       "latest_application_commit": "12c527c327d5d31f35ef4912ecf1ea385278159e"
     },
     "pull_requests": [
       {
-        "number": 18,
-        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/18",
+        "number": 19,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/19",
         "state": "OPEN",
         "draft": true,
         "merged": false,
         "base_branch": "main",
+        "head_branch": "rtariq2015/cloudstick-imager-guide",
+        "verified_head_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
+        "verified_at": "2026-12-31T21:43:50Z",
+        "scope": "Download guidance, Raspberry Pi Imager and first start. Documentation only."
+      },
+      {
+        "number": 18,
+        "url": "https://github.com/rtariq2015/cloudstick-direct/pull/18",
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
+        "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-link-updater",
-        "verified_head_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
-        "verified_at": "2026-12-31T20:13:28Z",
-        "scope": "Link updater source and laptop download instructions. The release is already public."
+        "verified_head_sha": "b2f807d68f3a5e667d82d5c912e4bfdbd399e668",
+        "verified_at": "2026-12-31T20:23:48Z",
+        "scope": "Link updater source and laptop download instructions. The release is already public.",
+        "merge_commit_sha": "f24313e485d57ee36c55afc55fc3d1d8b45b01fe",
+        "merged_at": "2026-12-31T20:23:34Z"
       },
       {
         "number": 17,
@@ -79,12 +93,12 @@
       }
     ],
     "active_tasks": [
-      "Main-page instructions await owner review of draft PR #18"
+      "Review the proposed download page and spare-card instructions in PR #19"
     ],
     "completed_work": [
-      "Published one Linux installer and its source under a protected release tag",
-      "Verified the public bytes, release proof and app behavior for current and simulated older versions",
-      "Verified the Pi channel and checked that the earlier release records and setup draft were unchanged"
+      "Separated new-card setup, existing Pi updates and the Linux app",
+      "Explained the files in Releases and documented Imager through first startup",
+      "Confirmed that the laptop link returns the tested installer and that the public releases contain no card image"
     ],
     "component_status": [
       {
@@ -164,7 +178,7 @@
       }
     ],
     "remaining_work": [
-      "Review the proposed main-page link",
+      "Get separate approval before merging the documentation",
       "Test a real later version from the in-app button, a clean OS installation and recovery from an interrupted installation",
       "Retain the separate spare-card and distribution checks for the OS image"
     ],
@@ -202,32 +216,25 @@
     },
     "automated_tests": [
       {
-        "scope": "Fresh menu, simulated pairing, existing profile and disconnection",
+        "scope": "Local document links and anchors",
+        "passed": 138,
+        "total": 138,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "scope": "Offline Markdown layouts, two pages at 390 and 1280 pixels",
         "passed": 4,
-        "skipped": 0,
         "total": 4,
-        "failed": 0
+        "failed": 0,
+        "skipped": 0
       },
       {
-        "scope": "Live GitHub check with actual and simulated version",
-        "passed": 2,
-        "skipped": 0,
-        "total": 2,
-        "failed": 0
-      },
-      {
-        "scope": "Pi revision 10 public plan and four files",
-        "passed": 5,
-        "skipped": 0,
-        "total": 5,
-        "failed": 0
-      },
-      {
-        "scope": "Earlier installed-app suite on the identical build",
-        "passed": 162,
-        "skipped": 0,
-        "total": 162,
-        "failed": 0
+        "scope": "Anonymous laptop package comparison",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0
       }
     ],
     "test_refresh": {
@@ -833,6 +840,16 @@
     },
     "reviews": [
       {
+        "reviewer": "Independent documentation review",
+        "reviewed_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
+        "result": "No material issue in README and setup guide. Physical and release checks remain open for the image."
+      },
+      {
+        "reviewer": "GitHub draft PR #19",
+        "reviewed_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
+        "result": "CodeRabbit skipped the draft. No GitHub Actions runs or review threads at inspection. Pullfrog not triggered."
+      },
+      {
         "reviewer": "Independent read-only release review",
         "reviewed_sha": "3a3edcd0524180ea8c559b49fef57a9558a88f68",
         "result": "No source blocker. Binary, channel and release proof verified separately."
@@ -846,21 +863,26 @@
         "reviewer": "GitHub checks for draft PR #18",
         "reviewed_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
         "result": "CodeRabbit skipped the draft. No Actions runs or review threads. Pullfrog was not triggered. No external approval claimed."
+      },
+      {
+        "reviewer": "PR #18 ready for review",
+        "reviewed_sha": "b2f807d68f3a5e667d82d5c912e4bfdbd399e668",
+        "result": "Codex finished code and security reviews and signaled no findings with a thumbs-up. Security finding counts were not shown. CodeRabbit skipped, no GitHub Actions runs, Pullfrog not invoked."
       }
     ],
     "defects_and_blockers": [
-      "The main page still links to dev20.2 until the PR is merged",
-      "The older version was simulated for the offer. A newer live installation from the updater is unverified."
+      "The 42.16 image still needs a physical spare card test and distribution review. A virtual installation passed.",
+      "Installing a later version of Link through Update Link is unverified."
     ],
     "required_owner_approvals": [
-      "Owner requested this Link release. Merging PR #18, publishing the OS image and writing a spare card are separate decisions."
+      "Documentation merge only. Card writing and publishing CloudStick OS each require separate approval."
     ],
-    "next_action": "Review PR #18 to replace the old download link on the main page. Keep the OS image in draft.",
-    "suggested_owner_prompt": "Merge PR #18 and verify the main page downloads Link dev20.11. Keep the SD card image in draft.",
+    "next_action": "Review the revised GitHub page. Keep the image in draft until the separate checks in the release checklist are complete.",
+    "suggested_owner_prompt": "Merge the documentation in PR #19. Keep the SD card image in draft.",
     "pi_modified": false,
-    "pi_activity": "Only public update files were checked. No connection to a physical Pi or change to a working installation.",
+    "pi_activity": "No device access. Earlier virtual results are historical.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "One tag push, one draft upload and one publication. No installation or hardware attempts.",
+    "attempt_budget_state": "One independent documentation review. No card, installation or release changes.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -17134,7 +17156,34 @@
       "ui_checked_at": "2026-12-31T20:11:41Z",
       "pi_plan_checked_at": "2026-12-31T20:11:43Z",
       "evidence": "GitHub release verification and anonymous installed Link check. Simulated older version in a separate test process. Pi compatibility checked locally with the released dev20.6 reader.",
-      "device_activity": false
+      "device_activity": false,
+      "main_page_verification": {
+        "merged_at": "2026-12-31T20:23:34Z",
+        "sha": "f24313e485d57ee36c55afc55fc3d1d8b45b01fe",
+        "tree": "f4bd883f7b1726a6824eef0faf31a041bb612740",
+        "head": "b2f807d68f3a5e667d82d5c912e4bfdbd399e668",
+        "base": "1865d6be73f5088424e49641af5a1b015c175661",
+        "checked": "2026-12-31T20:23:42.807383+00:00",
+        "download_checked_at": "2026-12-31T20:23:41.366731+00:00",
+        "pr": 18,
+        "branch": "main",
+        "readme_sha": "ae9883ab650408b6ce40383c772b3419abc5d234",
+        "link": "https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb",
+        "sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+        "size": 94648,
+        "anonymous_download": true,
+        "public_rendered_page": true,
+        "pi_latest": "cloudstick-r10",
+        "other_releases_and_drafts_unchanged": true
+      }
+    },
+    "imager_guide": {
+      "release_check": "2026-12-31T21:40:54Z",
+      "layout_check": "2026-12-31T21:41:41Z",
+      "review": "2026-12-31T21:41:37Z",
+      "evidence": "Anonymous package comparison and signed-out GitHub release list, local Markdown preview, static links and independent text review. No new installation test.",
+      "previous_virtual_test": "See the two setup downloads entry in CHANGELOG.md on 2026-12-31. The offline ARM64 virtual Pi passed first start, setup and restart. Physical setup was deferred.",
+      "verification": "Check file links and headings, compare the installer with the release SHA-256, then run python3 -B tools/render_project_status.py --check and git diff --check."
     }
   },
   "operational_health": {

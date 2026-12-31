@@ -1,5 +1,13 @@
 # Project changelog
 
+## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
+
+Separated [CloudStick OS and CloudStick Link](../README.md#downloads) and explained the files listed in Releases. The [Imager instructions](START-HERE.md#write-the-card-with-raspberry-pi-imager) cover the spare card, custom image, verification and first startup. Checked 138 links and four local page layouts. The Linux installer matched its public release. No software or release assets changed.
+
+## Link dev20.11 main page verified · 2026-12-31T20:23:48Z
+
+Merged [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) into main at f24313e485d57ee36c55afc55fc3d1d8b45b01fe. The Linux download on the public page matched the tested installer byte for byte. GitHub still serves revision 10 to the Pi updater. The SD card image remains in draft.
+
 ## Link dev20.11 published · 2026-12-31T20:13:28Z
 
 Published [CloudStick Link dev20.11 for Linux](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) from commit 708f0d0323e0e0f69c56fdc10b726b5563c9f491. The rebuilt package, draft read-back, public download and installed file checks all matched the [pinned package](../release/SHA256SUMS). GitHub's release verifier and Link both accepted the release proof.
