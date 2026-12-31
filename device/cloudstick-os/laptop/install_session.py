@@ -1,4 +1,4 @@
-"""One supervised OpenSSH connection. The system terminal owns all password input."""
+"""One supervised OpenSSH connection. Manual input stays in the terminal."""
 import os
 import re
 import select
@@ -37,13 +37,15 @@ def environment():
     return env
 
 
-def connection(control, ip, alias):
+def connection(control, ip, alias, *, saved_hosts=None):
     if not re.fullmatch('cloudstick-[a-f0-9]{64}', alias):
         raise ValueError
-    return SSH + ['-M', '-N', '-S', control, '-oConnectTimeout=12',
-                  '-oGlobalKnownHostsFile=/dev/null', '-oUserKnownHostsFile=' + str(HOSTS),
+    auth = (['-oPreferredAuthentications=password', '-oPubkeyAuthentication=no',
+             '-oKbdInteractiveAuthentication=no', '-oIdentityAgent=none', '-oIdentityFile=none'] if saved_hosts else ['-oPreferredAuthentications=publickey,password'])
+    return SSH + auth + ['-M', '-N', '-S', control, '-oConnectTimeout=12',
+                  '-oGlobalKnownHostsFile=/dev/null', '-oUserKnownHostsFile=' + str(saved_hosts or HOSTS),
                   '-oHostKeyAlias=' + alias, '-oHostKeyAlgorithms=ssh-ed25519',
-                  '-oPreferredAuthentications=publickey,password', '-oNumberOfPasswordPrompts=1',
+                  '-oNumberOfPasswordPrompts=1',
                   '-oServerAliveInterval=15', '-oServerAliveCountMax=3', 'pi@' + link.address(ip)]
 
 
@@ -76,13 +78,22 @@ def administer(control, ip, digest, revision=None):
     args = channel(control, ip)
     operation = protocol.check_command(digest, revision) if revision is not None else protocol.install_command(digest)
     command = [*args[:-1], '-tt', args[-1], operation]
+    response, code = prompt(command)
+    return protocol.result(response, code, digest, revision)
+
+
+def prompt(command, *, password=None):
+    """Only answer the fixed first sudo prompt on this pinned command channel."""
     # Never time out or retransmit an installation. SSH itself detects a lost peer.
-    with subprocess.Popen(command, env=environment(), stdout=subprocess.PIPE) as proc:
+    pipes = {} if password is None else {'stdin': subprocess.PIPE, 'stderr': subprocess.DEVNULL}
+    with subprocess.Popen(command, env=environment(), stdout=subprocess.PIPE, **pipes) as proc:
+        first = True
         line = b''
         oversized = False
         response = None
         while byte := proc.stdout.read(1):
             if byte == b'\n':
+                first = False
                 if oversized:
                     response = b''
                 elif line.startswith(b'CLOUDSTICK '):
@@ -96,8 +107,16 @@ def administer(control, ip, digest, revision=None):
                 oversized = oversized or len(line) >= 256
                 line = (line + byte)[-256:]
                 if line.endswith(b'CloudStick administrator password: '):
-                    print('Pi administrator password (typing is hidden): ', end='', flush=True)
-        return protocol.result(None if line else response, proc.wait(), digest, revision)
+                    if password is None:
+                        print('Pi administrator password (typing is hidden): ', end='', flush=True)
+                    elif first and not oversized and line == b'CloudStick administrator password: ':
+                        first = False
+                        proc.stdin.write(password + b'\n')
+                        proc.stdin.flush()
+                    else:
+                        proc.terminate()
+                        raise PermissionError('Unexpected sign-in prompt')
+        return (None if line else response), proc.wait()
 
 
 def runtime():
@@ -176,7 +195,7 @@ class Session:
 
 
 @contextmanager
-def terminal(ip, alias, digest, *, revision=None):
+def terminal_peer(script):
     # A short, per-operation private directory fits the Unix socket name limit.
     with tempfile.TemporaryDirectory(prefix='link-', dir=runtime()) as directory:
         path = Path(directory) / 'link'
@@ -185,7 +204,7 @@ def terminal(ip, alias, digest, *, revision=None):
             listener.listen(1)
             listener.settimeout(20)
             child = subprocess.Popen([TERMINAL, '-e', '/usr/bin/python3', '-ISB',
-                                      str(Path(__file__).resolve()), str(path)], stdin=subprocess.DEVNULL,
+                                      str(script), str(path)], stdin=subprocess.DEVNULL,
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             # Some desktop launchers immediately delegate to an existing terminal.
             threading.Thread(target=child.wait, daemon=True).start()
@@ -193,11 +212,17 @@ def terminal(ip, alias, digest, *, revision=None):
         with peer:
             check_peer(peer)
             peer.settimeout(135)
-            action = 'install' if revision is None else str(revision)
-            peer.sendall(f'{ip} {alias} {digest} {action}'.encode('ascii'))
-            if peer.recv(32) != b'ready':
-                raise ConnectionError
-            yield Session(peer, str(path.parent / 'ssh'), ip, digest)
+            yield peer, str(path.parent / 'ssh')
+
+
+@contextmanager
+def terminal(ip, alias, digest, *, revision=None):
+    with terminal_peer(Path(__file__).resolve()) as (peer, control):
+        action = 'install' if revision is None else str(revision)
+        peer.sendall(f'{ip} {alias} {digest} {action}'.encode('ascii'))
+        if peer.recv(32) != b'ready':
+            raise ConnectionError
+        yield Session(peer, control, ip, digest)
 
 
 if __name__ == '__main__':

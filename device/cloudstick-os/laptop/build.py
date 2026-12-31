@@ -18,16 +18,19 @@ def build(out):
             (root / sub if sub == 'DEBIAN' else root / 'usr/share' / sub).mkdir(parents=True)
         share = root / 'usr/share'
         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
-Version: 0.7.1~rc42.16~dev20.2
+Version: 0.7.1~rc42.16~dev20.10
 Architecture: all
 Section: utils
 Priority: optional
 Maintainer: CloudStick <build@localhost>
-Depends: python3 (>= 3.11), python3-tk, openssh-client, x-terminal-emulator
+Depends: python3 (>= 3.11), python3-tk, python3-gi, gir1.2-glib-2.0, udisks2, openssh-client, x-terminal-emulator
+Recommends: gir1.2-secret-1
 Description: Check a paired CloudStick and install signed updates
 """)
         app = share / 'cloudstick-link'
-        for file in ('start.py', 'remote.py', 'appearance.py', 'delivery.py', 'install_protocol.py', 'install_session.py'):
+        for file in ('pi_login.py', 'link_askpass.py', 'saved_session.py',
+                     'start.py', 'usb_eject.py', 'usb_reconnect.py', 'usb_reconnect_pi.py',
+                     'remote.py', 'appearance.py', 'delivery.py', 'install_protocol.py', 'install_session.py'):
             shutil.copyfile(HERE / file, app / file)
         for file in ('update_plan.py', 'private_bundle.py', 'release.py'):
             shutil.copyfile(HERE.parent / 'automation' / file, app / file)
@@ -54,6 +57,7 @@ Categories=Utility;
         for item in [root, *root.rglob('*')]:
             item.chmod(0o755 if item.is_dir() else 0o644)
         connector.chmod(0o755)
+        (app / 'link_askpass.py').chmod(0o755)
         subprocess.run(['/usr/bin/dpkg-deb', '--root-owner-group', '--build', root, out],
                        check=True, env=dict(os.environ, SOURCE_DATE_EPOCH='1798384500'))
 

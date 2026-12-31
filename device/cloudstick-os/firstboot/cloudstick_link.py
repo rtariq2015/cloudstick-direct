@@ -174,10 +174,16 @@ def revision(target):
     return data.st_dev, data.st_ino, data.st_ctime_ns
 
 
+class SavedLogin(ProfileChanged):
+    """The desktop app needs to clear its saved credential first."""
+
+
 def forget_profile(target, expected):
     with profile_lock(target):
         if expected is None or revision(target) != expected:
             raise ProfileChanged
+        if os.path.lexists(target.with_name('remember.json')):
+            raise SavedLogin
         target.unlink()
         sync_directory(target.parent)
 
@@ -507,6 +513,8 @@ def pairing_panel(root, target, *, review_saved=None):
                 forget_profile(target, original)
             except LinkWindowOpen:
                 note.set(WINDOW_NOTICE)
+            except SavedLogin:
+                note.set('In CloudStick Link, choose Pi login and Forget saved login first.')
             except ProfileChanged:
                 note.set('The pairing changed or is in use. Reopen Link to check it.')
             except OSError:

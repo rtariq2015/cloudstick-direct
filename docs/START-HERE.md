@@ -4,7 +4,9 @@
 
 **Already using CloudStick?** Leave the card in the Pi. Go straight to [Accounts](#4-connect-your-accounts), [laptop pairing](#6-pair-your-laptop) or [updates](UPDATING.md).
 
-**Starting from scratch?** Wait for a release with a matching Zero 2 W card image. This test build has no approved download yet. Do not mix files from older previews. Pictures show the application running with sample data.
+**Starting from scratch?** Check [Downloads](../README.md#downloads) first. The current public release updates an existing Pi. Wait for the new card image before starting step 1. The examples below use sample data.
+
+**Have a laptop and a working Pi?** Skip to [step 6](#6-pair-your-laptop). Your Pi runs the backups even with Link closed.
 
 ## Pick what you need
 
@@ -20,22 +22,21 @@
 
 You will need a Raspberry Pi Zero 2 W, a monitor and keyboard, a power supply, a USB data cable, a trusted Wi-Fi network and a spare microSD card with a reader. A 64 GB spare gives you room to try a 16 GiB USB drive. Set your working card aside.
 
-| Look for this in an approved release | When to use it |
+| File | What to do |
 | --- | --- |
-| Zero 2 W image ending in **.img.xz** | Prepare a blank spare card. Writing the image erases the selected card. |
-| **CloudStick Link** ending in **_all.deb** | Install Link on a compatible Debian-based Linux laptop with Python 3.11 or later. |
-| **CloudStick.csupdate** | A separately supplied, signed file for a prepared Pi. The current public preview has no such download. |
+| **CloudStick OS** ending in `.img.xz` | Write this file to a **spare** card with Raspberry Pi Imager. Leave the file compressed. |
+| **CloudStick Link** ending in `_all.deb` | Open this file on your Debian-based Linux laptop. This optional app helps you check and manage the Pi. |
 
-Only use files listed together in the same approved [GitHub release](https://github.com/rtariq2015/cloudstick-direct/releases). The green **Code** button downloads source files for programmers. A laptop package alone cannot prepare a Pi.
+Use the named [downloads](../README.md#downloads). Leave the long filenames, source ZIP and update plan alone. If the Pi image is marked as unavailable, wait. A laptop installer cannot prepare a Pi.
 
-**Check a download on Linux.** Open the file manager in the folder where you saved the file. Open a terminal in that folder. Type `sha256sum`, add a space, drag the downloaded file into the terminal and press Enter. Compare the entire long number with the line for that exact filename in the release's **SHA256SUMS**. If it differs or is missing, stop. This checks the download. The updater separately checks who signed a Pi update.
+**Check a download on Linux.** Open the file manager in the folder where you saved the file. Open a terminal in that folder. Type `sha256sum`, add a space, drag the downloaded file into the terminal and press Enter. Compare the entire long number with the line for that exact filename in the release's list of checksums for these downloads. If it differs or is missing, stop. This checks the download. The updater separately checks who signed a Pi update.
 
 1. Confirm the Pi model and verify the download. Save a copy of anything you still need from the spare card. Writing the image erases it.
 2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html). On **Device**, select **Zero 2 W**. On **OS**, choose **Use custom**. Select the matching image. Double-check the card reader and capacity. Never select the computer disk or the CLOUDSTICK drive.
 3. Skip OS customization for this setup. Write the spare and let verification finish. Eject it safely, then put it in the powered-off Pi.
 4. Connect the screen and keyboard. Connect separate power to the port marked **PWR IN**. **Leave the USB data cable out** until setup and account connection finish. During welcome, create the user **pi**, set a private login password and join Wi-Fi.
 
-**What happens on the first start?** The new setup is designed to install the update tool once storage is ready. Leave the Pi powered through setup and the restart. It may finish checking the tool on the next normal start. Scheduled installs stay off. The public update service still needs final setup and testing. You do not need a signing password. Install [CloudStick Link](#6-pair-your-laptop) separately on your laptop if you want remote help.
+**What happens on the first start?** The new setup is designed to install the update tool once storage is ready. Leave the Pi powered through setup and the restart. It may finish checking the tool on the next normal start. Scheduled installs stay off. When you need a later update, check the [online update instructions](UPDATING.md#online-updates). You do not need a signing password. Install [CloudStick Link](#6-pair-your-laptop) separately on your laptop if you want remote help.
 
 ## 2. Choose your services and drive
 
@@ -59,6 +60,8 @@ Choose a website username and two different passwords, each 12–256 characters.
 6. Continue at **Installation 100% complete**. If you see an error, keep the card intact. Record the exact message without including passwords or codes. Avoid repeating preparation or pulling power.
 
 ## 4. Connect your accounts
+
+**Choose only what you need.** Filen saves online copies. Tailscale lets your own devices connect privately when you are away. Funnel gives your website a public address. For backups alone you can skip Tailscale, Funnel, Orca and laptop pairing.
 
 | When the screen asks for… | What to use |
 | --- | --- |
@@ -108,11 +111,38 @@ Leave this private for normal backups or remote use of Link. If you want people 
 
 [See where your files go and how to download one from the website](FILES.md).
 
+### Eject from a remote desktop
+
+**Check your version first.** The public Link dev20.2 does not have USB controls. On a standard installation use **Eject** in Files. The extra controls below require a newer Link and a separate permission set up on the laptop for your particular drive. Other people's permissions cannot be reused.
+
+If your CloudStick is plugged into a Linux laptop with Link dev20.7 or later and its one-time USB permission installed, you can leave both cables connected.
+
+1. On that laptop, save your work and close files and folders on **CLOUDSTICK**.
+2. Open **CloudStick Link → USB drive**. Choose **Safely eject** once.
+3. Wait for **Ejected**. The Pi can now check the files for backup. Allow about five minutes for new files to stop changing before uploads start. Check **Backup details** on the Pi to confirm the backup.
+
+If Link says the drive is busy, close the files using it and choose **Check drive**. If the drive changed or the laptop lacks permission, use the regular **Eject** control in Files. Never force a busy drive to eject.
+
+The permission applies to one laptop account and matching drive details. Apps under that account can request ejection. With permission package 1.1 they can also request a mount. The administrator can remove **cloudstick-link-eject** to revoke these extra permissions. Remote desktop access to the USB host is required for this workflow.
+
+### Bring the drive back without restarting the Pi
+
+In Link dev20.10 with the matching USB permission package 1.1, **Reconnect USB** also mounts your drive. That means it’s ready to use in Files without a second click to connect it. Keep both cables plugged in. Use Link on the laptop connected to the USB cable, either in person or through remote desktop. Set up pairing and verify the Pi identity first.
+
+1. After **Safely eject**, wait for backups to finish. Even files you haven’t changed may need five minutes or more to check. On the laptop, open **CloudStick Link → USB drive**.
+2. Choose **Check drive** if needed. When the drive is ejected, choose **Reconnect USB** once.
+3. With [Pi login](#save-your-pi-login-on-this-laptop) saved, Link signs in for you. Otherwise, enter your Pi password in the terminal if prompted. Leave Link open while it checks the backup queue and restarts only the USB drive service.
+4. Wait for **USB reconnected and mounted**. You can now use **CLOUDSTICK** in Files. Save and close your files before the next eject.
+
+If Link shows **USB returned · Check mount**, choose **Check drive**. If you recognize the correct drive in Files, select it there. Leave any unfamiliar drive alone. Link won’t repeat the reconnect or force the drive to mount. Opening the USB page and choosing **Check drive** only check the current state.
+
+If a backup needs attention, open **Backup details** on the Pi. Link leaves the drive ejected while files are waiting or skipped. If the result is unclear, choose **Check drive** to see whether it came back. Avoid repeating the request. Reconnect cannot restore a cable that is physically unplugged.
+
 ## 6. Pair your laptop
 
 Link is optional. It runs on compatible Debian-based Linux laptops with Python 3.11 or later. This preview has no native Windows or Mac installer. If the laptop's software installer reports missing requirements, stop and check compatibility. The package needs Python with Tk, the OpenSSH client and a terminal app.
 
-**Already installed?** Open the applications menu and search for **CloudStick Link**. Open it before starting the countdown on the Pi. If it is missing, wait for a compatible laptop package in [Releases](https://github.com/rtariq2015/cloudstick-direct/releases). You can finish setup without Link.
+**Already installed?** Open Applications and search for **CloudStick Link**. If you have a newer version, keep it. If you need the app, use the [Linux laptop download](../README.md#downloads). Open it before starting the countdown on the Pi.
 
 1. On a compatible Linux laptop, open the verified **CloudStick Link** laptop package in the software installer and choose **Install**. Once installed, use **Applications → CloudStick Link**. If you already have Link, open it first. No terminal or Python script is needed to open the app.
 2. On the Pi, open **Remote help** during setup or from Settings. Open **AI access**, choose **Local** for your home network or **Tailscale** for private access away, and choose **Pair laptop**. Review the access request.
@@ -124,6 +154,18 @@ Link is optional. It runs on compatible Debian-based Linux laptops with Python 3
 5. In Link choose **Check now**. Read the time beside the result. **Scheduled** tells you when Guardian is meant to run. **Last result** tells you what actually happened. **No recent report** means the result is unknown. Pairing allows diagnostics. Maintenance needs separate approval.
 
 Only one laptop can be paired at a time. Use **Pause** on the Pi for a break or **Revoke** to remove access. Use [the update guide](UPDATING.md) before attempting an installation.
+
+### Save your Pi login on this laptop
+
+Link dev20.9 and later can remember your Pi password for **Reconnect USB**, **Send only**, **Install on Pi** and **Check install**. You still decide when to run each action. This is optional.
+
+1. On a laptop you trust, open **CloudStick Link → Pi login**. Check that the address belongs to your paired Pi.
+2. Type the password you use to sign in to the Pi. Choose **Save Pi login**. Link saves it in the laptop’s password manager. It checks the password the next time you use one of those actions.
+3. If you change the password, choose **Pi login → Update Pi login**. To remove it, choose **Forget saved login**. Do this before uninstalling Link or switching to an older app.
+
+Other apps with access to the unlocked password manager could use that Pi password. Skip this option on shared laptops. Your laptop may still ask you to unlock its password manager. You need a compatible Linux Secret Service and the verified identity of your paired Pi. If the identity changes, stop and check the Pi before changing the login.
+
+Your laptop administrator account, website and Filen keep their own sign-ins. This option gives Orca no new controls.
 
 ### Use Link with Orca
 
@@ -141,6 +183,8 @@ After **Check now** shows your Pi, you can let Orca ask Link for a status report
 
 | What you see | What to try |
 | --- | --- |
+| Preparation stays at 33% | Leave power on. Check which step is running. If an error appears, save the message before trying again. Never format the card to clear a warning. |
+| Drive disappears after eject | This lets the Pi take over for backup. Wait for backup to finish. Use **Reconnect USB** if set up. Otherwise reconnect only the USB data cable once the Pi has separate power. |
 | Card check failed | Read the exact error. Check the available size. Leave the card as it is if space looks sufficient. |
 | Accounts offers to connect again | Reopening Setup can hide earlier results. Check the service in Home and the account before starting over. |
 | Pairing counts down | Switch to Link on the laptop. Enter the code there. Make sure both devices can reach each other. Guest networks may isolate them. |

@@ -1,7 +1,5 @@
-"""Fresh-card checks with temporary keys and simulated systemd, never host services."""
+"""Fresh-card checks with temporary files and simulated systemd, never host services."""
 import importlib.util
-import shutil
-import stat
 import sys
 import tempfile
 import unittest
@@ -10,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / 'release/publisher-ed25519.pub'
+CERT = ROOT / 'device/cloudstick-os/automation/github-release-ca.pem'
 
 
 def local_module(name, path):
@@ -21,83 +19,70 @@ def local_module(name, path):
 
 
 setup = local_module('firstboot_updater', 'device/cloudstick-os/image/firstboot_updater.py')
+hooks = local_module('updater_hooks', 'device/cloudstick-os/automation/updater_hooks.py')
 builder = local_module('build_candidate', 'tools/build_candidate.py')
 
 
 class Provision(unittest.TestCase):
     def setUp(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.stage = root / 'staged'
-        self.key = root / 'existing'
-        shutil.copyfile(PUBLIC, self.stage)
-        self.stage.chmod(0o644)
-        self.enterContext(patch.object(setup, 'KEY', self.key))
+        self.stage = root / 'stage'
+        self.stage.mkdir()
+        self.ca = root / 'github-release-ca.pem'
+        self.ca.write_bytes(CERT.read_bytes())
+        self.ca.chmod(0o644)
+        self.enterContext(patch.object(setup, 'AUTHORITY', self.ca))
         self.enterContext(patch.object(setup, 'STAGED', self.stage))
         self.enterContext(patch.object(setup.os, 'geteuid', return_value=0))
         self.enterContext(patch.object(sys, 'flags', SimpleNamespace(isolated=True)))
         self.enterContext(patch.object(sys, 'path', sys.path.copy()))
-        self.enterContext(patch.dict(sys.modules, updater_hooks=Mock()))
+        self.enterContext(patch.dict(sys.modules, updater_hooks=hooks))
         self.register = self.enterContext(patch.object(setup, 'check_recovery'))
-        # Simulate only the uid of these temporary files. Check real types, modes and bytes.
-        lstat = Path.lstat
+        actual = Path.lstat
 
         def simulated_uid(path):
-            info = lstat(path)
-            if path not in (self.stage, self.key):
+            info = actual(path)
+            if path != self.ca:
                 return info
-            return SimpleNamespace(st_uid=0, st_size=info.st_size, st_mode=info.st_mode)
+            return SimpleNamespace(st_uid=0, st_size=info.st_size, st_mode=info.st_mode, st_nlink=info.st_nlink)
 
         self.enterContext(patch.object(Path, 'lstat', simulated_uid))
 
-    def test_first_boot_and_cleanup_resume(self):
+    def test_registration_uses_packaged_authority_without_owner_keys(self):
         setup.main('preflight')
-        self.assertFalse(self.key.exists())
         setup.main('configure')
-        self.assertEqual(self.key.read_bytes(), PUBLIC.read_bytes())
-        first = self.key.stat().st_ino
-        setup.main('configure')
-        self.assertEqual(self.key.stat().st_ino, first)
-        self.stage.unlink()
         setup.main('check')
-        self.assertEqual(stat.S_IMODE(self.key.stat().st_mode), 0o644)
-        self.assertEqual(self.key.stat().st_nlink, 1)
+        self.assertEqual(self.register.call_args_list, [call(hooks, True), call(hooks, False)])
+        self.assertFalse(list(self.stage.iterdir()))
+        self.assertEqual(self.ca.read_bytes(), CERT.read_bytes())
 
-    def test_existing_unrelated_or_linked_keys_preserved(self):
-        for candidate in (b'other', b'', None):
-            with self.subTest(candidate=candidate):
-                if candidate is None:
-                    self.key.symlink_to(self.stage)
-                else:
-                    self.key.write_bytes(candidate)
-                for action in ('preflight', 'configure', 'check'):
-                    with self.assertRaises(SystemExit):
-                        setup.main(action)
-                if candidate is None:
-                    self.assertTrue(self.key.is_symlink())
-                else:
-                    self.assertEqual(self.key.read_bytes(), candidate)
-                self.key.unlink()
+    def test_mixed_staging_refused_and_left_intact(self):
+        for name in ('cloudstick-approval.pub', 'cloudstick-release.pub'):
+            key = self.stage / name
+            key.write_bytes(b'other')
+            for action in ('preflight', 'configure', 'check'):
+                with self.assertRaises(SystemExit):
+                    setup.main(action)
+            self.assertEqual(key.read_bytes(), b'other')
+            key.unlink()
         self.register.assert_not_called()
 
-    def test_untrusted_or_changed_staging(self):
-        for mode, key in ((0o666, PUBLIC.read_bytes()), (0o644, b'different')):
-            self.stage.write_bytes(key)
-            self.stage.chmod(mode)
+    def test_corrupt_or_writable_authority_stops_before_recovery(self):
+        for data, mode in ((b'other', 0o644), (CERT.read_bytes(), 0o666)):
+            self.ca.write_bytes(data)
+            self.ca.chmod(mode)
             with self.assertRaises(SystemExit):
-                setup.main('preflight')
-        self.assertFalse(self.key.exists())
-
-    def test_no_new_key_before_recovery_succeeds(self):
-        self.register.side_effect = SystemExit('registration incomplete')
+                setup.main('configure')
+        self.ca.unlink()
+        self.ca.symlink_to(CERT)
         with self.assertRaises(SystemExit):
             setup.main('configure')
-        self.assertFalse(self.key.exists())
+        self.register.assert_not_called()
 
-    def test_key_appearing_during_registration_survives(self):
-        self.register.side_effect = lambda *_: self.key.write_bytes(b'other')
+    def test_changed_during_registration_stops(self):
+        self.register.side_effect = lambda *_: self.ca.write_bytes(b'other')
         with self.assertRaises(SystemExit):
             setup.main('configure')
-        self.assertEqual(self.key.read_bytes(), b'other')
 
 
 class Completion(unittest.TestCase):
@@ -205,12 +190,10 @@ class Recovery(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def test_builder_rejects_different_publisher(self):
+    def test_builder_requires_pinned_authority(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / 'release').mkdir()
-            (root / 'release/publisher-ed25519.pub').write_bytes(b'another key')
-            with patch.object(builder, 'ROOT', root), self.assertRaisesRegex(ValueError, 'publisher'):
+            with self.assertRaisesRegex(ValueError, 'authority'):
                 builder.first_boot(root, root, {}, 'desktop', 'updater')
 
 

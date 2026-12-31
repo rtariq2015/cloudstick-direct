@@ -18,7 +18,10 @@ if __name__ == '__main__':
 
 import cloudstick_link as link
 import delivery
+import pi_login
 import remote
+import usb_eject
+import usb_reconnect
 from appearance import (
     BLUE,
     GOOD,
@@ -62,12 +65,19 @@ def show(root, target):
                     else 'Remove the saved connection from this laptop?')
         detail = ('Link saves one Pi at a time. Choose No to keep it. If you still have the old Pi, '
                   'choose Revoke in AI access there first.\n\n'
-                  'Yes removes the pairing on this laptop and opens the code boxes. '
+                  'Yes removes the pairing and any saved Pi login on this laptop and opens the code boxes. '
                   'You’ll need a new code to reconnect.')
         if not messagebox.askyesno('CloudStick Link', question, detail=detail, default='no', parent=root):
             return
         try:
-            link.forget_profile(target, original)
+            if pi_login.enabled(target):
+                pi_login.forget(target, original, remove_profile=True)
+            else:
+                link.forget_profile(target, original)
+        except pi_login.Unavailable:
+            messagebox.showerror('CloudStick Link', 'Could not clear the Pi login. Unlock your laptop password '
+                                 'manager and try again. Your pairing is still here.', parent=root)
+            return
         except link.LinkWindowOpen:
             messagebox.showerror('CloudStick Link', link.WINDOW_NOTICE, parent=root)
             return
@@ -167,6 +177,8 @@ class Dashboard:
         self.forget = ttk.Button(self.rail, image=root.art['forget'], text='  Forget pairing', compound='left',
                                  style='Nav.TButton', command=forget)
         self.forget.pack(side='bottom', fill='x', padx=12)
+        self.login = ttk.Button(self.rail, text='Pi login', command=self.login_dialog)
+        self.login.pack(side='bottom', fill='x', padx=12, pady=6)
         self.viewport = box(root, bg=PAPER)
         self.viewport.pack(fill='both', expand=True)
         self.main = box(self.viewport, bg=PAPER, padx=24, pady=16)
@@ -193,12 +205,89 @@ class Dashboard:
                           wraplength=435)
         self.note.pack(anchor='w')
         self.overview()
+        self.usb_page()
         self.controls()
         self.update_page()
         self.orca_tab()
         self.select('Overview')
         self.main.bind('<Configure>', self.resize)
         self.enable()
+
+    def sign_in_notice(self, manual):
+        if not pi_login.enabled(self.target):
+            return manual
+        return 'Link will use your saved Pi login.' if pi_login.ready(self.target) else pi_login.NOTICE
+
+    def login_dialog(self):
+        if self.busy or self.tracking:
+            return
+        saved = pi_login.enabled(self.target)
+        revision = link.revision(self.target)
+        win = tk.Toplevel(self.root)
+        win.title('CloudStick Link – Pi login')
+        win.face = self.root.face
+        win.transient(self.root)
+        win.resizable(False, False)
+        pane = box(win, padx=24, pady=22)
+        pane.pack(fill='both', expand=True)
+        label(pane, 'Pi login', size=23, bold=True).pack(anchor='w')
+        label(pane, 'Use one login for Reconnect USB, Send only, Install on Pi and Check install. '
+              'You still choose when to run each action.', wraplength=408).pack(anchor='w', pady=(8, 16))
+        label(pane, 'Pi password for pi at ' + self.profile['ip'], bold=True).pack(anchor='w')
+        entry = ttk.Entry(pane, show='•', exportselection=False, width=32)
+        entry.pack(fill='x', pady=6)
+        note = label(pane, 'Saved in your laptop’s password manager. Other apps with access to it while '
+                     'unlocked could use your Pi password.', color=MUTED, wraplength=408)
+        note.pack(anchor='w', pady=(4, 12))
+        row = box(pane)
+        row.pack(fill='x')
+
+        def close():
+            entry.delete(0, 'end')
+            win.destroy()
+            self.enable()
+
+        def change(*, remove=False):
+            value = '' if remove else entry.get()
+            entry.delete(0, 'end')
+            try:
+                if remove:
+                    pi_login.forget(self.target, revision)
+                elif not pi_login.valid(value):
+                    note.configure(text='Enter your Pi password. Leave out line breaks.', fg=WARNING)
+                    return
+                else:
+                    pi_login.remember(self.target, self.profile, delivery.destination(self.profile), value)
+            except (*link.FAILURES, *delivery.bundle.ERRORS):
+                note.configure(text='Could not complete this change. Check your laptop password manager, '
+                               'Pi identity and other Link windows.', fg=WARNING)
+                return
+            finally:
+                del value
+            close()
+            if self.usb_empty:
+                self.drive_note.configure(text=self.eject_guide())
+            if self.update_status.cget('text') in (delivery.LOGIN_GUIDE, 'Link will use your saved Pi login.',
+                                                    pi_login.NOTICE):
+                self.update_status.configure(text=self.sign_in_notice(delivery.LOGIN_GUIDE))
+
+        ttk.Button(row, text='Update Pi login' if saved else 'Save Pi login', style='Action.TButton',
+                   command=change).pack(side='right')
+        if saved:
+            ttk.Button(row, text='Forget saved login', command=lambda: change(remove=True)).pack(side='left')
+        ttk.Button(row, text='Cancel', command=close).pack(side='right', padx=6)
+        win.protocol('WM_DELETE_WINDOW', close)
+        win.bind('<Escape>', lambda _: close())
+        entry.bind('<Return>', lambda _: change())
+        win.update_idletasks()
+        win.geometry(f'+{max(0, self.root.winfo_rootx() + (self.root.winfo_width()-win.winfo_width())//2)}'
+                     f'+{max(0, self.root.winfo_rooty() + (self.root.winfo_height()-win.winfo_height())//2)}')
+        win.grab_set()
+        entry.focus_set()
+
+    def eject_guide(self):
+        return ('The Pi can check your files. When backups finish, choose Reconnect USB. '
+                + self.sign_in_notice('You may need your Pi password.'))
 
     def layout(self, event):
         # Keep the controls in easy reach even when the window fills a TV.
@@ -237,6 +326,8 @@ class Dashboard:
             page.pack_forget()
         self.title.configure(text=name)
         self.pages[name].pack(fill='both', expand=True)
+        if name == 'USB drive' and not self.busy:
+            self.usb_action()
 
     def tab(self, name, icon):
         button = ttk.Button(self.rail, text='   '+name, image=self.root.art[icon], compound='left',
@@ -278,6 +369,86 @@ class Dashboard:
             value.pack(anchor='w', pady=(2, 0))
             self.rows[name] = value
 
+    def usb_page(self):
+        self.usb_disk = None
+        self.usb_empty = False
+        self.releasing = False
+        page = self.tab('USB drive', 'usb')
+        frame, pane = card(page, x=18, y=14)
+        frame.pack(fill='both', expand=True)
+        bar = box(pane)
+        bar.pack(fill='x')
+        picture(bar, 'storage').pack(side='left', padx=(0, 10))
+        label(bar, 'CloudStick on this laptop', size=18, bold=True).pack(side='left')
+        guide = label(pane, 'Eject after copying files. When backups finish, Reconnect USB mounts the drive automatically.',
+                      color=MUTED, wraplength=410)
+        guide.pack(anchor='w', pady=(8, 12))
+        area = box(pane, bg=PANE, padx=12, pady=12)
+        area.pack(fill='x')
+        self.drive_title = label(area, 'Check drive', bold=True, size=16)
+        self.drive_title.pack(anchor='w')
+        self.drive_note = label(area, '', color=MUTED, wraplength=410)
+        self.drive_note.pack(anchor='w', pady=(5, 0))
+        self.wrap.extend([guide, self.drive_note])
+        buttons = box(pane)
+        buttons.pack(side='bottom', fill='x', pady=4)
+        self.drive_check = ttk.Button(buttons, text='Check drive', command=self.usb_action)
+        self.drive_check.pack(side='left')
+        self.drive_eject = ttk.Button(buttons, text='Safely eject', style='Action.TButton',
+                                      command=lambda: self.usb_action(release=True))
+        self.drive_reconnect = ttk.Button(buttons, text='Reconnect USB', style='Action.TButton',
+                                          command=lambda: self.usb_action(reconnect=True))
+        self.drive_eject.pack(side='right')
+        self.drive_progress = ttk.Progressbar(pane, mode='indeterminate')
+
+    def usb_action(self, *, release=False, reconnect=False):
+        if (self.busy or (release and self.drive_eject.instate(['disabled']))
+                or (reconnect and self.drive_reconnect.instate(['disabled']))):
+            return
+        selected = self.usb_disk if release else None
+        if release and (not selected or self.tracking or delivery.install_hold(self.target)):
+            return
+        if reconnect and (not self.usb_empty or self.tracking or delivery.install_hold(self.target)):
+            return
+        self.busy, self.releasing, self.usb_disk = True, release or reconnect, None
+        self.usb_empty = False
+        self.enable()
+        if reconnect:
+            self.drive_title.configure(text='Reconnecting USB…', fg=INK)
+            self.drive_note.configure(text=self.sign_in_notice('Sign in to the Pi in the terminal if asked.')
+                                      + ' Keep Link open. It can take a minute to check backups. '
+                                        'Only the USB drive service will restart.')
+        else:
+            self.drive_title.configure(text='Safely ejecting…' if release else 'Checking drive…', fg=INK)
+            self.drive_note.configure(text='Keep Link open and leave the USB cable connected.')
+        self.drive_progress.pack(fill='x', pady=8)
+        self.drive_progress.start(15)
+
+        def finish(result):
+            self.usb_disk, text, ok = result
+            self.releasing = self.busy = False
+            self.drive_progress.stop()
+            self.drive_progress.pack_forget()
+            title = 'USB returned · Check mount' if reconnect and text == usb_reconnect.MOUNT_FAILED else 'Check drive'
+            if ok:
+                title = 'Ejected' if release else 'USB drive ejected'
+                if self.usb_disk:
+                    title = 'USB reconnected and mounted' if reconnect else 'CLOUDSTICK  ·  Ready to eject'
+                else:
+                    self.usb_empty = True
+                    text = self.eject_guide()
+            self.drive_title.configure(text=title, fg=GOOD if ok and (release or self.usb_disk) else
+                                       MUTED if ok else WARNING)
+            self.drive_note.configure(text=text)
+            self.enable()
+
+        if reconnect:
+            link.background(self.root, lambda: usb_reconnect.run(self.target, self.profile),
+                            finish, lambda: finish((None, usb_reconnect.UNKNOWN, False)))
+        else:
+            link.background(self.root, lambda: usb_eject.run(self.target, self.profile, selected),
+                            finish, lambda: finish((None, usb_eject.UNKNOWN, False)))
+
     def controls(self):
         page = self.tab('Remote controls', 'control')
         self.outcome = label(page, 'Check your Pi before sending a request.', color=MUTED, wraplength=440)
@@ -310,7 +481,7 @@ class Dashboard:
                       color=MUTED, wraplength=410)
         guide.pack(anchor='w', pady=(6, 10))
         previous = delivery.last_transfer(self.target)
-        initial = previous or delivery.LOGIN_GUIDE
+        initial = previous or self.sign_in_notice(delivery.LOGIN_GUIDE)
         info = box(pane, bg=PANE, padx=9, pady=8)
         info.pack(fill='x', pady=(2, 4))
         self.update_status = label(info, initial, color=MUTED, wraplength=410)
@@ -332,9 +503,12 @@ class Dashboard:
         self.update_progress = ttk.Progressbar(pane, mode='indeterminate', length=120)
 
     def close(self):
+        if self.releasing:
+            self.select('USB drive')
+            return
         if self.sending:
             self.select('Private update')
-            self.update_status.configure(text='Please wait for the result. Keep the terminal and Link open.',
+            self.update_status.configure(text='Please wait for the result. Keep Link and any terminal open.',
                                          fg=WARNING)
             return
         self.root.destroy()
@@ -345,7 +519,8 @@ class Dashboard:
         try:
             saved = link.read(self.target.with_name('last-delivery.json'))
             question = (f"Check revision {saved['revision']}, file {saved['id']} on your paired Pi?\n\n"
-                        "Sign in through the terminal if asked. Link will only read the administrator’s "
+                        + self.sign_in_notice('Sign in through the terminal if asked.') +
+                        " Link will only read the administrator’s "
                         "update record. It will not send or install a file.")
         except link.FAILURES:
             self.enable()
@@ -363,7 +538,8 @@ class Dashboard:
             self.note.configure(text='Choose Check now for a fresh service report.')
             self.update_status.configure(text=text, fg=MUTED if ok else WARNING)
 
-        self.transfer_task('Checking the signed file’s result. Sign in through the terminal if asked…',
+        self.transfer_task('Checking the signed file’s result. ' + self.sign_in_notice(
+                               'Sign in through the terminal if asked…'),
                            lambda: delivery.reconcile(self.target, self.profile, saved), checked)
 
     def check_transfer(self):
@@ -461,12 +637,13 @@ class Dashboard:
                       "Backup and USB services may pause. The drive may reappear after the update or rollback. "
                       "Wait for Link’s result before using it.\n\n"
                       "Link uses one SSH connection to send, install and verify. "
-                      "Enter your Pi password only in the laptop terminal. No restart or formatting.")
+                      + self.sign_in_notice('Enter your Pi password only in the laptop terminal.')
+                      + ' No restart or formatting.')
         else:
             title = 'Send private update?'
             detail = (f"Send revision {revision} to {self.profile['ip']} in one SSH connection?\n\n"
                       f'File ID  {digest[:16]}\nInstallation requires separate approval on the Pi.\n\n'
-                      + delivery.LOGIN_GUIDE)
+                      + self.sign_in_notice(delivery.LOGIN_GUIDE))
         if not messagebox.askyesno(title, detail, default='no', parent=self.root):
             return
         if self.busy or action.instate(['disabled']) or self.selected_update is not selected:
@@ -570,11 +747,14 @@ class Dashboard:
         ready = (self.fresh and not self.busy and not self.tracking and self.selected_update
                  and remote.STATUS in self.tools and not reason)
         self.send_update.configure(state='normal' if ready else 'disabled')
-        terminal = delivery.install_session.available()
+        remembered = pi_login.enabled(self.target)
+        terminal = pi_login.ready(self.target) if remembered else delivery.install_session.available()
         self.install_update.configure(state='normal' if ready and terminal else 'disabled')
         checkable = hold in (delivery.protocol.RESULTS[tag] for tag in delivery.INSTALL_HOLDS)
         if not terminal and (checkable or not reason):
-            reason = delivery.NO_TERMINAL
+            reason = pi_login.NOTICE if remembered else delivery.NO_TERMINAL
+            if remembered:
+                self.send_update.configure(state='disabled')
         if reason and not self.busy and reason not in self.update_status['text']:
             self.update_hold.configure(text=reason)
             self.update_hold.pack(anchor='w', pady=(5, 0))
@@ -606,7 +786,25 @@ class Dashboard:
             self.install_update.pack(side='right', padx=(6, 0))
             self.send_update.pack(side='right')
         self.pick_update.configure(state='disabled' if self.busy or self.tracking or hold else 'normal')
+        self.drive_check.configure(state=state)
+        allowed = self.usb_disk and not self.busy and not self.tracking and not hold
+        self.drive_eject.configure(state='normal' if allowed else 'disabled')
+        can_connect = self.usb_empty and not self.busy and not self.tracking and not hold and terminal
+        self.drive_reconnect.configure(state='normal' if can_connect else 'disabled')
+        if not self.busy:
+            if self.usb_empty:
+                self.drive_eject.pack_forget()
+                self.drive_reconnect.pack(side='right')
+                if not terminal:
+                    self.drive_note.configure(text=pi_login.NOTICE if remembered else 'Reconnect USB needs a terminal on this laptop.')
+            else:
+                self.drive_reconnect.pack_forget()
+                self.drive_eject.pack(side='right')
+        if (self.usb_disk or self.usb_empty) and (self.tracking or hold):
+            self.drive_note.configure(text='Finish the current task or update before changing USB access.')
         self.check.configure(state=state)
+        self.login.configure(text=('Pi login  ✓' if terminal else 'Pi login  ·  Check') if remembered else 'Pi login',
+                             state='disabled' if self.tracking else state)
         self.forget.configure(state=state)
         self.enter_code.configure(state=state)
         for key, button in self.actions.items():

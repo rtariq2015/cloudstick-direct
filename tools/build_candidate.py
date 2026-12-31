@@ -6,7 +6,6 @@ import re
 import runpy
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -16,8 +15,8 @@ SUMS = ROOT / 'release/SHA256SUMS'
 KIT = {
     'cloudstick-installer': ('0.7.1~rc42.16~dev19', 'all'),
     'cloudstick-first-setup': ('0.7.0~rc42.16~dev19', 'arm64'),
-    'cloudstick-link': ('0.7.1~rc42.16~dev20.2', 'all'),
-    'cloudstick-updater': ('0.7.1~rc42.16~dev20.4', 'arm64'),
+    'cloudstick-link': ('0.7.1~rc42.16~dev20.10', 'all'),
+    'cloudstick-updater': ('0.7.1~rc42.16~dev20.6', 'arm64'),
 }
 CORE = 'cloudstick-installer_0.6.0+candidate3.fresh14_all.deb'
 
@@ -38,17 +37,17 @@ def first_boot(work, assets, expected, desktop, updater):
     share = tree / 'usr/share'
     stage.mkdir(parents=True)
     share.mkdir(parents=True)
-    public = ROOT / 'release/publisher-ed25519.pub'
-    pin = runpy.run_path(str(image / 'firstboot_updater.py'))['PUBLISHER_SHA256']
-    if public.is_symlink() or not public.is_file() or hashlib.sha256(public.read_bytes()).hexdigest() != pin:
-        raise ValueError('Fresh card publisher identity differs from the reviewed public key')
+    authority = work / 'cloudstick-updater/usr/lib/cloudstick-updater/github-release-ca.pem'
+    pin = runpy.run_path(str(image / 'firstboot_updater.py'))['CA_SHA256']
+    if (authority.is_symlink() or not authority.is_file()
+            or hashlib.sha256(authority.read_bytes()).hexdigest() != pin):
+        raise ValueError('Fresh card GitHub verification authority does not match')
     pending = share / 'cloudstick-first-update'
     pending.mkdir()
     units = tree / 'usr/lib/systemd/system'
     units.mkdir(parents=True)
     for name in ('pi-updater-setup.path', 'pi-updater-setup.service'):
         shutil.copyfile(image / name, units / name)
-    shutil.copyfile(public, pending / 'cloudstick-release.pub')
     shutil.copyfile(image / 'prepare', share / 'cloudstick-image-prepare')
     shutil.copyfile(image / 'firstboot_updater.py', share / 'cloudstick-image-updater.py')
     shutil.copyfile(assets / desktop, stage / desktop)
@@ -80,7 +79,7 @@ def hashes():
     return result
 
 
-def build(destination):
+def build(destination, *, packages_only=False):
     if os.geteuid() == 0:
         raise SystemExit('Use a regular account.')
     names = {key: f'{key}_{version}_{arch}.deb' for key, (version, arch) in KIT.items()}
@@ -129,15 +128,19 @@ def build(destination):
         run(ROOT / 'tools/verify_update_kit.py', assets, work,
             KIT['cloudstick-updater'][0], KIT['cloudstick-link'][0],
             version, KIT['cloudstick-first-setup'][0])
-        tree = first_boot(work, assets, expected, desktop, updater)
-        tree.rename(destination / 'first-boot')
+        if not packages_only:
+            tree = first_boot(work, assets, expected, desktop, updater)
+            tree.rename(destination / 'first-boot')
         # Never leave partial packages in the output on a failed check.
         assets.rename(destination / 'packages')
-    print('Five local packages matched. Fresh card overlay prepared. No installation, signature or card image.')
+    print('Five local packages matched.', 'No card overlay requested.' if packages_only
+          else 'Fresh card overlay prepared.', 'No installation, signature or card image.')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        raise SystemExit('Provide one new local output directory.')
-    os.umask(0o022)
-    build(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('destination', type=Path)
+    parser.add_argument('--packages-only', action='store_true', help='Check packages without creating a public card')
+    args = parser.parse_args()
+    build(args.destination, packages_only=args.packages_only)

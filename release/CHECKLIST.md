@@ -2,10 +2,25 @@
 
 [Home](../README.md) · [Build inventory](README.md) · [Setup guide](../docs/START-HERE.md) · [Updates](../docs/UPDATING.md)
 
-**Preview 42.16 with Pi updater dev20.4 and Link dev20.2** is a release candidate. The existing-card test used dev19 Pi apps. Keep this draft unpublished and retain recovery files separately. See the [illustrated guide](../docs/CloudStick-Guide.pdf).
+**Current setup candidates** · Pi apps dev19, updater dev20.6 and Link dev20.10. The [existing-card release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) stays in place. The dated sections below are evidence for earlier versions.
 
-- [x] Independently review the reusable format, both verification roles and recovery in this local candidate.
-- [ ] Check initial tool delivery and trust setup separately on supported devices. No lab signing keys or synthetic successor packages belong in the release.
+## Physical test preparation
+
+- [x] Verify GitHub's public authority and installed update tool on an existing Pi. Record the public app and recovery hashes separately.
+- [x] Keep private USB permissions, pairings, backup accounts and test fixtures out of the two distribution files.
+- [ ] Use only an approved **spare** card to check the final image. Verify first boot, accounts, USB, a sample backup and download, the website login and startup after restart. Preserve the working card.
+- [ ] On a clean supported laptop, test the exact Link installer, initial pairing and status check. Test an upgrade separately. A clean installation does not enroll a drive automatically.
+- [ ] Review redistribution permissions, the exact release commit, setup file hashes and restore procedure. Verify each staged download before requesting publication.
+- [ ] Keep the latest Pi update endpoint on the signed plan when publishing setup downloads. Confirm the updater can still verify it.
+
+## Historical offline dev20.5 checks
+
+- [x] Validate both key files on new and existing virtual cards. Refuse an incomplete pair before package download.
+- [x] Check recovery, a higher revision and another restart on both cards. Preserve local data and services.
+- [x] Check the first automatic listing with 128 sample backups per card. Verify that a forced failure keeps the last list intact.
+- [ ] Qualify the release identities, rebuild and recheck the exact production files. Recheck USB setup under load on a spare device.
+
+See the [virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#public-key-setup-and-backup-listing-with-dev205) and [test limits](../docs/KNOWN-ISSUES.md).
 
 ## Private in-place test
 
@@ -57,23 +72,17 @@
 
 ## Candidate files for review
 
-| File | Review status |
+| File | Purpose |
 | --- | --- |
-| CloudStick-Guide.pdf | 14 pages covering new installations, existing cards and day-to-day use |
-| CloudStick-Link-dev20.2_all.deb | Renamed copy of the verified Linux laptop package. Check the [build hash](SHA256SUMS) against the original name. |
-| SHA256SUMS | Checksums for the guide and Link installer only. The separate build inventory covers five packages. |
+| CloudStick-OS-42.16-Zero2W.img.xz | Compressed image for a blank Raspberry Pi Zero 2 W card |
+| CloudStick-Link-dev20.10_all.deb | Debian-based Linux laptop installer |
 
-Keep the new Zero 2 W test image, unsigned update plan, private trial files, recovery copies and credentials out of this draft. The new public update format requires two separate trusted public keys. First boot currently stages only the publisher reference. The second key must be independently provisioned before the Pi can accept this update format. See [preparing an update plan](../device/cloudstick-os/automation/PRIVATE-UPDATES.md#preparing-an-update-plan).
+Link the [illustrated guide](../docs/CloudStick-Guide.pdf) directly. Put the two download checksums in the release notes and retain the [five package hashes](SHA256SUMS) for builders. Do not upload a laptop's private permission package.
 
 ## What still needs to happen
 
-- [ ] **New Pi.** Qualify the final Zero 2 W image, including both approved public verification keys and both recovery services. Exclude personal accounts, private keys, saved pairing, backups and device data. Follow the guide on a spare card through first boot, accounts, USB, backup, website and restart. Never distribute a copy of a working card.
-- [ ] **Existing Pi.** Approve the public verification key and release signing process. Document supported starting cards, how to install both tools, the verified recovery path and how users confirm the key. Test the actual signed public update and recovery. Never distribute a private trial or its recovery files.
-- [ ] **Online updates.** Repeat the local update and recovery checks with the final release signature. Verify that a configured Pi finds the correct signed release information and files through the intended GitHub channel. Keep any unqualified preview out of the stable channel.
-- [ ] **Laptop.** Check the final Link download on a clean supported Linux laptop. Follow pairing, status, installation and recovery instructions with the exact companion software.
-- [ ] **Downloads.** Match the release to the approved commit. Include the tested card image, signed update and required public updater files, laptop installer, illustrated guide and checksums for the actual download names. Download the draft files and verify them again. A checksum detects a changed file. It does not replace signature verification.
-- [ ] **Publication.** Resolve blocking review findings, obtain approval for the merge and release, then publish and recheck the links from a signed-out browser. Update the availability notices only when the named downloads work.
+Complete [physical qualification and release review](#physical-test-preparation). A setup-only draft must stay unpublished until approved.
 
 ## Keep download names separate from build names
 
-The earlier draft used **CloudStick-Link-dev18.1_all.deb**, a renamed copy of its Link package, and **CloudStick-Guide.pdf**, the illustrated preview guide. Its attached **SHA256SUMS** covers those two download names only. Keep those files with the dev18 draft. The [build inventory](SHA256SUMS) covers all five current build outputs. Generate checksums for the actual user downloads separately and verify the downloaded copies. GitHub may also show automatic source archives.
+CloudStick Link is a renamed copy of its verified build. The image contains the first-boot packages and a fresh operating system. Keep the older update and recovery packages available to the updater at their signed URLs. GitHub also provides source archives for developers.

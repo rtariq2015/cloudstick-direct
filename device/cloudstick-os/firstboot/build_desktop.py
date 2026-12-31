@@ -1,4 +1,5 @@
 """Build the Pi desktop companion without installing any packages."""
+import hashlib
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,20 @@ Maintainer: CloudStick <build@localhost>
 Depends: python3 (>= 3.11), ca-certificates, network-manager, netsurf-gtk, fonts-dejavu-core, libgtk-3-0t64, librsvg2-2
 Description: CloudStick Home and guest Wi-Fi sign-in
 """
+
+
+def dev19_pairing(output):
+    """Keep the released Pi companion identical as the laptop gains saved login."""
+    # A new checksum for the same Pi version would invalidate installed-card
+    # upgrade and rollback records. Only the laptop uses the password manager.
+    source = HERE / "cloudstick_link.py"
+    if hashlib.sha256(source.read_bytes()).hexdigest() != "5b9165252f014f26cac87103330671b31b7f00f90dbbd4971f6930cefb6a674a":
+        raise ValueError("Review the Link source before rebuilding the dev19 Pi companion")
+    subprocess.run(["/usr/bin/patch", "--batch", "--fuzz=0", "--silent",
+                    "--output", output, source, HERE / "dev19-pairing.patch"],
+                   stdin=subprocess.DEVNULL, check=True, timeout=10)
+    if hashlib.sha256(output.read_bytes()).hexdigest() != "39e5cb82c17945b6b2b7382dc92d6fbf921660100794bdbd48a81e0ba120f8a1":
+        raise ValueError("Unexpected dev19 pairing module")
 
 
 def build(output, *, image=False, with_card=False):
@@ -63,7 +78,10 @@ NoDisplay=true
                 shutil.copyfile(HERE / filename, units / filename)
             for module in ("diagnostic_agent.py", "cloudstick_mcp.py", "event_history.py", "cloudstick_link.py", "link_state.py", "direct_ui.py",
                            "direct_server.py", "maintenance.py", "setup_progress.py", "setup_ui.py", "dashboard.py", "dashboard_ui.py", "recovery_tools.py", "home_updates.py", "updates_ui.py"):
-                shutil.copyfile(HERE / module, root / APP / module)
+                if with_card and module == "cloudstick_link.py":
+                    dev19_pairing(root / APP / module)
+                else:
+                    shutil.copyfile(HERE / module, root / APP / module)
         for name in ("graphical.py", "desktop_wifi.py", "wizard.py", "desktop_entry.py",
                      "home.py", "shell_ui.py", "cloud.svg", "hills.svg"):
             shutil.copyfile(HERE / name, root / APP / name)

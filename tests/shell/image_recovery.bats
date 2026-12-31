@@ -22,7 +22,7 @@ setup() {
   export UPDATER_VERSION="${BASH_REMATCH[1]}"
   export PENDING="$ROOT/usr/share/cloudstick-first-update"
   mkdir -m 755 "$PENDING"
-  touch "opt/cloudstick-image/$package" "$PENDING/$UPDATER" "$PENDING/cloudstick-release.pub"
+  touch "opt/cloudstick-image/$package" "$PENDING/$UPDATER"
   (cd "$PENDING" && sha256sum -- "$UPDATER") >usr/share/cloudstick-first-update.sha256
   (cd opt/cloudstick-image && sha256sum -- fonts-*.deb netsurf-*.deb "$package") >usr/share/cloudstick-image.sha256
   touch "$ROOT/reader"
@@ -72,7 +72,7 @@ MOCK
 #!/bin/sh
 test "$1" = -ISB && test "$2" = "$ROOT/usr/share/cloudstick-image-updater.py" || exit 1
 case "$3" in
-  preflight) test -f "$PENDING/cloudstick-release.pub";;
+  preflight) test ! -e "$PENDING/cloudstick-release.pub" && test ! -e "$PENDING/cloudstick-approval.pub";;
   completion) test -e "$ROOT/completed";;
   configure) test ! -e "$ROOT/wait-boot" || exit 75
     test ! -e "$ROOT/unavailable" && touch "$ROOT/configured";;
@@ -158,7 +158,7 @@ MOCK
 @test "updater cleanup resumes after successful registration" {
   touch completed configured updated
   mkdir "$PENDING"/{attempted,retry}
-  rm "$PENDING/$UPDATER" "$PENDING/cloudstick-release.pub"
+  rm "$PENDING/$UPDATER"
   sh prepare updater
   [ ! -e calls ]
   [ ! -e "$PENDING" ]
@@ -181,11 +181,20 @@ MOCK
   [ ! -e calls ]
 }
 
-@test "absent public key stops before package installation" {
-  rm "$PENDING/cloudstick-release.pub"
+@test "mixed public key staging stops before package installation" {
+  touch "$PENDING/cloudstick-release.pub"
   run sh prepare
   [ "$status" -ne 0 ]
   [ ! -e calls ]
+}
+
+@test "mixed approval staging stops before installing the updater" {
+  touch completed
+  touch "$PENDING/cloudstick-approval.pub"
+  run sh prepare updater
+  [ "$status" -ne 0 ]
+  [ ! -e calls ]
+  [ -f "$PENDING/$UPDATER" ]
 }
 
 @test "resume partial updater setup without reinstalling the desktop" {
@@ -216,7 +225,7 @@ MOCK
   touch completed wait-boot
   sh prepare updater
   [ -d "$PENDING/attempted" ]
-  [ -f "$PENDING/cloudstick-release.pub" ]
+  [ -f "$PENDING/$UPDATER" ]
   [ ! -e configured ]
   rm wait-boot
   sh prepare updater

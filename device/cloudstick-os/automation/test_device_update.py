@@ -129,7 +129,8 @@ class Release(unittest.TestCase):
                 patch.object(r, 'KEY', self.folder / 'key.pub'), patch.object(d, 'raw', return_value=self.key.encode()):
             d.cycle(True)
             fetch.assert_not_called()
-            d.cycle()
+            # Historical v2 replay logic remains in the shared transaction engine.
+            d.apply_offer(d.read_state(), r.verify(self.envelope, self.key), fetch)
             report.assert_called_once_with('recovered')
             install.assert_not_called()
 
@@ -176,7 +177,7 @@ class Release(unittest.TestCase):
 
     def test_no_trust_anchor_no_download(self):
         with (patch.object(d, 'read_state', return_value={'phase': 'ready', 'revision': 0}),
-              patch.object(r, 'KEY', self.folder / 'absent'),
+              patch.object(d.github_release, 'AUTHORITY', self.folder / 'absent'),
               patch.object(d, 'fetch') as fetch, patch.object(d, 'report') as report):
             d.cycle()
             fetch.assert_not_called()
@@ -443,7 +444,7 @@ class MatchingVersions(unittest.TestCase):
         mock(d.os.path, 'lexists', False)
         mock(d, 'raw', b'fixture')
         mock(d, 'fetch', b'fixture')
-        mock(r, 'verify', self.offer)
+        mock(d.github_release, 'verified_plan', (self.offer, d.fetch))
         mock(d, 'read_state', self.state)
         mock(d, 'installed', [files[name]['version'] for name in r.NAMES[2:]])
         self.enterContext(patch.object(d, 'installer_lock'))
