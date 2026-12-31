@@ -163,7 +163,7 @@ A clean installation of a later preview may have different starting files. A cus
 
 **Earlier dev16 test.** This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
 
-Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The first switch to the new connection software may need the next desktop sign-in. [Check the result](../docs/UPDATING.md#understand-the-result) before retrying.
+Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The first switch to the new connection software may need the next desktop sign-in. [Check the result](../docs/UPDATING.md#if-the-connection-drops-during-installation) before retrying.
 
 ## Rebuild for verification
 

@@ -1,5 +1,127 @@
 # Next steps and priorities
 
+## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
+
+Review [PR #17](https://github.com/rtariq2015/cloudstick-direct/pull/17) for the source and plain-language guide. Keep setup downloads unpublished. Check the [physical test list](../release/CHECKLIST.md#physical-test-preparation) with a spare card and a clean laptop. Review redistribution terms. When authorized, update the availability wording in the home page and setup guide together, verify both public download links, and confirm the signed update channel still selects the right release.
+
+The owner can approve merging PR #17 while keeping both downloads in draft.
+
+## CloudStick Link dev20.10 · Automatic USB mounting · 2026-12-31T16:55:49Z
+
+Use Files to access CLOUDSTICK. Eject after copying and wait for backups before choosing Reconnect USB. Proposed next release work is to separate the fresh Pi image and laptop app from automatic update files in the guide. Verify a clean installation and upgrade before offering each download. See [the existing-card release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10).
+
+## CloudStick Link dev20.9 · Saved Pi login verified for USB · 2026-12-31T16:35:24Z
+
+Open CLOUDSTICK in Files when needed. Choose Pi login in Link to change or forget the saved password.
+
+## CloudStick Link dev20.8 · USB reconnect verified · 2026-12-31T16:02:57Z
+
+Open CLOUDSTICK in Files. After ejecting, wait for backups and choose CloudStick Link → USB drive → Reconnect USB.
+
+## Mounted USB eject verified · 2026-12-31T15:28:32Z
+
+Leave the drive ejected until needed. For everyday use, save and close files, open CloudStick Link → USB drive, select Safely eject once and wait for Ejected.
+
+## Link USB check completed · 2026-12-31T15:15:27Z
+
+Leave the drive ejected until needed. For a future mounted-drive check, save and close files before using CloudStick Link → USB drive → Safely eject.
+
+## Link USB check · 2026-12-31T14:30:01Z
+
+Approve the supervised restart and eject check when the laptop is available for Pi sign-in. Leave both cables connected and save open work first.
+
+## Link dev20.7 · 2026-12-31T14:20:32Z
+
+The next time the drive is loaded, save and close open files, then use CloudStick Link → USB drive → Safely eject. Confirm that Ejected appears without an administrator prompt.
+
+## Five-file check complete · 2026-12-31T14:01:39Z
+
+No action is needed for this test. Leave the sample copies in place. The CloudStick USB drive is safely ejected.
+
+## Earlier check, now resolved · 2026-12-31T13:16:20Z
+
+After the separate decision, confirm release of the existing drive and compare the same five files from Filen and the public website. Do not repeat the original write or restart.
+
+## Existing Pi updater · 2026-12-31T12:31:47Z
+
+The in-place updater installation and GitHub comparison are complete. Use a future release that explicitly supports dev19 for the next application upgrade. Keep the dev20.4 recovery copy.
+
+Suggested request — Check the next release for a supported upgrade from dev19 before installing it.
+
+## Public existing-card release · 2026-12-30T22:09:37Z
+
+Revision 10 is live. If the Pi already runs dev19, leave the apps alone. For dev18 cards, first check the exact installed versions and the recovery copies. The one-time switch to the GitHub updater still needs its own reviewed installer. Automatic installation starts off.
+
+Next, prepare the separate updater and its rollback copy for a spare-card test. Obtain approval for physical changes. Keep the working Pi unchanged and do not write an SD card for an ordinary app update.
+
+[CloudStick revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) · [GitHub verification](../release/README.md#github-release-verification) · [Published checksums](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-r10/SHA256SUMS)
+
+## GitHub release protection and revision 10 · 2026-12-30T18:11:20Z
+
+Release protection is on. Keep the current downloads in draft. Review the one-time installation of updater dev20.6 on an existing Pi and verify its recovery package. Use revision 10 only on its supported dev18 starting version. A Pi already on dev19 needs no repeat installation of that app pair.
+
+After release review and owner approval, verify a published immutable release from a signed-out connection. Check the signed release record, exact source revision, update files and recovery files. Do not promote an unqualified preview to get a test result.
+
+[Release files](https://github.com/rtariq2015/cloudstick-direct/releases) · [How verification works](../release/README.md#github-release-verification) · [Update instructions](UPDATING.md)
+
+## GitHub verification for public Pi updates · 2026-12-30T17:29:04Z
+
+Review how to install the new updater once on an existing Pi and who can publish an official release. The new public path no longer needs a second personal signing key. Keep private Link verification separate. Retain all recovery files.
+
+After approval, enable immutable releases, prepare the exact plan and packages on a new draft, then obtain publication approval. Verify the resulting GitHub signature and actual downloads before recommending an update. Test a spare device separately. Leave the current Pi and GitHub settings unchanged for now.
+
+Suggested request
+
+> Review the GitHub updater and its first installation path without publishing or changing my Pi.
+
+[Update guide](UPDATING.md) · [Test procedure](../device/cloudstick-os/image/virtual-pi/README.md#github-verification-with-dev206) · [Release checks](../release/README.md#github-release-verification)
+
+## Earlier checks
+
+The previous two-key public release steps below are historical.
+
+## Release backup identity check · 2026-12-30T16:01:19Z
+
+Identify the independent release approver and verify their public key separately. If no approver key exists, arrange one-time setup with approval. Confirm recovery for both current signing identities before signing or testing the production image. Keep the working card intact and the downloads in draft.
+
+Suggested request
+
+> Help me arrange a separate release approver and a recovery check for both keys. Keep the existing keys intact and leave downloads in draft.
+
+[Release checklist](../release/CHECKLIST.md#physical-test-preparation) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Preview 42.16 release check before physical testing · 2026-12-30T15:23:50Z
+
+Identify an independent release approver. Check their public key against a separately confirmed fingerprint and verify that both signing identities can be recovered. If the approval identity does not exist, obtain explicit approval for setup and backup before proceeding.
+
+Rebuild with both approved public keys, compare both builds, verify both signatures and repeat the virtual tests on the exact release files. Then request a spare-card test and recheck USB setup under load.
+
+Suggested request
+
+> Plan the one-time release approval key and recovery setup. Keep all keys and passwords out of chat. Leave the downloads in draft.
+
+[Release checklist](../release/CHECKLIST.md) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Updater dev20.5 on new and existing virtual cards · 2026-12-30T15:06:24Z
+
+Verify the independent public approval identity and backup arrangements before authorizing a production build. Rebuild with both approved public keys and repeat the [release checks](../release/CHECKLIST.md) before publishing. Keep the draft private.
+
+Suggested request
+
+> Check the two public verification identities and backup readiness for the release. Keep the downloads in draft and leave my devices unchanged.
+
+Local changes on the tree of [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#public-key-setup-and-backup-listing-with-dev205)
+
+## Fresh setup and public update rehearsal on two virtual Pis · 2026-12-30T13:56:48Z
+
+Provide both verified public keys in fresh setup and the upgrade path for existing cards. Retest acceptance and refusal on both virtual Pis before the [public release checks](../release/CHECKLIST.md). Keep downloads in draft. Check the backup listing on the first boot under load.
+
+Suggested request
+
+> Set up both update verification keys for new and existing installations and retest on both virtual Pis. Keep downloads in draft.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Main `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md)
+
 ## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
 
 Review PR #16 for the homepage and source. Keep downloads in draft. Follow the [release checklist](../release/CHECKLIST.md) for a fresh spare card, a clean laptop and a signed public update.
