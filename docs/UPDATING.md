@@ -37,11 +37,11 @@ The Pi has its own update tool. When scheduled installation is enabled, it check
 3. If there is a newer verified version, choose **Install update** when you are ready. Approve the laptop’s normal software prompt. The saved Pi password is separate.
 4. Leave the window open until you see **Link is updated**. Choose **Close Link**, then open **CloudStick Link** again from Applications. Restart the Link connector in Orca if you use it.
 
-![The laptop has dev20.11 and GitHub offers an older download. Link shows No update needed.](images/link-update.png)
+![Example from testing. Link says No update needed when the laptop is ahead of the public release.](images/link-update.png)
 
 ### If you do not see Update Link
 
-The button starts with **dev20.11**, currently a local test build. Earlier versions need a one-time manual upgrade. Use the [laptop download](../README.md#downloads) only when it is newer than your copy. Close Link, open the **CloudStick Link** file and choose **Upgrade** in your laptop’s software installer. Keep your existing pairing.
+The button starts with **dev20.11**. Earlier versions need a one-time manual upgrade. Use the [laptop download](../README.md#downloads) only when it is newer than your copy. Close Link, open the **CloudStick Link** file and choose **Upgrade** in your laptop’s software installer. Keep your existing pairing.
 
 ### If an update stops
 
