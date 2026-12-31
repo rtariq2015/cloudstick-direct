@@ -1,5 +1,121 @@
 # Known issues and evidence gaps
 
+## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
+
+The exact image has passed an offline virtual installation and restart. Physical USB, hardware startup, account sign-in and cloud transfers still need spare-card checks. The Link installer matched a previously tested package. A separate unpack check preserved a sample pairing and confirmed that the package includes no local USB permission. A clean laptop test remains. Only the older Link dev20.2 is currently public. Retain the existing update assets and URLs.
+
+Check redistribution rights before making the image available to everyone. Keep the setup draft separate from GitHub’s latest signed release. Recheck the paired setup guide and download links on the release commit.
+
+## CloudStick Link dev20.10 · Automatic USB mounting · 2026-12-31T16:55:49Z
+
+The extra permission is specific to the laptop account and enrolled volume details. Other apps under that account can request a mount for matching media. No file was written to test write access. This test does not cover other operating systems or a new cloud transfer. GitHub revision 10 contains Link dev20.2. The main guide still describes the public update as pending. The new Link and a fresh-card image are not in that release. The owner approved one laptop upgrade, the scoped USB permission, one safe eject if needed and one verified saved login for a guarded USB reconnect and mount test. No publication approval.
+
+## CloudStick Link dev20.9 · Saved Pi login verified for USB · 2026-12-31T16:35:24Z
+
+Other apps with access to an unlocked password manager could use the saved Pi password. A locked password manager can still ask to be unlocked. No saved-login installation of a real Pi update was tested. The physical result covers one laptop and one paired Pi. The owner approved the laptop installation, password manager storage, safe eject and a verified reconnect login. The owner separately approved one further login after the scan. No publication approval.
+
+## CloudStick Link dev20.8 · USB reconnect verified · 2026-12-31T16:02:57Z
+
+One paired laptop and drive were tested. The service checks do not verify a new upload or public download.
+
+## Mounted USB eject verified · 2026-12-31T15:28:32Z
+
+The mounted-drive check passed on the enrolled laptop and drive. The USB cable stayed connected. No new upload, website download or busy-drive test was part of this run.
+
+## Link USB check completed · 2026-12-31T15:15:27Z
+
+The live test covered a loaded drive that the laptop had already left unmounted. The combined unmount and eject path has simulation coverage only. No new file was created or checked in the cloud.
+
+## Link USB check · 2026-12-31T14:30:01Z
+
+A disabled button with no media confirms only the initial safety check. Password-free release of a loaded volume remains unverified.
+
+## Link dev20.7 · 2026-12-31T14:20:32Z
+
+The private rule covers matching removable USB volume details for one login. Other software under that login can request eject for a matching drive. A live loaded-drive test remains open. No general disk access was granted.
+
+## Five-file check complete · 2026-12-31T14:01:39Z
+
+This laptop required a permission prompt to finish ejecting the drive. Both download checks passed after release. Unattended eject remains unverified.
+
+## Earlier check, now resolved · 2026-12-31T13:16:20Z
+
+The laptop denied background eject. The timed check ended before the Pi reported a release. The upload and both download comparisons remain unverified.
+
+## Existing Pi updater · 2026-12-31T12:31:47Z
+
+Revision 10 is for dev18. The device already had matching dev19 apps from a private installation, so the updater did not apply that release. The old offer would report blocked on this private revision. No update for an existing dev19 installation was requested. Automatic installation remains off. The test covered the local website password challenge, backup readiness and a live GitHub check. It did not exercise public website downloads, a new Filen upload or startup after a reboot.
+
+## Public existing-card release · 2026-12-30T22:09:37Z
+
+The missing public release reported below is resolved. This release is for eligible dev18 installations using updater dev20.6. It does not include that one-time updater installer or a new SD image. The older tagged guide and repository front page predate release availability. Follow the release notes for download status.
+
+During the pre-upgrade dev18 boot, the first backup listing reached its 45-second timeout. A scheduled retry completed in 8.6 seconds and produced a fresh listing for that boot. No failed CloudStick units remained. Two print-service warnings came from the virtual profile with printing disabled. The runner stopped during commissioning but the emulator continued. The saved log and partition checks confirmed clean completion. A test script name conflict stopped the initial timer rehearsal before installation. The correction affected the temporary test only.
+
+The update plan expires on 29 January 2027 at 12:31:44 UTC. An isolated guest used captured responses, so this test does not establish hardware compatibility, continuous network access or the state of a physical Pi. The opt-in timer was started only for the guest trial.
+
+[CloudStick revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) · [GitHub verification](../release/README.md#github-release-verification) · [Published checksums](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-r10/SHA256SUMS)
+
+## GitHub release protection and revision 10 · 2026-12-30T18:11:20Z
+
+The repository setting is now enabled. The blocker is the absence of a published immutable CloudStick release. GitHub returned no regular latest release or proof for revision 10. The newest draft has Link, the guide and checksums. Its contents cannot update a Pi. The offline installation result does not establish that GitHub delivery works.
+
+Revision 10 covers the dev18 to dev19 Pi apps. It expires on 29 January 2027 at 12:31 UTC. The public reader in updater dev20.6 needs separate initial installation and review. The latest source on GitHub does not yet include that local updater change.
+
+[Release files](https://github.com/rtariq2015/cloudstick-direct/releases) · [How verification works](../release/README.md#github-release-verification) · [Update instructions](UPDATING.md)
+
+## GitHub verification for public Pi updates · 2026-12-30T17:29:04Z
+
+GitHub’s immutable release setting was off when checked. The public verifier requires an immutable release, the correct project, a valid GitHub signer, a supported starting version and an unexpired plan. Verify the first installer separately. Changes to GitHub’s signing authority require a reviewed updater. Older versions and private Link transfers retain their own requirements.
+
+The upgrade used an offline simulated successor. Testing included real package installation and recovery, a simulated interruption and a reboot. Physical power loss, real CloudStick release downloads and live backup delivery remain untested here. Scoped scans reported 23 Ruff style findings and 19 low Bandit findings, with no medium or high Bandit findings. Independent migration review covered source only.
+
+[Update guide](UPDATING.md) · [Test procedure](../device/cloudstick-os/image/virtual-pi/README.md#github-verification-with-dev206) · [Release checks](../release/README.md#github-release-verification)
+
+## Earlier checks
+
+The previous two-key public release steps below are historical.
+
+## Release backup identity check · 2026-12-30T16:01:19Z
+
+The December 11 backup receipt matches the retired publisher key by fingerprint and normalized public file checksum. The current publisher key was generated on December 29. Its creation record shows no completed backup. The old receipt cannot verify the current publisher or the independent approval key.
+
+This was a records check. No private key was read, no cloud account was opened and no backup was restored. A copy elsewhere is still possible.
+
+[Release checklist](../release/CHECKLIST.md#physical-test-preparation) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Preview 42.16 release check before physical testing · 2026-12-30T15:23:50Z
+
+The publisher public key matched the release record and verified the signature on historical revision 8. The available secondary keys belonged to private testing or the virtual lab. Neither qualifies for public releases. No trusted production approval key, independently verified fingerprint or successful recovery check was found.
+
+The dev18 to dev19 plan is only for a supported dev18 starting point. A Pi already on dev19 cannot demonstrate that upgrade. An older base image, a private trial file and a tools-only package are ineligible for release. No production image or signed update was produced.
+
+Rebuild with both approved public keys, compare both builds, verify both signatures and repeat the virtual tests on the exact release files. Then request a spare-card test and recheck USB setup under load.
+
+[Release checklist](../release/CHECKLIST.md) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Updater dev20.5 on new and existing virtual cards · 2026-12-30T15:06:24Z
+
+A real second public verification key and its independently reviewed fingerprint are still missing. The public image build stops without them. The local tools-only package inventory does not provide production trust.
+
+One concurrent setup run timed out during USB monitor registration before updater activation. One isolated retry from the saved setup point passed with unchanged packages and the original 30-second limit. The cause under load is unconfirmed.
+
+The original dev18.1 tool timed out on its first automatic backup listing before the upgrade. The new timer waits two minutes from activation. The fresh listing then took 5.95 seconds. With 128 sample archives on each card, the first run after restart took 3.04 seconds on the new card and 7.68 seconds on the upgraded one. On each card a separate forced timeout kept the last list intact, a refresh succeeded and all 128 checksums matched.
+
+Two offline ARM64 guests used generated data, simulated USB hardware, a local feed and test signatures. Only the test process used a substitute publisher reference. No live GitHub update, physical card, real USB transfer, Filen upload or public site test ran.
+
+Local changes on the tree of [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#public-key-setup-and-backup-listing-with-dev205)
+
+## Fresh setup and public update rehearsal on two virtual Pis · 2026-12-30T13:56:48Z
+
+The fresh installer supplies the publisher reference only. Both test systems refused a signed public update before fetching packages when the approval key was missing. Providing the second test key allowed the identical offer through. This protects the Pi, but the default setup cannot yet accept public updates. See the [first boot installer](../device/cloudstick-os/image/firstboot_updater.py) and [update verifier](../device/cloudstick-os/automation/update_plan.py).
+
+On both normal boots the first local backup listing timed out after 90 seconds. Each timer recovered automatically. The successful runs took 3.30 seconds on the new card and 5.91 seconds on the older one. The cause is unconfirmed. This measures the local listing only.
+
+The offline ARM64 tests used simulated USB hardware, generated data, a local feed and temporary keys. The newer test version is a fixture. These runs do not verify live GitHub delivery, public signatures, physical power loss, real USB activity, Filen transfers or a clean laptop install.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Main `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md)
+
 ## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
 
 The local card image passed static checks only. First boot stages the publisher reference. Public updates still require a separate trusted approval key, verified key backups, both signatures and tests of online delivery and recovery. No public Pi installer or update is ready. The first static inspection flagged an existing home folder. The original operating system templates matched, the system account directory was empty and both boot configuration files matched the distribution. These limited checks do not qualify an image for public use.

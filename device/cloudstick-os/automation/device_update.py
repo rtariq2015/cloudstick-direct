@@ -21,10 +21,12 @@ if __name__ == '__main__':
     sys.path.insert(0, str(HERE))
 
 import companions
+import github_release
 import private_bundle
-import update_plan
 import site_update as site
+import update_plan
 import usb_release
+
 import release
 from release import need
 
@@ -102,8 +104,13 @@ def command(*args, timeout=60, **kw):
 
 
 def fetch(name):
-    return command('/usr/bin/python3', '-ISB', HERE / 'release.py', name, user='nobody',
-                   group='nogroup', extra_groups=[], timeout=100)
+    try:
+        return command('/usr/bin/python3', '-ISB', HERE / 'github_fetch.py', name, user='nobody',
+                       group='nogroup', extra_groups=[], timeout=100)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 2:
+            raise ValueError('Rejected GitHub response') from None
+        raise OSError('Release unavailable') from None
 
 
 def system(*args):
@@ -1004,21 +1011,20 @@ def cycle(recovery_only=False):
     state = publish_pending(state)
     if recovery_only:
         return
-    if not release.KEY.exists():
+    try:
+        github_release.check_authority()
+    except (OSError, ValueError):
         report('unconfigured')
         return
-    key = raw(release.KEY, 512).decode('ascii').strip()
     try:
-        envelope = fetch(release.ENVELOPE)
-    except ERRORS:
+        offer, download = github_release.verified_plan(fetch)
+    except (OSError, subprocess.TimeoutExpired):
         report('offline')
         return
-    try:
-        offer = release.verify(envelope, key)
     except ERRORS:
         report('rejected')
         return
-    apply_offer(state, offer, fetch)
+    apply_offer(state, offer, download)
 
 
 def plan_start(steps, versions):
@@ -1070,6 +1076,9 @@ def apply_plan(state, offer, read_asset):
         for name, item in update_plan.assets({'steps': route}).items():
             try:
                 data = read_asset(name)
+            except ValueError:
+                report('rejected')
+                return 'rejected'
             except ERRORS:
                 report('offline')
                 return 'offline'
@@ -1093,7 +1102,7 @@ def apply_plan(state, offer, read_asset):
             if private:
                 step_offer['private_digest'] = offer['private_digest']
             dest = Path(tmp) / str(step['revision'])
-            result = apply_step(state, step_offer, lambda name: raw(dest / name))
+            result = apply_step(state, step_offer, lambda name, folder=dest: raw(folder / name))
             if result != 'confirmed':
                 return result
             state = read_state()

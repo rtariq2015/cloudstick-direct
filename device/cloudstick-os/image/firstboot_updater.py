@@ -7,17 +7,18 @@ import sys
 import time
 from pathlib import Path
 
-PUBLISHER_SHA256 = 'c6b04ec54f682ac17ca30a72839de3de89bf132b568bf3cc53d5829008139c1e'
-KEY = Path('/etc/cloudstick-release.pub')
-STAGED = Path('/usr/share/cloudstick-first-update/cloudstick-release.pub')
+CA_SHA256 = '0f5656b76228822b2ce9c6dec5705d325152f1faf7fcfb58b3f2559d1a6b8094'
+AUTHORITY = Path('/usr/lib/cloudstick-updater/github-release-ca.pem')
+STAGED = Path('/usr/share/cloudstick-first-update')
 SYSTEMCTL = '/usr/bin/systemctl'
 
 
-def verify_key(path):
-    info = path.lstat()
-    if (not stat.S_ISREG(info.st_mode) or info.st_uid or stat.S_IMODE(info.st_mode) != 0o644
-            or info.st_size > 512 or hashlib.sha256(path.read_bytes()).hexdigest() != PUBLISHER_SHA256):
-        raise SystemExit('Check the public update key. Existing keys will not be replaced.')
+def check_authority():
+    info = AUTHORITY.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_nlink != 1
+            or stat.S_IMODE(info.st_mode) != 0o644 or info.st_size > 4096
+            or hashlib.sha256(AUTHORITY.read_bytes()).hexdigest() != CA_SHA256):
+        raise SystemExit('Check the GitHub release authority in the installed updater.')
 
 
 def check_recovery(hooks, configure):
@@ -39,7 +40,7 @@ def check_recovery(hooks, configure):
 
     # A reload can lose track of SSH after setup adds its sshd alias.
     # Only newly registered units may need a normal boot for discovery.
-    # Keep the key staged. A second failure must stop even on a fresh card.
+    # Keep the package staged. A second failure must stop even on a fresh card.
     for name in units:
         try:
             hooks.check_loaded(name)
@@ -79,22 +80,18 @@ def main(action):
     if action == 'completion':
         require_completion()
         return
-    # Never turn a restart during cleanup into a key replacement.
-    if os.path.lexists(KEY):
-        verify_key(KEY)
+    # Never mix files from the old two-key overlay with this installer.
+    if any(os.path.lexists(STAGED / name) for name in ('cloudstick-release.pub', 'cloudstick-approval.pub')):
+        raise SystemExit('Unexpected files in the staged updater. Check the card image.')
     if action == 'preflight':
-        verify_key(STAGED)
         return
+    check_authority()
     # The caller has verified the installed package tree against the build.
     sys.path.insert(0, '/usr/lib/cloudstick-updater')
     import updater_hooks
 
     check_recovery(updater_hooks, action == 'configure')
-    if action == 'configure' and not os.path.lexists(KEY):
-        verify_key(STAGED)
-        # A fresh card has one root filesystem. Link atomically without overwrite.
-        os.link(STAGED, KEY, follow_symlinks=False)
-    verify_key(KEY)
+    check_authority()
 
 
 if __name__ == '__main__':

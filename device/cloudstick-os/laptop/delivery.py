@@ -7,6 +7,8 @@ from contextlib import nullcontext
 import cloudstick_link as link
 import install_protocol as protocol
 import install_session
+import pi_login
+import saved_session
 import private_bundle as bundle
 import release
 import remote
@@ -147,14 +149,18 @@ def reconcile(target, profile, expected):
             saved = link.read(path)
             release.need(identity and saved == expected and saved['install'] in INSTALL_HOLDS
                          and install_hold(target) == protocol.RESULTS[saved['install']]
-                         and install_session.available())
+                         and (pi_login.enabled(target) or install_session.available()))
             # Older receipts have no pin hash. Their exact pairing must still
             # match and have a provisioned host entry for its TLS fingerprint.
             pin_hash = release.digest(pin[1].encode('ascii'))
             release.need(saved.get('pin', pin_hash) == pin_hash)
             paired_status(target, profile, identity, pin)
-            with install_session.terminal(link.address(profile['ip']), pin[0], saved['digest'],
-                                          revision=saved['revision']) as transport:
+            if pi_login.enabled(target):
+                session = saved_session.connect(target, profile, pin, saved['digest'], saved['revision'])
+            else:
+                session = install_session.terminal(link.address(profile['ip']), pin[0], saved['digest'],
+                                                   revision=saved['revision'])
+            with session as transport:
                 tag = transport.check()
             release.need(tag in ('confirmed', 'recovered', 'low-space')
                          or protocol.partial_step(tag, saved['revision']))
@@ -165,6 +171,8 @@ def reconcile(target, profile, expected):
                 result.update(pin=pin_hash, pause_reviewed=False)
             link.save(path, result)
             return True, last_transfer(target)
+    except pi_login.Unavailable:
+        return False, pi_login.NOTICE
     except (*link.FAILURES, *bundle.ERRORS):
         return False, ('No matching result verified. Check recovery on the Pi. '
                        'Older updaters may lack the file record. Nothing was sent or installed.')
@@ -222,7 +230,7 @@ def install(target, profile, selected, *, reviewed, progress):
 def _deliver(target, profile, selected, reviewed, progress):
     blob, revision, digest = selected
     supervised = progress is not None
-    if supervised and not install_session.available():
+    if supervised and not pi_login.enabled(target) and not install_session.available():
         return False, NO_TERMINAL
     try:
         offer, _ = bundle.verify(blob, bundle.publisher())
@@ -239,21 +247,27 @@ def _deliver(target, profile, selected, reviewed, progress):
             reason = install_hold(target) or check_ready(target, profile, reviewed, identity, pin)
             if reason:
                 return False, 'No transfer started. ' + reason
+            saved = pi_login.enabled(target)
             if supervised:
-                progress('Sign in on the laptop. Enter your Pi password only in the terminal.')
-            session = install_session.terminal(ip, pin[0], digest) if supervised else nullcontext()
+                progress('Using saved Pi login…' if saved else
+                         'Sign in on the laptop. Enter your Pi password only in the terminal.')
+            if saved:
+                session = saved_session.connect(target, profile, pin, digest)
+            else:
+                session = install_session.terminal(ip, pin[0], digest) if supervised else nullcontext()
             with session as transport:
-                if supervised:
+                if supervised or saved:
                     reason = check_ready(target, profile, reviewed, identity, pin)
                     if reason:
                         return False, 'No transfer started. ' + reason
-                    progress('Sending the signed file and checking its receipt…')
+                    if supervised:
+                        progress('Sending the signed file and checking its receipt…')
                 receipt = target.with_name('last-delivery.json')
                 record = {'pairing': list(identity), 'id': digest[:16], 'received': False}
                 link.save(receipt, record)
                 release.need(link.revision(target) == identity)
                 started = True
-                done = transport.transfer(blob) if supervised else transmit(ip, pin[0], blob)
+                done = transport.transfer(blob) if supervised or saved else transmit(ip, pin[0], blob)
                 release.need(remote.profile(target) == profile and link.revision(target) == identity
                              and done.returncode == 0 and done.stdout == (digest + '\n').encode('ascii'))
                 record['received'] = True
@@ -264,7 +278,8 @@ def _deliver(target, profile, selected, reviewed, progress):
                     reason = check_ready(target, profile, reviewed, identity, pin)
                     if reason:
                         return False, 'File received. Installation stopped. ' + reason
-                    progress('File verified. Approve in the terminal if asked. Installing and checking the result…')
+                    progress('File verified. Installing and checking the result…' if saved else
+                             'File verified. Approve in the terminal if asked. Installing and checking the result…')
                     record.update(install='unconfirmed', digest=digest, revision=revision,
                                   pin=release.digest(pin[1].encode('ascii')))
                     link.save(receipt, record)
@@ -278,6 +293,8 @@ def _deliver(target, profile, selected, reviewed, progress):
                     return tag in protocol.SUCCESS, protocol.message(tag)
         return True, ('File received. On the Pi, open CloudStick – Review update and choose the file '
                       f'starting with {digest[:16]}. Installation still needs your approval there.')
+    except pi_login.Unavailable:
+        return False, protocol.RESULTS['unconfirmed'] if installing else pi_login.NOTICE
     except (*link.FAILURES, *bundle.ERRORS):
         if installing:
             return False, protocol.RESULTS['unconfirmed']

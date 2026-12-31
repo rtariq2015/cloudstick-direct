@@ -2,12 +2,12 @@
 """Debian upgrade and removal checks. Enable boot recovery only for opted-in installations."""
 import fcntl
 import hashlib
-import tempfile
 import json
 import os
+import stat
 import subprocess
 import sys
-import stat
+import tempfile
 from pathlib import Path
 
 ROOT = Path('/var/lib/cloudstick-updater')
@@ -159,7 +159,13 @@ def replace_journal(text):
 
 
 SNAPSHOT = 'updater-abort.json'
-VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4'))
+VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6'))
+
+
+INVENTORY_RULES = (
+    'cloudstick-backup-status.timer.d/40-cloudstick-start.conf',
+    'cloudstick-backup-status.service.d/40-cloudstick-limit.conf',
+)
 
 
 def installed_tree():
@@ -168,6 +174,7 @@ def installed_tree():
     paths = [app, SYSTEM / 'usr/share/applications/cloudstick-review-update.desktop']
     paths.extend(SYSTEM / 'usr/lib/systemd/system' / unit
                  for unit in (WORKER, TIMER, *RECOVERY))
+    paths.extend(SYSTEM / 'usr/lib/systemd/system' / item for item in INVENTORY_RULES)
     if app.is_symlink() or not app.is_dir():
         raise SystemExit('Cannot verify the previous updater payload.')
     paths.extend(app.rglob('*'))
@@ -275,6 +282,7 @@ def transition(action, version=None):
     previous = check_idle()
     if action == 'configure':
         register()
+        # Legacy and private-channel keys are never adopted, rewritten or removed.
         replace_journal(previous)
         (ROOT / SNAPSHOT).unlink(missing_ok=True)
         sync_state()
@@ -298,6 +306,8 @@ def transition(action, version=None):
 
 
 def check_root():
+    if os.getuid() or os.geteuid() or not sys.flags.isolated:
+        raise SystemExit('Run the updater hooks only through an administrator package installation.')
     ROOT.mkdir(mode=0o700, exist_ok=True)
     info = ROOT.lstat()
     if info.st_uid or info.st_mode & 0o077 or ROOT.is_symlink() or not ROOT.is_dir():

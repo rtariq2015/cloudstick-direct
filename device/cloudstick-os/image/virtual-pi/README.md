@@ -1,5 +1,30 @@
 # Virtual Pi installation checks
 
+## GitHub verification with dev20.6
+
+Use separate disposable ARM64 disks for the existing installation and the fresh install. Keep networking disabled inside both guests. The [release procedure](../../../../release/README.md#github-release-verification) describes the files a real offer will need.
+
+1. Run `python3 -B -m unittest test_github_release` from `device/cloudstick-os/automation` with the existing test dependencies. [The lab helper](github_fixture.py) makes a temporary certificate and signed test responses. Keep these out of packages and release files.
+2. Install the previous updater on a commissioned dev19 test card. Save the drive, settings, queue, installation record, old verification files, timer state and boot ID. Check the packaged dev20.6 updater against [the build inventory](../../../../release/SHA256SUMS) before installing it. Verify the old files and timer choice are unchanged.
+3. With the installed verifier, check a genuine GitHub release statement from another project. Require rejection for CloudStick. Require rejection of the lab issuer too. Only inside the disposable test process, point the verifier at the test issuer and feed it offline responses. Require refusal after changing one plan byte.
+4. Offer a compatible lab successor. Stop the trial after activation and before confirmation. Run the packaged recovery services. Compare both recovered packages, website, Guardian, drive, settings and queue to the saved state. Offer the failed revision again and require refusal. Confirm a higher revision. Boot the same disk and check the boot ID changed, the update stayed installed and the trial did not run again.
+5. Start a separate clean disk with the new first-boot files. Confirm the updater waits for storage setup. Check the installed GitHub authority, recovery services, disabled schedule and absence of publisher and approval keys. Restart with the normal boot path and check the installation record, storage, service status and website login challenge.
+
+Record the source of the GitHub proof and the scope of any simulated responses separately. A test successor is never a public release. A real CloudStick release needs its own download and installation checks.
+
+## Public key setup and backup listing with dev20.5
+
+These historical checks apply only to the earlier two-key public design.
+
+Use two disposable, offline ARM64 cards and the [release checklist](../../../../release/CHECKLIST.md). Keep test keys, generated approval pins, test packages and the simulated successor outside the release tree. Use a private test copy for the two-key build. Without a reviewed pair, the standard image build must stop and only the explicitly requested local package build may succeed.
+
+1. On a new dev19 card, confirm the first boot stages both public keys. Check their bytes, ownership and permissions after setup and recovery registration. On a dev18 card, upgrade the dev18.1 updater first. Check the original publisher file and installation history are unchanged. On both, check automatic installation stays off.
+2. Present an offline signed offer to the installed updater with the approval key unavailable. Require refusal before package download. Repeat with the same offer and both test identities. Interrupt before confirmation, run the packaged recovery services and compare the restored apps, drive and settings. Reject a replay. Complete a higher revision and restart the same card.
+3. Check the first backup listing separately from any later retry. Read the service journal for the current boot and compare the job start time with timer activation. Expect at least two minutes of startup grace, a three-minute service limit, and a fresh list with the current boot ID. Repeat after upgrading with 128 synthetic archives and receipts. Check the count and every archive checksum.
+4. Only after the normal listing passes, run [the guest recovery check](verify-inventory-recovery.sh). Force one timeout, verify the last list stays intact, remove the temporary fault and verify a successful refresh. Keep the forced failure separate from the automatic first-run measurement.
+
+Run the initial USB setup step on one guest at a time when the host is busy. Record any setup timeout and keep the failed run separate from a successful retry. Do not extend product deadlines in the test.
+
 ## Recovery retries with dev20.4
 
 Run the [dev20.3 checks](#rollback-and-cleanup-with-dev203) with the dev20.4 Pi updater and unchanged Link dev20.2. Add the following steps before clearing each leftover recovery record. Use the installed updater code with a temporary state directory. Make file changes only in a disposable copy of its installation.

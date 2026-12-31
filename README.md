@@ -1,46 +1,47 @@
 # CloudStick Direct
 
-Turn a Raspberry Pi Zero 2 W into a USB drive that can back up your files over Wi-Fi. Copy files to **CLOUDSTICK**, close them and choose **Eject**. Leave the Pi powered. If you connected Filen, the Pi can now back up your files.
+Turn a **Raspberry Pi Zero 2 W** into a USB drive that can back up your files over Wi-Fi. Copy files to **CLOUDSTICK**, close them and choose **Eject**. Leave the Pi powered. If you connected Filen, the Pi can now back up your files.
 
-**[Illustrated guide (PDF)](docs/CloudStick-Guide.pdf) · [First setup](docs/START-HERE.md) · [Find my files](docs/FILES.md) · [Laptop app](docs/START-HERE.md#6-pair-your-laptop) · [Updates](docs/UPDATING.md)**
+[**Start here**](docs/START-HERE.md) · [Illustrated guide (PDF)](docs/CloudStick-Guide.pdf) · [Find my files](docs/FILES.md) · [Update a working Pi](docs/UPDATING.md)
+
+## Downloads
+
+| What are you setting up? | What to get |
+| --- | --- |
+| **A new Raspberry Pi** | **CloudStick OS** goes on a spare microSD card. The new image is being tested. [Check what you need](docs/START-HERE.md#1-start-with-a-spare-card) and wait for the image here before writing a card. |
+| **A Linux laptop** | [**Download CloudStick Link for Linux**](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-r10/CloudStick-Link-dev20.2_all.deb) · Public version **dev20.2**. Open the downloaded file, choose **Install**, then search for **CloudStick Link** in Applications. [Pair your laptop](docs/START-HERE.md#6-pair-your-laptop). |
+
+**Already have a working CloudStick?** Keep the card in your Pi. [Check which update fits](docs/UPDATING.md). The long filenames on GitHub are for the updater. Leave them there. The green **Code** button is for developers.
+
+Link is optional. It runs on compatible Debian-based Linux laptops with Python 3.11 or later. If you already have a newer Link, keep it. There is no native Windows or Mac installer.
+
+## Your first backup
+
+Link shows you which services are running. To check a particular file, follow the three steps below.
+
+<img src="docs/images/overview.png" alt="CloudStick Link on a laptop showing the backup service, USB monitor and last Guardian check with sample data" width="760">
+
+1. **Choose a destination.** On the Pi open **Home → Accounts → Manage Filen**. Pick an empty folder for this Pi, such as **DeskPi**. [See account setup with pictures](docs/START-HERE.md#filen-backup).
+2. **Try a small file.** Keep the Pi on separate power. Connect its USB data port to the computer. Copy a harmless file into **CLOUDSTICK**, close it and eject the drive.
+3. **Check the copy.** Leave power and Wi-Fi on. Open **Home → Backup details**. After the scan, sign in to Filen, find **DeskPi → Current** and download the copy. Compare it with the original before relying on the backup.
 
 > [!IMPORTANT]
-> **Preview 42.16 is being prepared for release.** The new SD card image and signed public update are still being checked. Keep your working card. Older previews and GitHub's **Code → Download ZIP** will not install this version. Use [Releases](https://github.com/rtariq2015/cloudstick-direct/releases) only when the release names your device and includes the file you need.
+> Automatic backup saves your Filen login details unencrypted on the Pi. Protect the Pi and its card. Anyone with enough access to either could use those details. Keep a separate copy of important files.
 
-## Where should I start?
+## Which features do I need?
 
-| What you have | What to do |
+| I want to… | Where to go |
 | --- | --- |
-| A new Raspberry Pi | [Gather the parts and prepare a spare card](docs/START-HERE.md#1-start-with-a-spare-card). Writing an image erases the card you choose. |
-| A working CloudStick | Leave the card in the Pi. Open **CloudStick Home → Accounts** to [connect Filen or Tailscale](docs/START-HERE.md#4-connect-your-accounts). |
-| Files to back up | [Try two small files](docs/FILES.md#copy-eject-and-check). Download a copy from Filen and open it before relying on the backup. |
-| A website login | [Find your website address and download a file](docs/FILES.md#download-a-file-from-the-website). Use the login you chose in **Storage & login**. |
-| A code counting down on the Pi | Open **Applications → CloudStick Link** on your Linux laptop. [Enter the code on the laptop](docs/START-HERE.md#6-pair-your-laptop). You can get another code if it expires. |
-| A Pi away from home | [Connect privately with Tailscale](docs/START-HERE.md#tailscale-for-private-access). The public website is optional. |
-| A Pi that needs an update | [Check whether the update fits your Pi](docs/UPDATING.md). You can keep the existing card for a supported update. |
+| Use the drive without an online account | [Choose a drive size](docs/START-HERE.md#2-choose-your-services-and-drive). Skip the optional accounts. |
+| Check the Pi from home | [Pair Link over Wi-Fi](docs/START-HERE.md#6-pair-your-laptop). |
+| Check the Pi away from home | [Connect both devices to Tailscale](docs/START-HERE.md#tailscale-for-private-access). |
+| See a folder in a browser | [Find the website and download a file](docs/FILES.md#download-a-file-from-the-website). Only the folder chosen during setup appears there. |
+| Let people reach the website from the internet | [Read about optional public access](docs/START-HERE.md#optional-public-website). Anyone could reach the sign-in page. Leave it off if you only need backups or Link. |
+| Get help | [Check a setup problem](docs/START-HERE.md#if-something-stops) or [find a missing backup](docs/FILES.md#if-something-looks-wrong). |
 
-## Three places to find your files
+<details>
+<summary>For developers and release reviewers</summary>
 
-Suppose you chose **Trip** as your website folder and **DeskPi** as your Filen backup folder.
+[Build and test information](release/README.md) · [Release checklist](release/CHECKLIST.md) · [Project status](docs/PROJECT-STATUS.md) · [Known issues](docs/KNOWN-ISSUES.md)
 
-| On the USB drive | After backup in Filen | On the website after sign-in |
-| --- | --- | --- |
-| `Trip/Tickets/day.txt` | `DeskPi/Current/Trip/Tickets/day.txt` | **Files → Tickets → day.txt** |
-| `Notes/todo.txt` | `DeskPi/Current/Notes/todo.txt` | Outside the website folder |
-
-The website lets you browse one folder on the Pi. Filen can copy eligible files **across the entire drive**. [See the download buttons and common fixes](docs/FILES.md).
-
-> [!WARNING]
-> Automatic backup saves your Filen sign-in details **unencrypted on the Pi**. Keep the Pi and its card secure. Only enable [public sharing](docs/START-HERE.md#optional-public-website) if you want anyone online to reach the password prompt. Start with harmless samples.
-
-## Check the Pi from your laptop
-
-**CloudStick Link** is the optional companion for a compatible Debian-based Linux laptop. Once paired, choose **Check now**. Look at the time and **Guardian last result** to see whether the last Wi-Fi check passed. **Scheduled** only means a check is planned. [Connect Link to Orca](docs/START-HERE.md#use-link-with-orca) if you want to ask about status in chat.
-
-![CloudStick Link with sample data showing the last check, Wi-Fi, USB access, backup and Guardian results](docs/images/overview.png)
-
-## What we verified
-
-On 30 December 2026, an existing Pi kept its card during a supervised update. With USB safely ejected, the data cable stayed connected. **All five Filen downloads and all five signed-in website downloads matched the same five originals**, including two files with the same name in different folders. This test covered one Pi and one Linux laptop. A fresh card and the public update still need their own checks.
-
-[Release checklist](release/CHECKLIST.md) · [Build details](release/README.md) · [Test results](docs/KNOWN-ISSUES.md#revision-9-backup-and-website) · [Project status](docs/PROJECT-STATUS.md) · [Next steps](docs/NEXT-STEPS.md)
+</details>

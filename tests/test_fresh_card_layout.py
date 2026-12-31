@@ -27,7 +27,11 @@ class CardAdmission(unittest.TestCase):
             for name in (desktop, updater):
                 (assets / name).write_bytes(name.encode())
             sums = {name: hashlib.sha256(name.encode()).hexdigest() for name in (desktop, updater)}
+            authority = root / 'usr/lib/cloudstick-updater/github-release-ca.pem'
+            authority.parent.mkdir(parents=True)
+            authority.write_bytes((build.OS / 'automation/github-release-ca.pem').read_bytes())
             card = build.first_boot(work, assets, sums, desktop, updater)
+            self.assertFalse(list(card.rglob('*.pub')))
             self.assertEqual((card / 'usr/share/cloudstick-first-update' / updater).read_bytes(), updater.encode())
             # The desktop stage is removed before storage preparation.
             stage = card / 'opt/cloudstick-image'

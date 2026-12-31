@@ -1,5 +1,123 @@
 # Project changelog
 
+## CloudStick 42.16 · Two setup downloads · 2026-12-31T17:21:22Z
+
+Prepared a Pi Zero 2 W image with dev19 apps and updater dev20.6, plus Link dev20.10 for Debian-based Linux. The dev19 desktop builder now verifies and applies the exact packaging difference for the original Pi version so the laptop protections can ship separately. Updated the illustrated guide. Archived ten old previews after verifying 51 assets. Simplified the current release description and confirmed all eight files are unchanged. Both new draft downloads matched the staged SHA-256 values.
+
+Rebuilt five packages using `python3 -IB tools/build_candidate.py` from a clean export of `c1371546`. Checked the fresh overlay and decompressed image. An offline ARM64 guest with a virtual 64 GiB card passed first start, setup and normal restart. Setup did not repeat. Checked the local website, inventory, service failures and installed files. No live devices, personal files or cloud services were used.
+
+Offline component tests passed 511 with one skip. The original Link harness omitted isolated mode. Running the packaged tests with `python3 -IB` passed all 138. Other checks included 15 property tests with one skip, 34 Bats tests, targeted ShellCheck, two browser sizes, local documentation links and all 14 PDF pages. Static checks are separate. Ruff reported 29 findings and Bandit reported 58 low and one medium. The medium item is an invalid test path in a synthetic fixture. CodeRabbit skipped the draft and Pullfrog was not requested. The independent review covered source and draft readiness. Physical distribution needs separate verification.
+
+## CloudStick Link dev20.10 · Automatic USB mounting · 2026-12-31T16:55:49Z
+
+Reconnect USB now checks the returning volume, requests a single mount if needed and verifies the account can use it. Check drive remains read-only. The existing password manager and backup safeguards are unchanged. The same drive returned mounted and writable on the laptop after one Reconnect USB action. The saved Pi login worked. Both cables stayed connected. 138 tests passed. Tests cover delayed mount reports, wrong identity, a replaced disk, a failed guard, a read-only mount and the desktop mounting first. The first independent pass identified a drive replacement race. The second cleared the change after a read-only helper was added to hold the verified device open through the mount request. This assumes the supported Linux SCSI disk lifetime. No new GitHub, CodeRabbit or Pullfrog review.
+
+## CloudStick Link dev20.9 · Saved Pi login verified for USB · 2026-12-31T16:35:24Z
+
+One optional Pi login covers reconnect, transfer, installation and result checks. The password stays in the laptop password manager. Users can update or forget it, and the app still asks before installing an update. Link dev20.9 was installed and the optional login was saved. The mounted drive ejected safely. The first login worked but the Pi withheld the drive because backup readiness was unconfirmed. After waiting, the second saved login reconnected it without a password prompt or Pi reboot. 123 tests passed under Xvfb. A temporary password manager and three isolated OpenSSH cases passed. The builds matched and all five kit files verified. No live credentials or device interaction in these tests. The original Forget button now blocks removal until the stored login is cleared. Recheck confirmed deletion. A concern about SSH prompts was checked with the local SSH client, which used the verified alias. The final build also accepts the exact validated address. No later independent review or new CodeRabbit or Pullfrog result.
+
+## CloudStick Link dev20.8 · USB reconnect verified · 2026-12-31T16:02:57Z
+
+The installed Reconnect USB button brought the same ejected drive back without rebooting the Pi. Both cables stayed connected. Verified the laptop install against all 53 files. The operator clicked Reconnect USB after a separately approved replacement sign-in was offered. The same enrolled drive returned, visible and unmounted, with no cable change or Pi reboot.
+
+## Mounted USB eject verified · 2026-12-31T15:28:32Z
+
+One press of Safely eject in the installed app unmounted the idle drive and released it without a password. The laptop verified both steps with the USB cable still attached. The enrolled drive was mounted read/write with no open files detected. Link reported Ejected. Filen, USB monitoring, the local website and Tailscale were running. Guardian passed.
+
+## Link USB check completed · 2026-12-31T15:15:27Z
+
+The Pi restarted once after its safety checks passed. Link safely ejected the returning drive without a password. The USB cable stayed connected. The laptop had detected the drive without mounting it. The installed USB drive page reported Ejected with interaction disabled. The laptop independently confirmed no media and no mounts. Filen, USB monitoring, the local website and Tailscale were running. Guardian reported Passed.
+
+## Link USB check · 2026-12-31T14:30:01Z
+
+The installed app correctly disabled Safely eject with no media loaded. The loaded-drive test is waiting for authorization to reconnect the drive with a supervised Pi restart.
+
+## Link dev20.7 · 2026-12-31T14:20:32Z
+
+Link now has a USB drive page. The laptop accepted a one-time permission for the enrolled volume and account. The installed app recognized an already ejected drive. A live eject with a loaded drive is still untested. All 95 tests passed. The package and permission were verified on the laptop. The Pi stayed unchanged.
+
+## Five-file check complete · 2026-12-31T14:01:39Z
+
+All five test files matched the originals in both the public website and Filen downloads. The backup queue emptied. Guardian passed and CloudStick reported no failed services at the end of the check. The five files totaled 65,755 bytes. No second batch was written.
+
+## Post-update service checks · 2026-12-31T13:16:20Z
+
+The Pi restarted and the same drive returned. Five samples passed local readback. Ejection was not confirmed before the test timed out, so both download comparisons remain open.
+
+## Existing Pi updater · 2026-12-31T12:31:47Z
+
+Updater dev20.6 was installed in place and verified the live GitHub release on the working Pi. Three local installation and recovery simulations passed. One supervised session verified USB and backup readiness, saved recovery files, upgraded the updater, reloaded service definitions and checked GitHub. The original application and data stayed in place. The updater procedure excluded formatting, rebooting, application replacement and test uploads.
+
+## Public existing-card release · 2026-12-30T22:09:37Z
+
+Published cloudstick-r10 from the merged PR #16 source. The guide, Linux Link installer, public plan, two app packages, two recovery packages and checksum file matched after download. GitHub CLI and the packaged dev20.6 verifier accepted the signed release. A signed-out check followed Latest to the release page and found all eight links.
+
+On an isolated virtual Pi, the scheduled service installed dev19 over dev18. The host collected the actual GitHub responses. The guest used those responses with a shorter timer and its packaged trust settings. The second check reported current. The new apps, website login prompt, sample files, queue and recovery copies passed the restart checks. An interrupted setup was resumed from the prepared virtual card.
+
+[CloudStick revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) · [GitHub verification](../release/README.md#github-release-verification) · [Published checksums](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-r10/SHA256SUMS)
+
+## GitHub release protection and revision 10 · 2026-12-30T18:11:20Z
+
+Enabled immutable releases on GitHub and read the setting back twice. The ten earlier previews and two drafts retained their metadata and files. The three downloads from the newest draft matched local copies. The update reader found no eligible public release.
+
+Checked the exact revision 10 plan and all four files against [dev18](https://github.com/rtariq2015/cloudstick-direct/blob/360d33228726b5813f89426b6037138e3bcc873d/release/SHA256SUMS) and [dev19](https://github.com/rtariq2015/cloudstick-direct/blob/76306fe768e8668f2152ea38b49ad3a718ea1680/release/SHA256SUMS). Four altered copies were rejected. A disposable ARM64 guest restored dev18 after an interruption, refused a replay and accepted the revision 10 package set. Dev19 survived restart. The test used a temporary lab identity and simulated release responses. No release was published and no physical Pi was changed.
+
+[Release files](https://github.com/rtariq2015/cloudstick-direct/releases) · [How verification works](../release/README.md#github-release-verification) · [Update instructions](UPDATING.md)
+
+## GitHub verification for public Pi updates · 2026-12-30T17:29:04Z
+
+Pi updater dev20.6 checks GitHub’s release signature for public updates. New installations include its verification certificate. A changed file, untrusted signer or wrong repository stops the update. Private Link transfers keep their existing signature checks.
+
+Two local builds matched. Python passed 454 tests with one privileged case skipped. All 34 shell tests passed. On an isolated ARM64 card, an interrupted trial restored dev19, the failed update was refused, and a later simulated version survived restart. A separate fresh card passed its normal startup without personal publisher keys. The virtual trial continued after the original host wrapper ended. The guest results and a separate restart were checked directly.
+
+A real GitHub CLI release was verified and rejected for CloudStick. CloudStick delivery used test responses. No public release or live Pi change was made. Work is local over PR #16’s source tree.
+
+[Update guide](UPDATING.md) · [Test procedure](../device/cloudstick-os/image/virtual-pi/README.md#github-verification-with-dev206) · [Release checks](../release/README.md#github-release-verification)
+
+## Earlier checks
+
+The previous two-key public release steps below are historical.
+
+## Release backup identity check · 2026-12-30T16:01:19Z
+
+The December 11 backup receipt matches the retired publisher key by fingerprint and normalized public file checksum. The current publisher key was generated on December 29. Its creation record shows no completed backup. The old receipt cannot verify the current publisher or the independent approval key. No software or release files changed. The prior virtual test results still apply to the same working copy.
+
+[Release checklist](../release/CHECKLIST.md#physical-test-preparation) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Preview 42.16 release check before physical testing · 2026-12-30T15:23:50Z
+
+All five local packages matched a clean rebuild. The three draft files matched after download. The archived base passed compressed and raw checksum checks. The four replacement and recovery packages for the unsigned dev18 to dev19 plan matched the previous trial. The local checklist separates fresh installation from an upgrade on an older spare card.
+
+The publisher public key matched the release record and verified the signature on historical revision 8. The available secondary keys belonged to private testing or the virtual lab. Neither qualifies for public releases. No trusted production approval key, independently verified fingerprint or successful recovery check was found.
+
+A bounded, read-only release review of the uncommitted work found no eligible second key. There was no new GitHub review, Actions run, CodeRabbit approval or Pullfrog review for the local changes.
+
+[Release checklist](../release/CHECKLIST.md) · [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680`
+
+## Updater dev20.5 on new and existing virtual cards · 2026-12-30T15:06:24Z
+
+The fresh dev19 card installed the updater automatically. On the older dev18 card, installing the new updater separately retained the original publisher key and added the missing approval key. Both cards rejected an offer without the second key before downloading any packages. With both keys the same offer passed.
+
+On each card the lab interrupted the update before confirmation. Recovery restored the old apps. A replay was refused. A higher revision succeeded and persisted after restart. The older card reached dev19. The dev19 card advanced to a simulated dev20. Checks covered the drive, local website password prompt, services, backup queue and retained settings.
+
+The original dev18.1 tool timed out on its first automatic backup listing before the upgrade. The new timer waits two minutes from activation. The fresh listing then took 5.95 seconds. With 128 sample archives on each card, the first run after restart took 3.04 seconds on the new card and 7.68 seconds on the upgraded one. On each card a separate forced timeout kept the last list intact, a refresh succeeded and all 128 checksums matched.
+
+Local checks passed 472 Python tests and 34 shell tests. One root-only test was skipped. Both package builds reproduced their own checksums. ShellCheck reported no issues. Ruff repeated three existing style findings. Bandit reported 19 low-severity findings and none above low. A bounded source review of the local fixes found no material issue. The changes remain uncommitted. No new GitHub Actions, Pullfrog or CodeRabbit review ran for this diff.
+
+One concurrent setup run timed out during USB monitor registration before updater activation. One isolated retry from the saved setup point passed with unchanged packages and the original 30-second limit. The cause under load is unconfirmed.
+
+Local changes on the tree of [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Base `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual test procedure](../device/cloudstick-os/image/virtual-pi/README.md#public-key-setup-and-backup-listing-with-dev205)
+
+## Fresh setup and public update rehearsal on two virtual Pis · 2026-12-30T13:56:48Z
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) merged into main with owner approval. Fresh setup, recovery and restart checks passed offline. Public downloads stay in draft until both update verification keys can be installed and checked on supported devices.
+
+The new card installed dev19 with updater dev20.4. On a second card the lab upgraded the older updater from dev18.1 to dev20.4 before updating the dev18 apps to dev19. The new card accepted a test-only successor. Both paths used temporary test signatures and a local copy of the update files. On each card an interruption before confirmation triggered a tested recovery. The original versions returned, the failed offer was refused and a higher revision installed. After restart neither update ran again. The partition layout, 16 GiB test drive, settings, two queued test files and queue database were intact. Both local sites requested sign-in. All 38 host checks passed. On both normal boots the first local backup listing timed out after 90 seconds. Each timer recovered automatically. The successful runs took 3.30 seconds on the new card and 5.91 seconds on the older one. The cause is unconfirmed. This measures the local listing only.
+
+The offline ARM64 tests used simulated USB hardware, generated data, a local feed and temporary keys. The newer test version is a fixture. These runs do not verify live GitHub delivery, public signatures, physical power loss, real USB activity, Filen transfers or a clean laptop install.
+
+[PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16) · Main `76306fe768e8668f2152ea38b49ad3a718ea1680` · [Virtual Pi checks](../device/cloudstick-os/image/virtual-pi/README.md)
+
 ## First release candidate and illustrated user guide · 2026-12-30T12:43:22Z
 
 The proposed GitHub page and reviewed source are in [PR #16](https://github.com/rtariq2015/cloudstick-direct/pull/16). The guide and Linux Link package are prepared for a draft. Public downloads remain on hold. Two offline builds matched all five package hashes. Of 439 offline checks, 438 passed and one root-only test was skipped. The first Link run omitted Python isolated mode. All 81 Link checks passed with the packaged launch mode. The illustrated guide has 14 pages. All 114 internal guide references resolved. The public update plan has the tested dev18 recovery pair and dev19 replacements. The plan remains unsigned. The new card archive matched the bytes assembled from the local build when decompressed.

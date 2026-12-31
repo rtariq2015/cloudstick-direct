@@ -1,0 +1,13 @@
+--- cloudstick_link.py
++++ cloudstick_link.py
+@@ -177,4 +176,0 @@
+-class SavedLogin(ProfileChanged):
+-    """The desktop app needs to clear its saved credential first."""
+-
+-
+@@ -185,2 +180,0 @@
+-        if os.path.lexists(target.with_name('remember.json')):
+-            raise SavedLogin
+@@ -516,2 +509,0 @@
+-            except SavedLogin:
+-                note.set('In CloudStick Link, choose Pi login and Forget saved login first.')

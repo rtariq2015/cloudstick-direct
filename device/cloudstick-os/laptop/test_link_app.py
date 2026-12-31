@@ -781,6 +781,87 @@ class Companion(unittest.TestCase):
                     self.assertIs(root.winfo_containing(x, y), widget)
         self.transport.assert_not_called()
 
+    def test_usb_dashboard_disables_duplicate_clicks_and_forget(self):
+        view = self.view()
+        pending = []
+        disk = object()
+        with patch.object(start.link, 'background',
+                          side_effect=lambda root, work, done, fail: pending.append((work, done))):
+            view.nav['USB drive'].invoke()
+            self.assertTrue(view.drive_eject.instate(['disabled']))
+            pending.pop()[1]((disk, 'Close files', True))
+            for geometry in ('770x550', '1090x720'):
+                view.root.geometry(geometry)
+                view.root.update()
+                for widget in (view.nav['USB drive'], view.drive_check, view.drive_eject):
+                    self.assertTrue(widget.winfo_ismapped())
+                    self.assertIs(view.root.winfo_containing(widget.winfo_rootx()+8, widget.winfo_rooty()+8), widget)
+            view.drive_eject.invoke()
+            view.drive_eject.invoke()
+            self.assertTrue(view.forget.instate(['disabled']))
+            self.assertTrue(view.check.instate(['disabled']))
+            view.close()
+            self.assertTrue(view.root.winfo_exists())
+            self.assertEqual(len(pending), 1)
+            work, done = pending.pop()
+            with patch.object(start.usb_eject, 'run', return_value=(None, 'Done', True)) as run:
+                done(work())
+                run.assert_called_once_with(self.target, self.profile, disk)
+            self.assertEqual(view.drive_title['text'], 'Ejected')
+            self.assertTrue(view.drive_eject.instate(['disabled']))
+            self.assertFalse(view.drive_check.instate(['disabled']))
+        self.transport.assert_not_called()
+
+    def test_reconnect_shows_only_on_empty_media_and_blocks_replay(self):
+        view = self.view()
+        pending = []
+        with (patch.object(start.link, 'background',
+                           side_effect=lambda root, work, done, fail: pending.append((work, done))),
+              patch.object(start.delivery.install_session, 'available', return_value=True)):
+            view.nav['USB drive'].invoke()
+            pending.pop()[1]((None, 'empty', True))
+            for geometry in ('770x550', '1090x720'):
+                view.root.geometry(geometry)
+                view.root.update()
+                button = view.drive_reconnect
+                self.assertTrue(button.winfo_ismapped())
+                self.assertFalse(button.instate(['disabled']))
+                self.assertIs(view.root.winfo_containing(button.winfo_rootx()+8, button.winfo_rooty()+8), button)
+                self.assertFalse(view.drive_eject.winfo_ismapped())
+            with patch.object(start.delivery, 'install_hold', return_value=start.delivery.REVIEW_PAUSE):
+                view.enable()
+                self.assertTrue(view.drive_reconnect.instate(['disabled']))
+            view.enable()
+            view.drive_reconnect.invoke()
+            view.drive_reconnect.invoke()
+            self.assertTrue(view.drive_check.instate(['disabled']))
+            view.close()
+            self.assertTrue(view.root.winfo_exists())
+            self.assertEqual(len(pending), 1)
+            work, done = pending.pop()
+            with patch.object(start.usb_reconnect, 'run', return_value=(object(), 'Reconnected', True)) as run:
+                done(work())
+                run.assert_called_once_with(self.target, self.profile)
+            view.root.update()
+            self.assertEqual(view.drive_title['text'], 'USB reconnected and mounted')
+            self.assertFalse(view.drive_reconnect.winfo_ismapped())
+            self.assertFalse(view.drive_eject.instate(['disabled']))
+        self.transport.assert_not_called()
+
+    def test_mount_problem_does_not_offer_another_reconnect(self):
+        view = self.view()
+        pending = []
+        with (patch.object(start.link, 'background', side_effect=lambda root, work, done, fail: pending.append(done)),
+              patch.object(start.delivery.install_session, 'available', return_value=True)):
+            view.nav['USB drive'].invoke()
+            pending.pop()((None, 'empty', True))
+            view.drive_reconnect.invoke()
+            pending.pop()((None, start.usb_reconnect.MOUNT_FAILED, False))
+            self.assertIn('Check mount', view.drive_title['text'])
+            self.assertTrue(view.drive_reconnect.instate(['disabled']))
+            self.assertTrue(view.drive_eject.instate(['disabled']))
+            self.assertFalse(view.drive_check.instate(['disabled']))
+
     def test_navigation_and_badges(self):
         view = self.view()
         view.checked(self.read())
@@ -1010,6 +1091,55 @@ class Companion(unittest.TestCase):
 
     def run_install(self, selected):
         return start.delivery.install(self.target, self.profile, selected, reviewed=None, progress=lambda _: None)
+
+    def test_saved_login_for_send_install_and_result_only_check(self):
+        selected, _, terminal, session = self.supervised_case()
+        with (patch.object(start.pi_login, 'enabled', return_value=True),
+              patch.object(start.delivery.install_session, 'available', return_value=False),
+              patch.object(start.delivery.saved_session, 'connect') as connect):
+            connect.return_value.__enter__.return_value = session
+            self.assertTrue(start.delivery.send(self.target, self.profile, selected)[0])
+            session.install.assert_not_called()
+            session.install.return_value = 'recovery-required'
+            self.assertFalse(self.run_install(selected)[0])
+            receipt = start.link.read(self.target.with_name('last-delivery.json'))
+            session.check.return_value = 'recovered'
+            self.assertTrue(start.delivery.reconcile(self.target, self.profile, receipt)[0])
+            self.assertEqual(connect.call_count, 3)
+            self.assertEqual(session.transfer.call_count, 2)
+            session.install.assert_called_once()
+            session.check.assert_called_once()
+            terminal.assert_not_called()
+
+    def test_saved_login_dialog_masks_and_forgets(self):
+        self.delivery_case()
+        view = self.view()
+        root = view.root
+        root.geometry('770x550')
+        root.update()
+        self.assertTrue(view.login.winfo_ismapped() and all(b.winfo_ismapped() for b in view.nav.values()))
+
+        def controls(widget):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'TButton':
+                    yield child.cget('text'), child
+                if child.winfo_class() == 'TEntry':
+                    yield 'entry', child
+                yield from controls(child)
+
+        with patch.object(start.pi_login, 'store') as vault:
+            view.login.invoke()
+            fields = dict(controls(root.grab_current()))
+            self.assertTrue(fields['entry'].cget('show'))
+            fields['entry'].insert(0, 'temporary')
+            fields['Save Pi login'].invoke()
+            self.assertTrue(start.pi_login.ready(self.target))
+            view.login.invoke()
+            fields = dict(controls(root.grab_current()))
+            self.assertEqual(fields['entry'].get(), '')
+            fields['Forget saved login'].invoke()
+            self.assertFalse(start.pi_login.enabled(self.target))
+            self.assertEqual([c.args[0] for c in vault.call_args_list], ['save', 'forget'])
 
     def test_missing_terminal_only_blocks_supervised_actions_and_send_clears_services(self):
         selected, _, send = self.delivery_case()

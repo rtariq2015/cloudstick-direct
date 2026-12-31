@@ -15,7 +15,7 @@ case "$phase" in
     updater)
         stage=/usr/share/cloudstick-first-update
         sums=/usr/share/cloudstick-first-update.sha256
-        set -- cloudstick-updater_0.7.1~rc42.16~dev20.4_arm64.deb
+        set -- cloudstick-updater_0.7.1~rc42.16~dev20.6_arm64.deb
         ;;
     *) exit 2 ;;
 esac
@@ -28,7 +28,7 @@ installed() {
 }
 packages_ready() {
     if test "$phase" = updater; then
-        installed cloudstick-updater '0.7.1~rc42.16~dev20.4'
+        installed cloudstick-updater '0.7.1~rc42.16~dev20.6'
         return
     fi
     installed cloudstick-first-setup '0.7.0~rc42.16~dev19' &&
@@ -83,7 +83,7 @@ if ! (packages_ready && registered) 2>/dev/null; then
         updater configure || {
             result=$?
             # The links are on disk, but the running manager may not know
-            # the new services yet. Keep the package, key and attempt claim.
+            # the new services yet. Keep the package and attempt claim.
             if test "$result" = 75 && test "$claim" = attempted; then
                 sync -f .
                 echo 'CloudStick updater installed. Verification will finish at the next startup.'
@@ -102,7 +102,6 @@ sync -f .
 for file do
     rm -f -- "$file"
 done
-if test "$phase" = updater; then rm -f -- cloudstick-release.pub; fi
 for claim in attempted retry; do
     if test -d "$claim"; then rmdir "$claim"; fi
 done

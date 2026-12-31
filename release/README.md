@@ -1,20 +1,31 @@
 # CloudStick Direct build inventory
 
-**Release candidate · Preview 42.16** — [SHA256SUMS](SHA256SUMS) lists the dev19 app pair, the original fresh base, Pi updater dev20.4 and CloudStick Link dev20.2. The separate synthetic successor used in the lab is excluded. No public installer or signed update has been released.
+**For installation, use [Downloads](../README.md#downloads) and the [illustrated guide](../docs/CloudStick-Guide.pdf).** This page is for maintainers. The versioned installation and test records below describe individual runs, some of which predate the public release.
 
-[Release checklist](CHECKLIST.md) · [User instructions](../docs/START-HERE.md) · [Finding files](../docs/FILES.md)
+| Channel | Contents | Status |
+| --- | --- | --- |
+| [Existing cards, revision 10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10) | Compatible dev18 to dev19 Pi update and recovery, Linux Link dev20.2 | Published. The installed dev20.6 updater verified the release on one existing Pi. |
+| New installation | Zero 2 W image with dev19 and updater dev20.6, Linux Link dev20.10 | For review. A new card still needs physical qualification. |
+
+[Release checklist](CHECKLIST.md) · [Package hashes](SHA256SUMS) · [One set of inputs](#one-set-of-inputs) · [Build locally](#rebuild-for-verification)
+
+## Local USB permission
+
+The optional **cloudstick-link-eject** package is built privately for one laptop login, Pi pairing and tested drive. Version 1.1 includes the read-only drive check used for automatic mounting on reconnect. Keep it outside release archives and source control. The public app alone grants no additional USB permissions. See [remote eject](../docs/START-HERE.md#eject-from-a-remote-desktop).
 
 ## What can I download?
 
-Start with the [14-page illustrated guide](../docs/CloudStick-Guide.pdf). The proposed download set contains the guide, the Debian-based Linux laptop app and a checksum list. The [checklist](CHECKLIST.md#candidate-files-for-review) separates these files from the Pi image and signed update still under review. None of the older release files installs this complete set.
+The [main page](../README.md#downloads) lists the supported downloads. Keep a setup-only release separate from the latest signed Pi update. Use a fixed setup tag with **Set as the latest release** cleared. Verify that the updater still resolves the current signed plan before announcing the setup links. Never change the asset names in an active update.
 
 ## First startup on a new card
 
-The local builder now creates a `first-boot/` directory alongside `packages/`. This directory is for assembling an unconfigured test image. Keep it off running systems. A user installing the resulting image has no separate Pi updater package to locate.
+**For a clean card only.** Keep the working card intact. Follow [physical test preparation](CHECKLIST.md#physical-test-preparation).
+
+The qualified build creates a `first-boot/` directory alongside `packages/`. This directory is for assembling an unconfigured test image. Keep it off running systems. A user installing the resulting image has no separate Pi updater package to locate.
 
 1. Start with the clean Zero 2 W base. Retain its three pinned font and browser packages, first-start service and service registration. Use the verified card kit from the matching desktop package. Remove the superseded staged desktop file from the disposable image.
-2. Include the entire `first-boot/` tree at the root of the new image. Use root ownership, directory mode 0755 and file mode 0644. Check the desktop packages in `/opt/cloudstick-image` against `/usr/share/cloudstick-image.sha256` and the staged updater in `/usr/share/cloudstick-first-update` against `/usr/share/cloudstick-first-update.sha256`. The new publisher reference is **public only**. Check the publisher identity and recovery copy independently before release.
-3. First startup installs the desktop and registers the completion watcher. After choosing storage, let the Pi restart as directed. Confirm both the card setup service and the watcher are registered for this boot. Keep the updater staged until the card is ready. After setup finishes successfully, the watcher installs the updater and registers both recovery services. It checks the installed files and the running system before adding the public verification key. If the running system cannot verify newly registered services, the key stays staged for one check on the next normal boot. This avoids a global reload that can disrupt SSH tracking. A second failed check leaves setup blocked for inspection. A different key stops this step and stays in place. Scheduled installs remain off.
+2. Include the entire `first-boot/` tree at the root of the new image. Use root ownership, directory mode 0755 and file mode 0644. Check the desktop packages in `/opt/cloudstick-image` against `/usr/share/cloudstick-image.sha256` and the staged updater in `/usr/share/cloudstick-first-update` against `/usr/share/cloudstick-first-update.sha256`. The reviewed GitHub authority is part of the updater.
+3. First startup installs the desktop and registers the completion watcher. After storage setup and restart, the watcher waits for the card, installs the updater and registers recovery. It checks the installed files and the GitHub authority. If newly registered services are still waiting for discovery, the package remains staged for one more normal boot. A second failed check stops setup for inspection.
 4. Confirm both recovery services are enabled and the timer is disabled after a restart. Keep a fresh card’s original setup record. Never create an upgrade record to make an older release fit.
 
 [Fresh installation tests](../device/cloudstick-os/image/virtual-pi/README.md#fresh-installation-with-the-pi-updater) · [Preparation for release](CHECKLIST.md)
@@ -124,8 +135,8 @@ The [structured report](../docs/PROJECT-STATUS.json) records the suite counts an
 | Pi desktop and first setup | dev19, arm64 | Setup, Home, accounts and card workflow |
 | Installer helper | dev19, all | Setup, maintenance and service logic |
 | Fresh base | candidate3.fresh14, all | Internal input for a new device |
-| Pi updater | dev20.4, arm64 | Reusable signed update checks and recovery |
-| CloudStick Link | dev20.2, all | Linux laptop app with Install on Pi and signed plan support |
+| Pi updater | dev20.6, arm64 | GitHub release verification and recovery |
+| CloudStick Link | dev20.10, all | Linux app with optional saved Pi login, Install on Pi, Safely eject and automatic mounting on Reconnect USB |
 
 The two installer files have different jobs. Never install them in filename order. The [pinned historical fixture](../tests/fixtures/cloudstick-installer-candidate3.README.md) supplies the original base payload needed by the fresh builder. It is retained for reproducibility. Never select that fixture for installation.
 
@@ -152,16 +163,31 @@ A clean installation of a later preview may have different starting files. A cus
 
 **Earlier dev16 test.** This [private update](../device/cloudstick-os/automation/PRIVATE-UPDATES.md) was tested on the original 42.15 base after an upgrade to dev15. It needs the matching dev16 updater and laptop Link. The four signed files include the two dev16 apps and their exact dev15 recovery copies. The original base stays in place. A fresh dev15 card with a different base is outside this test.
 
-Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The [automatic refresh guide](../docs/UPDATING.md#automatic-refresh-in-the-dev16-test-build) explains the one-time switch to the new connection software.
+Keep the dev15 recovery set from commit `f967e9abe971c4be87687734e03faff1242a8415` with its own checksums. The first switch to the new connection software may need the next desktop sign-in. [Check the result](../docs/UPDATING.md#if-the-connection-drops-during-installation) before retrying.
 
 ## Rebuild for verification
 
-Use a regular account in a clean Linux checkout with the existing Debian packaging tools and Python environment. The destination must be new. From the repository root run
+Use a regular account in a clean Linux checkout with the existing Debian packaging tools, GNU patch and Python environment. For this release the Pi and laptop share a pairing module. The dev19 Pi desktop build removes the laptop-only saved-login additions in its temporary tree. Both module hashes and the final package are pinned. Leave the laptop module intact. The destination must be new. From the repository root run
 
 ```sh
-python3 -IB tools/build_candidate.py ../cloudstick-verify
+python3 -IB tools/build_candidate.py --packages-only ../cloudstick-verify
 (cd ../cloudstick-verify/packages && sha256sum -c -) < release/SHA256SUMS
 ```
+
+Omit `--packages-only` in a separate clean build to include the first-boot files. Compare both package sets and repeat the full build to compare the two overlays. Keep the output local until the [release checks](CHECKLIST.md) pass.
+
+## GitHub release verification
+
+The public channel in Pi updater dev20.6 uses [GitHub immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases). Anyone who can publish a release for this repository could authorize new software. Protect that permission and require review before publishing. There is no automatic fallback to an unsigned file or to the old public signature format.
+
+1. For existing devices, verify the new updater installer and its recovery package independently before an administrator installs it. A new updater cannot vouch for its own first installation. Preserve the previous package, installation history and any old keys. The package leaves the automatic update setting as it was. New cards start with automatic installation off.
+2. Check the source, exact starting and ending app packages, storage state and recovery copies. Follow [prepare an update plan](../device/cloudstick-os/automation/PRIVATE-UPDATES.md#preparing-an-update-plan) without `--private`. Use a new revision higher than all previously consumed revisions, including failed attempts. Do not seal a public plan with personal keys.
+3. Stage the exact `plan.json` and all its digest-named `.deb` files on the same draft. Use a lightweight tag at the reviewed commit named `cloudstick-rN`, replacing `N` with the final revision inside the plan. The Pi checks the repository and owner IDs, release ID, tag, commit, file names, lengths and SHA-256 digests. Include only reviewed distribution files. Test data and private backups stay out.
+4. Before publication, confirm immutable releases are enabled. After separate release approval, publish as the latest regular release. A draft cannot supply the final GitHub signature. Download and verify the published files, including the recovery packages, and check a supported test card before recommending installation.
+5. The reader needs the current time, an unexpired plan, the [public attestation API](https://docs.github.com/en/rest/repos/attestations), and a valid GitHub release signer. The verifier checks the signature over the complete release record. It rejects expired certificates even when an older timestamp is present. It only trusts the packaged GitHub Fulcio Intermediate l1 for the release signer at `https://dotcom.releases.github.com`. This release authority came from [GitHub CLI’s trusted roots](https://cli.github.com/manual/gh_attestation_trusted-root). Its DER SHA-256 is `4290686d6648b0bb2a4ce6798eef506c8f0305ac005b9cc7223a4045c7db0eec`. Check for rotation before release and before November 2031. A changed authority needs a reviewed updater. Never take a replacement authority from a download being verified.
+6. If verification fails, keep the existing installation and recovery files. Check the network, system clock and release configuration. A failed trial consumes its revision. Fix the cause and prepare a higher revision before trying again.
+
+The Pi uses its existing OpenSSL and libsnappy packages. The downloader runs without administrator permissions and never uses a GitHub login. Private laptop transfers still require their own signatures. Keep the private and public processes separate.
 
 The [builder](../tools/build_candidate.py) requires matching package identities, first-boot pins, a fixed set of filenames and exact hashes. The [compatibility check](../tools/verify_update_kit.py) then compares both update readers, the two new package identities, the card files and the USB monitor. The builder only makes the output directory of packages available after those checks pass. Changing source requires deliberately reviewing and regenerating the affected pins. Never overwrite the expected hashes to hide a mismatch. The old Manager publisher rejects this local product identity.
 
