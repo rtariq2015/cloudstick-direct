@@ -1,5 +1,9 @@
 # Known issues and evidence gaps
 
+## Link dev20.11 published · 2026-12-31T20:13:28Z
+
+The public installer now matches the installed version. The app verified it live. Testing the offer with a simulated lower version did not install a later build. A real later update, clean Linux installation and interruption recovery are still unverified. Until PR #18 merges, use the [Link release](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) directly instead of the old main-page button.
+
 ## Link dev20.11 installation · 2026-12-31T20:02:02Z
 
 Real desktop approval and a local upgrade have now passed on one Linux laptop. GitHub still offers an older build, so installing a newer release directly from GitHub remains unverified. Recovery after an interrupted installation and a clean laptop installation remain separate checks. No automatic rollback is claimed.

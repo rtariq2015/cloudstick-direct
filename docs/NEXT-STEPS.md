@@ -1,5 +1,9 @@
 # Next steps and priorities
 
+## Link dev20.11 published · 2026-12-31T20:13:28Z
+
+Use the [published Linux installer](https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb) for the first upgrade from an older build. Existing dev20.11 users can select **Update Link → Check for updates**. Review [PR #18](https://github.com/rtariq2015/cloudstick-direct/pull/18) for the main-page download link. Leave the separate setup image in draft.
+
 ## Link dev20.11 installation · 2026-12-31T20:02:02Z
 
 The laptop installation is complete. Open **CloudStick Link → Update Link → Check for updates** when you want to check for a new version. The [illustrated guide](UPDATING.md#update-link) shows what to expect.

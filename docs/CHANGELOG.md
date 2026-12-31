@@ -1,5 +1,11 @@
 # Project changelog
 
+## Link dev20.11 published · 2026-12-31T20:13:28Z
+
+Published [CloudStick Link dev20.11 for Linux](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) from commit 708f0d0323e0e0f69c56fdc10b726b5563c9f491. The rebuilt package, draft read-back, public download and installed file checks all matched the [pinned package](../release/SHA256SUMS). GitHub's release verifier and Link both accepted the release proof.
+
+The installed **Update Link** screen reported **No update needed**. A second test used the real public release with the local version simulated as older. It offered **Install update**. No second installation ran. The Pi's public plan stayed on revision 10 and the existing reader verified all four referenced downloads. The setup draft and the previous releases were unchanged.
+
 ## Link dev20.11 installation · 2026-12-31T20:02:02Z
 
 Installed the reviewed dev20.11 Linux package over dev20.10 once with administrator approval. Retained the previous installer. All 60 files matched, the package audit was clean, the separate USB permission package stayed at 1.1 and the saved pairing was unchanged.
