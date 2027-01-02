@@ -16,9 +16,31 @@ def between(value, start, end, replacement):
     return value[:begin] + replacement + "\n" + value[value.index(end, begin):]
 
 
+# The packaged installer also carries the later, already styled server.
+# Only change the listing on that known input. Never replay the older
+# server conversion or re-admit a modified payload.
+STYLED = "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b"
+
+
+def updated_listing(source):
+    script, = [n.value for n in ast.parse(source).body if isinstance(n, ast.Assign)
+               and getattr(n.targets[0], 'id', None) == 'SCRIPT']
+    js = ast.literal_eval(script)
+    start, end = "const empty = el('div', null, 'cs-empty');", "$('bulk-all').onchange"
+    if js.count(start) != 1 or js.count(end) != 1:
+        raise ValueError("Check listing integration")
+    listing = between(js, start, end, (HERE / "files.js").read_text())
+    updated = source.replace(ast.get_source_segment(source, script), repr(listing), 1)
+    compile(updated, "server.py", "exec")
+    return updated
+
+
 def build():
     raw = BASE.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != PIN:
+    checksum = hashlib.sha256(raw).hexdigest()
+    if checksum == STYLED:
+        return updated_listing(raw.decode())
+    if checksum != PIN:
         raise ValueError("Review the new base website before building")
     sys.path.insert(0, str(INSTALLER / "setup"))
     try:

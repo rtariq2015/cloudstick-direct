@@ -13,7 +13,23 @@ BROWSER = re.compile(r"https://login\.tailscale\.com/a/[A-Za-z0-9]{8,128}")
 ORIGIN = r"https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+ts\.net"
 # A one-time provider permission link must never be accepted as a published address.
 FUNNEL_PERMISSION = re.compile(r"https://login\.tailscale\.com/f/funnel\?node=[A-Za-z0-9_-]{1,128}")
+NAME = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+SITE = re.compile(rf"https://({NAME.pattern})(\.{NAME.pattern}\.ts\.net)")
+
+
+def named_origin(origin, name):
+    match = SITE.fullmatch(origin)
+    if not match or not NAME.fullmatch(name) or name.isdigit():
+        raise ValueError("Use a single website name")
+    return "https://" + name + match[2]
+
+
 CODES = {
+    "choose-name": re.compile(CHALLENGE.pattern + " (private|public) " + SITE.pattern),
+    "approve-name": re.compile(CHALLENGE.pattern + " " + SITE.pattern),
+    "name-saved": SITE,
+    "name-step": re.compile("changing|checking|restoring"),
+    "name-error": re.compile("unavailable|review|restored|offline|status"),
     "website-permission": FUNNEL_PERMISSION,
     "website-step": re.compile(r"preparing|opening|dns|https|verifying"),
     "website-error": re.compile(r"approval|dns|https|local|protected|review|route|unknown|offline"),

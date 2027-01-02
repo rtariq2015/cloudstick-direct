@@ -1,0 +1,16 @@
+[Unit]
+Description=CloudStick supervised Pi restart
+After=cloudstick-wifi-recovery.service NetworkManager.service cloudstick-guardian.service cloudstick-usb-watch.service cloudstick-filen-usb.service
+ConditionPathExists=!/run/cloudstick-radio-shutdown
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -ISB /usr/lib/cloudstick-recovery/wifi_recovery.py --manual
+StateDirectory=cloudstick-wifi
+StateDirectoryMode=0755
+UMask=0077
+TimeoutStartSec=160
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full

@@ -1,11 +1,11 @@
 """Data-only SD admission packaging; no media, root helper or service execution."""
-import importlib.util
 import hashlib
+import importlib.util
 import json
-from pathlib import Path
-import tempfile
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('sd_package_builder', ROOT / 'installer/packaging/verify_deb.py')
@@ -19,7 +19,7 @@ class SDAdmissionPackagingTests(unittest.TestCase):
         self.assertEqual(set(value), {'schema', 'files'})
         self.assertEqual(value['schema'], 1)
         self.assertEqual(set(value['files']), {
-            'sd_firstboot.py', 'sd_install.py', 'sd_target.py', 'sd_provision.py'})
+            'sd_firstboot.py', 'sd_install.py', 'sd_target.py', 'sd_provision.py', 'sd_network.py'})
         for name, record in value['files'].items():
             source = ROOT / 'installer/setup' / name
             self.assertEqual(record, {
@@ -33,6 +33,21 @@ class SDAdmissionPackagingTests(unittest.TestCase):
             self.assertEqual(helper['files']['setup/sd-bootstrap-admission.json'], {
                 'sha256': hashlib.sha256(admission.read_bytes()).hexdigest(), 'mode': 0o644})
             self.assertNotIn('admission.json', value['files'])
+
+    def test_recovery_kit_receipt_matches_staged_helper_and_admission(self):
+        version = '0.7.1~rc42.16~dev21'
+        source = ROOT / 'installer/setup/card_completion.py'
+        path = 'setup/card_completion.py'
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp) / 'stage'
+            BUILDER.stage(stage, version)
+            reader = (stage / BUILDER.APP / path).read_bytes()
+            self.assertIn(f"FRESH_RUNTIME = '{version}'".encode(), reader)
+            self.assertEqual(reader, source.read_bytes().replace(b'~dev19', b'~dev21'))
+            admission = json.loads((stage / BUILDER.SD_ADMISSION).read_bytes())
+            self.assertEqual(admission['files'][path]['sha256'], hashlib.sha256(reader).hexdigest())
+            legacy = json.loads(BUILDER.sd_admission('0.7.1~rc42.16~dev19'))
+            self.assertEqual(legacy['files'][path]['sha256'], hashlib.sha256(source.read_bytes()).hexdigest())
 
     def test_identity_has_no_archive_self_reference_and_pins_payload(self):
         raw = BUILDER.sd_admission('0.6.0+candidate4', 'a' * 40)

@@ -82,7 +82,8 @@ def check_update():
 
 
 @contextmanager
-def clean_scan(w):
+def clean_scan(w, *, restart=False):
+    signal_byte = b"S" if restart else b"P"
     # Use the worker's existing idle handshake under both update locks.
     # A captured ticket alone does not rule out skipped or pending files.
     # Holding this peer pauses the next scan. Never stop the backup service.
@@ -92,23 +93,33 @@ def clean_scan(w):
         return pid
 
     pid = worker()
-    require(not os.path.lexists(PAUSE), 'busy')
+    if not restart:
+        require(not os.path.lexists(PAUSE), 'busy')
     with socket.socket(socket.AF_UNIX) as server:
-        server.bind(str(PAUSE))
+        server.bind(f"\0cloudstick-restart-{pid}" if restart else str(PAUSE))
         try:
-            os.chown(PAUSE, 0, 1000)
-            PAUSE.chmod(0o660)
+            if not restart:
+                os.chown(PAUSE, 0, 1000)
+                PAUSE.chmod(0o660)
             server.listen(1)
             server.settimeout(65)
             channel, _ = server.accept()
         except TimeoutError:
             raise Blocked('backup') from None
         finally:
-            PAUSE.unlink()
+            if not restart:
+                PAUSE.unlink()
     with channel:
         channel.settimeout(3)
         credentials = struct.unpack('3i', channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
-        require(credentials[:2] == (pid, 1000) and channel.recv(1) == b'P' and worker() == pid, 'backup')
+        require(credentials[:2] == (pid, 1000) and worker() == pid, 'backup')
+        if restart:
+            channel.sendall(b'V')
+            channel.settimeout(45)
+        try:
+            require(channel.recv(1) == signal_byte and worker() == pid, 'backup')
+        except TimeoutError:
+            raise Blocked('backup') from None
         yield channel
 
 
@@ -138,15 +149,17 @@ def identity(w, capacity, uuid):
     return image
 
 
-def released(w, ticket, original):
+def released(w, ticket, original, *, detached=False):
     path = w.RUN / 'handoff'
     reading = w.read_port()
-    require(reading.state == 'configured' and not reading.suspended and not reading.loaded, 'drive')
+    expected = 'not attached' if detached else 'configured'
+    require(reading.state == expected and not reading.suspended and not reading.loaded, 'drive')
     require(ticket.startswith(str(reading.instance) + '-') and path.read_text() == ticket
             and os.path.samestat(protected(path), original), 'drive')
     captured = w.CAPTURE / 'captured'
     require(captured.is_symlink() and os.readlink(captured) == ticket, 'backup')
-    require((w.RUN / 'status').read_text().strip() == 'ejected', 'drive')
+    status = 'detached-ejected' if detached else 'ejected'
+    require((w.RUN / 'status').read_text().strip() == status, 'drive')
     return reading.controller, reading.instance
 
 

@@ -1,7 +1,6 @@
 """Assemble/verify inert candidate files; never install or activate a package."""
 import argparse
 import hashlib
-from functools import lru_cache
 import io
 import json
 import os
@@ -11,6 +10,7 @@ import stat
 import subprocess
 import tarfile
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -194,6 +194,16 @@ def validate_version(version):
     command('dpkg', '--validate-version', version)
 
 
+def packaged_template(installed, version):
+    """Keep receipt validation tied to the selected fresh card kit."""
+    if version == '0.7.1~rc42.16~dev21' and installed == APP / 'setup/card_completion.py':
+        source = (ROOT / 'installer/setup/card_completion.py').read_bytes()
+        pin = b"FRESH_RUNTIME = '0.7.1~rc42.16~dev19'"
+        require(source.count(pin) == 1, 'Check the card receipt version before building')
+        return source.replace(pin, f"FRESH_RUNTIME = '{version}'".encode('ascii'))
+    return original_templates().get(installed)
+
+
 def sd_bootstrap_admission():
     """Admit only the fixed native startup runtime, independently of the Pi deb."""
     files = {}
@@ -227,7 +237,7 @@ def sd_admission(version, source_commit=None):
         mode = 0o755 if installed in EXECUTABLE_FILES else 0o644
         if installed.is_relative_to(APP / 'payload'):
             mode = manifest[installed.relative_to(APP / 'payload').as_posix()]['mode']
-        original = original_templates().get(installed)
+        original = packaged_template(installed, version)
         checksum = digest(source) if original is None else hashlib.sha256(original).hexdigest()
         return {'sha256': checksum, 'mode': mode}
 
@@ -267,7 +277,7 @@ def stage(destination, version=VERSION, *, desktop=False):
     for relative in source_inventory():
         target = destination / installed_path(relative)
         target.parent.mkdir(parents=True, exist_ok=True)
-        original = original_templates().get(installed_path(relative))
+        original = packaged_template(installed_path(relative), version)
         if original is None:
             shutil.copyfile(ROOT / relative, target)
         else:
@@ -345,7 +355,7 @@ def verify(package, version=VERSION, qt_python=None, *, desktop=False):
         manifest = package_manifest()
         for relative, source in expected.items():
             target = extracted / relative
-            original = original_templates().get(relative)
+            original = packaged_template(relative, version)
             expected_hash = digest(source) if original is None else hashlib.sha256(original).hexdigest()
             require(digest(target) == expected_hash, 'Source checksum mismatch: ' + str(relative))
             if target.suffix == '.py':

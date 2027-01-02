@@ -5,6 +5,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
@@ -22,24 +23,46 @@ FILES = {
 SSH_POLICY = b"ignore ssh.service\nignore ssh.socket\n"
 
 
-def build():
+# An explicitly selected test kit. The shipped dev19 pins stay unchanged.
+RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev21_all.deb'
+RECOVERY_SHA = '473936475a8e827114cf35dea5679d9ff78c3dc42eb90dab19605cc5c201852a'
+
+
+def build(*, recovery=False):
     tree = Path("cloudstick-card")
     tree.mkdir()
-    for name, expected in FILES.items():
+    files = FILES.copy()
+    helper = STAGE["HELPER_FILE"]
+    if recovery:
+        del files[helper]
+        helper = RECOVERY_HELPER
+        files[helper] = RECOVERY_SHA
+    for name, expected in files.items():
         src = Path("assets", name)
         if hashlib.sha256(src.read_bytes()).hexdigest() != expected:
             raise ValueError("Wrong release file")
         shutil.copyfile(src, tree / name)
-        if name == STAGE["HELPER_FILE"]:
+        if name == helper:
             subprocess.run(["/usr/bin/dpkg-deb", "-x", src, "inventory"], check=True)
             shutil.move("inventory/usr/lib/cloudstick-installer", tree / "product")
             identity = json.loads((tree / "product/setup/sd-admission.json").read_bytes())["identity"]
             identity.update(filename=name, size=src.stat().st_size, sha256=expected)
-            if not STAGE["matches_helper"](identity):
+            if not recovery and not STAGE["matches_helper"](identity):
                 raise ValueError("Setup rejects the helper manifest")
             (tree / "manager.manifest.json").write_text(json.dumps(identity, sort_keys=True, separators=(",", ":")) + "\n")
     for name in ("panel.py", "stage.py", "connect.py", "accounts.py"):
         shutil.copyfile(SOURCE / "card" / name, tree / name)
+    if recovery:
+        stage = tree / "stage.py"
+        source = stage.read_text()
+        for key, value in (("HELPER_FILE", helper), ("HELPER_SHA256", RECOVERY_SHA)):
+            old = f'{key} = "{STAGE[key]}"'
+            if source.count(old) != 1:
+                raise ValueError("Unexpected stage layout")
+            source = source.replace(old, f'{key} = "{value}"')
+        stage.write_text(source)
+        if identity.get("filename") != helper or identity.get("sha256") != RECOVERY_SHA:
+            raise ValueError("Unexpected recovery kit identity")
     for path in [tree, *sorted(tree.rglob("*"))]:
         if path.is_symlink() or not re.fullmatch(r"[a-zA-Z0-9_@./+~-]+", str(path)):
             raise ValueError("Unexpected bundle path")
@@ -64,4 +87,6 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    if sys.argv[1:] not in ([], ["--recovery"]):
+        raise SystemExit("Use bundle.py [--recovery]")
+    build(recovery=bool(sys.argv[1:]))

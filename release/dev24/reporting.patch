@@ -1,0 +1,116 @@
+--- a/device/cloudstick-os/automation/build.py
++++ b/device/cloudstick-os/automation/build.py
+@@ -31 +31 @@
+-Version: 0.7.1~rc42.16~dev20.8
++Version: 0.7.1~rc42.16~dev20.9
+--- a/device/cloudstick-os/automation/site_update.py
++++ b/device/cloudstick-os/automation/site_update.py
+@@ -29 +29 @@
+-FRESH_ORIGINS = (CORE_HASH, '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61')
++FRESH_ORIGINS = (CORE_HASH, '7e8fd1a47ba4356ad0ceb0d9dd568ec96e15dff993770ea4580762d37a1a808f', '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61')
+--- a/device/cloudstick-os/automation/updater_hooks.py
++++ b/device/cloudstick-os/automation/updater_hooks.py
+@@ -162 +162 @@
+-VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6', '20.7', '20.7.1', '20.8'))
++VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6', '20.7', '20.7.1', '20.8', '20.9'))
+--- a/device/cloudstick-os/firstboot/build_desktop.py
++++ b/device/cloudstick-os/firstboot/build_desktop.py
+@@ -65 +65 @@
+-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev21" if recovery else "~rc42.16~dev19")
++            control = control.replace("~rc42.16~dev4", "~rc42.16~dev24" if recovery else "~rc42.16~dev19")
+--- a/device/cloudstick-os/image/bundle.py
++++ b/device/cloudstick-os/image/bundle.py
+@@ -15 +15 @@
+-    "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17",
++    "cloudstick-installer_0.6.0+candidate3.fresh16_all.deb": "7e8fd1a47ba4356ad0ceb0d9dd568ec96e15dff993770ea4580762d37a1a808f",
+@@ -27,2 +27,2 @@
+-RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev21_all.deb'
+-RECOVERY_SHA = '473936475a8e827114cf35dea5679d9ff78c3dc42eb90dab19605cc5c201852a'
++RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev24_all.deb'
++RECOVERY_SHA = '88e179522263179136b25ad73e354050c3ae80540c9a85c9380a15365e43e1ad'
+--- a/device/cloudstick-os/image/recovery_overlay.py
++++ b/device/cloudstick-os/image/recovery_overlay.py
+@@ -10,2 +10,2 @@
+-DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev21_arm64.deb'
+-UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.6_arm64.deb'
++DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev24_arm64.deb'
++UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.9_arm64.deb'
+@@ -14,2 +14,2 @@
+-    DESKTOP: '5f113d44c9904d7323f00f0bf95e159d69f541ccf367c0f1149f449dbf728efb',
+-    UPDATER: '85cc79b9fb55ef2dc9e9dc85b3e72395877db61ba5255459ea255ee78fe06f00',
++    DESKTOP: 'c0ee3f00f10fc0823a0c59929c25770761d245549f945ea870a73efb644c8ae0',
++    UPDATER: 'b108f4604f19494866bac3bb128acc3c9fdfe42c1983ec637dfd9f425ae02a1b',
+@@ -25 +25 @@
+-    script = script.replace('~dev19', '~dev21')
++    script = script.replace('~dev19', '~dev24').replace('~dev20.6', '~dev20.9')
+@@ -31,2 +31,2 @@
+-    script = script.replace("installed cloudstick-updater '0.7.1~rc42.16~dev20.6'",
+-                            "installed cloudstick-updater '0.7.1~rc42.16~dev20.6' &&\n"
++    script = script.replace("installed cloudstick-updater '0.7.1~rc42.16~dev20.9'",
++                            "installed cloudstick-updater '0.7.1~rc42.16~dev20.9' &&\n"
+--- a/installer/guardian-r3/manifest.json
++++ b/installer/guardian-r3/manifest.json
+@@ -120 +120 @@
+-    "sha256": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b"
++    "sha256": "9408721a8fcd424a27063c75b35cead37d679147b5bb33db4bf8704c909b839a"
+@@ -124 +124 @@
+-    "sha256": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a"
++    "sha256": "6596a478252000cee2a6e2a67554026cc75194238e7276fea456ef432c36dcd4"
+--- a/installer/manifest.json
++++ b/installer/manifest.json
+@@ -75 +75 @@
+-    "sha256": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b",
++    "sha256": "9408721a8fcd424a27063c75b35cead37d679147b5bb33db4bf8704c909b839a",
+@@ -83 +83 @@
+-    "sha256": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
++    "sha256": "6596a478252000cee2a6e2a67554026cc75194238e7276fea456ef432c36dcd4",
+--- a/installer/packaging/build_fresh_core.py
++++ b/installer/packaging/build_fresh_core.py
+@@ -15 +15 @@
+-VERSION = '0.6.0+candidate3.fresh14'
++VERSION = '0.6.0+candidate3.fresh16'
+--- a/installer/packaging/verify_deb.py
++++ b/installer/packaging/verify_deb.py
+@@ -199 +199 @@
+-    if version == '0.7.1~rc42.16~dev21' and installed == APP / 'setup/card_completion.py':
++    if version == '0.7.1~rc42.16~dev24' and installed == APP / 'setup/card_completion.py':
+@@ -231,0 +232,2 @@
++    if not source_commit and version == '0.7.1~rc42.16~dev24':
++        source_commit = '0e3c8c75f2155a0dfd2b378922542d499df7e12e'
+--- a/installer/setup/card_completion.py
++++ b/installer/setup/card_completion.py
+@@ -12,0 +13,2 @@
++REPORTING_CORE = '7e8fd1a47ba4356ad0ceb0d9dd568ec96e15dff993770ea4580762d37a1a808f'
++COMBINED_CORE = '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61'
+@@ -22 +24 @@
+-        return core not in (PREVIOUS_CORE, FRESH_CORE)
++        return core not in (PREVIOUS_CORE, FRESH_CORE, COMBINED_CORE, REPORTING_CORE)
+@@ -25,0 +28 @@
++        or (version == FRESH_RUNTIME and core in (COMBINED_CORE, REPORTING_CORE))
+@@ -63 +66 @@
+-                    FRESH_CORE, PREVIOUS_CORE,
++                    FRESH_CORE, PREVIOUS_CORE, COMBINED_CORE, REPORTING_CORE,
+--- a/installer/setup/sd_install.py
++++ b/installer/setup/sd_install.py
+@@ -402,5 +402,5 @@
+-    "version": "0.6.0+candidate3.fresh14",
+-    "filename": "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb",
+-    "source_commit": "3b5b7d37a1fb2499975ad4b89578fd3e30a5ecdb",
+-    "size": 352212,
+-    "sha256": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17"
++    "version": "0.6.0+candidate3.fresh16",
++    "filename": "cloudstick-installer_0.6.0+candidate3.fresh16_all.deb",
++    "source_commit": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
++    "size": 354084,
++    "sha256": "7e8fd1a47ba4356ad0ceb0d9dd568ec96e15dff993770ea4580762d37a1a808f"
+@@ -418,2 +418,2 @@
+-    "payload/home/pi/cloudstick-direct-v2/server.py": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b",
+-    "payload/opt/cloudstick-guardian/guardian.py": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
++    "payload/home/pi/cloudstick-direct-v2/server.py": "9408721a8fcd424a27063c75b35cead37d679147b5bb33db4bf8704c909b839a",
++    "payload/opt/cloudstick-guardian/guardian.py": "6596a478252000cee2a6e2a67554026cc75194238e7276fea456ef432c36dcd4",
+@@ -439 +439 @@
+-    "payload/opt/cloudstick-guardian/guardian.py": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
++    "payload/opt/cloudstick-guardian/guardian.py": "6596a478252000cee2a6e2a67554026cc75194238e7276fea456ef432c36dcd4",
+@@ -450 +450 @@
+-    "manifest.json": "b78881e593de37ea08af3fd04c9efdf5b23e4c2f55fd89a51e55ecef6c510239"
++    "manifest.json": "21958900dfe04b84ff6a15e9503e40dc3d1a1009356624d90978ecbe9dbfce5f"

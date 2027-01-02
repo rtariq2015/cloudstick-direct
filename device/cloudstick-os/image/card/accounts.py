@@ -15,7 +15,7 @@ import account_events as events
 
 class Conversation:
     def __init__(self, action, prompt):
-        if action not in ("guide-filen", "guide-private", "guide-website"):
+        if action not in ("guide-filen", "guide-private", "guide-website", "guide-name"):
             raise ValueError
         self.action, self.prompt = action, prompt
         self.phase = "start"
@@ -30,7 +30,7 @@ class Conversation:
             raise InterruptedError
         if not value or not value.isprintable() or len(value.encode()) > 470:
             raise ValueError
-        if kind in ("confirm", "publish") and value != "approve":
+        if (kind in ("confirm", "publish") or kind.startswith("confirm-name-")) and value != "approve":
             raise ValueError
         self.phase = following
         return token.encode() + b" " + value.encode() + b"\n"
@@ -41,7 +41,7 @@ class Conversation:
         token, _, action = value.partition(" ")
         if code == "account-error":
             raise RuntimeError(value)
-        if self.action == "guide-website":
+        if self.action in ("guide-website", "guide-name"):
             if phase == "start" and code == "confirm-connect" and self.private is None:
                 self.private = Conversation("guide-private", self.prompt)
             if self.private is not None:
@@ -50,6 +50,26 @@ class Conversation:
                     self.private = None
                     self.phase = "connected"
                 return answer
+            if self.action == "guide-name":
+                if code == "name-error":
+                    raise RuntimeError("name-" + value)
+                if code == "choose-name" and phase in ("start", "connected"):
+                    self.mode, _, old = action.partition(" ")
+                    name = self.prompt("name-" + self.mode, old)
+                    if name is None:
+                        raise InterruptedError
+                    self.origin = events.named_origin(old, name)
+                    self.phase = "chosen"
+                    return (token + " " + name + "\n").encode("ascii")
+                if code == "approve-name" and phase == "chosen" and action == self.origin:
+                    return self.reply(token, "confirm-name-" + self.mode, action, "saving")
+                if code == "name-step" and phase == "saving":
+                    self.prompt(code, value)
+                elif code == "name-saved" and phase == "saving" and value == self.origin:
+                    self.result, self.phase = (self.mode, value), "done"
+                else:
+                    raise ValueError
+                return None
             if code == "website-error":
                 raise RuntimeError("website-" + value)
             if code == "confirm-public" and phase in ("start", "connected"):
@@ -138,7 +158,7 @@ def connect(action, prompt):
         os.close(slave)
     buf = bytearray()
     # Login, permission, DNS and cleanup have separate bounded waits.
-    deadline = time.monotonic() + (2000 if action == "guide-website" else 900)
+    deadline = time.monotonic() + (2300 if action in ("guide-website", "guide-name") else 900)
     try:
         while time.monotonic() < deadline:
             if not select.select([master], [], [], 1)[0]:

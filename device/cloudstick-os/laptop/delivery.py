@@ -105,9 +105,16 @@ NO_TERMINAL = 'Install and Check install need x-terminal-emulator on this laptop
 INVALID_RECEIPT = 'Check the saved update receipt before continuing.'
 
 
+ONLINE_HOLD = 'Open Updates and choose Check result before changing the Pi.'
+
+
 def install_hold(target):
     """An interrupted, durable intent cannot be overwritten by a new transfer."""
     try:
+        if os.path.lexists(target.with_name('online-update.json')):
+            from hub_client import pending
+            if pending(target):
+                return ONLINE_HOLD
         saved = link.read(target.with_name('last-delivery.json'))
     except FileNotFoundError:
         return ''

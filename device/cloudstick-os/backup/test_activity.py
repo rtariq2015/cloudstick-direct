@@ -27,6 +27,25 @@ class Activity(unittest.TestCase):
         self.auth.write_bytes(b'fixture')
         self.auth.chmod(0o600)
 
+    def test_only_repeated_display_writes_are_coalesced(self):
+        report = Progress(self.root)
+        with patch('worker.os.replace', wraps=os.replace) as replace, patch('worker.time.monotonic') as now:
+            now.return_value = 11
+            for _ in range(20):
+                report('checking', {'pending_versions': 2})
+            self.assertEqual(replace.call_count, 1)
+            report('checking', {'pending_versions': 1})
+            report('uploading', {'pending_versions': 1})
+            self.assertEqual(replace.call_count, 3)
+            now.return_value += 5
+            report('uploading', {'pending_versions': 1})
+            self.assertEqual(replace.call_count, 4)
+            replace.side_effect = OSError
+            report('idle', {})
+            replace.side_effect = None
+            report('idle', {})
+            self.assertEqual(replace.call_count, 6)
+
     def transfer(self, change):
         transport = Filen.__new__(Filen)
         transport.destination = '/Lab'
@@ -66,7 +85,7 @@ class Activity(unittest.TestCase):
         with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[1] / 'firstboot'), *sys.path]):
             import dashboard
         report = Progress(self.root)
-        latest = dict(pending_versions=2, verified_versions=8, damaged=1, repair_exhausted=1)
+        latest = {'pending_versions': 2, 'verified_versions': 8, 'damaged': 1, 'repair_exhausted': 1}
         report("verified", latest)
         def read():
             return dashboard.activity('Running', dashboard.cloudstick_status.boot_id(), self.root / 'activity.json')
@@ -75,7 +94,7 @@ class Activity(unittest.TestCase):
         self.assertIn('1 out of retries', read()['queue'])
         report('verified', dict(latest, damaged=0, repair_exhausted=0))
         self.assertEqual(read()['activity'], 'Last transfer verified')
-        report('idle', dict(pending_versions=0, verified_versions=0, unindexed=2))
+        report('idle', {'pending_versions': 0, 'verified_versions': 0, 'unindexed': 2})
         self.assertEqual(read()['activity'], 'Check backup storage')
         self.assertIn('2 retained for review', read()['queue'])
 

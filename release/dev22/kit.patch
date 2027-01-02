@@ -1,0 +1,170 @@
+--- a/device/cloudstick-os/automation/build.py
++++ b/device/cloudstick-os/automation/build.py
+@@ -30,3 +30,3 @@
+         (root / 'DEBIAN/control').write_text("""Package: cloudstick-updater
+-Version: 0.7.1~rc42.16~dev20.6
++Version: 0.7.1~rc42.16~dev20.7.1
+ Architecture: arm64
+--- a/device/cloudstick-os/automation/companions.py
++++ b/device/cloudstick-os/automation/companions.py
+@@ -121,3 +121,3 @@
+         private_bundle.check_packages(state['files'])
+-    need(core in (CORE, api.site.CORE_HASH))
++    need(core == CORE or core in api.site.FRESH_ORIGINS)
+     api.save_origin(state, core)
+--- a/device/cloudstick-os/automation/device_update.py
++++ b/device/cloudstick-os/automation/device_update.py
+@@ -798,3 +798,3 @@
+         receipt = base
+-    if data['core_sha256'] == site.CORE_HASH:
++    if data['core_sha256'] in site.FRESH_ORIGINS:
+         need(state['source_update'] is None)
+@@ -844,3 +844,3 @@
+         site.saved(sys.modules[__name__], previous)
+-    elif core == site.CORE_HASH:
++    elif core in site.FRESH_ORIGINS:
+         need(previous == {'phase': 'ready', 'revision': 0})
+@@ -869,3 +869,3 @@
+         archived = check_origin(previous)
+-    elif core == site.CORE_HASH:
++    elif core in site.FRESH_ORIGINS:
+         need(previous == {'phase': 'ready', 'revision': 0})
+--- a/device/cloudstick-os/automation/site_update.py
++++ b/device/cloudstick-os/automation/site_update.py
+@@ -28,2 +28,3 @@
+ CORE_HASH = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
++FRESH_ORIGINS = (CORE_HASH, '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61')
+ LOCAL = 'https://cloudstick.invalid'
+--- a/device/cloudstick-os/automation/updater_hooks.py
++++ b/device/cloudstick-os/automation/updater_hooks.py
+@@ -161,3 +161,3 @@
+ SNAPSHOT = 'updater-abort.json'
+-VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6'))
++VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6', '20.7', '20.7.1'))
+
+--- a/device/cloudstick-os/firstboot/build_desktop.py
++++ b/device/cloudstick-os/firstboot/build_desktop.py
+@@ -64,3 +64,3 @@
+                 raise ValueError("Unexpected card helper")
+-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev21" if recovery else "~rc42.16~dev19")
++            control = control.replace("~rc42.16~dev4", "~rc42.16~dev22" if recovery else "~rc42.16~dev19")
+         if image:
+--- a/device/cloudstick-os/image/bundle.py
++++ b/device/cloudstick-os/image/bundle.py
+@@ -14,3 +14,3 @@
+ FILES = {
+-    "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17",
++    "cloudstick-installer_0.6.0+candidate3.fresh15_all.deb": "91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61",
+     STAGE["HELPER_FILE"]: STAGE["HELPER_SHA256"],
+@@ -26,4 +26,4 @@
+ # An explicitly selected test kit. The shipped dev19 pins stay unchanged.
+-RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev21_all.deb'
+-RECOVERY_SHA = '473936475a8e827114cf35dea5679d9ff78c3dc42eb90dab19605cc5c201852a'
++RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev22_all.deb'
++RECOVERY_SHA = '95bfa64070c116e0d60f493a300c32a275fa8fede568a8850b7b3d56e42d08be'
+
+--- a/device/cloudstick-os/image/recovery_overlay.py
++++ b/device/cloudstick-os/image/recovery_overlay.py
+@@ -9,8 +9,8 @@
+ HERE = Path(__file__).resolve().parent
+-DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev21_arm64.deb'
+-UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.6_arm64.deb'
++DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev22_arm64.deb'
++UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.7.1_arm64.deb'
+ RECOVERY = 'cloudstick-wifi-recovery_0.7.1~rc42.16~dev21_arm64.deb'
+ PACKAGES = {
+-    DESKTOP: '5f113d44c9904d7323f00f0bf95e159d69f541ccf367c0f1149f449dbf728efb',
+-    UPDATER: '85cc79b9fb55ef2dc9e9dc85b3e72395877db61ba5255459ea255ee78fe06f00',
++    DESKTOP: '50c93e8f6f090c08b6242bcc69fffae33038ac1c46b460fb712b16e507eaa335',
++    UPDATER: 'd17de94063d8228baee2829bd8e691d0fba2a562493999c2dc4a15de572fd5ca',
+     RECOVERY: '4fe30b3105aa4c6a14d4ab66d6922c071cb74944ee5180401ff917ac94bd8ccb',
+@@ -24,3 +24,3 @@
+         raise ValueError('Recheck the offline installation steps')
+-    script = script.replace('~dev19', '~dev21')
++    script = script.replace('~dev19', '~dev22').replace('~dev20.6', '~dev20.7.1')
+     # Only a fresh image carrying the verified recovery package gets these
+@@ -30,4 +30,4 @@
+     script = script.replace('set -- ' + UPDATER, 'set -- ' + UPDATER + ' ' + RECOVERY)
+-    script = script.replace("installed cloudstick-updater '0.7.1~rc42.16~dev20.6'",
+-                            "installed cloudstick-updater '0.7.1~rc42.16~dev20.6' &&\n"
++    script = script.replace("installed cloudstick-updater '0.7.1~rc42.16~dev20.7.1'",
++                            "installed cloudstick-updater '0.7.1~rc42.16~dev20.7.1' &&\n"
+                             "        installed cloudstick-wifi-recovery '0.7.1~rc42.16~dev21'")
+--- a/installer/guardian-r3/manifest.json
++++ b/installer/guardian-r3/manifest.json
+@@ -119,3 +119,3 @@
+     "mode": 420,
+-    "sha256": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b"
++    "sha256": "d0946589b4daca3ad2e7ec820bbab3773e356a06b2979ec11eec183c1636bec5"
+   },
+--- a/installer/manifest.json
++++ b/installer/manifest.json
+@@ -74,3 +74,3 @@
+   "home/pi/cloudstick-direct-v2/server.py": {
+-    "sha256": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b",
++    "sha256": "d0946589b4daca3ad2e7ec820bbab3773e356a06b2979ec11eec183c1636bec5",
+     "mode": 420
+--- a/installer/packaging/build_fresh_core.py
++++ b/installer/packaging/build_fresh_core.py
+@@ -14,3 +14,3 @@
+ PREFIX = 'usr/lib/cloudstick-installer/'
+-VERSION = '0.6.0+candidate3.fresh14'
++VERSION = '0.6.0+candidate3.fresh15'
+
+--- a/installer/packaging/verify_deb.py
++++ b/installer/packaging/verify_deb.py
+@@ -198,3 +198,3 @@
+     """Keep receipt validation tied to the selected fresh card kit."""
+-    if version == '0.7.1~rc42.16~dev21' and installed == APP / 'setup/card_completion.py':
++    if version == '0.7.1~rc42.16~dev22' and installed == APP / 'setup/card_completion.py':
+         source = (ROOT / 'installer/setup/card_completion.py').read_bytes()
+@@ -231,2 +231,4 @@
+         source_commit = 'c9a51cffd60985041ace9c859f2bbefc3cac440f'
++    if not source_commit and version == '0.7.1~rc42.16~dev22':
++        source_commit = '0e3c8c75f2155a0dfd2b378922542d499df7e12e'
+     source_commit = source_commit or command('git', '-C', str(ROOT), 'rev-parse', 'HEAD')
+--- a/installer/setup/card_completion.py
++++ b/installer/setup/card_completion.py
+@@ -12,2 +12,3 @@
+ LEGACY_RUNTIME = '0.7.1~rc42.16~dev15'
++COMBINED_CORE = '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61'
+ FRESH_CORE = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
+@@ -21,3 +22,3 @@
+     if version not in (BRIDGE_RUNTIME, LEGACY_RUNTIME, PREVIOUS_RUNTIME, DEV18_RUNTIME, FRESH_RUNTIME):
+-        return core not in (PREVIOUS_CORE, FRESH_CORE)
++        return core not in (PREVIOUS_CORE, FRESH_CORE, COMBINED_CORE)
+     # Upgrading the apps keeps the identity of the original commissioned core.
+@@ -25,2 +26,3 @@
+         (version in (DEV18_RUNTIME, FRESH_RUNTIME) and core == FRESH_CORE)
++        or (version == FRESH_RUNTIME and core == COMBINED_CORE)
+         or (version in (LEGACY_RUNTIME, PREVIOUS_RUNTIME) and core == PREVIOUS_CORE)
+@@ -62,3 +64,3 @@
+                 or value['core_sha256'] not in (
+-                    FRESH_CORE, PREVIOUS_CORE,
++                    FRESH_CORE, PREVIOUS_CORE, COMBINED_CORE,
+                     'f6382817cedb2b3e1276a1b8d4290acab739aec800f91d2a2f9bc28edff3d5ca',
+--- a/installer/setup/sd_install.py
++++ b/installer/setup/sd_install.py
+@@ -401,7 +401,7 @@
+     "architecture": "all",
+-    "version": "0.6.0+candidate3.fresh14",
+-    "filename": "cloudstick-installer_0.6.0+candidate3.fresh14_all.deb",
+-    "source_commit": "3b5b7d37a1fb2499975ad4b89578fd3e30a5ecdb",
+-    "size": 352212,
+-    "sha256": "d6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17"
++    "version": "0.6.0+candidate3.fresh15",
++    "filename": "cloudstick-installer_0.6.0+candidate3.fresh15_all.deb",
++    "source_commit": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
++    "size": 352432,
++    "sha256": "91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61"
+ }
+@@ -417,3 +417,3 @@
+     "payload/etc/systemd/system/cloudstick-direct-ui.service": "82c37f13d3db29fbe28d49deed4170dd9197c7c982ae4f53d0d00f6b771f0e28",
+-    "payload/home/pi/cloudstick-direct-v2/server.py": "e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b",
++    "payload/home/pi/cloudstick-direct-v2/server.py": "d0946589b4daca3ad2e7ec820bbab3773e356a06b2979ec11eec183c1636bec5",
+     "payload/opt/cloudstick-guardian/guardian.py": "0028e487c4f10a6f25f1415ca99188b715d1ebfbe8f130beb6f29d683ccc727a",
+@@ -449,3 +449,3 @@
+     "payload/opt/cloudstick-guardian/wifi_controller.py": "af2ebe9fc04878dd22443a3bfe58fb740da9865b158364a698e99cf571971f6d",
+-    "manifest.json": "b78881e593de37ea08af3fd04c9efdf5b23e4c2f55fd89a51e55ecef6c510239"
++    "manifest.json": "bd38d37d6207531a04ecf81df99d524532d25446c1183cad0102233ace4d4afb"
+ }

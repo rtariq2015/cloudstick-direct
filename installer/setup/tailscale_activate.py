@@ -541,6 +541,8 @@ def activate_funnel(*, via_ssh=False, graphical=False, desktop=False, guided=Fal
 
     origin = verified_origin(read_status())
     prepare_address = False
+    from website_name import check_pending
+    check_pending()
     from website_origin import check_prior_change
     check_prior_change()
     if via_ssh or desktop:

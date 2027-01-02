@@ -114,6 +114,11 @@ class Gate:
             session.cache = self.cache
             answer = session.handle(msg)
             if 'result' in answer:
+                # Paired Link opts in on overview refresh only. Keep URLs out of
+                # diagnostic tools, event history, logs and ordinary MCP replies.
+                if msg['params'].get('_meta') == {'cloudstick/website': True}:
+                    import setup_progress
+                    answer['result']['_meta'] = {'cloudstick/website': setup_progress.website_address()}
                 sid = secrets.token_hex(24)
                 self.sessions[sid] = (time.monotonic() + SESSION_SECONDS, session,
                                       answer['result']['protocolVersion'])

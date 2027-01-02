@@ -382,15 +382,52 @@ def boot_id():
     return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
 
+class NotSubmitted(RuntimeError):
+    """The reboot client certainly did not start."""
+
+
 def reboot():
-    # The volatile fence outlives this process, including an ambiguous request.
-    durable(SHUTDOWN, {"boot": boot_id()})
-    command(CTL, "--no-block", "reboot")
+    """Hold the admission locks and worker until shutdown or a proven non-launch."""
+    # Shared with the existing Guardian. Never remove its marker, or a
+    # replacement, even if this operation fails before launch.
+    try:
+        payload = json.dumps({'boot': boot_id()}).encode('ascii')
+        marker = SHUTDOWN.open('xb', buffering=0)
+    except FileExistsError:
+        # A different request may already be in flight. Preserve its fence.
+        raise
+    except (OSError, ValueError):
+        # No reboot client could have started and we own no marker.
+        raise NotSubmitted from None
+    with marker:
+        try:
+            if marker.write(payload) != len(payload):
+                raise OSError("Shutdown marker not written")
+            os.fsync(marker.fileno())
+            # Only failure to start the client establishes non-submission.
+            proc = subprocess.Popen([CTL, '--no-block', 'reboot'],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL)
+        except OSError:
+            if not os.path.samestat(os.fstat(marker.fileno()), SHUTDOWN.lstat()):
+                raise
+            SHUTDOWN.unlink()
+            raise NotSubmitted from None
+    # From this point even a non-zero exit or timeout can mean the reboot
+    # reached systemd. Keep the hold and never submit a second request.
+    with proc:
+        try:
+            code = proc.wait(timeout=7)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            raise
+        if code:
+            raise RuntimeError('Unknown restart result')
     for _ in range(30):
-        if command(CTL, "show", "--property=SystemState", "--value") == "stopping":
+        if command(CTL, 'show', '--property=SystemState', '--value') == 'stopping':
             return
         time.sleep(0.25)
-    raise RuntimeError("Shutdown admission uncertain. Manual inspection required.")
+    raise RuntimeError('Shutdown not confirmed')
 
 
 def evaluate(root, boot, now, name, fault, allow_reboot, ready, perform):

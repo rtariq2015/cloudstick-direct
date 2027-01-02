@@ -127,6 +127,7 @@ def run(autostart):
             ui.scanning('', True)
         if not launched:
             launched = True
+            ui.values(('Checking…',) * 3)
             ui.reveal()
             if autostart and (finished is False or
                               (native and (Path.home() / '.cloudstick-resume').is_dir())):
@@ -141,15 +142,22 @@ def run(autostart):
                 ui.message('The window closed unexpectedly. You can try again.')
             child = None
             started = displayed = None
+            ui.values(('Checking…',) * 3)
             ui.visible(True)
         # A new poll never renews a previous observation. Count collection
         # latency too, and discard in-flight results invalidated by a refresh.
         if pending is not None and pending.done():
+            completed, pending = pending, None
             if started is not None and now - started < 20:
-                ui.values(pending.result())
-                displayed = started
-            pending = None
-        if displayed is None or now - displayed >= 20:
+                # A failed observation must clear the old snapshot without
+                # cancelling GTK's recurring poll or spawning an extra worker.
+                if completed.exception() is not None:
+                    ui.values(('Unavailable',) * 3)
+                    displayed = None
+                else:
+                    ui.values(completed.result())
+                    displayed = started
+        if displayed is not None and now - displayed >= 20:
             ui.values(('Checking…',) * 3)
             displayed = None
         if pending is None and (started is None or now - started >= 15):

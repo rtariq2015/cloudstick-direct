@@ -1,5 +1,23 @@
 # Virtual Pi installation checks
 
+## Guardian reporting on new cards
+
+1. Keep automatic software updates off. Confirm that setup leaves `cloudstick-observe.timer` off until installation is complete.
+2. After setup, check that the status timer starts automatically and remains enabled on the next boot. Verify two separate successful runs of `cloudstick-observe.service`. Check that `cloudstick-update.timer` remains disabled and inactive.
+3. Check Guardian’s own exit result and its age. In Link, **Scheduled** describes the timer. **Checking** means a run was in progress when sampled. Wait for a completed run and the next report before comparing the result with Link. **No recent report** means the result is unavailable.
+4. In the disposable guest, disable only the status timer and repeat the completed setup step. Confirm it stays disabled and that the Wi-Fi and clock settings remain unchanged.
+
+## Automatic Wi-Fi and clock checks on a fresh dev21 image
+
+1. Use the [recovery image builder](../recovery_overlay.py) and a clean, offline ARM guest. Check that both timers stay off while the desktop and storage are being prepared. If setup defers verification, check that they stay off until the next successful startup.
+2. Finish setup without starting either timer by hand. After normal startup, check that `cloudstick-wifi-recovery.timer` and `cloudstick-clock.timer` are enabled and active. Check that scheduled software updates stay off and that storage and installation records are intact.
+3. Verify a scheduled Wi-Fi reading from the current boot. With no radio attached the monitor must hold. Supply the simulated network time answer from guest memory only. A second mount of the card itself must fail the installer safety check. Confirm that the clock service ran, the website account can read its fresh report and no time correction was requested. This tests scheduling and reporting. It cannot establish real network time accuracy.
+4. In the disposable guest, disable both timers, run the completed setup step again and confirm both stay off. Check the installation records and simulated drive again.
+
+### Separate Wi-Fi outage drill
+
+In a separate disposable guest, simulate a stable minute followed by ten minutes of disconnection. Check that a drive still presented to the computer blocks restart. With a safe eject and a verified local queue, allow one guest restart. Check the queue contents, the active timer and the lockout while disconnected. After a stable return, check that a later manual guest restart still works. See the [recovery checks](../../recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link) for timing and hardware limits.
+
 ## GitHub verification with dev20.6
 
 Use separate disposable ARM64 disks for the existing installation and the fresh install. Keep networking disabled inside both guests. The [release procedure](../../../../release/README.md#github-release-verification) describes the files a real offer will need.
@@ -136,7 +154,31 @@ Use the disposable, offline **arm** guest. Put `verify_link.py` and `verify_repa
 2. After the usual restart checks, run the same command with `after`. Expect `WEB_JOB_PRESERVED_REBOOT_EXACT_REVIEW`, `LINK_PAUSE_REVOKE_RECOVERY`, `LINK_REBOOT_REVIEW_NO_REPLAY`, `LINK_SIGNED_HOME_SUCCESS_FAILURE_ROLLBACK` and `HOME_FALLBACK_SAVE_FAILURE_UNCONFIRMED` in order before shutdown.
 3. Require all seven results in addition to the common checks in `check_runs.py`. The fixture loads the installed website adapter and checks the unit definition. It substitutes a temporary state directory, a synthetic login and a fake service runner. It also simulates pairing, network replies and Home startup. The guest restarts and signature checks are real within the emulator.
 
-For the local tests, set `CLOUDSTICK_TEST_CORE_TREE` to the verified fresh11 package’s extracted installer directory. Run `python3 -B -m unittest discover -s "$LAB"` and use the existing Playwright environment for `check_inventory_page.py`. These tests exercise storage errors and website behavior with synthetic data and intercepted replies.
+For current local tests, use the **fresh14 core** named and pinned in
+[`bundle.py`](../bundle.py). Check the archive SHA-256 against that entry before
+extracting with `dpkg-deb -x` in a new temporary directory. Set
+`CLOUDSTICK_TEST_CORE_TREE` to the extracted `usr/lib/cloudstick-installer`.
+The setup helper’s embedded product tree contains older templates. The historical
+fresh11 core lacks `check_repair`, so it cannot run the four repair-status cases.
+Use this preflight from the repository root to catch a mix-up before the suite.
+
+```sh
+(
+    set -eu
+    LAB=device/cloudstick-os/image/virtual-pi
+    export CLOUDSTICK_TEST_CORE_TREE
+    for file in opt/cloudstick-maintenance/server.py etc/systemd/system/cloudstick-maintenance.service \
+                opt/cloudstick-guardian/storage_manager.py opt/cloudstick-storage/publish_backup_status.py
+    do
+        cmp "${CLOUDSTICK_TEST_CORE_TREE:?Set the extracted installer directory}/payload/$file" "installer/payload/$file"
+    done
+    python3 -B -m unittest discover -s "$LAB"
+)
+```
+
+If a comparison fails, reconcile the tested revision and package before continuing.
+Use the project Playwright environment for `check_inventory_page.py`. These checks
+use synthetic data and intercepted replies and do not boot a guest.
 
 ### Interruption and drive checks
 

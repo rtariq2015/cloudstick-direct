@@ -2,8 +2,10 @@
 import contextlib
 import json
 import os
+import select
 import signal
 import socket
+import sqlite3
 import struct
 import sys
 import tempfile
@@ -21,6 +23,7 @@ class Progress:
         self.unavailable = False
         self.lock = threading.Lock()
         self.latest = None
+        self.written_at = None
 
     def refresh(self, stop):
         # Keep long uploads visible without touching SQLite from this thread.
@@ -38,8 +41,14 @@ class Progress:
         # A damaged job in this scan is already included in the durable count.
         damaged = counts.get("damaged", 0)
         with self.lock:
-            self.latest = dict(counts, stage=stage, waiting=self.waiting, blocked=self.blocked + damaged,
-                               unavailable=self.unavailable)
+            current = dict(counts, stage=stage, waiting=self.waiting, blocked=self.blocked + damaged,
+                           unavailable=self.unavailable)
+            # Identical progress bursts need no repeated file replacements.
+            # Publish every transition and keep the independent heartbeat.
+            if (current == self.latest and self.written_at is not None
+                    and 0 <= time.monotonic() - self.written_at < 5):
+                return
+            self.latest = current
             self._write()
 
     def _write(self):
@@ -51,21 +60,47 @@ class Progress:
                     json.dump(data, out)
                     out.close()
                     os.replace(out.name, self.state / "activity.json")
+                    self.written_at = time.monotonic()
                 finally:
                     Path(out.name).unlink(missing_ok=True)
         except OSError:
-            pass
+            self.written_at = None
 
 
 def update_pause(stop):
+    checkpoint(stop, "/run/cloudstick-update.sock", b"P")
+
+
+def restart_pause(stop, queue):
+    # Separate from update admission. A queued backup can outlast an outage.
+    # An abstract Linux address vanishes even on SIGKILL. Neither endpoint
+    # trusts the address. The main worker must meet the root peer first.
+    checkpoint(stop, f"\0cloudstick-restart-{os.getpid()}", b"S", queue)
+
+
+def checkpoint(stop, path, signal_byte, queue=None):
     """Only the main work loop calls this, between a clean scan and the next job."""
     try:
         with socket.socket(socket.AF_UNIX) as peer:
             peer.settimeout(0.25)
-            peer.connect("/run/cloudstick-update.sock")
+            peer.connect(path)
             if struct.unpack("3i", peer.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[1] != 0:
                 return
-            peer.sendall(b"P")
+            if queue is not None:
+                peer.settimeout(4)
+                if peer.recv(1) != b"V":
+                    return
+                # EOF, unexpected input or termination cancels the check.
+                def cancelled():
+                    return stop.is_set() or bool(select.select([peer], [], [], 0)[0])
+
+                try:
+                    if not queue.restart_ready(cancelled) or cancelled():
+                        return
+                except (OSError, ValueError, sqlite3.Error):
+                    return
+                peer.settimeout(0.25)
+            peer.sendall(signal_byte)
             # No further work while the updater holds this connection.
             while not stop.is_set():
                 try:
@@ -132,6 +167,7 @@ def main():
     signal.signal(signal.SIGTERM, halt)
     with contextlib.closing(Backup("/var/lib/cloudstick-backup", transport.binding)) as queue:
         queue.update_pause = update_pause
+        queue.restart_pause = restart_pause
         queue.reporter = Progress(Path("/run/cloudstick-backup"))
         threading.Thread(target=queue.reporter.refresh, args=(stop,), daemon=True).start()
         view = ReleasedView()

@@ -26,6 +26,7 @@ NEW = ('e7090a052a834f24603ac84c81cd11d03ff419dc5760d321776e145504de179b',
 OLD = NEW  # dev18 and dev19 ship the same site and Guardian.
 CORE = 'cloudstick-installer_0.6.0+candidate3.fresh14_all.deb'
 CORE_HASH = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
+FRESH_ORIGINS = (CORE_HASH, '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61')
 LOCAL = 'https://cloudstick.invalid'
 LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
 LIMIT = 1024 * 1024

@@ -1,5 +1,165 @@
 # Known issues and evidence gaps
 
+## CloudStick dev24 and Link dev20.17 offline kit · 2027-01-02T12:28:06Z
+
+The dev24 kit still needs physical testing. An upgrade preserves a disabled reporting schedule from dev23. Confirm the setting on the target before relying on periodic reports. Recovery after an interruption does not establish support for downgrading a confirmed release. The earlier Link can show *Unknown* for a more specific Guardian warning.
+
+## Shared Guardian reporting and consolidation review · 2027-01-02T11:40:47Z
+
+The earlier dev23 and Link dev20.16 packages still use the older reporting rules. The new templates need a separate integrated build, update and rollback test. Live Funnel, Filen transfers, USB and Pi performance remain unverified for this candidate.
+
+## Guardian reporting and service recovery review · 2027-01-02T05:13:34Z
+
+Link can show a successful Guardian exit when a check reported a problem. A cached result can remain visible for nearly 20 minutes after collection stops. Both were reproduced with simulated inputs. No website outage was established on the Pi. See [offline evidence and limits](SERVICE-RECOVERY.md#evidence-and-limits).
+
+## Guardian reporting restored · 2027-01-02T05:04:12Z
+
+The missing report was resolved on the checked Pi. Startup registration was verified on disk. A physical reboot, a new installation with this fix and end-to-end backups were outside this check. Link can show Checking while a run is in progress.
+
+## Guardian verification · 2027-01-02T02:18:49Z
+
+The replacement login is approved. The terminal was waiting for local sign-in at the last check. No new Pi change was confirmed.
+
+## Guardian status reporting · 2027-01-02T00:21:39Z
+
+Reporting is off on the checked Pi. A replacement login awaits owner approval. No new card image was published or flashed. The installer change has local test coverage only. No physical reboot, backup transfer or public download was tested.
+
+## CloudStick Link dev20.16 · laptop and Check Pi · 2027-01-01T23:49:58Z
+
+Guardian was scheduled, but Link had no recent result. The paired diagnostic summary had no collector reading within 20 minutes and no Guardian result. This does not establish a Guardian failure. No real backup, download or Pi installation was tested.
+
+## Link dev20.16 · manual sign-in · 2027-01-01T23:15:52Z
+
+Password sign-in now comes first when both methods are available. A saved login still uses the laptop password manager. No physical sign-in was tested with dev20.16. A fresh card still needs its own verified identity. The lab reproduced the symptom. The earlier physical terminal did not record its precise failure reason.
+
+## Link Updates · verified version check · 2027-01-01T23:03:18Z
+
+The standard terminal closed before confirming login. Its exact cause remains unknown. A direct password check worked. Fresh pairing still requires a separate SSH trust step. This check did not test installation, rollback or file backups.
+
+## Link Updates · fresh card identity · 2027-01-01T22:55:31Z
+
+Live software versions and update eligibility remain unconfirmed. A version check does not test an installation, backup or restore. No release, drive operation, password storage or Pi configuration change was made. Automatic pairing alone does not provision the update identity.
+
+## Dev23 with Link Updates · verified spare and laptop · 2027-01-01T22:04:52Z
+
+Physical first boot, pairing with the fresh card, real backups and a live Pi update through Link remain unverified. The virtual Pi had no network. No existing running Pi was accessed.
+
+## CloudStick Link Updates · phases 1 and 2 · 2027-01-01T20:48:54Z
+
+Simulated GitHub metadata, release authority, USB and login. The virtual Pi had no network. No live GitHub update, real Wi-Fi or Tailscale transfer, physical power cut or hardware qualification. The dev23 card still needs the matching updater for this control. The check still depends on a compatible verified public Pi release. Publishing only a laptop installer does not provide a Pi update. Earlier drafts and devices were left alone. See the [Updates guide and test record](../release/link-updates/README.md).
+
+## Link dev20.14 installed and verified · 2027-01-01T19:24:57Z
+
+The website controls were checked with simulated communication only. First boot and end-to-end pairing on the physical dev23 card are still unverified.
+
+## Dev23 spare card verified · 2027-01-01T19:04:22Z
+
+Readback verified the written image only. It did not test unused capacity or boot the Pi. Live services, USB operation and backups have not been tested on this installation.
+
+## Dev23 fresh installation preparation · 2027-01-01T18:24:18Z
+
+The local dev23 source image passed its checks. A physical installation still needs Imager verification and a successful first boot. Writing an image erases the selected card.
+
+[Dev23 image and test results](../release/dev23/README.md)
+
+## CloudStick OS dev23 and Link dev20.14 package tests · 2027-01-01T17:51:30Z
+
+The upgrade started from a clean dev22.1 desktop with the dev22 helper. Other combinations, real USB, sign-in, public DNS and Filen still need separate verification. The emulator showed printer and CPU driver warnings. The laptop rollback reinstalled the saved package explicitly. The generic virtual trial fixture still targets older versions. One optional native-tool check skipped.
+
+[Build and test results](../release/dev23/README.md)
+
+## Website name and shared address preview · 2027-01-01T15:39:27Z
+
+The virtual Pi used simulated network replies. A real Tailscale name change, certificate issue and public verification remain untested. The earlier installers lack these changes. A stale Link reading needs Check now. An interrupted or unrecognized change requires review before retrying.
+
+[Website name guide](WEBSITE-NAME.md)
+
+## CloudStick OS dev22.1 fresh installer · 2027-01-01T14:38:58Z
+
+The progress fix now ships in the private dev22.1 image. Previously written cards keep their original screen. The virtual test used simulated delays and status gaps. The exact cause of the earlier physical pauses remains unconfirmed. The emulator reported two printer startup errors with printing disabled in the test harness, plus a CPU frequency driver warning. None came from a CloudStick service. Hardware timing, real accounts and public access still require separate checks.
+
+[dev22.1 test report](../release/dev22.1/README.md)
+
+## CloudStick installation progress after restart · 2027-01-01T13:54:12Z
+
+The revised screen was tested on a virtual Pi alongside the dev22 installer. It has yet to ship in a versioned package. A gap in progress readings can explain the disappearing bar. The reason for any specific pause on hardware is unknown. A genuine error still requires attention. No reinstall is needed solely for this display fix.
+
+[Progress tests](../device/cloudstick-os/image/card/test_setup_gtk.py) · [Test record](PROJECT-STATUS.json)
+
+## Spare card verified for dev22 · 2027-01-01T13:11:55Z
+
+The readback covers the image region. It does not test the remaining card capacity or confirm that the Pi has booted. Physical performance, USB, account pairing and live backups remain unverified for this card.
+
+## CloudStick dev22 and Link dev20.13 combined virtual Pi test · 2027-01-01T13:01:49Z
+
+The staged updater originally omitted its own version from its install checks. The corrected dev20.7.1 passed a same-version reinstall. No hardware, live GitHub release, Wi-Fi outage, public site or real Filen transfer was tested for this build. Other source versions and real power loss remain unverified. Both virtual images showed two print service warnings with printing disabled in the lab. Earlier damaged-copy retention and overlapping network probe design questions remain open.
+
+[Combined virtual Pi report](../release/dev22/README.md).
+
+## CloudStick To Go and Link reliability and speed review · 2027-01-01T12:18:27Z
+
+The earlier AutoTimers image does not contain these refinements. Real Pi performance, live publishing and real Filen transfers remain unverified for the candidate. Do not reuse the old package version for distribution. The [refinement report](SYSTEM-REFINEMENT.md) also covers damaged-copy retention and separate network checks.
+
+## Automatic Wi-Fi recovery and clock checks after setup · 2027-01-01T11:48:28Z
+
+First commissioning halted at a duplicate card mount. Used guest memory for the simulated time response and resumed from the untouched prepared copy. The card safety check remained in force. This was an isolated ARM64 test with a simulated drive and simulated network time. It did not test real time servers, a physical Wi-Fi outage or a cloud backup. The website still relies on the clock report, which can be missing while offline or before the first check. Two printer service warnings also occurred in the earlier virtual baseline.
+
+## Wi-Fi restart readiness and clock diagnostics · 2027-01-01T11:23:58Z
+
+The earlier dev21 card leaves Wi-Fi recovery off. The newer local installer enables it after setup. The clock timer is a separate option. The website can miss working network time when its fallback report is absent. Public setup changes labels and the website address, so the original file digest alone cannot identify a configured copy.
+
+## CloudStick Link dev20.12 laptop verification · 2027-01-01T11:11:13Z
+
+The website diagnostic for automatic recovery checks Guardian. It cannot establish whether automatic restart after Wi-Fi loss is enabled. The fallback clock timer is separate from normal time synchronization. A missing fallback result alone cannot establish a wrong system time.
+
+## Automatic Wi-Fi recovery after setup · 2027-01-01T10:54:23Z
+
+The first simulated outage produced an unconfirmed restart request. The second test lacked a service fixture and correctly blocked before a restart. With the missing fixture restored and all nine services checked, the approved offline repeat verified a restart, lockout through continued loss, a preserved backup queue, a manual guest restart and a persistent opt-out. No physical radio, USB controller, online backup or live Pi check. The virtual Pi uses simulated network conditions and storage. The two printer service warnings also appeared in the prior baseline.
+
+## Spare card verified · 2027-01-01T10:22:40Z
+
+The spare card passed a full write and readback. First startup on a physical Zero 2 W is pending. The earlier virtual test does not establish physical Wi-Fi or USB behavior.
+
+## Spare-card image verification · 2027-01-01T10:04:03Z
+
+The local dev21 image passed the virtual fresh install. The published downloads and draft image are unchanged. The isolated guest still reports two printer unit failures while printing is masked, as in the prior guest. Physical Wi-Fi recovery, USB and Link still need testing. Automatic restart stays off by default. Boot confirmation can be delayed until the next recovery check. See the [spare-card build notes](../device/cloudstick-os/recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link).
+
+## Wi-Fi recovery and Link corrections · 2027-01-01T01:44:11Z
+
+The [three review findings](WIFI-RECOVERY-RECHECK.md) passed local regression checks. An exceptionally slow or changing file can still delay a restart. Physical radio and USB behavior remain unverified. The first guest run exposed early timer activation. The corrected package was disabled on first boot and started only when requested in the second trial.
+
+## Corrected Wi-Fi recovery and Link review · 2026-12-31T23:59:35Z
+
+The [corrected package review](WIFI-RECOVERY-RECHECK.md) supersedes the earlier local assessment. Offline upload retries can keep slow file checks from finishing. A failure before restart can block later requests for the rest of the boot. Link cannot distinguish missing or unreadable history from an empty list. All three reproduced with synthetic data. The USB drive safety fix passed the reviewed cases.
+
+## Wi-Fi recovery and Link fixes · 2026-12-31T23:49:23Z
+
+The [original five findings](WIFI-RECOVERY-REVIEW.md) passed local regression checks. The first guest run blocked safely during startup. The second passed after allowing startup to settle. The exact cause of the first delay remains unconfirmed. A lost reply can intentionally hold backups until a verified boot. File cancellation takes effect between reads. See the [restart safety and recovery guide](../device/cloudstick-os/recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link). Physical recovery remains unverified.
+
+## Wi-Fi recovery and Link review · 2026-12-31T23:30:11Z
+
+A late USB attachment may allow host writes during shutdown. A refused restart may leave the backup worker stopped. A slow file can exceed the checkpoint deadline. Manual restart requires prior history and a failed refresh can display old history as current. All five were reproduced under synthetic conditions. No physical file loss was observed. See the [Independent Wi-Fi recovery review](WIFI-RECOVERY-REVIEW.md).
+
+## Wi-Fi recovery and Restart Pi · 2026-12-31T23:24:16Z
+
+A virtual radio or USB reading cannot establish physical recovery. The timer requires matching components and explicit activation. A mounted, suspended or uncertain drive prevents automatic restart. A long file verification can delay it. The cause of any earlier physical outage remains unknown. Two ancillary development-tool runs encountered different local path errors. No final independent release review has run.
+
+## Wi-Fi recovery and event history review · 2026-12-31T22:49:47Z
+
+The most recent 24 sampled events can omit earlier changes and the reasons for automatic recovery decisions. A successful Guardian check does not establish Wi-Fi or backup success. No device history was collected.
+
+## Setup draft installer · 2026-12-31T22:05:02Z
+
+The draft installer now matches the public Link release. Physical verification and distribution review of the setup pair remain pending.
+
+## Release draft cleanup · 2026-12-31T21:58:29Z
+
+The remaining setup draft contains an earlier Link build than the public laptop release. Use the [public Link download](../README.md#downloads) on the laptop. Physical card testing is still pending.
+
+## Download guide published · 2026-12-31T21:50:00Z
+
+The public walkthrough is available. A fresh installation on a real spare card remains unverified. No new hardware failure was observed.
+
 ## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
 
 The 42.16 image passed first start, setup and restart on an offline virtual Pi. A fresh installation on a physical spare card remains untested. The public release marked Latest serves the Pi updater and includes an earlier Link installer. Use the [laptop download](../README.md#downloads) for the current version.

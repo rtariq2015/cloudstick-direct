@@ -113,3 +113,151 @@ outside this protection.
 These files are an offline test bundle. No live installer manifest or existing
 backup archive is rewritten. Treat the full bundle as a unit for independent
 review and any future installer integration.
+
+## Wi-Fi disconnects and Restart Pi in Link
+
+On the dev21 **AutoTimers** test image, setup starts both Wi-Fi recovery and
+clock checks once installation passes its checks. They start again whenever
+the Pi starts, even when the laptop is off. If setup asks for another
+startup to verify the services, both wait for that check to pass.
+
+Guardian still looks for saved networks. The Pi
+can restart itself if it loses Wi-Fi for long enough and the drive and
+backups are safe. An internet outage alone, a website error or a failed
+cloud login will never trigger this restart.
+
+The first dev21 image left Wi-Fi recovery off. The **WiFiAuto** image
+enabled Wi-Fi recovery alone. On an installed Pi with the matching dev21
+recovery package, you can change these settings without erasing the card.
+Wait for installation to finish first.
+
+* To check the setting, run `systemctl is-enabled cloudstick-wifi-recovery.timer`.
+  To check whether it is running, use `systemctl is-active cloudstick-wifi-recovery.timer`.
+* To turn recovery on, run `sudo systemctl enable --now cloudstick-wifi-recovery.timer`.
+* To turn it off, run `sudo systemctl disable --now cloudstick-wifi-recovery.timer`.
+
+The clock check runs about every five minutes. It first looks for normal
+network time sync. If that is unavailable, it can correct the time only
+when two trusted web sources agree and the safety checks pass. With no
+network, a warning can remain until a later check succeeds.
+
+* To check startup and current status, use
+  `systemctl is-enabled cloudstick-clock.timer` and
+  `systemctl is-active cloudstick-clock.timer`.
+* To turn the clock checks off, run `sudo systemctl disable --now cloudstick-clock.timer`.
+  To turn them back on, run `sudo systemctl enable --now cloudstick-clock.timer`.
+
+You can turn either timer off independently. Finishing an interrupted setup
+after the defaults were saved keeps your choice. Automatic software updates
+and driver reset settings are separate. A restart already requested can
+still finish.
+
+### When Wi-Fi recovery can restart the Pi
+
+* Once the timer has seen a stable connection for a minute, it watches for
+  ten minutes of continuous disconnection. It checks about once a minute.
+  Turning Wi-Fi or auto-connect off disarms recovery. An uncertain reading
+  or a gap over three minutes starts the wait over.
+* If the drive is mounted on a computer, recovery waits. Use **USB drive**
+  in Link to eject CLOUDSTICK while you still have a connection. The cable
+  can stay attached. Pulling it out does not count as a safe eject. Even
+  with the cable unplugged, the Pi must see an unloaded drive and a matching
+  record that the backup worker captured that eject. Recovery keeps the
+  drive unavailable for writes while preparing to restart. An installation,
+  update, restore or unsafe backup state can also block the restart.
+* A pending upload can wait through a restart only when the backup worker
+  proves its local copy and queue are intact. It must be between jobs. A
+  long check can take several attempts. The worker checks for cancellation
+  and a 35-second budget between 256 KiB reads. It resumes in memory only
+  for the same unchanged file and discards invalid progress. A stalled read
+  must still return first. While the check makes progress, the worker
+  postpones upload attempts that would invalidate the check. The wait
+  expires after 150 seconds without progress, excluding time spent on a
+  successful routine scan. After 30 minutes including scans, the worker
+  gives uploads a turn even if the check is still in progress. A slow
+  read can still delay that turn. Updates and reconnects need a clean,
+  empty queue.
+* The Pi saves its restart request before sending it. It blocks repeated
+  automatic restarts until the Pi has started and Wi-Fi has been stable for
+  fifteen minutes. If the restart command cannot start, the Pi releases its
+  own backup hold. A failure to read the boot ID or create a new shutdown
+  record before launch cancels the request. The Pi waits for a fresh
+  stable connection before trying again automatically. An existing
+  shutdown record stays protected. If the result after launch is unclear, the
+  hold stays in place until the Pi boots again.
+* When the Pi is reachable, choose **Remote controls → Restart Pi** in
+  Link dev20.12. The Pi must report a compatible restart service. The
+  history can be empty. If Link cannot read it, it shows a warning.
+  Choose **Check now** to try reading it again. A history message alone
+  never grants permission to restart. Confirm on the laptop. The Pi uses the same checks
+  without waiting for a Wi-Fi outage. A sent request does not prove it
+  restarted. After the Pi comes back, select **Check now → Recovery history**.
+  The Pi keeps up to 256 dated recovery events locally. Link shows the most
+  recent 24, including recorded scan requests, reasons for waiting and the
+  next boot. The history uses fixed messages and excludes passwords,
+  network names, file contents and raw logs. History closes when a check
+  expires, fails or starts over. Check the date and time. A later boot
+  proves the Pi started again but cannot identify what caused that boot.
+
+### If a restart is unconfirmed
+
+1. Leave power connected. Keep the drive safely ejected. Do not send
+   another restart or delete the hold file.
+2. Check the Pi locally. If it is shutting down, let it finish. If the Pi
+   is still running, check for an active shutdown job, pending maintenance,
+   an update in progress or storage activity. Wait for those to finish.
+3. If no shutdown is pending, the drive is safely ejected and the Pi is
+   idle, save any open work. Have the owner perform one normal restart
+   from the Pi desktop. If the state is unclear, get help before proceeding.
+4. After startup, use **Check now** in Link. Check the new history time,
+   confirm the hold has cleared and check backup progress in CloudStick
+   Home. Keep the original files until their backups are verified.
+
+### Local test packages
+
+Use the matching dev21 helper, desktop and recovery package together with
+an already configured installation and the matching backup worker. Build
+in isolated, empty staging directories. The local helper build uses base
+`0e3c8c75f2155a0dfd2b378922542d499df7e12e`, this candidate’s edits,
+`SOURCE_DATE_EPOCH=1700000000` and a 022 build mask. The helper embeds a
+source commit, so a release needs fresh pins for its reviewed commit.
+Verify the candidate digest against
+`image/bundle.py` before using `bundle.py --recovery`, then build the
+desktop with `firstboot/build_desktop.py OUTPUT.deb --image-with-card`.
+The default staging path preserves the previous dev19 desktop. Build the
+separate system units with `recovery/build_wifi.py OUTPUT.deb` and Link
+with `laptop/build.py OUTPUT.deb`. Installing the recovery package alone
+leaves the timer off. The fresh installer applies the default only after
+verification. The first check is due about 90 seconds after startup and can
+run immediately if setup finishes later. These packages have not been released.
+
+For a **fresh spare-card test**, use the dev21 desktop, dev21 recovery
+and dev20.6 updater filenames listed in
+[the image builder](../image/recovery_overlay.py). Run
+`python3 -IB image/recovery_overlay.py ASSETS EMPTY_OUTPUT` from
+`device/cloudstick-os` with a new output path. The builder checks each
+archive before extracting it. Keep the standard fonts, browser packages
+and boot settings from the verified blank Zero 2 W base. Replace the
+active `/usr/share/cloudstick-card` directory and the first-start package
+lists as a unit. Mixing old and new files can leave setup waiting for the
+wrong version. Verify that the active kit matches the desktop's
+`upgrade-card` copy and that both contain the same helper package.
+
+The desktop starts first. The installer adds the updater and recovery
+services only after storage setup has finished and the dev21 helper
+matches the installation record. If the Pi needs another startup to verify
+the new services, recovery waits for that verification. The installer then
+checks the Wi-Fi and clock services, including the clock helpers and their
+expected settings. It registers both timers for startup, starts them and
+records success only after both are active. If activation reports an error,
+setup tries to undo its own timer changes. This cannot undo a clock correction
+that already ran. Scheduled software updates stay off. Link is a separate
+laptop download.
+
+From the recovery directory run `python3 -B -m unittest discover -v`
+with the project installer setup, backup, recovery, automation, firstboot and
+laptop modules on the import path. Use a disconnected, disposable ARM guest
+for reboot tests. Check the offline queue across boots, continued loss for
+an hour, stable return, the manual service and history after a second boot.
+Use synthetic files and network observations. Physical Wi-Fi, USB and
+end-to-end remote testing still require separate approval.

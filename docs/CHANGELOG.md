@@ -1,5 +1,165 @@
 # Project changelog
 
+## CloudStick dev24 and Link dev20.17 offline kit · 2027-01-02T12:28:06Z
+
+A fresh dev24 installation reached Accounts and restarted successfully. The virtual Pi recovered dev23 after an interrupted update, then installed dev24 and retained it after a restart. Link installed, upgraded and restored its earlier files in temporary laptop folders. All 720 automated test executions passed in the final runs. Disposable ARM64 guests and an isolated laptop package database only. USB, provider access and release delivery were simulated. The working Pi, its card, the installed Link application and the public releases were unchanged. See [the kit checks](SERVICE-RECOVERY.md).
+
+## Shared Guardian reporting and consolidation review · 2027-01-02T11:40:47Z
+
+The local candidate distinguishes a completed check from a healthy result. Website diagnostics keep 17 useful rows and make eight commands per request, down from 16 in the fixture. All 542 automated tests passed. Only local templates, a sandboxed Link dev20.17 package and disposable ARM guests were tested. No live Pi login, change to the installed laptop app, physical media operation or publication. See [tests and measurements](SERVICE-RECOVERY.md).
+
+## Guardian reporting and service recovery review · 2027-01-02T05:13:34Z
+
+Guardian reporting was restored and Link showed Passed after four scheduled readings. The follow-up review found 17 website checks, including two queries for the same service. An offline prototype preserved all 17 results using fewer commands. The prototype is separate from the installed software. The approved repair changed only the reporting timer. The later assessment used local source, saved package templates and synthetic inputs. No further login or change to the Pi. The [service review](SERVICE-RECOVERY.md) records 176 passing offline tests and 256 matching simulated comparisons.
+
+## Guardian reporting restored · 2027-01-02T05:04:12Z
+
+The Pi was running Guardian, but its reporting timer was off. The supervised repair enabled the timer at startup and started it. The Pi recorded four scheduled readings. Guardian completed another run successfully and Link reported Passed. Only the existing reporting timer changed. The Pi stayed on. No USB settings, backup settings or automatic update settings changed.
+
+## Guardian verification · 2027-01-02T02:18:49Z
+
+The replacement was approved and the supervised terminal opened. The existing Link pairing was checked before sign-in.
+
+## Guardian status reporting · 2027-01-02T00:21:39Z
+
+Fresh setup now schedules the existing local status collector after installation. The automatic update timer stays off. Repeating completed setup preserves later choices. Guardian passed on the Pi. The separate reporting timer was disabled and inactive. The first check restored its previous setting when Link sampled a run in progress. See [fresh-card checks](../device/cloudstick-os/image/virtual-pi/README.md#guardian-reporting-on-new-cards).
+
+## CloudStick Link dev20.16 · laptop and Check Pi · 2027-01-01T23:49:58Z
+
+Installed Link dev20.16 and verified all 65 package files, the menu launcher and saved pairing. All 192 isolated tests passed with the installed app. The standard Link sign-in completed on the paired Pi. Check Pi reported dev23 for the desktop and setup software. No compatible GitHub update was offered. See [sign-in details](../release/link-updates/README.md#signing-in).
+
+## Link dev20.16 · manual sign-in · 2027-01-01T23:15:52Z
+
+Reproduced an early terminal close on an isolated ARM virtual Pi. With six unrelated keys, the older Link reached the server limit before showing a password prompt. The updated Link prompted once on the same setup and also passed a key-only check. The Updates window explains sign-in failures, missing card identity and absent offers separately. See [sign-in and test details](../release/link-updates/README.md#signing-in).
+
+## Link Updates · verified version check · 2027-01-01T23:03:18Z
+
+CloudStick Link dev20.15 recognized a fresh card after adding its independently verified SSH identity alongside the previous entry. The first terminal ended before Check Pi could run. A separate supervised check using direct password entry reported dev23 for both the Pi desktop and setup packages. GitHub release r10 covers dev18 to dev19 only, so the updater correctly offered no installation. See [release r10](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-r10).
+
+## Link Updates · fresh card identity · 2027-01-01T22:55:31Z
+
+A fresh pairing can show Connected while Check Pi stops before sign-in. Link needs a separate verified SSH identity for each pairing. The stored entry covered a previous pairing. The installed Link dev20.15 files matched the tested package (65 of 65). The public identity matched the on-device display.
+
+## Dev23 with Link Updates · verified spare and laptop · 2027-01-01T22:04:52Z
+
+A fresh dev23 installation with Pi updater dev20.8 passed setup and restart on an offline ARM virtual Pi. The new updater read the dev23 desktop and setup versions. Both automatic recovery timers worked and scheduled software installs remained off. Installed Link dev20.15 and verified all 65 files, its launcher, saved profile metadata and 186 offline checks. The 64 GB spare passed full direct readback of the new image. The installed Link checker verified the older public dev20.11 offer and did not downgrade. See the [Updates instructions](../release/link-updates/README.md).
+
+## CloudStick Link Updates · phases 1 and 2 · 2027-01-01T20:48:54Z
+
+Link dev20.15 shows the paired Pi and laptop versions separately. With updater dev20.8 the Pi can fetch a confirmed CloudStick release from GitHub itself. The offline ARM upgrade, interrupted trial, rollback and reboot passed. The laptop package passed upgrade and restore in isolation. The individual checks totaled 655 passes including the separately run optional native control. Independent read-only review of the updater and client found no material issue. A separate UI review found stale dashboard controls after a short update. The correction clears the readings and refreshes services after confirmation. Success and lost-reply tests passed. These were working-tree reviews over the recorded base, before the final correction. No PR, GitHub Actions, CodeRabbit or Pullfrog run for these changes. See the [Updates guide and test record](../release/link-updates/README.md).
+
+## Link dev20.14 installed and verified · 2027-01-01T19:24:57Z
+
+The laptop now runs Link dev20.14. All 62 files matched and all 171 offline checks passed again on the installed files. The menu launcher passed and saved pairing metadata was unchanged. See the [package test record](../release/dev23/README.md).
+
+## Dev23 spare card verified · 2027-01-01T19:04:22Z
+
+The owner approved replacing the installation on the 64 GB spare with dev23. The compressed and expanded image checksums matched the tested package. The partition sizes fit and both old filesystems were safely unmounted. The first disk permission prompt timed out before writing. After local authentication, the laptop wrote the image once and flushed the card. A direct read of all 5,821,693,952 bytes matched the tested image’s SHA-256 checksum. The writer closed and the card was unmounted and idle. See [the dev23 package tests](../release/dev23/README.md).
+
+## Dev23 fresh installation preparation · 2027-01-01T18:24:18Z
+
+Rechecked the full compressed and decompressed dev23 image against the offline build. Prepared manual use in Imager and added a first-boot checklist to the local download.
+
+[Dev23 image and test results](../release/dev23/README.md)
+
+## CloudStick OS dev23 and Link dev20.14 package tests · 2027-01-01T17:51:30Z
+
+Built the dev23 Pi desktop and helper with Link dev20.14. Added an update recovery check before website renaming. Tested fresh installation, automatic trial recovery and the subsequent upgrade in offline ARM guests. Verified the laptop upgrade and explicit rollback in a temporary installation.
+
+[Build and test results](../release/dev23/README.md)
+
+## Website name and shared address preview · 2027-01-01T15:39:27Z
+
+Implemented a website name preview and explicit confirmation. Home and paired Link share the verified public address. Rollback checks file contents after ambiguous write failures. The offline virtual Pi passed 42 cases. Both previous six-package builds still match their recorded digests.
+
+[Website name guide](WEBSITE-NAME.md)
+
+## CloudStick OS dev22.1 fresh installer · 2027-01-01T14:38:58Z
+
+Built the dev22.1 image with the new progress screen and the five unchanged companion packages. All three setup steps reached Accounts on an offline virtual Pi. Restarting skipped repeat installation. Two builds matched and full image readback passed. All 266 automated checks and 10 compact-screen repeats passed after correcting a test import.
+
+[dev22.1 test report](../release/dev22.1/README.md)
+
+## CloudStick installation progress after restart · 2027-01-01T13:54:12Z
+
+The installer keeps the bar and elapsed time visible while it waits for another reading. The timer updates every second without extra service checks. A real error replaces the bar immediately. The same simulated sequence dropped from four resets to zero. All 202 distinct automated tests passed along with ten small-screen repeats. The virtual Pi showed all three steps and opened Accounts, then booted again without repeating setup. The original dev22 files are unchanged.
+
+[Progress tests](../device/cloudstick-os/image/card/test_setup_gtk.py) · [Test record](PROJECT-STATUS.json)
+
+## Spare card verified for dev22 · 2027-01-01T13:11:55Z
+
+The owner approved erasing the identified 64 GB spare. The writer verified the source and partition sizes, safely unmounted both volumes, wrote the image once and flushed the card. A direct read of all 5,821,693,952 image bytes matched the tested SHA-256. The writer closed with no partitions mounted or pending I/O. See [the tested package set](../release/dev22/README.md).
+
+## CloudStick dev22 and Link dev20.13 combined virtual Pi test · 2027-01-01T13:01:49Z
+
+Fresh setup, interrupted upgrade recovery and a dev21 AutoTimers to dev22 upgrade passed on isolated virtual Pis. The candidate remains private. Rebuilt six packages twice, compared their contents and checked the compressed image by reading it back. A same-version updater reinstall passed after a packaging fix. 814 automated checks passed. Both clock and Wi-Fi checks ran after setup. A failed upgrade restored dev21 and the next offer reached dev22. Both queued test files were intact after another boot. The laptop app and the working card were left unchanged.
+
+[Combined virtual Pi report](../release/dev22/README.md).
+
+## CloudStick To Go and Link reliability and speed review · 2027-01-01T12:18:27Z
+
+Local checks passed for the publishing timer, Home, Link, setup, backup status and website file list. The timer stops when the protected page responds. Sharing still waits for final verification. See the [refinement report](SYSTEM-REFINEMENT.md) for test counts, measurements and limitations.
+
+## Automatic Wi-Fi recovery and clock checks after setup · 2027-01-01T11:48:28Z
+
+The local dev21 AutoTimers image enabled both timers on the virtual Pi without a manual start. Both produced fresh readings. Scheduled software installation stayed off. The installer waited for the next normal startup to verify the services. Both timers stayed off until that check passed. The first backup listing, storage identity, setup records, SSH continuity and the local website challenge passed. Turning off both timers in the guest and replaying the completed step kept them off. See the [virtual checks](../device/cloudstick-os/image/virtual-pi/README.md) and [image and test evidence](PROJECT-STATUS.json).
+
+## Wi-Fi restart readiness and clock diagnostics · 2027-01-01T11:23:58Z
+
+The installed Wi-Fi monitor reached its ready state. Startup registration and a fresh synchronized clock report passed. A second diagnostic export confirmed both warnings cleared. The installation was preserved. No physical outage was induced.
+
+## CloudStick Link dev20.12 laptop verification · 2027-01-01T11:11:13Z
+
+Link dev20.12 installed on the laptop. All 62 files matched, the menu launcher passed validation and all 168 offline checks passed on the installed app. Verified the menu entry, unchanged pairing metadata and separate USB permission package. Tested Recovery history and Restart Pi confirmation with simulated responses. See [package evidence](PROJECT-STATUS.json) for the checked build and test suites.
+
+## Automatic Wi-Fi recovery after setup · 2027-01-01T10:54:23Z
+
+The revised dev21 WiFiAuto test image enabled recovery on its own on the virtual Pi. The previously written spare still has recovery off by default. Recovery stayed off during preparation and while verification was pending. On the next normal boot the installer verified the card, started the Wi-Fi timer and recorded a fresh check. It left scheduled software installs off. The drive, installed packages, setup receipt and website check passed. The installer applies the default once so an owner can turn recovery off later.
+
+## Spare card verified · 2027-01-01T10:22:40Z
+
+The compressed image and the full expanded image match the tested build. The partition layout fits the identified spare card. The complete image was written once, flushed and verified by direct readback. The card was left unmounted.
+
+## Spare-card image verification · 2027-01-01T10:04:03Z
+
+Prepared the dev21 test image with its matching setup files, dev20.6 updater and optional Wi-Fi recovery. Fixed the dev19 version check. Verified Link dev20.12 separately. The 7 installer checks, 34 shell tests, 18 isolated shell cases and all three virtual boots passed. [Build details and checksums](PROJECT-STATUS.json) are under wifi_recovery_image.
+
+## Wi-Fi recovery and Link corrections · 2027-01-01T01:44:11Z
+
+Addressed the [three review findings](WIFI-RECOVERY-RECHECK.md). The queue can finish slow checks across retries and rescans. Recovery clears requests known to have failed before launch. Link warns when history cannot be read. Added a first-boot default that keeps the optional timer off. All 400 focused tests, 288 decision cases and three virtual boots passed. See the [restart and backup guidance](../device/cloudstick-os/recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link).
+
+## Corrected Wi-Fi recovery and Link review · 2026-12-31T23:59:35Z
+
+Two independent reviewers examined the corrected candidate. All 34 focused regression tests and 288 decision cases passed. Separate tests reproduced two recovery failures and an incorrect history message. The simulated backup was recovered intact. See the [corrected package review](WIFI-RECOVERY-RECHECK.md). No application, device or release changes.
+
+## Wi-Fi recovery and Link fixes · 2026-12-31T23:49:23Z
+
+Fixed the [original five findings](WIFI-RECOVERY-REVIEW.md). The Pi requires a confirmed USB eject, distinguishes failed launch from an uncertain restart, and resumes long file checks safely. Link checks restart support separately from history and expires old results. All 395 targeted tests passed. Two guest restarts and a matching offline backup were verified. No physical device or release changed.
+
+## Wi-Fi recovery and Link review · 2026-12-31T23:30:11Z
+
+Two independent read-only reviews and local checks reproduced five findings. All 22 selected packaged files matched the source with the expected ownership and write permissions. Installation remains on hold. No software or deployed devices changed. See the [Independent Wi-Fi recovery review](WIFI-RECOVERY-REVIEW.md).
+
+## Wi-Fi recovery and Restart Pi · 2026-12-31T23:24:16Z
+
+Added the local recovery timer, durable restart limit, backup checkpoint and recovery history for Link. A confirmed Restart Pi action uses the same safety checks. All 382 targeted tests passed. The isolated ARM guest completed two restart paths across three boots and verified a synthetic queued file. No installed devices or published downloads changed.
+
+## Wi-Fi recovery and event history review · 2026-12-31T22:49:47Z
+
+Reviewed Guardian, Wi-Fi recovery and bounded diagnostics on main at `0e3c8c75f2155a0dfd2b378922542d499df7e12e`. All 14 event history and 36 recovery tests passed offline. In a separate synthetic 20-minute outage the controller requested two scans. The paired history showed disconnection and a simulated backup retry without individual scan reports.
+
+## Setup draft installer · 2026-12-31T22:05:02Z
+
+Replaced Link dev20.10 in the unpublished setup draft with the exact dev20.11 installer. Updated the installer instructions and checksum and verified the draft download. The OS image is unchanged.
+
+## Release draft cleanup · 2026-12-31T21:58:29Z
+
+Removed 12 superseded release drafts after preserving the files and release records. Verified both public downloads and their associated assets remain unchanged.
+
+## Download guide published · 2026-12-31T21:50:00Z
+
+Merged PR #19 at 0e3c8c75f2155a0dfd2b378922542d499df7e12e. Verified the public page, three links into the Imager guide and the Linux installer. The OS image remains in draft.
+
 ## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
 
 Separated [CloudStick OS and CloudStick Link](../README.md#downloads) and explained the files listed in Releases. The [Imager instructions](START-HERE.md#write-the-card-with-raspberry-pi-imager) cover the spare card, custom image, verification and first startup. Checked 138 links and four local page layouts. The Linux installer matched its public release. No software or release assets changed.

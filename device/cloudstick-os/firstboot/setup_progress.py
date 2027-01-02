@@ -39,6 +39,30 @@ for step in INSTALL_STEPS:
     )
 
 
+SITE_FILE = Path('/var/lib/cloudstick-public-status/website-address')
+LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+SITE_URL = re.compile(rf'https://{LABEL}\.{LABEL}\.ts\.net')
+
+
+def website_address():
+    """Last password-protected address confirmed on this Pi. Never a live probe."""
+    try:
+        for parent in SITE_FILE.parents:
+            info = parent.lstat()
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid or info.st_mode & 0o022:
+                return ''
+        fd = os.open(SITE_FILE, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_mode & 0o022
+                    or info.st_nlink != 1 or info.st_size > 160):
+                return ''
+            url = stream.read(161).decode('ascii')
+            return url if SITE_URL.fullmatch(url) else ''
+    except (OSError, UnicodeError):
+        return ''
+
+
 def command(argv):
     try:
         return subprocess.run(argv, check=True, text=True, capture_output=True,

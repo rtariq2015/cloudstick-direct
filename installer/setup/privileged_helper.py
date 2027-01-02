@@ -250,7 +250,7 @@ def execute(operation, folder=None, tailscale_mode=None, *, desktop=False):
         )
 
     if desktop:
-        if (operation not in ("guide-filen", "guide-private", "guide-website") or folder is not None
+        if (operation not in ("guide-filen", "guide-private", "guide-website", "guide-name") or folder is not None
                 or os.environ.get("PKEXEC_UID") != "1000"):
             raise InstallationBlocked("Only approved local desktop actions are available")
         commands = [["/usr/bin/python3", "-I", "-B", "-c",
@@ -491,7 +491,7 @@ def execute(operation, folder=None, tailscale_mode=None, *, desktop=False):
 
         # Preserve the original provisioner's interactive
         # authorization and physical-console checks.
-        if operation in (
+        if desktop or operation in (
             "configure-filen",
             "authenticate-filen",
             "authenticate-filen-ssh",

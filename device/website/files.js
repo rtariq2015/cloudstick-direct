@@ -36,6 +36,10 @@ function fileDetails(row) {
     }
 }
 
+// Refresh replaces the nodes, even when a folder has the same file count.
+// Cache order only while it still describes the actual rows.
+let previousSort;
+const positions = new WeakMap();
 function render() {
     fileHeader();
     files.classList.toggle('gridview', grid);
@@ -45,7 +49,9 @@ function render() {
     $('favorites').setAttribute('aria-pressed', String(favoriteOnly));
     const text = $('search').value.trim().toLowerCase();
     const sort = $('sort').value;
-    const all = rows().sort((a,b) => {
+    const all = rows();
+    const reorder = sort !== previousSort || all.some((row, i) => positions.get(row) !== i);
+    if (reorder) all.sort((a,b) => {
         const x = a.dataset, y = b.dataset;
         if (x.folder !== y.folder) return Number(y.folder) - Number(x.folder);
         if (sort === 'date') return Number(y.date) - Number(x.date);
@@ -54,26 +60,38 @@ function render() {
     });
     let count = 0;
     const focus = files.contains(document.activeElement) ? document.activeElement : null;
-    const batch = document.createDocumentFragment();
+    const batch = reorder ? document.createDocumentFragment() : null;
     for (const row of all) {
-        fileDetails(row);
+        if (reorder) fileDetails(row);
         const {name, url} = row.dataset;
         const fav = favorites.has(url);
-        row.hidden = !name.toLowerCase().includes(text) || (favoriteOnly && !fav);
+        const hidden = !name.toLowerCase().includes(text) || (favoriteOnly && !fav);
+        if (hidden !== row.hidden) row.hidden = hidden;
         const star = row.querySelector('.star');
-        star.textContent = fav ? '★' : '☆';
-        star.setAttribute('aria-label', 'Favorite ' + name);
-        star.setAttribute('aria-pressed', String(fav));
-        star.onclick = () => {
-            if (favorites.has(url)) favorites.delete(url); else favorites.add(url);
-            put('cs-favorites', [...favorites]);
-            render();
-        };
-        row.querySelector('.btn')?.setAttribute('aria-label', 'Download ' + name);
-        batch.append(row);
+        if (star.getAttribute('aria-pressed') !== String(fav)) {
+            star.textContent = fav ? '★' : '☆';
+            star.setAttribute('aria-pressed', String(fav));
+        }
+        if (reorder) {
+            star.setAttribute('aria-label', 'Favorite ' + name);
+            star.onclick = () => {
+                if (favorites.has(url)) favorites.delete(url); else favorites.add(url);
+                put('cs-favorites', [...favorites]);
+                render();
+            };
+            row.querySelector('.btn')?.setAttribute('aria-label', 'Download ' + name);
+            batch.append(row);
+        }
         if (!row.hidden) count++;
     }
-    files.append(batch, empty);
+    if (batch) {
+        files.append(batch, empty);
+        all.forEach((row, i) => positions.set(row, i));
+        previousSort = sort;
+    } else if (empty.parentNode !== files) {
+        // Empty-to-empty refresh has no item nodes to signal a replacement.
+        files.append(empty);
+    }
     if (focus) (focus.closest('.item')?.hidden ? $('favorites') : focus).focus({preventScroll:true});
     $('status').textContent = (text || favoriteOnly ? count + ' of ' + all.length : all.length)
         + (all.length === 1 ? ' item' : ' items') + ' · Read-only';

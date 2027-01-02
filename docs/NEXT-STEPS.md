@@ -1,5 +1,201 @@
 # Next steps and priorities
 
+## CloudStick dev24 and Link dev20.17 offline kit · 2027-01-02T12:28:06Z
+
+Check the current branch with Greptile after owner sign-in and repository access. Review the results before considering a separate physical test on a spare card. Keep the SD image and unsigned test files local.
+
+## Shared Guardian reporting and consolidation review · 2027-01-02T11:40:47Z
+
+Package the reporting changes together under a new test version. Test installation, upgrade and rollback on the virtual Pi and verify paired Link with both versions before physical testing. Keep critical recovery actions independent. See [consolidation priorities](SERVICE-RECOVERY.md#what-to-combine-first).
+
+## Guardian reporting and service recovery review · 2027-01-02T05:13:34Z
+
+Test per-check results and freshness on a disposable Pi with reporting interrupted, then verify first boot and reboot with automatic installs off. See [recommended order](SERVICE-RECOVERY.md#recommended-order).
+
+Suggested request — “Fix Guardian result and freshness reporting locally and test it on the virtual Pi and Link before deployment.”
+
+## Guardian reporting restored · 2027-01-02T05:04:12Z
+
+On the next disposable image, check that Guardian reporting starts after setup and after a normal reboot with automatic updates still off.
+
+Suggested request — “Test Guardian reporting on a fresh virtual Pi image and after a reboot.”
+
+## Guardian verification · 2027-01-02T02:18:49Z
+
+Finish signing in through the existing supervised laptop terminal. Verify two scheduled readings and a completed Guardian result in Link. Do not launch another login.
+
+Suggested request — “I signed in through the existing Guardian terminal. Check the result.”
+
+## Guardian status reporting · 2027-01-02T00:21:39Z
+
+Use the existing pending decision for one supervised login to verify two timed readings and a completed Guardian result in Link.
+
+Suggested request — “Approve one replacement login and verify after Guardian finishes.”
+
+## CloudStick Link dev20.16 · laptop and Check Pi · 2027-01-01T23:49:58Z
+
+Keep dev23 installed. Check the status collection timer and Guardian’s last result with a separately approved read-only check before changing settings.
+
+Suggested request — “Check why Guardian has no recent report on the Pi. Leave settings unchanged.”
+
+## Link dev20.16 · manual sign-in · 2027-01-01T23:15:52Z
+
+If approved, install Link dev20.16 on the laptop with dev20.15 available for recovery. Check the paired Pi once under separate login approval.
+
+Suggested request — “Install the tested Link dev20.16 on my laptop and verify the app.”
+
+## Link Updates · verified version check · 2027-01-01T23:03:18Z
+
+Keep dev23 installed. Test the default terminal sign-in with multiple SSH identities offline and improve the explanation when no compatible release exists. Test a future release that supports dev23 before offering it.
+
+Suggested request — “Test Link sign-in and the no-compatible-update message offline. Leave the Pi unchanged.”
+
+## Link Updates · fresh card identity · 2027-01-01T22:55:31Z
+
+Close the Link windows before completing the approved laptop trust change and one supervised version check. Retain the existing verification receipt.
+
+Suggested request — “Link is closed. Continue the approved check once.”
+
+## Dev23 with Link Updates · verified spare and laptop · 2027-01-01T22:04:52Z
+
+Shut down the Pi, start the new card with USB data disconnected and complete Setup. Verify the new card identity before pairing and checking the Pi from Link.
+
+Suggested request — “I finished Setup. Check Link and the Pi versions without installing another release.”
+
+## CloudStick Link Updates · phases 1 and 2 · 2027-01-01T20:48:54Z
+
+Confirm first startup on the spare dev23 card. Then arrange a separately approved check of pairing, installed versions, recovery readiness and the two candidate packages before any physical installation.
+
+Suggested request — “Check the spare Pi and laptop for a supervised Updates test without formatting the SD card or installing anything.” See the [Updates guide and test record](../release/link-updates/README.md).
+
+## Link dev20.14 installed and verified · 2027-01-01T19:24:57Z
+
+Complete first startup of the verified dev23 card. Pair the intended Pi in Link and use Overview → Check now to confirm the verified public address if public sharing is enabled.
+
+Suggested request — “I finished setup on the new card. Help me verify the pairing and website link.”
+
+## Dev23 spare card verified · 2027-01-01T19:04:22Z
+
+Shut down the Pi, disconnect power and set the original card aside. Insert the verified spare. Leave the USB data port empty, connect a display and keyboard, then use separate power for first setup. See [first startup](START-HERE.md#start-the-pi-for-the-first-time).
+
+Suggested request — “I have booted the dev23 card. Help me verify first startup.”
+
+## Dev23 fresh installation preparation · 2027-01-01T18:24:18Z
+
+Check the exact card before confirming the write. Let Imager finish verification, then start the Pi with separate power and the USB data cable disconnected.
+
+Suggested request — “Imager finished verification. Help me check first startup on the new card.”
+
+[Dev23 image and test results](../release/dev23/README.md)
+
+## CloudStick OS dev23 and Link dev20.14 package tests · 2027-01-01T17:51:30Z
+
+Check which desktop and helper are installed on the intended test Pi before selecting an upgrade path. Keep the working card intact. The dev23 image is for a spare card only.
+
+Suggested request — “Check whether my Pi matches the tested starting version for dev23, without installing anything.”
+
+[Build and test results](../release/dev23/README.md)
+
+## Website name and shared address preview · 2027-01-01T15:39:27Z
+
+Package the Pi changes together with the matching Link build and verify fresh setup, upgrade and rollback offline before physical testing.
+
+Suggested request — “Package the website name setting and both address displays, then test fresh setup, upgrade and rollback on the virtual Pi.”
+
+[Website name guide](WEBSITE-NAME.md)
+
+## CloudStick OS dev22.1 fresh installer · 2027-01-01T14:38:58Z
+
+Keep the current installation if it already reached Accounts. For physical validation, identify a spare card and confirm the dev22.1 image checksum before requesting permission to erase that card.
+
+Suggested request — “Check the spare card and prepare a dev22.1 fresh installation test. Wait for my approval before erasing anything.”
+
+[dev22.1 test report](../release/dev22.1/README.md)
+
+## CloudStick installation progress after restart · 2027-01-01T13:54:12Z
+
+Package the revised setup screen under a new version and test that package before any physical rollout. Keep a successful existing installation in place.
+
+Suggested request — “Prepare a new version with the progress fix and test the packaged installer on the virtual Pi. Leave the working Pi and SD cards unchanged.”
+
+[Progress tests](../device/cloudstick-os/image/card/test_setup_gtk.py) · [Test record](PROJECT-STATUS.json)
+
+## Spare card verified for dev22 · 2027-01-01T13:11:55Z
+
+Shut down the Pi and remove power before changing cards. Set the original card aside. Start with the verified spare, screen, keyboard and separate power. Leave the USB data port empty during setup. See [first startup](START-HERE.md#start-the-pi-for-the-first-time).
+
+## CloudStick dev22 and Link dev20.13 combined virtual Pi test · 2027-01-01T13:01:49Z
+
+Identify a spare microSD and verify the dev22 image hash. Obtain specific erase approval before writing anything. Test the exact image on a separately identified spare card and verify Link with that Pi. Verify a real release separately before distribution.
+
+Suggested request — “Identify my spare card for a dev22 test and check the image. Leave the working Pi and both cards unchanged.”
+
+[Combined virtual Pi report](../release/dev22/README.md).
+
+## CloudStick To Go and Link reliability and speed review · 2027-01-01T12:18:27Z
+
+Assemble the changes under a new candidate version and test a fresh install, upgrade and rollback together on the virtual Pi before seeking approval for a spare-card test. The [refinement report](SYSTEM-REFINEMENT.md) includes the proposed multi-device roadmap. Low-risk local refinement, tests and planning were approved. Hardware, publication and major account or device changes require separate decisions.
+
+## Automatic Wi-Fi recovery and clock checks after setup · 2027-01-01T11:48:28Z
+
+Keep the image private until a separately approved spare-card test verifies both timers and a fresh clock report on real hardware. Existing installations can keep their settings. See [timer controls](../device/cloudstick-os/recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link).
+
+## Wi-Fi restart readiness and clock diagnostics · 2027-01-01T11:23:58Z
+
+Consider starting and verifying the clock timer after a successful installation and checking normal time sync directly before the fallback. Preserve an explicit opt-out. See [verification limits](PROJECT-STATUS.json).
+
+## CloudStick Link dev20.12 laptop verification · 2027-01-01T11:11:13Z
+
+With separate permission, check recovery timer status and system time on the Pi without changing settings. The earlier spare image predates the WiFiAuto default. Check before enabling anything.
+
+## Automatic Wi-Fi recovery after setup · 2027-01-01T10:54:23Z
+
+After setup on the earlier spare, enable the installed timer in place if desired. A real Wi-Fi loss test needs separate approval. See [Wi-Fi recovery settings](../device/cloudstick-os/recovery/README.md#wi-fi-disconnects-and-restart-pi-in-link).
+
+## Spare card verified · 2027-01-01T10:22:40Z
+
+With the Pi powered off, use the verified spare in a supervised first-start test. Keep the original card safe and leave the USB data port empty during setup. See [first startup](START-HERE.md#start-the-pi-for-the-first-time).
+
+## Spare-card image verification · 2027-01-01T10:04:03Z
+
+Identify the spare card again and obtain explicit erase approval before writing the verified image. Use the local dev21 Zero 2 W test image and Link dev20.12. Leave the working card in place until the spare has been verified. Follow the [spare-card instructions](START-HERE.md#write-the-card-with-raspberry-pi-imager).
+
+## Wi-Fi recovery and Link corrections · 2027-01-01T01:44:11Z
+
+Check the exact corrected packages before preparing a matching spare-card image. Confirm the target and obtain separate erase approval before writing. The existing setup draft predates these fixes. Keep the working installation in place.
+
+## Corrected Wi-Fi recovery and Link review · 2026-12-31T23:59:35Z
+
+Keep installation on hold. With owner approval, address the retry loop, restart preparation failure and unreadable history message from the [corrected package review](WIFI-RECOVERY-RECHECK.md). Run the new failure cases and repeat the virtual Pi and laptop checks before considering hardware.
+
+## Wi-Fi recovery and Link fixes · 2026-12-31T23:49:23Z
+
+Review the exact local Pi dev21 and Link dev20.12 packages against the [original five findings](WIFI-RECOVERY-REVIEW.md). The 395 targeted tests and three-boot guest trial passed. Keep the installed software unchanged until a separate supervised hardware decision.
+
+## Wi-Fi recovery and Link review · 2026-12-31T23:30:11Z
+
+Hold the local candidate. Correct the USB reattachment race and recovery from a confirmed failure before reboot submission. Address the three remaining findings, then verify all five cases and the earlier virtual scenarios before a separate hardware decision. See the [Independent Wi-Fi recovery review](WIFI-RECOVERY-REVIEW.md).
+
+## Wi-Fi recovery and Restart Pi · 2026-12-31T23:24:16Z
+
+Review the local Pi dev21 and Link dev20.12 packages, the manual confirmation and the backup checkpoint together. Before distribution, use a separately approved spare Pi to test an actual Wi-Fi drop with a safely ejected drive, a mounted-drive refusal and recovery after boot. Leave the setup image in draft.
+
+## Wi-Fi recovery and event history review · 2026-12-31T22:49:47Z
+
+Agree on a local recovery design and its safety checks before deploying anything. Suggested request — Show Wi-Fi recovery attempts and reasons for a skipped restart in Link, and test offline.
+
+## Setup draft installer · 2026-12-31T22:05:02Z
+
+Leave setup unpublished. When a spare card is available, confirm its identity, test fresh setup and pair the Pi with Link dev20.11. Finish release review before publication.
+
+## Release draft cleanup · 2026-12-31T21:58:29Z
+
+Keep the remaining CloudStick OS setup draft unpublished until the physical test and release review. Check the current laptop installer again before publishing the setup bundle.
+
+## Download guide published · 2026-12-31T21:50:00Z
+
+The instructions are public. When a spare card is available, identify it and check the approved target before writing. Confirm the release checklist before publishing any OS image.
+
 ## Download guide and Raspberry Pi Imager · 2026-12-31T21:43:50Z
 
 Review [PR #19](https://github.com/rtariq2015/cloudstick-direct/pull/19) for the simpler download page. The [physical checklist](../release/CHECKLIST.md#physical-test-preparation) remains separate. Keep the working card intact.

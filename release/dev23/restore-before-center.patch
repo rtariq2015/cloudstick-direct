@@ -1,0 +1,290 @@
+--- a/device/cloudstick-os/automation/build.py
++++ b/device/cloudstick-os/automation/build.py
+@@ -30,3 +30,3 @@
+         (root / 'DEBIAN/control').write_text("""Package: cloudstick-updater
+-Version: 0.7.1~rc42.16~dev20.8
++Version: 0.7.1~rc42.16~dev20.6
+ Architecture: arm64
+@@ -38,3 +38,3 @@
+ """)
+-        for item in ('hub_update.py', 'hub_protocol.py', 'github_release.py', 'github_fetch.py', 'github-release-ca.pem',
++        for item in ('github_release.py', 'github_fetch.py', 'github-release-ca.pem',
+                      'release.py', 'device_update.py', 'companions.py', 'site_update.py', 'usb_release.py', 'update_plan.py', 'private_bundle.py',
+--- a/device/cloudstick-os/automation/companions.py
++++ b/device/cloudstick-os/automation/companions.py
+@@ -121,3 +121,3 @@
+         private_bundle.check_packages(state['files'])
+-    need(core == CORE or core in api.site.FRESH_ORIGINS)
++    need(core in (CORE, api.site.CORE_HASH))
+     api.save_origin(state, core)
+--- a/device/cloudstick-os/automation/device_update.py
++++ b/device/cloudstick-os/automation/device_update.py
+@@ -216,5 +216,5 @@
+
+-def connected_release(running, supervised):
+-    """Only user-confirmed jobs may attempt the ejected-drive handshake."""
+-    need(supervised and running and active(FILEN) and active(GADGET) and active(WATCHER))
++def connected_release(running, private):
++    """Connected updates require explicit private delivery and a worker capture."""
++    need(private and running and active(FILEN) and active(GADGET) and active(WATCHER))
+     unit = usb_release.ejected()
+@@ -289,3 +289,3 @@
+
+-def quiesce(state, released=None, *, supervised=False):
++def quiesce(state, released=None):
+     gates()
+@@ -293,3 +293,3 @@
+         if released is not None:
+-            need((supervised or state.get('private_delivery')) and state['filen'] and state['gadget']
++            need(state.get('private_delivery') and state['filen'] and state['gadget']
+                  and WATCHER in state['running'])
+@@ -798,3 +798,3 @@
+         receipt = base
+-    if data['core_sha256'] in site.FRESH_ORIGINS:
++    if data['core_sha256'] == site.CORE_HASH:
+         need(state['source_update'] is None)
+@@ -844,3 +844,3 @@
+         site.saved(sys.modules[__name__], previous)
+-    elif core in site.FRESH_ORIGINS:
++    elif core == site.CORE_HASH:
+         need(previous == {'phase': 'ready', 'revision': 0})
+@@ -869,3 +869,3 @@
+         archived = check_origin(previous)
+-    elif core in site.FRESH_ORIGINS:
++    elif core == site.CORE_HASH:
+         need(previous == {'phase': 'ready', 'revision': 0})
+@@ -884,3 +884,3 @@
+
+-def activate(folder, offer, previous, target, scanner, *, supervised=False, progress=None):
++def activate(folder, offer, previous, target, scanner):
+     receipt = raw(RECEIPT, 2048)
+@@ -914,3 +914,3 @@
+         else:
+-            released = connected_release(state['filen'], supervised or state.get('private_delivery'))
++            released = connected_release(state['filen'], state.get('private_delivery'))
+     except ERRORS:
+@@ -930,6 +930,3 @@
+         arm()
+-        if supervised:
+-            quiesce(state, released, supervised=True)
+-        else:
+-            quiesce(state, released)
++        quiesce(state, released)
+         need(raw(RECEIPT, 2048) == receipt)
+@@ -942,7 +939,3 @@
+         excluded()
+-        if progress:
+-            progress('installing')
+         install(folder, False)
+-        if progress:
+-            progress('testing')
+         verify_packages(folder, offer['files'], False, compare=True)
+@@ -1053,3 +1046,3 @@
+
+-def apply_plan(state, offer, read_asset, *, supervised=False, progress=None):
++def apply_plan(state, offer, read_asset):
+     """Resolve a signed path from the actual card, never from its label alone."""
+@@ -1073,3 +1066,3 @@
+         return 'replay'
+-    if not idle(active(FILEN), private or supervised):
++    if not idle(active(FILEN), private):
+         report('waiting')
+@@ -1082,4 +1075,2 @@
+     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+-        if progress:
+-            progress('downloading')
+         for name, item in update_plan.assets({'steps': route}).items():
+@@ -1095,4 +1086,2 @@
+             atomic(Path(tmp) / name, data)
+-        if progress:
+-            progress('verifying')
+         for i, step in enumerate(route):
+@@ -1115,4 +1104,3 @@
+             dest = Path(tmp) / str(step['revision'])
+-            options = {'supervised': True, 'progress': progress} if supervised else {}
+-            result = apply_step(state, step_offer, lambda name, folder=dest: raw(folder / name), **options)
++            result = apply_step(state, step_offer, lambda name, folder=dest: raw(folder / name))
+             if result != 'confirmed':
+@@ -1155,3 +1143,3 @@
+
+-def apply_step(state, offer, read_asset, *, supervised=False, progress=None):
++def apply_step(state, offer, read_asset):
+     files = offer['files']
+@@ -1160,3 +1148,3 @@
+     need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
+-    if not idle(active(FILEN), supervised or offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE)):
++    if not idle(active(FILEN), offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE)):
+         report('waiting')
+@@ -1194,4 +1182,3 @@
+         need(offer['issued'] <= time.time() < offer['expires'])
+-        options = {'supervised': True, 'progress': progress} if supervised else {}
+-        activate(folder, offer, previous, target, scanner, **options)
++        activate(folder, offer, previous, target, scanner)
+         outcome = read_state()
+--- a/device/cloudstick-os/automation/site_update.py
++++ b/device/cloudstick-os/automation/site_update.py
+@@ -28,3 +28,2 @@
+ CORE_HASH = 'd6c16eac26374634383ca6062f2b10dc8a3dcd7cdfd86015810a10646f94be17'
+-FRESH_ORIGINS = (CORE_HASH, '91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61')
+ LOCAL = 'https://cloudstick.invalid'
+--- a/device/cloudstick-os/automation/updater_hooks.py
++++ b/device/cloudstick-os/automation/updater_hooks.py
+@@ -161,3 +161,3 @@
+ SNAPSHOT = 'updater-abort.json'
+-VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6', '20.7', '20.7.1', '20.8'))
++VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6'))
+
+--- a/device/cloudstick-os/laptop/build.py
++++ b/device/cloudstick-os/laptop/build.py
+@@ -20,3 +20,3 @@
+         (root / 'DEBIAN/control').write_text("""Package: cloudstick-link
+-Version: 0.7.1~rc42.16~dev20.15
++Version: 0.7.1~rc42.16~dev20.14
+ Architecture: all
+@@ -31,3 +31,3 @@
+         shutil.copyfile(HERE.parent / 'recovery/wifi_events.py', app / 'wifi_events.py')
+-        for file in ('hub_client.py', 'update_center.py', 'restart_pi.py', 'link_upgrade.py', 'link_update_ui.py', 'pi_login.py', 'link_askpass.py', 'saved_session.py',
++        for file in ('restart_pi.py', 'link_upgrade.py', 'link_update_ui.py', 'pi_login.py', 'link_askpass.py', 'saved_session.py',
+                      'start.py', 'usb_eject.py', 'usb_reconnect.py', 'usb_reconnect_pi.py',
+@@ -35,3 +35,3 @@
+             shutil.copyfile(HERE / file, app / file)
+-        for file in ('hub_protocol.py', 'update_plan.py', 'private_bundle.py', 'release.py', 'github_fetch.py', 'github_release.py',
++        for file in ('update_plan.py', 'private_bundle.py', 'release.py', 'github_fetch.py', 'github_release.py',
+                      'github-release-ca.pem'):
+--- a/device/cloudstick-os/laptop/delivery.py
++++ b/device/cloudstick-os/laptop/delivery.py
+@@ -107,5 +107,2 @@
+
+-ONLINE_HOLD = 'Open Updates and choose Check result before changing the Pi.'
+-
+-
+ def install_hold(target):
+@@ -113,6 +110,2 @@
+     try:
+-        if os.path.lexists(target.with_name('online-update.json')):
+-            from hub_client import pending
+-            if pending(target):
+-                return ONLINE_HOLD
+         saved = link.read(target.with_name('last-delivery.json'))
+--- a/device/cloudstick-os/laptop/link_update_ui.py
++++ b/device/cloudstick-os/laptop/link_update_ui.py
+@@ -1,2 +1,2 @@
+-"""Link and paired Pi updates. Keep all network and installer work off Tk."""
++"""A laptop-only update window. Keep all network and installer work off Tk."""
+ import tkinter as tk
+@@ -9,3 +9,3 @@
+
+-def button(rail, target, busy=lambda: False, *, view=None):
++def button(rail, target, busy=lambda: False):
+     # Keep the extra laptop action visible on short screens. The shared Pi
+@@ -23,5 +23,5 @@
+             return
+-        UpdateWindow(root, target, busy, view)
++        UpdateWindow(root, target, busy)
+
+-    item = ttk.Button(rail, text='   Updates' if view else '   Update Link', style='Nav.TButton', image=rail.winfo_toplevel().art['update'],
++    item = ttk.Button(rail, text='   Update Link', style='Nav.TButton', image=rail.winfo_toplevel().art['update'],
+                       compound='left', command=open_dialog)
+@@ -32,3 +32,3 @@
+ class UpdateWindow:
+-    def __init__(self, root, target, busy, view=None):
++    def __init__(self, root, target, busy):
+         # Keep GitHub release and package parsing off the main startup path.
+@@ -43,3 +43,3 @@
+         win.art = root.art
+-        win.title('CloudStick updates' if view else 'Update CloudStick Link')
++        win.title('Update CloudStick Link')
+         win.resizable(False, False)
+@@ -53,20 +53,8 @@
+         picture(title, 'logo').pack(side='left', padx=(0, 12))
+-        label(title, 'Updates' if view else 'CloudStick Link', size=23, bold=True).pack(side='left')
+-        current = 'This laptop  ·  ' + upgrade.display(upgrade.VERSION)
+-        if not view:
+-            label(title, current, color=BLUE, bold=True).pack(side='right')
+-        self.pi = None
+-        if view:
+-            from update_center import PiPanel
+-            self.pi = PiPanel(pane, self, view)
+-        frame, area = card(pane, x=16, y=12)
++        label(title, 'CloudStick Link', size=23, bold=True).pack(side='left')
++        version = label(title, 'This laptop  ·  ' + upgrade.display(upgrade.VERSION), color=BLUE, bold=True)
++        version.pack(side='right')
++        frame, area = card(pane, x=18, y=16)
+         frame.pack(fill='x', pady=(18, 12))
+-        if view:
+-            top = box(area)
+-            top.pack(fill='x', pady=(0, 5))
+-            label(top, 'CloudStick Link', size=18, bold=True).pack(side='left')
+-            label(top, current, color=MUTED).pack(side='right')
+-        self.title = label(area, 'Laptop updates', size=14 if view else 18, bold=True, wraplength=450)
+-        if view:
+-            self.title.configure(text='Check for a newer version of Link', fg=BLUE)
++        self.title = label(area, 'Laptop updates', size=18, bold=True, wraplength=450)
+         self.title.pack(anchor='w')
+@@ -76,5 +64,3 @@
+         self.progress = ttk.Progressbar(area, mode='indeterminate')
+-        hint = 'Each update is separate. Only the Pi downloads its software.' if view else (
+-            'You choose when to install. No Pi connection is needed.')
+-        self.hint = label(pane, hint, color=MUTED,
++        self.hint = label(pane, 'You choose when to install. No Pi connection is needed.', color=MUTED,
+                           wraplength=480)
+@@ -84,3 +70,3 @@
+         row.pack_propagate(False)
+-        self.action = ttk.Button(row, text='Check Link' if view else 'Check for updates', style='Action.TButton', command=self.start)
++        self.action = ttk.Button(row, text='Check for updates', style='Action.TButton', command=self.start)
+         self.action.pack(side='right')
+@@ -100,8 +86,4 @@
+     def close(self):
+-        if self.installing or (self.pi and self.pi.submitting):
++        if self.installing:
+             return
+-        if self.pi:
+-            self.pi.stop.set()
+-            self.pi.cancel_poll()
+-            self.pi.view.enable()
+         if self.exit_required:
+@@ -119,3 +101,3 @@
+     def start(self):
+-        if self.running or self.exit_required or (self.pi and self.pi.running):
++        if self.running or self.exit_required:
+             return
+@@ -126,4 +108,2 @@
+         self.running = True
+-        if self.pi:
+-            self.pi.controls(False)
+         self.installing = approved is not None
+@@ -161,5 +141,3 @@
+         self.cancel.state(['!disabled'])
+-        if self.pi and not installing:
+-            self.pi.controls(True)
+-        self.action.configure(text='Check Link' if self.pi else 'Check again')
++        self.action.configure(text='Check again')
+         if result is None or isinstance(result, upgrade.Unavailable):
+@@ -182,3 +160,3 @@
+             self.hint.configure(text='Your laptop may ask for administrator approval. Reopen Link after the update.')
+-            self.action.configure(text='Update Link' if self.pi else 'Install update')
++            self.action.configure(text='Install update')
+             self.cancel.focus_set()
+--- a/device/cloudstick-os/laptop/start.py
++++ b/device/cloudstick-os/laptop/start.py
+@@ -218,3 +218,3 @@
+             self.rail, target, lambda: self.busy or self.tracking or self.sending or self.releasing
+-            or delivery.hold_reason(self.last_task, self.reviewed_task), view=self)
++            or delivery.hold_reason(self.last_task, self.reviewed_task))
+         self.select('Overview')
+@@ -884,4 +884,3 @@
+         reason = hold or delivery.hold_reason(self.last_task, self.reviewed_task)
+-        online = hold == delivery.ONLINE_HOLD
+-        self.link_updates.configure(state='disabled' if self.tracking or (reason and not online) else state)
++        self.link_updates.configure(state='disabled' if self.tracking or reason else state)
+         ready = (self.fresh and not self.busy and not self.tracking and self.selected_update
+@@ -951,6 +950,6 @@
+                              state='disabled' if self.tracking else state)
+-        self.forget.configure(state='disabled' if online else state)
+-        self.enter_code.configure(state='disabled' if online else state)
++        self.forget.configure(state=state)
++        self.enter_code.configure(state=state)
+         for key, button in self.actions.items():
+-            ready = not online and self.fresh and not self.busy and not self.tracking and {key, remote.STATUS} <= self.tools
++            ready = self.fresh and not self.busy and not self.tracking and {key, remote.STATUS} <= self.tools
+             button.configure(state='normal' if ready else 'disabled')

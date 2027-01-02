@@ -17,6 +17,10 @@ POLL = 30
 MAX_SENDS_PER_SCAN = 8
 MAX_FRESH_BEFORE_RETRY = 3
 RESCAN = 300
+# Allow a one-minute watchdog tick, timer slack, polling and a scan.
+# A stalled or abandoned restart must eventually give uploads a turn.
+CHECKPOINT_GRACE = 150
+CHECKPOINT_CAP = 30 * 60
 RESERVE = 10 * 1024**3 + 256 * 1024**2
 BLOCK = 256 * 1024
 FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
@@ -201,6 +205,10 @@ class Backup:
                     self.db.execute("INSERT INTO destination VALUES (?)", (binding,))
             if self.db.execute("SELECT id FROM destination").fetchall() != [(binding,)]:
                 raise Deferred("account or destination changed")
+            self._restart_verified = {}
+            self._restart_partial = None
+            self._restart_until = self._restart_limit = None
+            self._defer_retry_scan = False
             self.binding = binding
             self.clock = clock
             self.quiet = quiet
@@ -385,7 +393,7 @@ class Backup:
             retry = known and self.db.execute(
                 "SELECT id FROM jobs WHERE path=? AND digest=? AND blob IS NOT NULL AND attempts>0",
                 (rel, digest)).fetchone()
-            due = retry and self.retry.get(retry[0], 0) <= now
+            due = retry and not self._defer_retry_scan and self.retry.get(retry[0], 0) <= now
             if not due and now - last < (RESCAN if known else min(60, self.quiet)):
                 self.observed[rel] = (self.epoch, signature, digest, since, known, last)
                 return "known" if known else "waiting"
@@ -489,6 +497,97 @@ class Backup:
     def counts(self):
         total, queued = self.db.execute("SELECT count(*), count(blob) FROM jobs").fetchone()
         return {"pending_versions": queued, "verified_versions": total - queued}
+
+    def _defer_uploads(self):
+        # Only a progressing check can extend a live window. An expired
+        # window must yield a normal scan and upload turn before renewal.
+        now = self.clock()
+        if self._restart_limit is None:
+            self._restart_limit = now + CHECKPOINT_CAP
+        elif now >= self._restart_until:
+            return
+        self._restart_until = min(now + CHECKPOINT_GRACE, self._restart_limit)
+
+    def _upload_delay(self):
+        if self._restart_until is None:
+            return 0
+        return max(0, self._restart_until - self.clock())
+
+    def _checkpoint_file(self, name, key, expired):
+        """Resume only a matching frozen file. Partial hashes are never proof."""
+        identity, expected = key
+        progress, self._restart_partial = self._restart_partial, None
+        offset, digest = 0, hashlib.sha256()
+        if progress and progress[:2] == (name, key):
+            _, _, offset, digest = progress
+        with os.fdopen(os.open(self.state / name, FLAGS), 'rb') as src:
+            if fingerprint(os.fstat(src.fileno())) != identity:
+                return False
+            start = offset
+            src.seek(offset)
+            while offset < identity[2]:
+                if expired():
+                    break
+                chunk = src.read(min(BLOCK, identity[2] - offset))
+                if not chunk:
+                    return False
+                digest.update(chunk)
+                offset += len(chunk)
+            if offset < identity[2] or expired():
+                if (fingerprint(os.fstat(src.fileno())) == identity
+                        and fingerprint((self.state / name).lstat()) == identity):
+                    self._restart_partial = (name, key, offset, digest)
+                    if offset > start:
+                        # A normal retry makes a temporary hard link, changing
+                        # ctime. Keep the identity check strict and defer that
+                        # operation while this checkpoint is making progress.
+                        self._defer_uploads()
+                return False
+            return (not src.read(1) and digest.hexdigest() == expected
+                    and fingerprint(os.fstat(src.fileno())) == identity
+                    and fingerprint((self.state / name).lstat()) == identity)
+
+    def restart_ready(self, cancelled=None):
+        """Only the queue owner can validate a durable offline checkpoint."""
+        until = time.monotonic() + 35
+
+        def expired():
+            return time.monotonic() >= until or (cancelled is not None and cancelled())
+
+        if self.db.in_transaction or expired():
+            return False
+        self.db.set_progress_handler(lambda: int(expired()), 1000)
+        try:
+            if (any(self.recovery_status().values())
+                    or self.db.execute("PRAGMA quick_check").fetchall() != [("ok",)]
+                    or self.db.execute("SELECT id FROM destination").fetchall() != [(self.binding,)]):
+                return False
+            seen = {}
+            for name, size, digest in self.db.execute("SELECT blob,size,digest FROM jobs WHERE blob IS NOT NULL"):
+                if expired() or not isinstance(name, str) or not re.fullmatch(r"copy-[a-f0-9]{32}", name):
+                    return False
+                info = (self.state / name).lstat()
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                        or info.st_mode & 0o077 or info.st_size != size or info.st_nlink != 1
+                        or name in seen):
+                    return False
+                key = (fingerprint(info), digest)
+                if self._restart_verified.get(name) != key:
+                    if not self._checkpoint_file(name, key, expired):
+                        return False
+                    self._restart_verified[name] = key
+                seen[name] = key
+            self._restart_verified = seen
+            self._restart_partial = None
+            ready = all(not expired() and fingerprint((self.state / name).lstat()) == key[0]
+                        for name, key in seen.items()) and not expired()
+            if ready:
+                self._restart_until = self._restart_limit = None
+            return ready
+        except (OSError, sqlite3.Error):
+            return False
+        finally:
+            self.db.set_progress_handler(None, 0)
 
     def _next_job(self):
         # Keep the quota across scan boundaries, even for one slow send per scan.
@@ -625,6 +724,7 @@ class Backup:
                 self.db.execute("DELETE FROM current_writes WHERE path=? AND job=?", (rel, job))
             self.db.execute("UPDATE jobs SET blob=NULL WHERE id=?", (job,))
         self.retry.pop(job, None)
+        self._restart_verified.pop(name, None)
         if os.path.samestat(blob.lstat(), frozen):
             blob.unlink()
             sync_dir(self.state)
@@ -635,6 +735,11 @@ class Backup:
 
 def run(backup, source, validate, transport, stop):
     while not stop.is_set():
+        if isinstance(backup, Backup):
+            # Keep ordinary scans and mount checks running. Skip only the
+            # extra rehash for a retry we will not send on this pass.
+            scan_started = backup.clock()
+            backup._defer_retry_scan = bool(backup._upload_delay())
         try:
             stats = backup.scan(source, validate)
             if stats is not None and not any(stats[k] for k in ("waiting", "deferred", "full", "damaged")):
@@ -642,20 +747,43 @@ def run(backup, source, validate, transport, stop):
                 if captured:
                     captured()
                 pause = getattr(backup, "update_pause", None)
-                if pause and not stats["skipped"] and not backup.counts()["pending_versions"]:
-                    pause(stop)
+                if not stats["skipped"]:
+                    if isinstance(backup, Backup) and backup._defer_retry_scan:
+                        # While verifying the source we cannot answer a checkpoint
+                        # request. Exclude that time from the grace period only.
+                        elapsed = max(0, backup.clock() - scan_started)
+                        backup._restart_until = min(backup._restart_until + elapsed, backup._restart_limit)
+                    restart = getattr(backup, "restart_pause", None)
+                    if restart:
+                        restart(stop, backup)
+                    if pause and not stop.is_set() and not backup.counts()["pending_versions"]:
+                        pause(stop)
         except AwaitEject:
             backup.observed.clear()
             backup.progress("eject", {})
             # A detached but loaded gadget must never be scanned. The idle
             # updater still needs the worker handshake while disconnected.
             pause = getattr(backup, "update_pause", None)
-            if pause and validate.detached and not backup.counts()["pending_versions"]:
-                pause(stop)
+            if validate.detached:
+                restart = getattr(backup, "restart_pause", None)
+                if restart:
+                    restart(stop, backup)
+                if pause and not stop.is_set() and not backup.counts()["pending_versions"]:
+                    pause(stop)
         except (OSError, Deferred):
             backup.observed.clear()
             if isinstance(backup, Backup):
                 backup.progress("unavailable", {})
+        if isinstance(backup, Backup):
+            delay = backup._upload_delay()
+            if delay:
+                stop.wait(min(POLL, delay))
+                continue
+            if backup._defer_retry_scan:
+                # The window ended during this scan. Revalidate any due
+                # retry before giving it an upload opportunity.
+                continue
+            backup._restart_until = backup._restart_limit = None
         # Retries can become due while another transfer runs. Never wait for
         # the whole queue to become idle before looking for new source files.
         deadline = backup.clock() + POLL

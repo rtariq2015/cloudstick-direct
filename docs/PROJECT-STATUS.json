@@ -1,30 +1,32 @@
 {
   "schema_version": 1,
   "project": "CloudStick Direct",
-  "updated_at": "2026-12-31T21:43:50Z",
+  "updated_at": "2027-01-02T12:28:06Z",
   "development": {
-    "milestone": "CloudStick downloads and microSD instructions",
-    "overall_status": "[Link dev20.11](https://github.com/rtariq2015/cloudstick-direct/releases/tag/cloudstick-link-20.11) is public. [The new guide](START-HERE.md#write-the-card-with-raspberry-pi-imager) explains which files to use. The CloudStick OS image passed a virtual fresh install and remains in draft until separate physical testing and release review.",
+    "milestone": "CloudStick dev24 and Link dev20.17 offline kit",
+    "overall_status": "A fresh dev24 installation reached Accounts and restarted successfully. The virtual Pi recovered dev23 after an interrupted update, then installed dev24 and retained it after a restart. Link installed, upgraded and restored its earlier files in temporary laptop folders. All 720 automated test executions passed in the final runs.",
     "source_version": {
-      "git_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
-      "sha_semantics": "Documentation head of PR #19 before this status record, based on main at f24313e485d57ee36c55afc55fc3d1d8b45b01fe.",
+      "git_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "sha_semantics": "Verified base at report preparation. Resolve the reporting commit through this file’s Git history.",
       "original_source_baseline_sha": "a4ff66502169e34b28842e79f05e542730ebdffc",
-      "branch": "rtariq2015/cloudstick-imager-guide",
-      "deployed_equivalence": "The public installer is identical to the reviewed desktop build. All 60 installed files matched. The Pi plan and all four referenced packages verified independently.",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "deployed_equivalence": "Development test build only. Live device health and installed version remain unverified.",
       "latest_application_commit": "12c527c327d5d31f35ef4912ecf1ea385278159e"
     },
     "pull_requests": [
       {
         "number": 19,
         "url": "https://github.com/rtariq2015/cloudstick-direct/pull/19",
-        "state": "OPEN",
-        "draft": true,
-        "merged": false,
+        "state": "CLOSED",
+        "draft": false,
+        "merged": true,
         "base_branch": "main",
         "head_branch": "rtariq2015/cloudstick-imager-guide",
-        "verified_head_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
-        "verified_at": "2026-12-31T21:43:50Z",
-        "scope": "Download guidance, Raspberry Pi Imager and first start. Documentation only."
+        "verified_head_sha": "0ebfd9c2d4ecf5522a37c838e699c195a9203656",
+        "verified_at": "2026-12-31T21:50:00.583037+00:00",
+        "scope": "Download guidance, Raspberry Pi Imager and first start. Documentation only.",
+        "merge_commit_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "merged_at": "2026-12-31T21:49:50Z"
       },
       {
         "number": 18,
@@ -93,12 +95,10 @@
       }
     ],
     "active_tasks": [
-      "Review the proposed download page and spare-card instructions in PR #19"
+      "Source branch synchronization and owner-directed Greptile onboarding. No new pull request or published build at report preparation."
     ],
     "completed_work": [
-      "Separated new-card setup, existing Pi updates and the Linux app",
-      "Explained the files in Releases and documented Imager through first startup",
-      "Confirmed that the laptop link returns the tested installer and that the public releases contain no card image"
+      "Reproduced both package sets, tested the two installation paths, compared retained files and verified the project MCP settings. See [the test record](SERVICE-RECOVERY.md)."
     ],
     "component_status": [
       {
@@ -178,9 +178,7 @@
       }
     ],
     "remaining_work": [
-      "Get separate approval before merging the documentation",
-      "Test a real later version from the in-app button, a clean OS installation and recovery from an interrupted installation",
-      "Retain the separate spare-card and distribution checks for the OS image"
+      "Check the current branch with Greptile after owner sign-in and repository access. Review the results before considering a separate physical test on a spare card."
     ],
     "new_audit_findings": [
       {
@@ -216,25 +214,356 @@
     },
     "automated_tests": [
       {
-        "scope": "Local document links and anchors",
-        "passed": 138,
-        "total": 138,
+        "scope": "Integrated kit, offline update and Link compatibility test executions",
+        "passed": 720,
+        "total": 720,
         "failed": 0,
-        "skipped": 0
+        "skipped": 0,
+        "utc": "2027-01-02T12:00:43Z"
       },
       {
-        "scope": "Offline Markdown layouts, two pages at 390 and 1280 pixels",
-        "passed": 4,
-        "total": 4,
+        "scope": "Shared reporting, Pi, Link, setup, packaging and recovery regression",
+        "passed": 542,
+        "total": 542,
         "failed": 0,
-        "skipped": 0
+        "skipped": 0,
+        "utc": "2027-01-02T11:38:34Z"
       },
       {
-        "scope": "Anonymous laptop package comparison",
+        "scope": "Offline recovery, USB, history, backup and updater suites",
+        "passed": 176,
+        "total": 176,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-02T05:10:15Z"
+      },
+      {
+        "scope": "First boot defaults and updater registration",
+        "passed": 25,
+        "total": 25,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-02T00:16:21Z"
+      },
+      {
+        "scope": "Fresh card layout",
         "passed": 1,
         "total": 1,
         "failed": 0,
-        "skipped": 0
+        "skipped": 0,
+        "utc": "2027-01-02T00:16:22Z"
+      },
+      {
+        "scope": "Virtual Pi profile and recovery fixtures",
+        "passed": 38,
+        "total": 38,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-02T00:17:49Z"
+      },
+      {
+        "scope": "Synthetic timer configuration, opt-out and rollback cases",
+        "passed": 128,
+        "total": 128,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-02T00:16:21Z"
+      },
+      {
+        "scope": "Offline dev23 startup link and independent disable check",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-02T00:19:17Z"
+      },
+      {
+        "scope": "Development tooling properties",
+        "passed": 15,
+        "total": 16,
+        "failed": 0,
+        "skipped": 1,
+        "utc": "2027-01-02T00:17:33Z"
+      },
+      {
+        "scope": "Installed Link dev20.16 · isolated desktop, update center, login and USB regression tests",
+        "passed": 192,
+        "total": 192,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T23:47:57Z"
+      },
+      {
+        "scope": "Packaged Link dev20.16 desktop suite",
+        "passed": 192,
+        "total": 192,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T23:11:02Z"
+      },
+      {
+        "scope": "Virtual Pi profile regressions",
+        "passed": 38,
+        "total": 38,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T23:12:36Z"
+      },
+      {
+        "scope": "Isolated laptop terminal with hidden prompts, cancellation and host mismatch",
+        "passed": 3,
+        "total": 3,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T23:13:39Z"
+      },
+      {
+        "scope": "Link dev20.15 pre-install offline suite",
+        "passed": 186,
+        "failed": 0,
+        "skipped": 0,
+        "total": 186,
+        "utc": "2027-01-01T21:32:22Z"
+      },
+      {
+        "scope": "Fresh ARM setup, provisioning and reboot with dev20.8",
+        "passed": 3,
+        "total": 3,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T21:51:15Z"
+      },
+      {
+        "scope": "Installed Link dev20.15 in an isolated desktop",
+        "passed": 186,
+        "total": 186,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T22:00:43Z"
+      },
+      {
+        "scope": "Packaged Link desktop and Updates",
+        "passed": 186,
+        "total": 186,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:41:09Z"
+      },
+      {
+        "scope": "Pi updater, USB safeguards and recovery",
+        "passed": 208,
+        "total": 208,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:38:19Z"
+      },
+      {
+        "scope": "Virtual Pi checks",
+        "passed": 38,
+        "total": 38,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:36:04Z"
+      },
+      {
+        "scope": "Website and request handling",
+        "passed": 57,
+        "total": 57,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:36:05Z"
+      },
+      {
+        "scope": "Backup and pause behavior",
+        "passed": 117,
+        "total": 117,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:36:34Z"
+      },
+      {
+        "scope": "Initial updater setup",
+        "passed": 23,
+        "total": 23,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:36:35Z"
+      },
+      {
+        "scope": "Historical packaging recipes",
+        "passed": 10,
+        "total": 10,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:37:14Z"
+      },
+      {
+        "scope": "Offline developer checks",
+        "passed": 15,
+        "total": 16,
+        "failed": 0,
+        "skipped": 1,
+        "utc": "2027-01-01T20:37:13Z"
+      },
+      {
+        "scope": "Separately selected ShellCheck control",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T20:42:36Z"
+      },
+      {
+        "scope": "Same Link tests against installed dev20.14 files in isolation",
+        "passed": 171,
+        "total": 171,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T19:23:04Z"
+      },
+      {
+        "scope": "Link dev20.14 installer in an isolated desktop",
+        "passed": 171,
+        "total": 171,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T19:08:06Z"
+      },
+      {
+        "scope": "Physical spare full-image readback",
+        "passed": 1,
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "utc": "2027-01-01T18:48:32Z"
+      },
+      {
+        "scope": "Build recipe and historical version selection",
+        "total": 10,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:21:17Z"
+      },
+      {
+        "scope": "Website name, account and helper checks",
+        "total": 64,
+        "passed": 64,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:20:33Z"
+      },
+      {
+        "scope": "Packaged Pi desktop and Setup",
+        "total": 99,
+        "passed": 99,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:27:13Z"
+      },
+      {
+        "scope": "Compact setup repeats",
+        "total": 10,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:27:02Z"
+      },
+      {
+        "scope": "Link from the isolated package upgrade",
+        "total": 171,
+        "passed": 171,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:28:55Z"
+      },
+      {
+        "scope": "Virtual Pi test controls",
+        "total": 38,
+        "passed": 38,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:30:02Z"
+      },
+      {
+        "scope": "Updater, recovery and release handling",
+        "total": 194,
+        "passed": 194,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:30:11Z"
+      },
+      {
+        "scope": "Website request handling",
+        "total": 57,
+        "passed": 57,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:30:13Z"
+      },
+      {
+        "scope": "Offline backup queue and recovery",
+        "total": 117,
+        "passed": 117,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:30:40Z"
+      },
+      {
+        "scope": "Updater first boot",
+        "total": 23,
+        "passed": 23,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:30:40Z"
+      },
+      {
+        "scope": "Link and Pi compatibility repeats, previous with old",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:29:26Z"
+      },
+      {
+        "scope": "Link and Pi compatibility repeats, candidate with old",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:29:27Z"
+      },
+      {
+        "scope": "Link and Pi compatibility repeats, candidate with new",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:29:27Z"
+      },
+      {
+        "scope": "Link and Pi compatibility repeats, restored with new",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:29:28Z"
+      },
+      {
+        "scope": "Link and Pi compatibility repeats, restored with old",
+        "total": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "utc": "2027-01-01T17:29:29Z"
+      },
+      {
+        "utc": "2027-01-01T17:33:15Z",
+        "scope": "Tooling and property tests",
+        "total": 16,
+        "passed": 15,
+        "skipped": 1,
+        "failed": 0
       }
     ],
     "test_refresh": {
@@ -840,49 +1169,44 @@
     },
     "reviews": [
       {
-        "reviewer": "Independent documentation review",
-        "reviewed_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
-        "result": "No material issue in README and setup guide. Physical and release checks remain open for the image."
+        "reviewer": "Independent dev24 package and upload checks",
+        "reviewed_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "result": "Read-only review of the development changes found no blocking package or recovery defect. The pre-publication check required explicit inclusion of the project MCP settings and an updated test record. The owner included the settings and this report records the results. These reviews cover the working changes over the listed base. No new CodeRabbit or Pullfrog review."
       },
       {
-        "reviewer": "GitHub draft PR #19",
-        "reviewed_sha": "5824ff2d46037e7c6e66321f6965566938755cad",
-        "result": "CodeRabbit skipped the draft. No GitHub Actions runs or review threads at inspection. Pullfrog not triggered."
+        "reviewer": "Independent reporting and consolidation review",
+        "reviewed_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "result": "The independent read-only review found three cases involving public sharing, older Link versions and SSH aliases. The reviewer accepted the source corrections. The review covered local changes over this base, not a published commit. No new CodeRabbit or Pullfrog run."
       },
       {
-        "reviewer": "Independent read-only release review",
-        "reviewed_sha": "3a3edcd0524180ea8c559b49fef57a9558a88f68",
-        "result": "No source blocker. Binary, channel and release proof verified separately."
+        "reviewer": "Independent read-only service review",
+        "reviewed_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "result": "Local source over this base. Identified exit status and freshness gaps, subsequently reproduced offline. No new CodeRabbit or Pullfrog review."
       },
       {
-        "reviewer": "Independent documentation delta",
-        "reviewed_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
-        "result": "Verified the four documentation changes and release guidance. No application change."
+        "reviewer": "Independent Guardian reporting review",
+        "reviewed_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "result": "Static review of the local changes over this base confirmed the missing startup path and checked the correction. No new blocker identified. A one-shot reading already underway can finish after rollback. No new CodeRabbit or Pullfrog review."
       },
       {
-        "reviewer": "GitHub checks for draft PR #18",
-        "reviewed_sha": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
-        "result": "CodeRabbit skipped the draft. No Actions runs or review threads. Pullfrog was not triggered. No external approval claimed."
-      },
-      {
-        "reviewer": "PR #18 ready for review",
-        "reviewed_sha": "b2f807d68f3a5e667d82d5c912e4bfdbd399e668",
-        "result": "Codex finished code and security reviews and signaled no findings with a thumbs-up. Security finding counts were not shown. CodeRabbit skipped, no GitHub Actions runs, Pullfrog not invoked."
+        "reviewer": "Independent sign-in review",
+        "reviewed_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "result": "Two read-only reviews on local changes over this base. Corrected authentication order and early terminal error handling. No remaining blocker in the two reviewed issues. No fresh CodeRabbit or Pullfrog run."
       }
     ],
     "defects_and_blockers": [
-      "The 42.16 image still needs a physical spare card test and distribution review. A virtual installation passed.",
-      "Installing a later version of Link through Update Link is unverified."
+      "The dev24 kit still needs physical testing. An upgrade preserves a disabled reporting schedule from dev23. Confirm the setting on the target before relying on periodic reports. Recovery after an interruption does not establish support for downgrading a confirmed release.",
+      "Startup registration was verified on disk. A physical reboot, a new installation with this fix and end-to-end backups were outside this check. Link can show Checking while a run is in progress."
     ],
     "required_owner_approvals": [
-      "Documentation merge only. Card writing and publishing CloudStick OS each require separate approval."
+      "Current branch upload approved. Browser authorization, a merge, a release and any live device action remain separate."
     ],
-    "next_action": "Review the revised GitHub page. Keep the image in draft until the separate checks in the release checklist are complete.",
-    "suggested_owner_prompt": "Merge the documentation in PR #19. Keep the SD card image in draft.",
+    "next_action": "Check the current branch with Greptile after owner sign-in and repository access. Review the results before considering a separate physical test on a spare card.",
+    "suggested_owner_prompt": "Check Greptile indexing and review the current branch after sign-in.",
     "pi_modified": false,
-    "pi_activity": "No device access. Earlier virtual results are historical.",
+    "pi_activity": "Disposable ARM64 guests and an isolated laptop package database only. USB, provider access and release delivery were simulated. The working Pi, its card, the installed Link application and the public releases were unchanged.",
     "record_semantics": "The observations are dated checks. No continuous device status is implied.",
-    "attempt_budget_state": "One independent documentation review. No card, installation or release changes.",
+    "attempt_budget_state": "Historical counters preserved. Corrected the legacy recipe check order, the busy-drive test clock, the compatibility expectation and the version-specific guest validation. The first lab preflight stopped before the upgrade. The pinned check and subsequent guest boots passed.",
     "reporting_copy_correction": {
       "status": "corrected in this consolidation",
       "scope": "Reporting literal merge-state/branch wording only",
@@ -17183,7 +17507,1968 @@
       "review": "2026-12-31T21:41:37Z",
       "evidence": "Anonymous package comparison and signed-out GitHub release list, local Markdown preview, static links and independent text review. No new installation test.",
       "previous_virtual_test": "See the two setup downloads entry in CHANGELOG.md on 2026-12-31. The offline ARM64 virtual Pi passed first start, setup and restart. Physical setup was deferred.",
-      "verification": "Check file links and headings, compare the installer with the release SHA-256, then run python3 -B tools/render_project_status.py --check and git diff --check."
+      "verification": "Check file links and headings, compare the installer with the release SHA-256, then run python3 -B tools/render_project_status.py --check and git diff --check.",
+      "merge_verification": {
+        "pr": 19,
+        "merge": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+        "head": "0ebfd9c2d4ecf5522a37c838e699c195a9203656",
+        "base": "f24313e485d57ee36c55afc55fc3d1d8b45b01fe",
+        "merged_at": "2026-12-31T21:49:50Z",
+        "checked_at": "2026-12-31T21:50:00.583037+00:00",
+        "linux_url": "https://github.com/rtariq2015/cloudstick-direct/releases/download/cloudstick-link-20.11/CloudStick-Link-dev20.11_all.deb",
+        "installer_sha256": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+        "guide_verified": true,
+        "links_to_guide": 3,
+        "release_inventory_unchanged": true,
+        "physical_test": false,
+        "pi_changed": false
+      }
+    },
+    "draft_cleanup": {
+      "observed_at": "2026-12-31T21:58:12.861208+00:00",
+      "scope": "GitHub release management only",
+      "removed": 12,
+      "drafts_remaining": 1,
+      "published_unchanged": 2,
+      "files_preserved": 57,
+      "tags_unchanged": true,
+      "evidence": "Compared the authenticated and anonymous release lists, retained asset hashes and remote Git tags. An independent source check found no active dependency on old drafts. No code or PR change."
+    },
+    "setup_draft_link_dev2011": {
+      "observed_at": "2026-12-31T22:04:36.139266+00:00",
+      "status": "unpublished",
+      "installer": "CloudStick-Link-dev20.11_all.deb",
+      "verified_release": "708f0d0323e0e0f69c56fdc10b726b5563c9f491",
+      "files": {
+        "CloudStick-Link-dev20.11_all.deb": {
+          "size_bytes": 94648,
+          "digest": "sha256:3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b"
+        },
+        "CloudStick-OS-42.16-Zero2W.img.xz": {
+          "size_bytes": 1495143968,
+          "digest": "sha256:8d185164fe7d0336855bd2c47a6c2fb44af0d203400ad49791a0428948245381"
+        }
+      },
+      "evidence": "Verified the GitHub release and compared the downloaded installer byte for byte. The original image asset ID, size and digest matched the retained local image. Both public releases and all Git tags are unchanged.",
+      "limits": "No physical installation, program change or image publication."
+    },
+    "wifi_logging_review": {
+      "utc": "2026-12-31T22:49:47Z",
+      "git_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "scope": "Offline review only",
+      "method": "From device/cloudstick-os/firstboot with installer/setup on PYTHONPATH, python3 -B -m unittest test_event_history. From recovery, python3 -B -m unittest test_recovery test_radio. Additional synthetic disconnected controller and collector with successful Guardian exit and retry state supplied by fixtures.",
+      "limit": "No device or network operation. Synthetic input cannot establish why an actual device disconnected."
+    },
+    "wifi_recovery_candidate": {
+      "utc": "2026-12-31T23:24:16Z",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "scope": "Local development and virtual testing only. No live assessment or publishing.",
+      "policy": "About one minute of initial connectivity, ten minutes of confirmed disconnection, one automatic restart after safe admission, then fifteen minutes of stable Wi-Fi to rearm. The manual command requires reachability and confirmation.",
+      "events": "Up to 256 time and reason pairs on the Pi, most recent 24 in paired diagnostics. No raw journal or network names exported.",
+      "tests": [
+        "From backup and recovery with the installer setup, backup, recovery, firstboot, laptop and automation modules on the import path, python3 -B -m unittest discover -v. From firstboot, python3 -B -m unittest -v test_event_history test_direct_link.",
+        "Extract the built Link package in a disposable folder and run test_link_app, test_link_upgrade, test_usb_eject, test_usb_reconnect and test_pi_login under Xvfb with that package first on the isolated import path. Inspect the small Remote controls and Recovery history views.",
+        "Build the pinned dev21 kit twice with a fixed source epoch. Compare the helper, desktop, recovery package and laptop builds byte for byte. Compare the default dev19 rebuild against the extracted prior package including control files.",
+        "QEMU ARM guest with networking disabled. Run the packaged timer without a radio, inject accelerated disconnection samples, preserve and verify a synthetic pending backup across restart, model another hour offline, restore connectivity for fifteen minutes, dispatch the manual service and verify two boot transitions."
+      ],
+      "limits": "Guest uses simulated Wi-Fi and USB signals, a synthetic backup destination, inert service participants with the nine matching systemd conditions, real guarded file hashes and locks, a separate queue worker and an isolated manual-service test entry point. The laptop confirmation and transport were tested separately. No real wireless, storage gadget, SSH or provider test.",
+      "tools": "Read-only Ruff flagged one pre-existing catch-all at the USB command boundary. Bandit reported 19 low-severity notices about subprocess use, zero medium or high. Each of two ancillary tooling runs recorded 14 passes, one failure and one opt-in skip. One lacked the expected project environment and one lacked the browser path. Standalone browser smoke passed both viewports."
+    },
+    "wifi_recovery_review": {
+      "utc": "2026-12-31T23:30:11Z",
+      "report": "docs/WIFI-RECOVERY-REVIEW.md",
+      "git_base": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "local_device_manifest_sha256": "cedfdac9208509b50abb186a7f67a934de312236bb654e17e5a43445e9dd5b93",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "decision": "Hold installation",
+      "counts": {
+        "high": 2,
+        "medium": 2,
+        "low": 1
+      },
+      "methods": [
+        "Read-only source inspection by two scoped reviewers. Static package comparison with dpkg-deb --fsys-tarfile.",
+        "Isolated Python fixtures for USB state changes during reservation, a local failure before reboot submission, and a synthetic 80-second file check. Xvfb with the extracted Link, synthetic paired responses and a failed refresh. Five findings reproduced, no application edits.",
+        "python3 -B tools/render_project_status.py --check and git diff --check for local reporting."
+      ],
+      "limits": "Previous virtual tests retained as historical evidence. No actual file loss observed. No new device, cloud or provider tests or formal release approval."
+    },
+    "wifi_recovery_fixes": {
+      "utc": "2026-12-31T23:49:23Z",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_device_manifest_sha256": "c4fb791dd0a4c7141e2638fc65c49aab621bef3f67c5cdd674bd55ac1c8de42a",
+      "local_packages_sha256": {
+        "cloudstick-installer_0.7.1~rc42.16~dev21_all.deb": "6b64fac9c4ae62575e6ebe7d3e94c5daa841a7df3031e3a63bbe59c815d748c5",
+        "desktop.deb": "288dd250c569760c7f6f2261d558dd8ee3c77d831c7db3adc14f3aa9de3daa53",
+        "link.deb": "b5c4b563201f26d8922fa490b5ab4446e6b32550cff7b3f8d29e6a55506a1fc8",
+        "recovery.deb": "e24a3d62f0052bc6dcc2a76b57911b48b5eb36ea1499ca44c5bd97c19d76ff70"
+      },
+      "fixes": [
+        "Both restart paths require an unloaded drive with a matching captured eject. An unplugged cable alone is insufficient.",
+        "Release only the current shutdown hold on proven non-launch. Prevent a second attempt on a lost reply.",
+        "Check cancellation and time between blocks. Resume only unchanged partial checks and require the complete digest before approval.",
+        "Check current service availability separately from event history and repeat the check before dispatch.",
+        "Clear old history when the pairing changes, a check fails or expires, or a restart is requested. Show when the latest check ran."
+      ],
+      "verification": [
+        "From backup and recovery with the installer setup, backup, recovery, firstboot, laptop and automation modules on the import path, python3 -B -m unittest discover -v. From firstboot, python3 -B -m unittest -v test_event_history test_direct_link.",
+        "Extract the built Link package in a disposable folder and run test_link_app, test_link_upgrade, test_usb_eject, test_usb_reconnect and test_pi_login under Xvfb with that package first on the isolated import path. Inspect the small Remote controls and Recovery history views.",
+        "395 targeted tests passed. Two early fixture errors concerned simulated owner metadata and a non-root test file. Production ownership checks were retained.",
+        "288 synthetic combinations of USB, capture, Wi-Fi and manual mode yielded eight permitted cases and 280 blocked. Verified worker cancellation, a confirmed non-launch and a matching fixture download with extracted modules.",
+        "QEMU ARM64 with no network, simulated radio, storage and provider, guest service fixtures and a real worker handshake. The guest completed automatic and manual systemd restarts across three boots. Verified all nine service conditions twice, an hour of simulated disconnection without repeats, a pending download comparison and two boot records. The manual dispatch used a guest-only service override. Link rejected that override as unsupported.",
+        "Two builds of each of four local packages matched. Compared content, owner and write permissions for 22 packaged modules and units. The previous dev19 desktop still builds byte for byte.",
+        "Read-only Ruff flagged existing broad exception handling and execution of the pinned storage coordinator. Bandit reported 24 low, one medium for that existing coordinator, no high and no scan errors. Offline browser smoke passed both sizes. Earlier ancillary tooling path failures remain historical and were not rerun.",
+        "Local status renderer check and git diff --check."
+      ],
+      "limits": "No actual radio outage, mounted drive, real login or cloud operation. A later boot alone cannot prove which request caused it. These package hashes identify local artifacts only."
+    },
+    "wifi_recovery_recheck": {
+      "utc": "2026-12-31T23:59:35Z",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_device_manifest_sha256": "c4fb791dd0a4c7141e2638fc65c49aab621bef3f67c5cdd674bd55ac1c8de42a",
+      "report": "docs/WIFI-RECOVERY-RECHECK.md",
+      "artifact_evidence": "development.wifi_recovery_fixes.local_packages_sha256",
+      "result": "Hold installation",
+      "confirmed_findings": {
+        "high": 0,
+        "medium": 2,
+        "low": 1
+      },
+      "methods": [
+        "Static review by two separate read-only reviewers. SHA-256 checks on four packages. Selected file comparisons via dpkg-deb --fsys-tarfile.",
+        "Isolated Python unittest suites for test_wifi_recovery, two marker tests from test_radio and test_update_pause. Five extracted Link cases using xvfb-run. No external operations.",
+        "288 restart decisions. A full worker loop with an offline fixture failed to finish a slow file check on 20 requests. The subsequent simulated download matched. Four failures before command launch retained stale intent. Four history inputs displayed the same message.",
+        "python3 -B tools/render_project_status.py --check and git diff --check."
+      ],
+      "limits": "No current hardware, account or end-to-end remote observations. The 395 tests and three ARM guest boots were prior evidence. No code changes or release approval."
+    },
+    "wifi_recovery_fixes2": {
+      "utc": "2027-01-01T01:44:11Z",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_device_manifest_sha256": "5e9bebe7c0961aad7da5760ea8bd2a62099457584c01e48b72c16c20e924af97",
+      "local_packages_sha256": {
+        "cloudstick-installer_0.7.1~rc42.16~dev21_all.deb": "fa96ce228cfab47ab4966244d18f39279f9ffe685e23e948a9143c001dce9a93",
+        "desktop.deb": "9550dd9f300fa5dda2943f34499dd2a9867a7cdf53e233d8b29208a641a0f036",
+        "link.deb": "bb8ba8d534c963efb4b08c6558f247c0ad8506e53b41c6293e74fc9d868e0389",
+        "recovery.deb": "4fe30b3105aa4c6a14d4ab66d6922c071cb74944ee5180401ff917ac94bd8ccb"
+      },
+      "addresses": "docs/WIFI-RECOVERY-RECHECK.md",
+      "tests": [
+        {
+          "scope": "Link on the laptop",
+          "passed": 168,
+          "total": 168,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Backup",
+          "passed": 116,
+          "total": 116,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Pi desktop and diagnostics",
+          "passed": 46,
+          "total": 46,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Recovery",
+          "passed": 70,
+          "total": 70,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "methods": [
+        "Python unittest discovery in backup and recovery. Firstboot test_event_history and test_direct_link. Extracted Link under Xvfb with test_link_app, test_link_upgrade, test_usb_eject, test_usb_reconnect and test_pi_login. No skips.",
+        "288 simulated USB, capture and connection cases matched. Eight admitted and 280 blocked. All four boot ID and marker failures allowed a later guarded attempt. Three unavailable history cases gave a warning. A valid empty history gave the normal empty message.",
+        "Real worker loop with simulated slow reads and an offline provider. Both retry and periodic scan cases completed the 20-block check and later matched the verified copy. Replacing a file with altered contents at the same size and time blocked readiness. Separate cancellation and 30-minute upload fairness checks passed.",
+        "Three offline ARM boots with simulated radio and USB states. Verified disabled first-boot timer, explicit start, nine service checks on each restart, no loop over an hour of simulated downtime, pending bytes recovered, stable rearming and two boot records. A guest-only override exercised the manual service. The capability check declined to advertise the overridden unit.",
+        "Built four packages twice and compared bytes. Verified 22 modules and units against source with dpkg-deb --fsys-tarfile and checked the timer preset. The previous dev19 desktop still builds identically.",
+        "Ruff flagged two existing lines for broad exception handling and executing a pinned module. Bandit reported 24 low and one medium on the pinned module, no high or scan errors. Offline browser smoke passed two sizes. Earlier unrelated tooling setup failures were not retried."
+      ],
+      "limits": "Synthetic USB, radio and storage observations. No physical restart or cloud transfer. The 30-minute limit returns a turn to uploads after the current read and revalidation. A file too slow to check in that interval may keep delaying a safe restart."
+    },
+    "wifi_recovery_image": {
+      "utc": "2027-01-01T10:04:03Z",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_source_manifest_sha256": "0acc1c316c6e17b92388e0df2c1fdfb4d65aab2224d47ec6d3438376756fa719",
+      "local_files_sha256": {
+        "CloudStick-Link-dev20.12_all.deb": "bb8ba8d534c963efb4b08c6558f247c0ad8506e53b41c6293e74fc9d868e0389",
+        "CloudStick-OS-42.16-dev21-Zero2W.img.xz": "1753e8cbcf421afe56f67cae07f97bb887ebf37f47839ac628f91454075f4242"
+      },
+      "uncompressed_image_sha256": "3cb83a8d4de5334e049d2c29fa79670e513b41facc0a2fe12117c63a3e2e0d98",
+      "uncompressed_bytes": 5821693952,
+      "compressed_bytes": 1495139580,
+      "packages_sha256": {
+        "cloudstick-installer_0.7.1~rc42.16~dev21_all.deb": "473936475a8e827114cf35dea5679d9ff78c3dc42eb90dab19605cc5c201852a",
+        "cloudstick-first-setup_0.7.0~rc42.16~dev21_arm64.deb": "5f113d44c9904d7323f00f0bf95e159d69f541ccf367c0f1149f449dbf728efb",
+        "cloudstick-updater_0.7.1~rc42.16~dev20.6_arm64.deb": "85cc79b9fb55ef2dc9e9dc85b3e72395877db61ba5255459ea255ee78fe06f00",
+        "cloudstick-wifi-recovery_0.7.1~rc42.16~dev21_arm64.deb": "4fe30b3105aa4c6a14d4ab66d6922c071cb74944ee5180401ff917ac94bd8ccb"
+      },
+      "prior_checks": "wifi_recovery_fixes2 documents the earlier 400 tests. Those are separate from the checks for this build.",
+      "tests": [
+        {
+          "scope": "Installer and layout",
+          "passed": 7,
+          "total": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Shell regression suite",
+          "passed": 34,
+          "total": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Isolated dev21 shell cases",
+          "passed": 18,
+          "total": 18,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "evidence": [
+        "python3 -B -m unittest -v tests.test_sd_installer_package tests.test_fresh_card_layout, sh tools/dev/check.sh bats, plus a private dev21 variant using simulated package installation. Missing and damaged recovery archives stopped installation.",
+        "Two builds matched byte for byte. The legacy helper matched the prior package at the fixed build timestamp. All three modified archive cases stopped image assembly. Verified the installer inventory of 251 files.",
+        "Offline filesystem check, mode and owner check for 260 staged files, direct readback of all 13 changed file bodies and SHA-256 comparison after decompressing the image. Both delivered files passed SHA256SUMS.",
+        "No external network. ARM64 guest with four cores, 512 MiB memory, a 64 GiB virtual card and 16 GiB test drive. Setup used lab boot scripts, simulated network conditions and offline dependencies. No hardware or online upgrade claim.",
+        "The lab masks cups.service. As in the earlier guest, cups.path and cups.socket reported errors. The test checks CloudStick units and makes no hardware CPU-frequency or printer claim.",
+        "Verified completion, automatic verification of updater dev20.6 on the next boot, disabled Wi-Fi timer, guarded manual capability, website challenge, Guardian files, startup without repeating setup, unchanged storage identity and setup records, no failed CloudStick units."
+      ],
+      "guest_time_utc": {
+        "install": {
+          "start": "2027-01-01T09:40:49Z",
+          "end": "2027-01-01T09:51:58Z"
+        },
+        "commission": {
+          "start": "2027-01-01T09:52:06Z",
+          "end": "2027-01-01T09:58:37Z"
+        },
+        "verify": {
+          "start": "2027-01-01T09:58:54Z",
+          "end": "2027-01-01T10:03:56Z"
+        }
+      },
+      "limits": "Local candidate only. The two source reviews did not sign off on the assembled image or hardware. No upload, pairing or physical radio test."
+    },
+    "wifi_recovery_spare": {
+      "utc": "2027-01-01T10:22:40Z",
+      "preflight_utc": "2027-01-01T10:07:35Z",
+      "expanded_bytes": 5821693952,
+      "sha256": "3cb83a8d4de5334e049d2c29fa79670e513b41facc0a2fe12117c63a3e2e0d98",
+      "compressed_sha256": "1753e8cbcf421afe56f67cae07f97bb887ebf37f47839ac628f91454075f4242",
+      "preflight": "SHA-256 of compressed and expanded image, partition structure and capacity, mount and target identity. Five simulated target mismatches rejected.",
+      "written": true,
+      "verified_utc": "2027-01-01T10:22:35Z",
+      "physical_boot_verified": false
+    },
+    "wifi_recovery_auto_install": {
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_source_sha256": {
+        "device/cloudstick-os/image/firstboot_updater.py": "60ec339c94a3de49aef0cf309cfc5b0df8bef49ab83e553b43c843e9ce3dded8",
+        "device/cloudstick-os/image/recovery_overlay.py": "d9e60b7ce1c0c0de61a84f8e2cdb2533f419de0da3af8f2d630cbc2ad6708891",
+        "tests/test_firstboot_updater.py": "a896e4c9b1e7076e9a8a76c1601860fe0c0e0250f05c6bec2c3922754c3dc8b2"
+      },
+      "installer_sha256": "ea00cd7afd1f7c73a90090a283e0e01ef96f77dd06f3e5b4527b1e2cbd192cfe",
+      "image_name": "CloudStick-OS-42.16-dev21-WiFiAuto-Zero2W.img",
+      "expanded_bytes": 5821693952,
+      "image_sha256": "b028fe2a21179641589e6bd1dc340adabf69f9ff8ac60ce324330d7ee7382e3a",
+      "fresh_utc": {
+        "install": {
+          "start": "2027-01-01T10:29:09Z",
+          "end": "2027-01-01T10:33:48Z"
+        },
+        "commission": {
+          "start": "2027-01-01T10:34:01Z",
+          "end": "2027-01-01T10:43:17Z"
+        },
+        "verify": {
+          "start": "2027-01-01T10:43:23Z",
+          "end": "2027-01-01T10:47:58Z"
+        }
+      },
+      "recovery_utc": {
+        "boot1": {
+          "start": "2027-01-01T10:48:37Z",
+          "end": "2027-01-01T10:50:57Z"
+        },
+        "boot2": {
+          "start": "2027-01-01T10:50:57Z",
+          "end": "2027-01-01T10:52:57Z"
+        },
+        "boot3": {
+          "start": "2027-01-01T10:52:57Z",
+          "end": "2027-01-01T10:54:17Z"
+        }
+      },
+      "utc": "2027-01-01T10:54:23Z",
+      "tests": [
+        {
+          "scope": "Setup and image checks",
+          "passed": 26,
+          "total": 26,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Wi-Fi, restart and storage checks",
+          "passed": 70,
+          "total": 70,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Shell regression tests",
+          "passed": 34,
+          "total": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Simulated installation with the revised image scripts",
+          "passed": 18,
+          "total": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Offline tooling plus the separately run native control",
+          "passed": 16,
+          "total": 16,
+          "skipped": 0,
+          "failed": 0
+        }
+      ],
+      "release": false,
+      "pi_changed": false,
+      "spare_changed": false,
+      "installation": "Recovery stayed off during preparation and while verification was pending. On the next normal boot the installer verified the card, started the Wi-Fi timer and recorded a fresh check. It left scheduled software installs off. The drive, installed packages, setup receipt and website check passed.",
+      "additional_test": "The first simulated outage produced an unconfirmed restart request. The second test lacked a service fixture and correctly blocked before a restart. With the missing fixture restored and all nine services checked, the approved offline repeat verified a restart, lockout through continued loss, a preserved backup queue, a manual guest restart and a persistent opt-out.",
+      "limits": "No physical radio, USB controller, online backup or live Pi check. The virtual Pi uses simulated network conditions and storage. The two printer service warnings also appeared in the prior baseline.",
+      "checks": [
+        "python3 -B -m unittest -v tests.test_firstboot_updater tests.test_sd_installer_package tests.test_fresh_card_layout",
+        "Recovery module unittest discovery with local setup and worker imports",
+        "sh tools/dev/check.sh bats and the isolated dev21 fixture with the generated installer",
+        "sh tools/dev/check.sh properties with existing offline tools. Two missing-tool errors in the original checkout cleared on rerun. The optional native control skipped there passed separately.",
+        "Ruff and ShellCheck passed. Bandit reported 11 low severity warnings and none higher.",
+        "Full raw image readback against the assembly checksum. The interrupted compressed copy was discarded."
+      ]
+    },
+    "link_2012_laptop": {
+      "checked_at": "2027-01-01T11:11:13Z",
+      "source": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "package": "bb8ba8d534c963efb4b08c6558f247c0ad8506e53b41c6293e74fc9d868e0389",
+      "previous_package": "3d4b5dc5d9560e7f8cd5b22bbee9304178d56c1d977c207f75a451462f097d6b",
+      "summary": "Link dev20.12 installed on the laptop. All 62 files matched, the menu launcher passed validation and all 168 offline checks passed on the installed app.",
+      "method": "Offline unittest suites under a temporary account directory and Xvfb. Compared the package inventory with installed files and validated the desktop entry.",
+      "suites": [
+        "test_link_upgrade",
+        "test_link_app",
+        "test_usb_reconnect",
+        "test_usb_eject",
+        "test_pi_login"
+      ],
+      "limits": "No physical restart, remote connection, live backup or time check.",
+      "offline_results": [
+        {
+          "scope": "Link dev20.12 candidate in an offline desktop session",
+          "passed": 168,
+          "total": 168,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Same Link checks on the installed app in an isolated desktop session",
+          "passed": 168,
+          "total": 168,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "wifi_clock_readiness": {
+      "evidence_class": "Dated functional check. No ongoing device monitoring.",
+      "verified_utc": "2027-01-01T11:22:06Z",
+      "checks": "Used systemctl is-enabled and is-active with fresh, current-boot Wi-Fi state and a readable time report. Compared two matching diagnostic checklists.",
+      "offline_evidence": "Five synthetic cases cover absent report, synchronized and unsynchronized NTP, and fresh and expired HTTPS readings. Initial and public-label website templates have identical clock checks.",
+      "limits": "No forced outage, restart, credential change, browser sign-in or cloud file test. No new installer default or website code shipped."
+    },
+    "dev21_auto_timers": {
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "local_source_sha256": {
+        "device/cloudstick-os/image/firstboot_updater.py": "55a99d44a13c44a63469e9799b55e5e52144ebe22c6a6dced6253c1b0bb69d03",
+        "device/cloudstick-os/image/recovery_overlay.py": "c73445d59ed4c418a45f27572192faebfa398f52cda6340b9c8a75fbe9d31927",
+        "tests/test_firstboot_updater.py": "23ab44f99311dc9aec791dfdf93884241b7f51864fb73b5a681f1b54cf64dda6"
+      },
+      "installer_sha256": "a2d665359750f0c1dc2f4ef67e66de932ac593d0d52f37460e4b6b329d360e8a",
+      "image_name": "CloudStick-OS-42.16-dev21-AutoTimers-Zero2W.img",
+      "expanded_bytes": 5821693952,
+      "image_sha256": "78d7b3b84ae4caf379a2d64653a33ee6ec34b8064c785afe7b797e2208eb48f3",
+      "tests": [
+        {
+          "scope": "Setup and image checks",
+          "passed": 30,
+          "total": 30,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Wi-Fi, restart and storage checks",
+          "passed": 70,
+          "total": 70,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Shell regression tests",
+          "passed": 34,
+          "total": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "Simulated installation with the revised image scripts",
+          "passed": 18,
+          "total": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "scope": "All timer start and registration states with success and an injected recording failure",
+          "passed": 32,
+          "total": 32,
+          "skipped": 0,
+          "failed": 0
+        }
+      ],
+      "fresh_utc": {
+        "install": {
+          "start": "2027-01-01T11:27:25Z",
+          "end": "2027-01-01T11:30:26Z"
+        },
+        "commission": {
+          "start": "2027-01-01T11:34:29Z",
+          "end": "2027-01-01T11:41:58Z"
+        },
+        "verify": {
+          "start": "2027-01-01T11:42:03Z",
+          "end": "2027-01-01T11:48:12Z"
+        }
+      },
+      "deferred_verification": true,
+      "commission_attempts": 2,
+      "fixture_correction": "First commissioning halted at a duplicate card mount. Used guest memory for the simulated time response and resumed from the untouched prepared copy.",
+      "test_limits": "Isolated ARM64 virtual hardware. Simulated USB and synchronized time, no live radio, web time or cloud.",
+      "pi_modified": false,
+      "published": false,
+      "utc": "2027-01-01T11:48:23Z",
+      "evidence_class": "Local working files and offline simulation",
+      "installation": "The installer waited for the next normal startup to verify the services. Both timers stayed off until that check passed. The first backup listing, storage identity, setup records, SSH continuity and the local website challenge passed. Turning off both timers in the guest and replaying the completed step kept them off.",
+      "checks": [
+        "python3 -B -m unittest -v tests.test_firstboot_updater tests.test_sd_installer_package tests.test_fresh_card_layout",
+        "Recovery directory unittest discovery with local module paths",
+        "bash tools/dev/check.sh bats and simulated generated installer tests",
+        "Exhaustive timer state combinations with independent opt-outs and failure injection",
+        "Ruff and ShellCheck passed. Bandit reported 11 low-severity subprocess notices. The reviewed commands use argument lists without a shell.",
+        "Image file readback, checksum comparison and read-only filesystem check",
+        "Offline fresh card preparation, commissioning and normal startup on ARM64"
+      ],
+      "limits": "This was an isolated ARM64 test with a simulated drive and simulated network time. It did not test real time servers, a physical Wi-Fi outage or a cloud backup. The website still relies on the clock report, which can be missing while offline or before the first check. Two printer service warnings also occurred in the earlier virtual baseline."
+    },
+    "system_refinement": {
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "time": "2027-01-01T12:16:52Z",
+      "candidate_files": {
+        "device/cloudstick-os/backup/test_activity.py": "9f782eae4d54da849be2548b21cb8b4b129ff9b544a80ee413f3211436080cb8",
+        "device/cloudstick-os/backup/worker.py": "0e6763128e328a73824f409fe1eaf07440984728793b060e805f7cf9ad3789a8",
+        "device/cloudstick-os/firstboot/dashboard.py": "64ca32dccd1514c12b3be083a9014e45370be14943a16ff5c9ea5db135f0a547",
+        "device/cloudstick-os/firstboot/dashboard_ui.py": "642b9b9eebba475a5f92b48a690e92d21c944cc481f69d6d9a676e34a6cc754d",
+        "device/cloudstick-os/firstboot/dev19-history.patch": "282ce8d098fcd29ce6abe1b140600aa6fa221f7df59483a0c97f8a3d2b323acf",
+        "device/cloudstick-os/firstboot/diagnostic_agent.py": "f1a8ce56659fd62874180867b695df648616b990614c4d97180fbe26665c15d2",
+        "device/cloudstick-os/firstboot/event_history.py": "e6d9fad448af1b069c39f1ca2c59af155c777721ed5188b10eab1d35586bb1da",
+        "device/cloudstick-os/firstboot/home.py": "5b7ec73e594636a0ac5bf9aa4de6712f5f8e32f9387410c9d9757866a48fa732",
+        "device/cloudstick-os/firstboot/setup_ui.py": "5bd729b7b529ff06ad952aafb1e1be468b9ca5ac2e70afd2225bfc5aaf599f40",
+        "device/cloudstick-os/firstboot/test_dashboard.py": "a813acbc187e4df35a9773024c42de40094e536e8124d03feef4f11145e9387b",
+        "device/cloudstick-os/firstboot/test_event_history.py": "9b7efbfb74de54caf46d6f4694479a6765e7ffd4641f5343cc846551bb47315e",
+        "device/cloudstick-os/firstboot/test_home.py": "d8b3498798dca39c7341b3e23d730642fd3efc7c472e7daf43a7011ef2d8df7c",
+        "device/cloudstick-os/firstboot/test_updates_ui.py": "97ee711d9a8d1434fcedbd936a2318055de5dea3542785eda596d802ec65bbc1",
+        "device/cloudstick-os/firstboot/updates_ui.py": "537e06fef6887d8c7eb4f0b1dd324546e171c8a926cadbfaae7ee6369006bcd3",
+        "device/cloudstick-os/image/card/test_public_website.py": "e87d9d7cbbf5b0f9ae5ef360e2d24df04467260a713ccc94bd15a3d33d0e8126",
+        "device/cloudstick-os/image/card/test_setup_gtk.py": "6c024afdbcac910587246d6f4c15c0dc971b881558b498a0f041f0fb1ab46e83",
+        "device/cloudstick-os/image/virtual-pi/README.md": "5a0a542bda63dd86d7af97e0cadf3c4d2bfff5076c96e84736d2fe0a49d028d3",
+        "device/cloudstick-os/laptop/build.py": "27b6b91b11a5c781238c74047f6e63a1957e06ffde8d6e8c667e7dab4debf857",
+        "device/cloudstick-os/laptop/link_update_ui.py": "51c320caf7a99873569d4798feb20eab79f75cc5548a1dbe30a33d2dc34ddd79",
+        "device/cloudstick-os/laptop/remote.py": "5b5b1fdf5111f10bd461f3917f3ff77861adc5657b61e70c511d8ff790547ce7",
+        "device/cloudstick-os/laptop/start.py": "959aa9cc7bcf1a17a137326026ec88cfcd10f4ee7f8324d15d860cbafd2841cb",
+        "device/cloudstick-os/laptop/test_link_app.py": "5a82b7f97b9b469646517c89483750d235fd62e1782de97848f26f49491bb128",
+        "device/cloudstick-os/test_hub.py": "1116574503d90b30fb3a36d954ebf52f12e3a8fcd97d76079d9f197a96ebd04c",
+        "device/website/build.py": "d41f06e368cb9726eade4dc48d17534d383a3d1cabad1a978a89eceb506543c4",
+        "device/website/check_listing.py": "1ffbef766684bb8f8604a2fc5604fdde11b2adc0a6e55893dab9a31d727c2818",
+        "device/website/files.js": "40945340599e1d953648c88c0c2c2f5c76dcd270b74fa8f11caabf992f05cc85",
+        "device/website/test_listing.py": "64ac7bed66f12f7cef00e7e979f9cfd5358effc24600775098005cd8e7346fe4"
+      },
+      "previous_files": {
+        "device/cloudstick-os/backup/test_activity.py": "e273b2535367edebd256bf875662c33982e2ddac6afb73a2e5bb37b8157a3b28",
+        "device/cloudstick-os/backup/worker.py": "74867835f339093256d3a229109487c87b7ddf21d004e852b0559d899d62ed84",
+        "device/cloudstick-os/firstboot/dashboard.py": "988878680fdc08b9fa195eb7afe37f2953d63952f27e2aeebdf1764a183c12d3",
+        "device/cloudstick-os/firstboot/dashboard_ui.py": "a2893e65323111d388a6dbb4b65ec91383a3a8706896a5cc563b59bff45817f2",
+        "device/cloudstick-os/firstboot/dev19-history.patch": "0991510ded8d793bd819783cd52b7d3b46e28a4fd2ba20b98168ae5a0e5a5c10",
+        "device/cloudstick-os/firstboot/diagnostic_agent.py": "4cf9d92863d88fc82b4b23276796c3934c76baff773ed21ae66176bbd5e7c373",
+        "device/cloudstick-os/firstboot/event_history.py": "f5f57de4df18a2f8e037b86ca8ebf978c57c4b4176a90e9eb37f96e2484400d8",
+        "device/cloudstick-os/firstboot/home.py": "1a99273ffd116fcb806a86505dd230310bf8cfe580d2a8e2e96f1d938c88aefb",
+        "device/cloudstick-os/firstboot/setup_ui.py": "0b804efc321b33530f42033f016a491f210d42e04f075ed59f997c9a77b72e4c",
+        "device/cloudstick-os/firstboot/test_dashboard.py": "e20112c67d4f443a05d6e2393d65bb575b8f06ffaa745217c934106625a5a9ee",
+        "device/cloudstick-os/firstboot/test_event_history.py": "2904728fe361a0a9c8bb5ef6614ba59ffef02ce9f68796c0ce51d04a1325dce4",
+        "device/cloudstick-os/firstboot/test_home.py": "4626b9e92d9fa0f9c37d961db315d659884d51e62ac9248b9ec0adf18552705d",
+        "device/cloudstick-os/firstboot/test_updates_ui.py": "5128e523acbbe3220e70cfd83d25f8e0cfe31dc5b90a631998d494bf01041d25",
+        "device/cloudstick-os/firstboot/updates_ui.py": "eaa7baa8d9c013ccf85bda699b880456579660f2c5c5187137f1d9b049b6951e",
+        "device/cloudstick-os/image/card/test_public_website.py": "c2a4eed63ed6589006bce1bd315fc86bdacfa493d61fa53907510dc9494b9f5c",
+        "device/cloudstick-os/image/card/test_setup_gtk.py": "156d8906f0bbb2ba97c1c1728b80daad39dc4962a76d04e79bf1fdc8e9ecbea4",
+        "device/cloudstick-os/image/virtual-pi/README.md": "8fd3aca62ca67437ecb07f03965008188b5a21c0e2218446449c0e84b5b5fe49",
+        "device/cloudstick-os/laptop/build.py": "9b735849e8c625fc2f734e0d5f100ed1f54deed4cdc64dea6dd308fb001bd488",
+        "device/cloudstick-os/laptop/link_update_ui.py": "84fc34852e01b3cc8fb67c0d0058150ae25c0d94e02560a5df517d1900fbbe62",
+        "device/cloudstick-os/laptop/remote.py": "ba297bfcff02cd864d0e1ab1c749ae54665b56ec2551d704dfbfdb8591ef3d93",
+        "device/cloudstick-os/laptop/start.py": "25ecabe8c14aa779068805f86be088c6eed8050c26c26cd43522968307439a95",
+        "device/cloudstick-os/laptop/test_link_app.py": "0256942096a1a7e56330dfe47f1b188438558a2200bb97d051dbcd5ff9e65de9",
+        "device/cloudstick-os/test_hub.py": "e4e746a35aec39b80ce83391db4e745995e37098f83211d080faf10bfcf0ab62",
+        "device/website/build.py": "f917d8b668d9fe2d90488fc9954682bc958de057047e1a0ecd13cf76f9a30189",
+        "device/website/check_listing.py": null,
+        "device/website/files.js": "7de31002e21389c6bfec041530f87763cd755ef8cc5d25d0d63307b7ea226391",
+        "device/website/test_listing.py": null
+      },
+      "candidate_inputs": {
+        "link.deb": "ff6fb5e4d572d05d97ec93857a81b3800caa19d1c56be63b497528dfa40a6717",
+        "packages/styled.deb": "ad6080f978272723b204c22b2d667b0bc49d0baf5ed5523db6f914a232abe11f",
+        "site/new.py": "d0946589b4daca3ad2e7ec820bbab3773e356a06b2979ec11eec183c1636bec5"
+      },
+      "tests": [
+        {
+          "scope": "Pi desktop, setup, publishing and status",
+          "passed": 106,
+          "skipped": 0,
+          "failed": 0,
+          "total": 106,
+          "utc": "2027-01-01T12:15:23Z"
+        },
+        {
+          "scope": "Extracted Link, pairing, login, updates and USB",
+          "passed": 169,
+          "skipped": 0,
+          "failed": 0,
+          "total": 169,
+          "utc": "2027-01-01T12:05:00Z"
+        },
+        {
+          "scope": "Backup queue, integrity and recovery",
+          "passed": 117,
+          "skipped": 0,
+          "failed": 0,
+          "total": 117,
+          "utc": "2027-01-01T12:14:20Z"
+        },
+        {
+          "scope": "Wi-Fi, restart and storage guards",
+          "passed": 70,
+          "skipped": 0,
+          "failed": 0,
+          "total": 70,
+          "utc": "2027-01-01T12:05:20Z"
+        },
+        {
+          "scope": "Timer installation, setup and card layout",
+          "passed": 30,
+          "skipped": 0,
+          "failed": 0,
+          "total": 30,
+          "utc": "2027-01-01T12:05:22Z"
+        },
+        {
+          "scope": "Service reporting, device lab and website build",
+          "passed": 66,
+          "skipped": 0,
+          "failed": 0,
+          "total": 66,
+          "utc": "2027-01-01T12:09:53Z"
+        },
+        {
+          "scope": "Candidate HTTP handling and concurrency",
+          "passed": 57,
+          "skipped": 0,
+          "failed": 0,
+          "total": 57,
+          "utc": "2027-01-01T12:11:06Z"
+        },
+        {
+          "scope": "Virtual Pi fixtures with verified fresh14 core",
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0,
+          "total": 38,
+          "utc": "2027-01-01T12:14:04Z"
+        }
+      ],
+      "benchmarks": {
+        "before": {
+          "home": {
+            "ms": 236.16,
+            "cpu_ms": 256.69,
+            "peak_MiB": 116.43,
+            "sample_set_finished_utc": "2027-01-01T12:10:54Z"
+          },
+          "link": {
+            "ms": 167.27,
+            "cpu_ms": 153.87,
+            "peak_MiB": 41.95,
+            "sample_set_finished_utc": "2027-01-01T12:10:54Z"
+          },
+          "setup": {
+            "ms": 231.36,
+            "cpu_ms": 251.53,
+            "peak_MiB": 114.45,
+            "sample_set_finished_utc": "2027-01-01T12:15:47Z"
+          },
+          "sync": {
+            "ms": 222.89,
+            "cpu_ms": 26.28,
+            "peak_MiB": 27.78,
+            "sample_set_finished_utc": "2027-01-01T12:10:54Z"
+          },
+          "progress": {
+            "ms": 10.53,
+            "cpu_ms": 10.45,
+            "peak_MiB": 14.69,
+            "sample_set_finished_utc": "2027-01-01T12:10:54Z",
+            "file_replacements_per_80": 80
+          },
+          "setup_observations": {
+            "publishing": 4,
+            "finalizing": 5,
+            "success": 5,
+            "checks_per_minute": 20,
+            "stage_probes": 9,
+            "stage_update_ui_calls": 8,
+            "elapsed_ms": 406.64,
+            "blocked_ms": 406.61,
+            "utc": "2027-01-01T12:10:33Z"
+          },
+          "web": [
+            {
+              "source": "source",
+              "width": 390,
+              "overflow": 0,
+              "median_load_ms": 66.96,
+              "median_filter_ms": 12.75,
+              "utc": "2027-01-01T12:10:59Z"
+            },
+            {
+              "source": "source",
+              "width": 1366,
+              "overflow": 0,
+              "median_load_ms": 73.85,
+              "median_filter_ms": 16.05,
+              "utc": "2027-01-01T12:10:59Z"
+            }
+          ],
+          "desktop_unpack": {
+            "ms": 41.07,
+            "utc": "2027-01-01T12:15:48Z"
+          }
+        },
+        "after": {
+          "home": {
+            "ms": 225.56,
+            "cpu_ms": 248.51,
+            "peak_MiB": 111.03,
+            "sample_set_finished_utc": "2027-01-01T12:10:55Z"
+          },
+          "link": {
+            "ms": 161.0,
+            "cpu_ms": 148.74,
+            "peak_MiB": 40.97,
+            "sample_set_finished_utc": "2027-01-01T12:10:55Z"
+          },
+          "setup": {
+            "ms": 234.08,
+            "cpu_ms": 254.34,
+            "peak_MiB": 114.48,
+            "sample_set_finished_utc": "2027-01-01T12:15:47Z"
+          },
+          "sync": {
+            "ms": 225.18,
+            "cpu_ms": 27.36,
+            "peak_MiB": 27.81,
+            "sample_set_finished_utc": "2027-01-01T12:10:55Z"
+          },
+          "progress": {
+            "ms": 0.31,
+            "cpu_ms": 0.31,
+            "peak_MiB": 14.75,
+            "sample_set_finished_utc": "2027-01-01T12:10:55Z",
+            "file_replacements_per_80": 1
+          },
+          "setup_observations": {
+            "publishing": 1,
+            "finalizing": 0,
+            "success": 0,
+            "checks_per_minute": 4,
+            "stage_probes": 5,
+            "stage_update_ui_calls": 0,
+            "elapsed_ms": 286.9,
+            "blocked_ms": 0.31,
+            "utc": "2027-01-01T12:10:33Z"
+          },
+          "web": [
+            {
+              "source": "source",
+              "width": 390,
+              "overflow": 0,
+              "median_load_ms": 66.05,
+              "median_filter_ms": 2.65,
+              "utc": "2027-01-01T12:11:02Z"
+            },
+            {
+              "source": "source",
+              "width": 1366,
+              "overflow": 0,
+              "median_load_ms": 71.62,
+              "median_filter_ms": 2.4,
+              "utc": "2027-01-01T12:11:02Z"
+            }
+          ],
+          "desktop_unpack": {
+            "ms": 40.95,
+            "utc": "2027-01-01T12:15:48Z"
+          }
+        }
+      },
+      "review_utc": "2027-01-01T12:09:59Z",
+      "limits": "Local working files only. Synthetic measurements on a laptop. No deployment, real network test or whole-device performance claim.",
+      "evidence_class": "Uncommitted source and isolated laptop simulations",
+      "report": "docs/SYSTEM-REFINEMENT.md",
+      "commands": [
+        "xvfb-run with isolated Home, Setup and extracted Link package tests",
+        "python3 -B -m unittest discover for backup, recovery and verified fresh14 virtual fixtures",
+        "python3 -B -m unittest tests.test_firstboot_updater tests.test_sd_installer_package tests.test_fresh_card_layout",
+        "Offline service, hub, script integrity, HTTP deadlines and concurrency tests",
+        "Optimized Python offline check_listing.py and browser_smoke.py using the generated candidate",
+        "Bound tooling properties plus separate browser guards. Ruff and Bandit on changed Python files."
+      ],
+      "tooling": "All 16 tooling cases passed across split runs. Missing local environment and browser paths blocked individual combined runs. Ruff clean. Same 18 low subprocess notices with no new issues.",
+      "corrections": "Extracted Link requires isolated Python. The GTK test needed a separate mock loop. The older helper and then documented fresh11 core lacked current repair checks. All four relevant fresh14 inputs matched the development source.",
+      "published": false,
+      "live_changes": false
+    },
+    "combined_dev22": {
+      "observed_at": "2027-01-01T13:01:42Z",
+      "evidence_class": "isolated_arm64_and_local_fixtures",
+      "base_commit_only": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "artifacts": {
+        "CloudStick-Link-dev20.13_all.deb": {
+          "sha256": "ff6fb5e4d572d05d97ec93857a81b3800caa19d1c56be63b497528dfa40a6717",
+          "bytes": 97902
+        },
+        "CloudStick-OS-42.16-dev22-Zero2W.img.xz": {
+          "sha256": "f4b3a3f7d88d44424acd9d0f310c8425ae6f77a5a8755c18ab07506af0d69833",
+          "bytes": 1495150136
+        },
+        "cloudstick-first-setup_0.7.0~rc42.16~dev22_arm64.deb": {
+          "sha256": "50c93e8f6f090c08b6242bcc69fffae33038ac1c46b460fb712b16e507eaa335",
+          "bytes": 1432372
+        },
+        "cloudstick-installer_0.6.0+candidate3.fresh15_all.deb": {
+          "sha256": "91757b7331d5c6b2feddef6ab351bfe20e2ee54420072856d210e196d803ec61",
+          "bytes": 352432
+        },
+        "cloudstick-installer_0.7.1~rc42.16~dev22_all.deb": {
+          "sha256": "95bfa64070c116e0d60f493a300c32a275fa8fede568a8850b7b3d56e42d08be",
+          "bytes": 495940
+        },
+        "cloudstick-updater_0.7.1~rc42.16~dev20.7.1_arm64.deb": {
+          "sha256": "d17de94063d8228baee2829bd8e691d0fba2a562493999c2dc4a15de572fd5ca",
+          "bytes": 38222
+        },
+        "cloudstick-wifi-recovery_0.7.1~rc42.16~dev21_arm64.deb": {
+          "sha256": "4fe30b3105aa4c6a14d4ab66d6922c071cb74944ee5180401ff917ac94bd8ccb",
+          "bytes": 14016
+        }
+      },
+      "uncompressed_sha256": "6b9603860a0ac5446ea45d1b41fdef698f8f4a6a3558b473c4218874c29cd8eb",
+      "source": {
+        "tools/build_dev22.py": "66b127bbe3252c769775a831c8dd086c667866c4b07f365c236be72b20609c84",
+        "tests/test_dev22_package.py": "c2c4b0d24c5b2de7322a4a89426000942ffc3e869a55b8285b3a2fa9ec8dce2f",
+        "release/dev22/kit.patch": "0acf91e5fba9a8246247dbd734d710ec5261da7ddd3d8875a05b9c94d662753e",
+        "release/dev22/SHA256SUMS": "23eb644f940eecb82786789ca83ad58337ab20301f18357e8578f96fde92ee17"
+      },
+      "evidence_limits": "Offline virtual ARM64 only. dev21 AutoTimers to dev22 application, protected local site, emulated USB and signed test metadata. No live tests, device writes or release.",
+      "report": "release/dev22/README.md",
+      "observations": [
+        {
+          "stage": "old/install",
+          "start_utc": "2027-01-01T12:23:43Z",
+          "finished_observed_utc": "2027-01-01T12:26:47Z"
+        },
+        {
+          "stage": "old/commission",
+          "start_utc": "2027-01-01T12:26:50Z",
+          "finished_observed_utc": "2027-01-01T12:33:40Z"
+        },
+        {
+          "stage": "old/verify",
+          "start_utc": "2027-01-01T12:33:50Z",
+          "finished_observed_utc": "2027-01-01T12:43:31Z"
+        },
+        {
+          "stage": "old/update",
+          "start_utc": "2027-01-01T12:44:39Z",
+          "finished_observed_utc": "2027-01-01T12:58:48Z"
+        },
+        {
+          "stage": "old/post",
+          "start_utc": "2027-01-01T12:58:49Z",
+          "finished_observed_utc": "2027-01-01T13:01:35Z"
+        },
+        {
+          "stage": "final/install",
+          "start_utc": "2027-01-01T12:33:51Z",
+          "finished_observed_utc": "2027-01-01T12:40:49Z"
+        },
+        {
+          "stage": "final/commission",
+          "start_utc": "2027-01-01T12:40:59Z",
+          "finished_observed_utc": "2027-01-01T12:51:20Z"
+        },
+        {
+          "stage": "final/verify",
+          "start_utc": "2027-01-01T12:51:25Z",
+          "finished_observed_utc": "2027-01-01T12:57:28Z"
+        }
+      ]
+    },
+    "spare_dev22": {
+      "evidence_class": "physical_spare_image_readback",
+      "preflight_utc": "2027-01-01T13:06:05Z",
+      "synced_utc": "2027-01-01T13:10:25Z",
+      "readback_utc": "2027-01-01T13:11:31Z",
+      "closed_utc": "2027-01-01T13:11:31Z",
+      "idle_check_utc": "2027-01-01T13:11:38Z",
+      "verified_image_bytes": 5821693952,
+      "sha256": "6b9603860a0ac5446ea45d1b41fdef698f8f4a6a3558b473c4218874c29cd8eb",
+      "compressed_sha256": "f4b3a3f7d88d44424acd9d0f310c8425ae6f77a5a8755c18ab07506af0d69833",
+      "physical_boot": "unverified",
+      "method": "SHA-256 of the full expanded image compared with a direct read of the written region. No real Pi login or transfer.",
+      "published": false
+    },
+    "installation_progress": {
+      "offline_browser": {
+        "synthetic_viewports": [
+          {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "horizontal_overflow": false,
+            "unexpected_requests": [],
+            "page_errors": []
+          },
+          {
+            "viewport": [
+              390,
+              844
+            ],
+            "horizontal_overflow": false,
+            "unexpected_requests": [],
+            "page_errors": []
+          }
+        ],
+        "utc": "2027-01-01T13:49:29Z"
+      },
+      "base": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "source": {
+        "device/cloudstick-os/firstboot/setup_ui.py": "5506200bfa2a888dd19f8bbc1b1581a4b330e721ab969e26af7d4d7b58ad1dd4",
+        "device/cloudstick-os/image/card/test_setup_gtk.py": "0e7d0bd413900c54ef13c9e4b7ff537de4e502e8060006cd51716a4f33be83c0",
+        "device/cloudstick-os/firstboot/test_reopen.py": "eba5cab51dd9b659258a535ca6848299885305e37084f98c5283b847f1da934f",
+        "release/dev22/restore-progress.patch": "72fdc9167ba82559cbab1ab027c4c97b5b7d42f46fd2d81320dd80165ed429b5",
+        "tools/build_dev22.py": "6bf32da1231b189fe57f723dcfe37f13469c74b71f2119001a7a113054761e19",
+        "tests/test_dev22_package.py": "c8a6ad09ccfc90cc4a22eb15bad635f2b3f667e55e7f00acf2ef8cc88ad37c41"
+      },
+      "suites": [
+        {
+          "scope": "Desktop and setup",
+          "passed": 110,
+          "total": 110,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T13:45:43Z"
+        },
+        {
+          "scope": "First boot and account checks",
+          "passed": 65,
+          "total": 65,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T13:44:36Z"
+        },
+        {
+          "scope": "First-boot updater",
+          "passed": 23,
+          "total": 23,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T13:43:49Z"
+        },
+        {
+          "scope": "Frozen package recipe",
+          "passed": 4,
+          "total": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T13:45:01Z"
+        },
+        {
+          "scope": "Small display repeat",
+          "passed": 10,
+          "total": 10,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T13:45:34Z"
+        }
+      ],
+      "guest": {
+        "install": {
+          "start": "2027-01-01T13:37:29Z",
+          "end": "2027-01-01T13:40:22Z",
+          "marker": "DEV22_PREPARE_OK",
+          "sha256": "b8c02e07523fbd94a5a705aabb1f2b40d5d01828f70be0ccaf21578726eaff4c"
+        },
+        "commission": {
+          "start": "2027-01-01T13:42:55Z",
+          "end": "2027-01-01T13:48:56Z",
+          "marker": "DEV22_COMMISSION_OK",
+          "sha256": "7d8d7592ceab5d69aad011d2a65050f82cf4e343ac3061ac3ad32f2b9c5fd0b2"
+        },
+        "verify": {
+          "start": "2027-01-01T13:49:00Z",
+          "end": "2027-01-01T13:54:08Z",
+          "marker": "DEV22_FRESH_NORMAL_VERIFIED",
+          "sha256": "2f9a2fcda659be7f5cc2b3ebbf2ba39bd28fef145ff8e280376dcfa1e21092b9"
+        }
+      },
+      "synthetic_replay": {
+        "observed_at": "2027-01-01T13:46:21Z",
+        "readings_including_first": 10,
+        "hidden_before_after": [
+          4,
+          0
+        ],
+        "same_step_resets_before_after": [
+          4,
+          0
+        ],
+        "redraws_before_after": [
+          9,
+          1
+        ]
+      },
+      "extra": {
+        "bounded_sequences": 729,
+        "clock_during_slow_read_and_close": true,
+        "utc": "2027-01-01T13:47:04Z"
+      },
+      "review": {
+        "identified": "2027-01-01T13:43:31Z",
+        "rechecked": "2027-01-01T13:46:11Z"
+      },
+      "package_comparison": "2027-01-01T13:45:06Z",
+      "static_analysis": "2027-01-01T13:46:04Z",
+      "evidence_class": "offline_virtual_pi_and_synthetic_desktop",
+      "observed_at": "2027-01-01T13:54:08Z",
+      "qualification": "ARM64 QEMU with 512 MiB RAM, headless Wayland and GTK. Temporary UI overlay on the dev22 installer. Real virtual service states plus injected missed readings, waiting states, delay and interruption. Offline package, clock and USB substitutes. No physical timing claim.",
+      "limits": "No deployment or publication. The approval and account checks did not change. The frozen dev22 rebuild excludes this change.",
+      "commands": [
+        "Isolated Xvfb display with CLOUDSTICK_OFFLINE_GTK=1 and a temporary home. python3 -B -m unittest -v test_setup_gtk test_public_website test_dashboard test_connection test_home test_funnel_activate test_graphical_backup test_website_origin test_event_history test_updates_ui",
+        "python3 -B -m unittest -v test_preview40 test_preview414 test_reopen test_sd_firstboot test_sd_completion",
+        "From tests, python3 -B -m unittest -v test_firstboot_updater",
+        "python3 -IB -m unittest discover -v -s tests -p test_dev22_package.py",
+        "Repeat test_setup_gtk on an 800 by 480 isolated display. Offline build with tools/build_dev22.py and SHA256SUMS verification of six packages."
+      ],
+      "first_results": "Two legacy account tests had an outdated mock argument. Corrected and reran the 65-test group. The initial active-screen regression failed on the original Check again button as expected.",
+      "results": "202 distinct unit tests passed plus 10 compact repeats. The synthetic sequences, offline browser checks at 1440 and 390 pixels and VM checks are counted separately.",
+      "review_scope": "Local application and tests on the stated base. Second review covered test isolation, dashboard mock and historical packaging compatibility."
+    },
+    "installer_dev221": {
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "source": {
+        "tools/build_dev22.py": "69f283fecaed3ceb95cab78d255573096db8fdf54f048baadc4058f46674ff7c",
+        "tests/test_dev22_package.py": "d027fb04ed54c1b7fdde28e8c730a111f7b7f9e7956ff9f1243b22750883ce66",
+        "release/dev22.1/SHA256SUMS": "4e3081faca612d2bfc7f085cc8ea3780973d7f05238e127b420054cc6fba1e5a",
+        "release/dev22.1/desktop.patch": "bd245273b9546350aca8e630788497bbae667648fc1eaa16aa2a176cb9c13cc1",
+        "release/dev22/kit.patch": "0acf91e5fba9a8246247dbd734d710ec5261da7ddd3d8875a05b9c94d662753e",
+        "device/cloudstick-os/firstboot/setup_ui.py": "5506200bfa2a888dd19f8bbc1b1581a4b330e721ab969e26af7d4d7b58ad1dd4"
+      },
+      "suites": [
+        {
+          "scope": "Packaged desktop and setup",
+          "total": 110,
+          "passed": 110,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:25:26Z"
+        },
+        {
+          "scope": "Card readiness and account checks",
+          "total": 35,
+          "passed": 35,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:27:11Z"
+        },
+        {
+          "scope": "First-boot updater",
+          "total": 23,
+          "passed": 23,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:26:17Z"
+        },
+        {
+          "scope": "HTTP and website",
+          "total": 57,
+          "passed": 57,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:28:23Z"
+        },
+        {
+          "scope": "Package selection",
+          "total": 7,
+          "passed": 7,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:24:14Z"
+        },
+        {
+          "scope": "Shell controls",
+          "total": 34,
+          "passed": 34,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:26:17Z"
+        },
+        {
+          "scope": "Compact desktop repeat",
+          "total": 10,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T14:24:40Z"
+        }
+      ],
+      "artifacts": {
+        "CloudStick-Link-dev20.13_all.deb": {
+          "sha256": "ff6fb5e4d572d05d97ec93857a81b3800caa19d1c56be63b497528dfa40a6717",
+          "bytes": 97902
+        },
+        "CloudStick-OS-42.16-dev22.1-Zero2W.img.xz": {
+          "sha256": "a64516cb44430a7a8df6052a22eae30dad90dbdb2b75f2710ec5de36ae540eef",
+          "bytes": 1495150584
+        }
+      },
+      "image_raw_bytes": 5821693952,
+      "image_raw_sha256": "5fc6f285353230a7b5fc16e535fd7a58fda8cca41fc62b5b6f8129c5986537d9",
+      "image_verified_utc": "2027-01-01T14:29:55Z",
+      "rebuild_verified_utc": "2027-01-01T14:26:03Z",
+      "guest": {
+        "install": {
+          "start": "2027-01-01T14:23:32Z",
+          "end": "2027-01-01T14:27:02Z",
+          "passed": true
+        },
+        "commission": {
+          "start": "2027-01-01T14:27:05Z",
+          "end": "2027-01-01T14:33:33Z",
+          "passed": true
+        },
+        "verify": {
+          "start": "2027-01-01T14:33:37Z",
+          "end": "2027-01-01T14:38:44Z",
+          "passed": true
+        }
+      },
+      "desktop_browser": {
+        "observed_at": "2027-01-01T14:28:28Z",
+        "synthetic": [
+          {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "horizontal_overflow": false,
+            "unexpected_requests": [],
+            "page_errors": []
+          },
+          {
+            "viewport": [
+              390,
+              844
+            ],
+            "horizontal_overflow": false,
+            "unexpected_requests": [],
+            "page_errors": []
+          }
+        ]
+      },
+      "packaging_inspection_utc": "2027-01-01T14:27:44Z",
+      "review_utc": "2027-01-01T14:25:33Z",
+      "static_analysis_utc": "2027-01-01T14:26:17Z",
+      "backup_inventory": {
+        "timer_delay_us": 120258604,
+        "catalog_elapsed_ms": 317,
+        "interval_utc": {
+          "start": "2027-01-01T14:33:37Z",
+          "end": "2027-01-01T14:38:44Z",
+          "passed": true
+        },
+        "scope": "First scheduled inventory of an empty local recovery catalog, offline emulation only. No transfer measured."
+      },
+      "evidence_class": "offline_virtual_pi_and_synthetic_desktop",
+      "observed_at": "2027-01-01T14:38:44Z",
+      "qualification": "QEMU ARM64, 512 MiB, four cores, 64 GiB simulated card and a 16 GiB simulated USB drive. Lab startup and time fixtures. Unprivileged Wayland tests with real installer status and injected gaps, delays and failures. File path and checksum verified on each screen.",
+      "limits": "No live verification or public rollout. Reinstall of the same updater tested preference retention. No upgrade to or rollback from dev22.1 tested.",
+      "commands": [
+        "python3 -IB tools/build_dev22.py --version dev22.1 DESTINATION and default dev22 build in separate empty destinations. sha256sum --check --strict SHA256SUMS. Full decompression and readback.",
+        "python3 -IB -m unittest discover -s tests -p test_dev22_package.py",
+        "Offline Xvfb with private home and extracted package modules. unittest -v test_setup_gtk test_public_website test_dashboard test_connection test_home test_funnel_activate test_graphical_backup test_website_origin test_event_history test_updates_ui. Repeat test_setup_gtk at 800 by 480.",
+        "Isolated unittest runs covering test_preview414, test_reopen, test_sd_completion and test_firstboot_updater. Website tests test_http_cooperative_deadline, test_http_input_deadlines and test_website_concurrency. Offline browser at 1440 and 390 pixels.",
+        "sh tools/dev/check.sh bats. ShellCheck on both generated bootstraps. Ruff and Bandit on the two modified Python files. 848 packaged files and controls checked.",
+        "Isolated virtual card preparation, commissioning and normal boot with the local ARM test harness. Offline simulated clock, inventory and timer opt-out persistence checks."
+      ],
+      "report": "release/dev22.1/README.md"
+    },
+    "website_name": {
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "source": {
+        "tests/test_dev22_package.py": "8328471dfdc691cb2e2fd41212d2f65589c834b83b3a836b2dcc9c14d1d429fd",
+        "tools/build_dev22.py": "366343b81abb8b9085b139826e8b54275045741880328e6dcbc381ea856e6959",
+        "device/cloudstick-os/firstboot/dashboard.py": "03fd5eaf02187411936a884a8d4981bcea4520434c2999739eef16b04b0d942f",
+        "device/cloudstick-os/firstboot/dashboard_ui.py": "8ee02304caf868506765313477617779a8d0cfdefa6e5912c94667e08d49e561",
+        "device/cloudstick-os/firstboot/direct_server.py": "4a6fb1c7dccfcc21ef736547b7a6c8ae51667c60f3a25d1073787780d6e9785a",
+        "device/cloudstick-os/firstboot/setup_progress.py": "b2c2f8098e2039815e0eb84b9e2c2783ab968a4b415b0963cd4935f93a1daf13",
+        "device/cloudstick-os/firstboot/setup_ui.py": "4d89b45b6171596473af4b3ddb98ad5bd6db686cab523ebbaa9d2da3b780e1d7",
+        "device/cloudstick-os/image/card/accounts.py": "a783ca268ceb8cdbc1355d6f8ccd5eadf7fb89a3f8cc2c945903d160c6bd1a83",
+        "device/cloudstick-os/image/card/connect.py": "79059db37e08db64a33c5153a5bc4e7ff5e889fa0381158376a3e02b81902d38",
+        "device/cloudstick-os/image/card/test_public_website.py": "2858d75185b06bbb2691e1c0080545af4f69a50263eeb30a27b2a52fc7d91974",
+        "device/cloudstick-os/laptop/build.py": "33e02cf44cae500f800c58a818d1d9e5ad59928e7b70d88e088021e1442747ef",
+        "device/cloudstick-os/laptop/remote.py": "5a1ece89504fc5b23dc682e7a154593d20a338dea7b5490a04bb24601c4c20fb",
+        "device/cloudstick-os/laptop/start.py": "bdc21b5012db261be870254f199d0303d3208d64ec3d480a800b53caae6f76aa",
+        "device/cloudstick-os/laptop/test_link_app.py": "4ac97e1c917be7926aca982b2260bc14236101bfb6a4242c635b305565bd0285",
+        "installer/setup/account_events.py": "f5d56480093d34720a79d8ac77f5429266b76d6b734692c53654611bafd3ad33",
+        "installer/setup/account_setup.py": "aed90f0839fd8fb1deacca5a4ed62100e6c0b461d36e57913ef40a58e963b76f",
+        "installer/setup/privileged_helper.py": "99ab06ae4e8b8c35775ade185781b5c92496c20c5a66a5d50c050f82e4b2d8d1",
+        "installer/setup/tailscale_activate.py": "78c4986b892c6f58130c8a1e68b136389da4324f0c2f6edf0900283803c07438",
+        "installer/setup/website_origin.py": "1943fd204ffafd6c917b4d3ea0b74588f427c3a3b8fb01e8240e75a15e549a52",
+        "installer/setup/website_name.py": "9bd24f45ba7c5cc4507e20ac56705ea5368f8493d910a5b966733c21dbb49016",
+        "installer/setup/test_website_name.py": "b74e5814e61512127bf728971d96850a525f8f630059c4c3b18874546c1b22b1",
+        "release/dev22.1/restore-website.patch": "ebedaa497e87522a7b2a153b60e5cc8193979f16d66472295ca79108d0975e5e"
+      },
+      "suites": [
+        {
+          "scope": "Website name, rollback, accounts and helper",
+          "total": 63,
+          "passed": 63,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:26:31Z"
+        },
+        {
+          "scope": "Desktop, setup, Home and website",
+          "total": 99,
+          "passed": 99,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:34:58Z"
+        },
+        {
+          "scope": "Extracted Link and companion features",
+          "total": 171,
+          "passed": 171,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:26:28Z"
+        },
+        {
+          "scope": "Pinned installer selection",
+          "total": 8,
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:31:53Z"
+        },
+        {
+          "scope": "Compact setup repeat",
+          "total": 10,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:34:14Z"
+        },
+        {
+          "scope": "Guest payload preflight repeat",
+          "total": 42,
+          "passed": 42,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:29:46Z"
+        },
+        {
+          "scope": "Virtual Pi website and rollback repeat on ARM64",
+          "total": 42,
+          "passed": 42,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T15:39:15Z"
+        },
+        {
+          "utc": "2027-01-01T15:31:31Z",
+          "scope": "Tooling and property tests",
+          "total": 16,
+          "passed": 15,
+          "skipped": 1,
+          "failed": 0
+        }
+      ],
+      "guest": {
+        "start": "2027-01-01T15:37:29Z",
+        "end": "2027-01-01T15:39:15Z",
+        "profile": "Zero 2 W, ARM64, four cores, 512 MiB, 64 GiB virtual card, network disabled",
+        "overlay": "e4c21564a43b9c87f2441bfd88246a91b10d82e1957e485259345659bc30a496",
+        "tests": 42,
+        "passed": true
+      },
+      "browser": [
+        {
+          "viewport": [
+            1440,
+            1000
+          ],
+          "horizontal_overflow": false,
+          "unexpected_requests": [],
+          "page_errors": []
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "horizontal_overflow": false,
+          "unexpected_requests": [],
+          "page_errors": []
+        }
+      ],
+      "link_package_sha256": "5c4dc34349b7f96fe5f8c7c36eb76283eea830f6b3af2ce67b0334a931e8a383",
+      "hardware_verified": false,
+      "published": false,
+      "evidence_class": "offline_virtual_pi_and_synthetic_desktop",
+      "observed_at": "2027-01-01T15:39:15Z",
+      "limits": "Network disabled. Temporary inputs simulated addresses, sign-in challenges, routes and failures. Existing machine name or service state unknown.",
+      "commands": [
+        "Isolated unittest for test_website_name, test_website_origin, test_account_setup, test_funnel_activate, test_tailscale_activate and test_privileged_helper.",
+        "Xvfb with staged desktop and matching Manager running test_setup_gtk, test_public_website, test_dashboard, test_connection, test_home, test_graphical_backup, test_event_history and test_updates_ui.",
+        "Extracted Link in isolated Python running test_link_app, test_link_upgrade, test_usb_eject, test_usb_reconnect and test_pi_login.",
+        "Virtual Pi using Wayland with test_website_name, test_public_website, test_website_origin and test_funnel_activate plus address and malformed record checks.",
+        "python3 -IB -m unittest discover -s tests -p test_dev22_package.py and both offline tools/build_dev22.py versions. SHA256SUMS checks on all outputs.",
+        "Pinned Ruff and Bandit on changed Python paths. Offline tools/dev/browser_smoke.py at 1440 and 390, pytest tests/tooling with the existing tool environment."
+      ],
+      "report": "docs/WEBSITE-NAME.md"
+    },
+    "package_dev23": {
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "source": {
+        "installer/setup/test_website_name.py": "17f470c2d5a2e2a97f0003e7e321b48472714d9e6b57149eb8de498b190ab48a",
+        "installer/setup/website_name.py": "4fbd7fec24c03f882f18fa2e348bfab5550ffa3a777c4b7060e4bab01bfa507b",
+        "tests/test_dev22_package.py": "23a9a10dc5f445891f3900ba4ddf4e1ffbf22207ea3d101d9c08087cdb7c1ea0",
+        "tools/build_dev22.py": "8c50bb674f56ccd34118a22490c0e269f6aa2ee4f57b8d2ac81a24f07f56782d",
+        "release/dev23/website.patch": "2128205a2fc7c2e1f242e8e84c731b6a7287559cc5c46b712899687287f0ad9b",
+        "release/dev23/SHA256SUMS": "7632717be20c91933e3ea110cfc6de702b220ea425c5049e46a3c905106d4179"
+      },
+      "suites": [
+        {
+          "scope": "Build recipe and historical version selection",
+          "total": 10,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:21:17Z"
+        },
+        {
+          "scope": "Website name, account and helper checks",
+          "total": 64,
+          "passed": 64,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:20:33Z"
+        },
+        {
+          "scope": "Packaged Pi desktop and Setup",
+          "total": 99,
+          "passed": 99,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:27:13Z"
+        },
+        {
+          "scope": "Compact setup repeats",
+          "total": 10,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:27:02Z"
+        },
+        {
+          "scope": "Link from the isolated package upgrade",
+          "total": 171,
+          "passed": 171,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:28:55Z"
+        },
+        {
+          "scope": "Virtual Pi test controls",
+          "total": 38,
+          "passed": 38,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:30:02Z"
+        },
+        {
+          "scope": "Updater, recovery and release handling",
+          "total": 194,
+          "passed": 194,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:30:11Z"
+        },
+        {
+          "scope": "Website request handling",
+          "total": 57,
+          "passed": 57,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:30:13Z"
+        },
+        {
+          "scope": "Offline backup queue and recovery",
+          "total": 117,
+          "passed": 117,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:30:40Z"
+        },
+        {
+          "scope": "Updater first boot",
+          "total": 23,
+          "passed": 23,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:30:40Z"
+        },
+        {
+          "scope": "Link and Pi compatibility repeats, previous with old",
+          "total": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:29:26Z"
+        },
+        {
+          "scope": "Link and Pi compatibility repeats, candidate with old",
+          "total": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:29:27Z"
+        },
+        {
+          "scope": "Link and Pi compatibility repeats, candidate with new",
+          "total": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:29:27Z"
+        },
+        {
+          "scope": "Link and Pi compatibility repeats, restored with new",
+          "total": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:29:28Z"
+        },
+        {
+          "scope": "Link and Pi compatibility repeats, restored with old",
+          "total": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "utc": "2027-01-01T17:29:29Z"
+        },
+        {
+          "utc": "2027-01-01T17:33:15Z",
+          "scope": "Tooling and property tests",
+          "total": 16,
+          "passed": 15,
+          "skipped": 1,
+          "failed": 0
+        }
+      ],
+      "browser": [
+        {
+          "viewport": [
+            1440,
+            1000
+          ],
+          "horizontal_overflow": false,
+          "unexpected_requests": [],
+          "page_errors": []
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "horizontal_overflow": false,
+          "unexpected_requests": [],
+          "page_errors": []
+        }
+      ],
+      "browser_utc": "2027-01-01T17:30:43Z",
+      "assets": {
+        "CloudStick-Link-dev20.14_all.deb": {
+          "size_bytes": 98414,
+          "sha256": "5c4dc34349b7f96fe5f8c7c36eb76283eea830f6b3af2ce67b0334a931e8a383",
+          "checked_utc": "2027-01-01T17:29:57Z"
+        },
+        "CloudStick-OS-42.16-dev23-Zero2W.img.xz": {
+          "size_bytes": 1495165452,
+          "sha256": "1004b0df6d7bb97c329ee37356c1319399e7c7b93b5b15d1d4dfecf4c4e7cf75",
+          "checked_utc": "2027-01-01T17:29:57Z"
+        }
+      },
+      "raw_bytes": 5821693952,
+      "raw_sha256": "e8617cda884ad168c45914b613330978188862a846d605f4303b95bbe1c4bc21",
+      "plan_sha256": "c67dd92b8980d4a9463ac37c35666b5a56a16a25255c0ed0609476968a1dec28",
+      "link_test_utc": "2027-01-01T17:28:34Z",
+      "link_payload_files": 62,
+      "live_application_changed": false,
+      "hardware_verified": false,
+      "published": false,
+      "guest": {
+        "phases": {
+          "dev22.1": {
+            "install": {
+              "start_utc": "2027-01-01T17:19:03Z",
+              "end_utc": "2027-01-01T17:22:28Z",
+              "passed": true
+            },
+            "commission": {
+              "start_utc": "2027-01-01T17:22:32Z",
+              "end_utc": "2027-01-01T17:31:58Z",
+              "passed": true,
+              "end_semantics": "Observed clean shutdown after the host supervisor exited. The guest ran to completion."
+            },
+            "verify": {
+              "start_utc": "2027-01-01T17:32:15Z",
+              "end_utc": "2027-01-01T17:38:14Z",
+              "passed": true
+            },
+            "update": {
+              "start_utc": "2027-01-01T17:39:10Z",
+              "end_utc": "2027-01-01T17:48:48Z",
+              "passed": true
+            },
+            "post": {
+              "start_utc": "2027-01-01T17:48:49Z",
+              "end_utc": "2027-01-01T17:51:17Z",
+              "passed": true
+            }
+          },
+          "dev23": {
+            "install": {
+              "start_utc": "2027-01-01T17:22:45Z",
+              "end_utc": "2027-01-01T17:28:03Z",
+              "passed": true
+            },
+            "commission": {
+              "start_utc": "2027-01-01T17:28:09Z",
+              "end_utc": "2027-01-01T17:36:38Z",
+              "passed": true
+            },
+            "verify": {
+              "start_utc": "2027-01-01T17:36:44Z",
+              "end_utc": "2027-01-01T17:42:38Z",
+              "passed": true
+            }
+          }
+        },
+        "profile": "Offline ARM64 with four virtual cores, 512 MiB of RAM, a 64 GiB virtual card and simulated 16 GiB USB storage.",
+        "harness_sha256": "e19fe720606a641e120a101e694100763379d520114e1e43b1bad79784ade418",
+        "passed": true
+      },
+      "checks_finished_utc": "2027-01-01T17:51:23Z",
+      "evidence_class": "isolated_package_and_virtual_machine",
+      "observed_at": "2027-01-01T17:51:23Z",
+      "report": "release/dev23/README.md",
+      "limits": "Fresh dev22.1 origin, local service challenges, simulated storage and offline issuer. Temporary laptop installation with dependency fixtures. No hardware acceptance.",
+      "commands": [
+        "python3 -IB tools/build_dev22.py --version dev23 DESTINATION and both historical versions, strict checksum comparison and full image round trip.",
+        "Targeted unittest discovery for package selection, accounts, updater, backup, first boot, HTTP and VM controls. Xvfb for packaged GTK and Link. Pinned Ruff, Bandit, tooling properties and offline browser checks.",
+        "Isolated dpkg installation and explicit restore with synthetic dependency records. Previous Link preflight with apt-get simulation and local status only.",
+        "Offline ARM64 install, commission and verification boots. Single-hop dev22.1 to dev23 test with separate pinned fixture, trial interruption, packaged recovery, replay rejection, confirmation and reboot."
+      ]
+    },
+    "dev23_imager_preparation": {
+      "observed_at": "2027-01-01T18:24:18Z",
+      "evidence_class": "local_image_and_launcher_check",
+      "image": "CloudStick-OS-42.16-dev23-Zero2W.img.xz",
+      "sha256": "1004b0df6d7bb97c329ee37356c1319399e7c7b93b5b15d1d4dfecf4c4e7cf75",
+      "raw_sha256": "e8617cda884ad168c45914b613330978188862a846d605f4303b95bbe1c4bc21",
+      "raw_bytes": 5821693952,
+      "verified_base": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "report": "release/dev23/README.md",
+      "limits": "No physical card verification or Pi login. Existing test counts and independent reviews describe the preceding package task. No new pull request, CodeRabbit, Pullfrog or Actions run."
+    },
+    "spare_dev23": {
+      "preflight_utc": "2027-01-01T18:30:51Z",
+      "image_bytes": 5821693952,
+      "sha256": "e8617cda884ad168c45914b613330978188862a846d605f4303b95bbe1c4bc21",
+      "xz_sha256": "1004b0df6d7bb97c329ee37356c1319399e7c7b93b5b15d1d4dfecf4c4e7cf75",
+      "physical_boot": "unverified",
+      "observed_at": "2027-01-01T19:04:22Z",
+      "evidence_class": "physical_spare_image_readback",
+      "synced_utc": "2027-01-01T18:47:19Z",
+      "readback_utc": "2027-01-01T18:48:32Z",
+      "closed_utc": "2027-01-01T18:48:32Z",
+      "idle_check_utc": "2027-01-01T18:48:33Z",
+      "verified_image_bytes": 5821693952
+    },
+    "link_2014_laptop": {
+      "observed_at": "2027-01-01T19:24:57Z",
+      "installer_sha256": "5c4dc34349b7f96fe5f8c7c36eb76283eea830f6b3af2ce67b0334a931e8a383",
+      "recovery_sha256": "bb8ba8d534c963efb4b08c6558f247c0ad8506e53b41c6293e74fc9d868e0389",
+      "public_check": {
+        "verified": true,
+        "version": "0.7.1~rc42.16~dev20.12",
+        "offer": "0.7.1~rc42.16~dev20.11",
+        "tag": "cloudstick-link-20.11",
+        "newer": false,
+        "when": "2027-01-01T19:10:00.412065+00:00"
+      },
+      "candidate_passes": 171,
+      "command": "Unittest under Xvfb with an isolated network and temporary home. Modules test_link_app, test_link_upgrade, test_usb_reconnect, test_usb_eject and test_pi_login.",
+      "candidate_checked_utc": "2027-01-01T19:08:06Z",
+      "evidence_class": "installed_laptop_with_isolated_tests",
+      "installed_version": "0.7.1~rc42.16~dev20.14",
+      "installed_passes": 171,
+      "verified_at": "2027-01-01T19:23:04Z",
+      "public_check_after": {
+        "verified": true,
+        "version": "0.7.1~rc42.16~dev20.14",
+        "offer": "0.7.1~rc42.16~dev20.11",
+        "tag": "cloudstick-link-20.11",
+        "newer": false,
+        "when": "2027-01-01T19:22:56.551339+00:00"
+      },
+      "menu_launch_utc": "2027-01-01T19:23:59Z",
+      "menu_test": "Installed launcher opened on an isolated desktop with an empty test profile.",
+      "desktop_launch_utc": "2027-01-01T19:24:48Z"
+    },
+    "link_updates_phases_1_2": {
+      "recorded_at": "2027-01-01T20:48:54Z",
+      "scope": "Approved local development and isolated tests only",
+      "evidence_class": "Synthetic, ARM emulation, isolated laptop package database",
+      "packages": {
+        "CloudStick-Link-dev20.15_all.deb": "0e6da6c4e3ea315e4751e98e30bd5271f7fe860f530d29dd6f759b466a1b5a5e",
+        "cloudstick-updater_0.7.1~rc42.16~dev20.8_arm64.deb": "83382b4f18823ded9d600a16616410d9ba63c87fd128459c5e9b0d90ade365e8"
+      },
+      "guide": "release/link-updates/README.md",
+      "preboot_pass": "2027-01-01T20:33:50Z",
+      "upgrade_trial_pass": "2027-01-01T20:46:04Z",
+      "reboot_pass": "2027-01-01T20:48:48Z",
+      "verified_assertions": [
+        "No installer during preview",
+        "Matching verified offer required",
+        "Interrupted trial recovered and refused replay",
+        "Detached test service confirmed the newer release",
+        "Link observation as regular user",
+        "Reboot retained confirmation",
+        "Synthetic USB, website, backup queue, original settings and pairing preserved"
+      ],
+      "limits": "Simulated GitHub metadata, release authority, USB and login. The virtual Pi had no network. No live GitHub update, real Wi-Fi or Tailscale transfer, physical power cut or hardware qualification. The dev23 card still needs the matching updater for this control.",
+      "review_scope": "Independent read-only review of the updater and client found no material issue. A separate UI review found stale dashboard controls after a short update. The correction clears the readings and refreshes services after confirmation. Success and lost-reply tests passed. These were working-tree reviews over the recorded base, before the final correction. No PR, GitHub Actions, CodeRabbit or Pullfrog run for these changes."
+    },
+    "link_updates_spare": {
+      "recorded_at": "2027-01-01T22:04:52Z",
+      "evidence_class": "Offline ARM simulation, isolated laptop preflight and local package checks",
+      "virtual_pi": {
+        "install": "2027-01-01T21:38:39Z",
+        "commission": "2027-01-01T21:45:37Z",
+        "verify": "2027-01-01T21:51:15Z"
+      },
+      "images": {
+        "compressed_sha256": "02e2cd29f16d3ebae157a0fb7d5f42238cc390255811131b4702f3c5b79d2634",
+        "expanded_sha256": "1456f3b68605a454a4e193f9630e2af0eb63d326abaa0333f2f9ee1b4b41b366",
+        "image_bytes": 5821693952,
+        "verified_locally": "2027-01-01T21:56:59Z"
+      },
+      "link_sha256": "0e6da6c4e3ea315e4751e98e30bd5271f7fe860f530d29dd6f759b466a1b5a5e",
+      "hardware_boot": "Unverified",
+      "private_data_exported": false,
+      "installed": {
+        "version": "0.7.1~rc42.16~dev20.15",
+        "verified_at": "2027-01-01T22:00:45Z",
+        "files": 65,
+        "menu": true,
+        "profile_metadata_unchanged": true
+      },
+      "update_check": {
+        "when": "2027-01-01T22:00:34.056862+00:00",
+        "version": "0.7.1~rc42.16~dev20.15",
+        "offer": "0.7.1~rc42.16~dev20.11",
+        "newer": false
+      },
+      "card_readback": {
+        "bytes": 5821693952,
+        "verified_at": "2027-01-01T22:04:42Z",
+        "sha256": "1456f3b68605a454a4e193f9630e2af0eb63d326abaa0333f2f9ee1b4b41b366"
+      },
+      "laptop_complete": true,
+      "card_complete": true
+    },
+    "fresh_link_identity": {
+      "observed_at": "2027-01-01T22:50:09Z",
+      "evidence_class": "Local installed package comparison and owner-confirmed public identity",
+      "observed": "Public ID matched. Identity lookup for the new pairing initially failed before login.",
+      "limits": "Initial pre-login lookup failure resolved by the verified laptop trust addition. Retain earlier identities after a card change."
+    },
+    "link_version_check": {
+      "evidence_class": "Supervised version response and separate public plan digest comparison",
+      "checked_at": "2027-01-01T23:01:51Z",
+      "desktop": "0.7.0~rc42.16~dev23",
+      "helper": "0.7.1~rc42.16~dev23",
+      "result": "unsupported",
+      "plan_checked_at": "2027-01-01T23:02:48Z",
+      "release": "cloudstick-r10",
+      "plan_digest": "sha256:5f0291c2feb7702117e9acd397ed43976870de0a73f152455de5d48b4a63da08",
+      "supported_path": "dev18 to dev19",
+      "limits": "The standard terminal closed before confirming login. Its exact cause remains unknown. A direct password check worked. Fresh pairing still requires a separate SSH trust step. This check did not test installation, rollback or file backups."
+    },
+    "link_login_dev2016": {
+      "package_sha256": "67ba9c878c264f89dc577c3f5e109d35eaa3f7f25a8e3080597f9c910901f58d",
+      "observed_at": "2027-01-01T23:14:12Z",
+      "evidence_class": "Offline ARM QEMU guest with OpenSSH on loopback and a simulated version response",
+      "laptop_terminal_at": "2027-01-01T23:13:39Z",
+      "package_lab_at": "2027-01-01T23:10:51Z",
+      "desktop_integration_at": "2027-01-01T23:14:21Z",
+      "scope": "Compared the exact packaged old and new clients. Isolated desktop package upgrade and rollback preserved the sample pairing. The packaged UI retrieved the result of an interrupted request without resubmission.",
+      "limits": "Password sign-in now comes first when both methods are available. A saved login still uses the laptop password manager. No physical sign-in was tested with dev20.16. A fresh card still needs its own verified identity.",
+      "reviewed_local_files": [
+        "install_session.py",
+        "hub_client.py",
+        "update_center.py",
+        "test_update_center.py"
+      ],
+      "static_checks": "No additional findings across five Python files. Five prior Ruff notices and eleven prior Bandit notices remain.",
+      "harness": "First guest boot stopped before checks. Restoring the lab watchdog mask enabled the second boot. The separate laptop SSH fixture needed a newline after the simulated administrator prompt. The corrected test passed."
+    },
+    "link_2016_laptop": {
+      "installer_sha256": "67ba9c878c264f89dc577c3f5e109d35eaa3f7f25a8e3080597f9c910901f58d",
+      "recovery_sha256": "0e6da6c4e3ea315e4751e98e30bd5271f7fe860f530d29dd6f759b466a1b5a5e",
+      "laptop_package": "0.7.1~rc42.16~dev20.16",
+      "observed_at": "2027-01-01T23:49:58Z",
+      "evidence_class": "Installed laptop files and supervised Check Pi response",
+      "installed_at": "2027-01-01T23:47:59Z",
+      "files": 65,
+      "menu_launch": "isolated desktop",
+      "pairing_preserved": true,
+      "check_time": "2027-01-01T23:49:11Z",
+      "paired_status_observed_at": "2027-01-01T23:48:14Z",
+      "desktop": "0.7.0~rc42.16~dev23",
+      "setup": "0.7.1~rc42.16~dev23",
+      "offer": "none",
+      "method": "Installed Link Check Pi via its standard terminal and paired read-only status",
+      "limits": "Guardian was scheduled, but Link had no recent result. The paired diagnostic summary had no collector reading within 20 minutes and no Guardian result. This does not establish a Guardian failure. No real backup, download or Pi installation was tested.",
+      "diagnostic_time": "2027-01-01T23:49:18Z",
+      "suite": "Installed copy under isolated desktop with synthetic credentials. test_link_app, test_link_upgrade, test_usb_reconnect, test_usb_eject, test_pi_login, test_update_center."
+    },
+    "guardian_reporting": {
+      "installer_sha256": "de08bb883e18e11d5968a824e37e85a3c15b620d22339e8ae84718a5eb9a52e8",
+      "earlier_installer_sha256": "55a99d44a13c44a63469e9799b55e5e52144ebe22c6a6dced6253c1b0bb69d03",
+      "first_check": "2027-01-02T00:11:51Z",
+      "first_link_status_at": "2027-01-02T00:11:50Z",
+      "first_result": "Scheduled, then Checking. Timer settings restored.",
+      "local_checks": "Python first-boot, card layout, event history and virtual profile suites. Temporary fixture roots supplied the existing test environment, core and setup module. One optional native tool control was not selected. No additional Ruff or Bandit findings. Existing low severity subprocess advisories remain.",
+      "evidence_class": "Dated supervised check on paired hardware. Installer tests used synthetic services and an offline systemctl root.",
+      "replacement_terminal_at": "2027-01-02T02:13:03Z",
+      "sign_in_pending_at": "2027-01-02T02:18:49Z",
+      "verified_at": "2027-01-02T05:04:00Z",
+      "link_at": "2027-01-02T05:03:53Z",
+      "startup": "Enabled and active",
+      "link": "Passed",
+      "scheduled_readings": 4,
+      "limits": "Startup registration was verified on disk. A physical reboot, a new installation with this fix and end-to-end backups were outside this check. Link can show Checking while a run is in progress."
+    },
+    "service_recovery_assessment": {
+      "at": "2027-01-02T05:13:34Z",
+      "scope": "Local assessment and isolated prototypes. No application rollout.",
+      "evidence": "docs/SERVICE-RECOVERY.md",
+      "command": "python3 -B -m unittest -v in each module directory with installer/setup on the import path",
+      "groups": [
+        {
+          "modules": "test_wifi_recovery test_radio test_recovery",
+          "passed": 61,
+          "utc": "2027-01-02T05:09:56Z"
+        },
+        {
+          "modules": "test_usb_watch",
+          "passed": 31,
+          "utc": "2027-01-02T05:09:57Z"
+        },
+        {
+          "modules": "test_usb_release test_updater_hooks",
+          "passed": 56,
+          "utc": "2027-01-02T05:09:59Z"
+        },
+        {
+          "modules": "test_event_history",
+          "passed": 16,
+          "utc": "2027-01-02T05:10:14Z"
+        },
+        {
+          "modules": "test_activity test_update_pause",
+          "passed": 12,
+          "utc": "2027-01-02T05:10:15Z"
+        }
+      ],
+      "website": {
+        "utc": "2027-01-02T05:11:30Z",
+        "units": 8,
+        "checks": 17,
+        "fixed_state_comparisons": 256,
+        "simulated_command_count_before": 16,
+        "simulated_command_count_after": 8
+      },
+      "decision_examples": {
+        "utc": "2027-01-02T05:11:53Z",
+        "count": 26,
+        "mode": "advisory only"
+      },
+      "limitations": "Link can show a successful Guardian exit when a check reported a problem. A cached result can remain visible for nearly 20 minutes after collection stops. Both were reproduced with simulated inputs. No website outage was established on the Pi."
+    },
+    "shared_reporting_candidate": {
+      "recorded_at": "2027-01-02T11:40:47Z",
+      "branch": "rtariq2015/cloudstick-wifi-recovery",
+      "base_sha": "0e3c8c75f2155a0dfd2b378922542d499df7e12e",
+      "evidence_class": "Local development, simulated services and isolated ARM64 guest",
+      "evidence": "docs/SERVICE-RECOVERY.md",
+      "scope": "Only local templates, a sandboxed Link dev20.17 package and disposable ARM guests were tested. No live Pi login, change to the installed laptop app, physical media operation or publication.",
+      "groups": [
+        {
+          "scope": "core",
+          "passed": 131,
+          "utc": "2027-01-02T11:37:11Z"
+        },
+        {
+          "scope": "laptop",
+          "passed": 193,
+          "utc": "2027-01-02T11:37:27Z"
+        },
+        {
+          "scope": "reporting",
+          "passed": 11,
+          "utc": "2027-01-02T11:36:43Z"
+        },
+        {
+          "scope": "setup",
+          "passed": 35,
+          "utc": "2027-01-02T11:34:29Z"
+        },
+        {
+          "scope": "packaging",
+          "passed": 10,
+          "utc": "2027-01-02T11:34:34Z"
+        },
+        {
+          "scope": "properties",
+          "passed": 2,
+          "utc": "2027-01-02T11:34:35Z"
+        },
+        {
+          "scope": "wifi",
+          "passed": 24,
+          "utc": "2027-01-02T11:34:34Z"
+        },
+        {
+          "scope": "radio",
+          "passed": 37,
+          "utc": "2027-01-02T11:38:34Z"
+        },
+        {
+          "scope": "usb",
+          "passed": 31,
+          "utc": "2027-01-02T11:38:30Z"
+        },
+        {
+          "scope": "pause",
+          "passed": 12,
+          "utc": "2027-01-02T11:38:32Z"
+        },
+        {
+          "scope": "hooks",
+          "passed": 56,
+          "utc": "2027-01-02T11:38:33Z"
+        }
+      ],
+      "website": {
+        "combinations": 256,
+        "commands_before": 16,
+        "commands_after": 8,
+        "viewports_px": [
+          390,
+          1440
+        ],
+        "browser_utc": "2027-01-02T11:38:02Z"
+      },
+      "virtual_reporting": {
+        "first_utc": "2027-01-02T11:37:58Z",
+        "restart_utc": "2027-01-02T11:40:20Z",
+        "limits": "Simulated setup completion, sensors and clock and Wi-Fi actions. Real offline service manager. Empty-history guard tested on restart. No full new image installation."
+      },
+      "kits": [
+        {
+          "version": "dev22",
+          "original_checksums_matched": 6,
+          "utc": "2027-01-02T11:37:29Z"
+        },
+        {
+          "version": "dev22.1",
+          "original_checksums_matched": 6,
+          "utc": "2027-01-02T11:37:21Z"
+        },
+        {
+          "version": "dev23",
+          "original_checksums_matched": 6,
+          "utc": "2027-01-02T11:37:13Z"
+        }
+      ],
+      "prototype_benchmarks_utc": "2027-01-02T11:30:28Z",
+      "review": "The independent read-only review found three cases involving public sharing, older Link versions and SSH aliases. The reviewer accepted the source corrections. The review covered local changes over this base, not a published commit. No new CodeRabbit or Pullfrog run."
+    },
+    "dev24_offline_kit": {
+      "evidence_class": "Offline development packages and disposable ARM64 guests with synthetic accounts, USB, clock and release transport. Temporary laptop package roots.",
+      "report": "docs/SERVICE-RECOVERY.md",
+      "test_groups": [
+        {
+          "scope": "packaging",
+          "passed": 12,
+          "utc": "2027-01-02T11:55:19Z"
+        },
+        {
+          "scope": "reporting",
+          "passed": 11,
+          "utc": "2027-01-02T11:55:20Z"
+        },
+        {
+          "scope": "setup",
+          "passed": 35,
+          "utc": "2027-01-02T11:55:23Z"
+        },
+        {
+          "scope": "hooks",
+          "passed": 56,
+          "utc": "2027-01-02T11:55:25Z"
+        },
+        {
+          "scope": "core",
+          "passed": 131,
+          "utc": "2027-01-02T11:55:34Z"
+        },
+        {
+          "scope": "wifi",
+          "passed": 24,
+          "utc": "2027-01-02T11:55:44Z"
+        },
+        {
+          "scope": "radio",
+          "passed": 37,
+          "utc": "2027-01-02T11:55:45Z"
+        },
+        {
+          "scope": "usb",
+          "passed": 31,
+          "utc": "2027-01-02T11:55:46Z"
+        },
+        {
+          "scope": "pause",
+          "passed": 12,
+          "utc": "2027-01-02T11:55:49Z"
+        },
+        {
+          "scope": "ui",
+          "passed": 193,
+          "utc": "2027-01-02T11:54:26Z"
+        },
+        {
+          "scope": "properties",
+          "passed": 2,
+          "utc": "2027-01-02T11:55:50Z"
+        },
+        {
+          "scope": "updater",
+          "passed": 142,
+          "utc": "2027-01-02T11:59:42Z"
+        },
+        {
+          "scope": "verification",
+          "passed": 10,
+          "utc": "2027-01-02T12:00:43Z"
+        },
+        {
+          "scope": "matrix",
+          "passed": 24,
+          "utc": "2027-01-02T11:57:28Z"
+        }
+      ],
+      "laptop_fresh_utc": "2027-01-02T11:50:58Z",
+      "laptop_restore_utc": "2027-01-02T11:51:02Z",
+      "browser_utc": "2027-01-02T11:55:55Z",
+      "inventory_utc": "2027-01-02T12:08:18Z",
+      "fresh_utc": "2027-01-02T12:14:02Z",
+      "previous_utc": "2027-01-02T12:11:00Z",
+      "upgrade_utc": "2027-01-02T12:27:58Z",
+      "update_ended_utc": "2027-01-02T12:25:10Z",
+      "post_ended_utc": "2027-01-02T12:27:58Z",
+      "verify_ended_utc": "2027-01-02T12:14:02Z",
+      "commission_ended_utc": "2027-01-02T12:06:10Z",
+      "kit_manifest_sha256": "4b0b3adb3fb64e6d8c945775ab7d31c95968b9d69cf24728b802260dd62b9b36",
+      "limitations": "No hardware testing, public signatures, provider access, live cloud transfer or confirmed-version downgrade. Simulation dates describe the lab only."
     }
   },
   "operational_health": {

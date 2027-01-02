@@ -22,7 +22,7 @@ _LOCAL_GUIDE = False
 
 def desktop_guide(action):
     global _LOCAL_GUIDE
-    if action not in ("guide-private", "guide-filen", "guide-website"):
+    if action not in ("guide-private", "guide-filen", "guide-website", "guide-name"):
         raise AccountSetupBlocked("Unknown desktop action")
     from filen_activate import require_local_desktop
     require_local_desktop()
@@ -30,12 +30,16 @@ def desktop_guide(action):
     try:
         if action == "guide-filen":
             guided_filen()
-        elif action == "guide-website":
+        elif action in ("guide-website", "guide-name"):
             # Private login and public access always have separate consent.
             from tailscale_activate import read_status
             if read_status().get("BackendState") == "NeedsLogin":
                 guided_private()
-            guided_website()
+            if action == "guide-name":
+                from website_name import change
+                change()
+            else:
+                guided_website()
         else:
             guided_private()
     finally:
@@ -247,6 +251,9 @@ def verify_remote_access(public=False, *, expected_origin=None):
                            env=ts.ENVIRONMENT, capture_output=True, check=True, timeout=15)
     ts.verify_funnel_route(origin, json.loads(route.stdout))
     ts.verify_protected_website(origin)
+    if _LOCAL_GUIDE:
+        from website_name import remember
+        remember(origin)
     emit_event('website-verified', origin)
 
 
@@ -269,6 +276,8 @@ def guided_private():
 def guided_website():
     import tailscale_activate as ts
     require_context()
+    from website_name import check_pending
+    check_pending()
     # Never republish or remove an existing route when the user reopens setup.
     try:
         ts.require_empty_routes()

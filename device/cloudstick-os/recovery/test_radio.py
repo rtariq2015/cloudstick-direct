@@ -306,15 +306,42 @@ class Radio(unittest.TestCase):
             ):
                 self.assertFalse(radio.services_guarded())
 
-    def test_shutdown_fence_survives_request_error(self):
+    def test_shutdown_fence_survives_uncertain_request(self):
+        for error in (OSError(), radio.subprocess.TimeoutExpired("fixture", 7)):
+            flag = self.root / type(error).__name__
+            with (patch.object(radio, "SHUTDOWN", flag),
+                  patch.object(radio, "boot_id", return_value="test"),
+                  patch.object(radio.subprocess, "Popen") as launch,
+                  self.assertRaises(type(error))):
+                launch.return_value.wait.side_effect = error
+                radio.reboot()
+            self.assertTrue(flag.exists())
+            launch.assert_called_once()
+
+    def test_only_definite_non_launch_releases_own_marker(self):
         flag = self.root / "shutdown"
-        with (
-            patch.object(radio, "SHUTDOWN", flag),
-            patch.object(radio, "command", side_effect=OSError),
-            self.assertRaises(OSError),
-        ):
-            radio.reboot()
-        self.assertTrue(flag.exists())
+        with (patch.object(radio, "SHUTDOWN", flag),
+              patch.object(radio, "boot_id", return_value="test"),
+              patch.object(radio.subprocess, "Popen", side_effect=OSError) as launch):
+            with self.assertRaises(radio.NotSubmitted):
+                radio.reboot()
+            self.assertFalse(flag.exists())
+            flag.write_bytes(b'other request')
+            with self.assertRaises(FileExistsError):
+                radio.reboot()
+            self.assertEqual(flag.read_bytes(), b'other request')
+            launch.assert_called_once()
+            flag.unlink()
+
+            def replace(*args, **kwargs):
+                flag.unlink()
+                flag.write_bytes(b'replaced')
+                raise OSError
+
+            launch.side_effect = replace
+            with self.assertRaises(OSError):
+                radio.reboot()
+            self.assertEqual(flag.read_bytes(), b'replaced')
 
     def test_effective_condition(self):
         args = radio.CONDITION.split()

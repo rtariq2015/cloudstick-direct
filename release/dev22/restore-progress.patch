@@ -1,0 +1,137 @@
+--- a/device/cloudstick-os/firstboot/setup_ui.py
++++ b/device/cloudstick-os/firstboot/setup_ui.py
+@@ -11,7 +11,6 @@
+ import accounts
+ import dashboard
+ import desktop_wifi
+-import event_history
+ import sd_network
+ import setup_progress
+ import wizard
+@@ -98,10 +97,6 @@
+     return data
+
+
+-STEP_TASKS = ('Install software', 'Set up storage and backup', 'Start USB monitoring')
+-STALE_SECONDS = 30
+-
+-
+ class Setup:
+     def __init__(self, card):
+         self.card = card
+@@ -116,7 +111,7 @@
+         self.page = self.stage = None
+         self.poll_pending = False
+         self.view_number = self.ready_ticks = 0
+-        self.step_started = self.progress_bar = self.step_clock = None
++        self.step_started = self.progress_bar = None
+         self.prepared = False
+         self.auto_restart = False
+         self.drive = (16, 'CloudStick')
+@@ -183,10 +178,7 @@
+
+     def clear(self):
+         self.view_number += 1
+-        if self.step_clock is not None:
+-            GLib.source_remove(self.step_clock)
+-            self.step_clock = None
+-        self.progress_bar = self.current_line = self.step_note = None
++        self.progress_bar = None
+         if self.website_clock is not None:
+             GLib.source_remove(self.website_clock)
+             self.website_clock = None
+@@ -413,24 +405,15 @@
+             done = steps.index(stage)
+             bar.set_fraction(done / len(steps))
+             bar.set_show_text(True)
+-            self.body.pack_start(bar, False, False, 0)
+-            for index, task in enumerate(STEP_TASKS):
+-                if index == done:
+-                    self.current_line = text(self.body, '')
+-                else:
+-                    text(self.body, ('✓  Done' if index < done else '○  Next') + '    ' + task)
+-            self.step_note = text(self.body, '')
+-            self.step_reading = stage
+-            self.step_seen = time.monotonic()
+             self.step_status()
+-            # Only the elapsed display ticks each second. The worker still polls every three.
+-            self.step_clock = GLib.timeout_add_seconds(1, self.step_status)
++            self.body.pack_start(bar, False, False, 0)
++            for index, task in enumerate(('Install software', 'Set up storage and backup', 'Start USB monitoring')):
++                text(self.body, ('✓  Done' if index < done else '●  Working' if index == done else '○  Next')
++                     + '    ' + task)
++            text(self.body, 'The bar moves when a step finishes. Keep this window open to see the next step.')
+         self.tile('Guest Wi-Fi', 'Only needed for a network sign-in page.', 'Sign in', self.guest)
+         self.message('Leave power connected and USB data unplugged.')
+-        if self.progress_bar is not None or stage == 'waiting-packages':
+-            self.show(back=self.close, back_title='Home')
+-        else:
+-            self.show('Check again', self.draw, self.close, 'Home')
++        self.show('Check again', self.draw, self.close, 'Home')
+
+     def countdown(self, remaining):
+         def cancel():
+@@ -479,47 +462,16 @@
+         GLib.timeout_add(200, check)
+
+     def step_status(self):
+-        if self.progress_bar is None:
+-            return False
+-        now = time.monotonic()
+-        elapsed = int(now - self.step_started)
+-        steps = setup_progress.INSTALL_STEPS
+-        index = steps.index(self.stage)
+-        self.progress_bar.set_text(
+-            f'Step {index + 1} of {len(steps)}  ·  Elapsed  {elapsed // 60}:{elapsed % 60:02d}')
+-        stale = now - self.step_seen >= STALE_SECONDS
+-        if stale:
+-            note = 'No recent update. Setup may have stopped. Keep the power on while we check automatically.'
+-        elif self.step_reading == 'check':
+-            note = 'Waiting for a progress update. We’ll check again automatically.'
+-        elif self.step_reading == 'waiting-packages':
+-            note = setup_progress.MESSAGES['waiting-packages']
+-        else:
+-            note = 'This can take several minutes. The bar advances automatically when each step finishes.'
+-        if self.step_note.get_text() != note:
+-            working = not stale and self.step_reading == self.stage
+-            self.current_line.set_text(('●  Working' if working else '○  Last seen') + '    ' + STEP_TASKS[index])
+-            self.step_note.set_name('alert' if stale else 'sub')
+-            self.step_note.set_text(note)
+-        return True
+-
+-    def display_status(self, observed):
+-        # Keep only the visible step during gaps. Never infer completion or delay a reported error.
+-        if self.progress_bar is not None:
+-            if observed != self.step_reading:
+-                self.pool.submit(event_history.record, {'setup': observed})
+-            if observed in (self.stage, 'check', 'waiting-packages'):
+-                self.step_reading = observed
+-                if observed != 'check':
+-                    self.step_seen = time.monotonic()
+-                self.step_status()
+-                return
+-        if observed != self.stage:
+-            self.draw(stage=observed)
++        if self.progress_bar is not None and self.step_started is not None:
++            elapsed = int(time.monotonic() - self.step_started)
++            steps = setup_progress.INSTALL_STEPS
++            number = steps.index(self.stage) + 1
++            self.progress_bar.set_text(f'Step {number} of {len(steps)}  ·  Time on this step  {elapsed // 60}:{elapsed % 60:02d}')
+
+     def refresh(self):
+         if self.closed:
+             return False
++        self.step_status()
+         if self.busy or self.stage == 'new' or self.poll_pending:
+             return True
+         if self.stage == 'ready':
+@@ -537,7 +489,8 @@
+             self.poll_pending = False
+             if not self.busy and self.view_number == view:
+                 observed = 'check' if job.exception() else job.result()
+-                self.display_status(observed)
++                if observed != self.stage:
++                    self.draw(stage=observed)
+             return False
+
+         job.add_done_callback(lambda _: GLib.idle_add(display))

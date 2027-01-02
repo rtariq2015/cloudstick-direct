@@ -2,6 +2,7 @@
 import os
 import pwd
 import threading
+from functools import lru_cache
 
 import dashboard
 import gi
@@ -28,6 +29,11 @@ label, button, entry {font:15px Inter, 'DejaVu Sans', sans-serif;color:#0b3342;}
 #card {background:white;border-radius:15px;padding:13px 15px;}
 #fingerprint {font: bold 16px monospace;color:#066b63;}
 #value {font-size:18px;font-weight:bold;}
+#value.good {color:#05665c;}
+#value.attention {color:#964212;}
+#group {font-size:13px;font-weight:bold;color:#335960;letter-spacing:1px;}
+#system {background:transparent;border:1px solid #b3cfca;}
+#system:hover {background:#d7ebe8;}
 button {background:#d7ebe8;padding:6px 15px;border:0;min-height:30px;
 border-radius:12px;box-shadow:none;text-shadow:none;}
 button:hover {background:#c0e0da;}
@@ -61,20 +67,25 @@ def label(parent, text='', style='', grow=False):
     return item
 
 
+@lru_cache(maxsize=4)
+def artwork(filename, width, height):
+    return GdkPixbuf.Pixbuf.new_from_file_at_scale(str(HERE / filename), width, height, True)
+
+
 def art(filename, width, height):
-    pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(HERE / filename), width, height, True)
-    return Gtk.Image.new_from_pixbuf(pix)
+    return Gtk.Image.new_from_pixbuf(artwork(filename, width, height))
 
 
 class Home:
     def __init__(self, device, finished):
         provider = Gtk.CssProvider()
-        large = Gdk.Display.get_default().get_monitor(0).get_workarea().height >= 900
+        screen = Gdk.Display.get_default().get_monitor(0).get_workarea()
+        large = screen.height >= 900 and screen.width >= 1400
         provider.load_from_data(CSS + (b'''
-        #heading {font-size:52px;}
-        #eyebrow, #hint {font-size:21px;}
+        #heading {font-size:40px;}
+        #eyebrow, #hint {font-size:18px;}
         #small {font-size:17px;}
-        #copy {padding:36px 44px;}
+        #copy {padding:20px 30px;}
         button {font-size:18px;min-height:38px;}
         ''' if large else b''))
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider, 600)
@@ -115,9 +126,11 @@ class Home:
         hero.add_overlay(copy)
         self.name = label(copy, '', 'eyebrow')
         self.heading = label(copy, '', 'heading')
+        self.heading.set_max_width_chars(30)
+        self.heading.set_line_wrap(True)
         self.hint = label(copy, '', 'hint')
         self.hint.set_line_wrap(True)
-        self.hint.set_max_width_chars(54)
+        self.hint.set_max_width_chars(48)
         self.hint.set_xalign(0)
         copy.set_halign(Gtk.Align.START)
         self.tally = label(copy, '', 'eyebrow')
@@ -137,15 +150,27 @@ class Home:
         self.button(actions, 'Storage', lambda: self.show(self.storage), grow=True)
         self.details_button = self.button(actions, 'Backup details', lambda: self.show(self.details), True, True)
         self.setup = self.button(actions, 'Accounts', lambda: self.open('setup'), grow=True)
+        self.website_bar = box(self.main, horizontal=True)
+        self.website_bar.set_no_show_all(True)
+        label(self.website_bar, 'Last verified website', 'small')
+        self.website_url = label(self.website_bar, '', 'small', True)
+        self.website_url.set_selectable(True)
+        self.website_url.set_width_chars(8)
+        self.copy_site = self.button(self.website_bar, 'Copy link', self.copy_website)
+        self.open_site = Gtk.LinkButton.new_with_label('about:blank', 'Open')
+        self.website_bar.pack_start(self.open_site, False, False, 0)
+        for child in self.website_bar.get_children():
+            child.show()
         self.main.add(Gtk.Separator())
         foot = box(self.main, horizontal=True)
         self.space = label(foot, '', 'small', True)
+        self.guardian = label(foot, '', 'small', True)
         self.tail = label(foot, '', 'small')
         self.details = self.page('Backup details')
         panel = box(self.details, 'card', grow=True)
         for title, key in [('Activity', 'activity'), ('Verified versions to date', 'versions'),
                            ('Filen service', 'filen_service'), ('USB backup source', 'drive'),
-                           ('USB recovery monitor', 'watcher'), ('Health checks', 'guardian'),
+                           ('USB recovery monitor', 'watcher'), ('Guardian checks', 'guardian'),
                            ('Local website', 'website')]:
             self.fields['detail_' + key] = self.line(panel, title)
         label(self.details, 'Allow 5 quiet minutes after edits. Verified versions include history.', 'small')
@@ -183,13 +208,13 @@ class Home:
         self.settings = self.page('Settings')
         panel = box(self.settings, 'card', gap=7)
         line = box(panel, horizontal=True)
-        label(line, 'Display name')
+        label(line, 'Device name')
         self.entry = Gtk.Entry(max_length=30)
         line.pack_start(self.entry, True, True, 0)
         self.save = self.button(line, 'Save', self.rename, True)
         self.notice = label(panel, '', 'small')
         line = box(panel, horizontal=True)
-        label(line, 'CloudStick OS  ·  Preview 42', 'small', True)
+        label(line, 'Find the Pi address and SSH settings', 'small', True)
         self.button(line, 'Connection details', lambda: self.show(self.connection), True)
         self.connection = self.page('Connection details', 'Back to Settings', lambda: self.show(self.settings))
         info = box(self.connection, 'card', gap=8)
@@ -210,13 +235,23 @@ class Home:
         self.ssh_busy = False
         self.ssh_button = self.button(row, 'Checking SSH…', self.toggle_ssh, True, grow=True)
         self.button(row, 'Refresh now', lambda: self.open('refresh'))
-        row = box(self.settings, horizontal=True)
-        self.button(row, 'Wi-Fi and guest access', lambda: self.show(self.network), grow=True)
+        groups = box(self.settings, horizontal=True, gap=12)
+        groups.set_homogeneous(True)
+        network = box(groups, 'card', gap=6, grow=True)
+        label(network, 'CONNECTIONS', 'group')
+        row = box(groups, 'card', gap=6, grow=True)
+        label(row, 'STORAGE & SOFTWARE', 'group')
+        self.button(network, 'Wi-Fi and guest access', lambda: self.show(self.network), grow=True)
         self.button(row, 'Storage calculator', lambda: self.show(self.storage), grow=True)
-        self.button(row, 'Remote help', lambda: self.open('direct'), grow=True)
+        help_button = self.button(network, 'Remote help', lambda: self.open('direct'), grow=True)
+        help_button.set_label('Pair a laptop or review access')
         import updates_ui
-        self.button(self.settings, 'Control Centre  ·  Language, region and keyboard', lambda: self.open('system'))
-        self.button(self.settings, 'Return to Raspberry Pi desktop', self.window.destroy)
+        system = box(self.settings, horizontal=True)
+        system.set_homogeneous(True)
+        self.button(system, 'Language, region and keyboard', lambda: self.open('system'),
+                    grow=True).set_name('system')
+        self.button(system, 'Return to Raspberry Pi desktop', self.window.destroy,
+                    grow=True).set_name('system')
         self.update_name(device, finished)
         self.updates = updates_ui.Controls(self, row)
         self.values({})
@@ -317,7 +352,14 @@ class Home:
                 self.explain.set_text(note)
                 break
 
+    def copy_website(self):
+        url = self.website_url.get_text()
+        if url and url == self.open_site.get_uri():
+            Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(url, -1)
+            self.copy_site.set_label('Copied')
+
     def values(self, data):
+        unavailable = data == ('Unavailable',) * 3
         if not isinstance(data, dict):
             data = {}
         self.reading = data
@@ -326,25 +368,48 @@ class Home:
         self.ssh_button.set_label({True: 'Turn SSH on', False: 'Turn SSH off', None: 'SSH unavailable'}[action])
         self.snapshot = data.get('capacity')
         self.calculate()
-        self.wifi_guardian.set_text(data.get('guardian', 'Checking…'))
+        schedule = data.get('guardian', 'Checking…')
+        if schedule == 'Running':
+            schedule = 'Scheduled'
+        self.wifi_guardian.set_text(schedule)
+        outcome = data.get('guardian_result') if schedule == 'Scheduled' else None
+        self.guardian.set_text('Guardian  ·  ' + (outcome or schedule))
         self.advice.set_text(recovery_tools.guidance(data.get('wifi'), data.get('internet')))
         title, hint = dashboard.headline(data, self.finished)
-        self.heading.set_text(title)
-        self.hint.set_text(hint)
+        self.heading.set_text('Status unavailable' if unavailable else title)
+        self.hint.set_text('Home will check again automatically.' if unavailable else hint)
         for key, field in self.fields.items():
-            field.set_text(data.get(key.removeprefix('detail_'), 'Checking…'))
+            value = data.get(key.removeprefix('detail_'), 'Checking…')
+            field.set_text((outcome or schedule) if key == 'detail_guardian' else value)
+            if key in ('wifi', 'drive', 'filen_service'):
+                style = field.get_style_context()
+                for name, states in (('good', ('Connected', 'Read-only', 'Running')),
+                                     ('attention', ('Disconnected', 'Check drive', 'Failed', 'Stopped'))):
+                    if value in states:
+                        style.add_class(name)
+                    else:
+                        style.remove_class(name)
         stage = data.get('setup')
         ready = self.finished and stage == 'ready'
         self.rail.set_visible(bool(data) and not ready)
         current = 0 if not self.finished else 1 if stage == 'new' else 2
         for index, item in enumerate(self.steps):
             item.set_name('current' if index == current else 'rail')
+        url = data.get('public_address', '') if ready else ''
+        if not isinstance(url, str) or not dashboard.setup_progress.SITE_URL.fullmatch(url):
+            url = ''
+        if url != self.website_url.get_text():
+            self.copy_site.set_label('Copy link')
+            self.website_url.set_text(url)
+            self.website_url.set_tooltip_text(url)
+            self.open_site.set_uri(url or 'about:blank')
+        self.website_bar.set_visible(bool(url))
         self.setup.set_label('Accounts' if ready else 'Open setup')
         self.setup.set_name('secondary' if ready else 'primary')
         self.details_button.set_name('primary' if ready else 'secondary')
         self.tally.set_text(self.summary(data))
         self.space.set_text('USB storage  ·  ' + data.get('space', 'Checking…'))
-        self.tail.set_text('Tailscale service  ·  ' + data.get('tailscale_service', 'Checking…'))
+        self.tail.set_text('Tailscale  ·  ' + data.get('tailscale_service', 'Checking…'))
 
     def summary(self, data):
         count = data.get('versions', 'Unknown')

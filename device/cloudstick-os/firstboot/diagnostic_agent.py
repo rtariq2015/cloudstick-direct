@@ -13,28 +13,20 @@ import dashboard
 import event_history as events
 
 
-def guardian():
-    try:
-        cmd = ['/usr/bin/systemctl', 'show', 'cloudstick-guardian.service',
-               '-p', 'Result,ActiveState,ExecMainStatus,ExecMainExitTimestampMonotonic']
-        reply = subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=4)
-        fields = dict(line.split('=', 1) for line in reply.stdout.splitlines())
-        if fields['ActiveState'] == 'activating':
-            return 'Checking'
-        if int(fields['ExecMainExitTimestampMonotonic']) <= 0:
-            return 'No completed run'
-        return 'Passed' if fields['Result'] == 'success' and fields['ExecMainStatus'] == '0' else 'Failed'
-    except (OSError, KeyError, ValueError, subprocess.SubprocessError):
-        return 'Unknown'
+def guardian(result):
+    # Keep the history vocabulary readable by older releases after rollback.
+    if result in dashboard.readings.WARNINGS.values():
+        return 'Failed'
+    return result if result in ('Passed', 'Failed', 'Checking', 'No completed run') else 'Unknown'
 
 
 def collect():
     try:
-        data = dashboard.measure()
+        data = dashboard.measure(connection_info=False)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         data = {}
     observed = events.filtered(data)
-    observed.update(guardian_run=guardian(), collector='Checked' if data else 'Unavailable')
+    observed.update(guardian_run=guardian(data.get('guardian_result')), collector='Checked' if data else 'Unavailable')
     return events.record(observed)
 
 

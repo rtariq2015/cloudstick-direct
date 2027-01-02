@@ -1,0 +1,91 @@
+--- guardian.py
++++ guardian.py
+@@ -28,2 +28,7 @@
+ 
++# One compact result in the existing atomic probe, without account or network details.
++checks = {key: "unknown" for key in
++          ("website", "protection", "clock", "wifi", "filen", "tailscale", "public")}
++
++
+ def check_auth(run, report):
+@@ -40,4 +45,6 @@
+     elif protected != "401":
++        checks["protection"] = "warn"
+         report("PUBLIC_AUTH_WARNING: Expected HTTP 401")
+     else:
++        checks["protection"] = "ok"
+         report("PUBLIC_AUTH_OK: Authentication required")
+@@ -69,2 +76,6 @@
+             message = "changing or unknown"
++        if message == "running":
++            checks[label.lower()] = "ok"
++        elif active == "failed":
++            checks[label.lower()] = "warn"
+         count = fields.get("NRestarts", "")
+@@ -82,4 +93,6 @@
+     elif rc == 0 and code == "503":
++        checks["website"] = "unknown"
+         report("Local website responding: storage or page temporarily unavailable")
+     else:
++        checks["website"] = "warn"
+         report("Local CloudStick website unavailable")
+@@ -100,3 +113,8 @@
+     if rc:
++        checks["wifi"] = "warn"
+         report("Wi-Fi controller unavailable")
++    elif output == "KEEP_CURRENT_CONNECTION: internet working" or output.endswith("WIFI_FAILOVER_PASS"):
++        checks["wifi"] = "ok"
++    elif output.startswith(("WIFI_DISCONNECTED:", "STOP:")) or "ROLLBACK_FAILED:" in output:
++        checks["wifi"] = "warn"
+ 
+@@ -110,2 +128,3 @@
+     if rc == 0 and clock == "yes":
++        checks["clock"] = "ok"
+         report("Clock: NTP synchronized")
+@@ -127,4 +146,6 @@
+             ):
++                checks["clock"] = "ok"
+                 report("Clock: HTTPS verified")
+             else:
++                checks["clock"] = "warn"
+                 report("Clock: verification unavailable or stale")
+@@ -140,2 +161,5 @@
+ 
++    unit_state = checks["tailscale"]
++    if unit_state == "ok":
++        checks["tailscale"] = "unknown"
+     if rc or service != "active":
+@@ -156,4 +180,6 @@
+         if state == "Running" and online is True:
++            checks["tailscale"] = unit_state
+             report("TAILSCALE_READY: Agent online")
+         else:
++            checks["tailscale"] = "warn"
+             report("TAILSCALE_WARNING: " + str(state))
+@@ -162,2 +188,15 @@
+         report("TAILSCALE_UNKNOWN: Status unreadable")
++
++    if PUBLIC == ("https://" + "cloudstick.invalid"):
++        # No saved public address does not establish that sharing is off.
++        rc, config = run("tailscale", "funnel", "status", "--json")
++        try:
++            if not rc and json.loads(config) in (None, {}):
++                checks["public"] = "off"
++                report("FUNNEL_NOT_CONFIGURED")
++                return
++        except (ValueError, TypeError, RecursionError):
++            pass
++        report("FUNNEL_UNKNOWN: No verified public address")
++        return
+ 
+@@ -168,2 +207,3 @@
+     elif PUBLIC in config and "Funnel on" in config:
++        checks["public"] = "ok"
+         report("FUNNEL_CONFIGURED: Public reachability not tested")
+@@ -191,3 +231,6 @@
+         ok = rc == 0 and code == "401"
++    if not skipped and not ok:
++        checks["public"] = "warn"
+     result = {
++        "checks": checks,
+         "skipped": skipped,

@@ -1,0 +1,24 @@
+--- a/device/cloudstick-os/firstboot/build_desktop.py
++++ b/device/cloudstick-os/firstboot/build_desktop.py
+@@ -64,3 +64,3 @@
+                 raise ValueError("Unexpected card helper")
+-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev22" if recovery else "~rc42.16~dev19")
++            control = control.replace("~rc42.16~dev4", "~rc42.16~dev22.1" if recovery else "~rc42.16~dev19")
+         if image:
+--- a/device/cloudstick-os/image/recovery_overlay.py
++++ b/device/cloudstick-os/image/recovery_overlay.py
+@@ -9,3 +9,3 @@
+ HERE = Path(__file__).resolve().parent
+-DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev22_arm64.deb'
++DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev22.1_arm64.deb'
+ UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.7.1_arm64.deb'
+@@ -13,3 +13,3 @@
+ PACKAGES = {
+-    DESKTOP: '50c93e8f6f090c08b6242bcc69fffae33038ac1c46b460fb712b16e507eaa335',
++    DESKTOP: '004cce6b1b03e8e2aa4939ccf763be94fbb3672e6e577a2e344ecb51a6d41a01',
+     UPDATER: 'd17de94063d8228baee2829bd8e691d0fba2a562493999c2dc4a15de572fd5ca',
+@@ -24,3 +24,3 @@
+         raise ValueError('Recheck the offline installation steps')
+-    script = script.replace('~dev19', '~dev22').replace('~dev20.6', '~dev20.7.1')
++    script = script.replace('~dev19', '~dev22.1').replace('~dev20.6', '~dev20.7.1')
+     # Only a fresh image carrying the verified recovery package gets these

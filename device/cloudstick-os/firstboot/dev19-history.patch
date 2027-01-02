@@ -1,0 +1,36 @@
+--- event_history.py
++++ event_history.py
+@@ -92,2 +92 @@
+-                index = next(i for i in range(len(rows) - 1, -1, -1) if rows[i][1] == 'collector')
+-                last = rows[index][0]
++                last = next(t for t, k, _ in reversed(rows) if k == 'collector')
+@@ -95,6 +93,0 @@
+-                    # Keep the first sample of every transition. Only the
+-                    # second, renewable sample of the same state can be replaced.
+-                    prior = next((rows[i][2] for i in range(index - 1, -1, -1)
+-                                  if rows[i][1] == 'collector'), None)
+-                    if prior == values['collector']:
+-                        rows.pop(index)
+@@ -183,9 +175,0 @@
+-def recovery():
+-    try:
+-        import wifi_events
+-    except ImportError:
+-        return {}
+-    return {'wifi_recovery': wifi_events.recent(),
+-            'restart_pi': wifi_events.restart_capability()}
+-
+-
+@@ -200,8 +184,2 @@
+-    latest = {}
+-    last = None
+-    for t, key, value in rows:
+-        if key == 'collector':
+-            last = t
+-            if latest.get(key, {}).get('state') == value:
+-                continue
+-        latest[key] = {'changed_at': t, 'state': value}
++    latest = {key: {'changed_at': t, 'state': value} for t, key, value in rows}
++    last = latest.get('collector', {}).get('changed_at')
+@@ -216 +193,0 @@
+-            **recovery(),

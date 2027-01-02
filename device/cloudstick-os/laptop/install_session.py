@@ -40,8 +40,14 @@ def environment():
 def connection(control, ip, alias, *, saved_hosts=None):
     if not re.fullmatch('cloudstick-[a-f0-9]{64}', alias):
         raise ValueError
-    auth = (['-oPreferredAuthentications=password', '-oPubkeyAuthentication=no',
-             '-oKbdInteractiveAuthentication=no', '-oIdentityAgent=none', '-oIdentityFile=none'] if saved_hosts else ['-oPreferredAuthentications=publickey,password'])
+    if saved_hosts is not None:
+        auth = ['-oPreferredAuthentications=password', '-oPubkeyAuthentication=no',
+                '-oKbdInteractiveAuthentication=no', '-oIdentityAgent=none', '-oIdentityFile=none']
+    else:
+        # Ask before offering keys. A crowded agent can otherwise use up the
+        # Pi's sign-in limit before the user gets a password prompt. Key-only
+        # servers can still use the same local and agent identities as before.
+        auth = ['-oPreferredAuthentications=password,publickey']
     return SSH + auth + ['-M', '-N', '-S', control, '-oConnectTimeout=12',
                   '-oGlobalKnownHostsFile=/dev/null', '-oUserKnownHostsFile=' + str(saved_hosts or HOSTS),
                   '-oHostKeyAlias=' + alias, '-oHostKeyAlgorithms=ssh-ed25519',

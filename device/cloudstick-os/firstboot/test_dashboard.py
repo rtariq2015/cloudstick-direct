@@ -126,9 +126,22 @@ class Dashboard(unittest.TestCase):
                                   ('wifi', 'Disconnected', 'Wi-Fi disconnected')]:
             self.assertEqual(app.headline(dict(data, **{key:value}), True)[0], title)
 
+    def test_background_reading_omits_unused_connection_probes(self):
+        for fn in ('ssh_enabled', 'connection_details', 'remote_address'):
+            self.enterContext(patch.object(app, fn, side_effect=AssertionError))
+        self.enterContext(patch.object(app.cloudstick_status, 'boot_id', return_value='a'))
+        self.enterContext(patch.object(app.readings, 'service_status', return_value={'ssh.service': 'inactive'}))
+        self.enterContext(patch.object(app.readings, 'readonly_mount', return_value=None))
+        self.enterContext(patch.object(app, 'installation', return_value='ready'))
+        self.enterContext(patch.object(app.desktop_wifi, 'read_nm', return_value='wifi:disconnected'))
+        with patch.object(app.subprocess, 'run', return_value=Mock(stdout='inactive')):
+            result = app.measure(connection_info=False)
+        self.assertEqual(result['ssh'], 'Stopped')
+        self.assertFalse(set(result) & {'address', 'fingerprint', 'remote', 'ssh_startup'})
+
     def test_cached_status_and_boot_change(self):
         with patch.object(app.cloudstick_status, 'boot_id', side_effect=['a','a','a','b']), \
-                patch.object(app.readings, 'service_status', return_value={'tailscaled.service':'active'}), \
+                patch.object(app.readings, 'service_status', return_value={'tailscaled.service':'active', 'ssh.service':'inactive'}), \
                 patch.object(app.readings, 'readonly_mount', return_value=None), \
                 patch.object(app, 'storage') as space, patch.object(app, 'installation', return_value='ready'), \
                 patch.object(app.subprocess, 'run', return_value=Mock(stdout='inactive')), \

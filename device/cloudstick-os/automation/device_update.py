@@ -214,9 +214,9 @@ def phase(unit):
     return system('show', unit, '-p', 'ActiveState', '--value')
 
 
-def connected_release(running, private):
-    """Connected updates require explicit private delivery and a worker capture."""
-    need(private and running and active(FILEN) and active(GADGET) and active(WATCHER))
+def connected_release(running, supervised):
+    """Only user-confirmed jobs may attempt the ejected-drive handshake."""
+    need(supervised and running and active(FILEN) and active(GADGET) and active(WATCHER))
     unit = usb_release.ejected()
     with usb_release.capture(unit, preliminary=True) as ticket:
         return unit, ticket
@@ -287,11 +287,11 @@ def pause_worker(released=None, locks=None):
             SOCK.unlink(missing_ok=True)
 
 
-def quiesce(state, released=None):
+def quiesce(state, released=None, *, supervised=False):
     gates()
     with ExitStack() as locks:
         if released is not None:
-            need(state.get('private_delivery') and state['filen'] and state['gadget']
+            need((supervised or state.get('private_delivery')) and state['filen'] and state['gadget']
                  and WATCHER in state['running'])
         if state['filen']:
             pause_worker(released, locks)
@@ -796,7 +796,7 @@ def check_origin(state):
         baseline['account_runtime_version'] = data['account_runtime_version']
         need(data == baseline)
         receipt = base
-    if data['core_sha256'] == site.CORE_HASH:
+    if data['core_sha256'] in site.FRESH_ORIGINS:
         need(state['source_update'] is None)
         return None
     need(data['core_sha256'] == companions.CORE)
@@ -842,7 +842,7 @@ def retain_basis(state, core, previous, receipt):
             verify_packages(source, previous['files'], True)
             need(companions.inventory(companions.slot(previous)) == previous['kit']['before'])
         site.saved(sys.modules[__name__], previous)
-    elif core == site.CORE_HASH:
+    elif core in site.FRESH_ORIGINS:
         need(previous == {'phase': 'ready', 'revision': 0})
     else:
         need(core == companions.CORE)
@@ -867,7 +867,7 @@ def save_origin(state, core):
         private_bundle.check_packages(previous['files'])
         need(previous['original'] == state['original'])
         archived = check_origin(previous)
-    elif core == site.CORE_HASH:
+    elif core in site.FRESH_ORIGINS:
         need(previous == {'phase': 'ready', 'revision': 0})
         archived = None
     else:
@@ -882,7 +882,7 @@ def save_origin(state, core):
     need(check_origin(state) == archived)
 
 
-def activate(folder, offer, previous, target, scanner):
+def activate(folder, offer, previous, target, scanner, *, supervised=False, progress=None):
     receipt = raw(RECEIPT, 2048)
     data = json.loads(receipt)
     need(data['account_runtime_version'] == previous[0])
@@ -912,7 +912,7 @@ def activate(folder, offer, previous, target, scanner):
         if disconnected():
             need(idle(state['filen']))
         else:
-            released = connected_release(state['filen'], state.get('private_delivery'))
+            released = connected_release(state['filen'], supervised or state.get('private_delivery'))
     except ERRORS:
         report('waiting')
         return
@@ -928,7 +928,10 @@ def activate(folder, offer, previous, target, scanner):
     journal(dict(state, previous_state=previous_state), 'preparing')
     try:
         arm()
-        quiesce(state, released)
+        if supervised:
+            quiesce(state, released, supervised=True)
+        else:
+            quiesce(state, released)
         need(raw(RECEIPT, 2048) == receipt)
     except ERRORS:
         finish(dict(state, previous_state=previous_state), 'waiting')
@@ -937,7 +940,11 @@ def activate(folder, offer, previous, target, scanner):
     try:
         report('trial')
         excluded()
+        if progress:
+            progress('installing')
         install(folder, False)
+        if progress:
+            progress('testing')
         verify_packages(folder, offer['files'], False, compare=True)
         if 'kit' in state:
             companions.switch(sys.modules[__name__], state, restore=False)
@@ -1044,7 +1051,7 @@ def require_space(mib):
             raise InsufficientSpace
 
 
-def apply_plan(state, offer, read_asset):
+def apply_plan(state, offer, read_asset, *, supervised=False, progress=None):
     """Resolve a signed path from the actual card, never from its label alone."""
     private = offer['channel'] == update_plan.PRIVATE
     update_plan.schema({k: v for k, v in offer.items() if k != 'private_digest'}, time.time(), private)
@@ -1064,7 +1071,7 @@ def apply_plan(state, offer, read_asset):
     if route[0]['revision'] <= state['revision']:
         report('blocked')
         return 'replay'
-    if not idle(active(FILEN), private):
+    if not idle(active(FILEN), private or supervised):
         report('waiting')
         return 'waiting'
     need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
@@ -1073,6 +1080,8 @@ def apply_plan(state, offer, read_asset):
     # Stage the complete remaining route before pausing a service. Hash names
     # prevent a newer GitHub upload mixing files with this signed plan.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        if progress:
+            progress('downloading')
         for name, item in update_plan.assets({'steps': route}).items():
             try:
                 data = read_asset(name)
@@ -1084,6 +1093,8 @@ def apply_plan(state, offer, read_asset):
                 return 'offline'
             release.validate_asset(item, data)
             atomic(Path(tmp) / name, data)
+        if progress:
+            progress('verifying')
         for i, step in enumerate(route):
             dest = Path(tmp) / str(step['revision'])
             dest.mkdir(mode=0o700)
@@ -1102,7 +1113,8 @@ def apply_plan(state, offer, read_asset):
             if private:
                 step_offer['private_digest'] = offer['private_digest']
             dest = Path(tmp) / str(step['revision'])
-            result = apply_step(state, step_offer, lambda name, folder=dest: raw(folder / name))
+            options = {'supervised': True, 'progress': progress} if supervised else {}
+            result = apply_step(state, step_offer, lambda name, folder=dest: raw(folder / name), **options)
             if result != 'confirmed':
                 return result
             state = read_state()
@@ -1141,12 +1153,12 @@ def apply_offer(state, offer, read_asset):
     return apply_step(state, offer, read_asset)
 
 
-def apply_step(state, offer, read_asset):
+def apply_step(state, offer, read_asset, *, supervised=False, progress=None):
     files = offer['files']
     need(offer['revision'] > state['revision'])
     need(installed() == [files[n]['version'] for n in release.NAMES[:2]])
     need(command('/usr/bin/dpkg', '--print-architecture').strip() == b'arm64')
-    if not idle(active(FILEN), offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE)):
+    if not idle(active(FILEN), supervised or offer.get('channel') in (release.PRIVATE_CHANNEL, update_plan.PRIVATE)):
         report('waiting')
         return 'waiting'
     require_space(128)
@@ -1180,7 +1192,8 @@ def apply_step(state, offer, read_asset):
     with installer_lock():
         need(installed() == previous and validate_overrides(folder) == scanner)
         need(offer['issued'] <= time.time() < offer['expires'])
-        activate(folder, offer, previous, target, scanner)
+        options = {'supervised': True, 'progress': progress} if supervised else {}
+        activate(folder, offer, previous, target, scanner, **options)
         outcome = read_state()
         if outcome == state:
             return 'waiting'

@@ -119,7 +119,7 @@ def verify_side(api, state, upgraded):
 def prepare(api, state, core):
     if 'transition' not in state:
         private_bundle.check_packages(state['files'])
-    need(core in (CORE, api.site.CORE_HASH))
+    need(core == CORE or core in api.site.FRESH_ORIGINS)
     api.save_origin(state, core)
     verify_side(api, state, False)
     need(api.system('show', UNIT.name, '-p', 'FragmentPath', '--value') == str(UNIT))

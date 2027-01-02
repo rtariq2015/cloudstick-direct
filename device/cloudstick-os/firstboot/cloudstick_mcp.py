@@ -115,7 +115,11 @@ def direct_call(grant, name):
         if name in (maintenance.HISTORY, maintenance.SUMMARY):
             import event_history
             maintenance.require(grant)
-            data = event_history.recent() if name == maintenance.HISTORY else event_history.summary()
+            if name == maintenance.HISTORY:
+                data = event_history.recent()
+            else:
+                import readings
+                data = readings.for_link(event_history.summary(), capture)
             maintenance.require(grant)
         elif name == maintenance.BACKUP:
             values = health()

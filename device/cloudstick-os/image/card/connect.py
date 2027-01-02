@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     if (os.geteuid() != 0 or os.environ.get("PKEXEC_UID") != "1000"
             or not sys.flags.isolated or len(sys.argv) != 2
-            or sys.argv[1] not in ("guide-filen", "guide-private", "guide-website")
+            or sys.argv[1] not in ("guide-filen", "guide-private", "guide-website", "guide-name")
             or Path(__file__) != Path("/usr/share/cloudstick-card/connect.py")):
         return 1
     sys.path.insert(0, "/usr/share/cloudstick-first-setup")

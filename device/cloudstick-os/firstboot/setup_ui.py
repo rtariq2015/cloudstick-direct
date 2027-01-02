@@ -11,6 +11,7 @@ from queue import SimpleQueue
 import accounts
 import dashboard
 import desktop_wifi
+import event_history
 import sd_network
 import setup_progress
 import wizard
@@ -28,6 +29,9 @@ window {background:white;}
 #tile {border:1px solid #dae4eb;border-radius:12px;padding:10px 14px;}
 #footer {border-top:1px solid #dce6ed;padding:10px 18px;}
 #brand {padding:13px;}
+progressbar text {color:#164e55;font-size:14px;font-weight:bold;}
+progressbar trough {min-height:8px;background:#e2eeed;border:0;border-radius:5px;}
+progressbar progress {min-height:8px;background:#08766e;border:0;border-radius:5px;}
 #message {font-size:13px;color:#30536b;}
 #alert {font-size:13px;color:#a33915;font-weight:bold;}
 button {background:#eaf1f7;border-radius:9px;}
@@ -62,7 +66,7 @@ def empty(container):
 
 def account_readings():
     """Use only local service and daemon state. Never return hostnames or identity."""
-    readings = dashboard.measure()
+    readings = dashboard.measure(connection_info=False)
     if readings.get('setup') != 'ready':
         return {}
     data = {key: readings.get(key, 'Unknown') for key in ('wifi', 'website', 'drive')}
@@ -94,6 +98,10 @@ def account_readings():
     return data
 
 
+STEP_TASKS = ('Install software', 'Set up storage and backup', 'Start USB monitoring')
+STALE_SECONDS = 30
+
+
 class Setup:
     def __init__(self, card):
         self.card = card
@@ -104,7 +112,11 @@ class Setup:
         self.saved_email = self.saved_password = None
         self.browser = None
         self.results = {}
+        self.website_clock = self.website_started = None
         self.page = self.stage = None
+        self.poll_pending = False
+        self.view_number = self.ready_ticks = 0
+        self.step_started = self.progress_bar = self.step_clock = None
         self.prepared = False
         self.auto_restart = False
         self.drive = (16, 'CloudStick')
@@ -170,6 +182,14 @@ class Setup:
         return True
 
     def clear(self):
+        self.view_number += 1
+        if self.step_clock is not None:
+            GLib.source_remove(self.step_clock)
+            self.step_clock = None
+        self.progress_bar = self.current_line = self.step_note = None
+        if self.website_clock is not None:
+            GLib.source_remove(self.website_clock)
+            self.website_clock = None
         for entry in self.secrets:
             entry.set_text('')
         self.secrets.clear()
@@ -235,8 +255,13 @@ class Setup:
         except OSError:
             self.message('NetSurf could not open.', True)
 
-    def draw(self):
-        self.stage = self.card.status()
+    def draw(self, *, stage=None):
+        # Never reuse this presentation snapshot to authorize an action.
+        current = self.card.status() if stage is None else stage
+        if current != self.stage:
+            self.step_started = time.monotonic()
+            self.ready_ticks = 0
+        self.stage = current
         if self.stage == 'new':
             try:
                 prefs = wizard.read()
@@ -383,20 +408,29 @@ class Setup:
             return
         self.begin(2, title, msg)
         if stage in setup_progress.INSTALL_STEPS:
-            bar = Gtk.ProgressBar()
+            bar = self.progress_bar = Gtk.ProgressBar()
             steps = setup_progress.INSTALL_STEPS
             done = steps.index(stage)
             bar.set_fraction(done / len(steps))
             bar.set_show_text(True)
-            bar.set_text(f'{done * 100 // len(steps)}%  ·  {done} of 3 steps finished')
             self.body.pack_start(bar, False, False, 0)
-            for index, task in enumerate(('Install software', 'Set up storage and backup', 'Start USB monitoring')):
-                text(self.body, ('✓  Done' if index < done else '●  Working' if index == done else '○  Next')
-                     + '    ' + task)
-            text(self.body, 'The percentage changes when a step finishes. This screen updates automatically.')
+            for index, task in enumerate(STEP_TASKS):
+                if index == done:
+                    self.current_line = text(self.body, '')
+                else:
+                    text(self.body, ('✓  Done' if index < done else '○  Next') + '    ' + task)
+            self.step_note = text(self.body, '')
+            self.step_reading = stage
+            self.step_seen = time.monotonic()
+            self.step_status()
+            # Only the elapsed display ticks each second. The worker still polls every three.
+            self.step_clock = GLib.timeout_add_seconds(1, self.step_status)
         self.tile('Guest Wi-Fi', 'Only needed for a network sign-in page.', 'Sign in', self.guest)
         self.message('Leave power connected and USB data unplugged.')
-        self.show('Check again', self.draw, self.close, 'Home')
+        if self.progress_bar is not None or stage == 'waiting-packages':
+            self.show(back=self.close, back_title='Home')
+        else:
+            self.show('Check again', self.draw, self.close, 'Home')
 
     def countdown(self, remaining):
         def cancel():
@@ -444,11 +478,69 @@ class Setup:
             return False
         GLib.timeout_add(200, check)
 
+    def step_status(self):
+        if self.progress_bar is None:
+            return False
+        now = time.monotonic()
+        elapsed = int(now - self.step_started)
+        steps = setup_progress.INSTALL_STEPS
+        index = steps.index(self.stage)
+        self.progress_bar.set_text(
+            f'Step {index + 1} of {len(steps)}  ·  Elapsed  {elapsed // 60}:{elapsed % 60:02d}')
+        stale = now - self.step_seen >= STALE_SECONDS
+        if stale:
+            note = 'No recent update. Setup may have stopped. Keep the power on while we check automatically.'
+        elif self.step_reading == 'check':
+            note = 'Waiting for a progress update. We’ll check again automatically.'
+        elif self.step_reading == 'waiting-packages':
+            note = setup_progress.MESSAGES['waiting-packages']
+        else:
+            note = 'This can take several minutes. The bar advances automatically when each step finishes.'
+        if self.step_note.get_text() != note:
+            working = not stale and self.step_reading == self.stage
+            self.current_line.set_text(('●  Working' if working else '○  Last seen') + '    ' + STEP_TASKS[index])
+            self.step_note.set_name('alert' if stale else 'sub')
+            self.step_note.set_text(note)
+        return True
+
+    def display_status(self, observed):
+        # Keep only the visible step during gaps. Never infer completion or delay a reported error.
+        if self.progress_bar is not None:
+            if observed != self.step_reading:
+                self.pool.submit(event_history.record, {'setup': observed})
+            if observed in (self.stage, 'check', 'waiting-packages'):
+                self.step_reading = observed
+                if observed != 'check':
+                    self.step_seen = time.monotonic()
+                self.step_status()
+                return
+        if observed != self.stage:
+            self.draw(stage=observed)
+
     def refresh(self):
         if self.closed:
             return False
-        if not self.busy and self.stage != 'new' and self.stage != self.card.status():
-            self.draw()
+        if self.busy or self.stage == 'new' or self.poll_pending:
+            return True
+        if self.stage == 'ready':
+            # Match the account screen's 15-second cadence after installation.
+            self.ready_ticks = (self.ready_ticks + 1) % 5
+            if self.ready_ticks:
+                return True
+        view = self.view_number
+        job = self.pool.submit(self.card.status)
+        self.poll_pending = True
+
+        def display():
+            if self.closed:
+                return False
+            self.poll_pending = False
+            if not self.busy and self.view_number == view:
+                observed = 'check' if job.exception() else job.result()
+                self.display_status(observed)
+            return False
+
+        job.add_done_callback(lambda _: GLib.idle_add(display))
         return True
 
     def accounts(self):
@@ -461,6 +553,8 @@ class Setup:
             text(self.body, 'Filen is not installed.')
         self.account_fields['private'] = self.tile(
             'Tailscale', 'Checking…', 'Check or connect', lambda: self.connect('guide-private'))
+        self.tile('Website name', 'Choose the first part of your link or change it later.',
+                  'Edit name', lambda: self.connect('guide-name'))
         self.account_fields['public'] = self.tile(
             'Public website', 'Checking…', 'Check website' if self.results.get('guide-website') else 'Set up website',
             lambda: self.connect('guide-website'))
@@ -497,12 +591,13 @@ class Setup:
         self.results.pop(action, None)
         self.website_started = None
         self.run({'guide-filen': 'Connecting to Filen', 'guide-private': 'Connecting to Tailscale',
-                  'guide-website': 'Checking this Pi’s website'}[action],
+                  'guide-name': 'Checking this Pi’s name', 'guide-website': 'Checking this Pi’s website'}[action],
                  accounts.connect, action, self.ask, account=action)
 
     def website_ready(self, url):
         if not re.fullmatch(accounts.events.ORIGIN, url):
             raise ValueError
+        self.website_started = None
         self.begin(3, 'Your website is ready', 'We checked that the website asks visitors to sign in.')
         text(self.body, 'THIS PI’S PUBLIC ADDRESS', 'section')
         text(self.body, url, 'title').set_selectable(True)
@@ -515,6 +610,7 @@ class Setup:
 
         button(row, 'Copy link', copy)
         row.pack_start(Gtk.LinkButton.new_with_label(url, 'Open website'), False, False, 0)
+        self.tile('Monitoring', 'Publishing is complete. To check again later, open Accounts and choose Check website. Guardian runs separately when enabled.')
         self.show('Back to Accounts', self.accounts)
 
     def website_step(self, step):
@@ -523,11 +619,18 @@ class Setup:
             'opening': 'Opening the public link',
             'dns': 'Waiting for the address to reach the internet',
             'https': 'Checking the secure connection',
-            'verifying': 'Checking the password prompt again',
+            'verifying': 'The sign-in page answered',
         }[step]
+        # The helper sends verifying only after the public HTTPS challenge.
+        # Keep the final address and protection checks inside its rollback window.
+        if step == 'verifying':
+            self.website_started = None
+            self.begin(3, title, 'Final check in progress. We’ll confirm the address and password protection before you share it.')
+            self.show()
+            return
         if self.website_started is None:
             self.website_started = time.monotonic()
-        self.begin(3, title, 'A new address can take about 10 minutes. Keep this Pi online. We’ll check automatically.')
+        self.begin(3, title, 'We’ll check the public sign-in page automatically. A new address can take about 10 minutes.')
         spinner = Gtk.Spinner()
         spinner.set_size_request(32, 32)
         self.body.pack_start(spinner, False, False, 0)
@@ -536,13 +639,14 @@ class Setup:
 
         def tick():
             if self.closed or clock.get_parent() is None:
+                self.website_clock = None
                 return False
             elapsed = int(time.monotonic() - self.website_started)
-            clock.set_text(f'Time since approval  {elapsed // 60}:{elapsed % 60:02d}')
+            clock.set_text(f'Publishing  {elapsed // 60}:{elapsed % 60:02d}')
             return True
 
         tick()
-        GLib.timeout_add_seconds(1, tick)
+        self.website_clock = GLib.timeout_add_seconds(1, tick)
         self.show()
 
     def remote(self):
@@ -550,7 +654,7 @@ class Setup:
         self.tile('Connect a laptop', 'Open CloudStick Link on your laptop first. Enter the code there.',
                   'AI access', self.manage)
         text(self.body, 'Use a network you trust. You approve each change on the Pi. SSH stays separate.')
-        self.message('You can set this up later in Settings → Remote help.')
+        self.message('You can set this up later in Settings → Pair a laptop or review access.')
         self.show('Finish  →', self.finish, self.accounts)
 
     def manage(self):
@@ -628,9 +732,16 @@ class Setup:
             self.saved_email = self.saved_password = None
             error = future.exception()
             if error:
+                self.website_started = None
                 self.draw()
                 if isinstance(error, InterruptedError):
                     msg = 'Cancelled. Check account status before retrying.'
+                elif account == 'guide-name':
+                    msg = {
+                        'name-restored': 'That name didn’t work. The previous address was restored.',
+                        'name-review': 'The address needs review. Don’t share a link until you check it.',
+                        'name-offline': 'Connect Tailscale first, then choose Edit name.',
+                    }.get(str(error), 'Name change unconfirmed. Check Tailscale and the website before trying again.')
                 elif account == 'guide-website':
                     msg = {
                         'website-review': 'A previous attempt needs review. Check Funnel in Tailscale.',
@@ -663,6 +774,17 @@ class Setup:
                     if not self.prepared:
                         self.message('Preparation finished. Restart safety could not be confirmed.', True)
                     return False
+                if account == 'guide-name':
+                    mode, url = result
+                    if mode == 'public':
+                        self.results['guide-website'] = url
+                        self.website_ready(url)
+                    else:
+                        self.begin(3, 'Website name saved', 'Your website is still private.')
+                        text(self.body, url, 'title').set_selectable(True)
+                        text(self.body, 'Choose Set up website when you’re ready to publish.')
+                        self.show('Back to Accounts', self.accounts)
+                    return
                 if account == 'guide-website':
                     self.results[account] = result
                     self.website_ready(result)
@@ -672,6 +794,48 @@ class Setup:
                     self.message(result)
             return False
         GLib.timeout_add(80, poll)
+
+    def name_prompt(self, kind, detail, send):
+        live = kind.endswith('-public')
+        match = accounts.events.SITE.fullmatch(detail)
+        if not match:
+            raise ValueError
+        if kind.startswith('confirm-'):
+            self.begin(3, 'Change the public address?' if live else 'Save this website name?',
+                       'The old link will stop working. The website will briefly go offline.' if live
+                       else 'This changes the Pi’s private Tailscale name. The website stays private.')
+            text(self.body, detail, 'title').set_selectable(True)
+            text(self.body, 'Update any bookmarks or shortcuts that use the old name.')
+            if live:
+                text(self.body, 'Anyone can reach the new sign-in page. Your website password stays the same. Keep power and Wi-Fi on while we check the new link.')
+            self.show('Change address' if live else 'Save name', lambda: send('approve'), lambda: send(None), 'Cancel')
+            return
+        self.begin(3, 'Website name', 'Choose the first part of your address. The ending belongs to your Tailscale network.')
+        entry = self.field('Website name', match[1])
+        text(self.body, 'ADDRESS PREVIEW', 'section')
+        preview = text(self.body, detail, 'title')
+        preview.set_selectable(True)
+        text(self.body, 'This changes the Pi’s name in Tailscale too. Your CloudStick display name stays the same.')
+        self.show('Review name', lambda: send(entry.get_text().lower()), lambda: send(None), 'Cancel')
+        review = self.right.get_children()[0]
+
+        def update(widget):
+            value = widget.get_text()
+            try:
+                if not value.isascii():
+                    raise ValueError
+                address = accounts.events.named_origin(detail, value.lower())
+            except ValueError:
+                preview.set_text('Use 1–63 letters, numbers or hyphens. Include a letter. Keep hyphens inside the name.')
+                review.set_sensitive(False)
+                return
+            preview.set_text(address)
+            review.set_sensitive(address != detail)
+
+        entry.connect('changed', update)
+        update(entry)
+        entry.grab_focus()
+        entry.select_region(0, -1)
 
     def prompt(self, kind, detail, reply):
         def send(answer):
@@ -684,6 +848,17 @@ class Setup:
         def ask(title, callback):
             self.show(title, callback, lambda: send(None), 'Cancel')
 
+        if kind in ('name-public', 'name-private', 'confirm-name-public', 'confirm-name-private'):
+            self.name_prompt(kind, detail, send)
+            return
+        if kind == 'name-step':
+            self.waiting({'changing': 'Changing the website name',
+                          'checking': 'Checking your new sign-in page',
+                          'restoring': 'Restoring the previous name'}[detail])
+            text(self.body, 'Keep power and Wi-Fi on. A website address can take about 10 minutes to update.')
+            self.root.show_all()
+            reply.set_result(None)
+            return
         if kind == 'publish':
             if not re.fullmatch(accounts.events.ORIGIN, detail):
                 raise ValueError
@@ -691,7 +866,11 @@ class Setup:
             text(self.body, detail, 'title').set_selectable(True)
             text(self.body, 'Use only test files. Visitors need your website login. Maintenance stays private.')
             text(self.body, 'This may restart the website. The link stays on after the Pi restarts.')
-            self.show('Publish website', lambda: send('approve'), lambda: send(None), 'Keep private')
+            def approve():
+                self.website_started = time.monotonic()
+                send('approve')
+
+            self.show('Publish website', approve, lambda: send(None), 'Keep private')
             return
         if kind == 'website-step':
             self.website_step(detail)

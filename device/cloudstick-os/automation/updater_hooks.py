@@ -159,7 +159,7 @@ def replace_journal(text):
 
 
 SNAPSHOT = 'updater-abort.json'
-VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6'))
+VERSIONS = tuple('0.7.1~rc42.16~dev' + value for value in ('16', '18', '18.1', '19', '20', '20.1', '20.2', '20.3', '20.4', '20.5', '20.6', '20.7', '20.7.1', '20.8'))
 
 
 INVENTORY_RULES = (

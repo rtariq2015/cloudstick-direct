@@ -272,7 +272,29 @@ class Release(unittest.TestCase):
         self.exclusion = self.enterContext(patch.object(update, 'excluded'))
         return update.connected_release(True, True)
 
-    def test_only_supervised_private_update_with_all_three_services(self):
+    def test_online_update_uses_existing_ejected_drive_handshake(self):
+        released = self.transaction()
+        del self.state['private_delivery']
+        update.quiesce(self.state, released, supervised=True)
+        self.assertEqual(self.stopped, [update.FILEN, update.WATCHER, update.GADGET])
+        self.exclusion.assert_called_once_with()
+
+    def test_regular_public_timer_cannot_use_supervised_drive(self):
+        released = self.transaction()
+        del self.state['private_delivery']
+        with self.assertRaises(ValueError):
+            update.quiesce(self.state, released)
+        self.assertFalse(self.stopped)
+
+    def test_online_install_waits_for_scan_instead_of_forcing_a_pause(self):
+        released = self.transaction()
+        del self.state['private_delivery']
+        fcntl.flock(self.held, fcntl.LOCK_SH)
+        with self.assertRaises(BlockingIOError):
+            update.quiesce(self.state, released, supervised=True)
+        self.assertFalse(self.stopped)
+
+    def test_only_supervised_update_with_all_three_services(self):
         self.transaction()
         self.assertTrue(update.idle(True, True))
         self.assertFalse(update.idle(True))

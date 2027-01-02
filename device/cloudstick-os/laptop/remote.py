@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 import cloudstick_link as link
+import wifi_events
 
 HEALTH = 'cloudstick_health'
 STATUS = 'cloudstick_maintenance_status'
@@ -72,7 +73,7 @@ def profile(path):
 
 
 @contextmanager
-def session(target, expected):
+def session(target, expected, *, overview=None):
     """Use the same pinned HTTPS transport as the stdio connector. Never replay a request."""
     sid = None
     number = 0
@@ -110,8 +111,15 @@ def session(target, expected):
         return result
 
     try:
-        reply = send('initialize', {'protocolVersion': VERSION, 'capabilities': {},
-                                    'clientInfo': {'name': 'CloudStick Link', 'version': '42.15'}})
+        params = {'protocolVersion': VERSION, 'capabilities': {},
+                  'clientInfo': {'name': 'CloudStick Link', 'version': '42.15'}}
+        if overview is not None:
+            params['_meta'] = {'cloudstick/website': True}
+        reply = send('initialize', params)
+        if overview is not None and isinstance(reply.get('_meta'), dict):
+            url = reply['_meta'].get('cloudstick/website')
+            if website_url(url):
+                overview['public_address'] = url
         if reply.get('protocolVersion') != VERSION:
             raise ValueError
         send('notifications/initialized', {})
@@ -138,14 +146,40 @@ def capabilities(send):
     return frozenset(available)
 
 
-def guardian(summary):
-    changes = summary.get('last_observed_changes', {})
+# Display only known states from the paired Pi. A sample never proves that a
+# particular file is in Filen. Older Pis may not send an activity field.
+ACTIVITIES = ('Uploading', 'Checking cloud copy', 'Saving history', 'Last transfer verified',
+              'Retry scheduled', 'Check backup storage', 'Monitoring USB', 'Source unavailable',
+              'Check skipped files', 'Transfer pending', 'Waiting for stable files',
+              'Waiting for safe eject', 'Check Filen conflict')
+
+
+def sample(summary, key):
+    changes = summary.get('last_observed_changes')
     if (summary.get('history_available') is not True
             or summary.get('collector_seen_within_20_minutes') is not True
-            or changes.get('collector', {}).get('state') != 'Checked'):
+            or not isinstance(changes, dict)):
+        return None
+    collector = changes.get('collector')
+    if not isinstance(collector, dict) or collector.get('state') != 'Checked':
+        return None
+    entry = changes.get(key)
+    return entry.get('state', 'Unknown') if isinstance(entry, dict) else 'Unknown'
+
+
+def guardian(summary):
+    if 'guardian_check' in summary:
+        current = summary['guardian_check']
+        allowed = ('Passed', 'Failed', 'Checking', 'No completed run', 'No recent report',
+                   'Reporting failed', 'Run finished', 'Check website', 'Check sign-in',
+                   'Check clock', 'Check Wi-Fi', 'Check Filen', 'Check Tailscale', 'Check public site')
+        return current if type(current) is str and current in allowed else 'Unknown'
+    last = sample(summary, 'guardian_run')
+    if last == 'Passed':
+        return 'Run finished'
+    if last is None:
         return 'No recent report'
-    last = changes.get('guardian_run', {}).get('state')
-    return last if last in ('Passed', 'Failed', 'Checking', 'No completed run') else 'Unknown'
+    return last if last in ('Failed', 'Checking', 'No completed run') else 'Unknown'
 
 
 def readings(data, summary):
@@ -153,9 +187,18 @@ def readings(data, summary):
     if rows['Guardian schedule'] == 'Running':
         rows['Guardian schedule'] = 'Scheduled'
     rows['Guardian last result'] = guardian(summary)
+    activity = sample(summary, 'activity')
+    if rows['Filen backup'] == 'Running' and activity in ACTIVITIES:
+        rows['activity'] = activity
     rows['Wi-Fi'] = {'connected': 'Connected', 'disconnected': 'Disconnected'}.get(data.get('wifi'), 'Unknown')
     ro = data.get('usb_readonly')
     rows['USB access'] = 'Read-only' if ro is True else 'Check drive' if ro is False else 'Unknown'
+    capability = summary.get('restart_pi')
+    if capability in ('guarded-v1', 'held'):
+        rows['restart_pi'] = capability
+    history = summary.get('wifi_recovery')
+    if wifi_events.valid(history) and len(history) <= 24:
+        rows['recovery'] = history
     return rows
 
 
@@ -203,13 +246,19 @@ def request_state(raw, action=None):
     return Request(key, raw['request_id'], state)
 
 
+def website_url(value):
+    label = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+    return isinstance(value, str) and bool(re.fullmatch(rf'https://{label}\.{label}\.ts\.net', value))
+
+
 def inspect(target, expected):
-    with session(target, expected) as send:
+    overview = {}
+    with session(target, expected, overview=overview) as send:
         tools = capabilities(send)
         health = call(send, HEALTH)
         summary = call(send, SUMMARY) if SUMMARY in tools else {}
         last = request_state(call(send, STATUS)) if STATUS in tools else None
-    return readings(health, summary), tools, last
+    return {**readings(health, summary), **overview}, tools, last
 
 
 def request(target, expected, action):

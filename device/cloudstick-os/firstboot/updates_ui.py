@@ -1,7 +1,6 @@
 """Home update controls. Only the supervisor activates a queued version."""
 from concurrent.futures import ThreadPoolExecutor
 
-import home_updates as updates
 from gi.repository import GLib, Gtk
 
 EVENTS = {'base': 'Original version', 'queued': 'Update queued for next launch',
@@ -90,6 +89,7 @@ class Controls:
         future.add_done_callback(lambda result: GLib.idle_add(self.complete, result))
 
     def complete(self, future):
+        import home_updates as updates
         if self.closed:
             return False
         self.busy = False
@@ -126,6 +126,8 @@ class Controls:
 
 def work(action, value, finished):
     """Serialized worker. Only plain data crosses the GTK thread boundary."""
+    # Load the release client off the first-paint path, on the existing worker.
+    import home_updates as updates
     if action == 'start':
         updates.ready()
     state = updates.load()

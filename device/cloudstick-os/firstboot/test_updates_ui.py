@@ -16,6 +16,8 @@ class UpdateControls(unittest.TestCase):
         self.events = queue.Queue()
         loop.GLib.idle_add.side_effect = lambda callback, future: self.events.put((callback, future))
         with patch.dict(sys.modules, {'gi.repository': loop}):
+            # The GTK integration suite may already have loaded the real GLib.
+            sys.modules.pop("updates_ui", None)
             module = importlib.import_module('updates_ui')
         self.controls = module.Controls.__new__(module.Controls)
         controls = self.controls

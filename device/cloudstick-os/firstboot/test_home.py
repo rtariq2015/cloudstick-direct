@@ -48,9 +48,35 @@ class HomeTests(unittest.TestCase):
                 if launch.called:
                     self.assertEqual(launch.call_args.args[0][-1], str(home.HERE / 'graphical.py'))
 
+    def test_failed_reading_invalidates_status_then_recovers(self):
+        from concurrent.futures import Future
+        ui = Mock()
+        jobs = [Future() for _ in range(3)]
+        jobs[0].set_result(('Connected', 'Read-only', 'Running'))
+        jobs[1].set_exception(OSError('fixture'))
+        jobs[2].set_result(('Disconnected', 'Unconfirmed', 'Stopped'))
+
+        def simulate(open_app, tick, autostart):
+            for second in (0, 1, 15, 16, 30, 31):
+                clock.return_value = second
+                tick()
+                if second == 16:
+                    ui.Home.return_value.values.assert_called_with(('Unavailable',) * 3)
+            ui.Home.return_value.values.assert_called_with(jobs[2].result())
+
+        ui.Home.return_value.start.side_effect = simulate
+        with tempfile.TemporaryDirectory() as folder, patch.dict(sys.modules, shell_ui=ui, dashboard_ui=ui), \
+                patch.object(home.Path, 'home', return_value=home.Path(folder)), \
+                patch.object(home, 'ThreadPoolExecutor') as pool, \
+                patch.object(home, 'preferences', return_value=('Office', True)), \
+                patch.object(home.os, 'umask'), patch.object(home.time, 'monotonic') as clock:
+            pool.return_value.submit.side_effect = jobs
+            home.run(True)
+
     def test_slow_refresh_does_not_extend_old_reading(self):
         ui = Mock()
         first, slow, expired = Mock(), Mock(), Mock()
+        first.exception.return_value = slow.exception.return_value = None
         first.result.return_value = ('Connected', 'Read-only', 'Running')
         slow.done.side_effect = [False, False, True]
         slow.result.return_value = ('Disconnected', 'Unconfirmed', 'Stopped')

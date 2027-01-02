@@ -89,8 +89,15 @@ def record(values):
             fresh = [r for r in incoming if r[1] in ('desktop', 'upgrade', 'home_update')
                      or previous.get(r[1]) != r[2]]
             if 'collector' in values and 'collector' in previous:
-                last = next(t for t, k, _ in reversed(rows) if k == 'collector')
+                index = next(i for i in range(len(rows) - 1, -1, -1) if rows[i][1] == 'collector')
+                last = rows[index][0]
                 if previous['collector'] == values['collector'] and not 0 <= now - last < 900:
+                    # Keep the first sample of every transition. Only the
+                    # second, renewable sample of the same state can be replaced.
+                    prior = next((rows[i][2] for i in range(index - 1, -1, -1)
+                                  if rows[i][1] == 'collector'), None)
+                    if prior == values['collector']:
+                        rows.pop(index)
                     fresh.append([now, 'collector', values['collector']])
             if not fresh:
                 return True
@@ -173,6 +180,15 @@ def update_events(path=UPDATE):
     return []
 
 
+def recovery():
+    try:
+        import wifi_events
+    except ImportError:
+        return {}
+    return {'wifi_recovery': wifi_events.recent(),
+            'restart_pi': wifi_events.restart_capability()}
+
+
 def summary():
     try:
         rows = _read(_folder())
@@ -181,8 +197,14 @@ def summary():
         rows = []
         available = False
     updates = update_events()
-    latest = {key: {'changed_at': t, 'state': value} for t, key, value in rows}
-    last = latest.get('collector', {}).get('changed_at')
+    latest = {}
+    last = None
+    for t, key, value in rows:
+        if key == 'collector':
+            last = t
+            if latest.get(key, {}).get('state') == value:
+                continue
+        latest[key] = {'changed_at': t, 'state': value}
     issues = ('Failed', 'Retry scheduled', 'Check backup storage', 'Check skipped files', 'recovery-required',
               'package-error', 'Check Filen conflict', 'Source unavailable', 'Offline', 'Sign-in needed', 'Disconnected', 'unconfirmed',
               'interrupted', 'fallback', 'failed', 'late', 'home_held', 'Check drive', 'Unavailable')
@@ -191,4 +213,5 @@ def summary():
             'last_observed_changes': latest,
             'recent_problems': [row for row in rows if row[2] in issues][-12:],
             'device_update_history': updates[-12:],
+            **recovery(),
             'scope': 'Sampled changes only. A scheduled timer or active process does not prove a successful backup.'}

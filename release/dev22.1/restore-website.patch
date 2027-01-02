@@ -1,0 +1,368 @@
+--- a/device/cloudstick-os/firstboot/dashboard.py
++++ b/device/cloudstick-os/firstboot/dashboard.py
+@@ -219 +218,0 @@
+-    data["public_address"] = setup_progress.website_address() if setup == "ready" else ""
+--- a/device/cloudstick-os/firstboot/dashboard_ui.py
++++ b/device/cloudstick-os/firstboot/dashboard_ui.py
+@@ -153,11 +152,0 @@
+-        self.website_bar = box(self.main, horizontal=True)
+-        self.website_bar.set_no_show_all(True)
+-        label(self.website_bar, 'Last verified website', 'small')
+-        self.website_url = label(self.website_bar, '', 'small', True)
+-        self.website_url.set_selectable(True)
+-        self.website_url.set_width_chars(8)
+-        self.copy_site = self.button(self.website_bar, 'Copy link', self.copy_website)
+-        self.open_site = Gtk.LinkButton.new_with_label('about:blank', 'Open')
+-        self.website_bar.pack_start(self.open_site, False, False, 0)
+-        for child in self.website_bar.get_children():
+-            child.show()
+@@ -355,6 +343,0 @@
+-    def copy_website(self):
+-        url = self.website_url.get_text()
+-        if url and url == self.open_site.get_uri():
+-            Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(url, -1)
+-            self.copy_site.set_label('Copied')
+-
+@@ -397,9 +379,0 @@
+-        url = data.get('public_address', '') if ready else ''
+-        if not isinstance(url, str) or not dashboard.setup_progress.SITE_URL.fullmatch(url):
+-            url = ''
+-        if url != self.website_url.get_text():
+-            self.copy_site.set_label('Copy link')
+-            self.website_url.set_text(url)
+-            self.website_url.set_tooltip_text(url)
+-            self.open_site.set_uri(url or 'about:blank')
+-        self.website_bar.set_visible(bool(url))
+--- a/device/cloudstick-os/firstboot/direct_server.py
++++ b/device/cloudstick-os/firstboot/direct_server.py
+@@ -117,5 +116,0 @@
+-                # Paired Link opts in on overview refresh only. Keep URLs out of
+-                # diagnostic tools, event history, logs and ordinary MCP replies.
+-                if msg['params'].get('_meta') == {'cloudstick/website': True}:
+-                    import setup_progress
+-                    answer['result']['_meta'] = {'cloudstick/website': setup_progress.website_address()}
+--- a/device/cloudstick-os/firstboot/setup_progress.py
++++ b/device/cloudstick-os/firstboot/setup_progress.py
+@@ -40,24 +39,0 @@
+-
+-
+-SITE_FILE = Path('/var/lib/cloudstick-public-status/website-address')
+-LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+-SITE_URL = re.compile(rf'https://{LABEL}\.{LABEL}\.ts\.net')
+-
+-
+-def website_address():
+-    """Last password-protected address confirmed on this Pi. Never a live probe."""
+-    try:
+-        for parent in SITE_FILE.parents:
+-            info = parent.lstat()
+-            if not stat.S_ISDIR(info.st_mode) or info.st_uid or info.st_mode & 0o022:
+-                return ''
+-        fd = os.open(SITE_FILE, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+-        with os.fdopen(fd, 'rb') as stream:
+-            info = os.fstat(fd)
+-            if (not stat.S_ISREG(info.st_mode) or info.st_uid or info.st_mode & 0o022
+-                    or info.st_nlink != 1 or info.st_size > 160):
+-                return ''
+-            url = stream.read(161).decode('ascii')
+-            return url if SITE_URL.fullmatch(url) else ''
+-    except (OSError, UnicodeError):
+-        return ''
+--- a/device/cloudstick-os/firstboot/setup_ui.py
++++ b/device/cloudstick-os/firstboot/setup_ui.py
+@@ -556,2 +555,0 @@
+-        self.tile('Website name', 'Choose the first part of your link or change it later.',
+-                  'Edit name', lambda: self.connect('guide-name'))
+@@ -594 +592 @@
+-                  'guide-name': 'Checking this Pi’s name', 'guide-website': 'Checking this Pi’s website'}[action],
++                  'guide-website': 'Checking this Pi’s website'}[action],
+@@ -739,6 +736,0 @@
+-                elif account == 'guide-name':
+-                    msg = {
+-                        'name-restored': 'That name didn’t work. The previous address was restored.',
+-                        'name-review': 'The address needs review. Don’t share a link until you check it.',
+-                        'name-offline': 'Connect Tailscale first, then choose Edit name.',
+-                    }.get(str(error), 'Name change unconfirmed. Check Tailscale and the website before trying again.')
+@@ -777,11 +768,0 @@
+-                if account == 'guide-name':
+-                    mode, url = result
+-                    if mode == 'public':
+-                        self.results['guide-website'] = url
+-                        self.website_ready(url)
+-                    else:
+-                        self.begin(3, 'Website name saved', 'Your website is still private.')
+-                        text(self.body, url, 'title').set_selectable(True)
+-                        text(self.body, 'Choose Set up website when you’re ready to publish.')
+-                        self.show('Back to Accounts', self.accounts)
+-                    return
+@@ -798,42 +778,0 @@
+-    def name_prompt(self, kind, detail, send):
+-        live = kind.endswith('-public')
+-        match = accounts.events.SITE.fullmatch(detail)
+-        if not match:
+-            raise ValueError
+-        if kind.startswith('confirm-'):
+-            self.begin(3, 'Change the public address?' if live else 'Save this website name?',
+-                       'The old link will stop working. The website will briefly go offline.' if live
+-                       else 'This changes the Pi’s private Tailscale name. The website stays private.')
+-            text(self.body, detail, 'title').set_selectable(True)
+-            text(self.body, 'Update any bookmarks or shortcuts that use the old name.')
+-            if live:
+-                text(self.body, 'Anyone can reach the new sign-in page. Your website password stays the same. Keep power and Wi-Fi on while we check the new link.')
+-            self.show('Change address' if live else 'Save name', lambda: send('approve'), lambda: send(None), 'Cancel')
+-            return
+-        self.begin(3, 'Website name', 'Choose the first part of your address. The ending belongs to your Tailscale network.')
+-        entry = self.field('Website name', match[1])
+-        text(self.body, 'ADDRESS PREVIEW', 'section')
+-        preview = text(self.body, detail, 'title')
+-        preview.set_selectable(True)
+-        text(self.body, 'This changes the Pi’s name in Tailscale too. Your CloudStick display name stays the same.')
+-        self.show('Review name', lambda: send(entry.get_text().lower()), lambda: send(None), 'Cancel')
+-        review = self.right.get_children()[0]
+-
+-        def update(widget):
+-            value = widget.get_text()
+-            try:
+-                if not value.isascii():
+-                    raise ValueError
+-                address = accounts.events.named_origin(detail, value.lower())
+-            except ValueError:
+-                preview.set_text('Use 1–63 letters, numbers or hyphens. Include a letter. Keep hyphens inside the name.')
+-                review.set_sensitive(False)
+-                return
+-            preview.set_text(address)
+-            review.set_sensitive(address != detail)
+-
+-        entry.connect('changed', update)
+-        update(entry)
+-        entry.grab_focus()
+-        entry.select_region(0, -1)
+-
+@@ -851,11 +789,0 @@
+-        if kind in ('name-public', 'name-private', 'confirm-name-public', 'confirm-name-private'):
+-            self.name_prompt(kind, detail, send)
+-            return
+-        if kind == 'name-step':
+-            self.waiting({'changing': 'Changing the website name',
+-                          'checking': 'Checking your new sign-in page',
+-                          'restoring': 'Restoring the previous name'}[detail])
+-            text(self.body, 'Keep power and Wi-Fi on. A website address can take about 10 minutes to update.')
+-            self.root.show_all()
+-            reply.set_result(None)
+-            return
+--- a/device/cloudstick-os/image/card/accounts.py
++++ b/device/cloudstick-os/image/card/accounts.py
+@@ -18 +18 @@
+-        if action not in ("guide-filen", "guide-private", "guide-website", "guide-name"):
++        if action not in ("guide-filen", "guide-private", "guide-website"):
+@@ -33 +33 @@
+-        if (kind in ("confirm", "publish") or kind.startswith("confirm-name-")) and value != "approve":
++        if kind in ("confirm", "publish") and value != "approve":
+@@ -44 +44 @@
+-        if self.action in ("guide-website", "guide-name"):
++        if self.action == "guide-website":
+@@ -53,20 +52,0 @@
+-            if self.action == "guide-name":
+-                if code == "name-error":
+-                    raise RuntimeError("name-" + value)
+-                if code == "choose-name" and phase in ("start", "connected"):
+-                    self.mode, _, old = action.partition(" ")
+-                    name = self.prompt("name-" + self.mode, old)
+-                    if name is None:
+-                        raise InterruptedError
+-                    self.origin = events.named_origin(old, name)
+-                    self.phase = "chosen"
+-                    return (token + " " + name + "\n").encode("ascii")
+-                if code == "approve-name" and phase == "chosen" and action == self.origin:
+-                    return self.reply(token, "confirm-name-" + self.mode, action, "saving")
+-                if code == "name-step" and phase == "saving":
+-                    self.prompt(code, value)
+-                elif code == "name-saved" and phase == "saving" and value == self.origin:
+-                    self.result, self.phase = (self.mode, value), "done"
+-                else:
+-                    raise ValueError
+-                return None
+@@ -161 +141 @@
+-    deadline = time.monotonic() + (2300 if action in ("guide-website", "guide-name") else 900)
++    deadline = time.monotonic() + (2000 if action == "guide-website" else 900)
+--- a/device/cloudstick-os/image/card/connect.py
++++ b/device/cloudstick-os/image/card/connect.py
+@@ -11 +11 @@
+-            or sys.argv[1] not in ("guide-filen", "guide-private", "guide-website", "guide-name")
++            or sys.argv[1] not in ("guide-filen", "guide-private", "guide-website")
+--- a/device/cloudstick-os/laptop/build.py
++++ b/device/cloudstick-os/laptop/build.py
+@@ -21 +21 @@
+-Version: 0.7.1~rc42.16~dev20.14
++Version: 0.7.1~rc42.16~dev20.13
+--- a/device/cloudstick-os/laptop/remote.py
++++ b/device/cloudstick-os/laptop/remote.py
+@@ -76 +76 @@
+-def session(target, expected, *, overview=None):
++def session(target, expected):
+@@ -114,9 +114,2 @@
+-        params = {'protocolVersion': VERSION, 'capabilities': {},
+-                  'clientInfo': {'name': 'CloudStick Link', 'version': '42.15'}}
+-        if overview is not None:
+-            params['_meta'] = {'cloudstick/website': True}
+-        reply = send('initialize', params)
+-        if overview is not None and isinstance(reply.get('_meta'), dict):
+-            url = reply['_meta'].get('cloudstick/website')
+-            if website_url(url):
+-                overview['public_address'] = url
++        reply = send('initialize', {'protocolVersion': VERSION, 'capabilities': {},
++                                    'clientInfo': {'name': 'CloudStick Link', 'version': '42.15'}})
+@@ -241,5 +233,0 @@
+-def website_url(value):
+-    label = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+-    return isinstance(value, str) and bool(re.fullmatch(rf'https://{label}\.{label}\.ts\.net', value))
+-
+-
+@@ -247,2 +235 @@
+-    overview = {}
+-    with session(target, expected, overview=overview) as send:
++    with session(target, expected) as send:
+@@ -253 +240 @@
+-    return {**readings(health, summary), **overview}, tools, last
++    return readings(health, summary), tools, last
+--- a/device/cloudstick-os/laptop/start.py
++++ b/device/cloudstick-os/laptop/start.py
+@@ -367,9 +366,0 @@
+-        self.site = ''
+-        self.site_bar = box(page, bg=PAPER)
+-        self.site_bar.pack(side='bottom', fill='x', pady=2)
+-        self.site_label = label(self.site_bar, 'Public website', bold=True, color=INK)
+-        self.site_label.pack(side='left', padx=(0, 6))
+-        self.site_open = ttk.Button(self.site_bar, text='Open', width=6, command=self.open_website)
+-        self.site_copy = ttk.Button(self.site_bar, text='Copy link', width=9, command=self.copy_website)
+-        self.site_value = label(self.site_bar, 'Check your Pi to see its address.', color=MUTED)
+-        self.site_value.pack(side='left', fill='x', expand=True)
+@@ -398,24 +388,0 @@
+-
+-    def website(self, url='', *, stale=False):
+-        self.site = url if remote.website_url(url) else ''
+-        self.site_label.configure(text='Last verified website' if self.site else 'Public website')
+-        self.site_value.configure(text=self.site or 'On the Pi, open Accounts and check the website.',
+-                                  fg=BLUE if self.site and not stale else MUTED)
+-        self.site_copy.configure(text='Copy link')
+-        for item in (self.site_open, self.site_copy):
+-            if self.site and not stale:
+-                item.pack(side='right', padx=(4, 0), before=self.site_value)
+-            else:
+-                item.pack_forget()
+-
+-    def copy_website(self):
+-        if self.site and self.fresh and not self.busy:
+-            self.root.clipboard_clear()
+-            self.root.clipboard_append(self.site)
+-            self.site_copy.configure(text='Copied')
+-
+-    def open_website(self):
+-        if self.site and self.fresh and not self.busy:
+-            import webbrowser
+-            if not webbrowser.open(self.site):
+-                self.note.configure(text='Could not open your browser. Use Copy link instead.')
+@@ -968 +934,0 @@
+-        self.website(self.site, stale=True)
+@@ -1011 +976,0 @@
+-        self.website(rows.get('public_address'))
+--- a/installer/setup/account_events.py
++++ b/installer/setup/account_events.py
+@@ -16,11 +15,0 @@
+-NAME = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+-SITE = re.compile(rf"https://({NAME.pattern})(\.{NAME.pattern}\.ts\.net)")
+-
+-
+-def named_origin(origin, name):
+-    match = SITE.fullmatch(origin)
+-    if not match or not NAME.fullmatch(name) or name.isdigit():
+-        raise ValueError("Use a single website name")
+-    return "https://" + name + match[2]
+-
+-
+@@ -28,5 +16,0 @@
+-    "choose-name": re.compile(CHALLENGE.pattern + " (private|public) " + SITE.pattern),
+-    "approve-name": re.compile(CHALLENGE.pattern + " " + SITE.pattern),
+-    "name-saved": SITE,
+-    "name-step": re.compile("changing|checking|restoring"),
+-    "name-error": re.compile("unavailable|review|restored|offline|status"),
+--- a/installer/setup/account_setup.py
++++ b/installer/setup/account_setup.py
+@@ -25 +25 @@
+-    if action not in ("guide-private", "guide-filen", "guide-website", "guide-name"):
++    if action not in ("guide-private", "guide-filen", "guide-website"):
+@@ -33 +33 @@
+-        elif action in ("guide-website", "guide-name"):
++        elif action == "guide-website":
+@@ -38,5 +38 @@
+-            if action == "guide-name":
+-                from website_name import change
+-                change()
+-            else:
+-                guided_website()
++            guided_website()
+@@ -254,3 +249,0 @@
+-    if _LOCAL_GUIDE:
+-        from website_name import remember
+-        remember(origin)
+@@ -279,2 +271,0 @@
+-    from website_name import check_pending
+-    check_pending()
+--- a/installer/setup/privileged_helper.py
++++ b/installer/setup/privileged_helper.py
+@@ -253 +253 @@
+-        if (operation not in ("guide-filen", "guide-private", "guide-website", "guide-name") or folder is not None
++        if (operation not in ("guide-filen", "guide-private", "guide-website") or folder is not None
+@@ -494 +494 @@
+-        if desktop or operation in (
++        if operation in (
+--- a/installer/setup/tailscale_activate.py
++++ b/installer/setup/tailscale_activate.py
+@@ -544,2 +543,0 @@
+-    from website_name import check_pending
+-    check_pending()
+--- a/installer/setup/website_origin.py
++++ b/installer/setup/website_origin.py
+@@ -117,22 +116,0 @@
+-
+-
+-def replace_source(parent_fd, target, metadata, data):
+-    """Atomically replace only the pinned file, through its checked directory."""
+-    temporary = '.cloudstick-origin-new'
+-    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+-                 stat.S_IMODE(metadata.st_mode), dir_fd=parent_fd)
+-    with os.fdopen(fd, 'wb') as stream:
+-        os.fchown(stream.fileno(), metadata.st_uid, metadata.st_gid)
+-        os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
+-        stream.write(data)
+-        stream.flush()
+-        os.fsync(stream.fileno())
+-    current = os.stat(target.name, dir_fd=parent_fd, follow_symlinks=False)
+-    if (current.st_dev, current.st_ino, current.st_ctime_ns) != (metadata.st_dev, metadata.st_ino, metadata.st_ctime_ns):
+-        raise OriginChangeBlocked('Installed file changed; retained backup requires review')
+-    pinned = os.fstat(parent_fd)
+-    actual = os.stat(target.parent, follow_symlinks=False)
+-    if (actual.st_dev, actual.st_ino) != (pinned.st_dev, pinned.st_ino):
+-        raise OriginChangeBlocked('Installed directory changed; stop for review')
+-    os.replace(temporary, target.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
+-    os.fsync(parent_fd)
+@@ -181 +159,18 @@
+-            replace_source(parent_fd, target, metadata, data)
++            temporary = '.cloudstick-origin-new'
++            fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
++                         stat.S_IMODE(metadata.st_mode), dir_fd=parent_fd)
++            with os.fdopen(fd, 'wb') as stream:
++                os.fchown(stream.fileno(), metadata.st_uid, metadata.st_gid)
++                os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
++                stream.write(data)
++                stream.flush()
++                os.fsync(stream.fileno())
++            current = os.stat(target.name, dir_fd=parent_fd, follow_symlinks=False)
++            if (current.st_dev, current.st_ino, current.st_ctime_ns) != (metadata.st_dev, metadata.st_ino, metadata.st_ctime_ns):
++                raise OriginChangeBlocked('Installed file changed; retained backup requires review')
++            pinned = os.fstat(parent_fd)
++            actual = os.stat(target.parent, follow_symlinks=False)
++            if (actual.st_dev, actual.st_ino) != (pinned.st_dev, pinned.st_ino):
++                raise OriginChangeBlocked('Installed directory changed; stop for review')
++            os.replace(temporary, target.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
++            os.fsync(parent_fd)

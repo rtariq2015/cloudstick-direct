@@ -18,6 +18,21 @@ class HubTests(unittest.TestCase):
     def act(self, action, slot='south', name='Workshop Pi'):
         hub.act({'action':action, 'slot':slot, 'name':name})
 
+    def test_retired_device_isolated_from_online_neighbor(self):
+        self.act('add', slot='south', name='Library')
+        self.act('rename', slot='north', name='Workshop')
+        live = {'state': 'online', 'at': 100, 'metrics': {'ram': 234}}
+        (self.base / 'north.json').write_text(json.dumps(live))
+        disk = self.base / 'south.qcow2'
+        disk.write_bytes(b'synthetic history')
+        with patch.object(hub.time, 'time', return_value=101):
+            self.assertEqual(hub.snapshot('north'), live)
+            self.assertEqual(hub.snapshot('south'), {'state': 'off', 'metrics': None})
+            self.act('remove', slot='south')
+            self.assertEqual(hub.nodes(), {'north': 'Workshop'})
+            self.assertEqual(hub.snapshot('north'), live)
+            self.assertEqual(disk.read_bytes(), b'synthetic history')
+
     def test_identity_is_separate_from_label(self):
         self.act('add')
         self.act('rename', name='Second Pi')

@@ -1,0 +1,45 @@
+--- a/installer/packaging/verify_deb.py
++++ b/installer/packaging/verify_deb.py
+@@ -198,3 +198,3 @@
+     """Keep receipt validation tied to the selected fresh card kit."""
+-    if version == '0.7.1~rc42.16~dev22' and installed == APP / 'setup/card_completion.py':
++    if version == '0.7.1~rc42.16~dev23' and installed == APP / 'setup/card_completion.py':
+         source = (ROOT / 'installer/setup/card_completion.py').read_bytes()
+@@ -231,3 +231,3 @@
+         source_commit = 'c9a51cffd60985041ace9c859f2bbefc3cac440f'
+-    if not source_commit and version == '0.7.1~rc42.16~dev22':
++    if not source_commit and version == '0.7.1~rc42.16~dev23':
+         source_commit = '0e3c8c75f2155a0dfd2b378922542d499df7e12e'
+--- a/device/cloudstick-os/firstboot/build_desktop.py
++++ b/device/cloudstick-os/firstboot/build_desktop.py
+@@ -64,3 +64,3 @@
+                 raise ValueError("Unexpected card helper")
+-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev22" if recovery else "~rc42.16~dev19")
++            control = control.replace("~rc42.16~dev4", "~rc42.16~dev23" if recovery else "~rc42.16~dev19")
+         if image:
+--- a/device/cloudstick-os/image/bundle.py
++++ b/device/cloudstick-os/image/bundle.py
+@@ -26,4 +26,4 @@
+ # An explicitly selected test kit. The shipped dev19 pins stay unchanged.
+-RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev22_all.deb'
+-RECOVERY_SHA = '95bfa64070c116e0d60f493a300c32a275fa8fede568a8850b7b3d56e42d08be'
++RECOVERY_HELPER = 'cloudstick-installer_0.7.1~rc42.16~dev23_all.deb'
++RECOVERY_SHA = 'f1e151063fe1fa78e085bd164903e0e5b409aa835a6c550f129946c1be024825'
+
+--- a/device/cloudstick-os/image/recovery_overlay.py
++++ b/device/cloudstick-os/image/recovery_overlay.py
+@@ -9,3 +9,3 @@
+ HERE = Path(__file__).resolve().parent
+-DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev22_arm64.deb'
++DESKTOP = 'cloudstick-first-setup_0.7.0~rc42.16~dev23_arm64.deb'
+ UPDATER = 'cloudstick-updater_0.7.1~rc42.16~dev20.7.1_arm64.deb'
+@@ -13,3 +13,3 @@
+ PACKAGES = {
+-    DESKTOP: '50c93e8f6f090c08b6242bcc69fffae33038ac1c46b460fb712b16e507eaa335',
++    DESKTOP: '10f1c31166a1ba7444512c2ec47c101e7e971b4dee6bbabbb287d3fe50c0119e',
+     UPDATER: 'd17de94063d8228baee2829bd8e691d0fba2a562493999c2dc4a15de572fd5ca',
+@@ -24,3 +24,3 @@
+         raise ValueError('Recheck the offline installation steps')
+-    script = script.replace('~dev19', '~dev22').replace('~dev20.6', '~dev20.7.1')
++    script = script.replace('~dev19', '~dev23').replace('~dev20.6', '~dev20.7.1')
+     # Only a fresh image carrying the verified recovery package gets these

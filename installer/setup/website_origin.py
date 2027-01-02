@@ -116,6 +116,28 @@ def website_labels(template):
     return template
 
 
+def replace_source(parent_fd, target, metadata, data):
+    """Atomically replace only the pinned file, through its checked directory."""
+    temporary = '.cloudstick-origin-new'
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                 stat.S_IMODE(metadata.st_mode), dir_fd=parent_fd)
+    with os.fdopen(fd, 'wb') as stream:
+        os.fchown(stream.fileno(), metadata.st_uid, metadata.st_gid)
+        os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    current = os.stat(target.name, dir_fd=parent_fd, follow_symlinks=False)
+    if (current.st_dev, current.st_ino, current.st_ctime_ns) != (metadata.st_dev, metadata.st_ino, metadata.st_ctime_ns):
+        raise OriginChangeBlocked('Installed file changed; retained backup requires review')
+    pinned = os.fstat(parent_fd)
+    actual = os.stat(target.parent, follow_symlinks=False)
+    if (actual.st_dev, actual.st_ino) != (pinned.st_dev, pinned.st_ino):
+        raise OriginChangeBlocked('Installed directory changed; stop for review')
+    os.replace(temporary, target.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
+    os.fsync(parent_fd)
+
+
 def configure_origin(origin):
     from account_setup import require_context
     require_context()
@@ -156,24 +178,7 @@ def configure_origin(origin):
             data = template.replace(b'https://cloudstick.invalid', origin.encode('ascii'))
             compile(data, str(target), 'exec')
             plan['new_hashes'][name] = digest(data)
-            temporary = '.cloudstick-origin-new'
-            fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                         stat.S_IMODE(metadata.st_mode), dir_fd=parent_fd)
-            with os.fdopen(fd, 'wb') as stream:
-                os.fchown(stream.fileno(), metadata.st_uid, metadata.st_gid)
-                os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
-                stream.write(data)
-                stream.flush()
-                os.fsync(stream.fileno())
-            current = os.stat(target.name, dir_fd=parent_fd, follow_symlinks=False)
-            if (current.st_dev, current.st_ino, current.st_ctime_ns) != (metadata.st_dev, metadata.st_ino, metadata.st_ctime_ns):
-                raise OriginChangeBlocked('Installed file changed; retained backup requires review')
-            pinned = os.fstat(parent_fd)
-            actual = os.stat(target.parent, follow_symlinks=False)
-            if (actual.st_dev, actual.st_ino) != (pinned.st_dev, pinned.st_ino):
-                raise OriginChangeBlocked('Installed directory changed; stop for review')
-            os.replace(temporary, target.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
-            os.fsync(parent_fd)
+            replace_source(parent_fd, target, metadata, data)
         # Root-only record update: preserve every prior field/checkpoint.
         if RECORD.read_bytes() != old_record:
             raise OriginChangeBlocked('Installation record changed; stop for review')

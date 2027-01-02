@@ -21,8 +21,10 @@ import delivery
 import link_update_ui
 import pi_login
 import remote
+import restart_pi
 import usb_eject
 import usb_reconnect
+import wifi_events
 from appearance import (
     BLUE,
     GOOD,
@@ -185,6 +187,7 @@ class Dashboard:
         self.viewport.pack(fill='both', expand=True)
         self.main = box(self.viewport, bg=PAPER, padx=24, pady=16)
         self.large = False
+        self.wrap_width = None
         self.viewport.bind('<Configure>', self.layout)
         bar = box(self.main, bg=PAPER)
         bar.pack(fill='x', pady=(0, 14))
@@ -213,7 +216,7 @@ class Dashboard:
         self.orca_tab()
         self.link_updates = link_update_ui.button(
             self.rail, target, lambda: self.busy or self.tracking or self.sending or self.releasing
-            or delivery.hold_reason(self.last_task, self.reviewed_task))
+            or delivery.hold_reason(self.last_task, self.reviewed_task), view=self)
         self.select('Overview')
         self.main.bind('<Configure>', self.resize)
         self.enable()
@@ -236,7 +239,7 @@ class Dashboard:
         pane = box(win, padx=24, pady=22)
         pane.pack(fill='both', expand=True)
         label(pane, 'Pi login', size=23, bold=True).pack(anchor='w')
-        label(pane, 'Use one login for Reconnect USB, Send only, Install on Pi and Check install. '
+        label(pane, 'Use one login for Restart Pi, Reconnect USB, Send only, Install on Pi and Check install. '
               'You still choose when to run each action.', wraplength=408).pack(anchor='w', pady=(8, 16))
         label(pane, 'Pi password for pi at ' + self.profile['ip'], bold=True).pack(anchor='w')
         entry = ttk.Entry(pane, show='•', exportselection=False, width=32)
@@ -303,6 +306,10 @@ class Dashboard:
         if event.widget != self.main:
             return
         large = event.width >= 970 and event.height >= 780
+        # A height-only change inside a breakpoint never changes text wrapping.
+        if self.wrap_width == event.width and self.large == large:
+            return
+        self.wrap_width = event.width
         if self.large != large:
             self.large = large
             scale_content(self.main, large)
@@ -345,21 +352,36 @@ class Dashboard:
 
     def overview(self):
         page = self.tab('Overview', 'home')
-        label(page, 'Services and connections', size=17, bold=True).pack(anchor='w', pady=(2, 6))
+        bar = box(page, bg=PAPER)
+        bar.pack(fill='x', pady=(2, 6))
+        label(bar, 'Device health', size=17, bold=True).pack(side='left')
+        self.health = label(bar, 'Awaiting check', size=13, color=MUTED, bold=True)
+        self.health.pack(side='right')
         foot = box(page, bg=PAPER)
         foot.pack(side='bottom', fill='x', pady=(8, 0))
         picture(foot, 'info').pack(side='left')
-        note = label(foot, 'To confirm a file reached Filen, open Backup details on the Pi.', color=MUTED)
+        self.backup_help = 'Check Filen to confirm individual files.'
+        note = self.activity = label(foot, self.backup_help, color=MUTED)
         note.pack(side='left', padx=8)
         self.wrap = [note]
+        self.site = ''
+        self.site_bar = box(page, bg=PAPER)
+        self.site_bar.pack(side='bottom', fill='x', pady=2)
+        self.site_label = label(self.site_bar, 'Public website', bold=True, color=INK)
+        self.site_label.pack(side='left', padx=(0, 6))
+        self.site_open = ttk.Button(self.site_bar, text='Open', width=6, command=self.open_website)
+        self.site_copy = ttk.Button(self.site_bar, text='Copy link', width=9, command=self.copy_website)
+        self.site_value = label(self.site_bar, 'Check your Pi to see its address.', color=MUTED)
+        self.site_value.pack(side='left', fill='x', expand=True)
         grid = box(page, bg=PAPER)
         grid.pack(fill='both', expand=True)
         grid.columnconfigure((0, 1), weight=1, uniform='cards')
         self.rows = {}
         for index, (name, icon) in enumerate([
-            ('Filen backup', 'backup'), ('USB monitor', 'usb'), ('Guardian schedule', 'tasks'),
-            ('Guardian last result', 'checkup'), ('Local website', 'web'), ('Tailscale service', 'tail'),
-            ('Wi-Fi', 'wifi'), ('USB access', 'storage')
+            ('Wi-Fi', 'wifi'), ('USB access', 'storage'),
+            ('Filen backup', 'backup'), ('USB monitor', 'usb'),
+            ('Guardian schedule', 'tasks'), ('Guardian last result', 'checkup'),
+            ('Local website', 'web'), ('Tailscale service', 'tail')
         ]):
             row, col = divmod(index, 2)
             grid.rowconfigure(row, weight=1, uniform='services')
@@ -373,6 +395,30 @@ class Dashboard:
             value.badge = self.root.art['unknown']
             value.pack(anchor='w', pady=(2, 0))
             self.rows[name] = value
+
+    def website(self, url='', *, stale=False):
+        self.site = url if remote.website_url(url) else ''
+        self.site_label.configure(text='Last verified website' if self.site else 'Public website')
+        self.site_value.configure(text=self.site or 'On the Pi, open Accounts and check the website.',
+                                  fg=BLUE if self.site and not stale else MUTED)
+        self.site_copy.configure(text='Copy link')
+        for item in (self.site_open, self.site_copy):
+            if self.site and not stale:
+                item.pack(side='right', padx=(4, 0), before=self.site_value)
+            else:
+                item.pack_forget()
+
+    def copy_website(self):
+        if self.site and self.fresh and not self.busy:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(self.site)
+            self.site_copy.configure(text='Copied')
+
+    def open_website(self):
+        if self.site and self.fresh and not self.busy:
+            import webbrowser
+            if not webbrowser.open(self.site):
+                self.note.configure(text='Could not open your browser. Use Copy link instead.')
 
     def usb_page(self):
         self.usb_disk = None
@@ -459,6 +505,15 @@ class Dashboard:
         self.outcome = label(page, 'Check your Pi before sending a request.', color=MUTED, wraplength=440)
         self.outcome.pack(anchor='w', pady=(2, 6))
         self.wrap.append(self.outcome)
+        self.restarting = False
+        self.history_window = None
+        self.reset_recovery()
+        footer = box(page, bg=PAPER)
+        footer.pack(side='bottom', fill='x', pady=(8, 0))
+        self.restart = ttk.Button(footer, text='Restart Pi', command=self.restart_device, width=19)
+        self.restart.pack(side='right')
+        self.timeline = ttk.Button(footer, text='Recovery history', command=self.history_dialog)
+        self.timeline.pack(side='left')
         self.actions, self.details = {}, []
         for key, icon in zip(remote.ACTIONS, ['web', 'wifi', 'update'], strict=True):
             title, explanation = remote.ACTIONS[key]
@@ -471,6 +526,81 @@ class Dashboard:
             detail = label(row, explanation, color=MUTED, wraplength=280)
             detail.pack(side='left', padx=(0, 5))
             self.details.append(detail)
+
+    def reset_recovery(self):
+        if self.history_window is not None and self.history_window.winfo_exists():
+            self.history_window.destroy()
+        self.history_window = None
+        self.recovery_rows = []
+        self.recovery_checked = None
+        self.restart_capability = None
+
+    def history_dialog(self):
+        if not self.fresh or self.busy or not self.recovery_checked:
+            return
+        try:
+            if link.read(self.target) != self.profile:
+                raise ValueError
+        except link.FAILURES:
+            self.failed()
+            return
+        if self.history_window is not None and self.history_window.winfo_exists():
+            self.history_window.lift()
+            return
+        if self.recovery_rows is None:
+            messagebox.showwarning('Recovery history', 'Recovery history is unavailable. '
+                                   'Choose Check now to try again. If this continues, check the Pi.',
+                                   parent=self.root)
+            return
+        if not self.recovery_rows:
+            messagebox.showinfo('Recovery history', 'No recent Wi-Fi recovery events were reported.',
+                                parent=self.root)
+            return
+        self.history_window = win = tk.Toplevel(self.root)
+        win.title('CloudStick Link · Recovery history')
+        win.face = self.root.face
+        win.transient(self.root)
+        pane = box(win, bg=PAPER, padx=18, pady=18)
+        pane.pack(fill='both', expand=True)
+        label(pane, 'Wi-Fi recovery', size=21, bold=True).pack(anchor='w')
+        label(pane, 'Checked ' + self.recovery_checked + '   ·   Newest first   ·   Laptop time',
+              color=MUTED).pack(anchor='w', pady=(2, 12))
+        area = box(pane, bg=PAPER)
+        area.pack(fill='both', expand=True)
+        log = tk.Text(area, bg=PAPER, fg=INK, relief='flat', wrap='word', width=62,
+                      height=14, font='TkDefaultFont', padx=6, pady=4)
+        scrollbar = ttk.Scrollbar(area, orient='vertical', command=log.yview)
+        log.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side='right', fill='y')
+        log.pack(side='left', fill='both', expand=True)
+        log.tag_configure('date', foreground=BLUE, spacing1=6)
+        for stamp, code in reversed(self.recovery_rows):
+            log.insert('end', datetime.fromtimestamp(stamp).strftime('%b %d, %Y   %H:%M:%S') + '\n', 'date')
+            log.insert('end', wifi_events.EVENTS[code] + '\n')
+        log.configure(state='disabled')
+        ttk.Button(pane, text='Close', command=win.destroy).pack(anchor='e', pady=(10, 0))
+
+    def restart_device(self):
+        if self.busy or not self.fresh or self.tracking or self.restart.instate(['disabled']):
+            return
+        if not messagebox.askyesno('Restart CloudStick Pi?', 'Restart your paired Raspberry Pi? '
+                'Save your work and safely eject CLOUDSTICK first. The Pi checks the drive and backups '
+                'before restarting. The website and remote access will pause. You may need local access '
+                'if the Pi does not come back online.', parent=self.root, default='no'):
+            return
+        if not self.fresh or self.busy or self.restart.instate(['disabled']):
+            return
+        self.restarting = True
+        self.begin('Requesting a safe Pi restart…')
+        self.outcome.configure(text='Sign in to your Pi if prompted. Keep Link open.')
+
+        def finish(result):
+            self.restarting = self.busy = False
+            self.clear('Check again after the Pi responds')
+            self.outcome.configure(text=result, fg=BLUE if result == restart_pi.QUEUED else WARNING)
+
+        link.background(self.root, lambda: restart_pi.run(self.target, self.profile),
+                        finish, lambda: finish(restart_pi.UNKNOWN))
 
     def update_page(self):
         page = self.tab('Private update', 'update')
@@ -508,6 +638,9 @@ class Dashboard:
         self.update_progress = ttk.Progressbar(pane, mode='indeterminate', length=120)
 
     def close(self):
+        if self.restarting:
+            self.select('Remote controls')
+            return
         if self.releasing:
             self.select('USB drive')
             return
@@ -749,12 +882,17 @@ class Dashboard:
         state = 'disabled' if self.busy else 'normal'
         hold = delivery.install_hold(self.target)
         reason = hold or delivery.hold_reason(self.last_task, self.reviewed_task)
-        self.link_updates.configure(state='disabled' if self.tracking or reason else state)
+        online = hold == delivery.ONLINE_HOLD
+        self.link_updates.configure(state='disabled' if self.tracking or (reason and not online) else state)
         ready = (self.fresh and not self.busy and not self.tracking and self.selected_update
                  and remote.STATUS in self.tools and not reason)
         self.send_update.configure(state='normal' if ready else 'disabled')
         remembered = pi_login.enabled(self.target)
         terminal = pi_login.ready(self.target) if remembered else delivery.install_session.available()
+        allowed = (self.fresh and self.restart_capability == 'guarded-v1' and not self.busy and not self.tracking
+                   and not reason and terminal and remote.STATUS in self.tools)
+        self.restart.configure(state='normal' if allowed else 'disabled')
+        self.timeline.configure(state=state if self.fresh and self.recovery_checked else 'disabled')
         self.install_update.configure(state='normal' if ready and terminal else 'disabled')
         checkable = hold in (delivery.protocol.RESULTS[tag] for tag in delivery.INSTALL_HOLDS)
         if not terminal and (checkable or not reason):
@@ -811,10 +949,10 @@ class Dashboard:
         self.check.configure(state=state)
         self.login.configure(text=('Pi login  ✓' if terminal else 'Pi login  ·  Check') if remembered else 'Pi login',
                              state='disabled' if self.tracking else state)
-        self.forget.configure(state=state)
-        self.enter_code.configure(state=state)
+        self.forget.configure(state='disabled' if online else state)
+        self.enter_code.configure(state='disabled' if online else state)
         for key, button in self.actions.items():
-            ready = self.fresh and not self.busy and not self.tracking and {key, remote.STATUS} <= self.tools
+            ready = not online and self.fresh and not self.busy and not self.tracking and {key, remote.STATUS} <= self.tools
             button.configure(state='normal' if ready else 'disabled')
 
     def begin(self, heading):
@@ -826,10 +964,15 @@ class Dashboard:
         self.note.configure(text='Keep Link open while it checks the reply from your paired Pi.')
 
     def clear(self, heading, color=INK):
+        self.reset_recovery()
         self.fresh = False
+        self.website(self.site, stale=True)
         self.tools = frozenset()
         self.last_task = self.reviewed_task = None
         self.heading.configure(text=heading, fg=color)
+        self.check.configure(text='Check now')
+        self.activity.configure(text=self.backup_help)
+        self.health.configure(text='Awaiting check', fg=MUTED)
         self.features.configure(text='Choose Check now to see which tools the Pi offers.')
         self.outcome.configure(text='Check your Pi before sending another request.', fg=MUTED)
         for item in self.rows.values():
@@ -847,7 +990,8 @@ class Dashboard:
     def failed(self):
         self.busy = False
         self.clear('Could not verify the Pi', WARNING)
-        self.note.configure(text='Check the network and AI access on the Pi. New SD card? Choose Enter a code.')
+        self.check.configure(text='Try again')
+        self.note.configure(text='Check Wi-Fi and AI access on the Pi, then try again. Only use a new code if pairing changed.')
         self.outcome.configure(text='Request status unknown. Check the Pi before trying again.', fg=WARNING)
 
     def stale(self):
@@ -858,23 +1002,43 @@ class Dashboard:
 
     def checked(self, data):
         rows, self.tools, last = data
+        self.reset_recovery()
+        self.recovery_rows = rows.get('recovery')
+        self.restart_capability = rows.get('restart_pi')
+        self.recovery_checked = datetime.now().strftime('%b %d %H:%M:%S')
         self.last_task, self.reviewed_task = last, None
         self.busy = False
         self.fresh = True
+        self.website(rows.get('public_address'))
         self.heading.configure(text='Connected to your Pi', fg=GOOD)
         self.note.configure(text='Checked at ' + datetime.now().strftime('%H:%M:%S')
-                            + ' on this laptop. Choose Check now to refresh.')
+                            + ' on this laptop. Refresh with Check now.')
+        self.check.configure(text='Check now')
+        activity = rows.get('activity')
+        self.activity.configure(text=('Last backup report  ·  ' + activity + '  ·  Check Filen for individual files.')
+                                if activity in remote.ACTIVITIES else self.backup_help)
+        attention = uncertain = 0
         for name, item in self.rows.items():
             value = rows[name]
             good = value in ('Running', 'Scheduled', 'Passed', 'Connected', 'Read-only')
-            unknown = value in ('Unknown', 'No recent report', 'Starting', 'Checking', 'No completed run')
+            unknown = value in ('Unknown', 'No recent report', 'Starting', 'Checking', 'No completed run', 'Run finished')
+            attention += int(not (good or unknown))
+            uncertain += int(unknown)
             item.badge = self.root.art['unknown' if unknown else 'good' if good else 'bad']
             item.configure(text=value, fg=MUTED if unknown else GOOD if good else WARNING,
                            image=item.badge if self.main.winfo_width() >= 690 else '', padx=4)
         names = [label for name, label in remote.TOOLS.items() if name in self.tools]
+        if attention:
+            self.health.configure(text=f'Needs attention  ·  {attention}', fg=WARNING)
+        elif uncertain:
+            self.health.configure(text=f'{uncertain} unconfirmed', fg=MUTED)
+        else:
+            self.health.configure(text='All services reporting', fg=GOOD)
         self.features.configure(text='Checks available   ·   ' + ', '.join(names))
         mismatch = self.tracking and not self.tracking.same_as(last)
         self.tracking = last if last and last.open else None
+        if self.restart_capability == 'held' and (last or mismatch):
+            self.note.configure(text='Restart unconfirmed. Backups may be paused. Check the Pi.')
         if mismatch:
             self.outcome.configure(text='The Pi no longer reports this request. Its result is unknown. '
                                    'Check the Pi before sending another.', fg=WARNING)
@@ -888,11 +1052,16 @@ class Dashboard:
             warn = last.status == 'home_held' or last.home_outcome in ('failed', 'interrupted', 'fallback', 'late')
             color = WARNING if warn else GOOD if last.status in confirmed else MUTED
             self.outcome.configure(text=last.label, fg=color)
+        elif self.restart_capability == 'held':
+            self.outcome.configure(text='Restart pending or unconfirmed. Backups may be paused. Check the Pi '
+                                   'before taking further action.', fg=WARNING)
         elif remote.STATUS not in self.tools or not self.tools.intersection(remote.ACTIONS):
             self.outcome.configure(text='This Pi offers checks only.', fg=MUTED)
         else:
-            self.outcome.configure(text='Choose an action, then approve it on your Pi in AI access → Review. '
-                                   'You have two minutes.', fg=MUTED)
+            self.outcome.configure(text='Confirm Restart Pi here on your laptop. For the three actions below, '
+                                   'choose AI access → Review on the Pi within two minutes.' if self.restart_capability == 'guarded-v1' else
+                                   'Approve tasks in AI access → Review on your Pi within two minutes. '
+                                   'Restart Pi needs the Wi-Fi recovery update.', fg=MUTED)
         self.enable()
         if self.tracking and not mismatch and time.monotonic() < self.watch_until:
             self.timer = self.root.after(6000, self.poll)

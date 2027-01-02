@@ -1,5 +1,6 @@
 """Build the Pi desktop companion without installing any packages."""
 import hashlib
+import runpy
 import shutil
 import subprocess
 import sys
@@ -33,7 +34,17 @@ def dev19_pairing(output):
         raise ValueError("Unexpected dev19 pairing module")
 
 
+def dev19_history(output):
+    """Keep the original event history reader in a legacy desktop rebuild."""
+    subprocess.run(["/usr/bin/patch", "--batch", "--fuzz=0", "--silent",
+                    "--output", output, HERE / "event_history.py", HERE / "dev19-history.patch"],
+                   stdin=subprocess.DEVNULL, check=True, timeout=10)
+    if hashlib.sha256(output.read_bytes()).hexdigest() != "f56a7fd2c81879d248ed3f38dd8406d1cdb6e1610b0dd89c30a7bc65dd453e76":
+        raise ValueError("Unexpected dev19 history module")
+
+
 def build(output, *, image=False, with_card=False):
+    recovery = False
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "DEBIAN").mkdir()
@@ -41,7 +52,17 @@ def build(output, *, image=False, with_card=False):
         if with_card:
             if not image:
                 raise ValueError("The card payload requires the image desktop")
-            control = control.replace("~rc42.16~dev4", "~rc42.16~dev19")
+            kit = runpy.run_path(str(HERE.parent / "image/bundle.py"))
+            card = Path("cloudstick-card")
+            old = card / kit["STAGE"]["HELPER_FILE"]
+            new = card / kit["RECOVERY_HELPER"]
+            if old.is_file() == new.is_file():
+                raise ValueError("Expected exactly one matching helper")
+            recovery = new.is_file()
+            helper, digest = (new, kit["RECOVERY_SHA"]) if recovery else (old, kit["STAGE"]["HELPER_SHA256"])
+            if helper.is_symlink() or hashlib.sha256(helper.read_bytes()).hexdigest() != digest:
+                raise ValueError("Unexpected card helper")
+            control = control.replace("~rc42.16~dev4", "~rc42.16~dev21" if recovery else "~rc42.16~dev19")
         if image:
             control = control.replace("librsvg2-2", "librsvg2-2, python3-gi, gir1.2-gtk-3.0, openssh-client, python3-tk, openssl, iproute2")
         (root / "DEBIAN/control").write_text(control)
@@ -49,6 +70,8 @@ def build(output, *, image=False, with_card=False):
         if image:
             # The Pi pairing window and Link use the same offline theme.
             theme = HERE.parent / "laptop"
+            if recovery:
+                shutil.copyfile(HERE.parent / "recovery/wifi_events.py", root / APP / "wifi_events.py")
             shutil.copyfile(theme / "appearance.py", root / APP / "appearance.py")
             (root / APP / "art").mkdir()
             for asset in (theme / "art").glob("*.png"):
@@ -80,6 +103,8 @@ NoDisplay=true
                            "direct_server.py", "maintenance.py", "setup_progress.py", "setup_ui.py", "dashboard.py", "dashboard_ui.py", "recovery_tools.py", "home_updates.py", "updates_ui.py"):
                 if with_card and module == "cloudstick_link.py":
                     dev19_pairing(root / APP / module)
+                elif module == "event_history.py" and not recovery:
+                    dev19_history(root / APP / module)
                 else:
                     shutil.copyfile(HERE / module, root / APP / module)
         for name in ("graphical.py", "desktop_wifi.py", "wizard.py", "desktop_entry.py",

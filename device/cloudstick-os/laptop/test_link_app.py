@@ -41,6 +41,9 @@ class Companion(unittest.TestCase):
         self.perform_real = maintenance.perform
         self.events = self.enterContext(patch.object(maintenance, 'audit'))
         self.enterContext(patch.object(event_history, 'summary', return_value=SUMMARY))
+        # This protocol fixture can also stand in for a previous Pi release.
+        import readings
+        self.enterContext(patch.object(readings, 'for_link', lambda summary, capture: summary, create=True))
         self.enterContext(patch.dict(mcp.TOOLS, cloudstick_health=(lambda: HEALTH, '')))
         self.enterContext(patch.object(start.link, 'CLIENT', self.target.parent))
         self.processes = temp / 'processes'
@@ -98,11 +101,81 @@ class Companion(unittest.TestCase):
         self.assertIsNone(maintenance.current(self.grant))
         self.perform.assert_not_called()
 
+    def test_paired_website_and_stale_controls(self):
+        url = 'https://my-files.example.ts.net'
+        with patch('setup_progress.website_address', return_value=url):
+            view = self.view()
+            payload = self.read()
+            self.assertEqual(payload[0]['public_address'], url)
+            view.checked(payload)
+            view.root.update()
+            self.assertEqual(view.site_value['text'], url)
+            self.assertTrue(view.site_open.winfo_ismapped())
+            view.site_copy.invoke()
+            self.assertEqual(view.root.clipboard_get(), url)
+            with patch('webbrowser.open', return_value=True) as opened:
+                view.site_open.invoke()
+                opened.assert_called_once_with(url)
+                view.stale()
+                view.root.update()
+                self.assertEqual(view.site_value['text'], url)
+                self.assertFalse(view.site_open.winfo_ismapped())
+                view.open_website()
+                opened.assert_called_once_with(url)
+            with patch('setup_progress.website_address', return_value=''):
+                view.checked(self.read())
+            self.assertFalse(view.site)
+            self.assertNotIn(url, view.site_value['text'])
+
+    def test_no_site_address_on_ordinary_requests_or_invalid_reply(self):
+        with patch('setup_progress.website_address') as address:
+            with remote.session(self.target, self.profile) as send:
+                remote.capabilities(send)
+            address.assert_not_called()
+            for item in ('https://files.example.ts.net.bad', 'https://files.ts.net', 'file:///tmp/a', None, 2):
+                address.return_value = item
+                self.assertNotIn('public_address', self.read()[0])
+
     def test_stale_observation_never_becomes_success(self):
         for summary in ({}, dict(SUMMARY, history_available=False),
                         dict(SUMMARY, collector_seen_within_20_minutes=False),
                         dict(SUMMARY, last_observed_changes={'guardian_run': {'state': 'Passed'}})):
             self.assertEqual(remote.guardian(summary), 'No recent report')
+
+    def test_fresh_guardian_findings_and_legacy_completion(self):
+        changes = dict(SUMMARY['last_observed_changes'], guardian_run={'state': 'Passed'})
+        legacy = dict(SUMMARY, last_observed_changes=changes)
+        self.assertEqual(remote.guardian(legacy), 'Run finished')
+        view = self.view()
+        for label, badge in [('Run finished', 'unknown'), ('Check website', 'bad'), ('Passed', 'good'),
+                             ('No recent report', 'unknown'), ('Reporting failed', 'bad')]:
+            data = dict(legacy, guardian_check=label)
+            rows = remote.readings(HEALTH, data)
+            view.checked((rows, set(), None))
+            self.assertEqual(rows['Guardian last result'], label)
+            self.assertIs(view.rows['Guardian last result'].badge, view.root.art[badge])
+        for label in ('private detail', [], None, False):
+            self.assertEqual(remote.guardian(dict(legacy, guardian_check=label)), 'Unknown')
+
+    def test_backup_report_is_bounded_and_expires_with_connection(self):
+        view = self.view()
+        changes = dict(SUMMARY['last_observed_changes'], activity={'state': 'Waiting for safe eject'})
+        summary = dict(SUMMARY, last_observed_changes=changes)
+        rows = remote.readings(HEALTH, summary)
+        view.checked((rows, set(), None))
+        self.assertIn('Waiting for safe eject', view.activity['text'])
+        self.assertIn('Needs attention', view.health['text'])
+        view.begin('Checking')
+        self.assertNotIn('Waiting for safe eject', view.activity['text'])
+        view.failed()
+        self.assertEqual(view.check['text'], 'Try again')
+        self.assertFalse(view.fresh)
+        for body in (dict(summary, collector_seen_within_20_minutes=False),
+                     dict(summary, last_observed_changes=None),
+                     dict(summary, last_observed_changes=dict(changes, activity={'state': 'private-value'})),
+                     dict(summary, last_observed_changes=dict(changes, collector=[]))):
+            self.assertNotIn('activity', remote.readings(HEALTH, body))
+        self.assertNotIn('activity', remote.readings(dict(HEALTH, filen='inactive'), summary))
 
     def test_changed_pairing(self):
         with self.assertRaises(ValueError):
@@ -899,6 +972,136 @@ class Companion(unittest.TestCase):
             self.assertTrue(view.drive_reconnect.instate(['disabled']))
             self.assertTrue(view.drive_eject.instate(['disabled']))
             self.assertFalse(view.drive_check.instate(['disabled']))
+
+    def test_recovery_view_and_restart_confirmation(self):
+        view = self.view()
+        view.nav['Remote controls'].invoke()
+        view.checked(self.read())
+        self.assertTrue(view.restart.instate(['disabled']))
+        with patch.dict(SUMMARY, restart_pi='guarded-v1',
+                        wifi_recovery=[[1700000000, 'lost'], [1700000600, 'drive']]), \
+                patch.object(start.delivery.install_session, 'available', return_value=True), \
+                patch.object(start.messagebox, 'askyesno', side_effect=[False, True]) as ask, \
+                patch.object(start.link, 'background') as work:
+            view.checked(self.read())
+            view.root.update()
+            self.assertTrue(view.restart.winfo_viewable())
+            self.assertEqual(view.recovery_rows, SUMMARY['wifi_recovery'])
+            view.timeline.invoke()
+            view.root.update()
+            dialogs = [w for w in view.root.winfo_children() if isinstance(w, tk.Toplevel)]
+            self.assertIn('Recovery history', dialogs[-1].title())
+            pane, = dialogs[-1].winfo_children()
+            texts = [item for child in pane.winfo_children() for item in child.winfo_children()
+                     if isinstance(item, tk.Text)]
+            self.assertEqual(len(texts), 1)
+            history = texts[0].get('1.0', 'end')
+            self.assertLess(history.index('Safely eject'), history.index('Wi-Fi disconnected'))
+            dialogs[-1].destroy()
+            view.restart.invoke()
+            work.assert_not_called()
+            view.restart.invoke()
+            view.restart.invoke()
+            self.assertEqual(ask.call_count, 2)
+            self.assertEqual(ask.call_args.kwargs['default'], 'no')
+            work.assert_called_once()
+            self.assertTrue(view.busy and view.restarting)
+            work.call_args.args[2](start.restart_pi.QUEUED)
+            self.assertTrue(view.restart.instate(['disabled']))
+            self.assertFalse(view.restarting or view.fresh)
+            self.assertFalse(view.recovery_rows or view.recovery_checked)
+            self.assertTrue(view.timeline.instate(['disabled']))
+
+    def test_first_use_requires_service_capability_not_history(self):
+        view = self.view()
+        view.nav['Remote controls'].invoke()
+        with patch.dict(SUMMARY, wifi_recovery=[], restart_pi='guarded-v1'), \
+                patch.object(start.delivery.install_session, 'available', return_value=True), \
+                patch.object(start.pi_login, 'enabled', return_value=False):
+            view.checked(self.read())
+            self.assertEqual(view.recovery_rows, [])
+            self.assertFalse(view.restart.instate(['disabled']))
+            SUMMARY['wifi_recovery'] = [[1, 'boot']]
+            for key in ('held', 'unavailable', 'old', False, [], None):
+                SUMMARY['restart_pi'] = key
+                view.checked(self.read())
+                self.assertTrue(view.restart.instate(['disabled']))
+            SUMMARY['restart_pi'] = 'held'
+            rows, tools, _ = self.read()
+            view.checked((rows, tools, remote.Request(SITE, 'b'*24, 'website_active')))
+            self.assertIn('Backups may be paused', view.note['text'])
+            self.assertTrue(view.restart.instate(['disabled']))
+            del SUMMARY['restart_pi']
+            view.checked(self.read())
+            self.assertTrue(view.restart.instate(['disabled']))
+
+    def test_old_history_discarded_when_status_expires_or_pairing_changes(self):
+        view = self.view()
+        view.nav['Remote controls'].invoke()
+        with patch.dict(SUMMARY, wifi_recovery=[[1, 'boot']], restart_pi='guarded-v1'):
+            for invalidate in (view.failed, view.stale):
+                view.checked(self.read())
+                view.timeline.invoke()
+                win = view.history_window
+                self.assertTrue(win.winfo_exists())
+                invalidate()
+                self.assertFalse(win.winfo_exists())
+                self.assertFalse(view.recovery_rows or view.recovery_checked or view.restart_capability)
+                self.assertTrue(view.timeline.instate(['disabled']))
+                self.assertTrue(view.restart.instate(['disabled']))
+            view.checked(self.read())
+            with patch.object(start.link, 'read', return_value={}):
+                view.timeline.invoke()
+            self.assertFalse(view.history_window or view.recovery_rows or view.fresh)
+
+    def test_history_unavailable_is_not_an_empty_log(self):
+        view = self.view()
+        view.nav['Remote controls'].invoke()
+        with patch.object(start.messagebox, 'showinfo') as info, \
+                patch.object(start.messagebox, 'showwarning') as warning:
+            with patch.dict(SUMMARY, wifi_recovery=[]):
+                view.checked(self.read())
+                view.timeline.invoke()
+                info.assert_called_once()
+                warning.assert_not_called()
+            for values in ({}, {'wifi_recovery': None}, {'wifi_recovery': [[1, 'private detail']]}):
+                with patch.dict(SUMMARY, values):
+                    view.checked(self.read())
+                    view.timeline.invoke()
+                    self.assertIn('unavailable', warning.call_args.args[1])
+                    self.assertNotIn('private detail', warning.call_args.args[1])
+                    self.assertTrue(view.restart.instate(['disabled']))
+            self.assertEqual(warning.call_count, 3)
+            info.assert_called_once()
+
+    def test_recovery_history_rejects_private_text(self):
+        for rows in (None, [[1, 'unexpected name']], [[1, 'lost']] * 25, [[True, 'lost']], 'raw'):
+            with patch.dict(SUMMARY, wifi_recovery=rows):
+                self.assertNotIn('recovery', self.read()[0])
+
+    def test_saved_restart_only_after_pinned_recheck(self):
+        app = start.restart_pi
+        with patch.dict(SUMMARY, wifi_recovery=[], restart_pi='guarded-v1'), \
+                patch.object(app.pi_login, 'enabled', return_value=True), \
+                patch.object(app.delivery, 'destination', return_value=('alias', 'key')), \
+                patch.object(app.saved_session, 'connect') as connect:
+            transport = connect.return_value.__enter__.return_value
+            transport.admin.return_value = (None, 0)
+            self.assertEqual(app.run(self.target, self.profile), app.QUEUED)
+            transport.admin.assert_called_once_with(app.COMMAND)
+            self.assertEqual(shlex.split(app.COMMAND)[-4:],
+                             ['/usr/bin/systemctl', '--no-block', 'start', 'cloudstick-restart-pi.service'])
+            transport.admin.reset_mock()
+            with patch.object(app.delivery, 'destination',
+                              side_effect=[('alias', 'key')] * 3 + [('alias', 'changed')]):
+                self.assertEqual(app.run(self.target, self.profile), app.BLOCKED)
+            transport.admin.assert_not_called()
+            first = self.read()
+            with patch.dict(SUMMARY, restart_pi='unavailable'):
+                second = self.read()
+            with patch.object(app.remote, 'inspect', side_effect=[first, second]):
+                self.assertEqual(app.run(self.target, self.profile), app.BLOCKED)
+            transport.admin.assert_not_called()
 
     def test_navigation_and_badges(self):
         view = self.view()

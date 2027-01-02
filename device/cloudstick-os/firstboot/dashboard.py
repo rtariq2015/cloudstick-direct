@@ -178,9 +178,10 @@ def remote_address():
         return 'Unavailable'
 
 
-def measure():
+def measure(*, connection_info=True):
     boot = cloudstick_status.boot_id()
-    services = readings.service_status()
+    snapshot = {}
+    services = readings.service_status(snapshot=snapshot)
     mount = readings.readonly_mount()
     space = storage() if mount else 'Unavailable'
     wifi = internet = ssh = 'Unknown'
@@ -196,15 +197,14 @@ def measure():
             internet = 'Wi-Fi offline'
     except (OSError, subprocess.SubprocessError, UnicodeError):
         pass
-    try:
-        result = subprocess.run(['/usr/bin/systemctl', 'is-active', 'ssh.service'],
-                                capture_output=True, text=True, timeout=2, check=False)
-        ssh = STATES.get(result.stdout.strip(), 'Unknown')
-    except (OSError, subprocess.SubprocessError, UnicodeError):
-        pass
-    startup = ssh_enabled()
-    address, fingerprint = connection_details(wifi)
-    remote = remote_address()
+    ssh = STATES.get(services.get('ssh.service'), 'Unknown')
+    result = readings.guardian_result(snapshot, require_observer=connection_info)
+    # Only Home's Connection details view uses the local key and addresses.
+    details = {}
+    if connection_info:
+        address, fingerprint = connection_details(wifi)
+        details.update(ssh_startup=ssh_enabled(), address=address, remote=remote_address(),
+                       fingerprint=fingerprint)
     if not boot or boot != cloudstick_status.boot_id():
         return {}
     fields = cloudstick_status.project(services, datetime.now(UTC), same_boot=True,
@@ -213,7 +213,8 @@ def measure():
             for key in ('website', 'guardian', 'filen_service', 'tailscale_service')}
     data.update(activity(data['filen_service'], boot))
     setup = installation()
-    return dict(data, ssh_startup=startup, address=address, remote=remote, fingerprint=fingerprint,
+    data["public_address"] = setup_progress.website_address() if setup == "ready" else ""
+    return dict(data, **details, guardian_result=result,
                 capacity=recovery_tools.capacity(setup), wifi=wifi, internet=internet, ssh=ssh, space=space,
                 drive={True: 'Read-only', False: 'Check drive'}.get(mount, 'Unconfirmed'),
                 watcher=STATES.get(services.get('cloudstick-usb-watch.service'), 'Unknown'),
@@ -244,7 +245,7 @@ def headline(data, finished):
     if data.get('filen_service') == 'Failed':
         return 'Backup needs attention', 'Open backup details to check the services.'
     if data.get('drive') != 'Read-only':
-        return 'Check USB drive', 'The read-only backup source is unconfirmed.'
+        return 'Check USB drive', 'Open Backup details to check the drive and USB monitor.'
     if data.get('filen_service') in ('Stopped', 'Disabled'):
         return 'Backup is off', 'Open Accounts to review Filen and start backup.'
     if data.get('filen_service') == 'Not installed':

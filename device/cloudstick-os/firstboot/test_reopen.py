@@ -65,7 +65,7 @@ class Restart(unittest.TestCase):
 
 class Accounts(unittest.TestCase):
     def setUp(self):
-        self.measure = self.enterContext(patch.object(ui.dashboard, 'measure', side_effect=lambda: {
+        self.measure = self.enterContext(patch.object(ui.dashboard, 'measure', autospec=True, return_value={
             'setup': 'ready', 'address': 'secret.example', 'filen_service': 'Running', 'tailscale_service': 'Running'}))
         self.command = self.enterContext(patch.object(progress, 'command'))
         self.status = {'BackendState': 'Running', 'Self': {'Online': True, 'DNSName': 'unit.example.ts.net.'}}
@@ -76,6 +76,7 @@ class Accounts(unittest.TestCase):
                  'Web': {host: {'Handlers': {'/': {'Proxy': ts.FUNNEL_TARGET}}}}}
         self.command.side_effect = [json.dumps(self.status), json.dumps(route)]
         data = ui.account_readings()
+        self.measure.assert_called_once_with(connection_info=False)
         self.assertEqual(data['private'], 'Tailscale is connected.')
         self.assertIn('Public access not checked', data['public'])
         self.assertIn('Cloud sign-in not checked', data['backup'])
@@ -90,5 +91,5 @@ class Accounts(unittest.TestCase):
         self.assertNotIn('public', first)
         self.assertEqual(ui.account_readings()['private'], 'Sign-in required.')
         self.assertNotIn('private', ui.account_readings())
-        self.measure.side_effect = dict
+        self.measure.return_value = {}
         self.assertEqual(ui.account_readings(), {})
